@@ -32,8 +32,11 @@ export function searchIndex(index: SheetIndex[], query: string, current: string)
     const keywords = normalize(page.name + ' ' + page.title + ' ' + slug + (matchesAlias ? ' ' + terms[0] : ''))
     const exact = name === q || slug === q || aliases.get(q) === slug
     if (exact || terms.every(term => keywords.includes(term))) {
+      // Localized titles can put the topic before or after the words for “cheat sheet”.
+      const title = normalize(page.title)
+      const topicMatch = name.startsWith(q) || title.startsWith(q) || title.endsWith(' ' + q)
       results.push({ title: page.title, context: page.name, url: page.url,
-        score: exact ? 20 : name.startsWith(q) ? 13 : 8 })
+        score: exact ? 20 : topicMatch ? 19 : 8 })
     }
     if (!q) continue
     for (const [title, id, example, task] of page.sections) {

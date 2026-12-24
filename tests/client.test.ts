@@ -158,6 +158,17 @@ it('finds topic aliases, titles and copyable commands in localized indexes', () 
   }
 })
 
+it('ranks localized topic titles ahead of sections in other sheets', () => {
+  for (const [lang, query] of Object.entries({
+    zh: '正则表达式', ja: '正規表現', ko: '정규 표현식',
+    es: 'expresiones regulares', fr: 'expressions régulières', pt: 'expressões regulares',
+  })) {
+    const index = JSON.parse(readFileSync(`dist/search/${lang}.json`, 'utf8'))
+    const base = `/cheatsheets/${lang}/`
+    expect(searchIndex(index, query, base + 'neovim')[0]?.url, lang).toBe(base + 'regex')
+  }
+})
+
 it('loads only the selected search language on demand, retries and navigates with Enter', async () => {
   const { document, Event } = parseHTML(readFileSync('dist/zh.html', 'utf8'))
   const dialog = Object.assign(document.querySelector('#search-dialog')!, { showModal: vi.fn(), close: vi.fn() })

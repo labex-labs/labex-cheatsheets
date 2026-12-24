@@ -8,6 +8,8 @@ LabEx Cheat Sheets covers 50 topics in nine languages.
 Press `/` or `Ctrl` + `K` (`⌘` + `K` on macOS) on the site to search by topic
 or command. Select the `#` beside a heading to share a link to that section.
 
+[![LabEx Cheat Sheets homepage with search and a directory of 50 topics](docs/images/homepage.png)](https://labex.io/cheatsheets/)
+
 ## Cheat sheet index
 
 | Category | Cheat sheets |
@@ -19,13 +21,6 @@ or command. Select the `#` beside a heading to share a link to that section.
 | Web Development | [Web Development](https://labex.io/cheatsheets/web-development) · [HTML](https://labex.io/cheatsheets/html) · [Markdown](https://labex.io/cheatsheets/markdown) · [CSS](https://labex.io/cheatsheets/css) · [React](https://labex.io/cheatsheets/react) |
 | Data Science | [Data Science](https://labex.io/cheatsheets/datascience) · [Conda](https://labex.io/cheatsheets/conda) · [NumPy](https://labex.io/cheatsheets/numpy) · [Pandas](https://labex.io/cheatsheets/pandas) · [Matplotlib](https://labex.io/cheatsheets/matplotlib) · [scikit-learn](https://labex.io/cheatsheets/sklearn) |
 | Cybersecurity | [Cybersecurity](https://labex.io/cheatsheets/cybersecurity) · [Subnetting & CIDR](https://labex.io/cheatsheets/subnetting) · [OpenSSL](https://labex.io/cheatsheets/openssl) · [Kali Linux](https://labex.io/cheatsheets/kali) · [Nmap](https://labex.io/cheatsheets/nmap) · [Wireshark](https://labex.io/cheatsheets/wireshark) · [Hydra](https://labex.io/cheatsheets/hydra) · [CompTIA](https://labex.io/cheatsheets/comptia) |
-
-<details>
-<summary>Homepage preview from the 38-topic edition</summary>
-
-[![LabEx Cheat Sheets homepage with search and the Linux, DevOps and programming topic lists](docs/images/homepage.png)](https://labex.io/cheatsheets/)
-
-</details>
 
 ## Run locally
 
