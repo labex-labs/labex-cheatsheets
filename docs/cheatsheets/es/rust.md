@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/rust-cheatsheet.pdf'
 
 # Guía rápida de Rust
 
-> [Laboratorio LabEx · Rust](https://labex.io/tutorials/rust-ownership-scope-and-moves-726495)
+> [Ruta de aprendizaje de Rust](https://labex.io/es/learn/rust)
 >
 > Consulta sintaxis de Rust, propiedad, préstamos, segmentos, patrones y errores. Prueba un ejemplo de Result con Cargo.
 

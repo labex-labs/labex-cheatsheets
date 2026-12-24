@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/markdown-cheatsheet.pdf'
 
 # Markdown チートシート
 
-> [LabEx 演習 · Git README](https://labex.io/tutorials/git-git-diff-deep-dive-387489)
+> [Git の学習パス](https://labex.io/ja/learn/git)
 >
 > Markdown の見出し、リスト、リンク、画像、コードの書式をコピー。GitHub の README に表やタスクを追加できます。
 

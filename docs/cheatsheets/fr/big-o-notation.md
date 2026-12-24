@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/big-o-notation-cheatsheet.pdf'
 
 # Aide-mémoire de la notation Big O
 
-> [Défi LabEx · Recherche dichotomique](https://labex.io/labs/python-binary-search-algorithm-185218)
+> [Parcours Python](https://labex.io/fr/learn/python)
 >
 > Comparez temps et espace pour boucles, tableaux, tables de hachage, recherche et tri. Étudiez le pire cas quand n double.
 

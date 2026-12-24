@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/rust-cheatsheet.pdf'
 
 # Aide-mémoire Rust
 
-> [TP LabEx · Rust](https://labex.io/tutorials/rust-ownership-scope-and-moves-726495)
+> [Parcours Rust](https://labex.io/fr/learn/rust)
 >
 > Retrouvez la syntaxe Rust pour la propriété, les emprunts, les tranches, les motifs et les erreurs. Testez Result avec Cargo.
 

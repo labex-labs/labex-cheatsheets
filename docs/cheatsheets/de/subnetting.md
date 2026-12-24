@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/subnetting-cheatsheet.pdf'
 
 # Subnetting Spickzettel
 
-> [LabEx-Übung · IPv4](https://labex.io/tutorials/linux-perform-ip-subnetting-and-binary-conversion-in-the-linux-terminal-592782)
+> [Lernpfad für Netzwerktechnik](https://labex.io/de/learn/networking)
 >
 > Alle IPv4-Subnetzmasken von /0 bis /32 nachschlagen und Netz, Broadcast und Hostbereich mit CIDR berechnen.
 

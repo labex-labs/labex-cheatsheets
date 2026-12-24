@@ -7,7 +7,7 @@ description: 'Run vim from your terminal to open a file. Inside Vim, press Esc b
 
 # Vim Commands Cheat Sheet
 
-> [Practice Vim Commands in the Terminal](https://labex.io/tutorials/linux-how-to-change-vim-input-modes-437742)
+> [Linux learning path](https://labex.io/learn/linux)
 >
 > Use this Vim commands cheat sheet as a practical reference for editing files from the command line. It covers Vim modes, cursor movement, insert and replace commands, visual selections, copy and paste, search and replace, buffers, windows, tabs, macros, marks, registers, and configuration basics.
 

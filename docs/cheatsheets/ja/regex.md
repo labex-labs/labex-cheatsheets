@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/regex-cheatsheet.pdf'
 
 # 正規表現チートシート
 
-> [LabEx 演習 · Python Regex](https://labex.io/tutorials/python-python-regular-expressions-633664)
+> [Python の学習パス](https://labex.io/ja/learn/python)
 >
 > 正規表現と一致結果を比較し、文字クラス、アンカー、量指定子、グループを JavaScript、Python、Java で使います。
 

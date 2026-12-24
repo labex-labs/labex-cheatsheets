@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/jq-cheatsheet.pdf'
 
 # Guía rápida de jq
 
-> [Laboratorio LabEx · JSON API](https://labex.io/tutorials/shell-add-a-ticket-summary-endpoint-726424)
+> [Ruta de aprendizaje de Shell](https://labex.io/es/learn/shell)
 >
 > Copia comandos jq y compara select, map, sort_by, reduce y la salida sin comillas sobre el mismo array JSON.
 

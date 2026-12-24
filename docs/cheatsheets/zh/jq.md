@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/jq-cheatsheet.pdf'
 
 # jq 速查表
 
-> [LabEx 实验 · JSON API](https://labex.io/tutorials/shell-add-a-ticket-summary-endpoint-726424)
+> [Shell 学习路径](https://labex.io/zh/learn/shell)
 >
 > 复制可运行的 jq 命令，用同一组 JSON 数据对比 select、map、sort_by、reduce 以及原始字符串输出。
 

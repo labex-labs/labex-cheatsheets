@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/powershell-cheatsheet.pdf'
 
 # Шпаргалка по командам PowerShell
 
-> [Практика LabEx · PowerShell](https://labex.io/tutorials/getting-started-with-powershell-728710)
+> [Учебный план «Shell»](https://labex.io/ru/learn/shell)
 >
 > Команды PowerShell 7 для поиска командлетов и файлов, фильтрации объектов, сортировки процессов и преобразования JSON и CSV.
 

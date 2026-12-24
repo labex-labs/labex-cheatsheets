@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/markdown-cheatsheet.pdf'
 
 # Markdown Cheat Sheet
 
-> [LabEx lab · Git README](https://labex.io/tutorials/git-git-diff-deep-dive-387489)
+> [Git learning path](https://labex.io/learn/git)
 >
 > Copy Markdown syntax for headings, lists, links, images and code blocks. Build a README with GitHub tables, task lists and escaped pipes.
 

@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/openssl-cheatsheet.pdf'
 
 # OpenSSL Spickzettel
 
-> [LabEx-Übung · TLS](https://labex.io/tutorials/inspect-ssl-certificates-663389)
+> [Lernpfad für Cybersicherheit](https://labex.io/de/learn/cybersecurity)
 >
 > Lokale TLS-Zertifikate mit OpenSSL auf Ablauf, SAN, Hostnamen und Vertrauenskette prüfen, CSR verifizieren und PEM und DER konvertieren.
 

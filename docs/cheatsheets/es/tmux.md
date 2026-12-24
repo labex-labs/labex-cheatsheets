@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/tmux-cheatsheet.pdf'
 
 # Guía rápida de tmux
 
-> [Practica tmux en LabEx](https://labex.io/tutorials/linux-tmux-command-with-practical-examples-422960)
+> [Ruta de aprendizaje de Linux](https://labex.io/es/learn/linux)
 >
 > Deja procesos en ejecución al desconectarte de SSH.
 

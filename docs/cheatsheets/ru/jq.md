@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/jq-cheatsheet.pdf'
 
 # Шпаргалка по jq
 
-> [Практика LabEx · JSON API](https://labex.io/tutorials/shell-add-a-ticket-summary-endpoint-726424)
+> [Учебный план «Shell»](https://labex.io/ru/learn/shell)
 >
 > Команды jq для JSON. Сравните select, map, sort_by, reduce и вывод без кавычек на одном массиве.
 

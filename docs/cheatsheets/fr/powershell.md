@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/powershell-cheatsheet.pdf'
 
 # Aide-mémoire des commandes PowerShell
 
-> [TP LabEx · PowerShell](https://labex.io/tutorials/getting-started-with-powershell-728710)
+> [Parcours Shell](https://labex.io/fr/learn/shell)
 >
 > Découvrez les cmdlets PowerShell 7 pour filtrer les objets, trier les processus, rechercher des fichiers et convertir JSON et CSV.
 

@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/tmux-cheatsheet.pdf'
 
 # Guia rápido do tmux
 
-> [Pratique tmux no LabEx](https://labex.io/tutorials/linux-tmux-command-with-practical-examples-422960)
+> [Trilha de aprendizagem de Linux](https://labex.io/pt/learn/linux)
 >
 > Mantenha seus processos em execução ao encerrar a conexão SSH.
 

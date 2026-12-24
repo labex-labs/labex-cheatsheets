@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/markdown-cheatsheet.pdf'
 
 # Markdown Spickzettel
 
-> [LabEx-Übung · Git README](https://labex.io/tutorials/git-git-diff-deep-dive-387489)
+> [Lernpfad für Git](https://labex.io/de/learn/git)
 >
 > Markdown für Überschriften, Listen, Links, Bilder und Code kopieren. GitHub-Tabellen und Aufgaben ins README einfügen.
 

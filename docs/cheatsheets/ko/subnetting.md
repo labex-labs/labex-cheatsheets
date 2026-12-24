@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/subnetting-cheatsheet.pdf'
 
 # 서브넷팅 치트 시트
 
-> [LabEx 실습 · IPv4](https://labex.io/tutorials/linux-perform-ip-subnetting-and-binary-conversion-in-the-linux-terminal-592782)
+> [컴퓨터 네트워크 학습 경로](https://labex.io/ko/learn/networking)
 >
 > /0부터 /32까지 IPv4 마스크를 찾고 CIDR로 네트워크 주소, 브로드캐스트 주소, 사용 가능한 호스트 범위를 계산합니다.
 

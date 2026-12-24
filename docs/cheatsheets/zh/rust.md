@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/rust-cheatsheet.pdf'
 
 # Rust 速查表
 
-> [LabEx 实验 · Rust](https://labex.io/tutorials/rust-ownership-scope-and-moves-726495)
+> [Rust 学习路径](https://labex.io/zh/learn/rust)
 >
 > 速查 Rust 所有权、借用、切片、模式匹配与错误处理语法，运行完整的 Result 示例并用 Cargo 检查。
 

@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/markdown-cheatsheet.pdf'
 
 # Шпаргалка по Markdown
 
-> [Практика LabEx · Git README](https://labex.io/tutorials/git-git-diff-deep-dive-387489)
+> [Учебный план «Git»](https://labex.io/ru/learn/git)
 >
 > Синтаксис Markdown для заголовков, списков, ссылок, изображений и кода. Таблицы и задачи в README на GitHub.
 

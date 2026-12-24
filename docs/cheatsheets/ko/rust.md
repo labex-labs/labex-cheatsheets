@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/rust-cheatsheet.pdf'
 
 # Rust 치트 시트
 
-> [LabEx 실습 · Rust](https://labex.io/tutorials/rust-ownership-scope-and-moves-726495)
+> [Rust 학습 경로](https://labex.io/ko/learn/rust)
 >
 > Rust 소유권, 대여, 슬라이스, 패턴 매칭, 오류 처리 문법과 Cargo로 실행하는 Result 예제를 확인하세요.
 

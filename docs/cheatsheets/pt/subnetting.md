@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/subnetting-cheatsheet.pdf'
 
 # Guia rápido de sub-redes
 
-> [Laboratório LabEx · IPv4](https://labex.io/tutorials/linux-perform-ip-subnetting-and-binary-conversion-in-the-linux-terminal-592782)
+> [Trilha de aprendizagem de Redes de computadores](https://labex.io/pt/learn/networking)
 >
 > Consulte as máscaras IPv4 de /0 a /32 e calcule a rede, o broadcast e a faixa de hosts com CIDR.
 

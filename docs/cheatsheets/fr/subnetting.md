@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/subnetting-cheatsheet.pdf'
 
 # Aide-mémoire des sous-réseaux IPv4
 
-> [TP LabEx · IPv4](https://labex.io/tutorials/linux-perform-ip-subnetting-and-binary-conversion-in-the-linux-terminal-592782)
+> [Parcours Réseaux informatiques](https://labex.io/fr/learn/networking)
 >
 > Retrouvez chaque masque IPv4 de /0 à /32 et calculez le réseau, la diffusion et la plage d’hôtes avec CIDR.
 

@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/powershell-cheatsheet.pdf'
 
 # Guia rápido de comandos do PowerShell
 
-> [Laboratório LabEx · PowerShell](https://labex.io/tutorials/getting-started-with-powershell-728710)
+> [Trilha de aprendizagem de Shell](https://labex.io/pt/learn/shell)
 >
 > Use comandos do PowerShell 7 para localizar cmdlets, filtrar objetos, ordenar processos, buscar arquivos e converter JSON e CSV.
 

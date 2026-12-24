@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/openssl-cheatsheet.pdf'
 
 # OpenSSL 치트 시트
 
-> [LabEx 실습 · TLS](https://labex.io/tutorials/inspect-ssl-certificates-663389)
+> [사이버 보안 학습 경로](https://labex.io/ko/learn/cybersecurity)
 >
 > OpenSSL로 로컬 TLS 인증서의 만료일, SAN, 호스트 이름, 신뢰 체인과 CSR을 확인하고 PEM과 DER을 변환하세요.
 

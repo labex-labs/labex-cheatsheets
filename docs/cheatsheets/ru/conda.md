@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/conda-cheatsheet.pdf'
 
 # Шпаргалка по Conda
 
-> [Практика LabEx · Conda](https://labex.io/tutorials/python-python-virtual-environments-633669)
+> [Учебный план «Python»](https://labex.io/ru/learn/python)
 >
 > Создавайте окружения Conda, выбирайте версию Python, устанавливайте пакеты, экспортируйте environment.yml и восстанавливайте ревизии.
 

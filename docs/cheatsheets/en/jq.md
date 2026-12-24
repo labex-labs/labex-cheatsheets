@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/jq-cheatsheet.pdf'
 
 # jq Cheat Sheet
 
-> [LabEx lab · JSON API](https://labex.io/tutorials/shell-add-a-ticket-summary-endpoint-726424)
+> [Shell learning path](https://labex.io/learn/shell)
 >
 > Copy jq commands for JSON files. Compare select, map, sort_by, reduce and raw output with results from one sample array.
 

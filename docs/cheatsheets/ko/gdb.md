@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/gdb-cheatsheet.pdf'
 
 # GDB 치트 시트
 
-> [LabEx 실습 · C + GDB](https://labex.io/tutorials/c-create-your-first-c-program-in-labex-438241)
+> [C 학습 경로](https://labex.io/ko/learn/c)
 >
 > GDB로 C 프로그램을 디버깅하며 중단점과 감시점을 설정하고 함수 진입, 변수 확인, 호출 스택 조회를 익힙니다.
 

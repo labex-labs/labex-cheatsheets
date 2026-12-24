@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/jq-cheatsheet.pdf'
 
 # Aide-mémoire jq
 
-> [TP LabEx · JSON API](https://labex.io/tutorials/shell-add-a-ticket-summary-endpoint-726424)
+> [Parcours Shell](https://labex.io/fr/learn/shell)
 >
 > Copiez des commandes jq et comparez select, map, sort_by, reduce et la sortie brute sur un même tableau JSON.
 

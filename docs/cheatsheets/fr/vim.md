@@ -7,7 +7,7 @@ description: 'Ouvrez un fichier avec vim dans le terminal. Dans Vim, appuyez sur
 
 # Aide-mémoire des commandes Vim
 
-> [Pratiquer les commandes Vim dans le terminal](https://labex.io/tutorials/linux-how-to-change-vim-input-modes-437742)
+> [Parcours Linux](https://labex.io/fr/learn/linux)
 >
 > Utilisez cet aide-mémoire des commandes Vim comme référence pratique pour éditer des fichiers en ligne de commande. Il couvre les modes Vim, mouvements du curseur, insertion et remplacement, sélections visuelles, copier-coller, recherche et remplacement, buffers, fenêtres, onglets, macros, marques, registres et configuration de base.
 

@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/gdb-cheatsheet.pdf'
 
 # GDB Cheat Sheet
 
-> [LabEx lab · C + GDB](https://labex.io/tutorials/c-create-your-first-c-program-in-labex-438241)
+> [C learning path](https://labex.io/learn/c)
 >
 > Debug a small C program with GDB commands. Set breakpoints and watchpoints, step into functions, inspect variables and read a backtrace.
 

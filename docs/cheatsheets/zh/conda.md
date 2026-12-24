@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/conda-cheatsheet.pdf'
 
 # Conda 速查表
 
-> [LabEx 实验 · Conda](https://labex.io/tutorials/python-python-virtual-environments-633669)
+> [Python 学习路径](https://labex.io/zh/learn/python)
 >
 > 创建和激活 Conda 环境，指定 Python 版本、安装包、导出 environment.yml 并恢复历史版本。
 

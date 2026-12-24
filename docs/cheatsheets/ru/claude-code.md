@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/claude-code-cheatsheet.pdf'
 
 # Шпаргалка по Claude Code
 
-> [Практика LabEx · Claude Code](https://labex.io/tutorials/online-claude-code-playground-656100)
+> [Учебный план «DevOps»](https://labex.io/ru/learn/devops)
 >
 > Команды Claude Code для планирования, разрешений, CLAUDE.md, восстановления сеансов, контекста и вывода JSON.
 

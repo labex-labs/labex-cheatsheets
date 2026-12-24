@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/powershell-cheatsheet.pdf'
 
 # PowerShell コマンドチートシート
 
-> [LabEx 演習 · PowerShell](https://labex.io/tutorials/getting-started-with-powershell-728710)
+> [Shell の学習パス](https://labex.io/ja/learn/shell)
 >
 > PowerShell 7 のコマンドでコマンドレットの検索、オブジェクトの抽出、プロセスの並べ替え、ファイル検索、JSON と CSV の変換を行います。
 

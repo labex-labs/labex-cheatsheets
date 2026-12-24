@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/conda-cheatsheet.pdf'
 
 # Conda Cheat Sheet
 
-> [LabEx lab · Conda](https://labex.io/tutorials/python-python-virtual-environments-633669)
+> [Python learning path](https://labex.io/learn/python)
 >
 > Create and activate Conda environments, pin Python versions, install packages, export environment.yml and restore a previous revision.
 

@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/powershell-cheatsheet.pdf'
 
 # PowerShell 명령어 치트 시트
 
-> [LabEx 실습 · PowerShell](https://labex.io/tutorials/getting-started-with-powershell-728710)
+> [Shell 학습 경로](https://labex.io/ko/learn/shell)
 >
 > PowerShell 7 명령으로 cmdlet 찾기, 개체 필터링, 프로세스 정렬, 파일 검색, JSON과 CSV 변환을 수행하세요.
 

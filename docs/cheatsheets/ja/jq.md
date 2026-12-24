@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/jq-cheatsheet.pdf'
 
 # jq チートシート
 
-> [LabEx 演習 · JSON API](https://labex.io/tutorials/shell-add-a-ticket-summary-endpoint-726424)
+> [Shell の学習パス](https://labex.io/ja/learn/shell)
 >
 > 同じ JSON 配列で jq の select、map、sort_by、reduce と文字列の生出力を比較します。
 

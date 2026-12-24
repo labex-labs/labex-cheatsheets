@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/claude-code-cheatsheet.pdf'
 
 # Claude Code Spickzettel
 
-> [LabEx-Übung · Claude Code](https://labex.io/tutorials/online-claude-code-playground-656100)
+> [Lernpfad für DevOps](https://labex.io/de/learn/devops)
 >
 > Claude Code für Planung, Berechtigungen, CLAUDE.md, Sitzungen, Kontext und JSON-Ausgabe bedienen.
 

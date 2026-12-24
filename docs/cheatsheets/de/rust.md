@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/rust-cheatsheet.pdf'
 
 # Rust Spickzettel
 
-> [LabEx-Übung · Rust](https://labex.io/tutorials/rust-ownership-scope-and-moves-726495)
+> [Lernpfad für Rust](https://labex.io/de/learn/rust)
 >
 > Rust-Syntax für Ownership, Ausleihen, Slices, Muster und Fehler nachschlagen. Ein Result-Beispiel mit Cargo testen.
 

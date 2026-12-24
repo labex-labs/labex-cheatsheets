@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/neovim-cheatsheet.pdf'
 
 # Шпаргалка по Neovim
 
-> [Практика LabEx · Vim](https://labex.io/tutorials/intro-to-vim-636003)
+> [Учебный план «Linux»](https://labex.io/ru/learn/linux)
 >
 > Переход с Vim на Neovim 0.11+. Найдите init.lua, перенесите настройки на Lua и используйте LSP и диагностику без плагинов.
 

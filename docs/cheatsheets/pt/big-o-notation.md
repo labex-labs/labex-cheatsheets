@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/big-o-notation-cheatsheet.pdf'
 
 # Guia rápido de notação Big O
 
-> [Desafio LabEx · Busca binária](https://labex.io/labs/python-binary-search-algorithm-185218)
+> [Trilha de aprendizagem de Python](https://labex.io/pt/learn/python)
 >
 > Compare tempo e espaço de laços, vetores, tabelas hash, busca e ordenação. Veja o pior caso e o efeito de dobrar n.
 

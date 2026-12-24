@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/gdb-cheatsheet.pdf'
 
 # Guia rápido de GDB
 
-> [Laboratório LabEx · C + GDB](https://labex.io/tutorials/c-create-your-first-c-program-in-labex-438241)
+> [Trilha de aprendizagem de C](https://labex.io/pt/learn/c)
 >
 > Depure um programa C com GDB. Defina pontos de parada e observação, entre em funções e examine variáveis e a pilha.
 

@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/big-o-notation-cheatsheet.pdf'
 
 # 大 O 表示法速查表
 
-> [LabEx 挑战 · 二分查找](https://labex.io/labs/python-binary-search-algorithm-185218)
+> [Python 学习路径](https://labex.io/zh/learn/python)
 >
 > 比较循环、数组、哈希表、查找和排序的时间与空间复杂度，查看最坏情况及输入翻倍后的增长趋势。
 

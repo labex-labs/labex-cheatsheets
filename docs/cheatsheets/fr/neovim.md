@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/neovim-cheatsheet.pdf'
 
 # Aide-mémoire Neovim
 
-> [TP LabEx · Vim](https://labex.io/tutorials/intro-to-vim-636003)
+> [Parcours Linux](https://labex.io/fr/learn/linux)
 >
 > Passez de Vim à Neovim 0.11+. Trouvez init.lua, adaptez vos options en Lua et utilisez LSP et les diagnostics sans extension.
 

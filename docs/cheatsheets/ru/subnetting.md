@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/subnetting-cheatsheet.pdf'
 
 # Шпаргалка по подсетям IPv4
 
-> [Практика LabEx · IPv4](https://labex.io/tutorials/linux-perform-ip-subnetting-and-binary-conversion-in-the-linux-terminal-592782)
+> [Учебный план «Компьютерные сети»](https://labex.io/ru/learn/networking)
 >
 > Таблица масок IPv4 от /0 до /32 и расчёт адреса сети, широковещательного адреса и диапазона узлов по CIDR.
 

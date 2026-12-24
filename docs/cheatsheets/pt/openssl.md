@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/openssl-cheatsheet.pdf'
 
 # Guia rápido de OpenSSL
 
-> [Laboratório LabEx · TLS](https://labex.io/tutorials/inspect-ssl-certificates-663389)
+> [Trilha de aprendizagem de Cibersegurança](https://labex.io/pt/learn/cybersecurity)
 >
 > Inspecione certificados TLS locais com OpenSSL. Confira validade, SAN, nomes, cadeia de confiança e CSR. Converta PEM e DER.
 

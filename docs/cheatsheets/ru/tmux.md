@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/tmux-cheatsheet.pdf'
 
 # Шпаргалка по tmux
 
-> [Практика tmux на LabEx](https://labex.io/tutorials/linux-tmux-command-with-practical-examples-422960)
+> [Учебный план «Linux»](https://labex.io/ru/learn/linux)
 >
 > Оставьте процессы работать после отключения от SSH.
 

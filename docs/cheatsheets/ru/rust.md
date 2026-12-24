@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/rust-cheatsheet.pdf'
 
 # Шпаргалка по Rust
 
-> [Практика LabEx · Rust](https://labex.io/tutorials/rust-ownership-scope-and-moves-726495)
+> [Учебный план «Rust»](https://labex.io/ru/learn/rust)
 >
 > Синтаксис Rust для владения, заимствования, срезов, сопоставления и ошибок. Запустите пример Result через Cargo.
 

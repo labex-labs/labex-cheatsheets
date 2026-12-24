@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/conda-cheatsheet.pdf'
 
 # Conda 치트 시트
 
-> [LabEx 실습 · Conda](https://labex.io/tutorials/python-python-virtual-environments-633669)
+> [Python 학습 경로](https://labex.io/ko/learn/python)
 >
 > Conda 환경 생성과 활성화, Python 버전 지정, 패키지 설치, environment.yml 내보내기와 이전 버전 복원을 확인하세요.
 

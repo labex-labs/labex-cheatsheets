@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/jq-cheatsheet.pdf'
 
 # jq 치트 시트
 
-> [LabEx 실습 · JSON API](https://labex.io/tutorials/shell-add-a-ticket-summary-endpoint-726424)
+> [Shell 학습 경로](https://labex.io/ko/learn/shell)
 >
 > 하나의 JSON 배열로 jq의 select, map, sort_by, reduce와 원시 문자열 출력을 비교하고 명령을 복사하세요.
 

@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/neovim-cheatsheet.pdf'
 
 # Neovim Cheat Sheet
 
-> [LabEx lab · Vim](https://labex.io/tutorials/intro-to-vim-636003)
+> [Linux learning path](https://labex.io/learn/linux)
 >
 > Coming from Vim? Find init.lua, translate settings into Lua, configure built-in LSP and navigate diagnostics in Neovim 0.11+ without plugins.
 

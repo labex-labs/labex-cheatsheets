@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/subnetting-cheatsheet.pdf'
 
 # 子网划分速查表
 
-> [LabEx 实验 · IPv4](https://labex.io/tutorials/linux-perform-ip-subnetting-and-binary-conversion-in-the-linux-terminal-592782)
+> [计算机网络 学习路径](https://labex.io/zh/learn/networking)
 >
 > 查询 /0 到 /32 的 IPv4 子网掩码，根据 CIDR 前缀计算子网地址、广播地址和可用主机范围。
 

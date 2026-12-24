@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/rust-cheatsheet.pdf'
 
 # Rust チートシート
 
-> [LabEx 演習 · Rust](https://labex.io/tutorials/rust-ownership-scope-and-moves-726495)
+> [Rust の学習パス](https://labex.io/ja/learn/rust)
 >
 > Rust の所有権、借用、スライス、パターンマッチ、エラー処理を確認し、Result の例を Cargo で実行します。
 

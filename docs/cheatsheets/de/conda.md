@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/conda-cheatsheet.pdf'
 
 # Conda Spickzettel
 
-> [LabEx-Übung · Conda](https://labex.io/tutorials/python-python-virtual-environments-633669)
+> [Lernpfad für Python](https://labex.io/de/learn/python)
 >
 > Conda-Umgebungen anlegen, Python-Version wählen, Pakete installieren, environment.yml exportieren und Revisionen wiederherstellen.
 

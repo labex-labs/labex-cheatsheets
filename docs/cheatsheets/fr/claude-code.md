@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/claude-code-cheatsheet.pdf'
 
 # Aide-mémoire Claude Code
 
-> [TP LabEx · Claude Code](https://labex.io/tutorials/online-claude-code-playground-656100)
+> [Parcours DevOps](https://labex.io/fr/learn/devops)
 >
 > Retrouvez les options de Claude Code pour les plans, les permissions, CLAUDE.md, les sessions, le contexte et la sortie JSON.
 

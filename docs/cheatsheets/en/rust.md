@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/rust-cheatsheet.pdf'
 
 # Rust Cheat Sheet
 
-> [LabEx lab · Rust](https://labex.io/tutorials/rust-ownership-scope-and-moves-726495)
+> [Rust learning path](https://labex.io/learn/rust)
 >
 > Look up Rust syntax for ownership, borrowing, slices, pattern matching and error handling. Try a complete Result example and run Cargo checks.
 

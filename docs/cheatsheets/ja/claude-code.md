@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/claude-code-cheatsheet.pdf'
 
 # Claude Code チートシート
 
-> [LabEx 演習 · Claude Code](https://labex.io/tutorials/online-claude-code-playground-656100)
+> [DevOps の学習パス](https://labex.io/ja/learn/devops)
 >
 > Claude Code の CLI とスラッシュコマンドで計画、権限、CLAUDE.md、セッション再開、コンテキスト、JSON 出力を確認します。
 

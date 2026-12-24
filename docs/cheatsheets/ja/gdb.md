@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/gdb-cheatsheet.pdf'
 
 # GDB チートシート
 
-> [LabEx 演習 · C + GDB](https://labex.io/tutorials/c-create-your-first-c-program-in-labex-438241)
+> [C 言語 の学習パス](https://labex.io/ja/learn/c)
 >
 > GDB で C プログラムをデバッグ。ブレークポイントとウォッチポイントを設定し、関数、変数、スタックを調べます。
 

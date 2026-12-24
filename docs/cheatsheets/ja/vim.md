@@ -7,7 +7,7 @@ description: '端末から vim でファイルを開きます。ショートカ�
 
 # Vim コマンドチートシート
 
-> [ターミナルで Vim コマンドを練習](https://labex.io/tutorials/linux-how-to-change-vim-input-modes-437742)
+> [Linux の学習パス](https://labex.io/ja/learn/linux)
 >
 > この Vim コマンドチートシートを、コマンドラインからファイルを編集するための実用リファレンスとして使用してください。Vim モード、カーソル移動、挿入と置換、ビジュアル選択、コピーと貼り付け、検索と置換、バッファ、ウィンドウ、タブ、マクロ、マーク、レジスタ、基本設定を扱います。
 

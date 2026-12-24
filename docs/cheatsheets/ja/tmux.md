@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/tmux-cheatsheet.pdf'
 
 # tmux チートシート
 
-> [LabEx で tmux を練習](https://labex.io/tutorials/linux-tmux-command-with-practical-examples-422960)
+> [Linux の学習パス](https://labex.io/ja/learn/linux)
 >
 > SSH 接続を切ってもリモートの処理を続けられます。
 

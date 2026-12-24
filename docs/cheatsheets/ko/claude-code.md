@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/claude-code-cheatsheet.pdf'
 
 # Claude Code 치트 시트
 
-> [LabEx 실습 · Claude Code](https://labex.io/tutorials/online-claude-code-playground-656100)
+> [DevOps 학습 경로](https://labex.io/ko/learn/devops)
 >
 > Claude Code의 계획, 권한, CLAUDE.md, 세션 복원, 컨텍스트 관리, JSON 출력 명령을 확인하세요.
 

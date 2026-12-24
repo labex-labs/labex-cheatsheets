@@ -7,7 +7,7 @@ description: '터미널에서 vim으로 파일을 여세요. 편집기에서 아
 
 # Vim 명령어 치트 시트
 
-> [터미널에서 Vim 명령어 연습하기](https://labex.io/tutorials/linux-how-to-change-vim-input-modes-437742)
+> [Linux 학습 경로](https://labex.io/ko/learn/linux)
 >
 > 이 Vim 명령어 치트 시트를 명령줄에서 파일을 편집하기 위한 실용적인 참고 자료로 활용하세요. Vim 모드, 커서 이동, 입력 및 치환 명령, 비주얼 선택, 복사와 붙여넣기, 검색과 치환, 버퍼, 창, 탭, 매크로, 마크, 레지스터 및 기본 설정을 다룹니다.
 

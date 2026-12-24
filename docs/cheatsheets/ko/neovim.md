@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/neovim-cheatsheet.pdf'
 
 # Neovim 치트 시트
 
-> [LabEx 실습 · Vim](https://labex.io/tutorials/intro-to-vim-636003)
+> [Linux 학습 경로](https://labex.io/ko/learn/linux)
 >
 > Vim에서 Neovim 0.11 이상으로 전환할 때 init.lua를 찾고 Lua 설정과 내장 LSP, 진단을 플러그인 없이 사용하세요.
 

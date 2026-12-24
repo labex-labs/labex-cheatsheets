@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/conda-cheatsheet.pdf'
 
 # Aide-mémoire Conda
 
-> [TP LabEx · Conda](https://labex.io/tutorials/python-python-virtual-environments-633669)
+> [Parcours Python](https://labex.io/fr/learn/python)
 >
 > Créez et activez un environnement Conda, fixez Python, installez des paquets, exportez environment.yml et restaurez une révision.
 

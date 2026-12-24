@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/subnetting-cheatsheet.pdf'
 
 # サブネット分割チートシート
 
-> [LabEx 演習 · IPv4](https://labex.io/tutorials/linux-perform-ip-subnetting-and-binary-conversion-in-the-linux-terminal-592782)
+> [ネットワーク の学習パス](https://labex.io/ja/learn/networking)
 >
 > /0 から /32 の IPv4 マスクを一覧し、CIDR からネットワーク、ブロードキャスト、利用可能なホスト範囲を計算します。
 

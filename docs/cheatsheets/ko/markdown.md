@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/markdown-cheatsheet.pdf'
 
 # Markdown 치트 시트
 
-> [LabEx 실습 · Git README](https://labex.io/tutorials/git-git-diff-deep-dive-387489)
+> [Git 학습 경로](https://labex.io/ko/learn/git)
 >
 > Markdown 제목, 목록, 링크, 이미지, 코드 문법을 복사하고 GitHub README에 표와 작업 목록을 추가하세요.
 

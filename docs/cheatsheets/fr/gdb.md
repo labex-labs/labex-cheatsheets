@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/gdb-cheatsheet.pdf'
 
 # Aide-mémoire GDB
 
-> [TP LabEx · C + GDB](https://labex.io/tutorials/c-create-your-first-c-program-in-labex-438241)
+> [Parcours C](https://labex.io/fr/learn/c)
 >
 > Déboguez un programme C avec GDB. Posez des points d’arrêt et de surveillance, inspectez les variables et la pile.
 

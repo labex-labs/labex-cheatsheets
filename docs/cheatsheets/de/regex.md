@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/regex-cheatsheet.pdf'
 
 # Regex Spickzettel
 
-> [LabEx-Übung · Python Regex](https://labex.io/tutorials/python-python-regular-expressions-633664)
+> [Lernpfad für Python](https://labex.io/de/learn/python)
 >
 > Muster mit Treffern vergleichen und Zeichenklassen, Anker, Quantoren und Gruppen in JavaScript, Python und Java nachschlagen.
 

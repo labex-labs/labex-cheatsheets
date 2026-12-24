@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/openssl-cheatsheet.pdf'
 
 # OpenSSL Cheat Sheet
 
-> [LabEx lab · TLS](https://labex.io/tutorials/inspect-ssl-certificates-663389)
+> [Cybersecurity learning path](https://labex.io/learn/cybersecurity)
 >
 > Inspect local TLS certificates with OpenSSL. Check expiry, SANs, hostnames and trust chains, verify a CSR and convert X.509 files between PEM and DER.
 

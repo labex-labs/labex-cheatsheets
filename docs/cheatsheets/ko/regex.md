@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/regex-cheatsheet.pdf'
 
 # 정규 표현식 치트 시트
 
-> [LabEx 실습 · Python Regex](https://labex.io/tutorials/python-python-regular-expressions-633664)
+> [Python 학습 경로](https://labex.io/ko/learn/python)
 >
 > 패턴과 일치 결과를 비교하고 JavaScript, Python, Java의 문자 클래스, 앵커, 수량자, 그룹을 확인하세요.
 

@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/markdown-cheatsheet.pdf'
 
 # Markdown 速查表
 
-> [LabEx 实验 · Git README](https://labex.io/tutorials/git-git-diff-deep-dive-387489)
+> [Git 学习路径](https://labex.io/zh/learn/git)
 >
 > 速查 Markdown 标题、列表、链接、图片和代码块语法。在 GitHub README 中使用表格、任务列表和竖线转义。
 

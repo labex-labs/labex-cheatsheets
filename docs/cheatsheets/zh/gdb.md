@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/gdb-cheatsheet.pdf'
 
 # GDB 速查表
 
-> [LabEx 实验 · C + GDB](https://labex.io/tutorials/c-create-your-first-c-program-in-labex-438241)
+> [C 语言 学习路径](https://labex.io/zh/learn/c)
 >
 > 用 GDB 调试一个 C 小程序，设置断点和观察点，单步进入函数、查看变量并阅读调用栈。
 

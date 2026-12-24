@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/big-o-notation-cheatsheet.pdf'
 
 # Шпаргалка по нотации «О большое»
 
-> [Задача LabEx · Двоичный поиск](https://labex.io/labs/python-binary-search-algorithm-185218)
+> [Учебный план «Python»](https://labex.io/ru/learn/python)
 >
 > Сравните время и память для циклов, массивов, хеш-таблиц, поиска и сортировки. Оцените худший случай и рост при удвоении n.
 

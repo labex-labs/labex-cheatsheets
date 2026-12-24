@@ -7,7 +7,7 @@ description: 'Abre un archivo con vim desde la terminal. Dentro de Vim, pulsa Es
 
 # Hoja de trucos de comandos Vim
 
-> [Practica comandos Vim en la terminal](https://labex.io/tutorials/linux-how-to-change-vim-input-modes-437742)
+> [Ruta de aprendizaje de Linux](https://labex.io/es/learn/linux)
 >
 > Use esta hoja de trucos de comandos Vim como referencia práctica para editar archivos desde la línea de comandos. Cubre modos de Vim, movimiento del cursor, comandos de inserción y reemplazo, selección visual, copiar y pegar, búsqueda y reemplazo, buffers, ventanas, pestañas, macros, marcas, registros y configuración básica.
 

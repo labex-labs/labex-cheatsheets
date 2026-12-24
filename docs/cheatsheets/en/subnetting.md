@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/subnetting-cheatsheet.pdf'
 
 # Subnetting Cheat Sheet
 
-> [LabEx lab · IPv4](https://labex.io/tutorials/linux-perform-ip-subnetting-and-binary-conversion-in-the-linux-terminal-592782)
+> [Networking learning path](https://labex.io/learn/networking)
 >
 > Look up every IPv4 subnet mask from /0 to /32. Calculate the subnet, broadcast address and usable host range from a CIDR prefix.
 

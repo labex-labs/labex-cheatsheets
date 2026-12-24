@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/claude-code-cheatsheet.pdf'
 
 # Claude Code Cheat Sheet
 
-> [LabEx lab · Claude Code](https://labex.io/tutorials/online-claude-code-playground-656100)
+> [DevOps learning path](https://labex.io/learn/devops)
 >
 > Find Claude Code CLI flags and slash commands for planning, permissions, CLAUDE.md, session recovery, context management and JSON output.
 

@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/gdb-cheatsheet.pdf'
 
 # GDB Spickzettel
 
-> [LabEx-Übung · C + GDB](https://labex.io/tutorials/c-create-your-first-c-program-in-labex-438241)
+> [Lernpfad für C](https://labex.io/de/learn/c)
 >
 > Ein C-Programm in GDB debuggen, Haltepunkte setzen, Funktionen schrittweise ausführen und Variablen im Stack prüfen.
 

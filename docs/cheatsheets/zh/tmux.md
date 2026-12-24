@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/tmux-cheatsheet.pdf'
 
 # tmux 速查表
 
-> [在 LabEx 练习 tmux](https://labex.io/tutorials/linux-tmux-command-with-practical-examples-422960)
+> [Linux 学习路径](https://labex.io/zh/learn/linux)
 >
 > 断开 SSH 连接后，让远程终端里的任务继续运行。
 

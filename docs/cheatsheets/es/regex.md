@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/regex-cheatsheet.pdf'
 
 # Guía rápida de expresiones regulares
 
-> [Laboratorio LabEx · Python Regex](https://labex.io/tutorials/python-python-regular-expressions-633664)
+> [Ruta de aprendizaje de Python](https://labex.io/es/learn/python)
 >
 > Compara patrones y coincidencias. Consulta clases, anclas, cuantificadores y grupos en JavaScript, Python y Java.
 

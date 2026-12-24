@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/tmux-cheatsheet.pdf'
 
 # Aide-mémoire tmux
 
-> [Pratiquer tmux sur LabEx](https://labex.io/tutorials/linux-tmux-command-with-practical-examples-422960)
+> [Parcours Linux](https://labex.io/fr/learn/linux)
 >
 > Laissez vos processus tourner après une déconnexion SSH.
 

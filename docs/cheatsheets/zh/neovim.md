@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/neovim-cheatsheet.pdf'
 
 # Neovim 速查表
 
-> [LabEx 实验 · Vim](https://labex.io/tutorials/intro-to-vim-636003)
+> [Linux 学习路径](https://labex.io/zh/learn/linux)
 >
 > 从 Vim 转到 Neovim 0.11+，定位 init.lua，把设置改写成 Lua，无需插件即可配置内置 LSP 并查看诊断。
 

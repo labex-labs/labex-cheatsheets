@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/conda-cheatsheet.pdf'
 
 # Conda チートシート
 
-> [LabEx 演習 · Conda](https://labex.io/tutorials/python-python-virtual-environments-633669)
+> [Python の学習パス](https://labex.io/ja/learn/python)
 >
 > Conda 環境の作成と切り替え、Python バージョンの指定、パッケージ導入、environment.yml の出力と復元を確認します。
 

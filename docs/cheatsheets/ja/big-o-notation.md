@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/big-o-notation-cheatsheet.pdf'
 
 # オーダー記法チートシート
 
-> [LabEx チャレンジ · 二分探索](https://labex.io/labs/python-binary-search-algorithm-185218)
+> [Python の学習パス](https://labex.io/ja/learn/python)
 >
 > ループ、配列、ハッシュ表、探索、ソートの時間・空間計算量を比較し、最悪時や入力倍増時の変化を調べます。
 

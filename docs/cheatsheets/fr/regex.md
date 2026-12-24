@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/regex-cheatsheet.pdf'
 
 # Aide-mémoire des expressions régulières
 
-> [TP LabEx · Python Regex](https://labex.io/tutorials/python-python-regular-expressions-633664)
+> [Parcours Python](https://labex.io/fr/learn/python)
 >
 > Comparez motifs et résultats. Retrouvez classes, ancres, quantificateurs et groupes en JavaScript, Python et Java.
 

@@ -7,7 +7,7 @@ description: 'Abra um arquivo com vim no terminal. No Vim, pressione Esc para vo
 
 # Folha de consulta de comandos Vim
 
-> [Pratique comandos Vim no terminal](https://labex.io/tutorials/linux-how-to-change-vim-input-modes-437742)
+> [Trilha de aprendizagem de Linux](https://labex.io/pt/learn/linux)
 >
 > Use esta folha de consulta de comandos Vim como referência prática para editar arquivos pela linha de comando. Ela cobre modos do Vim, movimento do cursor, comandos de inserção e substituição, seleções visuais, copiar e colar, busca e substituição, buffers, janelas, abas, macros, marcas, registradores e configuração básica.
 

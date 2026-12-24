@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/powershell-cheatsheet.pdf'
 
 # PowerShell 命令速查表
 
-> [LabEx 实验 · PowerShell](https://labex.io/tutorials/getting-started-with-powershell-728710)
+> [Shell 学习路径](https://labex.io/zh/learn/shell)
 >
 > 速查 PowerShell 7 命令，查找 cmdlet、用 Where-Object 筛选对象、排序进程、搜索文件并转换 JSON 与 CSV。
 

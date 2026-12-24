@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/openssl-cheatsheet.pdf'
 
 # OpenSSL 速查表
 
-> [LabEx 实验 · TLS](https://labex.io/tutorials/inspect-ssl-certificates-663389)
+> [网络安全 学习路径](https://labex.io/zh/learn/cybersecurity)
 >
 > 使用 OpenSSL 检查本地 TLS 证书的有效期、SAN、主机名与信任链，验证 CSR 并转换 PEM 和 DER 格式。
 

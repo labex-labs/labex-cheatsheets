@@ -7,7 +7,7 @@ description: 'Öffne eine Datei mit vim im Terminal. Drücke in Vim zuerst Esc, 
 
 # Vim Befehle Spickzettel
 
-> [Vim-Befehle im Terminal üben](https://labex.io/tutorials/linux-how-to-change-vim-input-modes-437742)
+> [Lernpfad für Linux](https://labex.io/de/learn/linux)
 >
 > Nutzen Sie diesen Vim Befehle Spickzettel als praktische Referenz zum Bearbeiten von Dateien in der Kommandozeile. Er behandelt Vim-Modi, Cursorbewegung, Einfügen und Ersetzen, visuelle Auswahl, Kopieren und Einfügen, Suchen und Ersetzen, Buffer, Fenster, Tabs, Makros, Marken, Register und Grundkonfiguration.
 

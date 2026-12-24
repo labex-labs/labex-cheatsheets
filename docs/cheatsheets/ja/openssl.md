@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/openssl-cheatsheet.pdf'
 
 # OpenSSL チートシート
 
-> [LabEx 演習 · TLS](https://labex.io/tutorials/inspect-ssl-certificates-663389)
+> [サイバーセキュリティ の学習パス](https://labex.io/ja/learn/cybersecurity)
 >
 > OpenSSL でローカル TLS 証明書の期限、SAN、ホスト名、信頼チェーンと CSR を確認し、PEM と DER を相互変換します。
 

@@ -136,6 +136,24 @@ it('serves every translated page, local reference, quiz and canonical URL', () =
   }
 }, 60000)
 
+it('links each practice button to the relevant learning path in the reader’s language', () => {
+  const paths = {
+    subnetting: 'networking', markdown: 'git', regex: 'python', gdb: 'c',
+    vim: 'linux', neovim: 'linux', tmux: 'linux',
+    conda: 'python', 'big-o-notation': 'python', 'claude-code': 'devops',
+    powershell: 'shell', openssl: 'cybersecurity', rust: 'rust', jq: 'shell',
+  }
+  for (const [topic, path] of Object.entries(paths)) {
+    for (const lang of SUPPORTED_LOCALES) {
+      const file = route(lang, topic)
+      const { document } = parseHTML(readFileSync(`dist/${file}.html`, 'utf8'))
+      const button = document.querySelector('.article-tools a.practice')
+      expect(button?.getAttribute('href'), file).toBe(`https://labex.io/${route(lang, 'learn/' + path)}`)
+      expect(button?.textContent?.trim(), file).toBe(translations(lang).common.practice)
+    }
+  }
+})
+
 it('lists every IPv4 prefix with its contiguous subnet mask and total address count', () => {
   for (const lang of SUPPORTED_LOCALES) {
     const file = route(lang, 'subnetting')

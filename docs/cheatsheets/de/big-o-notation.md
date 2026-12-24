@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/big-o-notation-cheatsheet.pdf'
 
 # Big-O-Notation Spickzettel
 
-> [LabEx-Aufgabe · Binäre Suche](https://labex.io/labs/python-binary-search-algorithm-185218)
+> [Lernpfad für Python](https://labex.io/de/learn/python)
 >
 > Zeit und Platz für Schleifen, Arrays, Hashtabellen, Suche und Sortieren vergleichen. Wachstum bei doppeltem n prüfen.
 

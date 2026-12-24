@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/claude-code-cheatsheet.pdf'
 
 # Guía rápida de Claude Code
 
-> [Laboratorio LabEx · Claude Code](https://labex.io/tutorials/online-claude-code-playground-656100)
+> [Ruta de aprendizaje de DevOps](https://labex.io/es/learn/devops)
 >
 > Consulta opciones de Claude Code y comandos para planes, permisos, CLAUDE.md, sesiones, contexto y salida JSON.
 

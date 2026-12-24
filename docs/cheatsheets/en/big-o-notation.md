@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/big-o-notation-cheatsheet.pdf'
 
 # Big O Notation Cheat Sheet
 
-> [LabEx challenge · Binary search](https://labex.io/labs/python-binary-search-algorithm-185218)
+> [Python learning path](https://labex.io/learn/python)
 >
 > Compare Big O time and space complexity for loops, arrays, hash tables, searching and sorting. Check worst-case bounds and see how work grows as n doubles.
 

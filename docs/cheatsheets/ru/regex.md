@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/regex-cheatsheet.pdf'
 
 # Шпаргалка по регулярным выражениям
 
-> [Практика LabEx · Python Regex](https://labex.io/tutorials/python-python-regular-expressions-633664)
+> [Учебный план «Python»](https://labex.io/ru/learn/python)
 >
 > Сравните шаблоны и совпадения. Классы символов, якоря, квантификаторы и группы в JavaScript, Python и Java.
 

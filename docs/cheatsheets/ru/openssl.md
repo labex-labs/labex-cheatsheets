@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/openssl-cheatsheet.pdf'
 
 # Шпаргалка по OpenSSL
 
-> [Практика LabEx · TLS](https://labex.io/tutorials/inspect-ssl-certificates-663389)
+> [Учебный план «Кибербезопасность»](https://labex.io/ru/learn/cybersecurity)
 >
 > Проверяйте срок действия, SAN, имя узла, цепочку доверия и CSR в OpenSSL. Преобразуйте сертификаты TLS между PEM и DER.
 

@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/regex-cheatsheet.pdf'
 
 # Regex Cheat Sheet
 
-> [LabEx lab · Python Regex](https://labex.io/tutorials/python-python-regular-expressions-633664)
+> [Python learning path](https://labex.io/learn/python)
 >
 > Compare regex patterns with real matches. Look up character classes, anchors, quantifiers and groups, then use the same expression in JavaScript, Python and Java.
 

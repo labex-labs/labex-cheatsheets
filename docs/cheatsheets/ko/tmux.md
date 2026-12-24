@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/tmux-cheatsheet.pdf'
 
 # tmux 치트시트
 
-> [LabEx에서 tmux 실습하기](https://labex.io/tutorials/linux-tmux-command-with-practical-examples-422960)
+> [Linux 학습 경로](https://labex.io/ko/learn/linux)
 >
 > SSH 연결이 끊겨도 원격 작업을 계속 실행할 수 있습니다.
 

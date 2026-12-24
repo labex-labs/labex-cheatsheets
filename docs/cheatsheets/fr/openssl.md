@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/openssl-cheatsheet.pdf'
 
 # Aide-mémoire OpenSSL
 
-> [TP LabEx · TLS](https://labex.io/tutorials/inspect-ssl-certificates-663389)
+> [Parcours Cybersécurité](https://labex.io/fr/learn/cybersecurity)
 >
 > Examinez vos certificats TLS avec OpenSSL. Vérifiez dates, SAN, noms, chaîne de confiance et CSR. Convertissez PEM et DER.
 

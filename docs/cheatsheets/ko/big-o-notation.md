@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/big-o-notation-cheatsheet.pdf'
 
 # 빅오 표기법 치트 시트
 
-> [LabEx 도전 · 이진 탐색](https://labex.io/labs/python-binary-search-algorithm-185218)
+> [Python 학습 경로](https://labex.io/ko/learn/python)
 >
 > 반복문, 배열, 해시 테이블, 검색, 정렬의 시간과 공간 복잡도를 비교하고 최악의 경우와 n이 두 배가 될 때의 변화를 살펴보세요.
 

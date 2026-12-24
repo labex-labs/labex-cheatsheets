@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/powershell-cheatsheet.pdf'
 
 # PowerShell-Befehle Spickzettel
 
-> [LabEx-Übung · PowerShell](https://labex.io/tutorials/getting-started-with-powershell-728710)
+> [Lernpfad für Shell](https://labex.io/de/learn/shell)
 >
 > PowerShell-7-Befehle zum Finden von Cmdlets, Filtern von Objekten, Sortieren von Prozessen und Konvertieren von JSON und CSV.
 

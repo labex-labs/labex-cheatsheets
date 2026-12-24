@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/tmux-cheatsheet.pdf'
 
 # tmux Cheat Sheet
 
-> [tmux auf LabEx üben](https://labex.io/tutorials/linux-tmux-command-with-practical-examples-422960)
+> [Lernpfad für Linux](https://labex.io/de/learn/linux)
 >
 > Lass Prozesse nach dem Trennen der SSH-Verbindung weiterlaufen.
 

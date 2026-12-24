@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/regex-cheatsheet.pdf'
 
 # 正则表达式速查表
 
-> [LabEx 实验 · Python Regex](https://labex.io/tutorials/python-python-regular-expressions-633664)
+> [Python 学习路径](https://labex.io/zh/learn/python)
 >
 > 用实际匹配结果速查正则表达式的字符类、锚点、量词和分组，在 JavaScript、Python 与 Java 中使用同一模式。
 

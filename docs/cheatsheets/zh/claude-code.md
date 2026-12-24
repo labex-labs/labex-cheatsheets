@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/claude-code-cheatsheet.pdf'
 
 # Claude Code 速查表
 
-> [LabEx 实验 · Claude Code](https://labex.io/tutorials/online-claude-code-playground-656100)
+> [DevOps 学习路径](https://labex.io/zh/learn/devops)
 >
 > 速查 Claude Code CLI 参数与斜杠命令，涵盖计划、权限、CLAUDE.md、会话恢复、上下文和 JSON 输出。
 

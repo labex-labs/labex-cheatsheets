@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/conda-cheatsheet.pdf'
 
 # Guía rápida de Conda
 
-> [Laboratorio LabEx · Conda](https://labex.io/tutorials/python-python-virtual-environments-633669)
+> [Ruta de aprendizaje de Python](https://labex.io/es/learn/python)
 >
 > Crea y activa entornos Conda, fija Python, instala paquetes, exporta environment.yml y recupera revisiones.
 

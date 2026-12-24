@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/neovim-cheatsheet.pdf'
 
 # Neovim チートシート
 
-> [LabEx 演習 · Vim](https://labex.io/tutorials/intro-to-vim-636003)
+> [Linux の学習パス](https://labex.io/ja/learn/linux)
 >
 > Vim から Neovim 0.11 以降へ。init.lua の場所、Lua 設定、プラグイン不要の LSP と診断を確認します。
 

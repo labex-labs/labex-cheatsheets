@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/neovim-cheatsheet.pdf'
 
 # Neovim Spickzettel
 
-> [LabEx-Übung · Vim](https://labex.io/tutorials/intro-to-vim-636003)
+> [Lernpfad für Linux](https://labex.io/de/learn/linux)
 >
 > Von Vim zu Neovim 0.11+. init.lua finden, Optionen in Lua setzen und LSP sowie Diagnosen ohne Plugins nutzen.
 

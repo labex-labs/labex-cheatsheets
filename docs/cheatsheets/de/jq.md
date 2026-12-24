@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/jq-cheatsheet.pdf'
 
 # jq Spickzettel
 
-> [LabEx-Übung · JSON API](https://labex.io/tutorials/shell-add-a-ticket-summary-endpoint-726424)
+> [Lernpfad für Shell](https://labex.io/de/learn/shell)
 >
 > jq-Befehle kopieren und select, map, sort_by, reduce sowie Rohausgabe am selben JSON-Array vergleichen.
 

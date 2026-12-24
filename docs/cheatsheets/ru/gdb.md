@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/gdb-cheatsheet.pdf'
 
 # Шпаргалка по GDB
 
-> [Практика LabEx · C + GDB](https://labex.io/tutorials/c-create-your-first-c-program-in-labex-438241)
+> [Учебный план «C»](https://labex.io/ru/learn/c)
 >
 > Отладка программы на C в GDB. Задайте точки останова и наблюдения, войдите в функцию и изучите переменные и стек.
 

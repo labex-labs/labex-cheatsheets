@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/markdown-cheatsheet.pdf'
 
 # Guía rápida de Markdown
 
-> [Laboratorio LabEx · Git README](https://labex.io/tutorials/git-git-diff-deep-dive-387489)
+> [Ruta de aprendizaje de Git](https://labex.io/es/learn/git)
 >
 > Copia la sintaxis Markdown para títulos, listas, enlaces, imágenes y código. Añade tablas y tareas al README de GitHub.
 

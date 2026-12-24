@@ -7,7 +7,7 @@ pdfUrl: '/cheatsheets/pdf/tmux-cheatsheet.pdf'
 
 # tmux Cheat Sheet
 
-> [Practice tmux on LabEx](https://labex.io/tutorials/linux-tmux-command-with-practical-examples-422960)
+> [Linux learning path](https://labex.io/learn/linux)
 >
 > Keep a shell running over SSH and return to it later.
 

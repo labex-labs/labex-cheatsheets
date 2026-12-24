@@ -7,7 +7,7 @@ description: '在终端用 vim 打开文件。进入编辑器后，先按 Esc �
 
 # Vim 命令速查表
 
-> [在终端中练习 Vim 命令](https://labex.io/tutorials/linux-how-to-change-vim-input-modes-437742)
+> [Linux 学习路径](https://labex.io/zh/learn/linux)
 >
 > 将此 Vim 命令速查表作为命令行编辑文件的实用参考。内容涵盖 Vim 模式、光标移动、插入和替换命令、可视选择、复制粘贴、搜索替换、缓冲区、窗口、标签页、宏、标记、寄存器和配置基础。
 
