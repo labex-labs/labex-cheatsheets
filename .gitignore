@@ -6,6 +6,7 @@ coverage/
 .vite/
 .cloudflare/
 .wrangler/
+__pycache__/
 
 # Local configuration
 .env

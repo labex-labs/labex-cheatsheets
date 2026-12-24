@@ -83,8 +83,14 @@ downloads with your changes.
 The renderer reads headings, descriptions and fenced examples from the
 English Markdown. The [Python reference](https://labex.io/pythoncheatsheet/) is maintained in
 [its own repository](https://github.com/labex-labs/python-cheatsheet).
-Its [nine-page PDF](public/pdf/python-cheatsheet.pdf) and
-[print source](scripts/pdf/python.md) stay in this collection.
+Both editions use [one print source](scripts/pdf/python.md). The first page
+of the [nine-page guide](public/pdf/python-cheatsheet.pdf) doubles as a
+standalone reference. To update both downloads with the two repositories
+checked out side by side, run
+
+```sh
+uv run scripts/pdf/render.py python --one-page ../python-cheatsheet/public/labex-python-cheatsheet.pdf
+```
 
 ## Configuration
 

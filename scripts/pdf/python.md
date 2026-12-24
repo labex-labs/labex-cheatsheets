@@ -4,677 +4,916 @@ pdfUrl: /cheatsheets/pdf/python-cheatsheet.pdf
 
 # Python Cheat Sheet
 
-## Basics: Operators & Data Types
+## Quick reference
 
-### Operator Precedence
-
-Operators determine how values are combined. Precedence dictates the order of operations.
+### [Numbers](https://labex.io/pythoncheatsheet/cheatsheet/basics)
 
 ```python
-# ** > % // / * > - +
-
-# 20 (multiplication before addition)
-2 + 3 * 6
-# 30 (parentheses override precedence)
-(2 + 3) * 6
-# 256 (exponentiation)
-2 ** 8
+7 / 2           # 3.5
+7 // 2          # 3
+7 % 2           # 1
+2 ** 8          # 256
+abs(-3)         # 3
+round(3.14, 1)  # 3.1
+int("42")       # 42
+float("1.5")    # 1.5
 ```
 
-### Core Data Types
-
-Python's fundamental data types define the kind of values variables can hold.
+### [Strings](https://labex.io/pythoncheatsheet/cheatsheet/manipulating-strings)
 
 ```python
-# int (integer, whole number)
-age = 25
-# float (floating-point number, decimal)
-price = 19.99
-# str (string, sequence of characters)
-name = "Alice"
-# bool (boolean, True or False)
-is_student = True
-# list (ordered, mutable collection)
-scores = [85, 92, 78]
-# dict (dictionary, key-value pairs)
-person = {'name': 'Bob'}
+s = "Python"
+s[:3]           # 'Pyt'
+s[-2:]          # 'on'
+s.lower()       # 'python'
+"  a ".strip()  # 'a'
+"a,b".split(",")
+"-".join("ab")  # 'a-b'
+f"{3.14:.1f}"   # '3.1'
 ```
 
-## Functions: Definition & Lambda
-
-Functions allow you to encapsulate reusable blocks of code.
+### [Lists](https://labex.io/pythoncheatsheet/cheatsheet/lists-and-tuples)
 
 ```python
-# Define a function to print a greeting
-def say_hello(name):
-    print(f'Hello {name}')
-
-# Call the function with an argument
-say_hello('Carlos')
-
-# Functions can return values
-def sum_two_numbers(a, b):
-    # Returns the sum
-    return a + b
-
-# Lambda functions are small, anonymous functions for simple expressions.
-# Defines a lambda function that takes x, y and returns their sum
-add = lambda x, y: x + y
-add(5, 3) # 8
+a = [3, 1, 2]
+a[-1]        # 2
+a[1:]        # [1, 2]
+a[::-1]      # [2, 1, 3]
+sorted(a)    # [1, 2, 3]
+a.append(4)
+a.pop()      # 4
+len(a)       # 3
 ```
 
-## Lists & Tuples
-
-### Lists (Mutable)
-
-Lists are ordered collections of items that can be changed after creation.
+### [Dictionaries](https://labex.io/pythoncheatsheet/cheatsheet/dictionaries)
 
 ```python
-furniture = ['table', 'chair']
-# 'table' (access item by index)
-furniture[0]
-# slice (get a sub-list)
-furniture[1:3]
-# Add item to end
-furniture.append('bed')
-# Remove specific item
-furniture.remove('chair')
-# Sort items in place
-furniture.sort()
+d = {"x": 3}
+d["x"]           # 3
+d.get("y", 0)    # 0
+d["y"] = 5
+"x" in d         # True
+for k, v in d.items():
+    print(k, v)
+d.pop("y")       # 5
 ```
 
-### Tuples (Immutable)
-
-Tuples are ordered collections similar to lists, but they cannot be changed after creation.
+### [Sets](https://labex.io/pythoncheatsheet/cheatsheet/sets)
 
 ```python
-coords = (10, 20)
-# 10 (access item by index)
-coords[0]
-
-# Cannot modify once created
-# coords[0] = 15 # Error! (attempting to change an immutable tuple)
+a, b = {1, 2}, {2, 3}
+a & b     # {2}
+a | b     # {1, 2, 3}
+a - b     # {1}
+a ^ b     # {1, 3}
+a.add(4)
+a.discard(2)
+1 in a    # True
 ```
 
-## Dictionaries: Key-Value Pairs
-
-Dictionaries store key-value pairs and preserve insertion order in Python 3.7 and later.
+### [Built-ins](https://labex.io/pythoncheatsheet/cheatsheet/built-in-functions)
 
 ```python
-my_cat = {
-    'size': 'fat',
-    'color': 'gray',
-    'disposition': 'loud'
-}
-
-# Add a new key-value pair or modify an existing one
-my_cat['age_years'] = 2
-
-# Iterate over key-value pairs in the dictionary
-for key, value in my_cat.items():
-    print(f'{key}: {value}')
-
-# Safe retrieval: Use .get() to avoid KeyError if the key doesn't exist, providing a default value instead.
-my_cat.get('breed', 'unknown')
+a = [4, 0, 2]
+min(a)        # 0
+max(a)        # 4
+sum(a)        # 6
+any(a)        # True
+all(a)        # False
+list(range(3))
+# [0, 1, 2]
 ```
 
-## Sets: Unique Collections
-
-Sets are unordered collections of unique items, useful for membership testing and eliminating duplicates.
-
-### Create Sets
-
-Sets can be created from a list or by directly listing elements.
+### [Conditions](https://labex.io/pythoncheatsheet/cheatsheet/control-flow)
 
 ```python
-# Directly create a set
-s = {1, 2, 3}
-# Convert a list to a set
-s = set([1, 2, 3])
-```
-
-### Set Operations
-
-Perform mathematical set operations like union, intersection, and difference.
-
-```python
-s1 = {1, 2, 3}
-s2 = {3, 4, 5}
-
-# {1,2,3,4,5} (all unique elements from both sets)
-s1.union(s2)
-# {3} (elements common to both sets)
-s1.intersection(s2)
-# {1,2} (elements in s1 but not in s2)
-s1.difference(s2)
-```
-
-## Control Flow
-
-Control flow statements determine the order in which code instructions are executed.
-
-### Conditionals
-
-Use `if`, `elif` (else if), and `else` for decision-making logic.
-
-```python
-if name == 'Debora':
-    # Executes if name is 'Debora'
-    print('Hi!')
-elif name == 'George':
-    # Executes if name is 'George'
-    print('Hello!')
+n = 7
+if n < 0:
+    sign = "negative"
+elif n == 0:
+    sign = "zero"
 else:
-    # Executes if neither of the above conditions are met
-    print('Who?')
+    sign = "positive"
+odd = n % 2 == 1
 ```
 
-### For Loops
-
-Iterate over a sequence (like a list, tuple, or string) or other iterable objects.
+### [Loops](https://labex.io/pythoncheatsheet/cheatsheet/control-flow)
 
 ```python
-pets = ['Bella', 'Milo']
-# Loop through each item in the 'pets' list
-for pet in pets:
-    print(pet)
+for i in range(1, 4):
+    print(i)  # 1 to 3
+
+for i, x in enumerate("ab"):
+    print(i, x)
+
+for x, y in zip("ab", "12"):
+    print(x, y)
 ```
 
-### While Loops
-
-Repeats a block of code as long as a specified condition is true.
+### [Comprehensions](https://labex.io/pythoncheatsheet/cheatsheet/comprehensions)
 
 ```python
-count = 0
-# Loop continues while count is less than 5
-while count < 5:
-    print('Hello')
-    # Increment count to eventually stop the loop
-    count += 1
+a = [1, 2, 3]
+[x * x for x in a]
+# [1, 4, 9]
+[x for x in a if x > 1]
+# [2, 3]
+{x: x * x for x in a}
+# {1: 1, 2: 4, 3: 9}
+sum(x * x for x in a)  # 14
 ```
 
-## Comprehensions: Elegant Iteration
-
-Comprehensions offer a concise way to create lists, sets, or dictionaries based on existing iterables.
+### [Functions](https://labex.io/pythoncheatsheet/cheatsheet/functions)
 
 ```python
-# List comprehension: Creates a new list from an existing one, optionally with filtering.
-names = ['Charles', 'Susan', 'Patrick']
-# Creates ['Charles']
-new_list = [n for n in names if n.startswith('C')]
+def greet(name="Ada"):
+    return f"Hi, {name}"
 
-# Set comprehension: Creates a new set, ensuring unique elements.
-# {"ABC", "DEF"} (converts strings to uppercase)
-{s.upper() for s in {"abc", "def"}}
+greet()       # 'Hi, Ada'
+greet("Jo")   # 'Hi, Jo'
 
-# Dictionary comprehension: Creates a new dictionary from an iterable, often transforming key-value pairs.
-c = {'name': 'Pooka', 'age': 5}
-# Swaps keys and values: {'Pooka': 'name', 5: 'age'}
-{v: k for k, v in c.items()}
+def total(*xs):
+    return sum(xs)
 ```
 
-## String Formatting: Modern Approach
-
-### F-Strings (Python 3.6+)
-
-F-strings (formatted string literals) provide a readable and efficient way to embed expressions inside string literals.
+### [Exceptions](https://labex.io/pythoncheatsheet/cheatsheet/exception-handling)
 
 ```python
-name = 'Elizabeth'
-# Embeds variable directly
-f'Hello {name}!'
+def parse(s):
+    try:
+        return int(s)
+    except ValueError:
+        return None
 
-a = 5
-b = 10
-# Embeds an expression
-f'Sum is {a + b}'
+parse("42")   # 42
+parse("?")    # None
 ```
 
-### Format Numbers
-
-F-strings also allow for flexible number formatting.
-
-```python
-amount = 10000000
-# '10,000,000' (add comma thousands separator)
-f"{amount:,}"
-
-pi = 3.1415926
-# '3.14' (format to two decimal places)
-f"{pi:.2f}"
-```
-
-## String Manipulation
-
-Python offers various methods to work with and modify strings.
-
-```python
-# Slicing: Extracts parts of a string using start, end, and step indices.
-spam = 'Hello world!'
-# 'Hello' (characters from index 0 up to (but not including) 5)
-spam[0:5]
-# '!dlrow olleH' (reverses the string)
-spam[::-1]
-
-# String Methods: Common operations like changing case.
-greet = 'Hello world!'
-# 'HELLO WORLD!' (converts to uppercase)
-greet.upper()
-# 'hello world!' (converts to lowercase)
-greet.lower()
-# 'Hello World!' (capitalizes the first letter of each word)
-greet.title()
-
-# Join & Split: Combine or break apart strings based on delimiters.
-# 'cats, rats' (joins elements of a list with a comma and space)
-', '.join(['cats', 'rats'])
-# ['My', 'name', 'is', 'Simon'] (splits string into a list of words)
-'My name is Simon'.split()
-```
-
-## Regular Expressions
-
-Regular expressions (regex) are powerful tools for pattern matching and text parsing.
-
-```python
-import re
-
-# Compile pattern for better performance if used multiple times
-phone_regex = re.compile(r'\d\d\d-\d\d\d-\d\d\d\d')
-# Search for the pattern in a string
-mo = phone_regex.search('My number is 415-555-4242.')
-# '415-555-4242' (returns the matched string)
-mo.group()
-
-# Groups: Use parentheses in the regex to capture specific parts of the match.
-phone_regex = re.compile(r'(\d\d\d)-(\d\d\d-\d\d\d\d)')
-# '415' (first group)
-mo.group(1)
-# '555-4242' (second group)
-mo.group(2)
-
-# Find all: Returns a list of all non-overlapping matches.
-# Returns a list of tuples for grouped matches
-phone_regex.findall('Cell: 415-555-9999 Work: 212-555-0000')
-```
-
-## Exception Handling
-
-Handle runtime errors gracefully to prevent program crashes and provide meaningful feedback.
-
-### Try-Except
-
-Use `try`, `except`, and `finally` blocks to catch and manage exceptions.
-
-```python
-try:
-    # This will raise a ZeroDivisionError
-    result = 10 / 0
-# Catch specific error type
-except ZeroDivisionError:
-    print('Cannot divide by 0')
-# Always executes, regardless of exception
-finally:
-    print('Cleanup')
-```
-
-### Custom Exceptions
-
-Define your own exception classes for specific error conditions in your application.
-
-```python
-# Inherit from base Exception class
-class MyException(Exception):
-    pass
-
-# Raise an instance of your custom exception
-raise MyException('Custom error')
-```
-
-## File Operations
-
-Interact with the file system to read from or write to files.
-
-```python
-# Read file: Open a file for reading and get its content. The 'with' statement ensures the file is closed automatically.
-with open('file.txt') as f:
-    content = f.read()
-
-# Read line by line: Iterate over each line in a file.
-with open('file.txt') as f:
-    # 'end=' prevents extra newlines
-    for line in f:
-        print(line, end='')
-
-# Write file: Open a file for writing. If the file exists, its content is truncated (deleted).
-with open('output.txt', 'w') as f:
-    f.write('Hello world!\n')
-
-# Append: Open a file for appending. New content is added to the end of the file.
-with open('output.txt', 'a') as f:
-    f.write('Additional line')
-```
-
-## Path Operations
-
-The `pathlib` module offers an object-oriented approach to filesystem paths, making operations cleaner and more robust.
+### [Files](https://labex.io/pythoncheatsheet/cheatsheet/reading-and-writing-files)
 
 ```python
 from pathlib import Path
 
-# Path joining: Concatenate path components securely, handling separators automatically.
-print(Path('usr') / 'bin' / 'spam')
-
-# Current directory: Get the path to the current working directory.
-Path.cwd()
-
-# Create directories: Make new directories, optionally creating parent directories if they don't exist.
-(Path.cwd() / 'new' / 'folder').mkdir(parents=True)
-
-# Check existence: Verify if a path exists and if it's a file or directory.
-# True if file exists
-Path('file.py').exists()
-# True if it's a file
-Path('file.py').is_file()
-# True if it's a directory
-Path('/').is_dir()
+p = Path("notes.txt")
+if p.is_file():
+    text = p.read_text(
+        encoding="utf-8"
+    )
+    print(text.splitlines())
 ```
 
-## Decorators: Enhance Functions
+## Numbers & types
 
-Decorators are a powerful way to modify or enhance functions or methods without changing their source code.
+### [Operator precedence](https://labex.io/pythoncheatsheet/cheatsheet/basics)
+
+Powers group from the right. Use parentheses to make the order explicit.
 
 ```python
-import functools # Used to preserve the original function's metadata
-
-def your_decorator(func):
-    # Ensures wrapped function retains its original name, docstring, etc.
-    @functools.wraps(func)
-    # Wrapper function that will be executed instead of the original
-    def wrapper(*args, **kwargs):
-        # Code to execute before the original function
-        print("Before function")
-        # Call the original function
-        result = func(*args, **kwargs)
-        # Code to execute after the original function
-        print("After function")
-        return result
-    return wrapper
-
-# Apply the decorator to the 'foo' function
-@your_decorator
-def foo():
-    print("Hello World!")
-
-foo() # Calling foo() now runs the wrapper logic around it
-# Expected output:
-# Before function
-# Hello World!
-# After function
+2 + 3 * 4       # 14
+(2 + 3) * 4     # 20
+2 ** 3 ** 2     # 512
+-2 ** 2         # -4
+(-2) ** 2       # 4
+1 + 2 > 2       # True
 ```
 
-## *args & **kwargs: Flexible Parameters
+### [Division & remainders](https://labex.io/pythoncheatsheet/cheatsheet/basics)
 
-Use `*args` and `**kwargs` to allow functions to accept an arbitrary number of positional and keyword arguments, respectively.
+Floor division rounds down, even for negative numbers. divmod returns both results.
 
 ```python
-def some_function(*args, **kwargs): # *args collects positional arguments into a tuple, **kwargs collects keyword arguments into a dictionary
-    print(f'Arguments: {args}')
-    print(f'Keywords: {kwargs}')
+17 / 5          # 3.4
+17 // 5         # 3
+17 % 5          # 2
+divmod(17, 5)   # (3, 2)
 
-some_function('arg1', 'arg2', key1='val1', key2='val2')
-
-# Expected output:
-# Arguments: ('arg1', 'arg2')
-# Keywords: {'key1': 'val1', 'key2': 'val2'}
+-7 // 2         # -4
+-7 % 2          # 1
 ```
 
-## OOP: Core Concepts
+### [Convert a value](https://labex.io/pythoncheatsheet/cheatsheet/basics)
 
-Object-Oriented Programming (OOP) structures code using objects that contain data and methods.
-
-### Encapsulation
-
-Bundling data (attributes) and methods that operate on the data within a single unit (class). It restricts direct access to some of an object's components.
+int truncates a float toward zero. To parse a decimal string such as "1.25", use float.
 
 ```python
-class MyClass:
-    def __init__(self):
-        # Convention for protected member
-        self._protected = 10
-        # Name mangling for private member
-        self.__private = 20
+int("42")          # 42
+int("ff", 16)      # 255
+float("1.25")      # 1.25
+str(42)            # '42'
+list("hi")         # ['h', 'i']
+tuple([1, 2])      # (1, 2)
+set([1, 1, 2])     # {1, 2}
 ```
 
-### Inheritance
+### [Test a type](https://labex.io/pythoncheatsheet/cheatsheet/basics)
 
-Allows a class (child/subclass) to inherit attributes and methods from another class (parent/superclass), promoting code reusability.
+isinstance accepts subclasses. Python treats bool as a subclass of int.
 
 ```python
-class Animal: # Parent class
-    # Placeholder method
-    def speak(self): pass
+x = 3.5
+type(x)                  # float
+isinstance(x, float)     # True
+isinstance(x, (int, float))
+# True
 
-class Dog(Animal): # Child class inheriting from Animal
-    # Overrides parent's speak method
+isinstance(True, int)    # True
+type(True) is int        # False
+```
+
+### [Truth & missing values](https://labex.io/pythoncheatsheet/cheatsheet/control-flow)
+
+Use is None when zero or an empty string is a valid value. The or operator skips falsy values.
+
+```python
+bool(0)            # False
+bool([])           # False
+bool("False")      # True
+
+name = ""
+name or "guest"    # 'guest'
+n = 0
+n if n is not None else 1  # 0
+```
+
+### [Compare floats](https://labex.io/pythoncheatsheet/modules/math-module)
+
+Set an absolute tolerance near zero. Choose it in the same units as your measurements.
+
+```python
+from math import isclose
+
+x = 0.1 + 0.2
+x == 0.3             # False
+isclose(x, 0.3)      # True
+
+isclose(1e-10, 0, abs_tol=1e-9)
+# True
+```
+
+## Strings & patterns
+
+### [Index & slice](https://labex.io/pythoncheatsheet/cheatsheet/manipulating-strings)
+
+Slices use start, stop and step. The stop index is excluded. Negative indices count from the end.
+
+```python
+s = "Python"
+s[0]          # 'P'
+s[-1]         # 'n'
+s[1:4]        # 'yth'
+s[:3]         # 'Pyt'
+s[::2]        # 'Pto'
+s[::-1]       # 'nohtyP'
+```
+
+### [Clean & compare](https://labex.io/pythoncheatsheet/cheatsheet/manipulating-strings)
+
+String methods return new strings. Use casefold on both sides for caseless comparisons.
+
+```python
+s = "  Blue Sky  "
+t = s.strip()
+t.lower()            # 'blue sky'
+t.replace(" ", "-")  # 'Blue-Sky'
+t.startswith("B")    # True
+t.endswith("y")      # True
+"SKY".casefold() in t.casefold()
+# True
+```
+
+### [Split & join](https://labex.io/pythoncheatsheet/cheatsheet/manipulating-strings)
+
+split() groups whitespace. With an explicit separator, adjacent delimiters keep empty fields.
+
+```python
+" a  b ".split()     # ['a', 'b']
+"a,,b".split(",")    # ['a', '', 'b']
+"Ada,Liu,5".split(",", 1)
+# ['Ada', 'Liu,5']
+
+"/".join(["src", "main.py"])
+# 'src/main.py'
+```
+
+### [Format with f-strings](https://labex.io/pythoncheatsheet/cheatsheet/string-formatting)
+
+Put the format after the colon. A percent format multiplies the value by 100 before rounding.
+
+```python
+user, n = "Ada", 7
+f"{user} #{n}"       # 'Ada #7'
+f"{user:>5}"         # '  Ada'
+f"{n:03d}"           # '007'
+f"{12345:,}"         # '12,345'
+f"{3.14159:.2f}"     # '3.14'
+f"{0.125:.1%}"       # '12.5%'
+```
+
+### [Find & capture](https://labex.io/pythoncheatsheet/cheatsheet/regular-expressions)
+
+search returns the first match or None. With one capture group, findall returns the captured text.
+
+```python
+import re
+
+s = "id=42; id=8"
+re.findall(r"id=(\d+)", s)
+# ['42', '8']
+
+m = re.search(r"id=(\d+)", s)
+if m:
+    print(m.group(1))  # 42
+```
+
+### [Validate & replace](https://labex.io/pythoncheatsheet/modules/re-module)
+
+fullmatch checks the whole string. Raw strings keep regex backslashes intact.
+
+```python
+import re
+
+code = re.compile(r"[A-Z]{2}\d{3}")
+bool(code.fullmatch("AB123"))  # True
+bool(code.fullmatch("AB12"))   # False
+
+re.sub(r"\s+", "-", "blue   sky")
+# 'blue-sky'
+```
+
+## Collections
+
+### [Edit a list](https://labex.io/pythoncheatsheet/cheatsheet/lists-and-tuples)
+
+sorted returns a new list. list.sort mutates the original and returns None.
+
+```python
+a = [3, 1]
+a.append(4)
+a                 # [3, 1, 4]
+a.extend([2, 5])
+a.pop()           # 5
+a.remove(1)
+a                 # [3, 4, 2]
+
+b = sorted(a)     # [2, 3, 4]
+a.sort()          # changes a
+```
+
+### [Unpack a tuple](https://labex.io/pythoncheatsheet/cheatsheet/lists-and-tuples)
+
+A trailing comma makes a one-item tuple. A starred target collects extra values in a list.
+
+```python
+point = (4, 9)
+x, y = point
+x, y = y, x       # swap
+
+first, *rest = (1, 2, 3)
+rest              # [2, 3]
+
+single = (42,)
+len(single)       # 1
+```
+
+### [Read & update a dictionary](https://labex.io/pythoncheatsheet/cheatsheet/dictionaries)
+
+get leaves missing keys alone. Use setdefault to insert a fallback when the key is absent.
+
+```python
+stock = {"tea": 2}
+stock.get("milk", 0)       # 0
+stock["tea"] += 1
+stock.update(milk=4)
+
+for name, qty in stock.items():
+    print(name, qty)
+
+stock.pop("tea")           # 3
+```
+
+### [Compare sets](https://labex.io/pythoncheatsheet/cheatsheet/sets)
+
+Sets have no guaranteed iteration order. Create an empty set with set(). Empty braces make a dict.
+
+```python
+a = set("aab")      # {'a', 'b'}
+b = {"b", "c"}
+a & b               # {'b'}
+a - b               # {'a'}
+sorted(a | b)       # ['a', 'b', 'c']
+sorted(a ^ b)       # ['a', 'c']
+a <= b              # False
+a.isdisjoint(b)     # False
+```
+
+### [Copy nested data](https://labex.io/pythoncheatsheet/modules/copy-module)
+
+A shallow copy shares the inner lists. Use a deep copy when nested edits need to stay separate.
+
+```python
+from copy import deepcopy
+
+a = [[1], [2]]
+b = a.copy()
+c = deepcopy(a)
+a[0].append(3)
+
+b[0]              # [1, 3]
+c[0]              # [1]
+```
+
+### [Count & group](https://labex.io/pythoncheatsheet/modules/collections-module)
+
+Counter counts occurrences. defaultdict calls its factory when you access a missing key with [].
+
+```python
+from collections import Counter
+from collections import defaultdict
+
+Counter("banana").most_common(1)
+# [('a', 3)]
+
+groups = defaultdict(list)
+for word in ["a", "to", "on"]:
+    groups[len(word)].append(word)
+groups[2]         # ['to', 'on']
+```
+
+## Control flow
+
+### [Choose a branch](https://labex.io/pythoncheatsheet/cheatsheet/control-flow)
+
+A chained comparison checks both bounds. The first return exits the function.
+
+```python
+def grade(score):
+    if not 0 <= score <= 100:
+        raise ValueError(score)
+    if score >= 90:
+        return "A"
+    elif score >= 80:
+        return "B"
+    return "Below B"
+
+grade(87)        # 'B'
+```
+
+### [Loop over a range](https://labex.io/pythoncheatsheet/cheatsheet/control-flow)
+
+range excludes its stop value. Use a negative step to count down.
+
+```python
+list(range(4))         # [0, 1, 2, 3]
+list(range(2, 8, 2))   # [2, 4, 6]
+list(range(3, 0, -1))  # [3, 2, 1]
+
+total = 0
+for n in range(1, 5):
+    total += n
+total                 # 10
+```
+
+### [Pair values with zip](https://labex.io/pythoncheatsheet/cheatsheet/built-in-functions)
+
+zip normally stops at the shortest input. In Python 3.10+, strict=True detects unequal lengths.
+
+```python
+names = ["Ada", "Lin"]
+scores = [9, 7]
+
+for i, name in enumerate(names, 1):
+    print(i, name)
+
+dict(zip(names, scores, strict=True))
+# {'Ada': 9, 'Lin': 7}
+```
+
+### [Stop or skip](https://labex.io/pythoncheatsheet/cheatsheet/control-flow)
+
+continue skips the rest of this iteration. break exits the innermost loop.
+
+```python
+pending = [2, 0, 5]
+while pending:
+    n = pending.pop()
+    if n == 0:
+        continue
+    if n < 0:
+        break
+    print(n)
+# Prints 5 then 2
+```
+
+### [Build a collection](https://labex.io/pythoncheatsheet/cheatsheet/comprehensions)
+
+Use brackets for a list and braces for a set. A key and value separated by a colon make a dict.
+
+```python
+xs = [1, 2, 3, 4]
+[n * n for n in xs if n % 2 == 0]
+# [4, 16]
+
+{n: n * n for n in xs[:2]}
+# {1: 1, 2: 4}
+
+{n % 2 for n in xs}
+# {0, 1}
+```
+
+### [Stream values](https://labex.io/pythoncheatsheet/cheatsheet/comprehensions)
+
+A generator yields values on demand. Once consumed, it stays empty. Create a new one to start over.
+
+```python
+squares = (x * x for x in range(4))
+next(squares)        # 0
+next(squares)        # 1
+sum(squares)         # 13
+list(squares)        # []
+
+any(x < 0 for x in [1, -2])  # True
+all(x > 0 for x in [1, -2])  # False
+```
+
+## Functions
+
+### [Parameters & defaults](https://labex.io/pythoncheatsheet/cheatsheet/functions)
+
+After a bare star, callers must name each argument. Here tax is keyword-only.
+
+```python
+def price(qty, rate=5, *, tax=0):
+    return qty * rate * (1 + tax)
+
+price(2)                  # 10
+price(2, 8)               # 16
+price(2, tax=0.2)         # 12.0
+price(qty=2, rate=7)      # 14
+```
+
+### [Collect & unpack arguments](https://labex.io/pythoncheatsheet/cheatsheet/args-and-kwargs)
+
+The stars collect arguments into a tuple and a dict. At a call site, they unpack them.
+
+```python
+def order(*items, **options):
+    return items, options
+
+order("tea", "cake", table=2)
+# (('tea', 'cake'), {'table': 2})
+
+foods = ["tea", "cake"]
+info = {"table": 2}
+order(*foods, **info)  # same result
+```
+
+### [Avoid shared defaults](https://labex.io/pythoncheatsheet/cheatsheet/functions)
+
+Python evaluates defaults once when defining a function. Create a fresh list inside the function.
+
+```python
+def add(item, basket=None):
+    if basket is None:
+        basket = []
+    basket.append(item)
+    return basket
+
+add("tea")       # ['tea']
+add("cake")      # ['cake']
+```
+
+### [Sort with a lambda](https://labex.io/pythoncheatsheet/cheatsheet/functions)
+
+A key function maps each item to a sort value. Use a named function for more complex logic.
+
+```python
+rows = [("Lin", 2), ("Ada", 5)]
+sorted(rows, key=lambda row: row[1],
+       reverse=True)
+# [('Ada', 5), ('Lin', 2)]
+
+words = ["Beta", "alpha"]
+sorted(words, key=str.casefold)
+# ['alpha', 'Beta']
+```
+
+### [Yield from a function](https://labex.io/pythoncheatsheet/cheatsheet/functions)
+
+yield pauses the function. The next request resumes it with its local variables intact.
+
+```python
+def countdown(n):
+    while n > 0:
+        yield n
+        n -= 1
+
+steps = countdown(3)
+next(steps)       # 3
+list(steps)       # [2, 1]
+next(steps, 0)    # 0
+```
+
+### [Wrap a function](https://labex.io/pythoncheatsheet/cheatsheet/decorators)
+
+hello() now returns "HELLO". Using wraps keeps the original name and docstring.
+
+```python
+from functools import wraps
+def loud(fn):
+    @wraps(fn)
+    def wrap(*args, **kw):
+        return fn(*args, **kw).upper()
+    return wrap
+
+@loud
+def hello():
+    return "hello"
+```
+
+## Classes & errors
+
+### [Create an instance](https://labex.io/pythoncheatsheet/cheatsheet/oop-basics)
+
+A property controls attribute access. A leading underscore marks internal use by convention.
+
+```python
+class Account:
+    def __init__(self, balance):
+        self._balance = balance
+
+    @property
+    def balance(self):
+        return self._balance
+
+a = Account(40)
+a.balance           # 40
+```
+
+### [Override a method](https://labex.io/pythoncheatsheet/cheatsheet/oop-basics)
+
+Cat inherits from Pet. The same call to speak runs a different method on each object.
+
+```python
+class Pet:
     def speak(self):
-        print("Woof!")
+        return "?"
+
+class Cat(Pet):
+    def speak(self):
+        return "meow"
+
+[p.speak() for p in (Pet(), Cat())]
+# ['?', 'meow']
 ```
 
-### Polymorphism
+### [Define a dataclass](https://labex.io/pythoncheatsheet/cheatsheet/dataclasses)
 
-Means "many forms." It allows objects of different classes to be treated as objects of a common base class, responding to the same method call in different ways.
-
-```python
-class Shape: # Base class
-    def area(self): pass
-
-class Rectangle(Shape): # Subclass
-    # Specific implementation of area for Rectangle
-    def area(self):
-        return self.width * self.height
-```
-
-## Dataclasses: Simplified Classes
-
-Dataclasses provide a decorator to automatically generate common methods (`__init__`, `__repr__`, `__eq__`) for classes primarily used to store data.
-
-### Basic Dataclass
-
-Define data-holding classes with minimal boilerplate.
+A dataclass generates an initializer, a representation and equality checks from annotated fields.
 
 ```python
 from dataclasses import dataclass
 
-# Decorator to create a dataclass
 @dataclass
-class Number:
-    # Type-hinted field
-    val: int
+class Point:
+    x: int
+    y: int = 0
 
-obj = Number(2)
-obj.val # 2
+Point(4)            # Point(x=4, y=0)
+Point(4) == Point(4, 0)  # True
 ```
 
-### With Defaults
+### [Give each object a list](https://labex.io/pythoncheatsheet/cheatsheet/dataclasses)
 
-Assign default values to fields directly in the class definition.
+The factory creates a new default list for each Cart. Pass the callable list without parentheses.
 
 ```python
+from dataclasses import dataclass, field
 @dataclass
-class Product:
-    name: str
-    # Field with default value
-    count: int = 0
-    # Another field with default
-    price: float = 0.0
+class Cart:
+    items: list[str] = field(
+        default_factory=list
+    )
 
-# 'count' and 'price' use their defaults
-obj = Product("Python")
-obj.count # 0
+a, b = Cart(), Cart()
+a.items.append("tea")
+b.items             # []
 ```
 
-## JSON & YAML
+### [Catch a specific error](https://labex.io/pythoncheatsheet/cheatsheet/exception-handling)
 
-These are common data serialization formats for configuration files and data exchange.
+Catch errors you can handle. A finally clause runs on the way out, even after a return.
 
-### JSON
+```python
+def ratio(s):
+    try:
+        n = int(s)
+        return 1 / n
+    except ValueError:
+        return "Invalid number"
+    except ZeroDivisionError:
+        return "Zero divisor"
 
-JavaScript Object Notation (`json` module) is widely used for web data.
+ratio("0")          # 'Zero divisor'
+```
+
+### [Raise a custom error](https://labex.io/pythoncheatsheet/cheatsheet/exception-handling)
+
+Use raise ... from to retain the underlying cause when translating an exception.
+
+```python
+class BadPort(ValueError):
+    pass
+
+def port(text):
+    try:
+        return int(text)
+    except ValueError as err:
+        raise BadPort(text) from err
+
+port("8080")        # 8080
+```
+
+## Files & data
+
+### [Build a path](https://labex.io/pythoncheatsheet/cheatsheet/file-directory-path)
+
+The / operator joins path components. with_suffix builds a new path without renaming a file.
+
+```python
+from pathlib import Path
+
+p = Path("data") / "sales.csv"
+p.name          # 'sales.csv'
+p.stem          # 'sales'
+p.suffix        # '.csv'
+p.parent.name   # 'data'
+p.with_suffix(".json").name
+# 'sales.json'
+```
+
+### [Read & write text](https://labex.io/pythoncheatsheet/cheatsheet/reading-and-writing-files)
+
+write_text replaces existing contents. This example writes inside a temporary directory.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as folder:
+    p = Path(folder) / "list.txt"
+    p.write_text("a\nb", encoding="utf-8")
+    text = p.read_text(encoding="utf-8")
+    print(text.splitlines())
+    # ['a', 'b']
+```
+
+### [Process one line at a time](https://labex.io/pythoncheatsheet/cheatsheet/context-manager)
+
+The with block closes the stream. For files, use open("names.txt", encoding="utf-8").
+
+```python
+from io import StringIO
+
+with StringIO("Ada\nLin\n") as f:
+    for line in f:
+        print(line.rstrip("\n"))
+
+f.closed        # True
+```
+
+### [Encode & decode JSON](https://labex.io/pythoncheatsheet/cheatsheet/json-yaml)
+
+Use dumps and loads with strings. Use dump and load with open file objects.
 
 ```python
 import json
 
-# Read: Load JSON data from a file into a Python object (dictionary/list).
-with open("data.json", "r") as f:
-    content = json.load(f)
+data = {"id": 3, "active": True}
+text = json.dumps(data)
+# '{"id": 3, "active": true}'
 
-# Write: Dump Python data (dictionary/list) to a JSON formatted file.
-data = {"name": "Joe", "age": 20}
-with open("out.json", "w") as f:
-    # 'indent' makes the output human-readable
-    json.dump(data, f, indent=2)
+obj = json.loads(text)
+obj["active"]   # True
+obj == data     # True
 ```
 
-### YAML
+### [Read YAML with PyYAML](https://labex.io/pythoncheatsheet/cheatsheet/json-yaml)
 
-YAML Ain't Markup Language (`ruamel.yaml` is a common library) is often used for configuration files due to its human-friendly syntax.
+Install PyYAML separately. safe_load reads ordinary data without building arbitrary Python objects.
 
 ```python
-from ruamel.yaml import YAML
+import yaml
 
-# Initialize YAML parser
-yaml = YAML()
-with open("config.yaml") as f:
-    # Load YAML data from a file
-    data = yaml.load(f)
+text = "name: Ada\nscore: 9"
+data = yaml.safe_load(text)
+data["score"]          # 9
+
+out = yaml.safe_dump(data)
+yaml.safe_load(out) == data
+# True
 ```
 
-## Virtual Environments
+### [Parse CSV records](https://labex.io/pythoncheatsheet/modules/csv-module)
 
-Virtual environments isolate Python project dependencies, preventing conflicts between different projects.
+DictReader uses the first row as keys. Open CSV files with newline="" and specify the text encoding.
 
-### virtualenv
+```python
+import csv
 
-A tool to create isolated Python environments.
+rows = ["name,score", "Ada,9", "Lin,7"]
+reader = csv.DictReader(rows)
+scores = {
+    r["name"]: int(r["score"])
+    for r in reader
+}
+scores          # {'Ada': 9, 'Lin': 7}
+```
 
-```bash
-# Install virtualenv
-pip install virtualenv
-# Create a new environment
-virtualenv HelloWorld
-# Activate the environment
-source HelloWorld/bin/activate
-# Deactivate the environment
+## Scripts & tools
+
+### [Run as a script](https://labex.io/pythoncheatsheet/cheatsheet/main)
+
+Save as app.py and run python app.py. Importing the module defines main without calling it.
+
+```python
+def main():
+    print("Ready")
+
+if __name__ == "__main__":
+    main()
+```
+
+### [Create an environment](https://labex.io/pythoncheatsheet/cheatsheet/virtual-environments)
+
+PowerShell: .\.venv\Scripts\Activate.ps1. For virtualenv, install it first.
+
+```sh
+python -m venv .venv
+# Or: python -m virtualenv .venv
+
+# macOS or Linux (bash)
+source .venv/bin/activate
+
+python -m pip install PyYAML
+python -m pip show PyYAML
 deactivate
 ```
 
-### Poetry
+### [Run a project with uv](https://labex.io/pythoncheatsheet/cheatsheet/packaging)
 
-A dependency management and packaging tool for Python.
+uv add records a dependency in pyproject.toml. Commit uv.lock to share the resolved versions.
 
-```bash
-# Install Poetry
-pip install poetry
-# Create a new project with a virtual environment
-poetry new my-project
-# Add a dependency
-poetry add pendulum
-# Install dependencies
+```sh
+uv init demo
+cd demo
+uv add pyyaml
+uv run python -c "import yaml"
+
+# Restore from the lockfile
+uv sync --locked
+```
+
+### [Manage packages with Poetry](https://labex.io/pythoncheatsheet/cheatsheet/virtual-environments)
+
+Poetry keeps resolved versions in poetry.lock. Commit it with pyproject.toml.
+
+```sh
+poetry new demo
+cd demo
+poetry add pyyaml
+
+poetry run python -c "import yaml"
+poetry show pyyaml
 poetry install
 ```
 
-### UV (Fast)
+### [Check assumptions](https://labex.io/pythoncheatsheet/cheatsheet/debugging)
 
-A modern, fast Python package installer and resolver.
-
-```bash
-# Install UV
-curl -LsSf https://astral.sh/uv/install.sh | sh
-# Initialize a project with UV
-uv init my-project
-# Add a package
-uv add requests
-# Run a script within the UV environment
-uv run python script.py
-```
-
-## Main Entry Point
-
-The `if __name__ == "__main__":` block ensures that certain code only runs when the script is executed directly, not when imported as a module.
+Python can skip assertions with -O. Validate inputs with explicit checks and exceptions.
 
 ```python
-def add(a, b):
-    return a + b
+def midpoint(low, high):
+    if low > high:
+        raise ValueError("Invalid range")
+    mid = (low + high) // 2
+    assert low <= mid <= high
+    return mid
 
-if __name__ == "__main__":
-    # This code block will only execute when the script is run directly (e.g., python my_script.py)
-    # It will not run if this file is imported into another Python script.
-    result = add(3, 5)
-    print(result)
+midpoint(2, 9)        # 5
 ```
 
-## Built-in Functions: Quick Reference
+### [Log a useful message](https://labex.io/pythoncheatsheet/cheatsheet/debugging)
 
-Python provides a rich set of built-in functions for common tasks.
-
-```text
-abs()          Returns the absolute value of a number.
-all()          Returns True if all elements in an iterable are true.
-any()          Returns True if any element in an iterable is true.
-enumerate()    Adds a counter to an iterable.
-filter()       Keeps items for which a function returns true.
-len()          Returns the number of items in an object.
-map()          Applies a function to each item of an iterable.
-max() / min()  Returns the largest or smallest item.
-range()        Generates an immutable sequence of numbers.
-sorted()       Returns a new sorted list.
-sum()          Sums the items of an iterable.
-zip()          Combines iterables into an iterator of tuples.
-```
-
-```python
-# Examples of built-in functions
-# 3 (length of the list)
-len([1, 2, 3])
-# 5 (maximum value in the list)
-max([1, 5, 3])
-# [1, 2, 3] (returns a new sorted list)
-sorted([3, 1, 2])
-# [(1, 'a'), (2, 'b')] (combines elements pairwise)
-list(zip([1, 2], ['a', 'b']))
-```
-
-## Debugging Essentials
-
-### Exceptions & Assertions
-
-Exceptions signal errors, while assertions check for conditions that must be true at a certain point in code.
-
-```python
-# Raise exception: Explicitly trigger an error.
-raise Exception('Error message')
-
-# Assertion: Verify a condition. If false, it raises an AssertionError.
-status = 'open'
-# The message is shown if assertion fails
-assert status == 'open', 'Must be open'
-```
-
-### Logging
-
-Logging provides a way to track events that happen when some software runs, offering more flexibility than print statements for debugging and monitoring.
+Configure logging once in the application. Use a module logger so callers can filter messages by source.
 
 ```python
 import logging
 
-# Configure basic logging to show debug messages
 logging.basicConfig(
-    # Set the logging level (DEBUG, INFO, WARNING, ERROR, CRITICAL)
-    level=logging.DEBUG,
-    # Define output format
-    format='%(asctime)s - %(levelname)s - %(message)s'
+    level=logging.INFO,
+    format="%(levelname)s %(message)s"
 )
-# Log a debug message
-logging.debug('Program started')
+log = logging.getLogger(__name__)
+log.info("Read %d rows", 12)
+# INFO Read 12 rows
 ```

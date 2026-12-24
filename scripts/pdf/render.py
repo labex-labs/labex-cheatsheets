@@ -73,6 +73,8 @@ class Topic:
     description: str = ''
     examples: list[str] = field(default_factory=list)
     reference: list[tuple[str, str]] = field(default_factory=list)
+    url: str = ''
+    language: str = ''
 
 
 def read_topics(source, reference=None):
@@ -94,6 +96,10 @@ def read_topics(source, reference=None):
                     current = Topic(current.section)
                     topics.append(current)
                 current.name = name
+                parts = tokens[i + 1].children
+                if len(parts) == 3 and parts[0].type == 'link_open':
+                    current.name = parts[1].content
+                    current.url = parts[0].attrGet('href')
         elif current and token.type == 'table_open':
             rows = []
         elif current and token.type == 'tr_open':
@@ -114,6 +120,7 @@ def read_topics(source, reference=None):
             text = ''.join(t.content for t in tokens[i + 1].children)
             current.description = (current.description + ' ' + text).strip()
         elif current and token.type == 'fence':
+            current.language = token.info
             current.examples.append(token.content.rstrip('\n').expandtabs(4))
     if not topics or not any(t.examples or t.reference for t in topics):
         raise ValueError('Expected sections with examples')
@@ -229,7 +236,7 @@ def render(logo, slug, title, topics, output, practice):
         for row in page:
             starts.setdefault(row.section, number)
 
-    url = 'https://labex.io/pythoncheatsheet/' if slug == 'python' else 'https://labex.io/cheatsheets/' + slug
+    url = 'https://labex.io/cheatsheets/' + slug
     buffer = BytesIO()
     c = Canvas(buffer, pagesize=A4, pageCompression=1, invariant=1, lang='en')
     c.setTitle(title + ' | LabEx')
@@ -335,7 +342,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('topics', nargs='*')
     parser.add_argument('--output', type=Path, default=PUBLIC / 'pdf')
+    parser.add_argument('--one-page', type=Path, help='Also write the single-page Python reference to this PDF')
     args = parser.parse_args()
+    if args.one_page and args.topics and 'python' not in args.topics:
+        parser.error('--one-page requires the Python topic')
     logo = resources()
     args.output.mkdir(parents=True, exist_ok=True)
     sources = ROOT / 'docs/cheatsheets/en'
@@ -355,8 +365,12 @@ def main():
     missing = set(args.topics) - documents.keys()
     if missing:
         parser.error('No PDF source for ' + ', '.join(sorted(missing)))
-    for slug, doc in documents.items():
-        render(logo, slug, *doc)
+    for slug, (title, topics, output, practice) in documents.items():
+        if slug == 'python':
+            from python_reference import render_python
+            render_python(logo, title, topics, output, args.one_page)
+        else:
+            render(logo, slug, title, topics, output, practice)
 
 
 if __name__ == '__main__':
