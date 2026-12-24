@@ -729,3 +729,5 @@ dpkg -l | grep package_name
 - [Ansible Cheat Sheet](./ansible.md)
 - [DevOps Cheat Sheet](./devops.md)
 - [Python Cheat Sheet](./python.md)
+- [PowerShell Commands Cheat Sheet](./powershell.md)
+- [jq Cheat Sheet](./jq.md)

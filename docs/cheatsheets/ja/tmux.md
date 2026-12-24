@@ -169,3 +169,4 @@ SSH 経由で tmux のペイン内でビルドしています。ビルドを止�
 - [Ubuntu コマンドチートシート](./linux.md)
 - [Bash コマンドチートシート](./shell.md)
 - [Vim コマンドチートシート](./vim.md)
+- [Neovim チートシート](./neovim.md)

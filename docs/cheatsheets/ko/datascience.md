@@ -763,3 +763,4 @@ def data_quality_report(df):
 - [데이터베이스 치트 시트](./database.md)
 - [JavaScript 치트 시트](./javascript.md)
 - [DevOps 치트 시트](./devops.md)
+- [Conda 치트 시트](./conda.md)

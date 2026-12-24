@@ -703,3 +703,4 @@ update-grub
 - [Ansible Cheat Sheet](./ansible.md)
 - [DevOps Cheat Sheet](./devops.md)
 - [Cybersecurity Cheat Sheet](./cybersecurity.md)
+- [OpenSSL Cheat Sheet](./openssl.md)

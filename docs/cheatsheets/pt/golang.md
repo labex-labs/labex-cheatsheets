@@ -1121,3 +1121,4 @@ go clean -cache
 - [Folha de Dicas Python](./python.md)
 - [Folha de Dicas JavaScript](./javascript.md)
 - [Folha de Dicas Java](./java.md)
+- [Guia rápido de Rust](./rust.md)

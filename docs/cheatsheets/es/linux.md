@@ -702,3 +702,4 @@ update-grub
 - [Hoja de Trucos de Ansible](./ansible.md)
 - [Hoja de Trucos de DevOps](./devops.md)
 - [Hoja de Trucos de Ciberseguridad](./cybersecurity.md)
+- [Guía rápida de OpenSSL](./openssl.md)

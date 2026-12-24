@@ -169,3 +169,4 @@ SSH로 접속한 tmux 패널에서 빌드 중입니다. 빌드를 멈추지 않�
 - [Ubuntu 명령어 치트 시트](./linux.md)
 - [Bash 명령어 치트 시트](./shell.md)
 - [Vim 명령어 치트 시트](./vim.md)
+- [Neovim 치트 시트](./neovim.md)

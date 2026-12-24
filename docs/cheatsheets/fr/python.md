@@ -54,3 +54,4 @@ pdfUrl: '/cheatsheets/pdf/python-cheatsheet.pdf'
 - [Feuille de triche Développement Web](./web-development.md)
 - [Feuille de triche Science des données](./datascience.md)
 - [Feuille de triche Docker](./docker.md)
+- [Aide-mémoire des expressions régulières](./regex.md)

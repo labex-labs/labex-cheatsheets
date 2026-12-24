@@ -958,3 +958,4 @@ double calculate_area(double radius) {
 - [Folha de Dicas de Linux](./linux.md)
 - [Folha de Dicas de Shell](./shell.md)
 - [Folha de Dicas de DevOps](./devops.md)
+- [Guia rápido de GDB](./gdb.md)

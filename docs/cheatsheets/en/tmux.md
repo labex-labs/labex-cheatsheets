@@ -169,3 +169,4 @@ Detach with `Ctrl+b` then `d`. After reconnecting to the same host, use `tmux ls
 - [Ubuntu Commands Cheat Sheet](./linux.md)
 - [Bash Commands Cheat Sheet](./shell.md)
 - [Vim Commands Cheat Sheet](./vim.md)
+- [Neovim Cheat Sheet](./neovim.md)

@@ -765,3 +765,4 @@ def data_quality_report(df):
 - [Шпаргалка по Базам данных](./database.md)
 - [Шпаргалка по JavaScript](./javascript.md)
 - [Шпаргалка по DevOps](./devops.md)
+- [Шпаргалка по Conda](./conda.md)

@@ -765,3 +765,4 @@ def data_quality_report(df):
 - [数据库速查表](./database.md)
 - [JavaScript 速查表](./javascript.md)
 - [DevOps 速查表](./devops.md)
+- [Conda 速查表](./conda.md)

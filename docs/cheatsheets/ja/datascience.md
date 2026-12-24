@@ -763,3 +763,4 @@ def data_quality_report(df):
 - [データベース チートシート](./database.md)
 - [JavaScript チートシート](./javascript.md)
 - [DevOps チートシート](./devops.md)
+- [Conda チートシート](./conda.md)

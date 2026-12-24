@@ -801,3 +801,4 @@ Wert und Anerkennung von CompTIA-Zertifizierungen.
 - [Docker Spickzettel](./docker.md)
 - [Kubernetes Spickzettel](./kubernetes.md)
 - [Ansible Spickzettel](./ansible.md)
+- [Subnetting Spickzettel](./subnetting.md)

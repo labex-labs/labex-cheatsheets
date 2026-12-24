@@ -860,3 +860,4 @@ function Component() { return (
 - [Linux Spickzettel](./linux.md)
 - [Shell Spickzettel](./shell.md)
 - [Docker Spickzettel](./docker.md)
+- [Markdown Spickzettel](./markdown.md)

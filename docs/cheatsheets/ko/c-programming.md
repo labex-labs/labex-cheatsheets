@@ -957,3 +957,4 @@ double calculate_area(double radius) {
 - [Linux 치트 시트](./linux.md)
 - [Shell 치트 시트](./shell.md)
 - [DevOps 치트 시트](./devops.md)
+- [GDB 치트 시트](./gdb.md)

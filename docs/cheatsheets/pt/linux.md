@@ -702,3 +702,4 @@ update-grub
 - [Folha de Dicas Ansible](./ansible.md)
 - [Folha de Dicas DevOps](./devops.md)
 - [Folha de Dicas de Cibersegurança](./cybersecurity.md)
+- [Guia rápido de OpenSSL](./openssl.md)

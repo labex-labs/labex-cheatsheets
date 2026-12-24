@@ -54,3 +54,4 @@ pdfUrl: '/cheatsheets/pdf/python-cheatsheet.pdf'
 - [Webentwicklung Spickzettel](./web-development.md)
 - [Data Science Spickzettel](./datascience.md)
 - [Docker Spickzettel](./docker.md)
+- [Regex Spickzettel](./regex.md)

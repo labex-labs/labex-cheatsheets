@@ -1121,3 +1121,4 @@ go clean -cache
 - [Python 速查表](./python.md)
 - [JavaScript 速查表](./javascript.md)
 - [Java 速查表](./java.md)
+- [Rust 速查表](./rust.md)

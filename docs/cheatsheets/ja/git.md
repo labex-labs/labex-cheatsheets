@@ -651,3 +651,5 @@ git read-tree -m -u HEAD
 - [Ansible チートシート](./ansible.md)
 - [Python チートシート](./python.md)
 - [JavaScript チートシート](./javascript.md)
+- [Markdown チートシート](./markdown.md)
+- [Claude Code チートシート](./claude-code.md)

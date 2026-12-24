@@ -169,3 +169,4 @@ tmux list-keys -T prefix
 - [Шпаргалка по командам Ubuntu](./linux.md)
 - [Шпаргалка по командам Bash](./shell.md)
 - [Шпаргалка по командам Vim](./vim.md)
+- [Шпаргалка по Neovim](./neovim.md)

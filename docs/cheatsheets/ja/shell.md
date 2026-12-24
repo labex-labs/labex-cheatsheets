@@ -726,3 +726,5 @@ dpkg -l | grep package_name
 - [Ansible チートシート](./ansible.md)
 - [DevOps チートシート](./devops.md)
 - [Python チートシート](./python.md)
+- [PowerShell コマンドチートシート](./powershell.md)
+- [jq チートシート](./jq.md)

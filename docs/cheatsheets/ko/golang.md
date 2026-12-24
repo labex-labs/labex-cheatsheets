@@ -1121,3 +1121,4 @@ go clean -cache
 - [Python 치트 시트](./python.md)
 - [JavaScript 치트 시트](./javascript.md)
 - [Java 치트 시트](./java.md)
+- [Rust 치트 시트](./rust.md)

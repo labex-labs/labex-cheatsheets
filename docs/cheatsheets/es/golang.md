@@ -1121,3 +1121,4 @@ go clean -cache
 - [Hoja de Trucos de Python](./python.md)
 - [Hoja de Trucos de JavaScript](./javascript.md)
 - [Hoja de Trucos de Java](./java.md)
+- [Guía rápida de Rust](./rust.md)

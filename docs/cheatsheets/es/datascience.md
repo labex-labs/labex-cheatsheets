@@ -765,3 +765,4 @@ def data_quality_report(df):
 - [Hoja de Trucos de Base de Datos](./database.md)
 - [Hoja de Trucos de JavaScript](./javascript.md)
 - [Hoja de Trucos de DevOps](./devops.md)
+- [Guía rápida de Conda](./conda.md)

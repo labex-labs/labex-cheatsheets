@@ -54,3 +54,4 @@ pdfUrl: '/cheatsheets/pdf/python-cheatsheet.pdf'
 - [웹 개발 치트 시트](./web-development.md)
 - [데이터 과학 치트 시트](./datascience.md)
 - [Docker 치트 시트](./docker.md)
+- [정규 표현식 치트 시트](./regex.md)

@@ -1034,3 +1034,5 @@ double getRadius() const { return radius; }
 - [Feuille de triche Linux](./linux.md)
 - [Feuille de triche Shell](./shell.md)
 - [Feuille de triche DevOps](./devops.md)
+- [Aide-mémoire GDB](./gdb.md)
+- [Aide-mémoire Rust](./rust.md)

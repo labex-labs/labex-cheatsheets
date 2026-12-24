@@ -794,3 +794,4 @@ CompTIA 자격증의 가치와 인정도.
 - [Docker 치트 시트](./docker.md)
 - [Kubernetes 치트 시트](./kubernetes.md)
 - [Ansible 치트 시트](./ansible.md)
+- [서브넷팅 치트 시트](./subnetting.md)

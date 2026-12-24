@@ -717,3 +717,4 @@ kubectl get pods -o jsonpath='{.items[*].spec.containers[*].image}'
 - [Git 速查表](./git.md)
 - [Red Hat Enterprise Linux 速查表](./rhel.md)
 - [网络安全速查表](./cybersecurity.md)
+- [jq 速查表](./jq.md)

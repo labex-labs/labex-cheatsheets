@@ -305,3 +305,4 @@ description: 'Abre un archivo con vim desde la terminal. Dentro de Vim, pulsa Es
 - [Ubuntu Commands Cheat Sheet](./linux.md)
 - [Git Commands Cheat Sheet](./git.md)
 - [DevOps Cheat Sheet](./devops.md)
+- [Guía rápida de Neovim](./neovim.md)

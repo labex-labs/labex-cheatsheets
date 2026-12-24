@@ -142,6 +142,22 @@ it('finds tmux by topic and jumps to commands written with hyphens', () => {
   expect(first('tmux --split-window')).toBeUndefined()
 })
 
+it('finds topic aliases, titles and copyable commands in localized indexes', () => {
+  for (const lang of ['en', 'zh']) {
+    const index = JSON.parse(readFileSync(`dist/search/${lang}.json`, 'utf8'))
+    const base = lang === 'en' ? '/cheatsheets/' : '/cheatsheets/zh/'
+    const first = (query: string) => searchIndex(index, query, base)[0]?.url
+    for (const [query, slug] of Object.entries({
+      'subnet mask': 'subnetting', 'CIDR': 'subnetting', 'regular expressions': 'regex',
+      'nvim': 'neovim', 'pwsh': 'powershell', 'big o': 'big-o-notation', 'GFM': 'markdown',
+      'claude code cheat sheet': 'claude-code', 'jq': 'jq',
+    })) expect(first(query), query).toBe(base + slug)
+    expect(first('nvim checkhealth')).toContain(base + 'neovim#')
+    expect(first('cargo check')).toContain(base + 'rust#')
+    if (lang === 'en') expect(first('powershell commands cheat sheet')).toBe(base + 'powershell')
+  }
+})
+
 it('loads only the selected search language on demand, retries and navigates with Enter', async () => {
   const { document, Event } = parseHTML(readFileSync('dist/zh.html', 'utf8'))
   const dialog = Object.assign(document.querySelector('#search-dialog')!, { showModal: vi.fn(), close: vi.fn() })

@@ -1048,3 +1048,4 @@ public class ResourceManagement {
 - [Шпаргалка по DevOps](./devops.md)
 - [Шпаргалка по Docker](./docker.md)
 - [Шпаргалка по Kubernetes](./kubernetes.md)
+- [Шпаргалка по нотации «О большое»](./big-o-notation.md)

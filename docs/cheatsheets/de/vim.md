@@ -305,3 +305,4 @@ description: 'Öffne eine Datei mit vim im Terminal. Drücke in Vim zuerst Esc, 
 - [Ubuntu Commands Cheat Sheet](./linux.md)
 - [Git Commands Cheat Sheet](./git.md)
 - [DevOps Cheat Sheet](./devops.md)
+- [Neovim Spickzettel](./neovim.md)

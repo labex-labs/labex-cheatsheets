@@ -1034,3 +1034,5 @@ double getRadius() const { return radius; }
 - [Linux Spickzettel](./linux.md)
 - [Shell Spickzettel](./shell.md)
 - [DevOps Spickzettel](./devops.md)
+- [GDB Spickzettel](./gdb.md)
+- [Rust Spickzettel](./rust.md)

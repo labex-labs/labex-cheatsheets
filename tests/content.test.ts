@@ -14,6 +14,7 @@ it('serves every translated page, local reference, quiz and canonical URL', () =
   expect(sitemap.match(/hreflang="x-default"/g)).toHaveLength(pages.length)
   const anchors = new Map<string, Set<string>>()
   const links = new Set<string>()
+  const quizKeys = new Map<string, string[]>()
   for (const { lang, topic } of pages) {
     const pathname = href(lang, topic)
     const html = readFileSync(`dist/${route(lang, topic) || 'index'}.html`, 'utf8')
@@ -115,6 +116,10 @@ it('serves every translated page, local reference, quiz and canonical URL', () =
     const quizIds = Array.from(source.matchAll(/^:::quiz (.+)$/gm), m => m[1])
     const quizzes = document.querySelectorAll('[data-quiz]')
     expect(Array.from(quizzes, el => el.getAttribute('data-quiz')), pathname).toEqual(quizIds)
+    expect(new Set(quizIds).size, pathname).toBe(quizIds.length)
+    const keys = Array.from(quizzes, el => [el.getAttribute('data-quiz'), el.getAttribute('data-correct')].join(':'))
+    if (lang === 'en') quizKeys.set(topic, keys)
+    else expect(keys, pathname).toEqual(quizKeys.get(topic))
     for (const quiz of quizzes) {
       expect(quiz.querySelectorAll('.choice'), pathname).toHaveLength(4)
       expect(quiz.querySelector('[data-answer]')?.hasAttribute('hidden')).toBe(true)
@@ -129,7 +134,24 @@ it('serves every translated page, local reference, quiz and canonical URL', () =
       if (fragment) expect(anchors.get(path)?.has(decodeURIComponent(fragment)), link).toBe(true)
     }
   }
-}, 30000)
+}, 60000)
+
+it('lists every IPv4 prefix with its contiguous subnet mask and total address count', () => {
+  for (const lang of SUPPORTED_LOCALES) {
+    const file = route(lang, 'subnetting')
+    const { document } = parseHTML(readFileSync(`dist/${file}.html`, 'utf8'))
+    const prefixes = new Set<number>()
+    for (const row of document.querySelectorAll('.comparison tbody tr')) {
+      const [cidr, mask, count] = Array.from(row.querySelectorAll('td'), cell => cell.textContent!)
+      const bits = Number(cidr.slice(1))
+      prefixes.add(bits)
+      const binary = '1'.repeat(bits).padEnd(32, '0')
+      expect(mask, file + cidr).toBe(binary.match(/.{8}/g)!.map(byte => parseInt(byte, 2)).join('.'))
+      expect(Number(count), file + cidr).toBe(2 ** (32 - bits))
+    }
+    expect([...prefixes].sort((a, b) => a - b)).toEqual(Array.from({ length: 33 }, (_, i) => i))
+  }
+})
 
 it('shares the localized header and the four groups of LabEx links on home, article and error pages', () => {
   for (const lang of SUPPORTED_LOCALES) {
@@ -156,8 +178,8 @@ it('shares the localized header and the four groups of LabEx links on home, arti
         null, 'https://github.com/labex-labs/labex-cheatsheets', '#top',
       ])
       const slogan = document.querySelector('footer .signoff h2')!
-      expect(slogan.querySelector('em')?.textContent).toBe(footer.accent)
-      expect(slogan.textContent).toBe([footer.heading, footer.accent].filter(Boolean).join(' ') + footer.suffix)
+      expect(slogan.children).toHaveLength(0)
+      expect(slogan.textContent).toBe(footer.slogan)
     }
   }
 })
@@ -180,4 +202,4 @@ it('indexes every localized section and points each result at the rendered headi
       else expect(snippets, page.url).toEqual(examples.get(slug))
     }
   }
-}, 30000)
+}, 60000)

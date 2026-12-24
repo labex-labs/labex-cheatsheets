@@ -54,3 +54,4 @@ pdfUrl: '/cheatsheets/pdf/python-cheatsheet.pdf'
 - [Folha de Dicas de Desenvolvimento Web](./web-development.md)
 - [Folha de Dicas de Ciência de Dados](./datascience.md)
 - [Folha de Dicas Docker](./docker.md)
+- [Guia rápido de expressões regulares](./regex.md)

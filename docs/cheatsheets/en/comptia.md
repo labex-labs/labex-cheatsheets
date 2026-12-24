@@ -801,3 +801,4 @@ Value and recognition of CompTIA certifications.
 - [Docker Cheat Sheet](./docker.md)
 - [Kubernetes Cheat Sheet](./kubernetes.md)
 - [Ansible Cheat Sheet](./ansible.md)
+- [Subnetting Cheat Sheet](./subnetting.md)

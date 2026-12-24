@@ -726,3 +726,5 @@ dpkg -l | grep package_name
 - [Ansible 치트 시트](./ansible.md)
 - [DevOps 치트 시트](./devops.md)
 - [Python 치트 시트](./python.md)
+- [PowerShell 명령어 치트 시트](./powershell.md)
+- [jq 치트 시트](./jq.md)

@@ -255,17 +255,6 @@ arr.ravel()  # Devuelve vista si es posible
 Usar `-1` en reshape le dice a NumPy que calcule automáticamente esa dimensión basándose en el tamaño total del array y las otras dimensiones especificadas. Esto es útil cuando conoces una dimensión pero quieres que NumPy calcule la otra.
 :::
 
-:::quiz numpy-reshape-1
-¿Qué significa `-1` en `arr.reshape(-1, 1)`?
-
-- [ ] Crea un error
-- [x] NumPy infiere la dimensión automáticamente
-- [ ] Elimina esa dimensión
-- [ ] Establece la dimensión a 1
-
-Usar `-1` en reshape le dice a NumPy que calcule automáticamente esa dimensión basándose en el tamaño total del array y las otras dimensiones especificadas. Esto es útil cuando conoces una dimensión pero quieres que NumPy calcule la otra.
-:::
-
 ### Transposición: `T` / `transpose()`
 
 | Acción | Sintaxis |
@@ -719,3 +708,4 @@ people['age']
 - [Hoja de Trucos de Matplotlib](./matplotlib.md)
 - [Hoja de Trucos de scikit-learn](./sklearn.md)
 - [Hoja de Trucos de Ciencia de Datos](./datascience.md)
+- [Guía rápida de Conda](./conda.md)

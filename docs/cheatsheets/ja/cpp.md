@@ -1034,3 +1034,5 @@ double getRadius() const { return radius; }
 - [Linux チートシート](./linux.md)
 - [Shell チートシート](./shell.md)
 - [DevOps チートシート](./devops.md)
+- [GDB チートシート](./gdb.md)
+- [Rust チートシート](./rust.md)

@@ -726,3 +726,5 @@ dpkg -l | grep nom_paquet
 - [Feuille de triche Ansible](./ansible.md)
 - [Feuille de triche DevOps](./devops.md)
 - [Feuille de triche Python](./python.md)
+- [Aide-mémoire des commandes PowerShell](./powershell.md)
+- [Aide-mémoire jq](./jq.md)

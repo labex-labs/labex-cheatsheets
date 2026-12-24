@@ -726,3 +726,5 @@ dpkg -l | grep package_name
 - [Ansible 速查表](./ansible.md)
 - [DevOps 速查表](./devops.md)
 - [Python 速查表](./python.md)
+- [PowerShell 命令速查表](./powershell.md)
+- [jq 速查表](./jq.md)

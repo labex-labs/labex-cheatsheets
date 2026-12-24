@@ -4,8 +4,11 @@ export const groups = [
     items: [
       { slug: 'linux', name: 'Linux' },
       { slug: 'shell', name: 'Shell' },
+      { slug: 'powershell', name: 'PowerShell' },
+      { slug: 'jq', name: 'jq' },
       { slug: 'tmux', name: 'tmux' },
       { slug: 'vim', name: 'Vim' },
+      { slug: 'neovim', name: 'Neovim' },
       { slug: 'rhel', name: 'Red Hat Enterprise Linux' },
     ],
   },
@@ -14,6 +17,7 @@ export const groups = [
     items: [
       { slug: 'devops', name: 'DevOps' },
       { slug: 'git', name: 'Git' },
+      { slug: 'claude-code', name: 'Claude Code' },
       { slug: 'docker', name: 'Docker' },
       { slug: 'kubernetes', name: 'Kubernetes' },
       { slug: 'ansible', name: 'Ansible' },
@@ -25,10 +29,14 @@ export const groups = [
     items: [
       { slug: 'python', name: 'Python' },
       { slug: 'javascript', name: 'JavaScript' },
+      { slug: 'regex', name: 'Regex' },
       { slug: 'java', name: 'Java' },
       { slug: 'golang', name: 'Golang' },
       { slug: 'c-programming', name: 'C' },
       { slug: 'cpp', name: 'C++' },
+      { slug: 'gdb', name: 'GDB' },
+      { slug: 'rust', name: 'Rust' },
+      { slug: 'big-o-notation', name: 'Big O Notation' },
     ],
   },
   {
@@ -47,6 +55,7 @@ export const groups = [
     items: [
       { slug: 'web-development', name: 'Web Development' },
       { slug: 'html', name: 'HTML' },
+      { slug: 'markdown', name: 'Markdown' },
       { slug: 'css', name: 'CSS' },
       { slug: 'react', name: 'React' },
     ],
@@ -55,6 +64,7 @@ export const groups = [
     id: 'data',
     items: [
       { slug: 'datascience', name: 'Data Science' },
+      { slug: 'conda', name: 'Conda' },
       { slug: 'numpy', name: 'NumPy' },
       { slug: 'pandas', name: 'Pandas' },
       { slug: 'matplotlib', name: 'Matplotlib' },
@@ -65,6 +75,8 @@ export const groups = [
     id: 'cybersecurity',
     items: [
       { slug: 'cybersecurity', name: 'Cybersecurity' },
+      { slug: 'subnetting', name: 'Subnetting' },
+      { slug: 'openssl', name: 'OpenSSL' },
       { slug: 'kali', name: 'Kali Linux' },
       { slug: 'nmap', name: 'Nmap' },
       { slug: 'wireshark', name: 'Wireshark' },

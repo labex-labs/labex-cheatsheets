@@ -261,7 +261,7 @@ tasks:
 
 | Comando | Acción |
 | --- | --- |
-| `notify: Restart nginx` | Definir _handlers_ que se ejecutan cuando son notificados por las tareas. |
+| `notify: Restart nginx` | Definir handlers que se ejecutan cuando son notificados por las tareas. |
 
 ```yaml
 tasks:
@@ -279,14 +279,14 @@ handlers:
 ```
 
 :::quiz ansible-handlers-1
-¿Cuándo se ejecutan los *handlers* de Ansible?
+¿Cuándo se ejecutan los handlers de Ansible?
 
 - [ ] Inmediatamente después de ser definidos
 - [ ] Al inicio del playbook
 - [x] Al final del playbook, solo si son notificados por una tarea
 - [ ] Cada vez que se ejecuta una tarea
 
-Los *handlers* se ejecutan al final del playbook, y solo si son notificados por una tarea que ha cambiado algo. Esto asegura que los servicios solo se reinicien cuando los archivos de configuración se modifican realmente.
+Los handlers se ejecutan al final del playbook, y solo si son notificados por una tarea que ha cambiado algo. Esto asegura que los servicios solo se reinicien cuando los archivos de configuración se modifican realmente.
 :::
 
 ## Variables y Plantillas
@@ -639,7 +639,7 @@ pipelining = True
 
 | Comando | Acción |
 | --- | --- |
-| `ansible-doc -t callback -l` | Mejorar la salida y el registro con plugins de _callback_. |
+| `ansible-doc -t callback -l` | Mejorar la salida y el registro con plugins de callback. |
 
 ```ini
 # Habilitar plugins de callback en ansible.cfg

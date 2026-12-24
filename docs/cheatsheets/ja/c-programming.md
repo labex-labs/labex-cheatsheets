@@ -957,3 +957,4 @@ double calculate_area(double radius) {
 - [Linux チートシート](./linux.md)
 - [Shell チートシート](./shell.md)
 - [DevOps チートシート](./devops.md)
+- [GDB チートシート](./gdb.md)

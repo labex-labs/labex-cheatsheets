@@ -169,3 +169,4 @@ Pulsa `Ctrl+b` y luego `d`. Al volver al mismo equipo, busca la sesión con `tmu
 - [Hoja de trucos de comandos Ubuntu](./linux.md)
 - [Hoja de trucos de comandos Bash](./shell.md)
 - [Hoja de trucos de comandos Vim](./vim.md)
+- [Guía rápida de Neovim](./neovim.md)

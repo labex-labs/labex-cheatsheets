@@ -1121,3 +1121,4 @@ go clean -cache
 - [Feuille de triche Python](./python.md)
 - [Feuille de triche JavaScript](./javascript.md)
 - [Feuille de triche Java](./java.md)
+- [Aide-mémoire Rust](./rust.md)

@@ -801,3 +801,4 @@ Valor y reconocimiento de las certificaciones CompTIA.
 - [Hoja de Trucos de Docker](./docker.md)
 - [Hoja de Trucos de Kubernetes](./kubernetes.md)
 - [Hoja de Trucos de Ansible](./ansible.md)
+- [Guía rápida de subnetting](./subnetting.md)

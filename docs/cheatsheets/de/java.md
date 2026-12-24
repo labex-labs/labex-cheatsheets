@@ -1048,3 +1048,4 @@ public class ResourceManagement {
 - [DevOps Spickzettel](./devops.md)
 - [Docker Spickzettel](./docker.md)
 - [Kubernetes Spickzettel](./kubernetes.md)
+- [Big-O-Notation Spickzettel](./big-o-notation.md)

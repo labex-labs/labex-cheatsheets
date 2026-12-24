@@ -651,3 +651,5 @@ git read-tree -m -u HEAD
 - [Ansible 速查表](./ansible.md)
 - [Python 速查表](./python.md)
 - [JavaScript 速查表](./javascript.md)
+- [Markdown 速查表](./markdown.md)
+- [Claude Code 速查表](./claude-code.md)

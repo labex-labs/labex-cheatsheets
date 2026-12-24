@@ -702,3 +702,4 @@ update-grub
 - [Ansible Spickzettel](./ansible.md)
 - [DevOps Spickzettel](./devops.md)
 - [Cybersicherheit Spickzettel](./cybersecurity.md)
+- [OpenSSL Spickzettel](./openssl.md)

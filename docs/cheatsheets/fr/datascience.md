@@ -762,3 +762,4 @@ def data_quality_report(df):
 - [Feuille de triche Base de données](./database.md)
 - [Feuille de triche JavaScript](./javascript.md)
 - [Feuille de triche DevOps](./devops.md)
+- [Aide-mémoire Conda](./conda.md)

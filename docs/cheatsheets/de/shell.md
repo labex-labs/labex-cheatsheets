@@ -726,3 +726,5 @@ dpkg -l | grep paket_name
 - [Ansible Spickzettel](./ansible.md)
 - [DevOps Spickzettel](./devops.md)
 - [Python Spickzettel](./python.md)
+- [PowerShell-Befehle Spickzettel](./powershell.md)
+- [jq Spickzettel](./jq.md)

@@ -957,3 +957,4 @@ double calculate_area(double radius) {
 - [Linux Spickzettel](./linux.md)
 - [Shell Spickzettel](./shell.md)
 - [DevOps Spickzettel](./devops.md)
+- [GDB Spickzettel](./gdb.md)

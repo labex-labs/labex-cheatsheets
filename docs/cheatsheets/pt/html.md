@@ -859,3 +859,4 @@ function Component() { return (
 - [Folha de Dicas de Linux](./linux.md)
 - [Folha de Dicas de Shell](./shell.md)
 - [Folha de Dicas de Docker](./docker.md)
+- [Guia rápido de Markdown](./markdown.md)

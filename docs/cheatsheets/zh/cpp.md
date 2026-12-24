@@ -1034,3 +1034,5 @@ double getRadius() const { return radius; }
 - [Linux 速查表](./linux.md)
 - [Shell 速查表](./shell.md)
 - [DevOps 速查表](./devops.md)
+- [GDB 速查表](./gdb.md)
+- [Rust 速查表](./rust.md)

@@ -721,3 +721,4 @@ kubectl get pods -o jsonpath='{.items[*].spec.containers[*].image}'
 - [Git Spickzettel](./git.md)
 - [Red Hat Enterprise Linux Spickzettel](./rhel.md)
 - [Cybersecurity Spickzettel](./cybersecurity.md)
+- [jq Spickzettel](./jq.md)

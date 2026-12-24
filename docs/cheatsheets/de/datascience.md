@@ -763,3 +763,4 @@ def data_quality_report(df):
 - [Datenbank Spickzettel](./database.md)
 - [JavaScript Spickzettel](./javascript.md)
 - [DevOps Spickzettel](./devops.md)
+- [Conda Spickzettel](./conda.md)

@@ -1035,3 +1035,5 @@ double getRadius() const { return radius; }
 - [Hoja de Trucos de Linux](./linux.md)
 - [Hoja de Trucos de Shell](./shell.md)
 - [Hoja de Trucos de DevOps](./devops.md)
+- [Guía rápida de GDB](./gdb.md)
+- [Guía rápida de Rust](./rust.md)

@@ -801,3 +801,4 @@ Valeur et reconnaissance des certifications CompTIA.
 - [Feuille de triche Docker](./docker.md)
 - [Feuille de triche Kubernetes](./kubernetes.md)
 - [Feuille de triche Ansible](./ansible.md)
+- [Aide-mémoire des sous-réseaux IPv4](./subnetting.md)

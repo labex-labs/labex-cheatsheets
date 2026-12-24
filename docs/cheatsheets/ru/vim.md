@@ -305,3 +305,4 @@ description: 'Откройте файл командой vim в терминал
 - [Ubuntu Commands Cheat Sheet](./linux.md)
 - [Git Commands Cheat Sheet](./git.md)
 - [DevOps Cheat Sheet](./devops.md)
+- [Шпаргалка по Neovim](./neovim.md)

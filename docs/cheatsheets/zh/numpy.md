@@ -255,17 +255,6 @@ arr.ravel()  # 尽可能返回视图
 在重塑中使用 `-1` 告诉 NumPy 根据数组的总大小和其他指定的维度自动计算该维度。当你只知道一个维度而希望 NumPy 找出另一个维度时，这很有用。
 :::
 
-:::quiz numpy-reshape-1
-在 `arr.reshape(-1, 1)` 中，`-1` 代表什么？
-
-- [ ] 它会产生一个错误
-- [x] NumPy 会自动推断维度
-- [ ] 它会移除该维度
-- [ ] 它将维度设置为 1
-
-在重塑中使用 `-1` 告诉 NumPy 根据数组的总大小和其他指定的维度自动计算该维度。当你只知道一个维度而希望 NumPy 找出另一个维度时，这很有用。
-:::
-
 ### 转置：`T` / `transpose()`
 
 | 操作 | 语法 |
@@ -719,3 +708,4 @@ people['age']
 - [Matplotlib 速查表](./matplotlib.md)
 - [scikit-learn 速查表](./sklearn.md)
 - [数据科学速查表](./datascience.md)
+- [Conda 速查表](./conda.md)

@@ -702,3 +702,4 @@ update-grub
 - [Ansible 速查表](./ansible.md)
 - [DevOps 速查表](./devops.md)
 - [网络安全速查表](./cybersecurity.md)
+- [OpenSSL 速查表](./openssl.md)

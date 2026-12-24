@@ -702,3 +702,4 @@ update-grub
 - [Шпаргалка по Ansible](./ansible.md)
 - [Шпаргалка по DevOps](./devops.md)
 - [Шпаргалка по кибербезопасности](./cybersecurity.md)
+- [Шпаргалка по OpenSSL](./openssl.md)

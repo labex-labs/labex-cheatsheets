@@ -305,3 +305,4 @@ description: '터미널에서 vim으로 파일을 여세요. 편집기에서 아
 - [Ubuntu Commands Cheat Sheet](./linux.md)
 - [Git Commands Cheat Sheet](./git.md)
 - [DevOps Cheat Sheet](./devops.md)
+- [Neovim 치트 시트](./neovim.md)

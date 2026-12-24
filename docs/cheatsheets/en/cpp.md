@@ -1034,3 +1034,5 @@ double getRadius() const { return radius; }
 - [Linux Cheat Sheet](./linux.md)
 - [Shell Cheat Sheet](./shell.md)
 - [DevOps Cheat Sheet](./devops.md)
+- [GDB Cheat Sheet](./gdb.md)
+- [Rust Cheat Sheet](./rust.md)

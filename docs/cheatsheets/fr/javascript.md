@@ -113,7 +113,7 @@ Quelle est une caractéristique clé des fonctions fléchées ?
 - [x] Elles héritent de `this` de la portée englobante
 - [ ] Elles ne peuvent pas retourner de valeurs
 
-Les fonctions fléchées n'ont pas leur propre liaison `this`. Au lieu de cela, elles héritent de `this` de la portée lexicale (englobante), ce qui les rend utiles pour les rappels (*callbacks*) et les gestionnaires d'événements où vous souhaitez préserver le contexte.
+Les fonctions fléchées n'ont pas leur propre liaison `this`. Au lieu de cela, elles héritent de `this` de la portée lexicale (englobante), ce qui les rend utiles pour les rappels (callbacks) et les gestionnaires d'événements où vous souhaitez préserver le contexte.
 :::
 
 ### Fonctions d'Ordre Supérieur
@@ -215,7 +215,7 @@ const person = {
 }
 ```
 
-### Affectation par Décomposition (_Destructuring_)
+### Affectation par Décomposition (Destructuring)
 
 <!-- quick: const { name } = user; -->
 
@@ -493,7 +493,7 @@ Promise.race(promises).then((firstResponse) => console.log('Première réponse')
 
 ## Fonctionnalités Modernes ES6+
 
-### Littéraux de Modèle et Opérateur de Propagation (_Spread Operator_)
+### Littéraux de Modèle et Opérateur de Propagation (Spread Operator)
 
 | Action | Syntaxe |
 | --- | --- |
@@ -831,3 +831,4 @@ const measurements = performance.getEntriesByType('measure')
 - [Feuille de triche CSS](./css.md)
 - [Feuille de triche React](./react.md)
 - [Feuille de triche Développement Web](./web-development.md)
+- [Aide-mémoire des expressions régulières](./regex.md)

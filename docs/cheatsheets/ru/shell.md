@@ -726,3 +726,5 @@ dpkg -l | grep package_name
 - [Шпаргалка по Ansible](./ansible.md)
 - [Шпаргалка по DevOps](./devops.md)
 - [Шпаргалка по Python](./python.md)
+- [Шпаргалка по командам PowerShell](./powershell.md)
+- [Шпаргалка по jq](./jq.md)

@@ -801,3 +801,4 @@ Cloud+: 30 CEU за 3 года
 - [Справочник по Docker](./docker.md)
 - [Справочник по Kubernetes](./kubernetes.md)
 - [Справочник по Ansible](./ansible.md)
+- [Шпаргалка по подсетям IPv4](./subnetting.md)

@@ -169,3 +169,4 @@ Pressione `Ctrl+b` e depois `d`. Ao voltar à mesma máquina, procure a sessão 
 - [Folha de consulta de comandos Ubuntu](./linux.md)
 - [Folha de consulta de comandos Bash](./shell.md)
 - [Folha de consulta de comandos Vim](./vim.md)
+- [Guia rápido de Neovim](./neovim.md)

@@ -10,6 +10,10 @@ interface SheetIndex {
 const aliases = new Map([
   ['k8s', 'kubernetes'], ['js', 'javascript'], ['postgres', 'postgresql'],
   ['go', 'golang'], ['sql', 'database'], ['bash', 'shell'], ['ubuntu', 'linux'],
+  ['nvim', 'neovim'], ['pwsh', 'powershell'], ['md', 'markdown'], ['gfm', 'markdown'],
+  ['cidr', 'subnetting'], ['subnet', 'subnetting'], ['subnet mask', 'subnetting'],
+  ['regexp', 'regex'], ['regular expression', 'regex'], ['regular expressions', 'regex'],
+  ['bigo', 'big-o-notation'], ['big o', 'big-o-notation'],
 ])
 
 const normalize = (text: string) => text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').trim()
@@ -19,16 +23,17 @@ export function searchIndex(index: SheetIndex[], query: string, current: string)
   const q = normalize(query).replace(/\s+cheat\s?sheet$/, '')
   // Match split-window against “Split a window” while keeping flags like --help intact.
   const terms = q.split(/\s+/).flatMap(term => /^[a-z]+(-[a-z]+)+$/.test(term) ? term.split('-') : term)
-  const alias = aliases.get(terms[0])
+  const alias = aliases.get(q) ?? aliases.get(terms[0])
   for (const page of index) {
     const here = page.url === current
     const name = normalize(page.name)
     const slug = page.url.split('/').pop()
     const matchesAlias = alias === slug
     const keywords = normalize(page.name + ' ' + page.title + ' ' + slug + (matchesAlias ? ' ' + terms[0] : ''))
-    if (terms.every(term => keywords.includes(term))) {
+    const exact = name === q || slug === q || aliases.get(q) === slug
+    if (exact || terms.every(term => keywords.includes(term))) {
       results.push({ title: page.title, context: page.name, url: page.url,
-        score: name === q || slug === q || (matchesAlias && terms.length === 1) ? 20 : name.startsWith(q) ? 13 : 8 })
+        score: exact ? 20 : name.startsWith(q) ? 13 : 8 })
     }
     if (!q) continue
     for (const [title, id, example, task] of page.sections) {

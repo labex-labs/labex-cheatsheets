@@ -765,3 +765,4 @@ def data_quality_report(df):
 - [Database Cheat Sheet](./database.md)
 - [JavaScript Cheat Sheet](./javascript.md)
 - [DevOps Cheat Sheet](./devops.md)
+- [Conda Cheat Sheet](./conda.md)

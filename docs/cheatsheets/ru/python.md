@@ -54,3 +54,4 @@ pdfUrl: '/cheatsheets/pdf/python-cheatsheet.pdf'
 - [Шпаргалка по веб-разработке](./web-development.md)
 - [Шпаргалка по науке о данных](./datascience.md)
 - [Шпаргалка по Docker](./docker.md)
+- [Шпаргалка по регулярным выражениям](./regex.md)

@@ -169,3 +169,4 @@ Drücke `Ctrl+b` und dann `d`. Nach der erneuten Anmeldung findest du die Sitzun
 - [Ubuntu Befehle Spickzettel](./linux.md)
 - [Bash Befehle Spickzettel](./shell.md)
 - [Vim Befehle Spickzettel](./vim.md)
+- [Neovim Spickzettel](./neovim.md)

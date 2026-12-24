@@ -717,3 +717,4 @@ kubectl get pods -o jsonpath='{.items[*].spec.containers[*].image}'
 - [Feuille de triche Git](./git.md)
 - [Feuille de triche Red Hat Enterprise Linux](./rhel.md)
 - [Feuille de triche Cybersécurité](./cybersecurity.md)
+- [Aide-mémoire jq](./jq.md)

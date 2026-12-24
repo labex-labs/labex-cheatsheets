@@ -169,3 +169,4 @@ tmux list-keys -T prefix
 - [Ubuntu 命令速查表](./linux.md)
 - [Bash 命令速查表](./shell.md)
 - [Vim 命令速查表](./vim.md)
+- [Neovim 速查表](./neovim.md)

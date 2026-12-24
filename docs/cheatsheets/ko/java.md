@@ -1048,3 +1048,4 @@ public class ResourceManagement {
 - [DevOps 치트 시트](./devops.md)
 - [Docker 치트 시트](./docker.md)
 - [Kubernetes 치트 시트](./kubernetes.md)
+- [빅오 표기법 치트 시트](./big-o-notation.md)

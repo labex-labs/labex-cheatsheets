@@ -651,3 +651,5 @@ git read-tree -m -u HEAD
 - [Справочник Ansible](./ansible.md)
 - [Справочник Python](./python.md)
 - [Справочник JavaScript](./javascript.md)
+- [Шпаргалка по Markdown](./markdown.md)
+- [Шпаргалка по Claude Code](./claude-code.md)

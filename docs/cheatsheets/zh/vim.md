@@ -305,3 +305,4 @@ description: '在终端用 vim 打开文件。进入编辑器后，先按 Esc �
 - [Ubuntu Commands Cheat Sheet](./linux.md)
 - [Git Commands Cheat Sheet](./git.md)
 - [DevOps Cheat Sheet](./devops.md)
+- [Neovim 速查表](./neovim.md)

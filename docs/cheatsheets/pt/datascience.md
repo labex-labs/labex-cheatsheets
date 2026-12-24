@@ -765,3 +765,4 @@ def data_quality_report(df):
 - [Folha de Dicas de Banco de Dados](./database.md)
 - [Folha de Dicas de JavaScript](./javascript.md)
 - [Folha de Dicas de DevOps](./devops.md)
+- [Guia rápido de Conda](./conda.md)

@@ -651,3 +651,5 @@ git read-tree -m -u HEAD
 - [Ansible 치트 시트](./ansible.md)
 - [Python 치트 시트](./python.md)
 - [JavaScript 치트 시트](./javascript.md)
+- [Markdown 치트 시트](./markdown.md)
+- [Claude Code 치트 시트](./claude-code.md)

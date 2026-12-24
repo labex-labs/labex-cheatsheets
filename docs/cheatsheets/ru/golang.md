@@ -1121,3 +1121,4 @@ go clean -cache
 - [Python Cheat Sheet](./python.md)
 - [JavaScript Cheat Sheet](./javascript.md)
 - [Java Cheat Sheet](./java.md)
+- [Шпаргалка по Rust](./rust.md)

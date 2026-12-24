@@ -305,3 +305,4 @@ description: 'Abra um arquivo com vim no terminal. No Vim, pressione Esc para vo
 - [Ubuntu Commands Cheat Sheet](./linux.md)
 - [Git Commands Cheat Sheet](./git.md)
 - [DevOps Cheat Sheet](./devops.md)
+- [Guia rápido de Neovim](./neovim.md)

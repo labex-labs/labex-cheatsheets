@@ -1121,3 +1121,4 @@ go clean -cache
 - [Python Spickzettel](./python.md)
 - [JavaScript Spickzettel](./javascript.md)
 - [Java Spickzettel](./java.md)
+- [Rust Spickzettel](./rust.md)

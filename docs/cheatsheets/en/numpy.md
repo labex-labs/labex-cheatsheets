@@ -255,17 +255,6 @@ What does `-1` mean in `arr.reshape(-1, 1)`?
 Using `-1` in reshape tells NumPy to automatically calculate that dimension based on the array's total size and the other specified dimensions. This is useful when you know one dimension but want NumPy to figure out the other.
 :::
 
-:::quiz numpy-reshape-1
-What does `-1` mean in `arr.reshape(-1, 1)`?
-
-- [ ] It creates an error
-- [x] NumPy infers the dimension automatically
-- [ ] It removes that dimension
-- [ ] It sets the dimension to 1
-
-Using `-1` in reshape tells NumPy to automatically calculate that dimension based on the array's total size and the other specified dimensions. This is useful when you know one dimension but want NumPy to figure out the other.
-:::
-
 ### Transposing: `T` / `transpose()`
 
 | Task | Syntax |
@@ -719,3 +708,4 @@ people['age']
 - [Matplotlib Cheat Sheet](./matplotlib.md)
 - [scikit-learn Cheat Sheet](./sklearn.md)
 - [Data Science Cheat Sheet](./datascience.md)
+- [Conda Cheat Sheet](./conda.md)

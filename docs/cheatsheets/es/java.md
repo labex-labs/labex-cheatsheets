@@ -1048,3 +1048,4 @@ public class ResourceManagement {
 - [Hoja de Trucos de DevOps](./devops.md)
 - [Hoja de Trucos de Docker](./docker.md)
 - [Hoja de Trucos de Kubernetes](./kubernetes.md)
+- [Guía rápida de notación Big O](./big-o-notation.md)

@@ -1,18 +1,36 @@
 # LabEx Cheat Sheets
 
-[Browse the cheat sheets](https://labex.io/cheatsheets/) · [Writing guide](docs/I18N.md) · [Contributing](#contributing)
+[Browse online](https://labex.io/cheatsheets/) · [Topic index](#cheat-sheet-index) · [Run locally](#run-locally) · [Contribute](#contributing)
 
-Quick references for 38 developer topics in nine languages. Press `/` or
-`Ctrl/Cmd + K` to search, then use the arrow keys and Enter to jump to a
-section. Copy a single example or a complete code block, or select the
-`#` beside a heading to share its link.
+Look up a command, copy a working example or download a printable PDF.
+LabEx Cheat Sheets covers 50 topics in nine languages.
+
+Press `/` or `Ctrl` + `K` (`⌘` + `K` on macOS) on the site to search by topic
+or command. Select the `#` beside a heading to share a link to that section.
+
+## Cheat sheet index
+
+| Category | Cheat sheets |
+| --- | --- |
+| Linux & Shell | [Linux (Ubuntu)](https://labex.io/cheatsheets/linux) · [Bash](https://labex.io/cheatsheets/shell) · [PowerShell commands](https://labex.io/cheatsheets/powershell) · [jq](https://labex.io/cheatsheets/jq) · [tmux](https://labex.io/cheatsheets/tmux) · [Vim](https://labex.io/cheatsheets/vim) · [Neovim](https://labex.io/cheatsheets/neovim) · [Red Hat Enterprise Linux](https://labex.io/cheatsheets/rhel) |
+| DevOps & Git | [DevOps](https://labex.io/cheatsheets/devops) · [Git](https://labex.io/cheatsheets/git) · [Claude Code](https://labex.io/cheatsheets/claude-code) · [Docker](https://labex.io/cheatsheets/docker) · [Kubernetes](https://labex.io/cheatsheets/kubernetes) · [Ansible](https://labex.io/cheatsheets/ansible) · [Jenkins](https://labex.io/cheatsheets/jenkins) |
+| Programming | [Python](https://labex.io/cheatsheets/python) · [JavaScript](https://labex.io/cheatsheets/javascript) · [Regular expressions (Regex)](https://labex.io/cheatsheets/regex) · [Java](https://labex.io/cheatsheets/java) · [Go (Golang)](https://labex.io/cheatsheets/golang) · [C](https://labex.io/cheatsheets/c-programming) · [C++](https://labex.io/cheatsheets/cpp) · [GDB](https://labex.io/cheatsheets/gdb) · [Rust](https://labex.io/cheatsheets/rust) · [Big O Notation](https://labex.io/cheatsheets/big-o-notation) |
+| Databases | [SQL](https://labex.io/cheatsheets/database) · [MySQL](https://labex.io/cheatsheets/mysql) · [PostgreSQL](https://labex.io/cheatsheets/postgresql) · [SQLite](https://labex.io/cheatsheets/sqlite) · [MongoDB](https://labex.io/cheatsheets/mongodb) · [Redis](https://labex.io/cheatsheets/redis) |
+| Web Development | [Web Development](https://labex.io/cheatsheets/web-development) · [HTML](https://labex.io/cheatsheets/html) · [Markdown](https://labex.io/cheatsheets/markdown) · [CSS](https://labex.io/cheatsheets/css) · [React](https://labex.io/cheatsheets/react) |
+| Data Science | [Data Science](https://labex.io/cheatsheets/datascience) · [Conda](https://labex.io/cheatsheets/conda) · [NumPy](https://labex.io/cheatsheets/numpy) · [Pandas](https://labex.io/cheatsheets/pandas) · [Matplotlib](https://labex.io/cheatsheets/matplotlib) · [scikit-learn](https://labex.io/cheatsheets/sklearn) |
+| Cybersecurity | [Cybersecurity](https://labex.io/cheatsheets/cybersecurity) · [Subnetting & CIDR](https://labex.io/cheatsheets/subnetting) · [OpenSSL](https://labex.io/cheatsheets/openssl) · [Kali Linux](https://labex.io/cheatsheets/kali) · [Nmap](https://labex.io/cheatsheets/nmap) · [Wireshark](https://labex.io/cheatsheets/wireshark) · [Hydra](https://labex.io/cheatsheets/hydra) · [CompTIA](https://labex.io/cheatsheets/comptia) |
+
+<details>
+<summary>Homepage preview from the 38-topic edition</summary>
 
 [![LabEx Cheat Sheets homepage with search and the Linux, DevOps and programming topic lists](docs/images/homepage.png)](https://labex.io/cheatsheets/)
+
+</details>
 
 ## Run locally
 
 Use Node.js 24 (see [.nvmrc](.nvmrc)) and pnpm 12. From the repository root,
-install both workspaces and start the local Worker with local KV.
+install the dependencies and start the Worker with a local KV store.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -86,23 +104,17 @@ Treat these values as public. Keep private tokens out of the site build.
   `VITE_DOCSEARCH_API_KEY` together to use Algolia DocSearch. The key
   appears in public HTML and must be a search-only key.
 
-## Build and deployment
+## Build and preview
 
-`pnpm build` generates the static site in `dist/`. The [Worker configuration](worker/cloudflare.config.ts)
+`pnpm build` generates the static site in `dist/`. The Worker
 mounts those assets at `/cheatsheets` and routes `/cheatsheets/api` to the
 Worker first. With a session cookie, even the local Worker can contact the
 LabEx identity service. Automated tests simulate that service.
 
-Maintainers can run `pnpm run cf:build` to package the site and Worker, or
-`pnpm run cf:dry-run` to validate the package without uploading it. Forks
-should configure their own Worker name, routes and KV namespace before
-deploying. An authenticated `pnpm run deploy` builds and deploys both
-the Worker and static assets.
-
-In the upstream repository, pushes to `master` trigger Cloudflare Workers
-Builds. It runs `pnpm run cf:build` from the repository root, then deploys
-that build with `pnpm --dir worker exec cf deploy --prebuilt`. GitHub
-Actions runs checks separately.
+Run `pnpm run cf:build` to package the site and Worker. Use
+`pnpm run cf:dry-run` to validate the package without publishing it.
+To deploy a fork, update the Worker name, routes and KV namespace in the
+[Worker configuration](worker/cloudflare.config.ts) to use your own resources.
 
 ## License
 

@@ -1048,3 +1048,4 @@ public class ResourceManagement {
 - [DevOps Cheat Sheet](./devops.md)
 - [Docker Cheat Sheet](./docker.md)
 - [Kubernetes Cheat Sheet](./kubernetes.md)
+- [Guia rápido de notação Big O](./big-o-notation.md)

@@ -1121,3 +1121,4 @@ go clean -cache
 - [Python チートシート](./python.md)
 - [JavaScript チートシート](./javascript.md)
 - [Java チートシート](./java.md)
+- [Rust チートシート](./rust.md)

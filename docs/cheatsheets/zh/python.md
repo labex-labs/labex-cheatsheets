@@ -54,3 +54,4 @@ pdfUrl: '/cheatsheets/pdf/python-cheatsheet.pdf'
 - [Web 开发速查表](./web-development.md)
 - [数据科学速查表](./datascience.md)
 - [Docker 速查表](./docker.md)
+- [正则表达式速查表](./regex.md)

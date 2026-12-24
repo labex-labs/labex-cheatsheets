@@ -1034,3 +1034,5 @@ double getRadius() const { return radius; }
 - [Шпаргалка по Linux](./linux.md)
 - [Шпаргалка по Shell](./shell.md)
 - [Шпаргалка по DevOps](./devops.md)
+- [Шпаргалка по GDB](./gdb.md)
+- [Шпаргалка по Rust](./rust.md)

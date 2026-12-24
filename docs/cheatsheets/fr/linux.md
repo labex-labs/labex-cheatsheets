@@ -702,3 +702,4 @@ update-grub
 - [Feuille de triche Ansible](./ansible.md)
 - [Feuille de triche DevOps](./devops.md)
 - [Feuille de triche Cybersécurité](./cybersecurity.md)
+- [Aide-mémoire OpenSSL](./openssl.md)
