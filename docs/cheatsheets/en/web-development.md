@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'Web Development Cheat Sheet | LabEx'
-description: 'Learn web development with this comprehensive cheat sheet. Quick reference for HTML, CSS, JavaScript, APIs, responsive design, performance optimization, and full-stack development essentials.'
+description: 'Build a page with semantic HTML, arrange content with CSS and use JavaScript to select elements and inspect data.'
 pdfUrl: '/cheatsheets/pdf/web-development-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Web Development Cheat Sheet
-</base-title>
+# Web Development Cheat Sheet
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/learn/web-development">Learn Web Development with Hands-On Labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Learn web development through hands-on labs and real-world scenarios. LabEx provides comprehensive web development courses covering essential HTML, CSS, JavaScript, DOM manipulation, and responsive design. Master building interactive and responsive websites for modern web development workflows.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Learn Web Development with Hands-On Labs](https://labex.io/learn/web-development)
+>
+> Learn web development through hands-on labs and real-world scenarios. LabEx provides comprehensive web development courses covering essential HTML, CSS, JavaScript, DOM manipulation, and responsive design. Master building interactive and responsive websites for modern web development workflows.
 
 ## HTML Fundamentals & Document Structure
 
 ### Basic HTML Structure: `<!DOCTYPE html>`
 
-Create the foundation of every web page.
+| Task | Syntax |
+| --- | --- |
+| Create the foundation of every web page. | `<!doctype html>` |
 
 ```html
 <!DOCTYPE html>
@@ -43,7 +37,11 @@ Create the foundation of every web page.
 
 ### Semantic Elements: `<header>` / `<main>` / `<footer>`
 
-Use meaningful HTML5 semantic elements for better structure.
+<!-- quick: <main>Content</main> -->
+
+| Task | Syntax |
+| --- | --- |
+| Use meaningful HTML5 semantic elements for better structure. | `<main><article>Text</article></main>` |
 
 ```html
 <header>
@@ -65,24 +63,22 @@ Use meaningful HTML5 semantic elements for better structure.
 </footer>
 ```
 
-<BaseQuiz id="webdev-semantic-1" correct="B">
-  <template #question>
-    What is the main benefit of using semantic HTML elements like <code>header</code>, <code>main</code>, and <code>footer</code>?
-  </template>
-  
-  <BaseQuizOption value="A">They make the page load faster</BaseQuizOption>
-  <BaseQuizOption value="B" correct>They improve accessibility and SEO by providing meaning to the structure</BaseQuizOption>
-  <BaseQuizOption value="C">They automatically style the page</BaseQuizOption>
-  <BaseQuizOption value="D">They are required for JavaScript to work</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Semantic HTML elements provide meaning to the document structure, making it easier for screen readers, search engines, and developers to understand the content organization. This improves accessibility and SEO.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz webdev-semantic-1
+What is the main benefit of using semantic HTML elements like `header`, `main`, and `footer`?
+
+- [ ] They make the page load faster
+- [x] They improve accessibility and SEO by providing meaning to the structure
+- [ ] They automatically style the page
+- [ ] They are required for JavaScript to work
+
+Semantic HTML elements provide meaning to the document structure, making it easier for screen readers, search engines, and developers to understand the content organization. This improves accessibility and SEO.
+:::
 
 ### Text Elements: `<h1>` to `<h6>` / `<p>`
 
-Structure content with proper heading hierarchy and paragraphs.
+| Task | Syntax |
+| --- | --- |
+| Structure content with proper heading hierarchy and paragraphs. | `<h1>Title</h1><p>Body</p>` |
 
 ```html
 <h1>Main Title</h1>
@@ -96,7 +92,9 @@ Structure content with proper heading hierarchy and paragraphs.
 
 ### Lists: `<ul>` / `<ol>` / `<li>`
 
-Create organized lists of information.
+| Task | Syntax |
+| --- | --- |
+| Create organized lists of information. | `<ul><li>Item</li></ul>` |
 
 ```html
 <!-- Unordered list -->
@@ -116,7 +114,9 @@ Create organized lists of information.
 
 ### Images & Media: `<img>` / `<video>` / `<audio>`
 
-Embed multimedia content with proper attributes.
+| Task | Syntax |
+| --- | --- |
+| Embed multimedia content with proper attributes. | `<img src="logo.svg" alt="LabEx">` |
 
 ```html
 <!-- Image with alt text -->
@@ -136,7 +136,9 @@ Embed multimedia content with proper attributes.
 
 ### Tables: `<table>` / `<tr>` / `<td>`
 
-Display tabular data with proper structure.
+| Task | Syntax |
+| --- | --- |
+| Display tabular data with proper structure. | `<table><tr><td>Value</td></tr></table>` |
 
 ```html
 <table>
@@ -161,7 +163,9 @@ Display tabular data with proper structure.
 
 ### Form Structure: `<form>`
 
-Create the container for user inputs and controls.
+| Task | Syntax |
+| --- | --- |
+| Create the container for user inputs and controls. | `<form method="post"><button>Submit</button></form>` |
 
 ```html
 <form action="/submit" method="POST">
@@ -177,7 +181,11 @@ Create the container for user inputs and controls.
 
 ### Input Types: `type="text"` / `type="email"`
 
-Use appropriate input types for different data.
+<!-- quick: <input type="email" required> -->
+
+| Task | Syntax |
+| --- | --- |
+| Use appropriate input types for different data. | `<input type="email" required>` |
 
 ```html
 <input type="text" placeholder="Enter your name" />
@@ -192,7 +200,9 @@ Use appropriate input types for different data.
 
 ### Form Controls: `<select>` / `<textarea>`
 
-Provide various ways for users to input information.
+| Task | Syntax |
+| --- | --- |
+| Provide various ways for users to input information. | `<select><option>First</option></select>` |
 
 ```html
 <select name="country" id="country">
@@ -213,7 +223,9 @@ Provide various ways for users to input information.
 
 ### CSS Selectors: `element` / `.class` / `#id`
 
-Target HTML elements for styling with different selector types.
+| Task | Syntax |
+| --- | --- |
+| Target HTML elements for styling with different selector types. | `.item { color: teal; }` |
 
 ```css
 /* Element selector */
@@ -242,7 +254,9 @@ h1 {
 
 ### Box Model: `margin` / `padding` / `border`
 
-Control spacing and layout with the CSS box model.
+| Task | Syntax |
+| --- | --- |
+| Control spacing and layout with the CSS box model. | `.box { box-sizing: border-box; padding: 1rem; }` |
 
 ```css
 .box {
@@ -261,24 +275,24 @@ Control spacing and layout with the CSS box model.
 }
 ```
 
-<BaseQuiz id="webdev-boxmodel-1" correct="B">
-  <template #question>
-    What is the difference between <code>margin</code> and <code>padding</code> in CSS?
-  </template>
-  
-  <BaseQuizOption value="A">There is no difference</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Margin is space outside the element, padding is space inside the element</BaseQuizOption>
-  <BaseQuizOption value="C">Margin is for horizontal spacing, padding is for vertical spacing</BaseQuizOption>
-  <BaseQuizOption value="D">Margin is for borders, padding is for content</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Margin creates space outside the element's border (between elements), while padding creates space inside the element between the content and the border. Both affect spacing but in different areas.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz webdev-boxmodel-1
+What is the difference between `margin` and `padding` in CSS?
+
+- [ ] There is no difference
+- [x] Margin is space outside the element, padding is space inside the element
+- [ ] Margin is for horizontal spacing, padding is for vertical spacing
+- [ ] Margin is for borders, padding is for content
+
+Margin creates space outside the element's border (between elements), while padding creates space inside the element between the content and the border. Both affect spacing but in different areas.
+:::
 
 ### Flexbox: `display: flex`
 
-Create flexible and responsive layouts easily.
+<!-- quick: display: flex; gap: 1rem; -->
+
+| Task | Syntax |
+| --- | --- |
+| Create flexible and responsive layouts easily. | `.row { display: flex; gap: 1rem; }` |
 
 ```css
 .container {
@@ -299,24 +313,24 @@ Create flexible and responsive layouts easily.
 }
 ```
 
-<BaseQuiz id="webdev-flexbox-1" correct="A">
-  <template #question>
-    What does <code>justify-content: center</code> do in Flexbox?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Centers flex items along the main axis (horizontally by default)</BaseQuizOption>
-  <BaseQuizOption value="B">Centers items vertically</BaseQuizOption>
-  <BaseQuizOption value="C">Spaces items evenly</BaseQuizOption>
-  <BaseQuizOption value="D">Stretches items to fill space</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>justify-content</code> controls alignment along the main axis (horizontal by default). <code>center</code> centers all flex items in the container. Use <code>align-items</code> to control cross-axis (vertical) alignment.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz webdev-flexbox-1
+What does `justify-content: center` do in Flexbox?
+
+- [x] Centers flex items along the main axis (horizontally by default)
+- [ ] Centers items vertically
+- [ ] Spaces items evenly
+- [ ] Stretches items to fill space
+
+`justify-content` controls alignment along the main axis (horizontal by default). `center` centers all flex items in the container. Use `align-items` to control cross-axis (vertical) alignment.
+:::
 
 ### Grid Layout: `display: grid`
 
-Create complex two-dimensional layouts.
+<!-- quick: display: grid; place-items: center; -->
+
+| Task | Syntax |
+| --- | --- |
+| Create complex two-dimensional layouts. | `.grid { display: grid; grid-template-columns: repeat(2, 1fr); }` |
 
 ```css
 .grid-container {
@@ -344,7 +358,9 @@ Create complex two-dimensional layouts.
 
 ### Variables: `let` / `const` / `var`
 
-Store and manipulate data with different variable declarations.
+| Task | Syntax |
+| --- | --- |
+| Store and manipulate data with different variable declarations. | `const count = 3` |
 
 ```javascript
 // Modern variable declarations
@@ -366,7 +382,9 @@ let user = {
 
 ### Functions: `function` / Arrow Functions
 
-Create reusable blocks of code with different function syntax.
+| Task | Syntax |
+| --- | --- |
+| Create reusable blocks of code with different function syntax. | `const double = x => x * 2` |
 
 ```javascript
 // Function declaration
@@ -391,7 +409,9 @@ function createUser(name, age = 18) {
 
 ### Conditional Logic: `if` / `else` / `switch`
 
-Control program flow with conditional statements.
+| Task | Syntax |
+| --- | --- |
+| Control program flow with conditional statements. | `const label = active ? 'On' : 'Off'` |
 
 ```javascript
 // If/else statement
@@ -421,7 +441,9 @@ switch (day) {
 
 ### Loops: `for` / `while` / Array Methods
 
-Iterate through data and repeat operations.
+| Task | Syntax |
+| --- | --- |
+| Iterate through data and repeat operations. | `for (const item of items) console.log(item)` |
 
 ```javascript
 // For loop
@@ -446,7 +468,11 @@ const sum = numbers.reduce((total, num) => total + num, 0)
 
 ### Selecting Elements: `querySelector` / `getElementById`
 
-Find and access HTML elements in JavaScript.
+<!-- quick: document.querySelector('main') -->
+
+| Task | Syntax |
+| --- | --- |
+| Find and access HTML elements in JavaScript. | `document.querySelector('main')` |
 
 ```javascript
 // Select single elements
@@ -466,7 +492,9 @@ if (button) {
 
 ### Modifying Content: `innerHTML` / `textContent`
 
-Change the content and attributes of HTML elements.
+| Task | Syntax |
+| --- | --- |
+| Change the content and attributes of HTML elements. | `element.textContent = 'Ready'` |
 
 ```javascript
 // Change text content
@@ -485,7 +513,9 @@ button.classList.toggle('highlighted')
 
 ### Event Handling: `addEventListener`
 
-Respond to user interactions and browser events.
+| Task | Syntax |
+| --- | --- |
+| Respond to user interactions and browser events. | `button.addEventListener('click', handleClick)` |
 
 ```javascript
 // Click event
@@ -510,7 +540,9 @@ document.addEventListener('keydown', function (e) {
 
 ### Creating Elements: `createElement` / `appendChild`
 
-Dynamically create and add new HTML elements.
+| Task | Syntax |
+| --- | --- |
+| Dynamically create and add new HTML elements. | `list.appendChild(document.createElement('li'))` |
 
 ```javascript
 // Create new element
@@ -534,7 +566,9 @@ oldElement.remove()
 
 ### Viewport Meta Tag: `viewport`
 
-Set up proper viewport for responsive design.
+| Task | Syntax |
+| --- | --- |
+| Set up proper viewport for responsive design. | `<meta name="viewport" content="width=device-width, initial-scale=1">` |
 
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -558,7 +592,9 @@ img {
 
 ### Media Queries: `@media`
 
-Apply different styles based on screen size and device capabilities.
+| Task | Syntax |
+| --- | --- |
+| Apply different styles based on screen size and device capabilities. | `@media (max-width: 40rem) { .grid { display: block; } }` |
 
 ```css
 /* Mobile first approach */
@@ -585,7 +621,9 @@ Apply different styles based on screen size and device capabilities.
 
 ### Flexible Units: `rem` / `em` / `%` / `vw` / `vh`
 
-Use relative units for scalable and responsive designs.
+| Task | Syntax |
+| --- | --- |
+| Use relative units for scalable and responsive designs. | `main { width: min(90vw, 60rem); }` |
 
 ```css
 /* Relative to root font-size */
@@ -612,7 +650,9 @@ p {
 
 ### Responsive Typography: `clamp()`
 
-Create fluid typography that scales with screen size.
+| Task | Syntax |
+| --- | --- |
+| Create fluid typography that scales with screen size. | `h1 { font-size: clamp(2rem, 5vw, 4rem); }` |
 
 ```css
 /* Fluid typography */
@@ -638,7 +678,11 @@ h1 {
 
 ### Console Methods: `console.log()` / `console.error()`
 
-Debug and monitor your code with console output.
+<!-- quick: console.table(data) -->
+
+| Task | Syntax |
+| --- | --- |
+| Debug and monitor your code with console output. | `console.table(items)` |
 
 ```javascript
 // Basic logging
@@ -659,7 +703,9 @@ console.groupEnd()
 
 ### Debugging Techniques: `debugger` / Breakpoints
 
-Pause code execution to inspect variables and program state.
+| Task | Syntax |
+| --- | --- |
+| Pause code execution to inspect variables and program state. | `debugger` |
 
 ```javascript
 function calculateTotal(items) {
@@ -683,7 +729,9 @@ try {
 
 ### Browser DevTools: Elements / Console / Network
 
-Use browser tools to inspect HTML, debug JavaScript, and monitor network requests.
+| Task | Syntax |
+| --- | --- |
+| Use browser tools to inspect HTML, debug JavaScript, and monitor network requests. | `Elements / Console / Network` |
 
 ```javascript
 // Inspect elements in console
@@ -713,7 +761,7 @@ Understand common JavaScript errors and how to fix them.
 
 ## Relevant Links
 
-- <router-link to="/html">HTML Cheat Sheet</router-link>
-- <router-link to="/css">CSS Cheat Sheet</router-link>
-- <router-link to="/javascript">JavaScript Cheat Sheet</router-link>
-- <router-link to="/react">React Cheat Sheet</router-link>
+- [HTML Cheat Sheet](./html.md)
+- [CSS Cheat Sheet](./css.md)
+- [JavaScript Cheat Sheet](./javascript.md)
+- [React Cheat Sheet](./react.md)

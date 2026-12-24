@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Fiche de triche Cybersécurité | LabEx'
 description: "Apprenez la cybersécurité avec cette fiche de triche complète. Référence rapide sur les concepts de sécurité, la détection des menaces, l'évaluation des vulnérabilités, les tests d'intrusion et les meilleures pratiques de sécurité de l'information."
 pdfUrl: '/cheatsheets/pdf/cybersecurity-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Feuille de triche en cybersécurité
-</base-title>
+# Feuille de triche en cybersécurité
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/fr/learn/cybersecurity">Apprenez la cybersécurité avec des laboratoires pratiques</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Apprenez la cybersécurité grâce à des laboratoires pratiques et des scénarios du monde réel. LabEx propose des cours complets en cybersécurité couvrant l'identification des menaces, l'évaluation de la sécurité, le durcissement des systèmes, la réponse aux incidents et les techniques de surveillance. Apprenez à protéger les systèmes et les données contre les cybermenaces en utilisant des outils standard de l'industrie et les meilleures pratiques.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Apprenez la cybersécurité avec des laboratoires pratiques](https://labex.io/fr/learn/cybersecurity)
+>
+> Apprenez la cybersécurité grâce à des laboratoires pratiques et des scénarios du monde réel. LabEx propose des cours complets en cybersécurité couvrant l'identification des menaces, l'évaluation de la sécurité, le durcissement des systèmes, la réponse aux incidents et les techniques de surveillance. Apprenez à protéger les systèmes et les données contre les cybermenaces en utilisant des outils standard de l'industrie et les meilleures pratiques.
 
 ## Fondamentaux de la sécurité des systèmes
 
@@ -53,20 +45,16 @@ chmod -R 755 directory/
 ls -la
 ```
 
-<BaseQuiz id="cybersecurity-chmod-1" correct="C">
-  <template #question>
-    Que définit <code>chmod 644 file.txt</code> pour les permissions de fichier ?
-  </template>
-  
-  <BaseQuizOption value="A">Lecture, écriture, exécution pour tous les utilisateurs</BaseQuizOption>
-  <BaseQuizOption value="B">Lecture, écriture, exécution pour le propriétaire ; lecture pour les autres</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Lecture, écriture pour le propriétaire ; lecture pour le groupe et les autres</BaseQuizOption>
-  <BaseQuizOption value="D">Lecture seule pour tous les utilisateurs</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>chmod 644</code> définit : propriétaire = 6 (rw-), groupe = 4 (r--), autres = 4 (r--). C'est un ensemble de permissions courant pour les fichiers qui doivent être lisibles par tous mais modifiables uniquement par le propriétaire.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-chmod-1
+Que définit `chmod 644 file.txt` pour les permissions de fichier ?
+
+- [ ] Lecture, écriture, exécution pour tous les utilisateurs
+- [ ] Lecture, écriture, exécution pour le propriétaire ; lecture pour les autres
+- [x] Lecture, écriture pour le propriétaire ; lecture pour le groupe et les autres
+- [ ] Lecture seule pour tous les utilisateurs
+
+`chmod 644` définit : propriétaire = 6 (rw-), groupe = 4 (r--), autres = 4 (r--). C'est un ensemble de permissions courant pour les fichiers qui doivent être lisibles par tous mais modifiables uniquement par le propriétaire.
+:::
 
 ### Configuration de la sécurité réseau
 
@@ -82,20 +70,16 @@ netstat -tuln
 sudo ss -tuln
 ```
 
-<BaseQuiz id="cybersecurity-firewall-1" correct="B">
-  <template #question>
-    Que fait <code>sudo ufw allow 22/tcp</code> ?
-  </template>
-  
-  <BaseQuizOption value="A">Bloque le port 22</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Autorise le trafic TCP sur le port 22 (SSH)</BaseQuizOption>
-  <BaseQuizOption value="C">Active l'UDP sur le port 22</BaseQuizOption>
-  <BaseQuizOption value="D">Affiche l'état du pare-feu</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>ufw allow 22/tcp</code> crée une règle de pare-feu qui autorise les connexions TCP entrantes sur le port 22, qui est le port SSH par défaut. Ceci est essentiel pour l'accès distant au serveur.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-firewall-1
+Que fait `sudo ufw allow 22/tcp` ?
+
+- [ ] Bloque le port 22
+- [x] Autorise le trafic TCP sur le port 22 (SSH)
+- [ ] Active l'UDP sur le port 22
+- [ ] Affiche l'état du pare-feu
+
+`ufw allow 22/tcp` crée une règle de pare-feu qui autorise les connexions TCP entrantes sur le port 22, qui est le port SSH par défaut. Ceci est essentiel pour l'accès distant au serveur.
+:::
 
 ### Mises à jour et correctifs du système
 
@@ -137,20 +121,16 @@ sudo journalctl -f
 grep "Failed password" /var/log/auth.log
 ```
 
-<BaseQuiz id="cybersecurity-logs-1" correct="A">
-  <template #question>
-    Que fait <code>tail -f /var/log/auth.log</code> ?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Suit le fichier journal d'authentification en temps réel</BaseQuizOption>
-  <BaseQuizOption value="B">Affiche uniquement les tentatives de connexion échouées</BaseQuizOption>
-  <BaseQuizOption value="C">Supprime les anciennes entrées de journal</BaseQuizOption>
-  <BaseQuizOption value="D">Archive le fichier journal</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    L'option <code>-f</code> fait en sorte que <code>tail</code> suive le fichier, affichant les nouvelles entrées de journal au fur et à mesure qu'elles sont écrites. Ceci est utile pour la surveillance en temps réel des événements d'authentification et des incidents de sécurité.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-logs-1
+Que fait `tail -f /var/log/auth.log` ?
+
+- [x] Suit le fichier journal d'authentification en temps réel
+- [ ] Affiche uniquement les tentatives de connexion échouées
+- [ ] Supprime les anciennes entrées de journal
+- [ ] Archive le fichier journal
+
+L'option `-f` fait en sorte que `tail` suive le fichier, affichant les nouvelles entrées de journal au fur et à mesure qu'elles sont écrites. Ceci est utile pour la surveillance en temps réel des événements d'authentification et des incidents de sécurité.
+:::
 
 ## Sécurité des mots de passe et authentification
 
@@ -805,11 +785,11 @@ Construire une culture organisationnelle consciente de la sécurité.
 
 ## Liens pertinents
 
-- <router-link to="/linux">Feuille de triche Linux</router-link>
-- <router-link to="/shell">Feuille de triche Shell</router-link>
-- <router-link to="/kali">Feuille de triche Kali Linux</router-link>
-- <router-link to="/nmap">Feuille de triche Nmap</router-link>
-- <router-link to="/wireshark">Feuille de triche Wireshark</router-link>
-- <router-link to="/hydra">Feuille de triche Hydra</router-link>
-- <router-link to="/devops">Feuille de triche DevOps</router-link>
-- <router-link to="/git">Feuille de triche Git</router-link>
+- [Feuille de triche Linux](./linux.md)
+- [Feuille de triche Shell](./shell.md)
+- [Feuille de triche Kali Linux](./kali.md)
+- [Feuille de triche Nmap](./nmap.md)
+- [Feuille de triche Wireshark](./wireshark.md)
+- [Feuille de triche Hydra](./hydra.md)
+- [Feuille de triche DevOps](./devops.md)
+- [Feuille de triche Git](./git.md)

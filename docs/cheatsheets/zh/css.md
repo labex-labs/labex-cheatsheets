@@ -1,105 +1,57 @@
 ---
+reference: syntax
 title: 'CSS 速查表 | LabEx'
-description: '使用这份全面的 CSS3 速查表学习。为网页开发者提供 CSS 选择器、Flexbox、Grid、动画、响应式设计和现代样式技术的快速参考。'
+description: '设置元素间距、居中内容，用 Flexbox、Grid 和媒体查询调整布局。设置网格列宽前先声明 display: grid。'
 pdfUrl: '/cheatsheets/pdf/css-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-CSS 速查表
-</base-title>
+# CSS 速查表
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/zh/learn/css">通过实践实验室学习 CSS</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-通过实践实验室和真实场景学习 CSS 网页样式。LabEx 提供全面的 CSS 课程，涵盖基本属性、选择器、布局技术、响应式设计和现代特性。掌握高效的网页样式和布局设计，以适应现代 Web 开发工作流程。
-</base-disclaimer-content>
-</base-disclaimer>
+> [通过实践实验室学习 CSS](https://labex.io/zh/learn/css)
+>
+> 通过实践实验室和真实场景学习 CSS 网页样式。LabEx 提供全面的 CSS 课程，涵盖基本属性、选择器、布局技术、响应式设计和现代特性。掌握高效的网页样式和布局设计，以适应现代 Web 开发工作流程。
 
 ## CSS 语法和选择器
 
 ### 基本语法
 
-CSS 由选择器和声明组成。选择器针对 HTML 元素，声明设置属性值。
-
-```css
-/* 基本语法 */
-selector {
-  property: value;
-  property: value;
-}
-
-/* 示例 */
-p {
-  color: red;
-  font-size: 16px;
-}
-```
+| 操作 | 语法 |
+| --- | --- |
+| 基本语法 | `selector { property: value; property: value; }` |
+| 示例 | `p { color: red; font-size: 16px; }` |
 
 ### 元素选择器
 
-按标签名称选择 HTML 元素。
-
-```css
-/* 选择所有段落 */
-p {
-  color: blue;
-}
-
-/* 选择所有标题 */
-h1 {
-  font-size: 2em;
-}
-
-/* 选择所有链接 */
-a {
-  text-decoration: none;
-}
-```
+| 操作 | 语法 |
+| --- | --- |
+| 选择所有段落 | `p { color: blue; }` |
+| 选择所有标题 | `h1 { font-size: 2em; }` |
+| 选择所有链接 | `a { text-decoration: none; }` |
 
 ### 类选择器
 
-选择具有特定 class 属性的元素。
+| 操作 | 语法 |
+| --- | --- |
+| 选择 class="highlight" 的元素 | `.highlight { background-color: yellow; }` |
+| 选择 class="intro" 的段落 | `p.intro { font-weight: bold; }` |
+| 多个类 | `.large.bold { font-size: 20px; font-weight: bold; }` |
 
-```css
-/* 选择 class="highlight" 的元素 */
-.highlight {
-  background-color: yellow;
-}
+:::quiz css-class-1
+在 CSS 中，如何选择 class="highlight" 的元素？
 
-/* 选择 class="intro" 的段落 */
-p.intro {
-  font-weight: bold;
-}
+- [ ] highlight { }
+- [x] .highlight { }
+- [ ] #highlight { }
+- [ ] class="highlight" { }
 
-/* 多个类 */
-.large.bold {
-  font-size: 20px;
-  font-weight: bold;
-}
-```
-
-<BaseQuiz id="css-class-1" correct="B">
-  <template #question>
-    在 CSS 中，如何选择 class="highlight" 的元素？
-  </template>
-  
-  <BaseQuizOption value="A">highlight { }</BaseQuizOption>
-  <BaseQuizOption value="B" correct>.highlight { }</BaseQuizOption>
-  <BaseQuizOption value="C">#highlight { }</BaseQuizOption>
-  <BaseQuizOption value="D">class="highlight" { }</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    类选择器使用点 (<code>.</code>) 作为前缀。<code>.highlight</code> 选择所有具有 <code>class="highlight"</code> 的元素。ID 选择器使用 <code>#</code>，元素选择器不使用前缀。
-  </BaseQuizAnswer>
-</BaseQuiz>
+类选择器使用点 (`.`) 作为前缀。`.highlight` 选择所有具有 `class="highlight"` 的元素。ID 选择器使用 `#`，元素选择器不使用前缀。
+:::
 
 ### ID 选择器
 
-选择具有特定 ID 属性的元素。
+| 操作 | 语法 |
+| --- | --- |
+| 选择具有特定 ID 属性的元素。 | `#header { padding: 1rem; }` |
 
 ```css
 /* 选择 id="header" 的元素 */
@@ -115,28 +67,17 @@ p.intro {
 
 ### 属性选择器
 
-使用属性选择器根据属性选择元素。
-
-```css
-/* 具有 title 属性的元素 */
-[title] {
-  cursor: help;
-}
-
-/* 指向外部站点的链接 */
-a[href^='http'] {
-  color: red;
-}
-
-/* 类型为 text 的 input 元素 */
-input[type='text'] {
-  border: 1px solid #ccc;
-}
-```
+| 操作 | 语法 |
+| --- | --- |
+| 具有 title 属性的元素 | `[title] { cursor: help; }` |
+| 指向外部站点的链接 | `a[href^='http'] { color: red; }` |
+| 类型为 text 的 input 元素 | `input[type='text'] { border: 1px solid #ccc; }` |
 
 ### 伪类
 
-伪类根据状态变化和用户交互应用 CSS。
+| 操作 | 语法 |
+| --- | --- |
+| 伪类根据状态变化和用户交互应用 CSS。 | `a:hover { text-decoration: underline; }` |
 
 ```css
 /* 链接状态 */
@@ -171,136 +112,70 @@ li:nth-child(odd) {
 
 ### 内容：`width` / `height`
 
-元素的实际内容区域。
-
-```css
-/* 设置尺寸 */
-div {
-  width: 300px;
-  height: 200px;
-}
-
-/* 响应式尺寸 */
-.container {
-  width: 100%;
-  max-width: 1200px;
-}
-
-/* 最小/最大约束 */
-.box {
-  min-height: 100px;
-  max-width: 500px;
-}
-```
+| 操作 | 语法 |
+| --- | --- |
+| 设置尺寸 | `div { width: 300px; height: 200px; }` |
+| 响应式尺寸 | `.container { width: 100%; max-width: 1200px; }` |
+| 最小/最大约束 | `.box { min-height: 100px; max-width: 500px; }` |
 
 ### 内边距：`padding`
 
-内容和边框之间的空间，位于元素内部。
+<!-- quick: padding: 12px 16px; -->
 
-```css
-/* 所有边 */
-div {
-  padding: 20px;
-}
+| 操作 | 语法 |
+| --- | --- |
+| 所有边 | `div { padding: 20px; }` |
+| 单独的边 | `div { padding-top: 10px; padding-right: 15px; }` |
+| 简写：上 右 下 左 | `div { padding: 10px 15px 20px 5px; }` |
 
-/* 单独的边 */
-div {
-  padding-top: 10px;
-  padding-right: 15px;
-}
+:::quiz css-padding-1
+`padding: 10px 20px` 设置了什么？
 
-/* 简写：上 右 下 左 */
-div {
-  padding: 10px 15px 20px 5px;
-}
-```
+- [ ] 10px 上/下，20px 左/右
+- [ ] 10px 所有边
+- [x] 10px 上/下，20px 左/右
+- [ ] 10px 上，20px 下
 
-<BaseQuiz id="css-padding-1" correct="C">
-  <template #question>
-    <code>padding: 10px 20px</code> 设置了什么？
-  </template>
-  
-  <BaseQuizOption value="A">10px 上/下，20px 左/右</BaseQuizOption>
-  <BaseQuizOption value="B">10px 所有边</BaseQuizOption>
-  <BaseQuizOption value="C" correct>10px 上/下，20px 左/右</BaseQuizOption>
-  <BaseQuizOption value="D">10px 上，20px 下</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    当提供两个值时，第一个值应用于顶部和底部，第二个值应用于左侧和右侧。因此 <code>padding: 10px 20px</code> 意味着 10px 的垂直内边距和 20px 的水平内边距。
-  </BaseQuizAnswer>
-</BaseQuiz>
-```
+当提供两个值时，第一个值应用于顶部和底部，第二个值应用于左侧和右侧。因此 `padding: 10px 20px` 意味着 10px 的垂直内边距和 20px 的水平内边距。
+:::
 
 ### 边框: `border`
 
-边框为元素提供框架，具有可自定义的大小、样式和颜色。
-
-```css
-/* 边框简写 */
-div {
-  border: 2px solid #333;
-}
-
-/* 单独的属性 */
-div {
-  border-width: 1px;
-  border-style: dashed;
-  border-color: red;
-}
-
-/* 单独的边 */
-div {
-  border-bottom: 3px solid blue;
-}
-```
+| 操作 | 语法 |
+| --- | --- |
+| 边框简写 | `div { border: 2px solid #333; }` |
+| 单独的属性 | `div { border-width: 1px; border-style: dashed; border-color: red; }` |
+| 单独的边 | `div { border-bottom: 3px solid blue; }` |
 
 ### 外边距: `margin`
 
-位于边框外部的空间，用于分隔元素。
+<!-- quick: margin-inline: auto; -->
 
-```css
-/* 所有边 */
-div {
-  margin: 20px;
-}
+| 操作 | 语法 |
+| --- | --- |
+| 所有边 | `div { margin: 20px; }` |
+| 水平居中 | `div { margin: 0 auto; }` |
+| 单独的边 | `div { margin-top: 30px; margin-bottom: 10px; }` |
+| 负外边距 | `div { margin-left: -20px; }` |
 
-/* 水平居中 */
-div {
-  margin: 0 auto;
-}
+:::quiz css-margin-1
+`margin: 0 auto` 的作用是什么？
 
-/* 单独的边 */
-div {
-  margin-top: 30px;
-  margin-bottom: 10px;
-}
+- [ ] 移除所有外边距
+- [ ] 在所有边上添加相等的外边距
+- [x] 使块级元素水平居中
+- [ ] 使块级元素垂直居中
 
-/* 负外边距 */
-div {
-  margin-left: -20px;
-}
-```
-
-<BaseQuiz id="css-margin-1" correct="C">
-  <template #question>
-    <code>margin: 0 auto</code> 的作用是什么？
-  </template>
-  
-  <BaseQuizOption value="A">移除所有外边距</BaseQuizOption>
-  <BaseQuizOption value="B">在所有边上添加相等的外边距</BaseQuizOption>
-  <BaseQuizOption value="C" correct>使块级元素水平居中</BaseQuizOption>
-  <BaseQuizOption value="D">使块级元素垂直居中</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>margin: 0 auto</code> 将顶部和底部外边距设置为 0，将左右外边距设置为 auto，这会使块级元素在其容器内水平居中。
-  </BaseQuizAnswer>
-</BaseQuiz>
+`margin: 0 auto` 将顶部和底部外边距设置为 0，将左右外边距设置为 auto，这会使块级元素在其容器内水平居中。
+:::
 
 ## 文本与排版
 
 ### 字体属性
 
-控制字体族、大小、粗细和样式。
+| 操作 | 语法 |
+| --- | --- |
+| 控制字体族、大小、粗细和样式。 | `body { font: 1rem/1.5 system-ui, sans-serif; }` |
 
 ```css
 /* 字体族 */
@@ -333,7 +208,9 @@ span {
 
 ### 文本对齐
 
-控制文本定位和间距。
+| 操作 | 语法 |
+| --- | --- |
+| 控制文本定位和间距。 | `p { text-align: center; }` |
 
 ```css
 /* 水平对齐 */
@@ -360,7 +237,9 @@ p {
 
 ### 文本样式
 
-向文本添加装饰和转换。
+| 操作 | 语法 |
+| --- | --- |
+| 向文本添加装饰和转换。 | `em { text-decoration: underline; }` |
 
 ```css
 /* 文本装饰 */
@@ -387,7 +266,9 @@ h1 {
 
 ### 颜色
 
-CSS 提供了几种指定颜色以满足不同样式需求的方式。
+| 操作 | 语法 |
+| --- | --- |
+| CSS 提供了几种指定颜色以满足不同样式需求的方式。 | `.box { color: #285c40; background: white; }` |
 
 ```css
 /* 颜色格式 */
@@ -397,22 +278,6 @@ p {
 div {
   background-color: #ff5733;
 }
-```
-
-<BaseQuiz id="css-colors-1" correct="D">
-  <template #question>
-    哪种 CSS 颜色格式在网页设计中最为常用？
-  </template>
-  
-  <BaseQuizOption value="A">仅 RGB</BaseQuizOption>
-  <BaseQuizOption value="B">仅命名颜色</BaseQuizOption>
-  <BaseQuizOption value="C">仅 HSL</BaseQuizOption>
-  <BaseQuizOption value="D" correct>十六进制代码 (#RRGGBB) 非常常见，以及命名颜色和 RGB</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    十六进制颜色代码 (#RRGGBB) 被广泛使用，因为它们简洁且易于从设计工具中复制。命名颜色和 RGB/rgba 也常见。选择取决于具体用例和偏好。
-  </BaseQuizAnswer>
-</BaseQuiz>
 span {
   color: rgb(255, 87, 51);
 }
@@ -420,12 +285,12 @@ section {
   background-color: rgba(255, 87, 51, 0.8);
 }
 
-/_ HSL 颜色 _/
+/* HSL 颜色 */
 header {
 background-color: hsl(200, 100%, 50%);
 }
 
-/_ CSS 变量用于颜色 _/
+/* CSS 变量用于颜色 */
 :root {
 --primary-color: #3498db;
 }
@@ -433,13 +298,28 @@ background-color: hsl(200, 100%, 50%);
 background-color: var(--primary-color);
 }
 
-````
+```
+
+:::quiz css-colors-1
+哪种 CSS 颜色格式在网页设计中最为常用？
+
+- [ ] 仅 RGB
+- [ ] 仅命名颜色
+- [ ] 仅 HSL
+- [x] 十六进制代码 (#RRGGBB) 非常常见，以及命名颜色和 RGB
+
+十六进制颜色代码 (#RRGGBB) 被广泛使用，因为它们简洁且易于从设计工具中复制。命名颜色和 RGB/rgba 也常见。选择取决于具体用例和偏好。
+:::
 
 ## Flexbox 布局
 
 ### Flex 容器属性
 
-应用于父容器的属性。
+<!-- quick: display: flex; gap: 1rem; -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 应用于父容器的属性。 | `.row { display: flex; justify-content: space-between; }` |
 
 ```css
 /* 启用 flexbox */
@@ -468,11 +348,13 @@ background-color: var(--primary-color);
   align-items: center;
   align-items: flex-start;
 }
-````
+```
 
 ### Flex 项目属性
 
-应用于子元素的属性。
+| 操作 | 语法 |
+| --- | --- |
+| 应用于子元素的属性。 | `.item { flex: 1 1 auto; }` |
 
 ```css
 /* Flex 增长/收缩 */
@@ -504,39 +386,20 @@ background-color: var(--primary-color);
 
 ### Grid 容器
 
-定义网格结构和属性。
+<!-- quick: grid-template-columns: repeat(3, 1fr); -->
 
-```css
-/* 启用 grid */
-.grid-container {
-  display: grid;
-}
-
-/* 定义列和行 */
-.grid-container {
-  grid-template-columns: 1fr 2fr 1fr;
-  grid-template-rows: 100px auto 50px;
-}
-
-/* 网格间距 */
-.grid-container {
-  gap: 20px;
-  column-gap: 30px;
-  row-gap: 10px;
-}
-
-/* 命名的网格区域 */
-.grid-container {
-  grid-template-areas:
-    'header header header'
-    'sidebar main main'
-    'footer footer footer';
-}
-```
+| 操作 | 语法 |
+| --- | --- |
+| 启用 grid | `.grid-container { display: grid; }` |
+| 定义列和行 | `.grid-container { grid-template-columns: 1fr 2fr 1fr; grid-template-rows: 100px auto 50px; }` |
+| 网格间距 | `.grid-container { gap: 20px; column-gap: 30px; row-gap: 10px; }` |
+| 命名的网格区域 | `.grid-container { grid-template-areas: 'header header header' 'sidebar main main' 'footer footer footer'; }` |
 
 ### Grid 项目
 
-定位和调整网格项目的大小。
+| 操作 | 语法 |
+| --- | --- |
+| 定位和调整网格项目的大小。 | `.item { grid-column: 1 / 3; }` |
 
 ```css
 /* 网格定位 */
@@ -572,45 +435,19 @@ background-color: var(--primary-color);
 
 ### Position 属性
 
-控制元素的定位行为。
-
-```css
-/* 静态 (默认) */
-.element {
-  position: static;
-}
-
-/* 相对定位 */
-.element {
-  position: relative;
-  top: 20px;
-  left: 10px;
-}
-
-/* 绝对定位 */
-.element {
-  position: absolute;
-  top: 0;
-  right: 0;
-}
-
-/* 固定定位 */
-.navbar {
-  position: fixed;
-  top: 0;
-  width: 100%;
-}
-
-/* 粘性定位 */
-.sidebar {
-  position: sticky;
-  top: 20px;
-}
-```
+| 操作 | 语法 |
+| --- | --- |
+| 静态 (默认) | `.element { position: static; }` |
+| 相对定位 | `.element { position: relative; top: 20px; left: 10px; }` |
+| 绝对定位 | `.element { position: absolute; top: 0; right: 0; }` |
+| 固定定位 | `.navbar { position: fixed; top: 0; width: 100%; }` |
+| 粘性定位 | `.sidebar { position: sticky; top: 20px; }` |
 
 ### Z-Index 与堆叠顺序
 
-使用 z-index 和堆叠上下文控制元素相互覆盖的顺序。
+| 操作 | 语法 |
+| --- | --- |
+| 使用 z-index 和堆叠上下文控制元素相互覆盖的顺序。 | `.overlay { position: fixed; z-index: 10; }` |
 
 ```css
 /* 堆叠顺序 */
@@ -645,7 +482,11 @@ background-color: var(--primary-color);
 
 ### 媒体查询
 
-根据设备特性应用样式。
+<!-- quick: @media (width < 640px) { .nav { display: none; } } -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 根据设备特性应用样式。 | `@media (max-width: 40rem) { main { padding: 1rem; } }` |
 
 ```css
 /* 移动优先方法 */
@@ -687,7 +528,10 @@ background-color: var(--primary-color);
 
 ### 响应式单位
 
-使用相对单位实现灵活布局。
+| 操作 | 语法 |
+| --- | --- |
+| CSS Grid 响应式 | `.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }` |
+| Flexbox 响应式 | `.flex-container { display: flex; flex-wrap: wrap; }` |
 
 ```css
 /* 视口单位 */
@@ -731,7 +575,9 @@ h1 {
 
 ### CSS 过渡
 
-属性值之间平滑的变化。
+| 操作 | 语法 |
+| --- | --- |
+| 属性值之间平滑的变化。 | `button { transition: color 150ms ease; }` |
 
 ```css
 /* 基本过渡 */
@@ -764,7 +610,9 @@ h1 {
 
 ### CSS 动画
 
-使用关键帧创建复杂的动画。
+| 操作 | 语法 |
+| --- | --- |
+| 使用关键帧创建复杂的动画。 | `@keyframes fade { from { opacity: 0; } to { opacity: 1; } }` |
 
 ```css
 /* 定义关键帧 */
@@ -813,7 +661,13 @@ h1 {
 
 ### CSS 变量
 
-定义和使用自定义属性以实现一致的主题。
+<!-- quick: color: var(--ink, #222); -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 使用变量 | `.button { background-color: var(--primary-color); border-radius: var(--border-radius); }` |
+| 备用值 | `.text { color: var(--text-color, #333); }` |
+| 局部变量 | `.card { --card-padding: 20px; padding: var(--card-padding); }` |
 
 ```css
 /* 定义变量 */
@@ -844,7 +698,11 @@ h1 {
 
 ### CSS 函数
 
-CSS 拥有一系列用于计算和动态值的内置函数。
+| 操作 | 语法 |
+| --- | --- |
+| Calc 函数 | `.container { width: calc(100% - 40px); height: calc(100vh - 60px); }` |
+| Min/max 函数 | `.responsive { width: min(90%, 1200px); font-size: max(16px, 1.2vw); height: clamp(200px, 50vh, 400px); }` |
+| 颜色函数 | `.element { background-color: hsl(200, 50%, 50%); color: rgb(255, 87, 51); }` |
 
 ```css
 /* Calc 函数 */
@@ -882,7 +740,9 @@ CSS 拥有一系列用于计算和动态值的内置函数。
 
 ### CSS 组织
 
-构建可维护的 CSS 结构。
+| 操作 | 语法 |
+| --- | --- |
+| 构建可维护的 CSS 结构。 | `.card__title { font-weight: 600; }` |
 
 ```css
 /* 使用有意义的类名 */
@@ -927,7 +787,13 @@ CSS 拥有一系列用于计算和动态值的内置函数。
 
 ### 性能与优化
 
-编写高效的 CSS 以获得更好的性能。
+| 操作 | 语法 |
+| --- | --- |
+| 差 | `.header .nav ul li a { }` |
+| 好 | `.nav-link { }` |
+| 差 | `body div.container > p { }` |
+| 好 | `.content-text { }` |
+| 分组浏览器前缀 | `.element { -webkit-border-radius: 5px; -moz-border-radius: 5px; border-radius: 5px; }` |
 
 ```css
 /* 避免深度嵌套 */
@@ -967,7 +833,9 @@ body div.container > p {
 
 ### 浏览器开发者工具
 
-实时检查和修改 CSS。
+| 操作 | 语法 |
+| --- | --- |
+| 实时检查和修改 CSS。 | `getComputedStyle(document.body).color` |
 
 ```css
 /* 常见调试步骤 */
@@ -980,7 +848,10 @@ body div.container > p {
 
 ### 常见 CSS 问题
 
-解决经常遇到的问题。
+| 操作 | 语法 |
+| --- | --- |
+| 清除浮动 | `.clearfix::after { content: ''; display: table; clear: both; }` |
+| 确保元素已定位，以便 z-index 生效 | `.element { position: relative; z-index: 1; }` |
 
 ```css
 /* 盒模型问题 */
@@ -1005,7 +876,9 @@ body div.container > p {
 
 ### CSS 验证
 
-确保您的 CSS 符合标准和最佳实践。
+| 操作 | 语法 |
+| --- | --- |
+| 确保您的 CSS 符合标准和最佳实践。 | `npx stylelint "**/*.css"` |
 
 ```css
 /* 使用 CSS 验证器 */
@@ -1031,7 +904,9 @@ body div.container > p {
 
 ### CSS 预处理器
 
-使用变量、嵌套和函数扩展 CSS。
+| 操作 | 语法 |
+| --- | --- |
+| 使用变量、嵌套和函数扩展 CSS。 | `$accent: teal;` |
 
 ```scss
 /* SCSS/Sass 示例 */
@@ -1063,7 +938,9 @@ $border-radius: 8px;
 
 ### CSS-in-JS 与现代工具
 
-Web 应用程序中样式化的现代方法。
+| 操作 | 语法 |
+| --- | --- |
+| Web 应用程序中样式化的现代方法。 | `const styles = { color: 'teal' }` |
 
 ```css
 /* PostCSS 插件 */
@@ -1092,7 +969,7 @@ const Button = styled.button`
 
 ## 相关链接
 
-- <router-link to="/html">HTML 速查表</router-link>
-- <router-link to="/javascript">JavaScript 速查表</router-link>
-- <router-link to="/react">React 速查表</router-link>
-- <router-link to="/web-development">Web 开发速查表</router-link>
+- [HTML 速查表](./html.md)
+- [JavaScript 速查表](./javascript.md)
+- [React 速查表](./react.md)
+- [Web 开发速查表](./web-development.md)

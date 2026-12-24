@@ -1,42 +1,31 @@
 ---
+reference: syntax
 title: 'Folha de Cola scikit-learn | LabEx'
 description: 'Aprenda machine learning com scikit-learn usando esta folha de cola abrangente. Referência rápida para algoritmos de ML, treinamento de modelos, pré-processamento, avaliação e fluxos de trabalho de aprendizado de máquina em Python.'
-pdfUrl: '/cheatsheets/pdf/sklearn-cheatsheet.pdf'
+pdfUrl: '/cheatsheets/pdf/scikit-learn-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-scikit-learn Cheat Sheet
-</base-title>
+# scikit-learn Cheat Sheet
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/pt/learn/sklearn">Aprenda scikit-learn com Laboratórios Práticos</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Aprenda machine learning com scikit-learn através de laboratórios práticos e cenários do mundo real. O LabEx oferece cursos abrangentes de scikit-learn que cobrem pré-processamento de dados essencial, seleção de modelos, treinamento, avaliação e engenharia de recursos. Domine algoritmos de machine learning e construa modelos preditivos com Python.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Aprenda scikit-learn com Laboratórios Práticos](https://labex.io/pt/learn/sklearn)
+>
+> Aprenda machine learning com scikit-learn através de laboratórios práticos e cenários do mundo real. O LabEx oferece cursos abrangentes de scikit-learn que cobrem pré-processamento de dados essencial, seleção de modelos, treinamento, avaliação e engenharia de recursos. Domine algoritmos de machine learning e construa modelos preditivos com Python.
 
 ## Instalação e Importações
 
 ### Instalação: `pip install scikit-learn`
 
-Instale scikit-learn e dependências comuns.
-
-```bash
-# Instalar scikit-learn
-pip install scikit-learn
-# Instalar com pacotes adicionais
-pip install scikit-learn pandas numpy matplotlib
-# Atualizar para a versão mais recente
-pip install scikit-learn --upgrade
-```
+| Ação | Sintaxe |
+| --- | --- |
+| Instalar scikit-learn | `pip install scikit-learn` |
+| Instalar com pacotes adicionais | `pip install scikit-learn pandas numpy matplotlib` |
+| Atualizar para a versão mais recente | `pip install scikit-learn --upgrade` |
 
 ### Importações Essenciais
 
-Importações padrão para fluxos de trabalho do scikit-learn.
+| Ação | Sintaxe |
+| --- | --- |
+| Importações padrão para fluxos de trabalho do scikit-learn. | `from sklearn.model_selection import train_test_split` |
 
 ```python
 # Importações principais
@@ -57,7 +46,9 @@ from sklearn.tree import DecisionTreeClassifier
 
 ### Verificar Versão
 
-Verifique sua instalação do scikit-learn.
+| Ação | Sintaxe |
+| --- | --- |
+| Verifique sua instalação do scikit-learn. | `import sklearn; print(sklearn.__version__)` |
 
 ```python
 import sklearn
@@ -68,7 +59,11 @@ sklearn.show_versions()
 
 ### Carregamento de Conjunto de Dados
 
-Carregue conjuntos de dados internos para prática.
+<!-- quick: X, y = load_iris(return_X_y=True) -->
+
+| Ação | Sintaxe |
+| --- | --- |
+| Carregue conjuntos de dados internos para prática. | `X, y = load_iris(return_X_y=True)` |
 
 ```python
 from sklearn.datasets import load_iris, load_boston,
@@ -85,7 +80,12 @@ n_features=20, n_informative=10, random_state=42)
 
 ### Divisão Treino-Teste: `train_test_split()`
 
-Divida os dados em conjuntos de treinamento e teste.
+<!-- quick: train_test_split(X, y, random_state=42) -->
+
+| Ação | Sintaxe |
+| --- | --- |
+| Divisão básica (80% treino, 20% teste) | `X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)` |
+| Divisão estratificada para classificação | `X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)` |
 
 ```python
 # Divisão básica (80% treino, 20% teste)
@@ -105,24 +105,24 @@ train_test_split(X_temp, y_temp,
 test_size=0.5, random_state=42)
 ```
 
-<BaseQuiz id="sklearn-split-1" correct="B">
-  <template #question>
-    Por que é importante dividir os dados em conjuntos de treinamento e teste?
-  </template>
-  
-  <BaseQuizOption value="A">Para reduzir o tamanho do conjunto de dados</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Para avaliar o desempenho do modelo em dados não vistos e prevenir o overfitting</BaseQuizOption>
-  <BaseQuizOption value="C">Para acelerar o treinamento do modelo</BaseQuizOption>
-  <BaseQuizOption value="D">Para balancear o conjunto de dados</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Dividir os dados permite treinar o modelo em uma porção e testá-lo em outra. Isso ajuda a avaliar o quão bem o modelo generaliza para novos dados não vistos e previne o overfitting aos dados de treinamento.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz sklearn-split-1
+Por que é importante dividir os dados em conjuntos de treinamento e teste?
+
+- [ ] Para reduzir o tamanho do conjunto de dados
+- [x] Para avaliar o desempenho do modelo em dados não vistos e prevenir o overfitting
+- [ ] Para acelerar o treinamento do modelo
+- [ ] Para balancear o conjunto de dados
+
+Dividir os dados permite treinar o modelo em uma porção e testá-lo em outra. Isso ajuda a avaliar o quão bem o modelo generaliza para novos dados não vistos e previne o overfitting aos dados de treinamento.
+:::
 
 ### Escalonamento de Recursos: `StandardScaler()` / `MinMaxScaler()`
 
-Normalizar recursos para escalas semelhantes.
+<!-- quick: StandardScaler().fit_transform(X_train) -->
+
+| Ação | Sintaxe |
+| --- | --- |
+| Normalizar recursos para escalas semelhantes. | `StandardScaler().fit_transform(X_train)` |
 
 ```python
 # Padronização (média=0, dp=1)
@@ -141,24 +141,22 @@ X_test_minmax =
 minmax_scaler.transform(X_test)
 ```
 
-<BaseQuiz id="sklearn-scaling-1" correct="A">
-  <template #question>
-    Por que o escalonamento de recursos é importante em machine learning?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Garante que todos os recursos estejam em uma escala semelhante, impedindo que alguns recursos dominem</BaseQuizOption>
-  <BaseQuizOption value="B">Remove valores ausentes</BaseQuizOption>
-  <BaseQuizOption value="C">Aumenta o número de recursos</BaseQuizOption>
-  <BaseQuizOption value="D">Remove linhas duplicadas</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    O escalonamento de recursos é importante porque algoritmos como SVM, KNN e redes neurais são sensíveis às escalas dos recursos. Sem escalonamento, recursos com intervalos maiores podem dominar o processo de aprendizado do modelo.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz sklearn-scaling-1
+Por que o escalonamento de recursos é importante em machine learning?
+
+- [x] Garante que todos os recursos estejam em uma escala semelhante, impedindo que alguns recursos dominem
+- [ ] Remove valores ausentes
+- [ ] Aumenta o número de recursos
+- [ ] Remove linhas duplicadas
+
+O escalonamento de recursos é importante porque algoritmos como SVM, KNN e redes neurais são sensíveis às escalas dos recursos. Sem escalonamento, recursos com intervalos maiores podem dominar o processo de aprendizado do modelo.
+:::
 
 ### Codificação: `LabelEncoder()` / `OneHotEncoder()`
 
-Converter variáveis categóricas em formato numérico.
+| Ação | Sintaxe |
+| --- | --- |
+| Converter variáveis categóricas em formato numérico. | `OneHotEncoder(handle_unknown="ignore").fit_transform(X_train)` |
 
 ```python
 # Codificação de rótulos para a variável alvo
@@ -184,7 +182,11 @@ encoder.get_feature_names_out()
 
 ### Regressão Logística: `LogisticRegression()`
 
-Modelo linear para classificação binária e multiclasse.
+<!-- quick: LogisticRegression().fit(X_train, y_train) -->
+
+| Ação | Sintaxe |
+| --- | --- |
+| Modelo linear para classificação binária e multiclasse. | `LogisticRegression(max_iter=1000).fit(X_train, y_train)` |
 
 ```python
 # Regressão logística básica
@@ -201,7 +203,9 @@ solver='liblinear')
 
 ### Árvore de Decisão: `DecisionTreeClassifier()`
 
-Modelo baseado em árvore para tarefas de classificação.
+| Ação | Sintaxe |
+| --- | --- |
+| Modelo baseado em árvore para tarefas de classificação. | `DecisionTreeClassifier(max_depth=5, random_state=42)` |
 
 ```python
 # Classificador de árvore de decisão
@@ -219,7 +223,9 @@ plot_tree(tree_clf, max_depth=3, filled=True)
 
 ### Floresta Aleatória: `RandomForestClassifier()`
 
-Método de conjunto que combina múltiplas árvores de decisão.
+| Ação | Sintaxe |
+| --- | --- |
+| Método de conjunto que combina múltiplas árvores de decisão. | `RandomForestClassifier(n_estimators=100, random_state=42)` |
 
 ```python
 # Classificador de floresta aleatória
@@ -238,24 +244,22 @@ rf_clf = RandomForestClassifier(
 )
 ```
 
-<BaseQuiz id="sklearn-randomforest-1" correct="A">
-  <template #question>
-    O que <code>n_estimators</code> controla em RandomForestClassifier?
-  </template>
-  
-  <BaseQuizOption value="A" correct>O número de árvores de decisão na floresta</BaseQuizOption>
-  <BaseQuizOption value="B">A profundidade máxima de cada árvore</BaseQuizOption>
-  <BaseQuizOption value="C">O número de recursos a serem considerados</BaseQuizOption>
-  <BaseQuizOption value="D">A semente aleatória</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>n_estimators</code> especifica quantas árvores de decisão incluir na floresta aleatória. Mais árvores geralmente melhoram o desempenho, mas aumentam o tempo de computação. O padrão é geralmente 100.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz sklearn-randomforest-1
+O que `n_estimators` controla em RandomForestClassifier?
+
+- [x] O número de árvores de decisão na floresta
+- [ ] A profundidade máxima de cada árvore
+- [ ] O número de recursos a serem considerados
+- [ ] A semente aleatória
+
+`n_estimators` especifica quantas árvores de decisão incluir na floresta aleatória. Mais árvores geralmente melhoram o desempenho, mas aumentam o tempo de computação. O padrão é geralmente 100.
+:::
 
 ### Máquina de Vetores de Suporte: `SVC()`
 
-Classificador poderoso que usa métodos de kernel.
+| Ação | Sintaxe |
+| --- | --- |
+| Classificador poderoso que usa métodos de kernel. | `SVC(kernel="rbf", C=1.0)` |
 
 ```python
 # Classificador SVM
@@ -274,7 +278,9 @@ svm_rbf = SVC(kernel='rbf', gamma=0.1)
 
 ### Regressão Linear: `LinearRegression()`
 
-Modelo linear básico para variáveis alvo contínuas.
+| Ação | Sintaxe |
+| --- | --- |
+| Modelo linear básico para variáveis alvo contínuas. | `LinearRegression().fit(X_train, y_train)` |
 
 ```python
 # Regressão linear simples
@@ -290,7 +296,9 @@ print(f"Pontuação R²: {lin_reg.score(X_test, y_test)}")
 
 ### Regressão Ridge: `Ridge()`
 
-Regressão linear com regularização L2.
+| Ação | Sintaxe |
+| --- | --- |
+| Regressão linear com regularização L2. | `Ridge(alpha=1.0)` |
 
 ```python
 # Regressão Ridge (regularização L2)
@@ -306,7 +314,9 @@ ridge_cv.fit(X_train, y_train)
 
 ### Regressão Lasso: `Lasso()`
 
-Regressão linear com regularização L1 para seleção de recursos.
+| Ação | Sintaxe |
+| --- | --- |
+| Regressão linear com regularização L1 para seleção de recursos. | `Lasso(alpha=0.1)` |
 
 ```python
 # Regressão Lasso (regularização L1)
@@ -321,7 +331,9 @@ print(f"Recursos selecionados: {len(selected_features)}")
 
 ### Regressão Floresta Aleatória: `RandomForestRegressor()`
 
-Método de conjunto para tarefas de regressão.
+| Ação | Sintaxe |
+| --- | --- |
+| Método de conjunto para tarefas de regressão. | `RandomForestRegressor(n_estimators=100, random_state=42)` |
 
 ```python
 # Regressor de floresta aleatória
@@ -338,7 +350,11 @@ feature_importance = rf_reg.feature_importances_
 
 ### Métricas de Classificação
 
-Avalie o desempenho do modelo de classificação.
+<!-- quick: accuracy_score(y_test, predictions) -->
+
+| Ação | Sintaxe |
+| --- | --- |
+| Avalie o desempenho do modelo de classificação. | `classification_report(y_test, y_pred)` |
 
 ```python
 # Precisão básica
@@ -359,7 +375,9 @@ cm = confusion_matrix(y_test, y_pred)
 
 ### Curva ROC e AUC
 
-Plote a curva ROC e calcule a Área Sob a Curva.
+| Ação | Sintaxe |
+| --- | --- |
+| Plote a curva ROC e calcule a Área Sob a Curva. | `roc_auc_score(y_test, y_score)` |
 
 ```python
 # Curva ROC para classificação binária
@@ -378,7 +396,9 @@ plt.legend()
 
 ### Métricas de Regressão
 
-Avalie o desempenho do modelo de regressão.
+| Ação | Sintaxe |
+| --- | --- |
+| Avalie o desempenho do modelo de regressão. | `mean_squared_error(y_test, y_pred)` |
 
 ```python
 # Métricas de regressão
@@ -396,7 +416,11 @@ print(f"R²: {r2:.4f}")
 
 ### Validação Cruzada
 
-Avaliação robusta do modelo usando validação cruzada.
+<!-- quick: cross_val_score(model, X, y, cv=5) -->
+
+| Ação | Sintaxe |
+| --- | --- |
+| Avaliação robusta do modelo usando validação cruzada. | `cross_val_score(model, X, y, cv=5)` |
 
 ```python
 # Validação cruzada K-fold
@@ -417,7 +441,9 @@ scoring='f1_weighted')
 
 ### Agrupamento K-Means: `KMeans()`
 
-Particionar dados em k clusters.
+| Ação | Sintaxe |
+| --- | --- |
+| Particionar dados em k clusters. | `KMeans(n_clusters=3, random_state=42).fit_predict(X)` |
 
 ```python
 # Agrupamento K-means
@@ -436,7 +462,9 @@ for k in K_range:
 
 ### Análise de Componentes Principais: `PCA()`
 
-Técnica de redução de dimensionalidade.
+| Ação | Sintaxe |
+| --- | --- |
+| Técnica de redução de dimensionalidade. | `PCA(n_components=2).fit_transform(X)` |
 
 ```python
 # PCA para redução de dimensionalidade
@@ -455,7 +483,9 @@ n_components = np.argmax(cumsum >= 0.95) + 1
 
 ### Agrupamento DBSCAN: `DBSCAN()`
 
-Algoritmo de agrupamento baseado em densidade.
+| Ação | Sintaxe |
+| --- | --- |
+| Algoritmo de agrupamento baseado em densidade. | `DBSCAN(eps=0.5, min_samples=5).fit_predict(X)` |
 
 ```python
 # Agrupamento DBSCAN
@@ -471,7 +501,9 @@ print(f"Número de pontos de ruído: {n_noise}")
 
 ### Agrupamento Hierárquico: `AgglomerativeClustering()`
 
-Construir hierarquia de clusters.
+| Ação | Sintaxe |
+| --- | --- |
+| Construir hierarquia de clusters. | `AgglomerativeClustering(n_clusters=3).fit_predict(X)` |
 
 ```python
 # Agrupamento aglomerativo
@@ -490,7 +522,9 @@ dendrogram(linked)
 
 ### Busca em Grade: `GridSearchCV()`
 
-Busca exaustiva na grade de parâmetros.
+| Ação | Sintaxe |
+| --- | --- |
+| Busca exaustiva na grade de parâmetros. | `GridSearchCV(model, param_grid, cv=5)` |
 
 ```python
 # Busca em grade para ajuste de hiperparâmetros
@@ -511,7 +545,9 @@ best_params = grid_search.best_params_
 
 ### Busca Aleatória: `RandomizedSearchCV()`
 
-Amostragem aleatória de distribuições de parâmetros.
+| Ação | Sintaxe |
+| --- | --- |
+| Amostragem aleatória de distribuições de parâmetros. | `RandomizedSearchCV(model, params, n_iter=10, random_state=42)` |
 
 ```python
 # Busca aleatória (mais rápida para grandes espaços de parâmetros)
@@ -533,7 +569,9 @@ random_search.fit(X_train, y_train)
 
 ### Pipeline: `Pipeline()`
 
-Encadeamento de etapas de pré-processamento e modelagem.
+| Ação | Sintaxe |
+| --- | --- |
+| Encadeamento de etapas de pré-processamento e modelagem. | `make_pipeline(StandardScaler(), LogisticRegression())` |
 
 ```python
 # Criar pipeline de pré-processamento e modelagem
@@ -555,7 +593,9 @@ grid_search.fit(X_train, y_train)
 
 ### Seleção de Recursos: `SelectKBest()` / `RFE()`
 
-Selecione os recursos mais informativos.
+| Ação | Sintaxe |
+| --- | --- |
+| Selecione os recursos mais informativos. | `SelectKBest(k=5).fit_transform(X_train, y_train)` |
 
 ```python
 # Seleção de recursos univariada
@@ -575,7 +615,9 @@ X_rfe = rfe.fit_transform(X_train, y_train)
 
 ### Métodos de Conjunto: `VotingClassifier()` / `BaggingClassifier()`
 
-Combine múltiplos modelos para melhor desempenho.
+| Ação | Sintaxe |
+| --- | --- |
+| Combine múltiplos modelos para melhor desempenho. | `VotingClassifier(estimators=models, voting="soft")` |
 
 ```python
 # Classificador de votação (conjunto de diferentes algoritmos)
@@ -598,7 +640,9 @@ bagging_clf.fit(X_train, y_train)
 
 ### Aumento de Gradiente: `GradientBoostingClassifier()`
 
-Método de conjunto sequencial com correção de erro.
+| Ação | Sintaxe |
+| --- | --- |
+| Método de conjunto sequencial com correção de erro. | `GradientBoostingClassifier(random_state=42)` |
 
 ```python
 # Classificador de aumento de gradiente
@@ -618,7 +662,9 @@ learning_curve(gb_clf, X, y, cv=5)
 
 ### Lidar com Dados Desbalanceados: `SMOTE()` / Pesos de Classe
 
-Aborde o desequilíbrio de classes em conjuntos de dados.
+| Ação | Sintaxe |
+| --- | --- |
+| Aborde o desequilíbrio de classes em conjuntos de dados. | `LogisticRegression(class_weight="balanced")` |
 
 ```python
 # Instalar imbalanced-learn: pip install imbalanced-learn
@@ -641,7 +687,9 @@ weight_dict = dict(zip(np.unique(y_train), class_weights))
 
 ### Persistência de Modelo: `joblib`
 
-Salvar e carregar modelos treinados.
+| Ação | Sintaxe |
+| --- | --- |
+| Salvar e carregar modelos treinados. | `joblib.dump(model, "model.joblib")` |
 
 ```python
 # Salvar modelo
@@ -666,7 +714,9 @@ with open('model.pkl', 'rb') as f:
 
 ### Curvas de Aprendizado: `learning_curve()`
 
-Diagnosticar overfitting e underfitting.
+| Ação | Sintaxe |
+| --- | --- |
+| Diagnosticar overfitting e underfitting. | `learning_curve(model, X, y, cv=5)` |
 
 ```python
 # Plotar curvas de aprendizado
@@ -686,7 +736,9 @@ plt.legend()
 
 ### Curvas de Validação: `validation_curve()`
 
-Analisar o efeito dos hiperparâmetros.
+| Ação | Sintaxe |
+| --- | --- |
+| Analisar o efeito dos hiperparâmetros. | `validation_curve(model, X, y, param_name="C", param_range=values)` |
 
 ```python
 # Curva de validação para hiperparâmetro único
@@ -708,7 +760,9 @@ plt.ylabel('Pontuação')
 
 ### Visualização da Importância do Recurso
 
-Entenda quais recursos impulsionam as previsões do modelo.
+| Ação | Sintaxe |
+| --- | --- |
+| Entenda quais recursos impulsionam as previsões do modelo. | `model.feature_importances_` |
 
 ```python
 # Plotar importância do recurso
@@ -729,7 +783,9 @@ shap.summary_plot(shap_values, X_test)
 
 ### Comparação de Modelos
 
-Compare algoritmos múltiplos sistematicamente.
+| Ação | Sintaxe |
+| --- | --- |
+| Compare algoritmos múltiplos sistematicamente. | `cross_val_score(model, X, y, scoring="accuracy")` |
 
 ```python
 # Comparar múltiplos modelos
@@ -756,7 +812,9 @@ scoring='accuracy')
 
 ### Estado Aleatório e Reprodutibilidade
 
-Garanta resultados consistentes entre execuções.
+| Ação | Sintaxe |
+| --- | --- |
+| Garanta resultados consistentes entre execuções. | `train_test_split(X, y, random_state=42)` |
 
 ```python
 # Definir estado aleatório para
@@ -777,7 +835,9 @@ shuffle=True, random_state=42)
 
 ### Memória e Desempenho
 
-Otimizar para grandes conjuntos de dados e eficiência computacional.
+| Ação | Sintaxe |
+| --- | --- |
+| Otimizar para grandes conjuntos de dados e eficiência computacional. | `X.astype("float32")` |
 
 ```python
 # Usar n_jobs=-1 para
@@ -801,7 +861,9 @@ chunk_y)
 
 ### Avisos e Depuração
 
-Lidar com problemas comuns e depurar modelos.
+| Ação | Sintaxe |
+| --- | --- |
+| Lidar com problemas comuns e depurar modelos. | `sklearn.show_versions()` |
 
 ```python
 # Suprimir avisos (use com
@@ -822,9 +884,9 @@ feito dentro do loop CV
 
 ## Links Relevantes
 
-- <router-link to="/python">Python Cheat Sheet</router-link>
-- <router-link to="/pandas">Pandas Cheat Sheet</router-link>
-- <router-link to="/numpy">NumPy Cheat Sheet</router-link>
-- <router-link to="/matplotlib">Matplotlib Cheat Sheet</router-link>
-- <router-link to="/datascience">Data Science Cheat Sheet</router-link>
-- <router-link to="/database">Database Cheat Sheet</router-link>
+- [Python Cheat Sheet](./python.md)
+- [Pandas Cheat Sheet](./pandas.md)
+- [NumPy Cheat Sheet](./numpy.md)
+- [Matplotlib Cheat Sheet](./matplotlib.md)
+- [Data Science Cheat Sheet](./datascience.md)
+- [Database Cheat Sheet](./database.md)

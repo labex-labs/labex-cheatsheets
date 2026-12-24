@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Nmap コマンドチートシート | LabEx'
 description: 'ネットワークスキャン向けの Nmap コマンドチートシート。ホスト検出、ポートスキャン、サービス検出、OS 検出、NSE スクリプト、出力形式、セキュリティ監査のクイックリファレンス。'
 pdfUrl: '/cheatsheets/pdf/nmap-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Nmap コマンドチートシート
-</base-title>
+# Nmap コマンドチートシート
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ja/learn/nmap">ハンズオンラボで Nmap コマンドを練習</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-この Nmap コマンドチートシートを、ネットワーク検出、TCP/UDP ポートスキャン、サービス/バージョン検出、OS フィンガープリント、タイミング制御、NSE スクリプト、脆弱性チェック、出力形式、実践的なセキュリティ監査のクイックリファレンスとして使用してください。
-</base-disclaimer-content>
-</base-disclaimer>
+> [ハンズオンラボで Nmap コマンドを練習](https://labex.io/ja/learn/nmap)
+>
+> この Nmap コマンドチートシートを、ネットワーク検出、TCP/UDP ポートスキャン、サービス/バージョン検出、OS フィンガープリント、タイミング制御、NSE スクリプト、脆弱性チェック、出力形式、実践的なセキュリティ監査のクイックリファレンスとして使用してください。
 
 ## インストールとセットアップ
 
@@ -85,20 +77,16 @@ nmap 192.168.1.1 192.168.1.5
 192.168.1.10
 ```
 
-<BaseQuiz id="nmap-scan-1" correct="A">
-  <template #question>
-    基本的な <code>nmap 192.168.1.1</code> スキャンはデフォルトで何を行いますか？
-  </template>
-  
-  <BaseQuizOption value="A" correct>最も一般的な 1000 の TCP ポートをスキャンする</BaseQuizOption>
-  <BaseQuizOption value="B">全 65535 ポートをスキャンする</BaseQuizOption>
-  <BaseQuizOption value="C">ホストディスカバリのみを実行する</BaseQuizOption>
-  <BaseQuizOption value="D">ポート 80 のみをスキャンする</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    デフォルトでは、Nmap は最も一般的な 1000 の TCP ポートをスキャンします。全ポートをスキャンするには <code>-p-</code> を使用するか、<code>-p 80,443,22</code> で特定のポートを指定します。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-scan-1
+基本的な `nmap 192.168.1.1` スキャンはデフォルトで何を行いますか？
+
+- [x] 最も一般的な 1000 の TCP ポートをスキャンする
+- [ ] 全 65535 ポートをスキャンする
+- [ ] ホストディスカバリのみを実行する
+- [ ] ポート 80 のみをスキャンする
+
+デフォルトでは、Nmap は最も一般的な 1000 の TCP ポートをスキャンします。全ポートをスキャンするには `-p-` を使用するか、`-p 80,443,22` で特定のポートを指定します。
+:::
 
 ### ネットワーク範囲スキャン
 
@@ -143,20 +131,16 @@ nmap -Pn 192.168.1.1
 nmap -PE 192.168.1.0/24
 ```
 
-<BaseQuiz id="nmap-ping-1" correct="A">
-  <template #question>
-    <code>nmap -sn</code> は何を行いますか？
-  </template>
-  
-  <BaseQuizOption value="A" correct>ポートスキャンを行わず、ホストディスカバリのみを実行する</BaseQuizOption>
-  <BaseQuizOption value="B">ターゲットの全ポートをスキャンする</BaseQuizOption>
-  <BaseQuizOption value="C">ステルススキャンを実行する</BaseQuizOption>
-  <BaseQuizOption value="D">UDP ポートのみをスキャンする</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-sn</code> フラグは、Nmap にホストディスカバリ（ping スキャン）のみを実行し、ポートスキャンは行わないように指示します。これは、ネットワーク上でどのホストがオンラインであるかを素早く特定するのに役立ちます。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-ping-1
+`nmap -sn` は何を行いますか？
+
+- [x] ポートスキャンを行わず、ホストディスカバリのみを実行する
+- [ ] ターゲットの全ポートをスキャンする
+- [ ] ステルススキャンを実行する
+- [ ] UDP ポートのみをスキャンする
+
+`-sn` フラグは、Nmap にホストディスカバリ（ping スキャン）のみを実行し、ポートスキャンは行わないように指示します。これは、ネットワーク上でどのホストがオンラインであるかを素早く特定するのに役立ちます。
+:::
 
 ### TCP Ping 技術
 
@@ -180,20 +164,18 @@ nmap -PS22,80,443 192.168.1.0/24
 nmap -PU53,67,68,137 192.168.1.0/24
 ```
 
-<BaseQuiz id="nmap-udp-1" correct="B">
-  <template #question>
-    ICMP ping の代わりに UDP ping を使用する理由は何ですか？
-  </template>
-  
-  <BaseQuizOption value="A">UDP ping は常に高速である</BaseQuizOption>
-  <BaseQuizOption value="B" correct>一部のネットワークは ICMP をブロックするが UDP パケットは許可する</BaseQuizOption>
-  <BaseQuizOption value="C">UDP ping はポートを自動的にスキャンする</BaseQuizOption>
-  <BaseQuizOption value="D">UDP ping はローカルネットワークでのみ機能する</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    UDP ping は、ファイアウォールによって ICMP がブロックされている場合に役立ちます。多くのネットワークでは、ICMP がフィルタリングされていても、一般的なポート（DNS ポート 53 など）への UDP パケットは許可されており、ホストディスカバリに有効です。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-udp-1
+ICMP ping の代わりに UDP ping を使用する理由は何ですか？
+
+- [ ] UDP ping は常に高速である
+- [x] 一部のネットワークは ICMP をブロックするが UDP パケットは許可する
+- [ ] UDP ping はポートを自動的にスキャンする
+- [ ] UDP ping はローカルネットワークでのみ機能する
+
+UDP ping は、ファイアウォールによって ICMP がブロックされている場合に役立ちます。多くのネットワークでは、ICMP がフィルタリングされていても、一般的なポート（DNS ポート 53 など）への UDP パケットは許可されており、ホストディスカバリに有効です。
+:::
+
+```bash
 # デフォルトポートへの UDP ping
 nmap -PU 192.168.1.0/24
 ```
@@ -699,11 +681,11 @@ nmap --host-timeout 10m 192.168.1.0/24
 
 ## 関連リンク
 
-- <router-link to="/wireshark">Wireshark チートシート</router-link>
-- <router-link to="/kali">Kali Linux チートシート</router-link>
-- <router-link to="/cybersecurity">サイバーセキュリティ チートシート</router-link>
-- <router-link to="/linux">Linux チートシート</router-link>
-- <router-link to="/shell">Shell チートシート</router-link>
-- <router-link to="/network">ネットワーク チートシート</router-link>
-- <router-link to="/devops">DevOps チートシート</router-link>
-- <router-link to="/docker">Docker チートシート</router-link>
+- [Wireshark チートシート](./wireshark.md)
+- [Kali Linux チートシート](./kali.md)
+- [サイバーセキュリティ チートシート](./cybersecurity.md)
+- [Linux チートシート](./linux.md)
+- [Shell チートシート](./shell.md)
+- [ネットワーク チートシート](./linux.md#ネットワーク操作)
+- [DevOps チートシート](./devops.md)
+- [Docker チートシート](./docker.md)

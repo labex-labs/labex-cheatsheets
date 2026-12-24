@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Aide-mémoire des commandes Nmap | LabEx'
 description: 'Aide-mémoire des commandes Nmap pour le scan réseau. Référence rapide pour découverte d’hôtes, scans de ports, détection de services, détection OS, scripts NSE, formats de sortie et audit de sécurité.'
 pdfUrl: '/cheatsheets/pdf/nmap-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Aide-mémoire des commandes Nmap
-</base-title>
+# Aide-mémoire des commandes Nmap
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/fr/learn/nmap">Pratiquer les commandes Nmap avec des labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Utilisez cet aide-mémoire des commandes Nmap comme référence rapide pour la découverte réseau, les scans TCP et UDP, la détection service/version, l’empreinte OS, les réglages de temporisation, scripts NSE, contrôles de vulnérabilités, sorties et audits pratiques.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Pratiquer les commandes Nmap avec des labs](https://labex.io/fr/learn/nmap)
+>
+> Utilisez cet aide-mémoire des commandes Nmap comme référence rapide pour la découverte réseau, les scans TCP et UDP, la détection service/version, l’empreinte OS, les réglages de temporisation, scripts NSE, contrôles de vulnérabilités, sorties et audits pratiques.
 
 ## Installation et Configuration
 
@@ -85,20 +77,16 @@ nmap 192.168.1.1 192.168.1.5
 192.168.1.10
 ```
 
-<BaseQuiz id="nmap-scan-1" correct="A">
-  <template #question>
-    Que fait un balayage de base <code>nmap 192.168.1.1</code> par défaut ?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Balaye les 1000 ports TCP les plus courants</BaseQuizOption>
-  <BaseQuizOption value="B">Balaye les 65535 ports</BaseQuizOption>
-  <BaseQuizOption value="C">Effectue uniquement la découverte d'hôtes</BaseQuizOption>
-  <BaseQuizOption value="D">Ne balaye que le port 80</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Par défaut, Nmap balaye les 1000 ports TCP les plus courants. Pour balayer tous les ports, utilisez <code>-p-</code>, ou spécifiez des ports spécifiques avec <code>-p 80,443,22</code>.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-scan-1
+Que fait un balayage de base `nmap 192.168.1.1` par défaut ?
+
+- [x] Balaye les 1000 ports TCP les plus courants
+- [ ] Balaye les 65535 ports
+- [ ] Effectue uniquement la découverte d'hôtes
+- [ ] Ne balaye que le port 80
+
+Par défaut, Nmap balaye les 1000 ports TCP les plus courants. Pour balayer tous les ports, utilisez `-p-`, ou spécifiez des ports spécifiques avec `-p 80,443,22`.
+:::
 
 ### Balayage de Plage Réseau
 
@@ -143,20 +131,16 @@ nmap -Pn 192.168.1.1
 nmap -PE 192.168.1.0/24
 ```
 
-<BaseQuiz id="nmap-ping-1" correct="A">
-  <template #question>
-    Que fait <code>nmap -sn</code> ?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Effectue uniquement la découverte d'hôtes, sans balayage de ports</BaseQuizOption>
-  <BaseQuizOption value="B">Balaye tous les ports sur la cible</BaseQuizOption>
-  <BaseQuizOption value="C">Effectue un balayage furtif (stealth scan)</BaseQuizOption>
-  <BaseQuizOption value="D">Ne balaye que les ports UDP</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Le drapeau <code>-sn</code> indique à Nmap d'effectuer uniquement la découverte d'hôtes (balayage ping), sans balayer les ports. Ceci est utile pour identifier rapidement quels hôtes sont en ligne sur un réseau.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-ping-1
+Que fait `nmap -sn` ?
+
+- [x] Effectue uniquement la découverte d'hôtes, sans balayage de ports
+- [ ] Balaye tous les ports sur la cible
+- [ ] Effectue un balayage furtif (stealth scan)
+- [ ] Ne balaye que les ports UDP
+
+Le drapeau `-sn` indique à Nmap d'effectuer uniquement la découverte d'hôtes (balayage ping), sans balayer les ports. Ceci est utile pour identifier rapidement quels hôtes sont en ligne sur un réseau.
+:::
 
 ### Techniques de Ping TCP
 
@@ -180,20 +164,18 @@ Utiliser des paquets UDP pour la découverte d'hôtes.
 nmap -PU53,67,68,161 192.168.1.0/24
 ```
 
-<BaseQuiz id="nmap-udp-1" correct="B">
-  <template #question>
-    Pourquoi utiliseriez-vous le ping UDP au lieu du ping ICMP ?
-  </template>
-  
-  <BaseQuizOption value="A">Le ping UDP est toujours plus rapide</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Certains réseaux bloquent les paquets ICMP mais autorisent les paquets UDP</BaseQuizOption>
-  <BaseQuizOption value="C">Le ping UDP balaye les ports automatiquement</BaseQuizOption>
-  <BaseQuizOption value="D">Le ping UDP ne fonctionne que sur les réseaux locaux</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Le ping UDP peut être utile lorsque l'ICMP est bloqué par des pare-feu. De nombreux réseaux autorisent les paquets UDP vers des ports courants (comme le port 53 DNS) même lorsque l'ICMP est filtré, rendant le ping UDP efficace pour la découverte d'hôtes.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-udp-1
+Pourquoi utiliseriez-vous le ping UDP au lieu du ping ICMP ?
+
+- [ ] Le ping UDP est toujours plus rapide
+- [x] Certains réseaux bloquent les paquets ICMP mais autorisent les paquets UDP
+- [ ] Le ping UDP balaye les ports automatiquement
+- [ ] Le ping UDP ne fonctionne que sur les réseaux locaux
+
+Le ping UDP peut être utile lorsque l'ICMP est bloqué par des pare-feu. De nombreux réseaux autorisent les paquets UDP vers des ports courants (comme le port 53 DNS) même lorsque l'ICMP est filtré, rendant le ping UDP efficace pour la découverte d'hôtes.
+:::
+
+```bash
 # Ping UDP vers les ports par défaut
 nmap -PU 192.168.1.0/24
 ```
@@ -699,11 +681,11 @@ nmap --host-timeout 10m 192.168.1.0/24
 
 ## Liens Pertinents
 
-- <router-link to="/wireshark">Aide-mémoire Wireshark</router-link>
-- <router-link to="/kali">Aide-mémoire Kali Linux</router-link>
-- <router-link to="/cybersecurity">Aide-mémoire Cybersécurité</router-link>
-- <router-link to="/linux">Aide-mémoire Linux</router-link>
-- <router-link to="/shell">Aide-mémoire Shell</router-link>
-- <router-link to="/network">Aide-mémoire Réseau</router-link>
-- <router-link to="/devops">Aide-mémoire DevOps</router-link>
-- <router-link to="/docker">Aide-mémoire Docker</router-link>
+- [Aide-mémoire Wireshark](./wireshark.md)
+- [Aide-mémoire Kali Linux](./kali.md)
+- [Aide-mémoire Cybersécurité](./cybersecurity.md)
+- [Aide-mémoire Linux](./linux.md)
+- [Aide-mémoire Shell](./shell.md)
+- [Aide-mémoire Réseau](./linux.md#operations-reseau)
+- [Aide-mémoire DevOps](./devops.md)
+- [Aide-mémoire Docker](./docker.md)

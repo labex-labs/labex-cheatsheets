@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Шпаргалка по Hydra | LabEx'
 description: 'Изучите взлом паролей с помощью Hydra с этой исчерпывающей шпаргалкой. Краткий справочник по атакам методом перебора, аудиту паролей, тестированию безопасности, протоколам аутентификации и инструментам тестирования на проникновение.'
 pdfUrl: '/cheatsheets/pdf/hydra-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Шпаргалка по Hydra
-</base-title>
+# Шпаргалка по Hydra
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ru/learn/hydra">Изучите Hydra с практическими лабораториями</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Изучите взлом паролей Hydra и тестирование на проникновение с помощью практических лабораторий и сценариев реального мира. LabEx предлагает комплексные курсы по Hydra, охватывающие атаки на протоколы, эксплуатацию веб-форм, оптимизацию производительности и этичное использование. Освойте методы перебора для авторизованного тестирования безопасности и оценки уязвимостей.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Изучите Hydra с практическими лабораториями](https://labex.io/ru/learn/hydra)
+>
+> Изучите взлом паролей Hydra и тестирование на проникновение с помощью практических лабораторий и сценариев реального мира. LabEx предлагает комплексные курсы по Hydra, охватывающие атаки на протоколы, эксплуатацию веб-форм, оптимизацию производительности и этичное использование. Освойте методы перебора для авторизованного тестирования безопасности и оценки уязвимостей.
 
 ## Базовый синтаксис и установка
 
@@ -49,20 +41,16 @@ hydra -L users.txt -P passwords.txt target.com ssh
 hydra -l admin -p password123 192.168.1.100 ftp
 ```
 
-<BaseQuiz id="hydra-syntax-1" correct="B">
-  <template #question>
-    В чем разница между <code>-l</code> и <code>-L</code> в Hydra?
-  </template>
-  
-  <BaseQuizOption value="A"><code>-l</code> для паролей, <code>-L</code> для имен пользователей</BaseQuizOption>
-  <BaseQuizOption value="B" correct><code>-l</code> указывает одно имя пользователя, <code>-L</code> указывает файл со списком имен пользователей</BaseQuizOption>
-  <BaseQuizOption value="C">Разницы нет</BaseQuizOption>
-  <BaseQuizOption value="D"><code>-l</code> в нижнем регистре, <code>-L</code> в верхнем регистре</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Опция <code>-l</code> используется для одного имени пользователя, в то время как <code>-L</code> используется для файла, содержащего список имен пользователей. Аналогично, <code>-p</code> для одного пароля и <code>-P</code> для файла со списком паролей.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz hydra-syntax-1
+В чем разница между `-l` и `-L` в Hydra?
+
+- [ ] `-l` для паролей, `-L` для имен пользователей
+- [x] `-l` указывает одно имя пользователя, `-L` указывает файл со списком имен пользователей
+- [ ] Разницы нет
+- [ ] `-l` в нижнем регистре, `-L` в верхнем регистре
+
+Опция `-l` используется для одного имени пользователя, в то время как `-L` используется для файла, содержащего список имен пользователей. Аналогично, `-p` для одного пароля и `-P` для файла со списком паролей.
+:::
 
 ### Основные опции: `-l`, `-L`, `-p`, `-P`
 
@@ -93,20 +81,16 @@ hydra -l admin -P passwords.txt target.com ssh -b json
 hydra -l admin -P passwords.txt target.com ssh -V
 ```
 
-<BaseQuiz id="hydra-output-1" correct="A">
-  <template #question>
-    Что делает команда <code>hydra -V</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Включает подробный вывод, показывающий детальный прогресс</BaseQuizOption>
-  <BaseQuizOption value="B">Проверяет файл списка слов</BaseQuizOption>
-  <BaseQuizOption value="C">Показывает версию Hydra</BaseQuizOption>
-  <BaseQuizOption value="D">Работает только в подробном режиме</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Флаг <code>-V</code> включает подробный режим, который показывает детальный вывод, включая каждую попытку входа, что упрощает мониторинг прогресса и отладку проблем во время атак по подбору паролей.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz hydra-output-1
+Что делает команда `hydra -V`?
+
+- [x] Включает подробный вывод, показывающий детальный прогресс
+- [ ] Проверяет файл списка слов
+- [ ] Показывает версию Hydra
+- [ ] Работает только в подробном режиме
+
+Флаг `-V` включает подробный режим, который показывает детальный вывод, включая каждую попытку входа, что упрощает мониторинг прогресса и отладку проблем во время атак по подбору паролей.
+:::
 
 ## Атаки, специфичные для протоколов
 
@@ -125,20 +109,16 @@ hydra -l admin -P passwords.txt 192.168.1.100 -s 2222 ssh
 hydra -l root -P passwords.txt -t 6 ssh://192.168.1.100
 ```
 
-<BaseQuiz id="hydra-ssh-1" correct="C">
-  <template #question>
-    Что делает флаг <code>-s</code> в Hydra?
-  </template>
-  
-  <BaseQuizOption value="A">Устанавливает тип сервиса</BaseQuizOption>
-  <BaseQuizOption value="B">Включает скрытый режим</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Указывает пользовательский номер порта</BaseQuizOption>
-  <BaseQuizOption value="D">Устанавливает количество потоков</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Флаг <code>-s</code> указывает пользовательский номер порта, когда сервис работает на нестандартном порту. Например, <code>-s 2222</code> нацелен на SSH на порту 2222 вместо порта по умолчанию 22.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz hydra-ssh-1
+Что делает флаг `-s` в Hydra?
+
+- [ ] Устанавливает тип сервиса
+- [ ] Включает скрытый режим
+- [x] Указывает пользовательский номер порта
+- [ ] Устанавливает количество потоков
+
+Флаг `-s` указывает пользовательский номер порта, когда сервис работает на нестандартном порту. Например, `-s 2222` нацелен на SSH на порту 2222 вместо порта по умолчанию 22.
+:::
 
 ### FTP: `hydra target ftp`
 
@@ -527,11 +507,11 @@ nice -n 19 hydra -l admin -P passwords.txt target.com ssh
 
 ## Связанные ссылки
 
-- <router-link to="/kali">Шпаргалка по Kali Linux</router-link>
-- <router-link to="/cybersecurity">Шпаргалка по кибербезопасности</router-link>
-- <router-link to="/nmap">Шпаргалка по Nmap</router-link>
-- <router-link to="/wireshark">Шпаргалка по Wireshark</router-link>
-- <router-link to="/comptia">Шпаргалка по CompTIA</router-link>
-- <router-link to="/linux">Шпаргалка по Linux</router-link>
-- <router-link to="/shell">Шпаргалка по Shell</router-link>
-- <router-link to="/devops">Шпаргалка по DevOps</router-link>
+- [Шпаргалка по Kali Linux](./kali.md)
+- [Шпаргалка по кибербезопасности](./cybersecurity.md)
+- [Шпаргалка по Nmap](./nmap.md)
+- [Шпаргалка по Wireshark](./wireshark.md)
+- [Шпаргалка по CompTIA](./comptia.md)
+- [Шпаргалка по Linux](./linux.md)
+- [Шпаргалка по Shell](./shell.md)
+- [Шпаргалка по DevOps](./devops.md)

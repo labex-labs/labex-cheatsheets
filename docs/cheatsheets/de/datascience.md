@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'Data Science Spickzettel | LabEx'
 description: 'Lernen Sie Data Science mit diesem umfassenden Spickzettel. Schnelle Referenz für Datenanalyse, maschinelles Lernen, Statistik, Visualisierung, Python-Bibliotheken und Data-Science-Workflows.'
 pdfUrl: '/cheatsheets/pdf/data-science-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Data Science Spickzettel
-</base-title>
+# Data Science Spickzettel
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/de/learn/datascience">Data Science mit praxisnahen Labs lernen</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Lernen Sie Data Science durch praxisnahe Labs und reale Szenarien. LabEx bietet umfassende Data-Science-Kurse, die wesentliche Python-Bibliotheken, Datenmanipulation, statistische Analyse, maschinelles Lernen und Datenvisualisierung abdecken. Meistern Sie Techniken zur Datenerfassung, -bereinigung, -analyse und Modellbereitstellung.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Data Science mit praxisnahen Labs lernen](https://labex.io/de/learn/datascience)
+>
+> Lernen Sie Data Science durch praxisnahe Labs und reale Szenarien. LabEx bietet umfassende Data-Science-Kurse, die wesentliche Python-Bibliotheken, Datenmanipulation, statistische Analyse, maschinelles Lernen und Datenvisualisierung abdecken. Meistern Sie Techniken zur Datenerfassung, -bereinigung, -analyse und Modellbereitstellung.
 
 ## Wesentliche Python-Bibliotheken
 
 ### Kern-Data-Science-Stack
 
-Schlüsselbibliotheken wie NumPy, Pandas, Matplotlib, Seaborn und scikit-learn bilden die Grundlage für Data-Science-Workflows.
+| Aufgabe | Syntax |
+| --- | --- |
+| Kernbibliotheken installieren | `pip install numpy pandas matplotlib seaborn scikit-learn` |
 
 ```python
 # Wesentliche Importe für Data Science
@@ -39,7 +33,11 @@ classification_report
 
 ### NumPy: `import numpy as np`
 
-Grundlegendes Paket für numerisches Rechnen mit Python.
+<!-- quick: np.mean(values) -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Grundlegendes Paket für numerisches Rechnen mit Python. | `np.array([1, 2, 3])` |
 
 ```python
 # Arrays erstellen
@@ -55,7 +53,12 @@ np.random.normal(0, 1, 100)  # Zufällige Normalverteilung
 
 ### Pandas: `import pandas as pd`
 
-Bibliothek für Datenmanipulation und -analyse.
+<!-- quick: df.head() -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| DataFrame erstellen | `df = pd.DataFrame({'A': [1, 2, 3], 'B': [4, 5, 6]})` |
+| Daten einlesen | `df = pd.read_csv('data.csv')` |
 
 ```python
 # DataFrame erstellen
@@ -71,24 +74,24 @@ df.groupby('column').mean()
 df.fillna(df.mean())  # Fehlende Werte behandeln
 ```
 
-<BaseQuiz id="datascience-pandas-1" correct="C">
-  <template #question>
-    Was gibt <code>df.head()</code> in Pandas zurück?
-  </template>
-  
-  <BaseQuizOption value="A">Die letzten 5 Zeilen des DataFrames</BaseQuizOption>
-  <BaseQuizOption value="B">Eine Zusammenfassung des DataFrames</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Die ersten 5 Zeilen des DataFrames</BaseQuizOption>
-  <BaseQuizOption value="D">Alle Zeilen des DataFrames</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>df.head()</code> zeigt standardmäßig die ersten 5 Zeilen des DataFrames an. Sie können eine andere Zahl angeben, z. B. <code>df.head(10)</code>, um die ersten 10 Zeilen anzuzeigen. Es ist nützlich, um schnell einen Blick auf Ihre Daten zu werfen.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz datascience-pandas-1
+Was gibt `df.head()` in Pandas zurück?
+
+- [ ] Die letzten 5 Zeilen des DataFrames
+- [ ] Eine Zusammenfassung des DataFrames
+- [x] Die ersten 5 Zeilen des DataFrames
+- [ ] Alle Zeilen des DataFrames
+
+`df.head()` zeigt standardmäßig die ersten 5 Zeilen des DataFrames an. Sie können eine andere Zahl angeben, z. B. `df.head(10)`, um die ersten 10 Zeilen anzuzeigen. Es ist nützlich, um schnell einen Blick auf Ihre Daten zu werfen.
+:::
 
 ### Matplotlib & Seaborn: Visualisierung
 
-Erstellen Sie statistische Visualisierungen und Diagramme.
+<!-- quick: plt.plot(x, y) -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Erstellen Sie statistische Visualisierungen und Diagramme. | `sns.scatterplot(data=df, x="x", y="y")` |
 
 ```python
 # Matplotlib Grundlagen
@@ -117,7 +120,9 @@ Data Science ist ein multidisziplinäres Feld, das Mathematik, Statistik, Progra
 
 ### 2. Datenerfassung & Import
 
-Sammeln Sie Daten aus verschiedenen Quellen und Formaten.
+| Aufgabe | Syntax |
+| --- | --- |
+| Sammeln Sie Daten aus verschiedenen Quellen und Formaten. | `df = pd.read_csv("data.csv")` |
 
 ```python
 # Mehrere Datenquellen
@@ -134,7 +139,9 @@ m/data')
 
 ### 3. Datenexploration (EDA)
 
-Verstehen Sie die Datenstruktur, Muster und Qualität.
+| Aufgabe | Syntax |
+| --- | --- |
+| Verstehen Sie die Datenstruktur, Muster und Qualität. | `df.describe(include="all")` |
 
 ```python
 # Explorative Datenanalyse
@@ -156,7 +163,11 @@ sns.heatmap(df.corr(), annot=True)
 
 ### Umgang mit fehlenden Daten
 
-Bevor Daten analysiert werden, müssen sie bereinigt und vorbereitet werden. Dies umfasst den Umgang mit fehlenden Daten, das Entfernen von Duplikaten und die Normalisierung von Variablen. Die Datenbereinigung ist oft der zeitaufwändigste, aber kritischste Aspekt des Data-Science-Prozesses.
+<!-- quick: df.isna().sum() -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Fehlende Werte zählen | `df.isna().sum()` |
 
 ```python
 # Fehlende Werte identifizieren
@@ -173,24 +184,22 @@ imputer = SimpleImputer(strategy='median')
 df_filled = pd.DataFrame(imputer.fit_transform(df))
 ```
 
-<BaseQuiz id="datascience-missing-1" correct="B">
-  <template #question>
-    Wofür wird das Vorwärtsauffüllen (<code>method='forward'</code>) verwendet?
-  </template>
-  
-  <BaseQuizOption value="A">Zum Auffüllen fehlender Werte mit dem Mittelwert</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Zum Auffüllen fehlender Werte mit dem vorherigen Nicht-Null-Wert</BaseQuizOption>
-  <BaseQuizOption value="C">Zum Auffüllen fehlender Werte mit Zufallswerten</BaseQuizOption>
-  <BaseQuizOption value="D">Zum Entfernen fehlender Werte</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Forward fill überträgt die letzte gültige Beobachtung nach vorne, um fehlende Werte aufzufüllen. Dies ist nützlich für Zeitreihendaten, bei denen der vorherige Wert beibehalten werden soll, bis neue Daten verfügbar sind.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz datascience-missing-1
+Wofür wird das Vorwärtsauffüllen (`method='forward'`) verwendet?
+
+- [ ] Zum Auffüllen fehlender Werte mit dem Mittelwert
+- [x] Zum Auffüllen fehlender Werte mit dem vorherigen Nicht-Null-Wert
+- [ ] Zum Auffüllen fehlender Werte mit Zufallswerten
+- [ ] Zum Entfernen fehlender Werte
+
+Forward fill überträgt die letzte gültige Beobachtung nach vorne, um fehlende Werte aufzufüllen. Dies ist nützlich für Zeitreihendaten, bei denen der vorherige Wert beibehalten werden soll, bis neue Daten verfügbar sind.
+:::
 
 ### Datentransformation
 
-Daten-Normalisierung (Skalierung von Daten in einen Standardbereich wie [0, 1]) hilft, Verzerrungen aufgrund von Unterschieden in der Merkmalsgröße zu vermeiden.
+| Aufgabe | Syntax |
+| --- | --- |
+| Merkmale standardisieren | `StandardScaler().fit_transform(X_train)` |
 
 ```python
 # Skalierung und Normalisierung
@@ -209,24 +218,22 @@ le = LabelEncoder()
 df['encoded'] = le.fit_transform(df['category'])
 ```
 
-<BaseQuiz id="datascience-scaling-1" correct="C">
-  <template #question>
-    Was ist der Unterschied zwischen StandardScaler und MinMaxScaler?
-  </template>
-  
-  <BaseQuizOption value="A">Es gibt keinen Unterschied</BaseQuizOption>
-  <BaseQuizOption value="B">StandardScaler skaliert auf [0,1], MinMaxScaler skaliert auf Mittelwert=0, Standardabweichung=1</BaseQuizOption>
-  <BaseQuizOption value="C" correct>StandardScaler normalisiert auf Mittelwert=0 und Standardabweichung=1, MinMaxScaler skaliert auf den Bereich [0,1]</BaseQuizOption>
-  <BaseQuizOption value="D">StandardScaler ist schneller</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    StandardScaler transformiert Daten so, dass sie einen Mittelwert von 0 und eine Standardabweichung von 1 haben (Z-Score-Normalisierung). MinMaxScaler skaliert Daten auf einen festen Bereich, typischerweise [0, 1]. Beide sind nützlich, aber für unterschiedliche Szenarien.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz datascience-scaling-1
+Was ist der Unterschied zwischen StandardScaler und MinMaxScaler?
+
+- [ ] Es gibt keinen Unterschied
+- [ ] StandardScaler skaliert auf [0,1], MinMaxScaler skaliert auf Mittelwert=0, Standardabweichung=1
+- [x] StandardScaler normalisiert auf Mittelwert=0 und Standardabweichung=1, MinMaxScaler skaliert auf den Bereich [0,1]
+- [ ] StandardScaler ist schneller
+
+StandardScaler transformiert Daten so, dass sie einen Mittelwert von 0 und eine Standardabweichung von 1 haben (Z-Score-Normalisierung). MinMaxScaler skaliert Daten auf einen festen Bereich, typischerweise [0, 1]. Beide sind nützlich, aber für unterschiedliche Szenarien.
+:::
 
 ### Ausreißererkennung & -behandlung
 
-Extremwerte identifizieren und behandeln, die die Analyse verzerren können.
+| Aufgabe | Syntax |
+| --- | --- |
+| Extremwerte identifizieren und behandeln, die die Analyse verzerren können. | `df["value"].quantile([0.25, 0.75])` |
 
 ```python
 # Statistische Ausreißererkennung
@@ -246,7 +253,9 @@ df_no_outliers = df[z_scores < 3]
 
 ### Feature Engineering
 
-Erstellen Sie neue Variablen, um die Modellleistung zu verbessern.
+| Aufgabe | Syntax |
+| --- | --- |
+| Erstellen Sie neue Variablen, um die Modellleistung zu verbessern. | `pd.get_dummies(df, columns=["category"])` |
 
 ```python
 # Neue Features erstellen
@@ -267,7 +276,11 @@ df['age_group'] = pd.cut(df['age'], bins=[0, 18, 35, 50, 100],
 
 ### Beschreibende Statistik
 
-Diese Maße der zentralen Tendenz fassen Daten zusammen und geben Aufschluss über ihre Verteilung. Sie sind grundlegend für das Verständnis jedes Datensatzes. Der Mittelwert ist der Durchschnitt aller Werte in einem Datensatz. Er ist sehr empfindlich gegenüber Ausreißern.
+<!-- quick: df.describe() -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Numerische Spalten zusammenfassen | `df.describe()` |
 
 ```python
 # Zentrale Tendenz
@@ -287,7 +300,10 @@ percentiles = df['column'].quantile([0.25, 0.5, 0.75, 0.95])
 
 ### Hypothesentests
 
-Statistische Hypothesen testen und Annahmen validieren.
+| Aufgabe | Syntax |
+| --- | --- |
+| T-Test zum Vergleich von Mittelwerten | `from scipy.stats import ttest_ind, ttest_1samp` |
+| Ein-Stichproben-T-Test | `t_stat, p_value = ttest_1samp(data, population_mean)` |
 
 ```python
 # T-Test zum Vergleich von Mittelwerten
@@ -306,7 +322,11 @@ chi2_contingency(contingency_table)
 
 ### Korrelationsanalyse
 
-Beziehungen zwischen Variablen verstehen.
+<!-- quick: df.corr(numeric_only=True) -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Beziehungen zwischen Variablen verstehen. | `df.corr(numeric_only=True)` |
 
 ```python
 # Korrelationsmatrix
@@ -325,7 +345,9 @@ correlation, p_value = pearsonr(df['var1'], df['var2'])
 
 ### ANOVA & Regression
 
-Varianz und Beziehungen zwischen Variablen analysieren.
+| Aufgabe | Syntax |
+| --- | --- |
+| Varianz und Beziehungen zwischen Variablen analysieren. | `stats.f_oneway(group_a, group_b, group_c)` |
 
 ```python
 # Einweg-ANOVA
@@ -347,7 +369,9 @@ r2 = r2_score(y, y_pred)
 
 ### Überwachtes Lernen – Klassifikation
 
-Entscheidungsbäume: Ein baumartiges Modell von Entscheidungen und ihren möglichen Konsequenzen. Jeder Knoten stellt einen Test eines Attributs dar, und jeder Ast stellt das Ergebnis dar. Wird häufig für Klassifikationsaufgaben verwendet.
+| Aufgabe | Syntax |
+| --- | --- |
+| Random Forest trainieren | `RandomForestClassifier(random_state=42).fit(X_train, y_train)` |
 
 ```python
 # Train-Test-Split
@@ -371,7 +395,9 @@ rf.fit(X_train, y_train)
 
 ### Überwachtes Lernen – Regression
 
-Kontinuierliche Zielvariablen vorhersagen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Kontinuierliche Zielvariablen vorhersagen. | `LinearRegression().fit(X_train, y_train)` |
 
 ```python
 # Lineare Regression
@@ -393,7 +419,9 @@ lasso.fit(X_train, y_train)
 
 ### Unüberwachtes Lernen
 
-Muster in Daten ohne gekennzeichnete Ergebnisse entdecken.
+| Aufgabe | Syntax |
+| --- | --- |
+| Muster in Daten ohne gekennzeichnete Ergebnisse entdecken. | `KMeans(n_clusters=3, random_state=42).fit_predict(X)` |
 
 ```python
 # K-Means-Clustering
@@ -413,7 +441,9 @@ dendrogram(linkage_matrix)
 
 ### Modellevaluierung
 
-Die Modellleistung anhand geeigneter Metriken bewerten.
+| Aufgabe | Syntax |
+| --- | --- |
+| Die Modellleistung anhand geeigneter Metriken bewerten. | `classification_report(y_test, y_pred)` |
 
 ```python
 # Klassifikationsmetriken
@@ -439,7 +469,9 @@ rmse = np.sqrt(mse)
 
 ### Explorative Visualisierungen
 
-Verteilungen und Beziehungen der Daten verstehen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Verteilungen und Beziehungen der Daten verstehen. | `df.hist(figsize=(10, 6))` |
 
 ```python
 # Verteilungsdiagramme
@@ -462,7 +494,9 @@ sns.barplot(data=df, x='category', y='value')
 
 ### Erweiterte Visualisierungen
 
-Umfassende Dashboards und Berichte erstellen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Umfassende Dashboards und Berichte erstellen. | `sns.heatmap(df.corr(numeric_only=True), annot=True)` |
 
 ```python
 # Subplots für mehrere Ansichten
@@ -481,7 +515,9 @@ fig.show()
 
 ### Statistische Diagramme
 
-Statistische Beziehungen und Modellergebnisse visualisieren.
+| Aufgabe | Syntax |
+| --- | --- |
+| Statistische Beziehungen und Modellergebnisse visualisieren. | `sns.boxplot(data=df, x="group", y="value")` |
 
 ```python
 # Streudiagramme für Korrelation
@@ -505,7 +541,9 @@ plt.plot(fpr, tpr, label=f'ROC-Kurve (AUC = {roc_auc:.2f})')
 
 ### Anpassung & Styling
 
-Professionelle Formatierung von Visualisierungen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Professionelle Formatierung von Visualisierungen. | `plt.tight_layout()` |
 
 ```python
 # Stil und Farben einstellen
@@ -529,7 +567,9 @@ bbox_inches='tight')
 
 ### Modellpersistenz
 
-Trainierte Modelle für die Produktionsnutzung speichern und laden.
+| Aufgabe | Syntax |
+| --- | --- |
+| Trainierte Modelle für die Produktionsnutzung speichern und laden. | `joblib.dump(model, "model.joblib")` |
 
 ```python
 # Modelle mit pickle speichern
@@ -552,7 +592,9 @@ model_name = f'model_{timestamp}.pkl'
 
 ### Kreuzvalidierung & Hyperparameter-Tuning
 
-Modellleistung optimieren und Überanpassung verhindern.
+| Aufgabe | Syntax |
+| --- | --- |
+| Modellleistung optimieren und Überanpassung verhindern. | `cross_val_score(model, X, y, cv=5)` |
 
 ```python
 # Kreuzvalidierung
@@ -577,7 +619,9 @@ best_model = grid_search.best_estimator_
 
 ### Leistungsüberwachung
 
-Schneller Zugriff auf wesentliche Konzepte und Befehle kann den Unterschied in Ihrem Workflow ausmachen. Egal, ob Sie als Anfänger Fuß fassen oder als erfahrener Praktiker eine zuverlässige Referenz suchen, Spickzettel sind unschätzbare Begleiter.
+| Aufgabe | Syntax |
+| --- | --- |
+| Vorhersagezeit messen | `timeit.timeit(lambda: model.predict(X_test), number=1)` |
 
 ```python
 # Modellleistungsverfolgung
@@ -589,8 +633,7 @@ print(f"Inferenzzeit: {inference_time:.4f} Sekunden")
 # Speicherüberwachung
 import psutil
 process = psutil.Process()
-memory_usage = process.memory_info().rss / 1024 /
-1024  # MB
+memory_usage = process.memory_info().rss / 1024 / 1024  # MB
 print(f"Speichernutzung: {memory_usage:.2f} MB")
 # Feature-Wichtigkeitsanalyse
 feature_importance = model.feature_importances_
@@ -602,7 +645,9 @@ importance_df = pd.DataFrame({
 
 ### Modelldokumentation
 
-Annahmen, Leistung und Verwendung des Modells dokumentieren.
+| Aufgabe | Syntax |
+| --- | --- |
+| Annahmen, Leistung und Verwendung des Modells dokumentieren. | `model.get_params()` |
 
 ```python
 # Modellbericht erstellen
@@ -630,7 +675,9 @@ with open('model_metadata.json', 'w') as f:
 
 ### Code-Organisation
 
-Projekte für Reproduzierbarkeit und Zusammenarbeit strukturieren.
+| Aufgabe | Syntax |
+| --- | --- |
+| Projekte für Reproduzierbarkeit und Zusammenarbeit strukturieren. | `def load_data(path): return pd.read_csv(path)` |
 
 ```python
 # Projektstruktur
@@ -655,15 +702,15 @@ science project setup"
 
 ### Umgebungsmanagement
 
-Reproduzierbare Umgebungen auf verschiedenen Systemen gewährleisten.
+| Aufgabe | Syntax |
+| --- | --- |
+| Virtuelle Umgebung erstellen | `python -m venv ds_env` |
 
 ```bash
 # Virtuelle Umgebung erstellen
 python -m venv ds_env
-source ds_env/bin/activate  #
-Linux/Mac
-# ds_env\Scripts\activate   #
-Windows
+source ds_env/bin/activate  # Linux/Mac
+# ds_env\Scripts\activate   # Windows
 # Requirements-Datei
 pip freeze > requirements.txt
 # Conda-Umgebung
@@ -677,7 +724,9 @@ jupyter
 
 ### Datenqualitätsprüfungen
 
-Die Datenintegrität während des gesamten Prozesses validieren.
+| Aufgabe | Syntax |
+| --- | --- |
+| Die Datenintegrität während des gesamten Prozesses validieren. | `df.duplicated().sum()` |
 
 ```python
 # Datenvalidierungsfunktionen
@@ -706,11 +755,11 @@ def data_quality_report(df):
 
 ## Relevante Links
 
-- <router-link to="/python">Python Spickzettel</router-link>
-- <router-link to="/pandas">Pandas Spickzettel</router-link>
-- <router-link to="/numpy">NumPy Spickzettel</router-link>
-- <router-link to="/matplotlib">Matplotlib Spickzettel</router-link>
-- <router-link to="/sklearn">Scikit-learn Spickzettel</router-link>
-- <router-link to="/database">Datenbank Spickzettel</router-link>
-- <router-link to="/javascript">JavaScript Spickzettel</router-link>
-- <router-link to="/devops">DevOps Spickzettel</router-link>
+- [Python Spickzettel](./python.md)
+- [Pandas Spickzettel](./pandas.md)
+- [NumPy Spickzettel](./numpy.md)
+- [Matplotlib Spickzettel](./matplotlib.md)
+- [Scikit-learn Spickzettel](./sklearn.md)
+- [Datenbank Spickzettel](./database.md)
+- [JavaScript Spickzettel](./javascript.md)
+- [DevOps Spickzettel](./devops.md)

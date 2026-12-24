@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'CompTIA Cheat Sheet | LabEx'
 description: 'Learn CompTIA IT certifications with this comprehensive cheat sheet. Quick reference for CompTIA A+, Network+, Security+, Linux+, and IT fundamentals for certification exam preparation.'
 pdfUrl: '/cheatsheets/pdf/comptia-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-CompTIA Cheat Sheet
-</base-title>
+# CompTIA Cheat Sheet
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/learn/comptia">Learn CompTIA with Hands-On Labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Learn CompTIA certifications through hands-on labs and real-world scenarios. LabEx provides comprehensive CompTIA courses covering A+, Network+, Security+, and specialized certifications. Master IT fundamentals, networking, security, and advance your IT career with industry-recognized credentials.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Learn CompTIA with Hands-On Labs](https://labex.io/learn/comptia)
+>
+> Learn CompTIA certifications through hands-on labs and real-world scenarios. LabEx provides comprehensive CompTIA courses covering A+, Network+, Security+, and specialized certifications. Master IT fundamentals, networking, security, and advance your IT career with industry-recognized credentials.
 
 ## CompTIA Certification Overview
 
@@ -25,7 +17,7 @@ Learn CompTIA certifications through hands-on labs and real-world scenarios. Lab
 
 Foundation certifications for IT career success.
 
-```text
+```notes
 # CompTIA A+ (220-1101, 220-1102)
 - Hardware and mobile devices
 - Operating systems and software
@@ -47,26 +39,22 @@ Foundation certifications for IT career success.
 - Governance, risk, and compliance
 ```
 
-<BaseQuiz id="comptia-core-1" correct="B">
-  <template #question>
-    Which CompTIA certification focuses on network fundamentals and troubleshooting?
-  </template>
-  
-  <BaseQuizOption value="A">CompTIA A+</BaseQuizOption>
-  <BaseQuizOption value="B" correct>CompTIA Network+</BaseQuizOption>
-  <BaseQuizOption value="C">CompTIA Security+</BaseQuizOption>
-  <BaseQuizOption value="D">CompTIA Linux+</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    CompTIA Network+ (N10-008) focuses on network fundamentals, implementations, operations, security, and troubleshooting. It's designed for network administrators and technicians.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-core-1
+Which CompTIA certification focuses on network fundamentals and troubleshooting?
+
+- [ ] CompTIA A+
+- [x] CompTIA Network+
+- [ ] CompTIA Security+
+- [ ] CompTIA Linux+
+
+CompTIA Network+ (N10-008) focuses on network fundamentals, implementations, operations, security, and troubleshooting. It's designed for network administrators and technicians.
+:::
 
 ### Specialized Certifications
 
 Advanced and specialized IT credentials.
 
-```text
+```notes
 # CompTIA PenTest+ (PT0-002)
 - Planning and scoping penetration tests
 - Information gathering and vulnerability identification
@@ -112,7 +100,7 @@ Advanced and specialized IT credentials.
 
 Essential computer hardware knowledge and troubleshooting.
 
-```text
+```notes
 # CPU Types and Features
 - Intel vs AMD processors
 - Socket types (LGA, PGA, BGA)
@@ -136,7 +124,7 @@ Essential computer hardware knowledge and troubleshooting.
 
 Smartphones, tablets, and mobile device management.
 
-```text
+```notes
 # Mobile Device Types
 - iOS vs Android architecture
 - Laptop vs tablet form factors
@@ -160,7 +148,7 @@ Smartphones, tablets, and mobile device management.
 
 Windows, macOS, Linux, and mobile OS management.
 
-```text
+```notes
 # Windows Administration
 - Windows 10/11 editions
 - User Account Control (UAC)
@@ -186,7 +174,7 @@ Windows, macOS, Linux, and mobile OS management.
 
 Network layer understanding and protocol knowledge.
 
-```text
+```notes
 # OSI 7-Layer Model
 Layer 7: Application (HTTP, HTTPS, FTP)
 Layer 6: Presentation (SSL, TLS)
@@ -203,26 +191,22 @@ Layer 1: Physical (Cables, Hubs)
 - ARP and ICMP protocols
 ```
 
-<BaseQuiz id="comptia-osi-1" correct="C">
-  <template #question>
-    At which OSI layer does TCP operate?
-  </template>
-  
-  <BaseQuizOption value="A">Layer 3 (Network)</BaseQuizOption>
-  <BaseQuizOption value="B">Layer 5 (Session)</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Layer 4 (Transport)</BaseQuizOption>
-  <BaseQuizOption value="D">Layer 7 (Application)</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    TCP (Transmission Control Protocol) operates at Layer 4 (Transport) of the OSI model. This layer is responsible for reliable data transmission, error checking, and flow control.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-osi-1
+At which OSI layer does TCP operate?
+
+- [ ] Layer 3 (Network)
+- [ ] Layer 5 (Session)
+- [x] Layer 4 (Transport)
+- [ ] Layer 7 (Application)
+
+TCP (Transmission Control Protocol) operates at Layer 4 (Transport) of the OSI model. This layer is responsible for reliable data transmission, error checking, and flow control.
+:::
 
 ### Network Devices
 
 Routers, switches, and networking equipment.
 
-```text
+```notes
 # Layer 2 Devices
 - Switches and VLANs
 - Spanning Tree Protocol (STP)
@@ -239,7 +223,7 @@ Routers, switches, and networking equipment.
 
 Wi-Fi standards, security, and troubleshooting.
 
-```text
+```notes
 # Wi-Fi Standards
 802.11a: 5GHz, 54Mbps
 802.11b: 2.4GHz, 11Mbps
@@ -280,7 +264,7 @@ ipconfig/ifconfig       # IP configuration
 
 CIA triad and basic security principles.
 
-```text
+```notes
 # CIA Triad
 Confidentiality: Data privacy and encryption
 Integrity: Data accuracy and authenticity
@@ -294,26 +278,22 @@ Something you do: Behavior patterns
 Somewhere you are: Location-based
 ```
 
-<BaseQuiz id="comptia-cia-1" correct="A">
-  <template #question>
-    What does the CIA triad represent in cybersecurity?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Confidentiality, Integrity, and Availability - the three core security principles</BaseQuizOption>
-  <BaseQuizOption value="B">A government agency</BaseQuizOption>
-  <BaseQuizOption value="C">Three types of attacks</BaseQuizOption>
-  <BaseQuizOption value="D">Three authentication methods</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The CIA triad represents the three fundamental principles of information security: Confidentiality (protecting data from unauthorized access), Integrity (ensuring data accuracy and authenticity), and Availability (ensuring systems and data are accessible when needed).
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-cia-1
+What does the CIA triad represent in cybersecurity?
+
+- [x] Confidentiality, Integrity, and Availability - the three core security principles
+- [ ] A government agency
+- [ ] Three types of attacks
+- [ ] Three authentication methods
+
+The CIA triad represents the three fundamental principles of information security: Confidentiality (protecting data from unauthorized access), Integrity (ensuring data accuracy and authenticity), and Availability (ensuring systems and data are accessible when needed).
+:::
 
 ### Threat Landscape
 
 Common attacks and threat actors.
 
-```text
+```notes
 # Attack Types
 - Phishing and social engineering
 - Malware (viruses, trojans, ransomware)
@@ -334,7 +314,7 @@ Common attacks and threat actors.
 
 Encryption methods and key management.
 
-```text
+```notes
 # Encryption Types
 Symmetric: AES, 3DES (same key)
 Asymmetric: RSA, ECC (key pairs)
@@ -348,26 +328,22 @@ Digital Signatures: Non-repudiation
 - Public Key Infrastructure (PKI)
 ```
 
-<BaseQuiz id="comptia-crypto-1" correct="B">
-  <template #question>
-    What is the main difference between symmetric and asymmetric encryption?
-  </template>
-  
-  <BaseQuizOption value="A">Symmetric is faster, asymmetric is slower</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Symmetric uses one key for encryption/decryption, asymmetric uses a key pair</BaseQuizOption>
-  <BaseQuizOption value="C">Symmetric is for emails, asymmetric is for files</BaseQuizOption>
-  <BaseQuizOption value="D">There is no difference</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Symmetric encryption uses the same key for both encryption and decryption, making it faster but requiring secure key distribution. Asymmetric encryption uses a public/private key pair, solving the key distribution problem but being computationally more expensive.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-crypto-1
+What is the main difference between symmetric and asymmetric encryption?
+
+- [ ] Symmetric is faster, asymmetric is slower
+- [x] Symmetric uses one key for encryption/decryption, asymmetric uses a key pair
+- [ ] Symmetric is for emails, asymmetric is for files
+- [ ] There is no difference
+
+Symmetric encryption uses the same key for both encryption and decryption, making it faster but requiring secure key distribution. Asymmetric encryption uses a public/private key pair, solving the key distribution problem but being computationally more expensive.
+:::
 
 ### Access Control
 
 Identity management and authorization models.
 
-```text
+```notes
 # Access Control Models
 DAC: Discretionary Access Control
 MAC: Mandatory Access Control
@@ -387,7 +363,7 @@ ABAC: Attribute-Based Access Control
 
 Create a structured approach to certification preparation.
 
-```text
+```notes
 # Study Schedule
 Week 1-2: Review exam objectives
 Week 3-6: Core material study
@@ -407,7 +383,7 @@ Week 11-12: Final review and exam
 
 Practical experience to reinforce theoretical knowledge.
 
-```text
+```notes
 # Lab Environments
 - VMware or VirtualBox VMs
 - Home lab setup
@@ -425,7 +401,7 @@ Practical experience to reinforce theoretical knowledge.
 
 Test-taking techniques for CompTIA exams.
 
-```text
+```notes
 # Question Types
 Multiple choice: Read all options
 Performance-based: Practice simulations
@@ -443,7 +419,7 @@ Hot spot: Know interface layouts
 
 High-frequency topics across CompTIA exams.
 
-```text
+```notes
 # Frequently Tested Areas
 - Troubleshooting methodologies
 - Security best practices
@@ -459,7 +435,7 @@ High-frequency topics across CompTIA exams.
 
 Common networking terms and abbreviations.
 
-```text
+```notes
 # Protocols & Standards
 HTTP/HTTPS: Web protocols
 FTP/SFTP: File transfer
@@ -483,7 +459,7 @@ QoS: Quality of Service
 
 Computer hardware and software terminology.
 
-```text
+```notes
 # Storage & Memory
 HDD: Hard Disk Drive
 SSD: Solid State Drive
@@ -505,7 +481,7 @@ RJ45: Ethernet connector
 
 Information security terms and concepts.
 
-```text
+```notes
 # Security Frameworks
 CIA: Confidentiality, Integrity, Availability
 AAA: Authentication, Authorization, Accounting
@@ -527,7 +503,7 @@ ISO 27001: Security management standard
 
 Modern IT infrastructure terminology.
 
-```text
+```notes
 # Cloud Services
 IaaS: Infrastructure as a Service
 PaaS: Platform as a Service
@@ -541,47 +517,27 @@ CDN: Content Delivery Network
 
 ### Entry Level
 
-Foundation certification for IT support roles, covering hardware, software, and basic troubleshooting skills.
+**CompTIA A+**
 
-```text
-1. Entry Level
-CompTIA A+
-Foundation certification for IT support roles, covering
-hardware, software, and basic troubleshooting skills.
-```
+Foundation certification for IT support roles, covering hardware, software, and basic troubleshooting skills.
 
 ### Infrastructure
 
-Build networking and server administration expertise for infrastructure roles.
+**Network+ & Server+**
 
-```text
-2. Infrastructure
-Network+ & Server+
-Build networking and server administration expertise for
-infrastructure roles.
-```
+Build networking and server administration expertise for infrastructure roles.
 
 ### Security Focus
 
-Develop cybersecurity knowledge for security analyst and administrator positions.
+**Security+ & CySA+**
 
-```text
-3. Security Focus
-Security+ & CySA+
-Develop cybersecurity knowledge for security analyst and
-administrator positions.
-```
+Develop cybersecurity knowledge for security analyst and administrator positions.
 
 ### Specialization
 
-Advanced specializations in penetration testing and cloud technologies.
+**PenTest+ & Cloud+**
 
-```text
-4. Specialization
-PenTest+ & Cloud+
-Advanced specializations in penetration testing and cloud
-technologies.
-```
+Advanced specializations in penetration testing and cloud technologies.
 
 ## Common Port Numbers
 
@@ -589,7 +545,7 @@ technologies.
 
 Standard ports for common network services.
 
-```text
+```notes
 Port 20/21: FTP (File Transfer Protocol)
 Port 22: SSH (Secure Shell)
 Port 23: Telnet
@@ -610,7 +566,7 @@ Port 995: POP3S (POP3 Secure)
 
 Common application and database ports.
 
-```text
+```notes
 # Database & Applications
 Port 1433: Microsoft SQL Server
 Port 1521: Oracle Database
@@ -635,20 +591,20 @@ Port 989/990: FTPS (FTP Secure)
 
 Standard methodology for technical problem resolution.
 
-```text
+```notes
 # 6-Step Process
-1. Identify the problem
+# 1. Identify the problem
    - Gather information
    - Question users about symptoms
    - Identify changes to system
    - Duplicate problem if possible
 
-2. Establish a theory of probable cause
+# 2. Establish a theory of probable cause
    - Question the obvious
    - Consider multiple approaches
    - Start with simple solutions
 
-3. Test the theory to determine cause
+# 3. Test the theory to determine cause
    - If theory confirmed, proceed
    - If not, establish new theory
    - Escalate if necessary
@@ -658,19 +614,19 @@ Standard methodology for technical problem resolution.
 
 Final steps in the troubleshooting process.
 
-```text
+```notes
 # Remaining Steps
-4. Establish plan of action
+# 4. Establish plan of action
    - Determine steps to resolve
    - Identify potential effects
    - Implement solution or escalate
 
-5. Implement the solution or escalate
+# 5. Implement the solution or escalate
    - Apply appropriate fix
    - Test solution thoroughly
    - Verify full functionality
 
-6. Document findings, actions, and outcomes
+# 6. Document findings, actions, and outcomes
    - Update ticket systems
    - Share lessons learned
    - Prevent future occurrences
@@ -682,7 +638,7 @@ Final steps in the troubleshooting process.
 
 Common simulation scenarios and solutions.
 
-```text
+```notes
 # Hardware Troubleshooting
 - Identify failed components in PC builds
 - Configure BIOS/UEFI settings
@@ -702,7 +658,7 @@ Common simulation scenarios and solutions.
 
 Network configuration and troubleshooting scenarios.
 
-```text
+```notes
 # Network Configuration
 - VLAN setup and port assignments
 - Router ACL configuration
@@ -722,7 +678,7 @@ Network configuration and troubleshooting scenarios.
 
 Security implementation and incident response.
 
-```text
+```notes
 # Security Configuration
 - Firewall rule creation
 - User access control setup
@@ -742,7 +698,7 @@ Security implementation and incident response.
 
 Best practices for performance-based questions.
 
-```text
+```notes
 # Success Strategies
 - Read instructions carefully and completely
 - Take screenshots before making changes
@@ -759,7 +715,7 @@ Best practices for performance-based questions.
 
 Steps to schedule and prepare for CompTIA exams.
 
-```text
+```notes
 # Registration Steps
 1. Create Pearson VUE account
 2. Select certification exam
@@ -781,7 +737,7 @@ CompTIA CySA+: $392
 
 What to expect and bring on exam day.
 
-```text
+```notes
 # Required Items
 - Valid government-issued photo ID
 - Confirmation email/number
@@ -802,7 +758,7 @@ What to expect and bring on exam day.
 
 Continuing education and certification renewal.
 
-```text
+```notes
 # Certification Validity
 Most CompTIA certifications: 3 years
 CompTIA A+: Permanent (no expiration)
@@ -824,7 +780,7 @@ Cloud+: 30 CEUs over 3 years
 
 Value and recognition of CompTIA certifications.
 
-```text
+```notes
 # Industry Recognition
 - DOD 8570 approved (Security+)
 - Government contractor requirements
@@ -837,11 +793,11 @@ Value and recognition of CompTIA certifications.
 
 ## Relevant Links
 
-- <router-link to="/linux">Linux Cheat Sheet</router-link>
-- <router-link to="/cybersecurity">Cybersecurity Cheat Sheet</router-link>
-- <router-link to="/network">Network Cheat Sheet</router-link>
-- <router-link to="/rhel">Red Hat Enterprise Linux Cheat Sheet</router-link>
-- <router-link to="/devops">DevOps Cheat Sheet</router-link>
-- <router-link to="/docker">Docker Cheat Sheet</router-link>
-- <router-link to="/kubernetes">Kubernetes Cheat Sheet</router-link>
-- <router-link to="/ansible">Ansible Cheat Sheet</router-link>
+- [Linux Cheat Sheet](./linux.md)
+- [Cybersecurity Cheat Sheet](./cybersecurity.md)
+- [Network Cheat Sheet](./linux.md#network-operations)
+- [Red Hat Enterprise Linux Cheat Sheet](./rhel.md)
+- [DevOps Cheat Sheet](./devops.md)
+- [Docker Cheat Sheet](./docker.md)
+- [Kubernetes Cheat Sheet](./kubernetes.md)
+- [Ansible Cheat Sheet](./ansible.md)

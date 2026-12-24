@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'Folha de Cola C++ | LabEx'
 description: 'Aprenda programação C++ com esta folha de cola abrangente. Referência rápida para sintaxe C++, OOP, STL, templates, gestão de memória e recursos C++ modernos para desenvolvedores de software.'
 pdfUrl: '/cheatsheets/pdf/cpp-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Folha de Dicas de C++
-</base-title>
+# Folha de Dicas de C++
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/pt/learn/cpp">Aprenda C++ com Laboratórios Práticos</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Aprenda programação C++ através de laboratórios práticos e cenários do mundo real. O LabEx oferece cursos abrangentes de C++ cobrindo sintaxe essencial, programação orientada a objetos, contêineres STL, gerenciamento de memória e técnicas avançadas. Domine os recursos poderosos do C++ para construir aplicações de alto desempenho e software de sistema.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Aprenda C++ com Laboratórios Práticos](https://labex.io/pt/learn/cpp)
+>
+> Aprenda programação C++ através de laboratórios práticos e cenários do mundo real. O LabEx oferece cursos abrangentes de C++ cobrindo sintaxe essencial, programação orientada a objetos, contêineres STL, gerenciamento de memória e técnicas avançadas. Domine os recursos poderosos do C++ para construir aplicações de alto desempenho e software de sistema.
 
 ## Sintaxe Básica e Estrutura
 
 ### Programa Olá Mundo
 
-Estrutura básica de um programa C++.
+| Ação | Sintaxe |
+| --- | --- |
+| Estrutura básica de um programa C++. | `std::cout << "Hello, World!\n";` |
 
 ```cpp
 #include <iostream>
@@ -36,7 +30,9 @@ int main() {
 
 ### Headers e Namespaces
 
-Incluir bibliotecas e gerenciar namespaces.
+| Ação | Sintaxe |
+| --- | --- |
+| Incluir bibliotecas e gerenciar namespaces. | `#include <iostream>` |
 
 ```cpp
 #include <iostream>  // Fluxo de entrada/saída
@@ -51,7 +47,9 @@ using namespace std;
 
 ### Comentários
 
-Comentários de linha única e múltiplas linhas.
+| Ação | Sintaxe |
+| --- | --- |
+| Comentários de linha única e múltiplas linhas. | `// Comment` |
 
 ```cpp
 // Comentário de linha única
@@ -66,7 +64,9 @@ que se estende por várias linhas
 
 ### Função Main
 
-Ponto de entrada do programa com valores de retorno.
+| Ação | Sintaxe |
+| --- | --- |
+| Ponto de entrada do programa com valores de retorno. | `int main() { return 0; }` |
 
 ```cpp
 int main() {
@@ -80,24 +80,24 @@ int main(int argc, char* argv[]) {
 }
 ```
 
-<BaseQuiz id="cpp-main-1" correct="B">
-  <template #question>
-    Qual é a diferença entre as instruções de saída C e C++?
-  </template>
-  
-  <BaseQuizOption value="A">Não há diferença</BaseQuizOption>
-  <BaseQuizOption value="B" correct>C usa printf(), C++ usa cout com o operador &lt;&lt;</BaseQuizOption>
-  <BaseQuizOption value="C">C++ não suporta saída</BaseQuizOption>
-  <BaseQuizOption value="D">C usa cout, C++ usa printf</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    C usa <code>printf()</code> de stdio.h, enquanto C++ usa <code>cout</code> de iostream com o operador de inserção de fluxo <code><<</code>. C++ também suporta printf para compatibilidade.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cpp-main-1
+Qual é a diferença entre as instruções de saída C e C++?
+
+- [ ] Não há diferença
+- [x] C usa printf(), C++ usa cout com o operador &lt;&lt;
+- [ ] C++ não suporta saída
+- [ ] C usa cout, C++ usa printf
+
+C usa `printf()` de stdio.h, enquanto C++ usa `cout` de iostream com o operador de inserção de fluxo `<<`. C++ também suporta printf para compatibilidade.
+:::
 
 ### Saída Básica
 
-Exibir texto e variáveis no console.
+<!-- quick: std::cout << "Hello\n"; -->
+
+| Ação | Sintaxe |
+| --- | --- |
+| Exibir texto e variáveis no console. | `std::cout << value << '\n';` |
 
 ```cpp
 cout << "Hello" << endl;
@@ -108,7 +108,9 @@ cout << "Name: " << name << ", Age: " << age << endl;
 
 ### Entrada Básica
 
-Ler a entrada do usuário pelo console.
+| Ação | Sintaxe |
+| --- | --- |
+| Ler a entrada do usuário pelo console. | `std::getline(std::cin, name);` |
 
 ```cpp
 int age;
@@ -123,7 +125,9 @@ getline(cin, name);
 
 ### Tipos Primitivos
 
-Tipos de dados básicos para armazenar diferentes tipos de valores.
+| Ação | Sintaxe |
+| --- | --- |
+| Tipos de dados básicos para armazenar diferentes tipos de valores. | `bool active = true;` |
 
 ```cpp
 // Tipos inteiros
@@ -141,7 +145,9 @@ bool is_valid = true;
 
 ### String e Arrays
 
-Tipos de dados de texto e coleção.
+| Ação | Sintaxe |
+| --- | --- |
+| Tipos de dados de texto e coleção. | `std::string name = "Alice";` |
 
 ```cpp
 // Strings
@@ -155,24 +161,24 @@ vector<int> dynamic_array = {10, 20, 30};
 vector<string> names(5); // Tamanho 5, strings vazias
 ```
 
-<BaseQuiz id="cpp-vector-1" correct="B">
-  <template #question>
-    Qual é a principal vantagem do <code>vector</code> sobre arrays regulares em C++?
-  </template>
-  
-  <BaseQuizOption value="A">Vectors são mais rápidos</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Vectors podem redimensionar dinamicamente, enquanto arrays têm tamanho fixo</BaseQuizOption>
-  <BaseQuizOption value="C">Vectors usam menos memória</BaseQuizOption>
-  <BaseQuizOption value="D">Não há vantagem</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>vector</code> é um array dinâmico que pode crescer ou encolher em tempo de execução, ao contrário dos arrays regulares cujo tamanho fixo é determinado em tempo de compilação. Isso torna os vetores mais flexíveis para muitos casos de uso.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cpp-vector-1
+Qual é a principal vantagem do `vector` sobre arrays regulares em C++?
+
+- [ ] Vectors são mais rápidos
+- [x] Vectors podem redimensionar dinamicamente, enquanto arrays têm tamanho fixo
+- [ ] Vectors usam menos memória
+- [ ] Não há vantagem
+
+`vector` é um array dinâmico que pode crescer ou encolher em tempo de execução, ao contrário dos arrays regulares cujo tamanho fixo é determinado em tempo de compilação. Isso torna os vetores mais flexíveis para muitos casos de uso.
+:::
 
 ### Constantes e Auto
 
-Valores imutáveis e dedução automática de tipo.
+<!-- quick: const auto count = 3; -->
+
+| Ação | Sintaxe |
+| --- | --- |
+| Valores imutáveis e dedução automática de tipo. | `constexpr auto limit = 10;` |
 
 ```cpp
 // Constantes
@@ -191,7 +197,9 @@ using real = double;
 
 ### Declarações Condicionais
 
-Tomar decisões com base em condições.
+| Ação | Sintaxe |
+| --- | --- |
+| Tomar decisões com base em condições. | `if (n > 0) { std::cout << n; }` |
 
 ```cpp
 // Declaração If-else
@@ -219,7 +227,11 @@ switch (grade) {
 
 ### Loops For
 
-Iterar com loops baseados em contador.
+<!-- quick: for (auto id : ids) {} -->
+
+| Ação | Sintaxe |
+| --- | --- |
+| Iterar com loops baseados em contador. | `for (const auto& item : items) { std::cout << item; }` |
 
 ```cpp
 // Loop for tradicional
@@ -237,24 +249,22 @@ for (auto& item : container) {
 }
 ```
 
-<BaseQuiz id="cpp-range-for-1" correct="B">
-  <template #question>
-    O que é um loop for baseado em intervalo em C++?
-  </template>
-  
-  <BaseQuizOption value="A">Um loop que só funciona com arrays</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Um loop que itera sobre todos os elementos em um contêiner automaticamente</BaseQuizOption>
-  <BaseQuizOption value="C">Um loop que roda para sempre</BaseQuizOption>
-  <BaseQuizOption value="D">Um loop que requer gerenciamento manual de índice</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Loops for baseados em intervalo (introduzidos no C++11) iteram automaticamente sobre todos os elementos em um contêiner (como vetores, arrays, strings) sem a necessidade de gerenciar índices manualmente. A sintaxe é <code>for (auto item : container)</code>.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cpp-range-for-1
+O que é um loop for baseado em intervalo em C++?
+
+- [ ] Um loop que só funciona com arrays
+- [x] Um loop que itera sobre todos os elementos em um contêiner automaticamente
+- [ ] Um loop que roda para sempre
+- [ ] Um loop que requer gerenciamento manual de índice
+
+Loops for baseados em intervalo (introduzidos no C++11) iteram automaticamente sobre todos os elementos em um contêiner (como vetores, arrays, strings) sem a necessidade de gerenciar índices manualmente. A sintaxe é `for (auto item : container)`.
+:::
 
 ### Loops While
 
-Iteração baseada em condição.
+| Ação | Sintaxe |
+| --- | --- |
+| Iteração baseada em condição. | `while (n > 0) { --n; }` |
 
 ```cpp
 // Loop While
@@ -273,7 +283,9 @@ do {
 
 ### Controle de Loop
 
-Declarações break e continue.
+| Ação | Sintaxe |
+| --- | --- |
+| Declarações break e continue. | `if (done) break;` |
 
 ```cpp
 for (int i = 0; i < 10; i++) {
@@ -298,7 +310,9 @@ for (int i = 0; i < 3; i++) {
 
 ### Declaração e Definição de Função
 
-Criar blocos de código reutilizáveis.
+| Ação | Sintaxe |
+| --- | --- |
+| Criar blocos de código reutilizáveis. | `int add(int a, int b) { return a + b; }` |
 
 ```cpp
 // Declaração de função (protótipo)
@@ -318,7 +332,9 @@ printMessage("Olá, funções!");
 
 ### Sobrecarga de Função (Function Overloading)
 
-Múltiplas funções com o mesmo nome.
+| Ação | Sintaxe |
+| --- | --- |
+| Múltiplas funções com o mesmo nome. | `double add(double a, double b) { return a + b; }` |
 
 ```cpp
 // Tipos de parâmetros diferentes
@@ -336,7 +352,9 @@ int multiply(int a, int b, int c) {
 
 ### Parâmetros Padrão
 
-Fornecer valores padrão para parâmetros de função.
+| Ação | Sintaxe |
+| --- | --- |
+| Fornecer valores padrão para parâmetros de função. | `void greet(std::string name = "World");` |
 
 ```cpp
 void greet(string name, string greeting = "Hello") {
@@ -349,7 +367,9 @@ greet("Bob", "Good morning"); // Usa saudação personalizada
 
 ### Passagem por Referência
 
-Modificar variáveis através de parâmetros de função.
+| Ação | Sintaxe |
+| --- | --- |
+| Modificar variáveis através de parâmetros de função. | `void increment(int& n) { ++n; }` |
 
 ```cpp
 // Passagem por valor (cópia)
@@ -370,7 +390,9 @@ void processLargeData(const vector<int>& data) {
 
 ### Definição de Classe
 
-Definir tipos de dados personalizados com atributos e métodos.
+| Ação | Sintaxe |
+| --- | --- |
+| Definir tipos de dados personalizados com atributos e métodos. | `class Point { public: int x, y; };` |
 
 ```cpp
 class Rectangle {
@@ -401,7 +423,9 @@ public:
 
 ### Criação e Uso de Objeto
 
-Instanciar e usar objetos de classe.
+| Ação | Sintaxe |
+| --- | --- |
+| Instanciar e usar objetos de classe. | `Point point{1, 2};` |
 
 ```cpp
 // Criar objetos
@@ -418,7 +442,9 @@ delete rect3; // Limpar memória
 
 ### Herança
 
-Criar classes especializadas a partir de classes base.
+| Ação | Sintaxe |
+| --- | --- |
+| Criar classes especializadas a partir de classes base. | `class Dog : public Animal {};` |
 
 ```cpp
 class Shape {
@@ -445,7 +471,9 @@ public:
 
 ### Polimorfismo
 
-Usar ponteiros de classe base para acessar objetos derivados.
+| Ação | Sintaxe |
+| --- | --- |
+| Usar ponteiros de classe base para acessar objetos derivados. | `virtual void draw() const = 0;` |
 
 ```cpp
 // Funções virtuais e polimorfismo
@@ -462,7 +490,9 @@ for (Shape* shape : shapes) {
 
 ### Alocação Dinâmica de Memória
 
-Alocar e desalocar memória em tempo de execução.
+| Ação | Sintaxe |
+| --- | --- |
+| Alocar e desalocar memória em tempo de execução. | `auto data = std::make_unique<int[]>(n);` |
 
 ```cpp
 // Objeto único
@@ -485,7 +515,9 @@ if (large_array == nullptr) {
 
 ### Ponteiros Inteligentes (Smart Pointers) (C++11+)
 
-Gerenciamento automático de memória com RAII.
+| Ação | Sintaxe |
+| --- | --- |
+| Gerenciamento automático de memória com RAII. | `auto ptr = std::make_shared<int>(42);` |
 
 ```cpp
 #include <memory>
@@ -500,7 +532,9 @@ cout << sptr1.use_count() << endl; // Contagem de referências
 
 ### Referências vs Ponteiros
 
-Duas maneiras de acessar objetos indiretamente.
+| Ação | Sintaxe |
+| --- | --- |
+| Duas maneiras de acessar objetos indiretamente. | `int& ref = value;` |
 
 ```cpp
 int x = 10;
@@ -519,7 +553,9 @@ const int* const ptr3 = &x; // Não pode mudar nenhum dos dois
 
 ### Pilha vs Heap
 
-Estratégias de alocação de memória.
+| Ação | Sintaxe |
+| --- | --- |
+| Estratégias de alocação de memória. | `auto heap = std::make_unique<int>(42);` |
 
 ```cpp
 // Alocação na Pilha (automática)
@@ -538,7 +574,11 @@ delete[] heap_array;
 
 ### Contêineres: Vector e String
 
-Arrays dinâmicos e manipulação de strings.
+<!-- quick: std::vector<int> ids{3, 1, 2}; -->
+
+| Ação | Sintaxe |
+| --- | --- |
+| Arrays dinâmicos e manipulação de strings. | `std::vector<int> ids{1, 2, 3};` |
 
 ```cpp
 #include <vector>
@@ -559,7 +599,9 @@ text.replace(6, 5, "C++"); // Substituir "World" por "C++"
 
 ### Contêineres: Map e Set
 
-Contêineres associativos para pares chave-valor e elementos únicos.
+| Ação | Sintaxe |
+| --- | --- |
+| Contêineres associativos para pares chave-valor e elementos únicos. | `std::map<std::string, int> scores;` |
 
 ```cpp
 #include <map>
@@ -578,7 +620,11 @@ unique_nums.erase(1);
 
 ### Algoritmos
 
-Algoritmos STL para operações comuns.
+<!-- quick: std::sort(ids.begin(), ids.end()); -->
+
+| Ação | Sintaxe |
+| --- | --- |
+| Algoritmos STL para operações comuns. | `std::sort(ids.begin(), ids.end());` |
 
 ```cpp
 #include <algorithm>
@@ -600,7 +646,9 @@ int count = count_if(nums.begin(), nums.end(),
 
 ### Iteradores
 
-Navegar pelos contêineres de forma eficiente.
+| Ação | Sintaxe |
+| --- | --- |
+| Navegar pelos contêineres de forma eficiente. | `auto it = ids.begin();` |
 
 ```cpp
 vector<string> words = {"hello", "world", "cpp"};
@@ -621,7 +669,9 @@ for (const auto& word : words) {
 
 ### Entrada de Arquivo: Leitura de Arquivos
 
-Ler dados de arquivos de texto.
+| Ação | Sintaxe |
+| --- | --- |
+| Ler dados de arquivos de texto. | `std::ifstream in("data.txt");` |
 
 ```cpp
 #include <fstream>
@@ -649,7 +699,9 @@ if (!file.good()) {
 
 ### Processamento de Fluxo de String (String Stream)
 
-Analisar e manipular strings como fluxos.
+| Ação | Sintaxe |
+| --- | --- |
+| Analisar e manipular strings como fluxos. | `std::istringstream in(text);` |
 
 ```cpp
 #include <sstream>
@@ -670,7 +722,9 @@ string back_to_str = to_string(num);
 
 ### Saída de Arquivo: Escrita de Arquivos
 
-Escrever dados em arquivos de texto.
+| Ação | Sintaxe |
+| --- | --- |
+| Escrever dados em arquivos de texto. | `std::ofstream out("data.txt");` |
 
 ```cpp
 // Escrever no arquivo
@@ -693,7 +747,9 @@ for (int num : numbers) {
 
 ### Formatação de Fluxo
 
-Controlar o formato e a precisão da saída.
+| Ação | Sintaxe |
+| --- | --- |
+| Controlar o formato e a precisão da saída. | `std::cout << std::fixed << std::setprecision(2) << price;` |
 
 ```cpp
 #include <iomanip>
@@ -708,7 +764,9 @@ cout << hex << 255 << endl;                    // Hexadecimal: ff
 
 ### Blocos Try-Catch
 
-Lidar com exceções que podem ocorrer durante a execução.
+| Ação | Sintaxe |
+| --- | --- |
+| Lidar com exceções que podem ocorrer durante a execução. | `try { run(); } catch (const std::exception& e) { log(e.what()); }` |
 
 ```cpp
 try {
@@ -734,7 +792,9 @@ try {
 
 ### Lançamento de Exceções Personalizadas
 
-Criar e lançar suas próprias exceções.
+| Ação | Sintaxe |
+| --- | --- |
+| Criar e lançar suas próprias exceções. | `throw std::invalid_argument("Invalid input");` |
 
 ```cpp
 // Classe de exceção personalizada
@@ -762,7 +822,9 @@ try {
 
 ### Padrão RAII
 
-Aquisição de Recurso É Inicialização para gerenciamento seguro de recursos.
+| Ação | Sintaxe |
+| --- | --- |
+| Aquisição de Recurso É Inicialização para gerenciamento seguro de recursos. | `std::lock_guard<std::mutex> lock(mutex);` |
 
 ```cpp
 // RAII com ponteiros inteligentes
@@ -794,7 +856,9 @@ public:
 
 ### Asserções e Depuração (Debugging)
 
-Depurar e validar suposições do programa.
+| Ação | Sintaxe |
+| --- | --- |
+| Depurar e validar suposições do programa. | `assert(n > 0);` |
 
 ```cpp
 #include <cassert>
@@ -819,43 +883,32 @@ DBG_PRINT("Iniciando função");
 
 ### Compilação GCC/G++
 
-Coleção de Compiladores GNU para C++.
+<!-- quick: g++ -std=c++17 main.cpp -o app -->
 
-```bash
-# Compilação básica
-g++ -o program main.cpp
-# Com informações de depuração
-g++ -g -o program main.cpp
-# Níveis de otimização
-g++ -O2 -o program main.cpp
-# Múltiplos arquivos fonte
-g++ -o program main.cpp utils.cpp math.cpp
-# Incluir diretórios adicionais
-g++ -I/usr/local/include -o program main.cpp
-# Ligar bibliotecas
-g++ -o program main.cpp -lm -lpthread
-```
+| Ação | Sintaxe |
+| --- | --- |
+| Compilação básica | `g++ -o program main.cpp` |
+| Com informações de depuração | `g++ -g -o program main.cpp` |
+| Níveis de otimização | `g++ -O2 -o program main.cpp` |
+| Múltiplos arquivos fonte | `g++ -o program main.cpp utils.cpp math.cpp` |
+| Incluir diretórios adicionais | `g++ -I/usr/local/include -o program main.cpp` |
+| Ligar bibliotecas | `g++ -o program main.cpp -lm -lpthread` |
 
 ### Padrões C++ Modernos
 
-Compilar com versões de padrão C++ específicas.
-
-```bash
-# Padrão C++11
-g++ -std=c++11 -o program main.cpp
-# Padrão C++14
-g++ -std=c++14 -o program main.cpp
-# Padrão C++17 (recomendado)
-g++ -std=c++17 -o program main.cpp
-# Padrão C++20 (mais recente)
-g++ -std=c++20 -o program main.cpp
-# Habilitar todos os avisos
-g++ -Wall -Wextra -std=c++17 -o program main.cpp
-```
+| Ação | Sintaxe |
+| --- | --- |
+| Padrão C++11 | `g++ -std=c++11 -o program main.cpp` |
+| Padrão C++14 | `g++ -std=c++14 -o program main.cpp` |
+| Padrão C++17 (recomendado) | `g++ -std=c++17 -o program main.cpp` |
+| Padrão C++20 (mais recente) | `g++ -std=c++20 -o program main.cpp` |
+| Habilitar todos os avisos | `g++ -Wall -Wextra -std=c++17 -o program main.cpp` |
 
 ### Noções Básicas de Makefile
 
-Automatizar a compilação com a utilidade make.
+| Ação | Sintaxe |
+| --- | --- |
+| Automatizar a compilação com a utilidade make. | `make` |
 
 ```makefile
 # Makefile Simples
@@ -874,7 +927,9 @@ rm -f $(TARGET)
 
 ### Convenções de Nomenclatura
 
-A nomenclatura consistente torna o código mais legível.
+| Ação | Sintaxe |
+| --- | --- |
+| A nomenclatura consistente torna o código mais legível. | `constexpr int MaxSize = 100;` |
 
 ```cpp
 // Variáveis e funções: snake_case ou camelCase
@@ -899,7 +954,9 @@ public:
 
 ### Segurança de Memória
 
-Prevenir bugs comuns relacionados à memória.
+| Ação | Sintaxe |
+| --- | --- |
+| Prevenir bugs comuns relacionados à memória. | `auto ptr = std::make_unique<int>(0);` |
 
 ```cpp
 // Usar ponteiros inteligentes em vez de ponteiros brutos
@@ -920,7 +977,9 @@ if (ptr != nullptr) {
 
 ### Dicas de Desempenho
 
-Escrever código C++ eficiente.
+| Ação | Sintaxe |
+| --- | --- |
+| Escrever código C++ eficiente. | `items.reserve(100);` |
 
 ```cpp
 // Passar objetos grandes por referência const
@@ -942,7 +1001,9 @@ words.push_back(string("World")); // Construir e depois copiar
 
 ### Organização do Código
 
-Estruturar o código para manutenção.
+| Ação | Sintaxe |
+| --- | --- |
+| Estruturar o código para manutenção. | `#include "utils.hpp"` |
 
 ```cpp
 // Arquivo de cabeçalho (utils.h)
@@ -966,11 +1027,11 @@ double getRadius() const { return radius; }
 
 ## Links Relevantes
 
-- <router-link to="/c-programming">Folha de Dicas de Programação C</router-link>
-- <router-link to="/java">Folha de Dicas de Java</router-link>
-- <router-link to="/python">Folha de Dicas de Python</router-link>
-- <router-link to="/javascript">Folha de Dicas de JavaScript</router-link>
-- <router-link to="/golang">Folha de Dicas de Golang</router-link>
-- <router-link to="/linux">Folha de Dicas de Linux</router-link>
-- <router-link to="/shell">Folha de Dicas de Shell</router-link>
-- <router-link to="/devops">Folha de Dicas de DevOps</router-link>
+- [Folha de Dicas de Programação C](./c-programming.md)
+- [Folha de Dicas de Java](./java.md)
+- [Folha de Dicas de Python](./python.md)
+- [Folha de Dicas de JavaScript](./javascript.md)
+- [Folha de Dicas de Golang](./golang.md)
+- [Folha de Dicas de Linux](./linux.md)
+- [Folha de Dicas de Shell](./shell.md)
+- [Folha de Dicas de DevOps](./devops.md)

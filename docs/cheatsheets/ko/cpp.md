@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'C++ 치트 시트 | LabEx'
 description: '이 포괄적인 치트 시트로 C++ 프로그래밍을 학습하세요. 소프트웨어 개발자를 위한 C++ 구문, OOP, STL, 템플릿, 메모리 관리 및 최신 C++ 기능에 대한 빠른 참조입니다.'
 pdfUrl: '/cheatsheets/pdf/cpp-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-C++ 치트 시트
-</base-title>
+# C++ 치트 시트
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ko/learn/cpp">Hands-On 실습으로 C++ 배우기</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-실습 랩과 실제 시나리오를 통해 C++ 프로그래밍을 배우십시오. LabEx 는 필수 구문, 객체 지향 프로그래밍, STL 컨테이너, 메모리 관리 및 고급 기술을 다루는 포괄적인 C++ 강좌를 제공합니다. C++ 의 강력한 기능을 마스터하여 고성능 애플리케이션 및 시스템 소프트웨어를 구축하십시오.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Hands-On 실습으로 C++ 배우기](https://labex.io/ko/learn/cpp)
+>
+> 실습 랩과 실제 시나리오를 통해 C++ 프로그래밍을 배우십시오. LabEx 는 필수 구문, 객체 지향 프로그래밍, STL 컨테이너, 메모리 관리 및 고급 기술을 다루는 포괄적인 C++ 강좌를 제공합니다. C++ 의 강력한 기능을 마스터하여 고성능 애플리케이션 및 시스템 소프트웨어를 구축하십시오.
 
 ## 기본 구문 및 구조
 
 ### Hello World 프로그램
 
-C++ 프로그램의 기본 구조.
+| 작업 | 구문 |
+| --- | --- |
+| C++ 프로그램의 기본 구조. | `std::cout << "Hello, World!\n";` |
 
 ```cpp
 #include <iostream>
@@ -36,7 +30,9 @@ int main() {
 
 ### 헤더 및 네임스페이스
 
-라이브러리 포함 및 네임스페이스 관리.
+| 작업 | 구문 |
+| --- | --- |
+| 라이브러리 포함 및 네임스페이스 관리. | `#include <iostream>` |
 
 ```cpp
 #include <iostream>  // 입출력 스트림
@@ -51,7 +47,9 @@ using namespace std;
 
 ### 주석
 
-단일 행 및 다중 행 주석.
+| 작업 | 구문 |
+| --- | --- |
+| 단일 행 및 다중 행 주석. | `// Comment` |
 
 ```cpp
 // 단일 행 주석
@@ -65,7 +63,9 @@ using namespace std;
 
 ### 메인 함수
 
-반환 값이 있는 프로그램 진입점.
+| 작업 | 구문 |
+| --- | --- |
+| 반환 값이 있는 프로그램 진입점. | `int main() { return 0; }` |
 
 ```cpp
 int main() {
@@ -79,24 +79,24 @@ int main(int argc, char* argv[]) {
 }
 ```
 
-<BaseQuiz id="cpp-main-1" correct="B">
-  <template #question>
-    C 와 C++ 출력문 간의 차이점은 무엇입니까?
-  </template>
-  
-  <BaseQuizOption value="A">차이점이 없습니다</BaseQuizOption>
-  <BaseQuizOption value="B" correct>C 는 printf() 를 사용하고, C++ 는 << 연산자와 함께 cout 을 사용합니다</BaseQuizOption>
-  <BaseQuizOption value="C">C++ 는 출력을 지원하지 않습니다</BaseQuizOption>
-  <BaseQuizOption value="D">C 는 cout 을 사용하고, C++ 는 printf 를 사용합니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    C 는 stdio.h 에서 <code>printf()</code>를 사용하는 반면, C++ 는 iostream 에서 스트림 삽입 연산자 <code><<</code>와 함께 <code>cout</code>을 사용합니다. C++ 는 호환성을 위해 printf 도 지원합니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cpp-main-1
+C 와 C++ 출력문 간의 차이점은 무엇입니까?
+
+- [ ] 차이점이 없습니다
+- [x] C 는 printf() 를 사용하고, C++ 는 << 연산자와 함께 cout 을 사용합니다
+- [ ] C++ 는 출력을 지원하지 않습니다
+- [ ] C 는 cout 을 사용하고, C++ 는 printf 를 사용합니다
+
+C 는 stdio.h 에서 `printf()`를 사용하는 반면, C++ 는 iostream 에서 스트림 삽입 연산자 `<<`와 함께 `cout`을 사용합니다. C++ 는 호환성을 위해 printf 도 지원합니다.
+:::
 
 ### 기본 출력
 
-텍스트와 변수를 콘솔에 표시.
+<!-- quick: std::cout << "Hello\n"; -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 텍스트와 변수를 콘솔에 표시. | `std::cout << value << '\n';` |
 
 ```cpp
 cout << "Hello" << endl;
@@ -107,7 +107,9 @@ cout << "Name: " << name << ", Age: " << age << endl;
 
 ### 기본 입력
 
-콘솔에서 사용자 입력 읽기.
+| 작업 | 구문 |
+| --- | --- |
+| 콘솔에서 사용자 입력 읽기. | `std::getline(std::cin, name);` |
 
 ```cpp
 int age;
@@ -122,7 +124,9 @@ getline(cin, name);
 
 ### 기본 타입
 
-다양한 종류의 값을 저장하기 위한 기본 데이터 타입.
+| 작업 | 구문 |
+| --- | --- |
+| 다양한 종류의 값을 저장하기 위한 기본 데이터 타입. | `bool active = true;` |
 
 ```cpp
 // 정수 타입
@@ -140,7 +144,9 @@ bool is_valid = true;
 
 ### 문자열 및 배열
 
-텍스트 및 컬렉션 데이터 타입.
+| 작업 | 구문 |
+| --- | --- |
+| 텍스트 및 컬렉션 데이터 타입. | `std::string name = "Alice";` |
 
 ```cpp
 // 문자열
@@ -154,24 +160,24 @@ vector<int> dynamic_array = {10, 20, 30};
 vector<string> names(5); // 크기 5, 빈 문자열
 ```
 
-<BaseQuiz id="cpp-vector-1" correct="B">
-  <template #question>
-    일반 배열에 비해 <code>vector</code> 의 주요 장점은 무엇입니까?
-  </template>
-  
-  <BaseQuizOption value="A">벡터가 더 빠릅니다</BaseQuizOption>
-  <BaseQuizOption value="B" correct>배열은 크기가 고정되어 있지만 벡터는 동적으로 크기를 조정할 수 있습니다</BaseQuizOption>
-  <BaseQuizOption value="C">벡터가 메모리를 덜 사용합니다</BaseQuizOption>
-  <BaseQuizOption value="D">장점이 없습니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>vector</code> 는 런타임에 크기가 늘어나거나 줄어들 수 있는 동적 배열인 반면, 일반 배열은 컴파일 시간에 크기가 고정됩니다. 이로 인해 벡터는 많은 사용 사례에서 더 유연합니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cpp-vector-1
+일반 배열에 비해 `vector` 의 주요 장점은 무엇입니까?
+
+- [ ] 벡터가 더 빠릅니다
+- [x] 배열은 크기가 고정되어 있지만 벡터는 동적으로 크기를 조정할 수 있습니다
+- [ ] 벡터가 메모리를 덜 사용합니다
+- [ ] 장점이 없습니다
+
+`vector` 는 런타임에 크기가 늘어나거나 줄어들 수 있는 동적 배열인 반면, 일반 배열은 컴파일 시간에 크기가 고정됩니다. 이로 인해 벡터는 많은 사용 사례에서 더 유연합니다.
+:::
 
 ### 상수 및 Auto
 
-불변 값 및 자동 타입 추론.
+<!-- quick: const auto count = 3; -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 불변 값 및 자동 타입 추론. | `constexpr auto limit = 10;` |
 
 ```cpp
 // 상수
@@ -190,7 +196,9 @@ using real = double;
 
 ### 조건문
 
-조건에 따라 의사 결정.
+| 작업 | 구문 |
+| --- | --- |
+| 조건에 따라 의사 결정. | `if (n > 0) { std::cout << n; }` |
 
 ```cpp
 // If-else 문
@@ -218,7 +226,11 @@ switch (grade) {
 
 ### For 루프
 
-카운터 기반 루프로 반복.
+<!-- quick: for (auto id : ids) {} -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 카운터 기반 루프로 반복. | `for (const auto& item : items) { std::cout << item; }` |
 
 ```cpp
 // 전통적인 for 루프
@@ -236,24 +248,22 @@ for (auto& item : container) {
 }
 ```
 
-<BaseQuiz id="cpp-range-for-1" correct="B">
-  <template #question>
-    C++ 에서 범위 기반 for 루프란 무엇입니까?
-  </template>
-  
-  <BaseQuizOption value="A">배열에서만 작동하는 루프입니다</BaseQuizOption>
-  <BaseQuizOption value="B" correct>컨테이너의 모든 요소를 자동으로 반복하는 루프입니다</BaseQuizOption>
-  <BaseQuizOption value="C">영원히 실행되는 루프입니다</BaseQuizOption>
-  <BaseQuizOption value="D">수동 인덱스 관리가 필요한 루프입니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    범위 기반 for 루프 (C++11 에서 도입) 는 인덱스를 수동으로 관리할 필요 없이 컨테이너 (벡터, 배열, 문자열 등) 의 모든 요소를 자동으로 반복합니다. 구문은 <code>for (auto item : container)</code>입니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cpp-range-for-1
+C++ 에서 범위 기반 for 루프란 무엇입니까?
+
+- [ ] 배열에서만 작동하는 루프입니다
+- [x] 컨테이너의 모든 요소를 자동으로 반복하는 루프입니다
+- [ ] 영원히 실행되는 루프입니다
+- [ ] 수동 인덱스 관리가 필요한 루프입니다
+
+범위 기반 for 루프 (C++11 에서 도입) 는 인덱스를 수동으로 관리할 필요 없이 컨테이너 (벡터, 배열, 문자열 등) 의 모든 요소를 자동으로 반복합니다. 구문은 `for (auto item : container)`입니다.
+:::
 
 ### While 루프
 
-조건 기반 반복.
+| 작업 | 구문 |
+| --- | --- |
+| 조건 기반 반복. | `while (n > 0) { --n; }` |
 
 ```cpp
 // While 루프
@@ -272,7 +282,9 @@ do {
 
 ### 루프 제어
 
-Break 및 continue 문.
+| 작업 | 구문 |
+| --- | --- |
+| Break 및 continue 문. | `if (done) break;` |
 
 ```cpp
 for (int i = 0; i < 10; i++) {
@@ -297,7 +309,9 @@ for (int i = 0; i < 3; i++) {
 
 ### 함수 선언 및 정의
 
-재사용 가능한 코드 블록 생성.
+| 작업 | 구문 |
+| --- | --- |
+| 재사용 가능한 코드 블록 생성. | `int add(int a, int b) { return a + b; }` |
 
 ```cpp
 // 함수 선언 (프로토타입)
@@ -317,7 +331,9 @@ printMessage("Hello, functions!");
 
 ### 함수 오버로딩
 
-동일한 이름을 가진 여러 함수.
+| 작업 | 구문 |
+| --- | --- |
+| 동일한 이름을 가진 여러 함수. | `double add(double a, double b) { return a + b; }` |
 
 ```cpp
 // 다른 매개변수 타입
@@ -335,7 +351,9 @@ int multiply(int a, int b, int c) {
 
 ### 기본 매개변수
 
-함수 매개변수에 기본값 제공.
+| 작업 | 구문 |
+| --- | --- |
+| 함수 매개변수에 기본값 제공. | `void greet(std::string name = "World");` |
 
 ```cpp
 void greet(string name, string greeting = "Hello") {
@@ -348,7 +366,9 @@ greet("Bob", "Good morning"); // 사용자 지정 인사말 사용
 
 ### 참조로 전달
 
-함수 매개변수를 통해 변수 수정.
+| 작업 | 구문 |
+| --- | --- |
+| 함수 매개변수를 통해 변수 수정. | `void increment(int& n) { ++n; }` |
 
 ```cpp
 // 값으로 전달 (복사본)
@@ -369,7 +389,9 @@ void processLargeData(const vector<int>& data) {
 
 ### 클래스 정의
 
-속성과 메서드를 가진 사용자 정의 데이터 타입 정의.
+| 작업 | 구문 |
+| --- | --- |
+| 속성과 메서드를 가진 사용자 정의 데이터 타입 정의. | `class Point { public: int x, y; };` |
 
 ```cpp
 class Rectangle {
@@ -400,7 +422,9 @@ public:
 
 ### 객체 생성 및 사용
 
-클래스 객체 인스턴스화 및 사용.
+| 작업 | 구문 |
+| --- | --- |
+| 클래스 객체 인스턴스화 및 사용. | `Point point{1, 2};` |
 
 ```cpp
 // 객체 생성
@@ -417,7 +441,9 @@ delete rect3; // 메모리 정리
 
 ### 상속
 
-기반 클래스로부터 특수화된 클래스 생성.
+| 작업 | 구문 |
+| --- | --- |
+| 기반 클래스로부터 특수화된 클래스 생성. | `class Dog : public Animal {};` |
 
 ```cpp
 class Shape {
@@ -444,7 +470,9 @@ public:
 
 ### 다형성
 
-기반 클래스 포인터를 사용하여 파생 객체에 접근.
+| 작업 | 구문 |
+| --- | --- |
+| 기반 클래스 포인터를 사용하여 파생 객체에 접근. | `virtual void draw() const = 0;` |
 
 ```cpp
 // 가상 함수 및 다형성
@@ -461,7 +489,9 @@ for (Shape* shape : shapes) {
 
 ### 동적 메모리 할당
 
-런타임에 메모리 할당 및 해제.
+| 작업 | 구문 |
+| --- | --- |
+| 런타임에 메모리 할당 및 해제. | `auto data = std::make_unique<int[]>(n);` |
 
 ```cpp
 // 단일 객체
@@ -484,7 +514,9 @@ if (large_array == nullptr) {
 
 ### 스마트 포인터 (C++11 이상)
 
-RAII 를 사용한 자동 메모리 관리.
+| 작업 | 구문 |
+| --- | --- |
+| RAII 를 사용한 자동 메모리 관리. | `auto ptr = std::make_shared<int>(42);` |
 
 ```cpp
 #include <memory>
@@ -499,7 +531,9 @@ cout << sptr1.use_count() << endl; // 참조 횟수
 
 ### 참조 대 포인터
 
-객체에 간접적으로 접근하는 두 가지 방법.
+| 작업 | 구문 |
+| --- | --- |
+| 객체에 간접적으로 접근하는 두 가지 방법. | `int& ref = value;` |
 
 ```cpp
 int x = 10;
@@ -518,7 +552,9 @@ const int* const ptr3 = &x; // 둘 다 변경 불가
 
 ### 스택 대 힙
 
-메모리 할당 전략.
+| 작업 | 구문 |
+| --- | --- |
+| 메모리 할당 전략. | `auto heap = std::make_unique<int>(42);` |
 
 ```cpp
 // 스택 할당 (자동)
@@ -537,7 +573,11 @@ delete[] heap_array;
 
 ### 컨테이너: 벡터 및 문자열
 
-동적 배열 및 문자열 조작.
+<!-- quick: std::vector<int> ids{3, 1, 2}; -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 동적 배열 및 문자열 조작. | `std::vector<int> ids{1, 2, 3};` |
 
 ```cpp
 #include <vector>
@@ -558,7 +598,9 @@ text.replace(6, 5, "C++"); // "World"를 "C++"로 대체
 
 ### 컨테이너: 맵 및 셋
 
-키 - 값 쌍 및 고유 요소 저장을 위한 연관 컨테이너.
+| 작업 | 구문 |
+| --- | --- |
+| 키 - 값 쌍 및 고유 요소 저장을 위한 연관 컨테이너. | `std::map<std::string, int> scores;` |
 
 ```cpp
 #include <map>
@@ -577,7 +619,11 @@ unique_nums.erase(1);
 
 ### 알고리즘
 
-일반적인 작업을 위한 STL 알고리즘.
+<!-- quick: std::sort(ids.begin(), ids.end()); -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 일반적인 작업을 위한 STL 알고리즘. | `std::sort(ids.begin(), ids.end());` |
 
 ```cpp
 #include <algorithm>
@@ -599,7 +645,9 @@ int count = count_if(nums.begin(), nums.end(),
 
 ### 반복자 (Iterators)
 
-컨테이너를 효율적으로 탐색.
+| 작업 | 구문 |
+| --- | --- |
+| 컨테이너를 효율적으로 탐색. | `auto it = ids.begin();` |
 
 ```cpp
 vector<string> words = {"hello", "world", "cpp"};
@@ -620,7 +668,9 @@ for (const auto& word : words) {
 
 ### 파일 입력: 파일 읽기
 
-텍스트 파일에서 데이터 읽기.
+| 작업 | 구문 |
+| --- | --- |
+| 텍스트 파일에서 데이터 읽기. | `std::ifstream in("data.txt");` |
 
 ```cpp
 #include <fstream>
@@ -648,7 +698,9 @@ if (!file.good()) {
 
 ### 문자열 스트림 처리
 
-문자열을 스트림처럼 구문 분석하고 조작.
+| 작업 | 구문 |
+| --- | --- |
+| 문자열을 스트림처럼 구문 분석하고 조작. | `std::istringstream in(text);` |
 
 ```cpp
 #include <sstream>
@@ -669,7 +721,9 @@ string back_to_str = to_string(num);
 
 ### 파일 출력: 파일 쓰기
 
-텍스트 파일에 데이터 쓰기.
+| 작업 | 구문 |
+| --- | --- |
+| 텍스트 파일에 데이터 쓰기. | `std::ofstream out("data.txt");` |
 
 ```cpp
 // 파일에 쓰기
@@ -692,7 +746,9 @@ for (int num : numbers) {
 
 ### 스트림 형식 지정
 
-출력 형식 및 정밀도 제어.
+| 작업 | 구문 |
+| --- | --- |
+| 출력 형식 및 정밀도 제어. | `std::cout << std::fixed << std::setprecision(2) << price;` |
 
 ```cpp
 #include <iomanip>
@@ -707,7 +763,9 @@ cout << hex << 255 << endl;                    // 16 진수: ff
 
 ### Try-Catch 블록
 
-실행 중 발생할 수 있는 예외 처리.
+| 작업 | 구문 |
+| --- | --- |
+| 실행 중 발생할 수 있는 예외 처리. | `try { run(); } catch (const std::exception& e) { log(e.what()); }` |
 
 ```cpp
 try {
@@ -733,7 +791,9 @@ try {
 
 ### 사용자 정의 예외 던지기
 
-자체 예외 생성 및 던지기.
+| 작업 | 구문 |
+| --- | --- |
+| 자체 예외 생성 및 던지기. | `throw std::invalid_argument("Invalid input");` |
 
 ```cpp
 // 사용자 정의 예외 클래스
@@ -761,7 +821,9 @@ try {
 
 ### RAII 패턴
 
-안전한 리소스 관리를 위한 리소스 획득은 초기화 (RAII).
+| 작업 | 구문 |
+| --- | --- |
+| 안전한 리소스 관리를 위한 리소스 획득은 초기화 (RAII). | `std::lock_guard<std::mutex> lock(mutex);` |
 
 ```cpp
 // 스마트 포인터를 사용한 RAII
@@ -793,7 +855,9 @@ public:
 
 ### 어설션 및 디버깅
 
-프로그램 가정을 디버깅하고 검증.
+| 작업 | 구문 |
+| --- | --- |
+| 프로그램 가정을 디버깅하고 검증. | `assert(n > 0);` |
 
 ```cpp
 #include <cassert>
@@ -818,43 +882,32 @@ DBG_PRINT("Starting function");
 
 ### GCC/G++ 컴파일
 
-C++ 용 GNU 컴파일러 모음.
+<!-- quick: g++ -std=c++17 main.cpp -o app -->
 
-```bash
-# 기본 컴파일
-g++ -o program main.cpp
-# 디버깅 정보 포함
-g++ -g -o program main.cpp
-# 최적화 수준
-g++ -O2 -o program main.cpp
-# 여러 소스 파일
-g++ -o program main.cpp utils.cpp math.cpp
-# 추가 디렉토리 포함
-g++ -I/usr/local/include -o program main.cpp
-# 라이브러리 링크
-g++ -o program main.cpp -lm -lpthread
-```
+| 작업 | 구문 |
+| --- | --- |
+| 기본 컴파일 | `g++ -o program main.cpp` |
+| 디버깅 정보 포함 | `g++ -g -o program main.cpp` |
+| 최적화 수준 | `g++ -O2 -o program main.cpp` |
+| 여러 소스 파일 | `g++ -o program main.cpp utils.cpp math.cpp` |
+| 추가 디렉토리 포함 | `g++ -I/usr/local/include -o program main.cpp` |
+| 라이브러리 링크 | `g++ -o program main.cpp -lm -lpthread` |
 
 ### 최신 C++ 표준
 
-특정 C++ 표준 버전으로 컴파일.
-
-```bash
-# C++11 표준
-g++ -std=c++11 -o program main.cpp
-# C++14 표준
-g++ -std=c++14 -o program main.cpp
-# C++17 표준 (권장)
-g++ -std=c++17 -o program main.cpp
-# C++20 표준 (최신)
-g++ -std=c++20 -o program main.cpp
-# 모든 경고 활성화
-g++ -Wall -Wextra -std=c++17 -o program main.cpp
-```
+| 작업 | 구문 |
+| --- | --- |
+| C++11 표준 | `g++ -std=c++11 -o program main.cpp` |
+| C++14 표준 | `g++ -std=c++14 -o program main.cpp` |
+| C++17 표준 (권장) | `g++ -std=c++17 -o program main.cpp` |
+| C++20 표준 (최신) | `g++ -std=c++20 -o program main.cpp` |
+| 모든 경고 활성화 | `g++ -Wall -Wextra -std=c++17 -o program main.cpp` |
 
 ### Makefile 기본 사항
 
-make 유틸리티를 사용하여 컴파일 자동화.
+| 작업 | 구문 |
+| --- | --- |
+| make 유틸리티를 사용하여 컴파일 자동화. | `make` |
 
 ```makefile
 # 간단한 Makefile
@@ -873,7 +926,9 @@ rm -f $(TARGET)
 
 ### 명명 규칙
 
-일관된 명명은 코드 가독성을 높입니다.
+| 작업 | 구문 |
+| --- | --- |
+| 일관된 명명은 코드 가독성을 높입니다. | `constexpr int MaxSize = 100;` |
 
 ```cpp
 // 변수 및 함수: snake_case 또는 camelCase
@@ -898,7 +953,9 @@ public:
 
 ### 메모리 안전성
 
-일반적인 메모리 관련 버그 방지.
+| 작업 | 구문 |
+| --- | --- |
+| 일반적인 메모리 관련 버그 방지. | `auto ptr = std::make_unique<int>(0);` |
 
 ```cpp
 // 원시 포인터 대신 스마트 포인터 사용
@@ -919,7 +976,9 @@ if (ptr != nullptr) {
 
 ### 성능 팁
 
-효율적인 C++ 코드 작성.
+| 작업 | 구문 |
+| --- | --- |
+| 효율적인 C++ 코드 작성. | `items.reserve(100);` |
 
 ```cpp
 // 큰 객체는 const 참조로 전달
@@ -941,7 +1000,9 @@ words.push_back(string("World")); // 생성 후 복사
 
 ### 코드 구성
 
-유지 관리를 위해 코드 구조화.
+| 작업 | 구문 |
+| --- | --- |
+| 유지 관리를 위해 코드 구조화. | `#include "utils.hpp"` |
 
 ```cpp
 // 헤더 파일 (utils.h)
@@ -965,11 +1026,11 @@ double getRadius() const { return radius; }
 
 ## 관련 링크
 
-- <router-link to="/c-programming">C 프로그래밍 치트 시트</router-link>
-- <router-link to="/java">Java 치트 시트</router-link>
-- <router-link to="/python">Python 치트 시트</router-link>
-- <router-link to="/javascript">JavaScript 치트 시트</router-link>
-- <router-link to="/golang">Golang 치트 시트</router-link>
-- <router-link to="/linux">Linux 치트 시트</router-link>
-- <router-link to="/shell">Shell 치트 시트</router-link>
-- <router-link to="/devops">DevOps 치트 시트</router-link>
+- [C 프로그래밍 치트 시트](./c-programming.md)
+- [Java 치트 시트](./java.md)
+- [Python 치트 시트](./python.md)
+- [JavaScript 치트 시트](./javascript.md)
+- [Golang 치트 시트](./golang.md)
+- [Linux 치트 시트](./linux.md)
+- [Shell 치트 시트](./shell.md)
+- [DevOps 치트 시트](./devops.md)

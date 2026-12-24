@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'Java Spickzettel | LabEx'
 description: 'Lernen Sie Java-Programmierung mit diesem umfassenden Spickzettel. Schnelle Referenz für Java-Syntax, OOP, Collections, Streams, Spring Framework und Grundlagen der Unternehmensentwicklung.'
 pdfUrl: '/cheatsheets/pdf/java-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Java Spickzettel
-</base-title>
+# Java Spickzettel
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/de/learn/java">Java mit praktischen Übungen lernen</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Lernen Sie die Java-Programmierung durch praktische Übungen und reale Szenarien. LabEx bietet umfassende Java-Kurse, die grundlegende Syntax, objektorientierte Programmierung, Collections, Ausnahmebehandlung und Best Practices abdecken. Meistern Sie die Grundlagen der Java-Entwicklung und erstellen Sie robuste Anwendungen.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Java mit praktischen Übungen lernen](https://labex.io/de/learn/java)
+>
+> Lernen Sie die Java-Programmierung durch praktische Übungen und reale Szenarien. LabEx bietet umfassende Java-Kurse, die grundlegende Syntax, objektorientierte Programmierung, Collections, Ausnahmebehandlung und Best Practices abdecken. Meistern Sie die Grundlagen der Java-Entwicklung und erstellen Sie robuste Anwendungen.
 
 ## Programmstruktur & Grundlegende Syntax
 
 ### Hallo Welt: Einfaches Programm
 
-Das einfachste Java-Programm, das "Hello, World!" auf dem Bildschirm anzeigt.
+| Aufgabe | Syntax |
+| --- | --- |
+| Das einfachste Java-Programm, das "Hello, World!" auf dem Bildschirm anzeigt. | `System.out.println("Hello, World!");` |
 
 ```java
 public class HelloWorld {
@@ -35,7 +29,9 @@ public class HelloWorld {
 
 ### Klassendeklaration: `public class`
 
-Eine Klasse ist eine Vorlage/ein Bauplan, der das Verhalten/den Zustand beschreibt, den Objekte unterstützen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Eine Klasse ist eine Vorlage/ein Bauplan, der das Verhalten/den Zustand beschreibt, den Objekte unterstützen. | `public class MyClass { int value; }` |
 
 ```java
 public class MyClass {
@@ -50,7 +46,9 @@ public class MyClass {
 
 ### Main-Methode: Einstiegspunkt des Programms
 
-Die Main-Methode ist der Beginn der Java-Programmausführung.
+| Aufgabe | Syntax |
+| --- | --- |
+| Die Main-Methode ist der Beginn der Java-Programmausführung. | `public static void main(String[] args) { }` |
 
 ```java
 public static void main(String[] args) {
@@ -59,24 +57,22 @@ public static void main(String[] args) {
 }
 ```
 
-<BaseQuiz id="java-main-1" correct="C">
-  <template #question>
-    Was ist die korrekte Signatur für die Main-Methode in Java?
-  </template>
-  
-  <BaseQuizOption value="A">public void main(String[] args)</BaseQuizOption>
-  <BaseQuizOption value="B">static void main(String[] args)</BaseQuizOption>
-  <BaseQuizOption value="C" correct>public static void main(String[] args)</BaseQuizOption>
-  <BaseQuizOption value="D">public static int main(String[] args)</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Die Main-Methode muss <code>public static void main(String[] args)</code> sein. <code>public</code> erlaubt der JVM den Zugriff, <code>static</code> bedeutet, dass sie zur Klasse gehört, <code>void</code> bedeutet, dass sie nichts zurückgibt, und <code>String[] args</code> empfängt Kommandozeilenargumente.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz java-main-1
+Was ist die korrekte Signatur für die Main-Methode in Java?
+
+- [ ] public void main(String[] args)
+- [ ] static void main(String[] args)
+- [x] public static void main(String[] args)
+- [ ] public static int main(String[] args)
+
+Die Main-Methode muss `public static void main(String[] args)` sein. `public` erlaubt der JVM den Zugriff, `static` bedeutet, dass sie zur Klasse gehört, `void` bedeutet, dass sie nichts zurückgibt, und `String[] args` empfängt Kommandozeilenargumente.
+:::
 
 ### Kommentare: Code-Dokumentation
 
-Verwenden Sie einzeilige (`//`) und mehrzeilige (`/* */`) Kommentare, um den Code verständlicher und wartbarer zu machen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Verwenden Sie einzeilige (//) und mehrzeilige (/* */) Kommentare, um den Code verständlicher und wartbarer zu machen. | `// Comment` |
 
 ```java
 // Einzeiliger Kommentar
@@ -89,7 +85,9 @@ System.out.println("Hello");
 
 ### Anweisungen & Semikolons
 
-Jede Anweisung in Java muss mit einem Semikolon enden.
+| Aufgabe | Syntax |
+| --- | --- |
+| Jede Anweisung in Java muss mit einem Semikolon enden. | `int total = 2 + 3;` |
 
 ```java
 int number = 10;
@@ -99,7 +97,9 @@ System.out.println(name);
 
 ### Codeblöcke: Geschweifte Klammern
 
-Codeblöcke werden in geschweifte Klammern `{}` eingeschlossen und markieren den Anfang und das Ende von Codeabschnitten.
+| Aufgabe | Syntax |
+| --- | --- |
+| Codeblöcke werden in geschweifte Klammern {} eingeschlossen und markieren den Anfang und das Ende von Codeabschnitten. | `{ int local = 1; }` |
 
 ```java
 public class Example {
@@ -115,7 +115,9 @@ public class Example {
 
 ### Primitive Datentypen
 
-Grundlegende, in die Java-Sprache eingebaute Datentypen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Grundlegende, in die Java-Sprache eingebaute Datentypen. | `int count = 42;` |
 
 ```java
 // Integer-Typen
@@ -135,7 +137,11 @@ boolean flag = true;        // true oder false
 
 ### Variablendeklaration & Initialisierung
 
-Erstellen und Zuweisen von Werten zu Variablen.
+<!-- quick: int count = 0; -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Erstellen und Zuweisen von Werten zu Variablen. | `String name = "Alice";` |
 
 ```java
 // Nur Deklaration
@@ -155,7 +161,11 @@ final double PI = 3.14159;
 
 ### String-Operationen
 
-Strings stellen Zeichenketten dar und sind unveränderlich (immutable), was bedeutet, dass ihr Wert nach der Erstellung nicht geändert werden kann.
+<!-- quick: String name = "LabEx".trim(); -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Strings stellen Zeichenketten dar und sind unveränderlich (immutable), was bedeutet, dass ihr Wert nach der Erstellung nicht geändert werden kann. | `String greeting = "Hello, " + name;` |
 
 ```java
 String greeting = "Hello";
@@ -171,26 +181,24 @@ boolean isEmpty = message.isEmpty();
 String uppercase = message.toUpperCase();
 ```
 
-<BaseQuiz id="java-string-1" correct="A">
-  <template #question>
-    Was bedeutet es, dass Java-Strings unveränderlich (immutable) sind?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Sobald ein String erstellt wurde, kann sein Wert nicht geändert werden</BaseQuizOption>
-  <BaseQuizOption value="B">Strings können nicht erstellt werden</BaseQuizOption>
-  <BaseQuizOption value="C">Strings können nur Zahlen speichern</BaseQuizOption>
-  <BaseQuizOption value="D">Strings werden automatisch gelöscht</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Unveränderlichkeit bedeutet, dass der Wert eines String-Objekts nach seiner Erstellung nicht mehr geändert werden kann. Operationen wie <code>toUpperCase()</code> geben ein neues String-Objekt zurück, anstatt das ursprüngliche zu modifizieren.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz java-string-1
+Was bedeutet es, dass Java-Strings unveränderlich (immutable) sind?
+
+- [x] Sobald ein String erstellt wurde, kann sein Wert nicht geändert werden
+- [ ] Strings können nicht erstellt werden
+- [ ] Strings können nur Zahlen speichern
+- [ ] Strings werden automatisch gelöscht
+
+Unveränderlichkeit bedeutet, dass der Wert eines String-Objekts nach seiner Erstellung nicht mehr geändert werden kann. Operationen wie `toUpperCase()` geben ein neues String-Objekt zurück, anstatt das ursprüngliche zu modifizieren.
+:::
 
 ## Kontrollflussanweisungen
 
 ### Bedingte Anweisungen: `if`, `else if`, `else`
 
-Führen unterschiedliche Codeblöcke basierend auf Bedingungen aus.
+| Aufgabe | Syntax |
+| --- | --- |
+| Führen unterschiedliche Codeblöcke basierend auf Bedingungen aus. | `if (n > 0) { System.out.println(n); }` |
 
 ```java
 int score = 85;
@@ -207,7 +215,9 @@ if (score >= 90) {
 
 ### Switch-Anweisung
 
-Mehrfachverzweigung basierend auf Variablenwerten.
+| Aufgabe | Syntax |
+| --- | --- |
+| Mehrfachverzweigung basierend auf Variablenwerten. | `switch (n) { case 1: break; default: break; }` |
 
 ```java
 int day = 3;
@@ -228,7 +238,11 @@ switch (day) {
 
 ### For-Schleife: Gezählte Wiederholung
 
-Wiederholt Code eine bestimmte Anzahl von Malen.
+<!-- quick: for (int i = 0; i < 5; i++) {} -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Wiederholt Code eine bestimmte Anzahl von Malen. | `for (int i = 0; i < 5; i++) { System.out.println(i); }` |
 
 ```java
 // Standard-For-Schleife
@@ -243,24 +257,22 @@ for (int num : numbers) {
 }
 ```
 
-<BaseQuiz id="java-for-loop-1" correct="C">
-  <template #question>
-    Wofür wird die erweiterte For-Schleife (For-Each) verwendet?
-  </template>
-  
-  <BaseQuizOption value="A">Iteration mit einer Zählervariable</BaseQuizOption>
-  <BaseQuizOption value="B">Endlosschleifen</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Iteration durch Arrays und Collections ohne Index</BaseQuizOption>
-  <BaseQuizOption value="D">Nur für verschachtelte Schleifen</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Die erweiterte For-Schleife (For-Each) vereinfacht die Iteration durch Arrays und Collections, indem sie den Index automatisch verwaltet, was den Code lesbarer und weniger fehleranfällig macht.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz java-for-loop-1
+Wofür wird die erweiterte For-Schleife (For-Each) verwendet?
+
+- [ ] Iteration mit einer Zählervariable
+- [ ] Endlosschleifen
+- [x] Iteration durch Arrays und Collections ohne Index
+- [ ] Nur für verschachtelte Schleifen
+
+Die erweiterte For-Schleife (For-Each) vereinfacht die Iteration durch Arrays und Collections, indem sie den Index automatisch verwaltet, was den Code lesbarer und weniger fehleranfällig macht.
+:::
 
 ### While- & Do-While-Schleifen
 
-Wiederholt Code, solange eine Bedingung wahr ist.
+| Aufgabe | Syntax |
+| --- | --- |
+| Wiederholt Code, solange eine Bedingung wahr ist. | `while (n > 0) { n--; }` |
 
 ```java
 // While-Schleife
@@ -278,26 +290,24 @@ do {
 } while (j < 3);
 ```
 
-<BaseQuiz id="java-while-1" correct="B">
-  <template #question>
-    Was ist der Hauptunterschied zwischen <code>while</code>- und <code>do-while</code>-Schleifen?
-  </template>
-  
-  <BaseQuizOption value="A">Es gibt keinen Unterschied</BaseQuizOption>
-  <BaseQuizOption value="B" correct>do-while wird mindestens einmal ausgeführt, während while möglicherweise gar nicht ausgeführt wird</BaseQuizOption>
-  <BaseQuizOption value="C">while ist schneller</BaseQuizOption>
-  <BaseQuizOption value="D">do-while funktioniert nur mit Arrays</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Die <code>do-while</code>-Schleife prüft die Bedingung nach der Ausführung des Schleifenkörpers, läuft also immer mindestens einmal. Die <code>while</code>-Schleife prüft die Bedingung zuerst, sodass sie nicht ausgeführt wird, wenn die Bedingung anfänglich falsch ist.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz java-while-1
+Was ist der Hauptunterschied zwischen `while`- und `do-while`-Schleifen?
+
+- [ ] Es gibt keinen Unterschied
+- [x] do-while wird mindestens einmal ausgeführt, während while möglicherweise gar nicht ausgeführt wird
+- [ ] while ist schneller
+- [ ] do-while funktioniert nur mit Arrays
+
+Die `do-while`-Schleife prüft die Bedingung nach der Ausführung des Schleifenkörpers, läuft also immer mindestens einmal. Die `while`-Schleife prüft die Bedingung zuerst, sodass sie nicht ausgeführt wird, wenn die Bedingung anfänglich falsch ist.
+:::
 
 ## Objektorientierte Programmierung
 
 ### Klassen & Objekte
 
-Objekte haben Zustände und Verhaltensweisen. Ein Objekt ist eine Instanz einer Klasse.
+| Aufgabe | Syntax |
+| --- | --- |
+| Objekte haben Zustände und Verhaltensweisen. Ein Objekt ist eine Instanz einer Klasse. | `User user = new User();` |
 
 ```java
 public class Car {
@@ -326,7 +336,9 @@ myCar.start();
 
 ### Konstruktoren
 
-Spezielle Methoden zur Initialisierung von Objekten.
+| Aufgabe | Syntax |
+| --- | --- |
+| Spezielle Methoden zur Initialisierung von Objekten. | `User(String name) { this.name = name; }` |
 
 ```java
 public class Person {
@@ -349,7 +361,9 @@ public class Person {
 
 ### Vererbung: `extends`
 
-Vererbung ermöglicht Code-Wiederverwendung und schafft hierarchische Beziehungen zwischen Klassen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Vererbung ermöglicht Code-Wiederverwendung und schafft hierarchische Beziehungen zwischen Klassen. | `class Dog extends Animal { }` |
 
 ```java
 public class Animal {
@@ -377,7 +391,9 @@ myDog.bark(); // Eigene Methode
 
 ### Zugriffsmodifikatoren
 
-Modifikatoren steuern den Zugriff auf Klassen, Methoden und Variablen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Modifikatoren steuern den Zugriff auf Klassen, Methoden und Variablen. | `private int count;` |
 
 ```java
 public class Example {
@@ -396,7 +412,9 @@ public class Example {
 
 ### Methodendeklaration
 
-Eine Methode ist im Grunde ein Verhalten, in dem Logik geschrieben, Daten manipuliert und Aktionen ausgeführt werden.
+| Aufgabe | Syntax |
+| --- | --- |
+| Eine Methode ist im Grunde ein Verhalten, in dem Logik geschrieben, Daten manipuliert und Aktionen ausgeführt werden. | `int add(int a, int b) { return a + b; }` |
 
 ```java
 public class Calculator {
@@ -420,7 +438,9 @@ public class Calculator {
 
 ### Methodenüberladung (Overloading)
 
-Mehrere Methoden mit gleichem Namen, aber unterschiedlichen Parametern.
+| Aufgabe | Syntax |
+| --- | --- |
+| Mehrere Methoden mit gleichem Namen, aber unterschiedlichen Parametern. | `double add(double a, double b) { return a + b; }` |
 
 ```java
 public class MathUtils {
@@ -440,7 +460,9 @@ public class MathUtils {
 
 ### Methodenparameter & Rückgabetypen
 
-Daten an Methoden übergeben und Ergebnisse zurückgeben.
+| Aufgabe | Syntax |
+| --- | --- |
+| Daten an Methoden übergeben und Ergebnisse zurückgeben. | `int square(int x) { return x * x; }` |
 
 ```java
 public class StringHelper {
@@ -464,7 +486,9 @@ public class StringHelper {
 
 ### Rekursive Methoden
 
-Methoden, die sich selbst aufrufen, um Probleme zu lösen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Methoden, die sich selbst aufrufen, um Probleme zu lösen. | `int fact(int n) { return n < 2 ? 1 : n * fact(n - 1); }` |
 
 ```java
 public class RecursiveExamples {
@@ -490,7 +514,11 @@ public class RecursiveExamples {
 
 ### Array-Deklaration & Initialisierung
 
-Arrays verschiedener Typen erstellen und initialisieren.
+<!-- quick: int[] ids = {1, 2, 3}; -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Arrays verschiedener Typen erstellen und initialisieren. | `int[] ids = {1, 2, 3};` |
 
 ```java
 // Array-Deklaration und Initialisierung
@@ -514,7 +542,9 @@ for (int i = 0; i < numbers.length; i++) {
 
 ### Mehrdimensionale Arrays
 
-Arrays von Arrays für matrixähnliche Datenstrukturen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Arrays von Arrays für matrixähnliche Datenstrukturen. | `int[][] grid = new int[2][3];` |
 
 ```java
 // 2D-Array-Deklaration
@@ -538,7 +568,11 @@ for (int i = 0; i < matrix.length; i++) {
 
 ### ArrayList: Dynamische Arrays
 
-Größenveränderbare Arrays, die dynamisch wachsen und schrumpfen können.
+<!-- quick: var items = new java.util.ArrayList<String>(); -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Größenveränderbare Arrays, die dynamisch wachsen und schrumpfen können. | `List<String> names = new ArrayList<>();` |
 
 ```java
 import java.util.ArrayList;
@@ -566,7 +600,9 @@ for (String item : list) {
 
 ### HashMap: Schlüssel-Wert-Paare
 
-Speichert Daten als Schlüssel-Wert-Paare für schnellen Zugriff.
+| Aufgabe | Syntax |
+| --- | --- |
+| Speichert Daten als Schlüssel-Wert-Paare für schnellen Zugriff. | `Map<String, Integer> scores = new HashMap<>();` |
 
 ```java
 import java.util.HashMap;
@@ -592,7 +628,9 @@ if (ages.containsKey("Bob")) {
 
 ### Try-Catch-Blöcke
 
-Behandeln von Ausnahmen, um Programmabstürze zu verhindern.
+| Aufgabe | Syntax |
+| --- | --- |
+| Behandeln von Ausnahmen, um Programmabstürze zu verhindern. | `try { run(); } catch (Exception e) { e.printStackTrace(); }` |
 
 ```java
 public class ExceptionExample {
@@ -612,7 +650,9 @@ public class ExceptionExample {
 
 ### Mehrere Catch-Blöcke
 
-Behandeln verschiedener Ausnahmetypen separat.
+| Aufgabe | Syntax |
+| --- | --- |
+| Behandeln verschiedener Ausnahmetypen separat. | `catch (IOException \| SecurityException e) { log(e); }` |
 
 ```java
 public void processArray(String[] arr, int index) {
@@ -632,7 +672,9 @@ public void processArray(String[] arr, int index) {
 
 ### Auslösen benutzerdefinierter Ausnahmen
 
-Eigene Ausnahmen erstellen und auslösen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Eigene Ausnahmen erstellen und auslösen. | `throw new IllegalArgumentException("Invalid value");` |
 
 ```java
 public class AgeValidator {
@@ -659,7 +701,9 @@ public class AgeValidator {
 
 ### Häufige Ausnahmetypen
 
-Häufig auftretende Ausnahmen in Java-Programmen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Häufig auftretende Ausnahmen in Java-Programmen. | `NumberFormatException` |
 
 ```java
 // NullPointerException
@@ -681,7 +725,9 @@ int[] arr = {1, 2, 3};
 
 ### Konsoleneingabe: Scanner-Klasse
 
-Eingaben von der Tastatur mithilfe von Scanner lesen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Eingaben von der Tastatur mithilfe von Scanner lesen. | `Scanner in = new Scanner(System.in);` |
 
 ```java
 import java.util.Scanner;
@@ -710,7 +756,11 @@ public class InputExample {
 
 ### Konsolenausgabe: System.out
 
-Ausgabe auf der Konsole in verschiedenen Formaten anzeigen.
+<!-- quick: System.out.println("Hello"); -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Ausgabe auf der Konsole in verschiedenen Formaten anzeigen. | `System.out.printf("%s%n", name);` |
 
 ```java
 public class OutputExample {
@@ -735,7 +785,9 @@ public class OutputExample {
 
 ### Dateilesen: BufferedReader
 
-Textdateien zeilenweise effizient lesen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Textdateien zeilenweise effizient lesen. | `BufferedReader in = Files.newBufferedReader(path);` |
 
 ```java
 import java.io.*;
@@ -759,7 +811,9 @@ public class FileReadExample {
 
 ### Dateischreiben: PrintWriter
 
-Textdaten mit ordnungsgemäßer Ausnahmebehandlung in Dateien schreiben.
+| Aufgabe | Syntax |
+| --- | --- |
+| Textdaten mit ordnungsgemäßer Ausnahmebehandlung in Dateien schreiben. | `try (PrintWriter out = new PrintWriter(file)) { out.println(text); }` |
 
 ```java
 import java.io.*;
@@ -787,7 +841,9 @@ public class FileWriteExample {
 
 ### JDK-Installation
 
-JDK (Java Development Kit) = JRE + Entwicklungswerkzeuge. Erforderlich für die Entwicklung von Java-Anwendungen.
+| Aufgabe | Syntax |
+| --- | --- |
+| JDK (Java Development Kit) = JRE + Entwicklungswerkzeuge. Erforderlich für die Entwicklung von Java-Anwendungen. | `javac -version` |
 
 ```bash
 # JDK von Oracle oder OpenJDK herunterladen
@@ -803,25 +859,18 @@ javac -version
 
 ### Java-Programme kompilieren & ausführen
 
-Verwenden Sie `javac` zum Kompilieren von Java-Quellcode und `java` zum Ausführen des kompilierten Programms.
-
-```bash
-# Java-Quelldatei kompilieren
-javac MyProgram.java
-
-# Kompiliertes Java-Programm ausführen
-java MyProgram
-
-# Kompilieren mit Classpath
-javac -cp .:mylib.jar MyProgram.java
-
-# Ausführen mit Classpath
-java -cp .:mylib.jar MyProgram
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Java-Quelldatei kompilieren | `javac MyProgram.java` |
+| Kompiliertes Java-Programm ausführen | `java MyProgram` |
+| Kompilieren mit Classpath | `javac -cp .:mylib.jar MyProgram.java` |
+| Ausführen mit Classpath | `java -cp .:mylib.jar MyProgram` |
 
 ### IDE-Setup & Entwicklung
 
-Beliebte Integrierte Entwicklungsumgebungen (IDEs) für die Java-Entwicklung.
+| Aufgabe | Syntax |
+| --- | --- |
+| Beliebte Integrierte Entwicklungsumgebungen (IDEs) für die Java-Entwicklung. | `java -version` |
 
 ```bash
 # Beliebte Java-IDEs:
@@ -842,7 +891,9 @@ jar cf myapp.jar -C bin .
 
 ### Benennungskonventionen
 
-Java-Namensstandards für bessere Code-Lesbarkeit befolgen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Java-Namensstandards für bessere Code-Lesbarkeit befolgen. | `static final int MAX_SIZE = 100;` |
 
 ```java
 // Klassen: PascalCase
@@ -867,7 +918,9 @@ package com.example.myapp;
 
 ### Code-Organisation
 
-Java-Programme wartbar strukturieren.
+| Aufgabe | Syntax |
+| --- | --- |
+| Java-Programme wartbar strukturieren. | `package com.example.app;` |
 
 ```java
 import java.util.ArrayList;
@@ -906,7 +959,9 @@ public class WellOrganizedClass {
 
 ### Fehlervermeidung
 
-Gängige Praktiken zur Vermeidung von Fehlern und Verbesserung der Codequalität.
+| Aufgabe | Syntax |
+| --- | --- |
+| Gängige Praktiken zur Vermeidung von Fehlern und Verbesserung der Codequalität. | `Objects.requireNonNull(input);` |
 
 ```java
 public class BestPractices {
@@ -942,7 +997,9 @@ public class BestPractices {
 
 ### Ressourcenverwaltung
 
-Ressourcen ordnungsgemäß verwalten, um Speicherlecks zu vermeiden.
+| Aufgabe | Syntax |
+| --- | --- |
+| Ressourcen ordnungsgemäß verwalten, um Speicherlecks zu vermeiden. | `try (var in = Files.newBufferedReader(path)) { return in.readLine(); }` |
 
 ```java
 import java.io.*;
@@ -983,11 +1040,11 @@ public class ResourceManagement {
 
 ## Relevante Links
 
-- <router-link to="/python">Python Spickzettel</router-link>
-- <router-link to="/javascript">JavaScript Spickzettel</router-link>
-- <router-link to="/cpp">C++ Spickzettel</router-link>
-- <router-link to="/golang">Go Spickzettel</router-link>
-- <router-link to="/web-development">Webentwicklung Spickzettel</router-link>
-- <router-link to="/devops">DevOps Spickzettel</router-link>
-- <router-link to="/docker">Docker Spickzettel</router-link>
-- <router-link to="/kubernetes">Kubernetes Spickzettel</router-link>
+- [Python Spickzettel](./python.md)
+- [JavaScript Spickzettel](./javascript.md)
+- [C++ Spickzettel](./cpp.md)
+- [Go Spickzettel](./golang.md)
+- [Webentwicklung Spickzettel](./web-development.md)
+- [DevOps Spickzettel](./devops.md)
+- [Docker Spickzettel](./docker.md)
+- [Kubernetes Spickzettel](./kubernetes.md)

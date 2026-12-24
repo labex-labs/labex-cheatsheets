@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: '데이터 과학 치트 시트 | LabEx'
 description: '이 포괄적인 치트 시트로 데이터 과학을 배우세요. 데이터 분석, 머신러닝, 통계, 시각화, Python 라이브러리 및 데이터 과학 워크플로우를 위한 빠른 참조 자료입니다.'
 pdfUrl: '/cheatsheets/pdf/data-science-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-데이터 과학 치트 시트
-</base-title>
+# 데이터 과학 치트 시트
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ko/learn/datascience">Hands-On 실습으로 데이터 과학 배우기</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-실습 및 실제 시나리오를 통해 데이터 과학을 배우십시오. LabEx 는 필수 Python 라이브러리, 데이터 조작, 통계 분석, 머신러닝 및 데이터 시각화를 다루는 포괄적인 데이터 과학 과정을 제공합니다. 데이터 수집, 정리, 분석 및 모델 배포 기술을 마스터하십시오.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Hands-On 실습으로 데이터 과학 배우기](https://labex.io/ko/learn/datascience)
+>
+> 실습 및 실제 시나리오를 통해 데이터 과학을 배우십시오. LabEx 는 필수 Python 라이브러리, 데이터 조작, 통계 분석, 머신러닝 및 데이터 시각화를 다루는 포괄적인 데이터 과학 과정을 제공합니다. 데이터 수집, 정리, 분석 및 모델 배포 기술을 마스터하십시오.
 
 ## 필수 Python 라이브러리
 
 ### 핵심 데이터 과학 스택
 
-NumPy, Pandas, Matplotlib, Seaborn, scikit-learn 과 같은 주요 라이브러리는 데이터 과학 워크플로우의 기반을 형성합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 핵심 라이브러리 설치 | `pip install numpy pandas matplotlib seaborn scikit-learn` |
 
 ```python
 # 데이터 과학을 위한 필수 가져오기
@@ -39,7 +33,11 @@ classification_report
 
 ### NumPy: `import numpy as np`
 
-Python 을 사용한 수치 계산을 위한 기본 패키지입니다.
+<!-- quick: np.mean(values) -->
+
+| 작업 | 구문 |
+| --- | --- |
+| Python 을 사용한 수치 계산을 위한 기본 패키지입니다. | `np.array([1, 2, 3])` |
 
 ```python
 # 배열 생성
@@ -55,7 +53,12 @@ np.random.normal(0, 1, 100)  # 무작위 정규 분포
 
 ### Pandas: `import pandas as pd`
 
-데이터 조작 및 분석 라이브러리입니다.
+<!-- quick: df.head() -->
+
+| 작업 | 구문 |
+| --- | --- |
+| DataFrame 생성 | `df = pd.DataFrame({'A': [1, 2, 3], 'B': [4, 5, 6]})` |
+| 데이터 읽기 | `df = pd.read_csv('data.csv')` |
 
 ```python
 # DataFrame 생성
@@ -71,24 +74,24 @@ df.groupby('column').mean()
 df.fillna(df.mean())  # 누락된 값 처리
 ```
 
-<BaseQuiz id="datascience-pandas-1" correct="C">
-  <template #question>
-    Pandas 에서 <code>df.head()</code> 는 무엇을 반환합니까?
-  </template>
-  
-  <BaseQuizOption value="A">DataFrame 의 마지막 5 개 행</BaseQuizOption>
-  <BaseQuizOption value="B">DataFrame 의 요약</BaseQuizOption>
-  <BaseQuizOption value="C" correct>DataFrame 의 처음 5 개 행</BaseQuizOption>
-  <BaseQuizOption value="D">DataFrame 의 모든 행</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>df.head()</code> 는 기본적으로 DataFrame 의 처음 5 개 행을 표시합니다. 처음 10 개 행을 보려면 <code>df.head(10)</code> 과 같이 다른 숫자를 지정할 수 있습니다. 데이터를 빠르게 검사하는 데 유용합니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz datascience-pandas-1
+Pandas 에서 `df.head()` 는 무엇을 반환합니까?
+
+- [ ] DataFrame 의 마지막 5 개 행
+- [ ] DataFrame 의 요약
+- [x] DataFrame 의 처음 5 개 행
+- [ ] DataFrame 의 모든 행
+
+`df.head()` 는 기본적으로 DataFrame 의 처음 5 개 행을 표시합니다. 처음 10 개 행을 보려면 `df.head(10)` 과 같이 다른 숫자를 지정할 수 있습니다. 데이터를 빠르게 검사하는 데 유용합니다.
+:::
 
 ### Matplotlib & Seaborn: 시각화
 
-통계적 시각화 및 플롯을 생성합니다.
+<!-- quick: plt.plot(x, y) -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 통계적 시각화 및 플롯을 생성합니다. | `sns.scatterplot(data=df, x="x", y="y")` |
 
 ```python
 # Matplotlib 기본
@@ -117,7 +120,9 @@ sns.pairplot(df)
 
 ### 2. 데이터 수집 및 가져오기
 
-다양한 소스와 형식에서 데이터를 수집합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 다양한 소스와 형식에서 데이터를 수집합니다. | `df = pd.read_csv("data.csv")` |
 
 ```python
 # 다중 데이터 소스
@@ -134,7 +139,9 @@ m/data')
 
 ### 3. 데이터 탐색 (EDA)
 
-데이터 구조, 패턴 및 품질을 이해합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 데이터 구조, 패턴 및 품질을 이해합니다. | `df.describe(include="all")` |
 
 ```python
 # 탐색적 데이터 분석
@@ -156,7 +163,11 @@ sns.heatmap(df.corr(), annot=True)
 
 ### 누락된 데이터 처리
 
-데이터를 분석하기 전에 정리하고 준비해야 합니다. 여기에는 누락된 데이터 처리, 중복 제거 및 변수 정규화가 포함됩니다. 데이터 정리는 종종 가장 시간이 많이 걸리지만 데이터 과학 프로세스에서 가장 중요한 측면입니다.
+<!-- quick: df.isna().sum() -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 결측값 개수 확인 | `df.isna().sum()` |
 
 ```python
 # 누락된 값 식별
@@ -173,24 +184,22 @@ imputer = SimpleImputer(strategy='median')
 df_filled = pd.DataFrame(imputer.fit_transform(df))
 ```
 
-<BaseQuiz id="datascience-missing-1" correct="B">
-  <template #question>
-    <code>method='forward'</code> 를 사용한 순방향 채우기는 무엇에 사용됩니까?
-  </template>
-  
-  <BaseQuizOption value="A">누락된 값을 평균으로 채우기</BaseQuizOption>
-  <BaseQuizOption value="B" correct>누락된 값을 이전의 비-null 값으로 채우기</BaseQuizOption>
-  <BaseQuizOption value="C">누락된 값을 무작위 값으로 채우기</BaseQuizOption>
-  <BaseQuizOption value="D">누락된 값 제거</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    순방향 채우기는 이전의 유효한 관측값을 앞으로 전파하여 누락된 값을 채웁니다. 새로운 데이터가 생길 때까지 이전 값을 유지하려는 시계열 데이터에 유용합니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz datascience-missing-1
+`method='forward'` 를 사용한 순방향 채우기는 무엇에 사용됩니까?
+
+- [ ] 누락된 값을 평균으로 채우기
+- [x] 누락된 값을 이전의 비-null 값으로 채우기
+- [ ] 누락된 값을 무작위 값으로 채우기
+- [ ] 누락된 값 제거
+
+순방향 채우기는 이전의 유효한 관측값을 앞으로 전파하여 누락된 값을 채웁니다. 새로운 데이터가 생길 때까지 이전 값을 유지하려는 시계열 데이터에 유용합니다.
+:::
 
 ### 데이터 변환
 
-데이터 정규화 (데이터를 [0, 1]과 같은 표준 범위로 스케일링) 는 피처 크기의 차이로 인한 편향을 방지하는 데 도움이 됩니다.
+| 작업 | 구문 |
+| --- | --- |
+| 특성 표준화 | `StandardScaler().fit_transform(X_train)` |
 
 ```python
 # 스케일링 및 정규화
@@ -209,24 +218,22 @@ le = LabelEncoder()
 df['encoded'] = le.fit_transform(df['category'])
 ```
 
-<BaseQuiz id="datascience-scaling-1" correct="C">
-  <template #question>
-    StandardScaler 와 MinMaxScaler 의 차이점은 무엇입니까?
-  </template>
-  
-  <BaseQuizOption value="A">차이점 없음</BaseQuizOption>
-  <BaseQuizOption value="B">StandardScaler 는 [0,1] 로 스케일링하고, MinMaxScaler 는 평균=0, 표준편차=1 로 스케일링함</BaseQuizOption>
-  <BaseQuizOption value="C" correct>StandardScaler 는 평균=0 및 표준편차=1 로 정규화하고, MinMaxScaler 는 [0,1] 범위로 스케일링함</BaseQuizOption>
-  <BaseQuizOption value="D">StandardScaler 가 더 빠름</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    StandardScaler 는 데이터를 평균 0 및 표준편차 1 을 갖도록 변환합니다 (Z-점수 정규화). MinMaxScaler 는 데이터를 고정 범위, 일반적으로 [0, 1] 로 스케일링합니다. 둘 다 유용하지만 시나리오가 다릅니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz datascience-scaling-1
+StandardScaler 와 MinMaxScaler 의 차이점은 무엇입니까?
+
+- [ ] 차이점 없음
+- [ ] StandardScaler 는 [0,1] 로 스케일링하고, MinMaxScaler 는 평균=0, 표준편차=1 로 스케일링함
+- [x] StandardScaler 는 평균=0 및 표준편차=1 로 정규화하고, MinMaxScaler 는 [0,1] 범위로 스케일링함
+- [ ] StandardScaler 가 더 빠름
+
+StandardScaler 는 데이터를 평균 0 및 표준편차 1 을 갖도록 변환합니다 (Z-점수 정규화). MinMaxScaler 는 데이터를 고정 범위, 일반적으로 [0, 1] 로 스케일링합니다. 둘 다 유용하지만 시나리오가 다릅니다.
+:::
 
 ### 이상치 탐지 및 처리
 
-분석을 왜곡할 수 있는 극단적인 값을 식별하고 처리합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 분석을 왜곡할 수 있는 극단적인 값을 식별하고 처리합니다. | `df["value"].quantile([0.25, 0.75])` |
 
 ```python
 # 통계적 이상치 탐지
@@ -246,7 +253,9 @@ df_no_outliers = df[z_scores < 3]
 
 ### 피처 엔지니어링
 
-모델 성능을 향상시키기 위해 새로운 변수를 생성합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 모델 성능을 향상시키기 위해 새로운 변수를 생성합니다. | `pd.get_dummies(df, columns=["category"])` |
 
 ```python
 # 새 피처 생성
@@ -267,7 +276,11 @@ df['age_group'] = pd.cut(df['age'], bins=[0, 18, 35, 50, 100],
 
 ### 기술 통계량
 
-이러한 중심 경향성 척도는 데이터를 요약하고 분포에 대한 통찰력을 제공합니다. 이는 모든 데이터셋을 이해하는 기초입니다. 평균은 데이터셋의 모든 값의 평균입니다. 이상치에 매우 민감합니다.
+<!-- quick: df.describe() -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 숫자 열 요약 | `df.describe()` |
 
 ```python
 # 중심 경향성
@@ -287,7 +300,10 @@ percentiles = df['column'].quantile([0.25, 0.5, 0.75, 0.95])
 
 ### 가설 검정
 
-통계적 가설을 테스트하고 가정을 검증합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 평균 비교를 위한 T-검정 | `from scipy.stats import ttest_ind, ttest_1samp` |
+| 단일 표본 T-검정 | `t_stat, p_value = ttest_1samp(data, population_mean)` |
 
 ```python
 # 평균 비교를 위한 T-검정
@@ -306,7 +322,11 @@ chi2_contingency(contingency_table)
 
 ### 상관 관계 분석
 
-변수 간의 관계를 이해합니다.
+<!-- quick: df.corr(numeric_only=True) -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 변수 간의 관계를 이해합니다. | `df.corr(numeric_only=True)` |
 
 ```python
 # 상관 관계 행렬
@@ -325,7 +345,9 @@ correlation, p_value = pearsonr(df['var1'], df['var2'])
 
 ### ANOVA 및 회귀 분석
 
-분산 및 변수 간의 관계를 분석합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 분산 및 변수 간의 관계를 분석합니다. | `stats.f_oneway(group_a, group_b, group_c)` |
 
 ```python
 # 일원 분산 분석 (One-way ANOVA)
@@ -347,7 +369,9 @@ r2 = r2_score(y, y_pred)
 
 ### 지도 학습 - 분류
 
-의사 결정 트리: 결정과 그 가능한 결과의 트리와 같은 모델입니다. 각 노드는 속성에 대한 테스트를 나타내며 각 분기는 결과를 나타냅니다. 분류 작업에 일반적으로 사용됩니다.
+| 작업 | 구문 |
+| --- | --- |
+| 랜덤 포레스트 학습 | `RandomForestClassifier(random_state=42).fit(X_train, y_train)` |
 
 ```python
 # 훈련 - 테스트 분할
@@ -371,7 +395,9 @@ rf.fit(X_train, y_train)
 
 ### 지도 학습 - 회귀
 
-연속적인 타겟 변수를 예측합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 연속적인 타겟 변수를 예측합니다. | `LinearRegression().fit(X_train, y_train)` |
 
 ```python
 # 선형 회귀
@@ -393,7 +419,9 @@ lasso.fit(X_train, y_train)
 
 ### 비지도 학습
 
-레이블이 지정되지 않은 데이터에서 패턴을 발견합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 레이블이 지정되지 않은 데이터에서 패턴을 발견합니다. | `KMeans(n_clusters=3, random_state=42).fit_predict(X)` |
 
 ```python
 # K-평균 군집화
@@ -413,7 +441,9 @@ dendrogram(linkage_matrix)
 
 ### 모델 평가
 
-적절한 메트릭을 사용하여 모델 성능을 평가합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 적절한 메트릭을 사용하여 모델 성능을 평가합니다. | `classification_report(y_test, y_pred)` |
 
 ```python
 # 분류 메트릭
@@ -439,7 +469,9 @@ rmse = np.sqrt(mse)
 
 ### 탐색적 시각화
 
-데이터 분포 및 관계를 이해합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 데이터 분포 및 관계를 이해합니다. | `df.hist(figsize=(10, 6))` |
 
 ```python
 # 분포 플롯
@@ -462,7 +494,9 @@ sns.barplot(data=df, x='category', y='value')
 
 ### 고급 시각화
 
-포괄적인 대시보드 및 보고서를 생성합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 포괄적인 대시보드 및 보고서를 생성합니다. | `sns.heatmap(df.corr(numeric_only=True), annot=True)` |
 
 ```python
 # 여러 뷰를 위한 서브플롯
@@ -481,7 +515,9 @@ fig.show()
 
 ### 통계 플롯
 
-통계적 관계 및 모델 결과를 시각화합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 통계적 관계 및 모델 결과를 시각화합니다. | `sns.boxplot(data=df, x="group", y="value")` |
 
 ```python
 # 상관 관계를 위한 쌍 플롯
@@ -505,7 +541,9 @@ plt.plot(fpr, tpr, label=f'ROC 곡선 (AUC = {roc_auc:.2f})')
 
 ### 사용자 정의 및 스타일링
 
-전문적인 시각화 서식 지정.
+| 작업 | 구문 |
+| --- | --- |
+| 전문적인 시각화 서식 지정. | `plt.tight_layout()` |
 
 ```python
 # 스타일 및 색상 설정
@@ -529,7 +567,9 @@ bbox_inches='tight')
 
 ### 모델 지속성
 
-훈련된 모델을 저장하고 로드하여 프로덕션 환경에서 사용합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 훈련된 모델을 저장하고 로드하여 프로덕션 환경에서 사용합니다. | `joblib.dump(model, "model.joblib")` |
 
 ```python
 # pickle 을 사용한 모델 저장
@@ -552,7 +592,9 @@ model_name = f'model_{timestamp}.pkl'
 
 ### 교차 검증 및 하이퍼파라미터 튜닝
 
-모델 성능을 최적화하고 과적합을 방지합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 모델 성능을 최적화하고 과적합을 방지합니다. | `cross_val_score(model, X, y, cv=5)` |
 
 ```python
 # 교차 검증
@@ -577,7 +619,9 @@ best_model = grid_search.best_estimator_
 
 ### 성능 모니터링
 
-필수 개념 및 명령에 빠르게 액세스하면 워크플로우에 큰 차이를 만들 수 있습니다. 초보자가 발판을 찾든 숙련된 실무자가 신뢰할 수 있는 참조를 찾든 치트 시트는 매우 유용한 동반자 역할을 합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 예측 시간 측정 | `timeit.timeit(lambda: model.predict(X_test), number=1)` |
 
 ```python
 # 모델 성능 추적
@@ -589,8 +633,7 @@ print(f"추론 시간: {inference_time:.4f} 초")
 # 메모리 사용량 모니터링
 import psutil
 process = psutil.Process()
-memory_usage = process.memory_info().rss / 1024 /
-1024  # MB
+memory_usage = process.memory_info().rss / 1024 / 1024  # MB
 print(f"메모리 사용량: {memory_usage:.2f} MB")
 # 피처 중요도 분석
 feature_importance = model.feature_importances_
@@ -602,7 +645,9 @@ importance_df = pd.DataFrame({
 
 ### 모델 문서화
 
-모델 가정, 성능 및 사용법을 문서화합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 모델 가정, 성능 및 사용법을 문서화합니다. | `model.get_params()` |
 
 ```python
 # 모델 보고서 생성
@@ -630,7 +675,9 @@ with open('model_metadata.json', 'w') as f:
 
 ### 코드 구성
 
-재현성 및 협업을 위해 프로젝트를 구성합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 재현성 및 협업을 위해 프로젝트를 구성합니다. | `def load_data(path): return pd.read_csv(path)` |
 
 ```python
 # 프로젝트 구조
@@ -655,15 +702,15 @@ science project setup"
 
 ### 환경 관리
 
-시스템 전반에서 재현 가능한 환경을 보장합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 가상 환경 생성 | `python -m venv ds_env` |
 
 ```bash
 # 가상 환경 생성
 python -m venv ds_env
-source ds_env/bin/activate  #
-Linux/Mac
-# ds_env\Scripts\activate   #
-Windows
+source ds_env/bin/activate  # Linux/Mac
+# ds_env\Scripts\activate   # Windows
 # 요구 사항 파일
 pip freeze > requirements.txt
 # Conda 환경
@@ -677,7 +724,9 @@ jupyter
 
 ### 데이터 품질 검사
 
-파이프라인 전반에 걸쳐 데이터 무결성을 확인합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 파이프라인 전반에 걸쳐 데이터 무결성을 확인합니다. | `df.duplicated().sum()` |
 
 ```python
 # 데이터 유효성 검사 함수
@@ -706,11 +755,11 @@ def data_quality_report(df):
 
 ## 관련 링크
 
-- <router-link to="/python">Python 치트 시트</router-link>
-- <router-link to="/pandas">Pandas 치트 시트</router-link>
-- <router-link to="/numpy">NumPy 치트 시트</router-link>
-- <router-link to="/matplotlib">Matplotlib 치트 시트</router-link>
-- <router-link to="/sklearn">Scikit-learn 치트 시트</router-link>
-- <router-link to="/database">데이터베이스 치트 시트</router-link>
-- <router-link to="/javascript">JavaScript 치트 시트</router-link>
-- <router-link to="/devops">DevOps 치트 시트</router-link>
+- [Python 치트 시트](./python.md)
+- [Pandas 치트 시트](./pandas.md)
+- [NumPy 치트 시트](./numpy.md)
+- [Matplotlib 치트 시트](./matplotlib.md)
+- [Scikit-learn 치트 시트](./sklearn.md)
+- [데이터베이스 치트 시트](./database.md)
+- [JavaScript 치트 시트](./javascript.md)
+- [DevOps 치트 시트](./devops.md)

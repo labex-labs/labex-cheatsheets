@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'CompTIA 치트 시트 | LabEx'
 description: '이 종합 치트 시트로 CompTIA IT 자격증을 학습하세요. CompTIA A+, Network+, Security+, Linux+ 및 IT 기초 지식에 대한 빠른 참고 자료로 자격증 시험 준비에 유용합니다.'
 pdfUrl: '/cheatsheets/pdf/comptia-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-CompTIA 치트 시트
-</base-title>
+# CompTIA 치트 시트
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ko/learn/comptia">Hands-On Labs 로 CompTIA 학습하기</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-실습 기반 랩과 실제 시나리오를 통해 CompTIA 자격증을 학습하세요. LabEx 는 A+, Network+, Security+ 및 전문 자격증을 다루는 포괄적인 CompTIA 과정을 제공합니다. IT 기초, 네트워킹, 보안을 마스터하고 업계에서 인정받는 자격증으로 IT 경력을 발전시키십시오.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Hands-On Labs 로 CompTIA 학습하기](https://labex.io/ko/learn/comptia)
+>
+> 실습 기반 랩과 실제 시나리오를 통해 CompTIA 자격증을 학습하세요. LabEx 는 A+, Network+, Security+ 및 전문 자격증을 다루는 포괄적인 CompTIA 과정을 제공합니다. IT 기초, 네트워킹, 보안을 마스터하고 업계에서 인정받는 자격증으로 IT 경력을 발전시키십시오.
 
 ## CompTIA 자격증 개요
 
@@ -25,7 +17,7 @@ CompTIA 치트 시트
 
 IT 경력 성공을 위한 기초 자격증.
 
-```text
+```notes
 # CompTIA A+ (220-1101, 220-1102)
 - 하드웨어 및 모바일 장치
 - 운영 체제 및 소프트웨어
@@ -47,26 +39,22 @@ IT 경력 성공을 위한 기초 자격증.
 - 거버넌스, 위험 및 규정 준수
 ```
 
-<BaseQuiz id="comptia-core-1" correct="B">
-  <template #question>
-    네트워크 기초 및 문제 해결에 중점을 두는 CompTIA 자격증은 무엇입니까?
-  </template>
-  
-  <BaseQuizOption value="A">CompTIA A+</BaseQuizOption>
-  <BaseQuizOption value="B" correct>CompTIA Network+</BaseQuizOption>
-  <BaseQuizOption value="C">CompTIA Security+</BaseQuizOption>
-  <BaseQuizOption value="D">CompTIA Linux+</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    CompTIA Network+ (N10-008) 는 네트워크 기초, 구현, 운영, 보안 및 문제 해결에 중점을 둡니다. 네트워크 관리자 및 기술자를 위해 설계되었습니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-core-1
+네트워크 기초 및 문제 해결에 중점을 두는 CompTIA 자격증은 무엇입니까?
+
+- [ ] CompTIA A+
+- [x] CompTIA Network+
+- [ ] CompTIA Security+
+- [ ] CompTIA Linux+
+
+CompTIA Network+ (N10-008) 는 네트워크 기초, 구현, 운영, 보안 및 문제 해결에 중점을 둡니다. 네트워크 관리자 및 기술자를 위해 설계되었습니다.
+:::
 
 ### 전문 자격증 (Specialized Certifications)
 
 고급 및 전문 IT 자격증.
 
-```text
+```notes
 # CompTIA PenTest+ (PT0-002)
 - 침투 테스트 계획 및 범위 설정
 - 정보 수집 및 취약점 식별
@@ -112,7 +100,7 @@ IT 경력 성공을 위한 기초 자격증.
 
 필수 컴퓨터 하드웨어 지식 및 문제 해결.
 
-```text
+```notes
 # CPU 유형 및 기능
 - Intel 대 AMD 프로세서
 - 소켓 유형 (LGA, PGA, BGA)
@@ -136,7 +124,7 @@ IT 경력 성공을 위한 기초 자격증.
 
 스마트폰, 태블릿 및 모바일 장치 관리.
 
-```text
+```notes
 # 모바일 장치 유형
 - iOS 대 Android 아키텍처
 - 노트북 대 태블릿 폼 팩터
@@ -160,7 +148,7 @@ IT 경력 성공을 위한 기초 자격증.
 
 Windows, macOS, Linux 및 모바일 OS 관리.
 
-```text
+```notes
 # Windows 관리
 - Windows 10/11 에디션
 - 사용자 계정 컨트롤 (UAC)
@@ -186,7 +174,7 @@ Windows, macOS, Linux 및 모바일 OS 관리.
 
 네트워크 계층 이해 및 프로토콜 지식.
 
-```text
+```notes
 # OSI 7 계층 모델
 Layer 7: Application (HTTP, HTTPS, FTP)
 Layer 6: Presentation (SSL, TLS)
@@ -203,26 +191,22 @@ Layer 1: Physical (케이블, 허브)
 - ARP 및 ICMP 프로토콜
 ```
 
-<BaseQuiz id="comptia-osi-1" correct="C">
-  <template #question>
-    TCP 는 OSI 모델의 어느 계층에서 작동합니까?
-  </template>
-  
-  <BaseQuizOption value="A">Layer 3 (Network)</BaseQuizOption>
-  <BaseQuizOption value="B">Layer 5 (Session)</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Layer 4 (Transport)</BaseQuizOption>
-  <BaseQuizOption value="D">Layer 7 (Application)</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    TCP(전송 제어 프로토콜) 는 OSI 모델의 4 계층 (전송 계층) 에서 작동합니다. 이 계층은 안정적인 데이터 전송, 오류 확인 및 흐름 제어를 담당합니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-osi-1
+TCP 는 OSI 모델의 어느 계층에서 작동합니까?
+
+- [ ] Layer 3 (Network)
+- [ ] Layer 5 (Session)
+- [x] Layer 4 (Transport)
+- [ ] Layer 7 (Application)
+
+TCP(전송 제어 프로토콜) 는 OSI 모델의 4 계층 (전송 계층) 에서 작동합니다. 이 계층은 안정적인 데이터 전송, 오류 확인 및 흐름 제어를 담당합니다.
+:::
 
 ### 네트워크 장치
 
 라우터, 스위치 및 네트워킹 장비.
 
-```text
+```notes
 # Layer 2 장치
 - 스위치 및 VLAN
 - 스패닝 트리 프로토콜 (STP)
@@ -239,7 +223,7 @@ Layer 1: Physical (케이블, 허브)
 
 Wi-Fi 표준, 보안 및 문제 해결.
 
-```text
+```notes
 # Wi-Fi 표준
 802.11a: 5GHz, 54Mbps
 802.11b: 2.4GHz, 11Mbps
@@ -280,7 +264,7 @@ ipconfig/ifconfig       # IP 구성
 
 CIA 트라이어드 및 기본 보안 원칙.
 
-```text
+```notes
 # CIA 트라이어드
 Confidentiality: 데이터 기밀성 및 암호화
 Integrity: 데이터 정확성 및 무결성
@@ -294,26 +278,22 @@ Something you do: 행동 패턴
 Somewhere you are: 위치 기반
 ```
 
-<BaseQuiz id="comptia-cia-1" correct="A">
-  <template #question>
-    CIA 트라이어드는 사이버 보안에서 무엇을 나타냅니까?
-  </template>
-  
-  <BaseQuizOption value="A" correct>기밀성, 무결성 및 가용성 - 세 가지 핵심 보안 원칙</BaseQuizOption>
-  <BaseQuizOption value="B">정부 기관</BaseQuizOption>
-  <BaseQuizOption value="C">세 가지 공격 유형</BaseQuizOption>
-  <BaseQuizOption value="D">세 가지 인증 방법</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    CIA 트라이어드는 정보 보안의 세 가지 기본 원칙인 기밀성 (무단 액세스로부터 데이터 보호), 무결성 (데이터 정확성 및 진위 보장), 가용성 (필요할 때 시스템 및 데이터에 접근 가능하도록 보장) 을 나타냅니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-cia-1
+CIA 트라이어드는 사이버 보안에서 무엇을 나타냅니까?
+
+- [x] 기밀성, 무결성 및 가용성 - 세 가지 핵심 보안 원칙
+- [ ] 정부 기관
+- [ ] 세 가지 공격 유형
+- [ ] 세 가지 인증 방법
+
+CIA 트라이어드는 정보 보안의 세 가지 기본 원칙인 기밀성 (무단 액세스로부터 데이터 보호), 무결성 (데이터 정확성 및 진위 보장), 가용성 (필요할 때 시스템 및 데이터에 접근 가능하도록 보장) 을 나타냅니다.
+:::
 
 ### 위협 환경
 
 일반적인 공격 및 위협 행위자.
 
-```text
+```notes
 # 공격 유형
 - 피싱 및 사회 공학
 - 멀웨어 (바이러스, 트로이 목마, 랜섬웨어)
@@ -334,7 +314,7 @@ Somewhere you are: 위치 기반
 
 암호화 방법 및 키 관리.
 
-```text
+```notes
 # 암호화 유형
 대칭: AES, 3DES (동일 키 사용)
 비대칭: RSA, ECC (키 쌍 사용)
@@ -348,26 +328,22 @@ Somewhere you are: 위치 기반
 - 공개 키 기반 구조 (PKI)
 ```
 
-<BaseQuiz id="comptia-crypto-1" correct="B">
-  <template #question>
-    대칭 암호화와 비대칭 암호화의 주요 차이점은 무엇입니까?
-  </template>
-  
-  <BaseQuizOption value="A">대칭이 더 빠르고, 비대칭이 더 느립니다</BaseQuizOption>
-  <BaseQuizOption value="B" correct>대칭은 암호화/복호화에 하나의 키를 사용하고, 비대칭은 키 쌍을 사용합니다</BaseQuizOption>
-  <BaseQuizOption value="C">대칭은 이메일에 사용되고, 비대칭은 파일에 사용됩니다</BaseQuizOption>
-  <BaseQuizOption value="D">차이점이 없습니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    대칭 암호화는 암호화와 복호화에 동일한 키를 사용하여 빠르지만 안전한 키 분배가 필요합니다. 비대칭 암호화는 공개/개인 키 쌍을 사용하여 키 분배 문제를 해결하지만 계산 비용이 더 많이 듭니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-crypto-1
+대칭 암호화와 비대칭 암호화의 주요 차이점은 무엇입니까?
+
+- [ ] 대칭이 더 빠르고, 비대칭이 더 느립니다
+- [x] 대칭은 암호화/복호화에 하나의 키를 사용하고, 비대칭은 키 쌍을 사용합니다
+- [ ] 대칭은 이메일에 사용되고, 비대칭은 파일에 사용됩니다
+- [ ] 차이점이 없습니다
+
+대칭 암호화는 암호화와 복호화에 동일한 키를 사용하여 빠르지만 안전한 키 분배가 필요합니다. 비대칭 암호화는 공개/개인 키 쌍을 사용하여 키 분배 문제를 해결하지만 계산 비용이 더 많이 듭니다.
+:::
 
 ### 액세스 제어
 
 ID 관리 및 권한 부여 모델.
 
-```text
+```notes
 # 액세스 제어 모델
 DAC: 임의적 액세스 제어
 MAC: 필수적 액세스 제어
@@ -387,7 +363,7 @@ ABAC: 속성 기반 액세스 제어
 
 자격증 준비를 위한 구조화된 접근 방식 생성.
 
-```text
+```notes
 # 학습 일정
 1-2 주차: 시험 목표 검토
 3-6 주차: 핵심 자료 학습
@@ -400,7 +376,7 @@ ABAC: 속성 기반 액세스 제어
 
 이론 지식을 강화하기 위한 실제 경험.
 
-```text
+```notes
 # 랩 환경
 - VMware 또는 VirtualBox VM
 - 홈 랩 설정
@@ -418,7 +394,7 @@ ABAC: 속성 기반 액세스 제어
 
 CompTIA 시험을 위한 시험 응시 기술.
 
-```text
+```notes
 # 문제 유형
 객관식: 모든 옵션 읽기
 성능 기반: 시뮬레이션 연습
@@ -436,7 +412,7 @@ CompTIA 시험을 위한 시험 응시 기술.
 
 CompTIA 시험 전반에 걸친 고빈도 주제.
 
-```text
+```notes
 # 자주 출제되는 영역
 - 문제 해결 방법론
 - 보안 모범 사례
@@ -452,7 +428,7 @@ CompTIA 시험 전반에 걸친 고빈도 주제.
 
 일반적인 네트워킹 용어 및 약어.
 
-```text
+```notes
 # 프로토콜 및 표준
 HTTP/HTTPS: 웹 프로토콜
 FTP/SFTP: 파일 전송
@@ -476,7 +452,7 @@ QoS: 서비스 품질
 
 컴퓨터 하드웨어 및 소프트웨어 용어.
 
-```text
+```notes
 # 스토리지 및 메모리
 HDD: 하드 디스크 드라이브
 SSD: 솔리드 스테이트 드라이브
@@ -498,7 +474,7 @@ RJ45: 이더넷 커넥터
 
 정보 보안 용어 및 개념.
 
-```text
+```notes
 # 보안 프레임워크
 CIA: 기밀성, 무결성, 가용성
 AAA: 인증, 권한 부여, 계정 관리
@@ -520,7 +496,7 @@ ISO 27001: 보안 관리 표준
 
 현대 IT 인프라 용어.
 
-```text
+```notes
 # 클라우드 서비스
 IaaS: 서비스형 인프라
 PaaS: 서비스형 플랫폼
@@ -534,44 +510,27 @@ CDN: 콘텐츠 전송 네트워크
 
 ### 입문 수준
 
-하드웨어, 소프트웨어 및 기본 문제 해결 기술을 다루는 IT 지원 역할을 위한 기초 자격증.
+**CompTIA A+**
 
-```text
-1. 입문 수준
-CompTIA A+
-하드웨어, 소프트웨어 및 기본 문제 해결 기술을 다루는
-IT 지원 역할을 위한 기초 자격증.
-```
+하드웨어, 소프트웨어 및 기본 문제 해결 기술을 다루는 IT 지원 역할을 위한 기초 자격증.
 
 ### 인프라
 
-인프라 역할을 위한 네트워킹 및 서버 관리 전문 지식 구축.
+**Network+ & Server+**
 
-```text
-2. 인프라
-Network+ & Server+
 인프라 역할을 위한 네트워킹 및 서버 관리 전문 지식 구축.
-```
 
 ### 보안 집중
 
-보안 분석가 및 관리자 직책을 위한 사이버 보안 지식 개발.
+**Security+ & CySA+**
 
-```text
-3. 보안 집중
-Security+ & CySA+
 보안 분석가 및 관리자 직책을 위한 사이버 보안 지식 개발.
-```
 
 ### 전문화
 
-침투 테스트 및 클라우드 기술의 고급 전문화.
+**PenTest+ & Cloud+**
 
-```text
-4. 전문화
-PenTest+ & Cloud+
 침투 테스트 및 클라우드 기술의 고급 전문화.
-```
 
 ## 일반적인 포트 번호
 
@@ -579,7 +538,7 @@ PenTest+ & Cloud+
 
 일반적인 네트워크 서비스에 대한 표준 포트.
 
-```text
+```notes
 Port 20/21: FTP (파일 전송 프로토콜)
 Port 22: SSH (보안 셸)
 Port 23: Telnet
@@ -600,7 +559,7 @@ Port 995: POP3S (POP3 보안)
 
 일반적인 애플리케이션 및 데이터베이스 포트.
 
-```text
+```notes
 # 데이터베이스 및 애플리케이션
 Port 1433: Microsoft SQL Server
 Port 1521: Oracle Database
@@ -625,20 +584,20 @@ Port 989/990: FTPS (FTP 보안)
 
 기술적 문제 해결을 위한 표준 방법론.
 
-```text
+```notes
 # 6 단계 프로세스
-1. 문제 식별
+# 1. 문제 식별
    - 정보 수집
    - 사용자에게 증상 문의
    - 시스템 변경 사항 식별
    - 가능한 경우 문제 복제
 
-2. 추정 원인 이론 수립
+# 2. 추정 원인 이론 수립
    - 명백한 것부터 질문하기
    - 여러 접근 방식 고려
    - 간단한 해결책부터 시작
 
-3. 원인 확인을 위해 이론 테스트
+# 3. 원인 확인을 위해 이론 테스트
    - 이론이 확인되면 진행
    - 그렇지 않으면 새 이론 수립
    - 필요한 경우 에스컬레이션
@@ -648,19 +607,19 @@ Port 989/990: FTPS (FTP 보안)
 
 문제 해결 프로세스의 나머지 단계.
 
-```text
+```notes
 # 나머지 단계
-4. 실행 계획 수립
+# 4. 실행 계획 수립
    - 해결 단계 결정
    - 잠재적 영향 식별
    - 솔루션 구현 또는 에스컬레이션
 
-5. 솔루션 구현 또는 에스컬레이션
+# 5. 솔루션 구현 또는 에스컬레이션
    - 적절한 수정 적용
    - 솔루션 철저히 테스트
    - 전체 기능 확인
 
-6. 발견 사항, 조치 및 결과 문서화
+# 6. 발견 사항, 조치 및 결과 문서화
    - 티켓 시스템 업데이트
    - 학습 내용 공유
    - 향후 발생 방지
@@ -672,7 +631,7 @@ Port 989/990: FTPS (FTP 보안)
 
 일반적인 시뮬레이션 시나리오 및 해결 방법.
 
-```text
+```notes
 # 하드웨어 문제 해결
 - PC 빌드에서 실패한 구성 요소 식별
 - BIOS/UEFI 설정 구성
@@ -692,7 +651,7 @@ Port 989/990: FTPS (FTP 보안)
 
 네트워크 구성 및 문제 해결 시나리오.
 
-```text
+```notes
 # 네트워크 구성
 - VLAN 설정 및 포트 할당
 - 라우터 ACL 구성
@@ -712,7 +671,7 @@ Port 989/990: FTPS (FTP 보안)
 
 보안 구현 및 사고 대응.
 
-```text
+```notes
 # 보안 구성
 - 방화벽 규칙 생성
 - 사용자 액세스 제어 설정
@@ -732,7 +691,7 @@ Port 989/990: FTPS (FTP 보안)
 
 성능 기반 질문에 대한 모범 사례.
 
-```text
+```notes
 # 성공 전략
 - 지침을 주의 깊고 완전히 읽기
 - 변경하기 전에 스크린샷 찍기
@@ -749,7 +708,7 @@ Port 989/990: FTPS (FTP 보안)
 
 CompTIA 시험 예약 및 준비 단계.
 
-```text
+```notes
 # 등록 단계
 1. Pearson VUE 계정 생성
 2. 인증 시험 선택
@@ -771,7 +730,7 @@ CompTIA CySA+: $392
 
 시험 당일 예상되는 사항 및 지참물.
 
-```text
+```notes
 # 필수 지참물
 - 유효한 정부 발행 사진 ID
 - 확인 이메일/번호
@@ -792,7 +751,7 @@ CompTIA CySA+: $392
 
 지속적인 교육 및 자격증 갱신.
 
-```text
+```notes
 # 자격증 유효성
 대부분의 CompTIA 자격증: 3 년
 CompTIA A+: 영구적 (만료 없음)
@@ -814,7 +773,7 @@ Cloud+: 3 년 동안 30 CEU
 
 CompTIA 자격증의 가치와 인정도.
 
-```text
+```notes
 # 업계 인정
 - DOD 8570 승인 (Security+)
 - 정부 계약자 요구 사항
@@ -827,11 +786,11 @@ CompTIA 자격증의 가치와 인정도.
 
 ## 관련 링크
 
-- <router-link to="/linux">Linux 치트 시트</router-link>
-- <router-link to="/cybersecurity">사이버 보안 치트 시트</router-link>
-- <router-link to="/network">네트워크 치트 시트</router-link>
-- <router-link to="/rhel">Red Hat Enterprise Linux 치트 시트</router-link>
-- <router-link to="/devops">DevOps 치트 시트</router-link>
-- <router-link to="/docker">Docker 치트 시트</router-link>
-- <router-link to="/kubernetes">Kubernetes 치트 시트</router-link>
-- <router-link to="/ansible">Ansible 치트 시트</router-link>
+- [Linux 치트 시트](./linux.md)
+- [사이버 보안 치트 시트](./cybersecurity.md)
+- [네트워크 치트 시트](./linux.md#네트워크-작업)
+- [Red Hat Enterprise Linux 치트 시트](./rhel.md)
+- [DevOps 치트 시트](./devops.md)
+- [Docker 치트 시트](./docker.md)
+- [Kubernetes 치트 시트](./kubernetes.md)
+- [Ansible 치트 시트](./ansible.md)

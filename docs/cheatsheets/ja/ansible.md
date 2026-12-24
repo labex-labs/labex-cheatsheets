@@ -1,109 +1,77 @@
 ---
+reference: commands
 title: 'Ansible チートシート | LabEx'
 description: 'この包括的なチートシートで Ansible 自動化を学習。Ansible プレイブック、モジュール、インベントリ管理、構成管理、インフラストラクチャ自動化のクイックリファレンス。'
 pdfUrl: '/cheatsheets/pdf/ansible-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Ansible チートシート
-</base-title>
+# Ansible チートシート
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ja/learn/ansible">ハンズオンラボで Ansible を学ぶ</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-ハンズオンラボと実世界のシナリオを通じて、Ansible インフラストラクチャ自動化を学びます。LabEx は、必須のプレイブック作成、インベントリ管理、モジュール使用、ロール編成を網羅した包括的な Ansible コースを提供します。DevOps ワークフローのための構成管理とインフラストラクチャ自動化を習得します。
-</base-disclaimer-content>
-</base-disclaimer>
+> [ハンズオンラボで Ansible を学ぶ](https://labex.io/ja/learn/ansible)
+>
+> ハンズオンラボと実世界のシナリオを通じて、Ansible インフラストラクチャ自動化を学びます。LabEx は、必須のプレイブック作成、インベントリ管理、モジュール使用、ロール編成を網羅した包括的な Ansible コースを提供します。DevOps ワークフローのための構成管理とインフラストラクチャ自動化を習得します。
 
 ## インストールとセットアップ
 
 ### Ubuntu/Debian: `apt install ansible`
 
-Debian ベースの Linux システムに Ansible をインストールします。
-
-```bash
-# Ansible リポジトリを追加
-sudo apt-add-repository ppa:ansible/ansible
-# パッケージリストを更新
-sudo apt-get update
-# Ansible をインストール
-sudo apt-get install ansible
-# インストールを確認
-ansible --version
-```
+| コマンド | 操作 |
+| --- | --- |
+| `sudo apt-add-repository ppa:ansible/ansible` | Ansible リポジトリを追加 |
+| `sudo apt-get update` | パッケージリストを更新 |
+| `sudo apt-get install ansible` | Ansible をインストール |
+| `ansible --version` | インストールを確認 |
 
 ### CentOS/RHEL: `yum install ansible`
 
-Red Hat ベースのシステムに Ansible をインストールします。
-
-```bash
-# EPEL リポジトリをインストール
-sudo yum install epel-release -y
-# Ansible をインストール
-sudo yum install ansible -y
-# インストールを確認
-ansible --version
-```
+| コマンド | 操作 |
+| --- | --- |
+| `sudo yum install epel-release -y` | EPEL リポジトリをインストール |
+| `sudo yum install ansible -y` | Ansible をインストール |
+| `ansible --version` | インストールを確認 |
 
 ### macOS: `brew install ansible`
 
-Homebrew を使用して macOS に Ansible をインストールします。
-
-```bash
-# Homebrew を使用してインストール
-brew install ansible
-# インストールを確認
-ansible --version
-```
+| コマンド | 操作 |
+| --- | --- |
+| `brew install ansible` | Homebrew を使用してインストール |
+| `ansible --version` | インストールを確認 |
 
 ### 設定：`/etc/ansible/ansible.cfg`
 
-Ansible の設定とデフォルト値を構成します。
+<!-- quick: ansible-config dump --only-changed -->
 
-```bash
-# 現在の設定を表示
-ansible-config list
-# 有効な設定を表示
-ansible-config view
-# カスタム設定ファイル
-export ANSIBLE_CONFIG=/path/to/ansible.cfg
-```
+| コマンド | 操作 |
+| --- | --- |
+| `ansible-config list` | 現在の設定を表示 |
+| `ansible-config view` | 有効な設定を表示 |
+| `export ANSIBLE_CONFIG=/path/to/ansible.cfg` | カスタム設定ファイル |
 
 ### SSH セットアップ：キーベース認証
 
-Ansible は SSH を使用してノード間で通信します。
-
-```bash
-# SSH キーを生成
-ssh-keygen -t rsa -b 4096
-# 公開鍵をリモートホストにコピー
-ssh-copy-id user@hostname
-# SSH 接続をテスト
-ssh user@hostname
-```
+| コマンド | 操作 |
+| --- | --- |
+| `ssh-keygen -t rsa -b 4096` | SSH キーを生成 |
+| `ssh-copy-id user@hostname` | 公開鍵をリモートホストにコピー |
+| `ssh user@hostname` | SSH 接続をテスト |
 
 ### 環境セットアップ
 
-Ansible 環境変数とパスを設定します。
-
-```bash
-# インベントリファイルの位置を設定
-export ANSIBLE_INVENTORY=/path/to/inventory
-# ホストキーチェックを設定
-export ANSIBLE_HOST_KEY_CHECKING=False
-# リモートユーザーを設定
-export ANSIBLE_REMOTE_USER=ubuntu
-```
+| コマンド | 操作 |
+| --- | --- |
+| `export ANSIBLE_INVENTORY=/path/to/inventory` | インベントリファイルの位置を設定 |
+| `export ANSIBLE_HOST_KEY_CHECKING=False` | ホストキーチェックを設定 |
+| `export ANSIBLE_REMOTE_USER=ubuntu` | リモートユーザーを設定 |
 
 ## インベントリ管理
 
 ### 基本インベントリ：`/etc/ansible/hosts`
 
-ホストグループは、角括弧内にグループ名を与えることで作成できます。
+<!-- quick: ansible-inventory --graph -->
+
+| コマンド | 操作 |
+| --- | --- |
+| `ansible-inventory --graph` | ホストグループは、角括弧内にグループ名を与えることで作成できます。 |
 
 ```ini
 # 基本ホストファイル (INI 形式)
@@ -120,7 +88,9 @@ ansible_ssh_private_key_file=~/.ssh/id_rsa
 
 ### YAML インベントリ形式
 
-インベントリファイルは INI 形式または YAML 形式にできます。
+| コマンド | 操作 |
+| --- | --- |
+| `ansible-inventory -i inventory.yml --graph` | インベントリファイルは INI 形式または YAML 形式にできます。 |
 
 ```yaml
 # inventory.yml
@@ -139,7 +109,9 @@ all:
 
 ### ホスト変数とグループ
 
-ホスト固有の変数とグループ構成を定義します。
+| コマンド | 操作 |
+| --- | --- |
+| `ansible-inventory --host web1` | ホスト固有の変数とグループ構成を定義します。 |
 
 ```ini
 # 変数を持つインベントリ
@@ -159,84 +131,58 @@ ansible-inventory --graph
 
 ### 基本コマンド構造
 
-Ansible コマンドの基本構造：`ansible <hosts> -m <module> -a "<arguments>"`
+| コマンド | 操作 |
+| --- | --- |
+| `ansible all -m ping` | 接続性をテスト |
+| `ansible webservers -m ping` | 特定のグループを確認 |
+| `ansible all -m command -a "uptime"` | 全ホストでコマンドを実行 |
+| `ansible all -m command -a "systemctl status nginx" --become` | sudo 権限で実行 |
 
-```bash
-# 接続性をテスト
-ansible all -m ping
-# 特定のグループを確認
-ansible webservers -m ping
-# 全ホストでコマンドを実行
-ansible all -m command -a "uptime"
-# sudo 権限で実行
-ansible all -m command -a "systemctl status nginx" --become
-```
+:::quiz ansible-command-1
+`ansible all -m ping` は何を行いますか？
 
-<BaseQuiz id="ansible-command-1" correct="C">
-  <template #question>
-    <code>ansible all -m ping</code> は何を行いますか？
-  </template>
-  
-  <BaseQuizOption value="A">ICMP ping を使用してネットワーク接続性をテストする</BaseQuizOption>
-  <BaseQuizOption value="B">全ホストに ping パッケージをインストールする</BaseQuizOption>
-  <BaseQuizOption value="C" correct>インベントリ内の全ホストへの Ansible 接続性をテストする</BaseQuizOption>
-  <BaseQuizOption value="D">ホストがオンラインかどうかを確認する</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Ansible の <code>ping</code> モジュールは ICMP を使用しません。これは、Ansible がホストに接続し、Python を実行し、結果を返すことができることを検証するためのテストモジュールです。接続性と構成の検証に使用されます。
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] ICMP ping を使用してネットワーク接続性をテストする
+- [ ] 全ホストに ping パッケージをインストールする
+- [x] インベントリ内の全ホストへの Ansible 接続性をテストする
+- [ ] ホストがオンラインかどうかを確認する
+
+Ansible の `ping` モジュールは ICMP を使用しません。これは、Ansible がホストに接続し、Python を実行し、結果を返すことができることを検証するためのテストモジュールです。接続性と構成の検証に使用されます。
+:::
 
 ### ファイル操作
 
-ホスト上でディレクトリ、ファイル、シンボリックリンクを作成します。
-
-```bash
-# ディレクトリを作成
-ansible all -m file -a "path=/tmp/test state=directory mode=0755"
-# ファイルを作成
-ansible all -m file -a "path=/tmp/test.txt state=touch"
-# ファイル/ディレクトリを削除
-ansible all -m file -a "path=/tmp/test state=absent"
-# シンボリックリンクを作成
-ansible all -m file -a "src=/etc/nginx dest=/tmp/nginx state=link"
-```
+| コマンド | 操作 |
+| --- | --- |
+| `ansible all -m file -a "path=/tmp/test state=directory mode=0755"` | ディレクトリを作成 |
+| `ansible all -m file -a "path=/tmp/test.txt state=touch"` | ファイルを作成 |
+| `ansible all -m file -a "path=/tmp/test state=absent"` | ファイル/ディレクトリを削除 |
+| `ansible all -m file -a "src=/etc/nginx dest=/tmp/nginx state=link"` | シンボリックリンクを作成 |
 
 ### パッケージ管理
 
-異なるシステム間でパッケージのインストール、更新、削除を行います。
-
-```bash
-# パッケージをインストール (apt)
-ansible webservers -m apt -a "name=nginx state=present" --become
-# パッケージをインストール (yum)
-ansible webservers -m yum -a "name=httpd state=present" --become
-# 全パッケージを更新
-ansible all -m apt -a "upgrade=dist" --become
-# パッケージを削除
-ansible all -m apt -a "name=apache2 state=absent" --become
-```
+| コマンド | 操作 |
+| --- | --- |
+| `ansible webservers -m apt -a "name=nginx state=present" --become` | パッケージをインストール (apt) |
+| `ansible webservers -m yum -a "name=httpd state=present" --become` | パッケージをインストール (yum) |
+| `ansible all -m apt -a "upgrade=dist" --become` | 全パッケージを更新 |
+| `ansible all -m apt -a "name=apache2 state=absent" --become` | パッケージを削除 |
 
 ### サービス管理
 
-システムサービスを開始、停止、管理します。
-
-```bash
-# サービスを開始
-ansible webservers -m service -a "name=nginx state=started" --become
-# サービスを停止
-ansible webservers -m service -a "name=apache2 state=stopped" --become
-# サービスを再起動
-ansible webservers -m service -a "name=ssh state=restarted" --become
-# ブート時にサービスを有効化
-ansible all -m service -a "name=nginx enabled=yes" --become
-```
+| コマンド | 操作 |
+| --- | --- |
+| `ansible webservers -m service -a "name=nginx state=started" --become` | サービスを開始 |
+| `ansible webservers -m service -a "name=apache2 state=stopped" --become` | サービスを停止 |
+| `ansible webservers -m service -a "name=ssh state=restarted" --become` | サービスを再起動 |
+| `ansible all -m service -a "name=nginx enabled=yes" --become` | ブート時にサービスを有効化 |
 
 ## プレイブックとタスク
 
 ### 基本的なプレイブック構造
 
-どのタスクを実行し、どのホストで実行するかを定義する YAML ファイル。
+| コマンド | 操作 |
+| --- | --- |
+| `ansible-playbook --syntax-check site.yml` | どのタスクを実行し、どのホストで実行するかを定義する YAML ファイル。 |
 
 ```yaml
 ---
@@ -261,39 +207,32 @@ ansible all -m service -a "name=nginx enabled=yes" --become
 
 ### プレイブックの実行
 
-様々なオプションと設定でプレイブックを実行します。
+<!-- quick: ansible-playbook site.yml --list-tasks -->
 
-```bash
-# プレイブックを実行
-ansible-playbook site.yml
-# 特定のインベントリで実行
-ansible-playbook -i inventory.yml site.yml
-# ドライラン (チェックモード)
-ansible-playbook site.yml --check
-# 特定のホストで実行
-ansible-playbook site.yml --limit webservers
-# 追加変数を指定して実行
-ansible-playbook site.yml --extra-vars "nginx_port=8080"
-```
+| コマンド | 操作 |
+| --- | --- |
+| `ansible-playbook site.yml` | プレイブックを実行 |
+| `ansible-playbook -i inventory.yml site.yml` | 特定のインベントリで実行 |
+| `ansible-playbook site.yml --check` | ドライラン (チェックモード) |
+| `ansible-playbook site.yml --limit webservers` | 特定のホストで実行 |
+| `ansible-playbook site.yml --extra-vars "nginx_port=8080"` | 追加変数を指定して実行 |
 
-<BaseQuiz id="ansible-playbook-1" correct="B">
-  <template #question>
-    <code>ansible-playbook site.yml --check</code> は何を行いますか？
-  </template>
-  
-  <BaseQuizOption value="A">プレイブックを 2 回実行する</BaseQuizOption>
-  <BaseQuizOption value="B" correct>変更を加えることなくチェックモード (ドライラン) でプレイブックを実行する</BaseQuizOption>
-  <BaseQuizOption value="C">プレイブックの構文をチェックする</BaseQuizOption>
-  <BaseQuizOption value="D">最初のタスクのみを実行する</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>--check</code> フラグは、Ansible をチェックモード (ドライラン) で実行し、実際に変更を加えることなく何が起こるかをシミュレートします。これは、適用前にプレイブックをテストするのに役立ちます。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz ansible-playbook-1
+`ansible-playbook site.yml --check` は何を行いますか？
+
+- [ ] プレイブックを 2 回実行する
+- [x] 変更を加えることなくチェックモード (ドライラン) でプレイブックを実行する
+- [ ] プレイブックの構文をチェックする
+- [ ] 最初のタスクのみを実行する
+
+`--check` フラグは、Ansible をチェックモード (ドライラン) で実行し、実際に変更を加えることなく何が起こるかをシミュレートします。これは、適用前にプレイブックをテストするのに役立ちます。
+:::
 
 ### タスクオプションと条件分岐
 
-条件、ループ、エラー処理をタスクに追加します。
+| コマンド | 操作 |
+| --- | --- |
+| `when: ansible_facts['os_family'] == 'Debian'` | 条件、ループ、エラー処理をタスクに追加します。 |
 
 ```yaml
 tasks:
@@ -320,7 +259,9 @@ tasks:
 
 ### ハンドラと通知
 
-タスクによって通知されたときに実行されるハンドラを定義します。
+| コマンド | 操作 |
+| --- | --- |
+| `notify: Restart nginx` | タスクによって通知されたときに実行されるハンドラを定義します。 |
 
 ```yaml
 tasks:
@@ -337,26 +278,24 @@ handlers:
       state: restarted
 ```
 
-<BaseQuiz id="ansible-handlers-1" correct="C">
-  <template #question>
-    Ansible のハンドラはいつ実行されますか？
-  </template>
-  
-  <BaseQuizOption value="A">定義直後に実行される</BaseQuizOption>
-  <BaseQuizOption value="B">プレイブックの開始時に実行される</BaseQuizOption>
-  <BaseQuizOption value="C" correct>プレイブックの最後に、タスクによって通知された場合にのみ実行される</BaseQuizOption>
-  <BaseQuizOption value="D">タスクが実行されるたびに実行される</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    ハンドラはプレイブックの最後に実行され、タスクによって何かが変更された場合にのみ通知された場合に実行されます。これにより、設定ファイルが実際に変更された場合にのみサービスが再起動されることが保証されます。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz ansible-handlers-1
+Ansible のハンドラはいつ実行されますか？
+
+- [ ] 定義直後に実行される
+- [ ] プレイブックの開始時に実行される
+- [x] プレイブックの最後に、タスクによって通知された場合にのみ実行される
+- [ ] タスクが実行されるたびに実行される
+
+ハンドラはプレイブックの最後に実行され、タスクによって何かが変更された場合にのみ通知された場合に実行されます。これにより、設定ファイルが実際に変更された場合にのみサービスが再起動されることが保証されます。
+:::
 
 ## 変数とテンプレート
 
 ### 変数の定義
 
-異なるレベルとスコープで変数を定義します。
+| コマンド | 操作 |
+| --- | --- |
+| `vars: { http_port: 8080 }` | 異なるレベルとスコープで変数を定義します。 |
 
 ```yaml
 # プレイブック内
@@ -378,7 +317,9 @@ ansible-playbook site.yml -e "env=production"
 
 ### Jinja2 テンプレート
 
-テンプレートを使用して動的な設定ファイルを作成します。
+| コマンド | 操作 |
+| --- | --- |
+| `{{ inventory_hostname }}` | テンプレートを使用して動的な設定ファイルを作成します。 |
 
 ```jinja2
 # テンプレートファイル: nginx.conf.j2
@@ -403,7 +344,10 @@ server {
 
 ### Fact とシステム情報
 
-プレイブックでシステム Fact を収集し、使用します。
+| コマンド | 操作 |
+| --- | --- |
+| `ansible all -m setup` | Fact を手動で収集 |
+| `ansible all -m setup -a "filter=ansible_eth*"` | 特定の Fact を収集 |
 
 ```bash
 # Fact を手動で収集
@@ -426,26 +370,21 @@ ansible all -m setup -a "filter=ansible_eth*"
 
 ### Vault とシークレット管理
 
-Ansible Vault を使用して機密データを暗号化します。
-
-```bash
-# 暗号化されたファイルを作成
-ansible-vault create secrets.yml
-# 暗号化されたファイルを編集
-ansible-vault edit secrets.yml
-# 既存のファイルを暗号化
-ansible-vault encrypt passwords.yml
-# Vault でプレイブックを実行
-ansible-playbook site.yml --ask-vault-pass
-# Vault パスワードファイルを使用
-ansible-playbook site.yml --vault-password-file .vault_pass
-```
+| コマンド | 操作 |
+| --- | --- |
+| `ansible-vault create secrets.yml` | 暗号化されたファイルを作成 |
+| `ansible-vault edit secrets.yml` | 暗号化されたファイルを編集 |
+| `ansible-vault encrypt passwords.yml` | 既存のファイルを暗号化 |
+| `ansible-playbook site.yml --ask-vault-pass` | Vault でプレイブックを実行 |
+| `ansible-playbook site.yml --vault-password-file .vault_pass` | Vault パスワードファイルを使用 |
 
 ## ロールと編成
 
 ### ロールの構造
 
-プレイブックを再利用可能なロールに編成します。
+| コマンド | 操作 |
+| --- | --- |
+| `ansible-galaxy init webserver` | ロール構造を作成 |
 
 ```bash
 # ロール構造を作成
@@ -471,7 +410,9 @@ webserver/
 
 ### プレイブックでのロールの使用
 
-プレイブック内でロールをホストに適用します。
+| コマンド | 操作 |
+| --- | --- |
+| `roles: [common, web]` | プレイブック内でロールをホストに適用します。 |
 
 ```yaml
 ---
@@ -492,24 +433,23 @@ webserver/
 
 ### Ansible Galaxy
 
-Ansible Galaxy からコミュニティロールをダウンロードして管理します。
+<!-- quick: ansible-galaxy role list -->
 
-```bash
-# Galaxy からロールをインストール
-ansible-galaxy install geerlingguy.nginx
-# 特定のバージョンをインストール
-ansible-galaxy install geerlingguy.nginx,2.8.0
-# 要件ファイルからインストール
-ansible-galaxy install -r requirements.yml
-# インストールされているロールを一覧表示
-ansible-galaxy list
-# ロールを削除
-ansible-galaxy remove geerlingguy.nginx
-```
+| コマンド | 操作 |
+| --- | --- |
+| `ansible-galaxy install geerlingguy.nginx` | Galaxy からロールをインストール |
+| `ansible-galaxy install geerlingguy.nginx,2.8.0` | 特定のバージョンをインストール |
+| `ansible-galaxy install -r requirements.yml` | 要件ファイルからインストール |
+| `ansible-galaxy list` | インストールされているロールを一覧表示 |
+| `ansible-galaxy remove geerlingguy.nginx` | ロールを削除 |
 
 ### コレクション
 
-Ansible コレクションを使用して拡張機能に対応します。
+<!-- quick: ansible-galaxy collection list -->
+
+| コマンド | 操作 |
+| --- | --- |
+| `ansible-galaxy collection install community.general` | コレクションをインストール |
 
 ```bash
 # コレクションをインストール
@@ -531,7 +471,9 @@ tasks:
 
 ### タスクのデバッグ
 
-プレイブックの実行をデバッグおよびトラブルシューティングします。
+| コマンド | 操作 |
+| --- | --- |
+| `ansible.builtin.debug: { var: inventory_hostname }` | プレイブックの実行をデバッグおよびトラブルシューティングします。 |
 
 ```yaml
 # デバッグタスクを追加
@@ -551,7 +493,9 @@ ansible-playbook site.yml -vvv  # 最大の詳細度
 
 ### エラー処理
 
-エラーを適切に処理し、正常に実行できるようにします。
+| コマンド | 操作 |
+| --- | --- |
+| `failed_when: result.rc != 0` | エラーを適切に処理し、正常に実行できるようにします。 |
 
 ```yaml
 - name: 失敗する可能性のあるタスク
@@ -571,24 +515,21 @@ ansible-playbook site.yml -vvv  # 最大の詳細度
 
 ### テストと検証
 
-プレイブックをテストし、構成を検証します。
+<!-- quick: ansible-playbook site.yml --syntax-check -->
 
-```bash
-# 構文チェック
-ansible-playbook site.yml --syntax-check
-# タスクを一覧表示
-ansible-playbook site.yml --list-tasks
-# ホストを一覧表示
-ansible-playbook site.yml --list-hosts
-# ステップ実行
-ansible-playbook site.yml --step
-# チェックモードでテスト
-ansible-playbook site.yml --check --diff
-```
+| コマンド | 操作 |
+| --- | --- |
+| `ansible-playbook site.yml --syntax-check` | 構文チェック |
+| `ansible-playbook site.yml --list-tasks` | タスクを一覧表示 |
+| `ansible-playbook site.yml --list-hosts` | ホストを一覧表示 |
+| `ansible-playbook site.yml --step` | ステップ実行 |
+| `ansible-playbook site.yml --check --diff` | チェックモードでテスト |
 
 ### パフォーマンスと最適化
 
-プレイブックのパフォーマンスと実行を最適化します。
+| コマンド | 操作 |
+| --- | --- |
+| `ansible-playbook -f 10 site.yml` | プレイブックのパフォーマンスと実行を最適化します。 |
 
 ```yaml
 # タスクを並列で実行
@@ -611,7 +552,11 @@ ansible-playbook site.yml --check --diff
 
 ### セキュリティのベストプラクティス
 
-Ansible インフラストラクチャと操作を保護します。
+| コマンド | 操作 |
+| --- | --- |
+| `ansible-vault create group_vars/all/vault.yml` | Ansible Vault でシークレットを使用 |
+| `host_key_checking = False` | ホストキーチェックを慎重に無効化 |
+| `ansible-playbook site.yml --limit production` | プレイブックのスコープを制限 |
 
 ```bash
 # Ansible Vault でシークレットを使用
@@ -627,7 +572,9 @@ ansible-playbook site.yml --limit production
 
 ### コードの編成
 
-Ansible プロジェクトを効果的に構成します。
+| コマンド | 操作 |
+| --- | --- |
+| `ansible-galaxy role init web` | Ansible プロジェクトを効果的に構成します。 |
 
 ```bash
 # 推奨されるディレクトリ構造
@@ -650,7 +597,10 @@ ansible-project/
 
 ### バージョン管理とテスト
 
-適切なバージョン管理で Ansible コードを管理します。
+| コマンド | 操作 |
+| --- | --- |
+| `ansible-playbook -i staging site.yml` | 本番環境の前にステージングでテスト |
+| `ansible-playbook site.yml --tags "nginx,ssl"` | 選択的実行のためにタグを使用 |
 
 ```bash
 # バージョン管理に Git を使用
@@ -667,7 +617,9 @@ ansible-playbook site.yml --tags "nginx,ssl"
 
 ### Ansible 設定
 
-設定オプションを使用して Ansible の動作をカスタマイズします。
+| コマンド | 操作 |
+| --- | --- |
+| `ansible-config dump --only-changed` | 設定オプションを使用して Ansible の動作をカスタマイズします。 |
 
 ```ini
 # ansible.cfg
@@ -685,7 +637,9 @@ pipelining = True
 
 ### コールバックプラグイン
 
-コールバックプラグインを使用して出力とロギングを強化します。
+| コマンド | 操作 |
+| --- | --- |
+| `ansible-doc -t callback -l` | コールバックプラグインを使用して出力とロギングを強化します。 |
 
 ```ini
 # ansible.cfg でコールバックプラグインを有効化
@@ -700,7 +654,9 @@ task_output_limit = 20
 
 ### フィルターとルックアップ
 
-Jinja2 フィルターとルックアッププラグインを使用してデータを操作します。
+| コマンド | 操作 |
+| --- | --- |
+| `{{ servers \| join(', ') }}` | Jinja2 フィルターとルックアッププラグインを使用してデータを操作します。 |
 
 ```jinja2
 # テンプレート内の一般的なフィルター
@@ -723,22 +679,17 @@ Jinja2 フィルターとルックアッププラグインを使用してデー�
 
 ### 動的インベントリ
 
-クラウド環境やコンテナ環境のために動的インベントリを使用します。
-
-```bash
-# AWS EC2 動的インベントリ
-ansible-playbook -i ec2.py site.yml
-# Docker 動的インベントリ
-ansible-playbook -i docker.yml site.yml
-# カスタムインベントリスクリプト
-ansible-playbook -i ./dynamic_inventory.py site.yml
-```
+| コマンド | 操作 |
+| --- | --- |
+| `ansible-playbook -i ec2.py site.yml` | AWS EC2 動的インベントリ |
+| `ansible-playbook -i docker.yml site.yml` | Docker 動的インベントリ |
+| `ansible-playbook -i ./dynamic_inventory.py site.yml` | カスタムインベントリスクリプト |
 
 ## 関連リンク
 
-- <router-link to="/linux">Linux チートシート</router-link>
-- <router-link to="/shell">Shell チートシート</router-link>
-- <router-link to="/devops">DevOps チートシート</router-link>
-- <router-link to="/docker">Docker チートシート</router-link>
-- <router-link to="/kubernetes">Kubernetes チートシート</router-link>
-- <router-link to="/python">Python チートシート</router-link>
+- [Linux チートシート](./linux.md)
+- [Shell チートシート](./shell.md)
+- [DevOps チートシート](./devops.md)
+- [Docker チートシート](./docker.md)
+- [Kubernetes チートシート](./kubernetes.md)
+- [Python チートシート](./python.md)

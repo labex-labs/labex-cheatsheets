@@ -1,31 +1,56 @@
 ---
+reference: syntax
 title: 'Python Spickzettel | LabEx'
 description: 'Python-Programmierung lernen mit diesem umfassenden Spickzettel. Schnelle Referenz für Python-Syntax, Datenstrukturen, Funktionen, Klassen, Bibliotheken und Best Practices für Python-Entwickler.'
 pdfUrl: '/cheatsheets/pdf/python-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Python Spickzettel
-</base-title>
+# Python Spickzettel
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
+> [Besuchen Sie Python Cheat Sheet](https://pythoncheatsheet.org/)
+>
+> Für umfassende Python-Referenzmaterialien, Syntaxbeispiele und detaillierte Dokumentationen besuchen Sie bitte [pythoncheatsheet.org](https://pythoncheatsheet.org/). Diese unabhängige Seite bietet umfangreiche Python-Spickzettel, die wesentliche Befehle, Konzepte und Best Practices für Python-Entwickler abdecken.
 
-<base-disclaimer>
-<base-disclaimer-title>
-<a href="https://pythoncheatsheet.org/" target="_blank">Besuchen Sie Python Cheat Sheet</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Für umfassende Python-Referenzmaterialien, Syntaxbeispiele und detaillierte Dokumentationen besuchen Sie bitte <a href="https://pythoncheatsheet.org/" target="_blank">pythoncheatsheet.org</a>. Diese unabhängige Seite bietet umfangreiche Python-Spickzettel, die wesentliche Befehle, Konzepte und Best Practices für Python-Entwickler abdecken.
-</base-disclaimer-content>
-</base-disclaimer>
+## Python-Grundlagen
+
+### Werte und Sammlungen
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Ganzzahl | `age = 25` |
+| Zeichenkette | `name = "Alice"` |
+| Liste | `items = [1, 2, 3]` |
+| Dictionary | `user = {"name": "Alice"}` |
+
+### Häufige Aufgaben
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Anzahl der Elemente | `len(items)` |
+| Erstes Element | `items[0]` |
+| Letztes Element | `items[-1]` |
+| Teilliste | `items[:2]` |
+| Element anhängen | `items.append(4)` |
+| Schlüssel abfragen | `user.get("name")` |
+| Werte durchlaufen | `for x in items: print(x)` |
+| Positive Werte filtern | `[x for x in items if x > 0]` |
+
+### Funktionen
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Funktion definieren | `def square(x): return x * x` |
+| Funktion aufrufen | `square(4)` |
+| Anonyme Funktion | `lambda x: x * x` |
+| Nach Länge sortieren | `sorted(names, key=len)` |
 
 ## Relevante Links
 
-- <router-link to="/pandas">Pandas Spickzettel</router-link>
-- <router-link to="/javascript">JavaScript Spickzettel</router-link>
-- <router-link to="/git">Git Spickzettel</router-link>
-- <router-link to="/linux">Linux Spickzettel</router-link>
-- <router-link to="/shell">Shell Spickzettel</router-link>
-- <router-link to="/web-development">Webentwicklung Spickzettel</router-link>
-- <router-link to="/datascience">Data Science Spickzettel</router-link>
-- <router-link to="/docker">Docker Spickzettel</router-link>
+- [Pandas Spickzettel](./pandas.md)
+- [JavaScript Spickzettel](./javascript.md)
+- [Git Spickzettel](./git.md)
+- [Linux Spickzettel](./linux.md)
+- [Shell Spickzettel](./shell.md)
+- [Webentwicklung Spickzettel](./web-development.md)
+- [Data Science Spickzettel](./datascience.md)
+- [Docker Spickzettel](./docker.md)

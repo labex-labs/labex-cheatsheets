@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Kali 명령어 치트 시트 | LabEx'
 description: '침투 테스트를 위한 Kali 명령어 치트 시트입니다. apt, 네트워킹, Nmap, Metasploit, SQLmap, Hydra, John, 웹 테스트, 무선 도구 및 포렌식 명령을 빠르게 참고하세요.'
 pdfUrl: '/cheatsheets/pdf/kali-linux-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Kali 명령어 치트 시트
-</base-title>
+# Kali 명령어 치트 시트
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ko/learn/kali">실습으로 Kali 명령어 연습하기</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-이 Kali 명령어 치트 시트를 침투 테스트 워크플로우의 빠른 참고 자료로 활용하세요. 시스템 설정, 네트워크 스캔, 열거, 취약점 평가, Metasploit, SQLmap, 비밀번호 공격, 웹 테스트, 무선 도구, 포렌식, 보고 및 책임 있는 보안 감사를 다룹니다.
-</base-disclaimer-content>
-</base-disclaimer>
+> [실습으로 Kali 명령어 연습하기](https://labex.io/ko/learn/kali)
+>
+> 이 Kali 명령어 치트 시트를 침투 테스트 워크플로우의 빠른 참고 자료로 활용하세요. 시스템 설정, 네트워크 스캔, 열거, 취약점 평가, Metasploit, SQLmap, 비밀번호 공격, 웹 테스트, 무선 도구, 포렌식, 보고 및 책임 있는 보안 감사를 다룹니다.
 
 ## 시스템 설정 및 구성
 
@@ -94,20 +86,16 @@ export WORDLIST=/usr/share/wordlists/rockyou.txt
 env | grep TARGET
 ```
 
-<BaseQuiz id="kali-env-1" correct="C">
-  <template #question>
-    <code>export</code> 로 설정된 환경 변수는 어떻게 되나요?
-  </template>
-  
-  <BaseQuizOption value="A">시스템 재부팅 후에도 유지됩니다</BaseQuizOption>
-  <BaseQuizOption value="B">현재 파일에서만 사용할 수 있습니다</BaseQuizOption>
-  <BaseQuizOption value="C" correct>현재 셸과 자식 프로세스에서 사용할 수 있습니다</BaseQuizOption>
-  <BaseQuizOption value="D">전역 시스템 변수입니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>export</code> 로 설정된 환경 변수는 현재 셸 세션과 그로부터 생성된 모든 자식 프로세스에서 사용할 수 있습니다. 셸 구성 파일 (.bashrc 등) 에 추가되지 않는 한 셸 세션이 종료되면 사라집니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-env-1
+`export` 로 설정된 환경 변수는 어떻게 되나요?
+
+- [ ] 시스템 재부팅 후에도 유지됩니다
+- [ ] 현재 파일에서만 사용할 수 있습니다
+- [x] 현재 셸과 자식 프로세스에서 사용할 수 있습니다
+- [ ] 전역 시스템 변수입니다
+
+`export` 로 설정된 환경 변수는 현재 셸 세션과 그로부터 생성된 모든 자식 프로세스에서 사용할 수 있습니다. 셸 구성 파일 (.bashrc 등) 에 추가되지 않는 한 셸 세션이 종료되면 사라집니다.
+:::
 
 ### 도구 설치: `apt install`
 
@@ -154,20 +142,16 @@ nmap -sU 192.168.1.1
 nmap -sS 192.168.1.1
 ```
 
-<BaseQuiz id="kali-nmap-1" correct="B">
-  <template #question>
-    <code>nmap -sS</code>는 무엇을 수행합니까?
-  </template>
-  
-  <BaseQuizOption value="A">UDP 스캔을 수행합니다</BaseQuizOption>
-  <BaseQuizOption value="B" correct>스텔스 SYN 스캔 (반 개방 스캔) 을 수행합니다</BaseQuizOption>
-  <BaseQuizOption value="C">모든 포트를 스캔합니다</BaseQuizOption>
-  <BaseQuizOption value="D">OS 탐지를 수행합니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-sS</code> 플래그는 TCP 핸드셰이크를 완료하지 않기 때문에 SYN 스캔 (반 개방 스캔이라고도 함) 을 수행합니다. SYN 패킷을 보내고 응답을 분석하여 완전한 TCP 연결 스캔보다 은밀합니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-nmap-1
+`nmap -sS`는 무엇을 수행합니까?
+
+- [ ] UDP 스캔을 수행합니다
+- [x] 스텔스 SYN 스캔 (반 개방 스캔) 을 수행합니다
+- [ ] 모든 포트를 스캔합니다
+- [ ] OS 탐지를 수행합니다
+
+`-sS` 플래그는 TCP 핸드셰이크를 완료하지 않기 때문에 SYN 스캔 (반 개방 스캔이라고도 함) 을 수행합니다. SYN 패킷을 보내고 응답을 분석하여 완전한 TCP 연결 스캔보다 은밀합니다.
+:::
 
 ### 서비스 열거: `nmap -sV`
 
@@ -180,20 +164,18 @@ nmap -sV 192.168.1.1
 nmap -O 192.168.1.1
 ```
 
-<BaseQuiz id="kali-enumeration-1" correct="A">
-  <template #question>
-    <code>nmap -sV</code>는 무엇을 수행합니까?
-  </template>
-  
-  <BaseQuizOption value="A" correct>열린 포트에서 실행 중인 서비스 버전을 탐지합니다</BaseQuizOption>
-  <BaseQuizOption value="B">버전 제어 포트만 스캔합니다</BaseQuizOption>
-  <BaseQuizOption value="C">취약한 서비스만 표시합니다</BaseQuizOption>
-  <BaseQuizOption value="D">OS 탐지만 수행합니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-sV</code> 플래그는 버전 탐지를 활성화하여 열린 포트를 프로빙하여 어떤 서비스와 버전이 실행 중인지 확인합니다. 이는 특정 소프트웨어 버전과 관련된 잠재적 취약점을 식별하는 데 유용합니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-enumeration-1
+`nmap -sV`는 무엇을 수행합니까?
+
+- [x] 열린 포트에서 실행 중인 서비스 버전을 탐지합니다
+- [ ] 버전 제어 포트만 스캔합니다
+- [ ] 취약한 서비스만 표시합니다
+- [ ] OS 탐지만 수행합니다
+
+`-sV` 플래그는 버전 탐지를 활성화하여 열린 포트를 프로빙하여 어떤 서비스와 버전이 실행 중인지 확인합니다. 이는 특정 소프트웨어 버전과 관련된 잠재적 취약점을 식별하는 데 유용합니다.
+:::
+
+```bash
 # 스크립트 스캐닝
 nmap -sC 192.168.1.1
 # 포괄적인 스캔
@@ -797,11 +779,11 @@ tmux attach -t pentest
 
 ## 관련 링크
 
-- <router-link to="/linux">Linux 치트 시트</router-link>
-- <router-link to="/shell">Shell 치트 시트</router-link>
-- <router-link to="/cybersecurity">사이버 보안 치트 시트</router-link>
-- <router-link to="/nmap">Nmap 치트 시트</router-link>
-- <router-link to="/wireshark">Wireshark 치트 시트</router-link>
-- <router-link to="/hydra">Hydra 치트 시트</router-link>
-- <router-link to="/devops">DevOps 치트 시트</router-link>
-- <router-link to="/docker">Docker 치트 시트</router-link>
+- [Linux 치트 시트](./linux.md)
+- [Shell 치트 시트](./shell.md)
+- [사이버 보안 치트 시트](./cybersecurity.md)
+- [Nmap 치트 시트](./nmap.md)
+- [Wireshark 치트 시트](./wireshark.md)
+- [Hydra 치트 시트](./hydra.md)
+- [DevOps 치트 시트](./devops.md)
+- [Docker 치트 시트](./docker.md)

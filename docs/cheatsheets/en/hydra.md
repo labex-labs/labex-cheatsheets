@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Hydra Cheat Sheet | LabEx'
 description: 'Learn Hydra password cracking with this comprehensive cheat sheet. Quick reference for brute-force attacks, password auditing, security testing, authentication protocols, and penetration testing tools.'
 pdfUrl: '/cheatsheets/pdf/hydra-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Hydra Cheat Sheet
-</base-title>
+# Hydra Cheat Sheet
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/learn/hydra">Learn Hydra with Hands-On Labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Learn Hydra password cracking and penetration testing through hands-on labs and real-world scenarios. LabEx provides comprehensive Hydra courses covering protocol attacks, web form exploitation, performance optimization, and ethical usage. Master brute-force techniques for authorized security testing and vulnerability assessments.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Learn Hydra with Hands-On Labs](https://labex.io/learn/hydra)
+>
+> Learn Hydra password cracking and penetration testing through hands-on labs and real-world scenarios. LabEx provides comprehensive Hydra courses covering protocol attacks, web form exploitation, performance optimization, and ethical usage. Master brute-force techniques for authorized security testing and vulnerability assessments.
 
 ## Basic Syntax & Installation
 
@@ -49,20 +41,16 @@ hydra -L users.txt -P passwords.txt target.com ssh
 hydra -l admin -p password123 192.168.1.100 ftp
 ```
 
-<BaseQuiz id="hydra-syntax-1" correct="B">
-  <template #question>
-    What is the difference between <code>-l</code> and <code>-L</code> in Hydra?
-  </template>
-  
-  <BaseQuizOption value="A"><code>-l</code> is for passwords, <code>-L</code> is for usernames</BaseQuizOption>
-  <BaseQuizOption value="B" correct><code>-l</code> specifies a single username, <code>-L</code> specifies a username list file</BaseQuizOption>
-  <BaseQuizOption value="C">There is no difference</BaseQuizOption>
-  <BaseQuizOption value="D"><code>-l</code> is lowercase, <code>-L</code> is uppercase</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>-l</code> option is used for a single username, while <code>-L</code> is used for a file containing a list of usernames. Similarly, <code>-p</code> is for a single password and <code>-P</code> is for a password list file.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz hydra-syntax-1
+What is the difference between `-l` and `-L` in Hydra?
+
+- [ ] `-l` is for passwords, `-L` is for usernames
+- [x] `-l` specifies a single username, `-L` specifies a username list file
+- [ ] There is no difference
+- [ ] `-l` is lowercase, `-L` is uppercase
+
+The `-l` option is used for a single username, while `-L` is used for a file containing a list of usernames. Similarly, `-p` is for a single password and `-P` is for a password list file.
+:::
 
 ### Core Options: `-l`, `-L`, `-p`, `-P`
 
@@ -93,20 +81,16 @@ hydra -l admin -P passwords.txt target.com ssh -b json
 hydra -l admin -P passwords.txt target.com ssh -V
 ```
 
-<BaseQuiz id="hydra-output-1" correct="A">
-  <template #question>
-    What does <code>hydra -V</code> do?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Enables verbose output showing detailed progress</BaseQuizOption>
-  <BaseQuizOption value="B">Validates the wordlist file</BaseQuizOption>
-  <BaseQuizOption value="C">Shows the version of Hydra</BaseQuizOption>
-  <BaseQuizOption value="D">Runs in verbose mode only</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>-V</code> flag enables verbose mode, which shows detailed output including each login attempt, making it easier to monitor progress and debug issues during password attacks.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz hydra-output-1
+What does `hydra -V` do?
+
+- [x] Enables verbose output showing detailed progress
+- [ ] Validates the wordlist file
+- [ ] Shows the version of Hydra
+- [ ] Runs in verbose mode only
+
+The `-V` flag enables verbose mode, which shows detailed output including each login attempt, making it easier to monitor progress and debug issues during password attacks.
+:::
 
 ## Protocol-Specific Attacks
 
@@ -125,20 +109,16 @@ hydra -l admin -P passwords.txt 192.168.1.100 -s 2222 ssh
 hydra -l root -P passwords.txt -t 6 ssh://192.168.1.100
 ```
 
-<BaseQuiz id="hydra-ssh-1" correct="C">
-  <template #question>
-    What does the <code>-s</code> flag do in Hydra?
-  </template>
-  
-  <BaseQuizOption value="A">Sets the service type</BaseQuizOption>
-  <BaseQuizOption value="B">Enables stealth mode</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Specifies a custom port number</BaseQuizOption>
-  <BaseQuizOption value="D">Sets the number of threads</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>-s</code> flag specifies a custom port number when the service is running on a non-standard port. For example, <code>-s 2222</code> targets SSH on port 2222 instead of the default port 22.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz hydra-ssh-1
+What does the `-s` flag do in Hydra?
+
+- [ ] Sets the service type
+- [ ] Enables stealth mode
+- [x] Specifies a custom port number
+- [ ] Sets the number of threads
+
+The `-s` flag specifies a custom port number when the service is running on a non-standard port. For example, `-s 2222` targets SSH on port 2222 instead of the default port 22.
+:::
 
 ### FTP: `hydra target ftp`
 
@@ -527,11 +507,11 @@ nice -n 19 hydra -l admin -P passwords.txt target.com ssh
 
 ## Relevant Links
 
-- <router-link to="/kali">Kali Linux Cheat Sheet</router-link>
-- <router-link to="/cybersecurity">Cybersecurity Cheat Sheet</router-link>
-- <router-link to="/nmap">Nmap Cheat Sheet</router-link>
-- <router-link to="/wireshark">Wireshark Cheat Sheet</router-link>
-- <router-link to="/comptia">CompTIA Cheat Sheet</router-link>
-- <router-link to="/linux">Linux Cheat Sheet</router-link>
-- <router-link to="/shell">Shell Cheat Sheet</router-link>
-- <router-link to="/devops">DevOps Cheat Sheet</router-link>
+- [Kali Linux Cheat Sheet](./kali.md)
+- [Cybersecurity Cheat Sheet](./cybersecurity.md)
+- [Nmap Cheat Sheet](./nmap.md)
+- [Wireshark Cheat Sheet](./wireshark.md)
+- [CompTIA Cheat Sheet](./comptia.md)
+- [Linux Cheat Sheet](./linux.md)
+- [Shell Cheat Sheet](./shell.md)
+- [DevOps Cheat Sheet](./devops.md)

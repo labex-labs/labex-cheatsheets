@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'CompTIA 速查表 | LabEx'
 description: '使用此综合速查表学习 CompTIA IT 认证。为认证考试准备提供 CompTIA A+、Network+、Security+、Linux+ 和 IT 基础知识的快速参考。'
 pdfUrl: '/cheatsheets/pdf/comptia-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-CompTIA 速查表
-</base-title>
+# CompTIA 速查表
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/zh/learn/comptia">通过实战实验学习 CompTIA</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-通过实战实验和真实场景学习 CompTIA 认证。LabEx 提供全面的 CompTIA 课程，涵盖 A+、Network+、Security+ 和专业认证。掌握 IT 基础知识、网络、安全，并通过行业认可的证书提升您的 IT 职业生涯。
-</base-disclaimer-content>
-</base-disclaimer>
+> [通过实战实验学习 CompTIA](https://labex.io/zh/learn/comptia)
+>
+> 通过实战实验和真实场景学习 CompTIA 认证。LabEx 提供全面的 CompTIA 课程，涵盖 A+、Network+、Security+ 和专业认证。掌握 IT 基础知识、网络、安全，并通过行业认可的证书提升您的 IT 职业生涯。
 
 ## CompTIA 认证概述
 
@@ -25,7 +17,7 @@ CompTIA 速查表
 
 助力 IT 职业成功的入门级认证。
 
-```text
+```notes
 # CompTIA A+ (220-1101, 220-1102)
 - 硬件和移动设备
 - 操作系统和软件
@@ -47,26 +39,22 @@ CompTIA 速查表
 - 治理、风险和合规性
 ```
 
-<BaseQuiz id="comptia-core-1" correct="B">
-  <template #question>
-    哪个 CompTIA 认证侧重于网络基础知识和故障排除？
-  </template>
-  
-  <BaseQuizOption value="A">CompTIA A+</BaseQuizOption>
-  <BaseQuizOption value="B" correct>CompTIA Network+</BaseQuizOption>
-  <BaseQuizOption value="C">CompTIA Security+</BaseQuizOption>
-  <BaseQuizOption value="D">CompTIA Linux+</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    CompTIA Network+ (N10-008) 侧重于网络基础知识、实施、操作、安全和故障排除。它专为网络管理员和技术人员设计。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-core-1
+哪个 CompTIA 认证侧重于网络基础知识和故障排除？
+
+- [ ] CompTIA A+
+- [x] CompTIA Network+
+- [ ] CompTIA Security+
+- [ ] CompTIA Linux+
+
+CompTIA Network+ (N10-008) 侧重于网络基础知识、实施、操作、安全和故障排除。它专为网络管理员和技术人员设计。
+:::
 
 ### 专业认证
 
 高级和专业化的 IT 证书。
 
-```text
+```notes
 # CompTIA PenTest+ (PT0-002)
 - 渗透测试的规划和范围界定
 - 信息收集和漏洞识别
@@ -112,7 +100,7 @@ CompTIA 速查表
 
 基本的计算机硬件知识和故障排除。
 
-```text
+```notes
 # CPU 类型和特性
 - Intel 与 AMD 处理器
 - 接口类型 (LGA, PGA, BGA)
@@ -136,7 +124,7 @@ CompTIA 速查表
 
 智能手机、平板电脑和移动设备管理。
 
-```text
+```notes
 # 移动设备类型
 - iOS 与 Android 架构
 - 笔记本电脑与平板电脑外形规格
@@ -160,7 +148,7 @@ CompTIA 速查表
 
 Windows、macOS、Linux 和移动操作系统的管理。
 
-```text
+```notes
 # Windows 管理
 - Windows 10/11 版本
 - 用户账户控制 (UAC)
@@ -186,7 +174,7 @@ Windows、macOS、Linux 和移动操作系统的管理。
 
 网络层理解和协议知识。
 
-```text
+```notes
 # OSI 7 层模型
 第 7 层：应用层 (HTTP, HTTPS, FTP)
 第 6 层：表示层 (SSL, TLS)
@@ -203,26 +191,22 @@ Windows、macOS、Linux 和移动操作系统的管理。
 - ARP 和 ICMP 协议
 ```
 
-<BaseQuiz id="comptia-osi-1" correct="C">
-  <template #question>
-    TCP 在 OSI 模型的哪一层运行？
-  </template>
-  
-  <BaseQuizOption value="A">第 3 层（网络层）</BaseQuizOption>
-  <BaseQuizOption value="B">第 5 层（会话层）</BaseQuizOption>
-  <BaseQuizOption value="C" correct>第 4 层（传输层）</BaseQuizOption>
-  <BaseQuizOption value="D">第 7 层（应用层）</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    TCP（传输控制协议）在 OSI 模型的第 4 层（传输层）运行。该层负责可靠的数据传输、错误检查和流量控制。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-osi-1
+TCP 在 OSI 模型的哪一层运行？
+
+- [ ] 第 3 层（网络层）
+- [ ] 第 5 层（会话层）
+- [x] 第 4 层（传输层）
+- [ ] 第 7 层（应用层）
+
+TCP（传输控制协议）在 OSI 模型的第 4 层（传输层）运行。该层负责可靠的数据传输、错误检查和流量控制。
+:::
 
 ### 网络设备
 
 路由器、交换机和网络设备。
 
-```text
+```notes
 # 第 2 层设备
 - 交换机和 VLAN
 - 生成树协议 (STP)
@@ -239,7 +223,7 @@ Windows、macOS、Linux 和移动操作系统的管理。
 
 Wi-Fi 标准、安全和故障排除。
 
-```text
+```notes
 # Wi-Fi 标准
 802.11a: 5GHz, 54Mbps
 802.11b: 2.4GHz, 11Mbps
@@ -280,7 +264,7 @@ ipconfig/ifconfig       # IP 配置
 
 CIA 三元组和基本安全原则。
 
-```text
+```notes
 # CIA 三元组
 保密性 (Confidentiality): 数据隐私和加密
 完整性 (Integrity): 数据准确性和真实性
@@ -294,26 +278,22 @@ CIA 三元组和基本安全原则。
 你在哪里 (Somewhere you are): 基于位置
 ```
 
-<BaseQuiz id="comptia-cia-1" correct="A">
-  <template #question>
-    CIA 三元组在网络安全中代表什么？
-  </template>
-  
-  <BaseQuizOption value="A" correct>保密性、完整性和可用性——三个核心安全原则</BaseQuizOption>
-  <BaseQuizOption value="B">一个政府机构</BaseQuizOption>
-  <BaseQuizOption value="C">三种攻击类型</BaseQuizOption>
-  <BaseQuizOption value="D">三种认证方法</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    CIA 三元组代表信息安全的三大基本原则：保密性（防止未经授权的访问）、完整性（确保数据准确性和真实性）和可用性（确保系统和数据在需要时可访问）。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-cia-1
+CIA 三元组在网络安全中代表什么？
+
+- [x] 保密性、完整性和可用性——三个核心安全原则
+- [ ] 一个政府机构
+- [ ] 三种攻击类型
+- [ ] 三种认证方法
+
+CIA 三元组代表信息安全的三大基本原则：保密性（防止未经授权的访问）、完整性（确保数据准确性和真实性）和可用性（确保系统和数据在需要时可访问）。
+:::
 
 ### 威胁态势
 
 常见攻击和威胁行为者。
 
-```text
+```notes
 # 攻击类型
 - 网络钓鱼和社会工程学
 - 恶意软件（病毒、木马、勒索软件）
@@ -334,7 +314,7 @@ CIA 三元组和基本安全原则。
 
 加密方法和密钥管理。
 
-```text
+```notes
 # 加密类型
 对称加密：AES, 3DES (使用相同的密钥)
 非对称加密：RSA, ECC (使用密钥对)
@@ -348,26 +328,22 @@ CIA 三元组和基本安全原则。
 - 公钥基础设施 (PKI)
 ```
 
-<BaseQuiz id="comptia-crypto-1" correct="B">
-  <template #question>
-    对称加密和非对称加密的主要区别是什么？
-  </template>
-  
-  <BaseQuizOption value="A">对称加密更快，非对称加密更慢</BaseQuizOption>
-  <BaseQuizOption value="B" correct>对称加密使用一个密钥进行加密/解密，非对称加密使用一对密钥</BaseQuizOption>
-  <BaseQuizOption value="C">对称加密用于电子邮件，非对称加密用于文件</BaseQuizOption>
-  <BaseQuizOption value="D">没有区别</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    对称加密使用相同的密钥进行加密和解密，速度更快，但需要安全的密钥分发。非对称加密使用公钥/私钥对，解决了密钥分发问题，但计算成本更高。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-crypto-1
+对称加密和非对称加密的主要区别是什么？
+
+- [ ] 对称加密更快，非对称加密更慢
+- [x] 对称加密使用一个密钥进行加密/解密，非对称加密使用一对密钥
+- [ ] 对称加密用于电子邮件，非对称加密用于文件
+- [ ] 没有区别
+
+对称加密使用相同的密钥进行加密和解密，速度更快，但需要安全的密钥分发。非对称加密使用公钥/私钥对，解决了密钥分发问题，但计算成本更高。
+:::
 
 ### 访问控制
 
 身份管理和授权模型。
 
-```text
+```notes
 # 访问控制模型
 DAC: 自主访问控制
 MAC: 强制访问控制
@@ -387,7 +363,7 @@ ABAC: 基于属性的访问控制
 
 制定结构化的认证准备方法。
 
-```text
+```notes
 # 学习时间表
 第 1-2 周：复习考试目标
 第 3-6 周：核心材料学习
@@ -407,7 +383,7 @@ ABAC: 基于属性的访问控制
 
 强化理论知识的实践经验。
 
-```text
+```notes
 # 实验环境
 - VMware 或 VirtualBox 虚拟机
 - 家庭实验室设置
@@ -425,7 +401,7 @@ ABAC: 基于属性的访问控制
 
 CompTIA 考试的应试技巧。
 
-```text
+```notes
 # 问题类型
 多项选择题：阅读所有选项
 基于性能的题目：练习模拟
@@ -443,7 +419,7 @@ CompTIA 考试的应试技巧。
 
 跨 CompTIA 考试的高频主题。
 
-```text
+```notes
 # 经常测试的领域
 - 故障排除方法论
 - 安全最佳实践
@@ -459,7 +435,7 @@ CompTIA 考试的应试技巧。
 
 常见网络术语和缩写。
 
-```text
+```notes
 # 协议和标准
 HTTP/HTTPS: Web 协议
 FTP/SFTP: 文件传输
@@ -483,7 +459,7 @@ QoS: 服务质量
 
 计算机硬件和软件术语。
 
-```text
+```notes
 # 存储和内存
 HDD: 硬盘驱动器
 SSD: 固态硬盘
@@ -505,7 +481,7 @@ RJ45: 以太网连接器
 
 信息安全术语和概念。
 
-```text
+```notes
 # 安全框架
 CIA: 保密性、完整性、可用性
 AAA: 认证、授权、记账
@@ -527,7 +503,7 @@ ISO 27001: 安全管理标准
 
 现代 IT 基础设施术语。
 
-```text
+```notes
 # 云服务
 IaaS: 基础设施即服务
 PaaS: 平台即服务
@@ -541,43 +517,27 @@ CDN: 内容分发网络
 
 ### 入门级
 
-涵盖硬件、软件和基本故障排除技能的 IT 支持角色的基础认证。
+**CompTIA A+**
 
-```text
-1. 入门级
-CompTIA A+
-IT 支持角色的基础认证，涵盖硬件、软件和基本故障排除技能。
-```
+涵盖硬件、软件和基本故障排除技能的 IT 支持角色的基础认证。
 
 ### 基础设施
 
-为基础设施角色建立网络和服务器管理专业知识。
+**Network+ & Server+**
 
-```text
-2. 基础设施
-Network+ & Server+
 为基础设施角色建立网络和服务器管理专业知识。
-```
 
 ### 安全重点
 
-培养网络安全知识，以胜任安全分析师和管理员职位。
+**Security+ & CySA+**
 
-```text
-3. 安全重点
-Security+ & CySA+
 培养网络安全知识，以胜任安全分析师和管理员职位。
-```
 
 ### 专业化
 
-在渗透测试和云计算等领域的高级专业化。
+**PenTest+ & Cloud+**
 
-```text
-4. 专业化
-PenTest+ & Cloud+
 在渗透测试和云计算等领域的高级专业化。
-```
 
 ## 常见端口号
 
@@ -585,7 +545,7 @@ PenTest+ & Cloud+
 
 常见网络服务的标准端口。
 
-```text
+```notes
 端口 20/21: FTP (文件传输协议)
 端口 22: SSH (安全外壳)
 端口 23: Telnet
@@ -606,7 +566,7 @@ PenTest+ & Cloud+
 
 常见应用和数据库端口。
 
-```text
+```notes
 # 数据库和应用
 端口 1433: Microsoft SQL Server
 端口 1521: Oracle 数据库
@@ -631,20 +591,20 @@ PenTest+ & Cloud+
 
 解决技术问题的标准方法论。
 
-```text
+```notes
 # 6 步流程
-1. 确定问题
+# 1. 确定问题
    - 收集信息
    - 询问用户有关症状的情况
    - 识别系统变更
    - 尽可能复现问题
 
-2. 建立可能原因的理论
+# 2. 建立可能原因的理论
    - 质疑显而易见的问题
    - 考虑多种方法
    - 从简单的解决方案开始
 
-3. 测试理论以确定原因
+# 3. 测试理论以确定原因
    - 如果理论得到证实，则继续
    - 如果没有，则建立新理论
    - 如果需要，则升级
@@ -654,19 +614,19 @@ PenTest+ & Cloud+
 
 故障排除过程的最后步骤。
 
-```text
+```notes
 # 剩余步骤
-4. 制定行动计划
+# 4. 制定行动计划
    - 确定解决步骤
    - 确定潜在影响
    - 实施解决方案或升级
 
-5. 实施解决方案或升级
+# 5. 实施解决方案或升级
    - 应用适当的修复
    - 彻底测试解决方案
    - 验证全部功能
 
-6. 记录发现、操作和结果
+# 6. 记录发现、操作和结果
    - 更新工单系统
    - 分享经验教训
    - 预防未来发生
@@ -678,7 +638,7 @@ PenTest+ & Cloud+
 
 常见的模拟场景和解决方案。
 
-```text
+```notes
 # 硬件故障排除
 - 在 PC 构建中识别故障组件
 - 配置 BIOS/UEFI 设置
@@ -698,7 +658,7 @@ PenTest+ & Cloud+
 
 网络配置和故障排除场景。
 
-```text
+```notes
 # 网络配置
 - VLAN 设置和端口分配
 - 路由器 ACL 配置
@@ -718,7 +678,7 @@ PenTest+ & Cloud+
 
 安全实施和事件响应。
 
-```text
+```notes
 # 安全配置
 - 防火墙规则创建
 - 用户访问控制设置
@@ -738,7 +698,7 @@ PenTest+ & Cloud+
 
 基于性能问题的最佳实践。
 
-```text
+```notes
 # 成功策略
 - 仔细并完整地阅读说明
 - 在进行更改之前截屏
@@ -755,7 +715,7 @@ PenTest+ & Cloud+
 
 安排 CompTIA 考试的步骤和准备工作。
 
-```text
+```notes
 # 注册步骤
 1. 创建 Pearson VUE 账户
 2. 选择认证考试
@@ -777,7 +737,7 @@ CompTIA CySA+: $392
 
 考试当天需要携带的物品和注意事项。
 
-```text
+```notes
 # 必需物品
 - 有效的政府颁发的带照片身份证件
 - 确认邮件/号码
@@ -798,7 +758,7 @@ CompTIA CySA+: $392
 
 继续教育和认证续期。
 
-```text
+```notes
 # 认证有效期
 大多数 CompTIA 认证：3 年
 CompTIA A+：永久有效（不作废）
@@ -820,7 +780,7 @@ Cloud+: 3 年内 30 CEU
 
 CompTIA 认证的价值和认可度。
 
-```text
+```notes
 # 行业认可
 - DOD 8570 批准 (Security+)
 - 政府承包商要求
@@ -833,11 +793,11 @@ CompTIA 认证的价值和认可度。
 
 ## 相关链接
 
-- <router-link to="/linux">Linux 速查表</router-link>
-- <router-link to="/cybersecurity">网络安全速查表</router-link>
-- <router-link to="/network">网络速查表</router-link>
-- <router-link to="/rhel">Red Hat 企业 Linux 速查表</router-link>
-- <router-link to="/devops">DevOps 速查表</router-link>
-- <router-link to="/docker">Docker 速查表</router-link>
-- <router-link to="/kubernetes">Kubernetes 速查表</router-link>
-- <router-link to="/ansible">Ansible 速查表</router-link>
+- [Linux 速查表](./linux.md)
+- [网络安全速查表](./cybersecurity.md)
+- [网络速查表](./linux.md#网络操作)
+- [Red Hat 企业 Linux 速查表](./rhel.md)
+- [DevOps 速查表](./devops.md)
+- [Docker 速查表](./docker.md)
+- [Kubernetes 速查表](./kubernetes.md)
+- [Ansible 速查表](./ansible.md)

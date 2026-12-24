@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Kali 命令速查表 | LabEx'
 description: 'Kali 命令速查表，面向渗透测试。快速参考 apt、网络、Nmap、Metasploit、SQLmap、Hydra、John、Web 测试、无线工具和取证命令。'
 pdfUrl: '/cheatsheets/pdf/kali-linux-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Kali 命令速查表
-</base-title>
+# Kali 命令速查表
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/zh/learn/kali">通过动手实验练习 Kali 命令</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-将此 Kali 命令速查表作为渗透测试流程的快速参考。内容涵盖系统设置、网络扫描、枚举、漏洞评估、Metasploit、SQLmap、密码攻击、Web 测试、无线工具、取证、报告和负责任的安全审计。
-</base-disclaimer-content>
-</base-disclaimer>
+> [通过动手实验练习 Kali 命令](https://labex.io/zh/learn/kali)
+>
+> 将此 Kali 命令速查表作为渗透测试流程的快速参考。内容涵盖系统设置、网络扫描、枚举、漏洞评估、Metasploit、SQLmap、密码攻击、Web 测试、无线工具、取证、报告和负责任的安全审计。
 
 ## 系统设置与配置
 
@@ -94,20 +86,16 @@ export WORDLIST=/usr/share/wordlists/rockyou.txt
 env | grep TARGET
 ```
 
-<BaseQuiz id="kali-env-1" correct="C">
-  <template #question>
-    使用 <code>export</code> 设置的环境变量会发生什么？
-  </template>
-  
-  <BaseQuizOption value="A">它们在系统重启后仍然存在</BaseQuizOption>
-  <BaseQuizOption value="B">它们只在当前文件中可用</BaseQuizOption>
-  <BaseQuizOption value="C" correct>它们对当前 shell 和子进程可用</BaseQuizOption>
-  <BaseQuizOption value="D">它们是全局系统变量</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    使用 <code>export</code> 设置的环境变量对当前 shell 会话及其启动的所有子进程都可用。除非添加到 <code>.bashrc</code> 等 shell 配置文件中，否则在 shell 会话结束时会丢失。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-env-1
+使用 `export` 设置的环境变量会发生什么？
+
+- [ ] 它们在系统重启后仍然存在
+- [ ] 它们只在当前文件中可用
+- [x] 它们对当前 shell 和子进程可用
+- [ ] 它们是全局系统变量
+
+使用 `export` 设置的环境变量对当前 shell 会话及其启动的所有子进程都可用。除非添加到 `.bashrc` 等 shell 配置文件中，否则在 shell 会话结束时会丢失。
+:::
 
 ### 工具安装：`apt install`
 
@@ -154,20 +142,16 @@ nmap -sU 192.168.1.1
 nmap -sS 192.168.1.1
 ```
 
-<BaseQuiz id="kali-nmap-1" correct="B">
-  <template #question>
-    <code>nmap -sS</code> 执行什么操作？
-  </template>
-  
-  <BaseQuizOption value="A">执行 UDP 扫描</BaseQuizOption>
-  <BaseQuizOption value="B" correct>执行隐蔽的 SYN 扫描（半开扫描）</BaseQuizOption>
-  <BaseQuizOption value="C">扫描所有端口</BaseQuizOption>
-  <BaseQuizOption value="D">执行操作系统检测</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-sS</code> 标志执行 SYN 扫描（也称为半开扫描），因为它从不完成 TCP 三次握手。它发送 SYN 数据包并分析响应，使其比完整的 TCP 连接扫描更隐蔽。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-nmap-1
+`nmap -sS` 执行什么操作？
+
+- [ ] 执行 UDP 扫描
+- [x] 执行隐蔽的 SYN 扫描（半开扫描）
+- [ ] 扫描所有端口
+- [ ] 执行操作系统检测
+
+`-sS` 标志执行 SYN 扫描（也称为半开扫描），因为它从不完成 TCP 三次握手。它发送 SYN 数据包并分析响应，使其比完整的 TCP 连接扫描更隐蔽。
+:::
 
 ### 服务枚举：`nmap -sV`
 
@@ -180,20 +164,18 @@ nmap -sV 192.168.1.1
 nmap -O 192.168.1.1
 ```
 
-<BaseQuiz id="kali-enumeration-1" correct="A">
-  <template #question>
-    <code>nmap -sV</code> 执行什么操作？
-  </template>
-  
-  <BaseQuizOption value="A" correct>检测开放端口上运行的服务版本</BaseQuizOption>
-  <BaseQuizOption value="B">仅扫描版本控制端口</BaseQuizOption>
-  <BaseQuizOption value="C">仅显示有漏洞的服务</BaseQuizOption>
-  <BaseQuizOption value="D">仅执行操作系统检测</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-sV</code> 标志启用版本检测，它会探测开放端口以确定运行的服务和版本。这对于识别与特定软件版本相关的潜在漏洞非常有用。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-enumeration-1
+`nmap -sV` 执行什么操作？
+
+- [x] 检测开放端口上运行的服务版本
+- [ ] 仅扫描版本控制端口
+- [ ] 仅显示有漏洞的服务
+- [ ] 仅执行操作系统检测
+
+`-sV` 标志启用版本检测，它会探测开放端口以确定运行的服务和版本。这对于识别与特定软件版本相关的潜在漏洞非常有用。
+:::
+
+```bash
 # 脚本扫描
 nmap -sC 192.168.1.1
 # 全面扫描
@@ -797,11 +779,11 @@ tmux attach -t pentest
 
 ## 相关链接
 
-- <router-link to="/linux">Linux 速查表</router-link>
-- <router-link to="/shell">Shell 速查表</router-link>
-- <router-link to="/cybersecurity">网络安全速查表</router-link>
-- <router-link to="/nmap">Nmap 速查表</router-link>
-- <router-link to="/wireshark">Wireshark 速查表</router-link>
-- <router-link to="/hydra">Hydra 速查表</router-link>
-- <router-link to="/devops">DevOps 速查表</router-link>
-- <router-link to="/docker">Docker 速查表</router-link>
+- [Linux 速查表](./linux.md)
+- [Shell 速查表](./shell.md)
+- [网络安全速查表](./cybersecurity.md)
+- [Nmap 速查表](./nmap.md)
+- [Wireshark 速查表](./wireshark.md)
+- [Hydra 速查表](./hydra.md)
+- [DevOps 速查表](./devops.md)
+- [Docker 速查表](./docker.md)

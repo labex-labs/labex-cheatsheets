@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Kali コマンドチートシート | LabEx'
 description: 'ペネトレーションテスト向けの Kali コマンドチートシート。apt、ネットワーク、Nmap、Metasploit、SQLmap、Hydra、John、Web テスト、無線ツール、フォレンジックコマンドのクイックリファレンス。'
 pdfUrl: '/cheatsheets/pdf/kali-linux-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Kali コマンドチートシート
-</base-title>
+# Kali コマンドチートシート
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ja/learn/kali">ハンズオンラボで Kali コマンドを練習</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-この Kali コマンドチートシートを、ペネトレーションテストワークフローのクイックリファレンスとして使用してください。システム設定、ネットワークスキャン、列挙、脆弱性評価、Metasploit、SQLmap、パスワード攻撃、Web テスト、無線ツール、フォレンジック、レポート、責任あるセキュリティ監査を扱います。
-</base-disclaimer-content>
-</base-disclaimer>
+> [ハンズオンラボで Kali コマンドを練習](https://labex.io/ja/learn/kali)
+>
+> この Kali コマンドチートシートを、ペネトレーションテストワークフローのクイックリファレンスとして使用してください。システム設定、ネットワークスキャン、列挙、脆弱性評価、Metasploit、SQLmap、パスワード攻撃、Web テスト、無線ツール、フォレンジック、レポート、責任あるセキュリティ監査を扱います。
 
 ## システム設定と構成
 
@@ -94,20 +86,16 @@ export WORDLIST=/usr/share/wordlists/rockyou.txt
 env | grep TARGET
 ```
 
-<BaseQuiz id="kali-env-1" correct="C">
-  <template #question>
-    <code>export</code> を使用して設定された環境変数はどうなりますか？
-  </template>
-  
-  <BaseQuizOption value="A">システム再起動後も永続化する</BaseQuizOption>
-  <BaseQuizOption value="B">現在のファイルでのみ利用可能</BaseQuizOption>
-  <BaseQuizOption value="C" correct>現在のシェルとその子プロセスで利用可能</BaseQuizOption>
-  <BaseQuizOption value="D">グローバルなシステム変数である</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>export</code> で設定された環境変数は、現在のシェルセッションとそのセッションから起動されたすべての子プロセスで利用可能になります。シェルセッションが終了すると失われますが、<code>.bashrc</code> などのシェル設定ファイルに追加すれば永続化できます。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-env-1
+`export` を使用して設定された環境変数はどうなりますか？
+
+- [ ] システム再起動後も永続化する
+- [ ] 現在のファイルでのみ利用可能
+- [x] 現在のシェルとその子プロセスで利用可能
+- [ ] グローバルなシステム変数である
+
+`export` で設定された環境変数は、現在のシェルセッションとそのセッションから起動されたすべての子プロセスで利用可能になります。シェルセッションが終了すると失われますが、`.bashrc` などのシェル設定ファイルに追加すれば永続化できます。
+:::
 
 ### ツールのインストール：`apt install`
 
@@ -154,20 +142,16 @@ nmap -sU 192.168.1.1
 nmap -sS 192.168.1.1
 ```
 
-<BaseQuiz id="kali-nmap-1" correct="B">
-  <template #question>
-    <code>nmap -sS</code> は何を行いますか？
-  </template>
-  
-  <BaseQuizOption value="A">UDP スキャンを実行する</BaseQuizOption>
-  <BaseQuizOption value="B" correct>ステルス SYN スキャン (半開スキャン) を実行する</BaseQuizOption>
-  <BaseQuizOption value="C">すべてのポートをスキャンする</BaseQuizOption>
-  <BaseQuizOption value="D">OS 検出を実行する</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-sS</code> フラグは、TCP ハンドシェイクを完了しないため、SYN スキャン（半開スキャンとも呼ばれる）を実行します。SYN パケットを送信し応答を分析することで、完全な TCP 接続スキャンよりもステルス性が高くなります。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-nmap-1
+`nmap -sS` は何を行いますか？
+
+- [ ] UDP スキャンを実行する
+- [x] ステルス SYN スキャン (半開スキャン) を実行する
+- [ ] すべてのポートをスキャンする
+- [ ] OS 検出を実行する
+
+`-sS` フラグは、TCP ハンドシェイクを完了しないため、SYN スキャン（半開スキャンとも呼ばれる）を実行します。SYN パケットを送信し応答を分析することで、完全な TCP 接続スキャンよりもステルス性が高くなります。
+:::
 
 ### サービス列挙：`nmap -sV`
 
@@ -180,20 +164,18 @@ nmap -sV 192.168.1.1
 nmap -O 192.168.1.1
 ```
 
-<BaseQuiz id="kali-enumeration-1" correct="A">
-  <template #question>
-    <code>nmap -sV</code> は何を行いますか？
-  </template>
-  
-  <BaseQuizOption value="A" correct>開いているポートで実行されているサービスバージョンを検出する</BaseQuizOption>
-  <BaseQuizOption value="B">バージョン管理ポートのみをスキャンする</BaseQuizOption>
-  <BaseQuizOption value="C">脆弱なサービスのみを表示する</BaseQuizOption>
-  <BaseQuizOption value="D">OS 検出のみを実行する</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-sV</code> フラグはバージョン検出を有効にし、開いているポートをプローブして実行されているサービスとバージョンを特定します。これは特定のソフトウェアバージョンに関連する潜在的な脆弱性を特定するのに役立ちます。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-enumeration-1
+`nmap -sV` は何を行いますか？
+
+- [x] 開いているポートで実行されているサービスバージョンを検出する
+- [ ] バージョン管理ポートのみをスキャンする
+- [ ] 脆弱なサービスのみを表示する
+- [ ] OS 検出のみを実行する
+
+`-sV` フラグはバージョン検出を有効にし、開いているポートをプローブして実行されているサービスとバージョンを特定します。これは特定のソフトウェアバージョンに関連する潜在的な脆弱性を特定するのに役立ちます。
+:::
+
+```bash
 # スクリプトスキャン
 nmap -sC 192.168.1.1
 # 総合スキャン
@@ -797,11 +779,11 @@ tmux attach -t pentest
 
 ## 関連リンク
 
-- <router-link to="/linux">Linux チートシート</router-link>
-- <router-link to="/shell">Shell チートシート</router-link>
-- <router-link to="/cybersecurity">サイバーセキュリティ チートシート</router-link>
-- <router-link to="/nmap">Nmap チートシート</router-link>
-- <router-link to="/wireshark">Wireshark チートシート</router-link>
-- <router-link to="/hydra">Hydra チートシート</router-link>
-- <router-link to="/devops">DevOps チートシート</router-link>
-- <router-link to="/docker">Docker チートシート</router-link>
+- [Linux チートシート](./linux.md)
+- [Shell チートシート](./shell.md)
+- [サイバーセキュリティ チートシート](./cybersecurity.md)
+- [Nmap チートシート](./nmap.md)
+- [Wireshark チートシート](./wireshark.md)
+- [Hydra チートシート](./hydra.md)
+- [DevOps チートシート](./devops.md)
+- [Docker チートシート](./docker.md)

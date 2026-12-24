@@ -1,29 +1,25 @@
 ---
+reference: syntax
 title: 'Matplotlib 치트 시트 | LabEx'
 description: '이 포괄적인 치트 시트로 Matplotlib 데이터 시각화를 학습하세요. 플로팅, 차트, 그래프, 서브플롯, 사용자 정의 및 Python 데이터 시각화를 위한 빠른 참조 자료입니다.'
 pdfUrl: '/cheatsheets/pdf/matplotlib-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Matplotlib 치트 시트
-</base-title>
+# Matplotlib 치트 시트
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ko/learn/matplotlib">핸즈온 실습으로 Matplotlib 배우기</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-핸즈온 실습과 실제 시나리오를 통해 Matplotlib 데이터 시각화를 학습하세요. LabEx 는 필수 플로팅 함수, 사용자 정의 기술, 서브플롯 레이아웃 및 고급 시각화 유형을 다루는 포괄적인 Matplotlib 과정을 제공합니다. Python 데이터 과학 워크플로우를 위한 효과적인 데이터 시각화 작성을 마스터하세요.
-</base-disclaimer-content>
-</base-disclaimer>
+> [핸즈온 실습으로 Matplotlib 배우기](https://labex.io/ko/learn/matplotlib)
+>
+> 핸즈온 실습과 실제 시나리오를 통해 Matplotlib 데이터 시각화를 학습하세요. LabEx 는 필수 플로팅 함수, 사용자 정의 기술, 서브플롯 레이아웃 및 고급 시각화 유형을 다루는 포괄적인 Matplotlib 과정을 제공합니다. Python 데이터 과학 워크플로우를 위한 효과적인 데이터 시각화 작성을 마스터하세요.
 
 ## 기본 플로팅 및 차트 유형
 
 ### 선 그래프: `plt.plot()`
 
-연속 데이터 시각화를 위한 선 차트 생성.
+<!-- quick: plt.plot(x, y) -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 연속 데이터 시각화를 위한 선 차트 생성. | `plt.plot(x, y)` |
 
 ```python
 import matplotlib.pyplot as plt
@@ -44,24 +40,24 @@ plt.legend()
 plt.plot(x, y, 'r--', linewidth=2, marker='o')
 ```
 
-<BaseQuiz id="matplotlib-plot-1" correct="C">
-  <template #question>
-    Matplotlib 에서 <code>plt.show()</code> 는 무엇을 하나요?
-  </template>
-  
-  <BaseQuizOption value="A">플롯을 파일에 저장합니다</BaseQuizOption>
-  <BaseQuizOption value="B">플롯 창을 닫습니다</BaseQuizOption>
-  <BaseQuizOption value="C" correct>플롯을 창에 표시합니다</BaseQuizOption>
-  <BaseQuizOption value="D">플롯을 지웁니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>plt.show()</code> 는 시각화 창에 플롯을 표시합니다. 시각화를 보려면 이 함수를 호출해야 합니다. 이 함수 없이는 플롯이 표시되지 않습니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz matplotlib-plot-1
+Matplotlib 에서 `plt.show()` 는 무엇을 하나요?
+
+- [ ] 플롯을 파일에 저장합니다
+- [ ] 플롯 창을 닫습니다
+- [x] 플롯을 창에 표시합니다
+- [ ] 플롯을 지웁니다
+
+`plt.show()` 는 시각화 창에 플롯을 표시합니다. 시각화를 보려면 이 함수를 호출해야 합니다. 이 함수 없이는 플롯이 표시되지 않습니다.
+:::
 
 ### 산점도: `plt.scatter()`
 
-두 변수 간의 관계 표시.
+<!-- quick: plt.scatter(x, y) -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 두 변수 간의 관계 표시. | `plt.scatter(x, y)` |
 
 ```python
 # 기본 산점도
@@ -74,24 +70,24 @@ plt.scatter(x, y, c=colors, s=sizes, alpha=0.6)
 plt.colorbar()  # 색상 막대 추가
 ```
 
-<BaseQuiz id="matplotlib-scatter-1" correct="D">
-  <template #question>
-    Matplotlib 플롯에서 <code>alpha</code> 매개변수는 무엇을 제어하나요?
-  </template>
-  
-  <BaseQuizOption value="A">플롯의 색상</BaseQuizOption>
-  <BaseQuizOption value="B">플롯의 크기</BaseQuizOption>
-  <BaseQuizOption value="C">플롯의 위치</BaseQuizOption>
-  <BaseQuizOption value="D" correct>플롯 요소의 투명도/불투명도</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>alpha</code> 매개변수는 투명도를 제어하며, 값은 0(완전히 투명) 에서 1(완전히 불투명) 사이입니다. 겹치는 시각화를 만들 때 요소를 통과하여 볼 수 있도록 하는 데 유용합니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz matplotlib-scatter-1
+Matplotlib 플롯에서 `alpha` 매개변수는 무엇을 제어하나요?
+
+- [ ] 플롯의 색상
+- [ ] 플롯의 크기
+- [ ] 플롯의 위치
+- [x] 플롯 요소의 투명도/불투명도
+
+`alpha` 매개변수는 투명도를 제어하며, 값은 0(완전히 투명) 에서 1(완전히 불투명) 사이입니다. 겹치는 시각화를 만들 때 요소를 통과하여 볼 수 있도록 하는 데 유용합니다.
+:::
 
 ### 막대 차트: `plt.bar()` / `plt.barh()`
 
-수직 또는 수평 막대 차트 생성.
+<!-- quick: plt.bar(labels, values) -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 수직 또는 수평 막대 차트 생성. | `plt.bar(labels, values)` |
 
 ```python
 # 수직 막대
@@ -110,7 +106,12 @@ plt.bar(x + 0.2, [15, 25, 35, 20], 0.4, label='Group 2')
 
 ### 히스토그램: `plt.hist()`
 
-연속 데이터 분포 표시.
+<!-- quick: plt.hist(values, bins=20) -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 사용자 정의 히스토그램 | `plt.hist(data, bins=50, alpha=0.7, color='skyblue', edgecolor='black')` |
+| 여러 히스토그램 | `plt.hist([data1, data2], bins=30, alpha=0.7, label=['Data 1', 'Data 2'])` |
 
 ```python
 # 기본 히스토그램
@@ -126,7 +127,9 @@ plt.hist([data1, data2], bins=30, alpha=0.7, label=['Data 1', 'Data 2'])
 
 ### 파이 차트: `plt.pie()`
 
-비율 데이터를 원형 차트로 표시.
+| 작업 | 구문 |
+| --- | --- |
+| 비율 데이터를 원형 차트로 표시. | `plt.pie(values, labels=labels, autopct="%1.1f%%")` |
 
 ```python
 # 기본 파이 차트
@@ -142,7 +145,9 @@ plt.pie(sizes, labels=labels, autopct='%1.1f%%',
 
 ### 상자 그림 (Box Plot): `plt.boxplot()`
 
-데이터 분포 및 이상치 시각화.
+| 작업 | 구문 |
+| --- | --- |
+| 데이터 분포 및 이상치 시각화. | `plt.boxplot(data)` |
 
 ```python
 # 단일 상자 그림
@@ -158,7 +163,11 @@ plt.boxplot(data, labels=['Group 1', 'Group 2', 'Group 3', 'Group 4'],
 
 ### 레이블 및 제목: `plt.xlabel()` / `plt.title()`
 
-명확성과 맥락을 위해 플롯에 설명 텍스트 추가.
+<!-- quick: plt.title('Results') -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 명확성과 맥락을 위해 플롯에 설명 텍스트 추가. | `plt.title('Results')` |
 
 ```python
 # 기본 레이블 및 제목
@@ -177,7 +186,9 @@ plt.grid(True, alpha=0.3)
 
 ### 색상 및 스타일: `color` / `linestyle` / `marker`
 
-플롯 요소의 시각적 모양 사용자 정의.
+| 작업 | 구문 |
+| --- | --- |
+| 플롯 요소의 시각적 모양 사용자 정의. | `plt.plot(x, y, color="teal", linestyle="--")` |
 
 ```python
 # 색상 옵션
@@ -196,7 +207,10 @@ plt.plot(x, y, marker='o', markersize=8, markerfacecolor='red')
 
 ### 범례 및 주석: `plt.legend()` / `plt.annotate()`
 
-범례와 주석을 추가하여 플롯 요소를 설명.
+| 작업 | 구문 |
+| --- | --- |
+| 범례 위치 사용자 정의 | `plt.legend(loc='upper right', fontsize=10, frameon=False)` |
+| 주석 | `plt.annotate('중요 지점', xy=(2, 4), xytext=(3, 6), arrowprops=dict(arrowstyle='->', color='red'))` |
 
 ```python
 # 기본 범례
@@ -212,26 +226,25 @@ plt.annotate('중요 지점', xy=(2, 4), xytext=(3, 6),
             arrowprops=dict(arrowstyle='->', color='red'))
 ```
 
-<BaseQuiz id="matplotlib-legend-1" correct="B">
-  <template #question>
-    <code>plt.legend()</code> 가 레이블을 표시하려면 무엇이 필요한가요?
-  </template>
-  
-  <BaseQuizOption value="A">아무것도 필요하지 않으며 자동으로 작동합니다</BaseQuizOption>
-  <BaseQuizOption value="B" correct>각 플롯에 <code>label</code> 매개변수가 설정되어야 합니다</BaseQuizOption>
-  <BaseQuizOption value="C">범례는 플롯 생성 전에 생성되어야 합니다</BaseQuizOption>
-  <BaseQuizOption value="D">레이블은 범례에서 수동으로 설정되어야 합니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    범례를 표시하려면 각 플롯을 생성할 때 <code>label</code> 매개변수를 설정해야 합니다 (예: <code>plt.plot(x, y, label='데이터셋 1')</code>). 그런 다음 <code>plt.legend()</code> 를 호출하면 모든 레이블이 표시됩니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz matplotlib-legend-1
+`plt.legend()` 가 레이블을 표시하려면 무엇이 필요한가요?
+
+- [ ] 아무것도 필요하지 않으며 자동으로 작동합니다
+- [x] 각 플롯에 `label` 매개변수가 설정되어야 합니다
+- [ ] 범례는 플롯 생성 전에 생성되어야 합니다
+- [ ] 레이블은 범례에서 수동으로 설정되어야 합니다
+
+범례를 표시하려면 각 플롯을 생성할 때 `label` 매개변수를 설정해야 합니다 (예: `plt.plot(x, y, label='데이터셋 1')`). 그런 다음 `plt.legend()` 를 호출하면 모든 레이블이 표시됩니다.
+:::
 
 ## 축 및 레이아웃 제어
 
 ### 축 범위: `plt.xlim()` / `plt.ylim()`
 
-각 축에 표시되는 값의 범위를 제어합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 여백 포함 자동 범위 조정 | `plt.margins(x=0.1, y=0.1)` |
+| 축 반전 | `plt.gca().invert_yaxis()  # y 축 반전` |
 
 ```python
 # 축 범위 설정
@@ -247,7 +260,10 @@ plt.gca().invert_yaxis()  # y 축 반전
 
 ### 틱 및 레이블: `plt.xticks()` / `plt.yticks()`
 
-축 눈금 표시와 레이블을 사용자 정의합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 사용자 정의 눈금 레이블 | `plt.xticks([0, 1, 2, 3], ['1 월', '2 월', '3 월', '4 월'])` |
+| 눈금 레이블 회전 | `plt.xticks(rotation=45)` |
 
 ```python
 # 사용자 정의 눈금 위치
@@ -267,22 +283,19 @@ plt.yticks([])
 
 ### 종횡비: `plt.axis()`
 
-종횡비 및 축 모양 제어.
-
-```python
-# 동일한 종횡비
-plt.axis('equal')
-# 정사각형 플롯
-plt.axis('square')
-# 축 끄기
-plt.axis('off')
-# 사용자 정의 종횡비
-plt.gca().set_aspect('equal', adjustable='box')
-```
+| 작업 | 구문 |
+| --- | --- |
+| 동일한 종횡비 | `plt.axis('equal')` |
+| 정사각형 플롯 | `plt.axis('square')` |
+| 축 끄기 | `plt.axis('off')` |
+| 사용자 정의 종횡비 | `plt.gca().set_aspect('equal', adjustable='box')` |
 
 ### 그림 크기: `plt.figure()`
 
-전체 그림의 크기와 해상도 제어.
+| 작업 | 구문 |
+| --- | --- |
+| 그림 크기 설정 (너비, 높이 인치) | `plt.figure(figsize=(10, 6))` |
+| 더 나은 품질을 위한 높은 DPI | `plt.figure(figsize=(8, 6), dpi=300)` |
 
 ```python
 # 그림 크기 설정 (너비, 높이 인치)
@@ -300,22 +313,18 @@ plt.plot(x, y2)
 
 ### 꽉 찬 레이아웃: `plt.tight_layout()`
 
-서브플롯 간격을 자동으로 조정하여 모양 개선.
-
-```python
-# 겹치는 요소 방지
-plt.tight_layout()
-
-# 수동 간격 조정
-plt.subplots_adjust(left=0.1, right=0.9, top=0.9, bottom=0.1)
-
-# 서브플롯 주변 패딩
-plt.tight_layout(pad=3.0)
-```
+| 작업 | 구문 |
+| --- | --- |
+| 겹치는 요소 방지 | `plt.tight_layout()` |
+| 수동 간격 조정 | `plt.subplots_adjust(left=0.1, right=0.9, top=0.9, bottom=0.1)` |
+| 서브플롯 주변 패딩 | `plt.tight_layout(pad=3.0)` |
 
 ### 스타일 시트: `plt.style.use()`
 
-일관된 플롯 모양을 위해 사전 정의된 스타일 적용.
+| 작업 | 구문 |
+| --- | --- |
+| 사용 가능한 스타일 | `print(plt.style.available)` |
+| 기본값으로 재설정 | `plt.style.use('default')` |
 
 ```python
 # 사용 가능한 스타일
@@ -334,7 +343,11 @@ plt.style.use('default')
 
 ### 기본 서브플롯: `plt.subplot()` / `plt.subplots()`
 
-단일 그림에 여러 플롯 생성.
+<!-- quick: fig, ax = plt.subplots() -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 단일 그림에 여러 플롯 생성. | `fig, ax = plt.subplots()` |
 
 ```python
 # 2x2 서브플롯 격자 생성
@@ -355,7 +368,9 @@ plt.scatter(x, y)
 
 ### 공유 축: `sharex` / `sharey`
 
-일관된 크기 조정을 위해 서브플롯 간 축 연결.
+| 작업 | 구문 |
+| --- | --- |
+| 일관된 크기 조정을 위해 서브플롯 간 축 연결. | `fig, axes = plt.subplots(2, 1, sharex=True)` |
 
 ```python
 # 서브플롯 간 x 축 공유
@@ -369,7 +384,9 @@ fig, axes = plt.subplots(2, 2, sharex=True, sharey=True)
 
 ### GridSpec: 고급 레이아웃
 
-다양한 크기의 복잡한 서브플롯 배열 생성.
+| 작업 | 구문 |
+| --- | --- |
+| 다양한 크기의 복잡한 서브플롯 배열 생성. | `gs = gridspec.GridSpec(3, 3)` |
 
 ```python
 import matplotlib.gridspec as gridspec
@@ -388,7 +405,9 @@ ax5 = fig.add_subplot(gs[-1, 1])   # 가운데 아래
 
 ### 서브플롯 간격: `hspace` / `wspace`
 
-서브플롯 간의 간격 제어.
+| 작업 | 구문 |
+| --- | --- |
+| 서브플롯 간의 간격 제어. | `fig.subplots_adjust(wspace=0.3, hspace=0.3)` |
 
 ```python
 # 서브플롯 생성 시 간격 조정
@@ -403,7 +422,9 @@ plt.tight_layout()
 
 ### 히트맵: `plt.imshow()` / `plt.pcolormesh()`
 
-색상 코딩된 행렬로 2D 데이터 시각화.
+| 작업 | 구문 |
+| --- | --- |
+| 색상 코딩된 행렬로 2D 데이터 시각화. | `plt.imshow(data, cmap="viridis")` |
 
 ```python
 # 기본 히트맵
@@ -422,7 +443,9 @@ plt.colorbar()
 
 ### 등고선 플롯: `plt.contour()` / `plt.contourf()`
 
-등고선 및 채워진 등고선 영역 표시.
+| 작업 | 구문 |
+| --- | --- |
+| 등고선 및 채워진 등고선 영역 표시. | `plt.contourf(X, Y, Z, levels=10)` |
 
 ```python
 # 등고선
@@ -440,7 +463,11 @@ plt.colorbar()
 
 ### 3D 플롯: `mplot3d`
 
-3 차원 시각화 생성.
+| 작업 | 구문 |
+| --- | --- |
+| 3D 산점도 | `ax.scatter(x, y, z)` |
+| 3D 표면 플롯 | `ax.plot_surface(X, Y, Z, cmap='viridis')` |
+| 3D 선 그래프 | `ax.plot(x, y, z)` |
 
 ```python
 from mpl_toolkits.mplot3d import Axes3D
@@ -460,7 +487,9 @@ ax.plot(x, y, z)
 
 ### 오차 막대: `plt.errorbar()`
 
-불확실성 측정을 포함하여 데이터 표시.
+| 작업 | 구문 |
+| --- | --- |
+| 불확실성 측정을 포함하여 데이터 표시. | `plt.errorbar(x, y, yerr=errors, fmt="o")` |
 
 ```python
 # 기본 오차 막대
@@ -477,7 +506,9 @@ plt.errorbar(x, y, yerr=[yerr_lower, yerr_upper], fmt='s-')
 
 ### 채우기 사이: `plt.fill_between()`
 
-곡선 사이 또는 선 주변 영역 음영 처리.
+| 작업 | 구문 |
+| --- | --- |
+| 곡선 사이 또는 선 주변 영역 음영 처리. | `plt.fill_between(x, lower, upper, alpha=0.3)` |
 
 ```python
 # 두 곡선 사이 채우기
@@ -492,7 +523,9 @@ plt.fill_between(x, y-yerr, y+yerr, alpha=0.2, color='gray')
 
 ### 바이올린 플롯: 상자 그림의 대안
 
-사분위수와 함께 분포 모양 표시.
+| 작업 | 구문 |
+| --- | --- |
+| 사분위수와 함께 분포 모양 표시. | `plt.violinplot(data)` |
 
 ```python
 # pyplot 사용
@@ -508,7 +541,9 @@ for pc in parts['bodies']:
 
 ### 대화형 백엔드: `%matplotlib widget`
 
-Jupyter 노트북에서 대화형 플롯 활성화.
+| 작업 | 구문 |
+| --- | --- |
+| Jupyter 노트북에서 대화형 플롯 활성화. | `%matplotlib widget` |
 
 ```python
 # Jupyter 노트북에서
@@ -520,7 +555,9 @@ Jupyter 노트북에서 대화형 플롯 활성화.
 
 ### 이벤트 처리: 마우스 및 키보드
 
-플롯에 대한 사용자 상호 작용에 응답.
+| 작업 | 구문 |
+| --- | --- |
+| 플롯에 대한 사용자 상호 작용에 응답. | `fig.canvas.mpl_connect("button_press_event", on_click)` |
 
 ```python
 # 대화형 확대/축소, 이동 및 호버
@@ -536,7 +573,9 @@ plt.show()
 
 ### 애니메이션: `matplotlib.animation`
 
-시간 경과 또는 데이터 변경에 대한 애니메이션 플롯 생성.
+| 작업 | 구문 |
+| --- | --- |
+| 시간 경과 또는 데이터 변경에 대한 애니메이션 플롯 생성. | `ani = FuncAnimation(fig, update, frames=100)` |
 
 ```python
 from matplotlib.animation import FuncAnimation
@@ -563,7 +602,11 @@ plt.show()
 
 ### 그림 저장: `plt.savefig()`
 
-다양한 옵션으로 플롯을 이미지 파일로 내보내기.
+| 작업 | 구문 |
+| --- | --- |
+| 기본 저장 | `plt.savefig('my_plot.png')` |
+| 고품질 저장 | `plt.savefig('plot.png', dpi=300, bbox_inches='tight')` |
+| 투명한 배경 | `plt.savefig('plot.png', transparent=True)` |
 
 ```python
 # 기본 저장
@@ -583,7 +626,10 @@ plt.savefig('plot.png', transparent=True)
 
 ### 그림 품질: DPI 및 크기
 
-저장된 플롯의 해상도와 치수 제어.
+| 작업 | 구문 |
+| --- | --- |
+| 출판을 위한 고해상도 DPI | `plt.savefig('plot.png', dpi=600)` |
+| 공백 자르기 | `plt.savefig('plot.png', bbox_inches='tight', pad_inches=0.1)` |
 
 ```python
 # 출판을 위한 고해상도 DPI
@@ -599,7 +645,9 @@ plt.savefig('plot.png', bbox_inches='tight', pad_inches=0.1)
 
 ### 일괄 내보내기 및 메모리 관리
 
-여러 플롯 처리 및 메모리 효율성 관리.
+| 작업 | 구문 |
+| --- | --- |
+| 여러 플롯 처리 및 메모리 효율성 관리. | `plt.close(fig)` |
 
 ```python
 # 메모리 확보를 위해 그림 닫기
@@ -623,7 +671,9 @@ for i, data in enumerate(datasets):
 
 ### RC 매개변수: `plt.rcParams`
 
-모든 플롯에 대한 기본 스타일 및 동작 설정.
+| 작업 | 구문 |
+| --- | --- |
+| 모든 플롯에 대한 기본 스타일 및 동작 설정. | `plt.rcParams["font.size"] = 12` |
 
 ```python
 # 일반적인 rc 매개변수
@@ -640,7 +690,9 @@ plt.rcParams.update(original_params)  # 복원
 
 ### 색상 관리: 컬러맵 및 팔레트
 
-색상 및 컬러맵 효과적으로 사용.
+| 작업 | 구문 |
+| --- | --- |
+| 색상 및 컬러맵 효과적으로 사용. | `plt.get_cmap("viridis")` |
 
 ```python
 # 사용 가능한 컬러맵 나열
@@ -658,7 +710,10 @@ custom_cmap = LinearSegmentedColormap.from_list('custom', ['red', 'yellow', 'blu
 
 ### 성능 최적화
 
-대규모 데이터셋에 대한 플로팅 성능 개선.
+| 작업 | 구문 |
+| --- | --- |
+| 애니메이션을 위한 블리팅 사용 | `ani = FuncAnimation(fig, animate, blit=True)` |
+| 복잡한 플롯 래스터화 | `plt.plot(x, y, rasterized=True)` |
 
 ```python
 # 애니메이션을 위한 블리팅 사용
@@ -675,7 +730,9 @@ plt.plot(large_data[indices])
 
 ### 메모리 사용량: 효율적인 플로팅
 
-많은 플롯 또는 대규모 시각화를 만들 때 메모리 관리.
+| 작업 | 구문 |
+| --- | --- |
+| 많은 플롯 또는 대규모 시각화를 만들 때 메모리 관리. | `plt.close("all")` |
 
 ```python
 # 새 그림을 만드는 대신 축 지우기
@@ -699,7 +756,9 @@ for i, data in enumerate(data_generator()):
 
 ### Pandas 통합: 직접 플로팅
 
-Pandas DataFrame 메서드를 통한 Matplotlib 사용.
+| 작업 | 구문 |
+| --- | --- |
+| Pandas DataFrame 메서드를 통한 Matplotlib 사용. | `df.plot(x="date", y="sales")` |
 
 ```python
 import pandas as pd
@@ -718,7 +777,9 @@ plt.show()
 
 ### NumPy 통합: 배열 시각화
 
-NumPy 배열 및 수학 함수 효율적으로 플로팅.
+| 작업 | 구문 |
+| --- | --- |
+| NumPy 배열 및 수학 함수 효율적으로 플로팅. | `plt.plot(x, np.sin(x))` |
 
 ```python
 # 2D 배열 시각화
@@ -737,7 +798,9 @@ plt.hist(data, bins=50, density=True, alpha=0.7)
 
 ### Seaborn 통합: 향상된 스타일링
 
-더 나은 기본 미학을 위해 Matplotlib 와 Seaborn 결합.
+| 작업 | 구문 |
+| --- | --- |
+| 더 나은 기본 미학을 위해 Matplotlib 와 Seaborn 결합. | `sns.set_theme()` |
 
 ```python
 import seaborn as sns
@@ -755,7 +818,9 @@ plt.plot(x, y, ax=axes[0,1])  # 순수 matplotlib
 
 ### Jupyter 통합: 인라인 플로팅
 
-Jupyter 노트북 환경에 맞게 Matplotlib 최적화.
+| 작업 | 구문 |
+| --- | --- |
+| Jupyter 노트북 환경에 맞게 Matplotlib 최적화. | `%matplotlib inline` |
 
 ```python
 # Jupyter 매직 명령어
@@ -774,43 +839,28 @@ plt.rcParams['figure.dpi'] = 100
 
 ### Pip: `pip install matplotlib`
 
-Matplotlib 의 표준 Python 패키지 설치 관리자.
-
-```bash
-# Matplotlib 설치
-pip install matplotlib
-
-# 최신 버전으로 업그레이드
-pip install matplotlib --upgrade
-
-# 추가 백엔드와 함께 설치
-pip install matplotlib[qt5]
-
-# 패키지 정보 표시
-pip show matplotlib
-```
+| 작업 | 구문 |
+| --- | --- |
+| Matplotlib 설치 | `pip install matplotlib` |
+| 최신 버전으로 업그레이드 | `pip install matplotlib --upgrade` |
+| 추가 백엔드와 함께 설치 | `pip install matplotlib[qt5]` |
+| 패키지 정보 표시 | `pip show matplotlib` |
 
 ### Conda: `conda install matplotlib`
 
-Anaconda/Miniconda 환경용 패키지 관리자.
-
-```bash
-# 현재 환경에 설치
-conda install matplotlib
-
-# matplotlib 업데이트
-conda update matplotlib
-
-# matplotlib 포함 환경 생성
-conda create -n dataviz matplotlib numpy pandas
-
-# matplotlib 정보 나열
-conda list matplotlib
-```
+| 작업 | 구문 |
+| --- | --- |
+| 현재 환경에 설치 | `conda install matplotlib` |
+| matplotlib 업데이트 | `conda update matplotlib` |
+| matplotlib 포함 환경 생성 | `conda create -n dataviz matplotlib numpy pandas` |
+| matplotlib 정보 나열 | `conda list matplotlib` |
 
 ### 백엔드 구성
 
-다양한 환경에 대한 디스플레이 백엔드 설정.
+| 작업 | 구문 |
+| --- | --- |
+| 헤드리스 서버용 | `matplotlib.use('Agg')` |
+| 백엔드 설정 후 가져오기 | `import matplotlib.pyplot as plt` |
 
 ```python
 # 사용 가능한 백엔드 확인
@@ -830,8 +880,8 @@ import matplotlib.pyplot as plt
 
 ## 관련 링크
 
-- <router-link to="/python">Python 치트 시트</router-link>
-- <router-link to="/numpy">NumPy 치트 시트</router-link>
-- <router-link to="/pandas">Pandas 치트 시트</router-link>
-- <router-link to="/sklearn">scikit-learn 치트 시트</router-link>
-- <router-link to="/datascience">데이터 과학 치트 시트</router-link>
+- [Python 치트 시트](./python.md)
+- [NumPy 치트 시트](./numpy.md)
+- [Pandas 치트 시트](./pandas.md)
+- [scikit-learn 치트 시트](./sklearn.md)
+- [데이터 과학 치트 시트](./datascience.md)

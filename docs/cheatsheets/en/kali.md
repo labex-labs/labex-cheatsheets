@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Kali Commands Cheat Sheet | LabEx'
 description: 'Kali commands cheat sheet for penetration testing. Quick reference for apt, networking, Nmap, Metasploit, SQLmap, Hydra, John, web testing, wireless tools, and forensic commands.'
 pdfUrl: '/cheatsheets/pdf/kali-linux-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Kali Commands Cheat Sheet
-</base-title>
+# Kali Commands Cheat Sheet
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/learn/kali">Practice Kali Commands with Hands-On Labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Use this Kali commands cheat sheet as a quick reference for penetration testing workflows. It covers system setup, network scanning, enumeration, vulnerability assessment, Metasploit, SQLmap, password attacks, web testing, wireless tools, forensics, reporting, and responsible security auditing.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Practice Kali Commands with Hands-On Labs](https://labex.io/learn/kali)
+>
+> Use this Kali commands cheat sheet as a quick reference for penetration testing workflows. It covers system setup, network scanning, enumeration, vulnerability assessment, Metasploit, SQLmap, password attacks, web testing, wireless tools, forensics, reporting, and responsible security auditing.
 
 ## System Setup & Configuration
 
@@ -94,20 +86,16 @@ export WORDLIST=/usr/share/wordlists/rockyou.txt
 env | grep TARGET
 ```
 
-<BaseQuiz id="kali-env-1" correct="C">
-  <template #question>
-    What happens to environment variables set with <code>export</code>?
-  </template>
-  
-  <BaseQuizOption value="A">They persist across system reboots</BaseQuizOption>
-  <BaseQuizOption value="B">They are only available in the current file</BaseQuizOption>
-  <BaseQuizOption value="C" correct>They are available to the current shell and child processes</BaseQuizOption>
-  <BaseQuizOption value="D">They are global system variables</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Environment variables set with <code>export</code> are available to the current shell session and all child processes spawned from it. They are lost when the shell session ends unless added to shell configuration files like <code>.bashrc</code>.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-env-1
+What happens to environment variables set with `export`?
+
+- [ ] They persist across system reboots
+- [ ] They are only available in the current file
+- [x] They are available to the current shell and child processes
+- [ ] They are global system variables
+
+Environment variables set with `export` are available to the current shell session and all child processes spawned from it. They are lost when the shell session ends unless added to shell configuration files like `.bashrc`.
+:::
 
 ### Tool Installation: `apt install`
 
@@ -154,20 +142,16 @@ nmap -sU 192.168.1.1
 nmap -sS 192.168.1.1
 ```
 
-<BaseQuiz id="kali-nmap-1" correct="B">
-  <template #question>
-    What does <code>nmap -sS</code> do?
-  </template>
-  
-  <BaseQuizOption value="A">Performs a UDP scan</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Performs a stealth SYN scan (half-open scan)</BaseQuizOption>
-  <BaseQuizOption value="C">Scans all ports</BaseQuizOption>
-  <BaseQuizOption value="D">Performs OS detection</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>-sS</code> flag performs a SYN scan (also called half-open scan) because it never completes the TCP handshake. It sends SYN packets and analyzes responses, making it stealthier than a full TCP connect scan.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-nmap-1
+What does `nmap -sS` do?
+
+- [ ] Performs a UDP scan
+- [x] Performs a stealth SYN scan (half-open scan)
+- [ ] Scans all ports
+- [ ] Performs OS detection
+
+The `-sS` flag performs a SYN scan (also called half-open scan) because it never completes the TCP handshake. It sends SYN packets and analyzes responses, making it stealthier than a full TCP connect scan.
+:::
 
 ### Service Enumeration: `nmap -sV`
 
@@ -180,20 +164,18 @@ nmap -sV 192.168.1.1
 nmap -O 192.168.1.1
 ```
 
-<BaseQuiz id="kali-enumeration-1" correct="A">
-  <template #question>
-    What does <code>nmap -sV</code> do?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Detects service versions running on open ports</BaseQuizOption>
-  <BaseQuizOption value="B">Scans only version control ports</BaseQuizOption>
-  <BaseQuizOption value="C">Shows only vulnerable services</BaseQuizOption>
-  <BaseQuizOption value="D">Performs OS detection only</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>-sV</code> flag enables version detection, which probes open ports to determine what service and version is running. This is useful for identifying potential vulnerabilities associated with specific software versions.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-enumeration-1
+What does `nmap -sV` do?
+
+- [x] Detects service versions running on open ports
+- [ ] Scans only version control ports
+- [ ] Shows only vulnerable services
+- [ ] Performs OS detection only
+
+The `-sV` flag enables version detection, which probes open ports to determine what service and version is running. This is useful for identifying potential vulnerabilities associated with specific software versions.
+:::
+
+```bash
 # Script scanning
 nmap -sC 192.168.1.1
 # Comprehensive scan
@@ -797,11 +779,11 @@ tmux attach -t pentest
 
 ## Relevant Links
 
-- <router-link to="/linux">Ubuntu Commands Cheat Sheet</router-link>
-- <router-link to="/shell">Bash Commands Cheat Sheet</router-link>
-- <router-link to="/cybersecurity">Cybersecurity Cheat Sheet</router-link>
-- <router-link to="/nmap">Nmap Commands Cheat Sheet</router-link>
-- <router-link to="/wireshark">Wireshark Cheat Sheet</router-link>
-- <router-link to="/hydra">Hydra Cheat Sheet</router-link>
-- <router-link to="/devops">DevOps Cheat Sheet</router-link>
-- <router-link to="/docker">Docker Commands Cheat Sheet</router-link>
+- [Ubuntu Commands Cheat Sheet](./linux.md)
+- [Bash Commands Cheat Sheet](./shell.md)
+- [Cybersecurity Cheat Sheet](./cybersecurity.md)
+- [Nmap Commands Cheat Sheet](./nmap.md)
+- [Wireshark Cheat Sheet](./wireshark.md)
+- [Hydra Cheat Sheet](./hydra.md)
+- [DevOps Cheat Sheet](./devops.md)
+- [Docker Commands Cheat Sheet](./docker.md)

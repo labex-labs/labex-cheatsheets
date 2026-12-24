@@ -1,185 +1,127 @@
 ---
+reference: syntax
 title: 'Шпаргалка по JavaScript | LabEx'
 description: 'Изучите программирование на JavaScript с помощью этой исчерпывающей шпаргалки. Быстрый справочник по синтаксису JS, ES6+, манипуляциям с DOM, async/await, Node.js и современной веб-разработке.'
 pdfUrl: '/cheatsheets/pdf/javascript-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Шпаргалка по JavaScript
-</base-title>
+# Шпаргалка по JavaScript
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ru/learn/javascript">Изучайте JavaScript с практическими лабораториями</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Изучайте программирование на JavaScript с помощью практических лабораторий и реальных сценариев. LabEx предлагает комплексные курсы по JavaScript, охватывающие основные синтаксис, функции, манипуляции с DOM, асинхронное программирование и современные функции ES6+. Освойте JavaScript для эффективной веб-разработки и рабочих процессов программирования.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Изучайте JavaScript с практическими лабораториями](https://labex.io/ru/learn/javascript)
+>
+> Изучайте программирование на JavaScript с помощью практических лабораторий и реальных сценариев. LabEx предлагает комплексные курсы по JavaScript, охватывающие основные синтаксис, функции, манипуляции с DOM, асинхронное программирование и современные функции ES6+. Освойте JavaScript для эффективной веб-разработки и рабочих процессов программирования.
 
 ## Переменные и Типы Данных
 
 ### Объявления Переменных: `let`, `const`, `var`
 
-Объявляйте переменные с разной областью видимости и изменяемостью.
+<!-- quick: const ids = [1, 2, 3]; -->
 
-```javascript
-// Ограниченная блоком, изменяемая
-let name = 'John'
-let age = 25
-age = 26 // Можно переназначать
+| Действие | Синтаксис |
+| --- | --- |
+| Ограниченная блоком, изменяемая | `let age = 25` |
+| Можно переназначать | `age = 26` |
+| Без переприсваивания | `const PI = 3.14159` |
+| Object | `const user = { name: 'Alice' }` |
+| Свойства объекта можно изменять | `user.age = 30` |
+| Ограниченная функцией (избегать в современном JS) | `var oldVariable = 'legacy'` |
 
-// Ограниченная блоком, неизменяемая
-const PI = 3.14159
-const user = { name: 'Alice' }
-user.age = 30 // Свойства объекта можно изменять
+:::quiz javascript-let-const-1
+Какова основная разница между `let` и `const`?
 
-// Ограниченная функцией (избегать в современном JS)
-var oldVariable = 'legacy'
-```
+- [ ] let имеет область видимости функции, const имеет область видимости блока
+- [x] let разрешает переназначение, const не разрешает переназначение
+- [ ] const можно использовать только для чисел, let можно использовать для любого типа
+- [ ] Разницы нет
 
-<BaseQuiz id="javascript-let-const-1" correct="B">
-  <template #question>
-    Какова основная разница между <code>let</code> и <code>const</code>?
-  </template>
-  
-  <BaseQuizOption value="A">let имеет область видимости функции, const имеет область видимости блока</BaseQuizOption>
-  <BaseQuizOption value="B" correct>let разрешает переназначение, const не разрешает переназначение</BaseQuizOption>
-  <BaseQuizOption value="C">const можно использовать только для чисел, let можно использовать для любого типа</BaseQuizOption>
-  <BaseQuizOption value="D">Разницы нет</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    И <code>let</code>, и <code>const</code> имеют блочную область видимости, но <code>let</code> позволяет вам переназначать переменную, в то время как <code>const</code> предотвращает переназначение. Однако свойства объектов <code>const</code> все еще могут быть изменены.
-  </BaseQuizAnswer>
-</BaseQuiz>
+И `let`, и `const` имеют блочную область видимости, но `let` позволяет вам переназначать переменную, в то время как `const` предотвращает переназначение. Однако свойства объектов `const` все еще могут быть изменены.
+:::
 
 ### Примитивные Типы
 
-Основные типы данных в JavaScript.
-
-```javascript
-// String
-let message = 'Hello World'
-let template = `Welcome ${name}`
-
-// Number
-let integer = 42
-let float = 3.14
-let scientific = 2e5 // 200000
-
-// Boolean
-let isActive = true
-let isComplete = false
-
-// Other primitives
-let nothing = null
-let notDefined = undefined
-let unique = Symbol('id')
-```
+| Действие | Синтаксис |
+| --- | --- |
+| String | `let message = 'Hello World'` |
+| Шаблонная строка | `` const greeting = `Welcome ${name}` `` |
+| Number | `let integer = 42` |
+| Дробное число | `let float = 3.14` |
+| Экспоненциальная запись | `let scientific = 2e5` |
+| Boolean | `let isActive = true` |
+| Boolean | `let isComplete = false` |
+| null | `let nothing = null` |
+| undefined | `let notDefined = undefined` |
+| Symbol | `let unique = Symbol('id')` |
+| Большое целое | `const large = 42n` |
 
 ### Проверка Типов: `typeof`, `instanceof`
 
-Определите тип переменных и значений.
+<!-- quick: typeof value -->
 
-```javascript
-// Проверка примитивных типов
-typeof 42 // 'number'
-typeof 'hello' // 'string'
-typeof true // 'boolean'
-typeof undefined // 'undefined'
-
-// Проверка типов объектов
-let arr = [1, 2, 3]
-typeof arr // 'object'
-arr instanceof Array // true
-
-let date = new Date()
-date instanceof Date // true
-```
+| Результат | Синтаксис |
+| --- | --- |
+| 'number' | `typeof 42` |
+| 'string' | `typeof 'hello'` |
+| 'boolean' | `typeof true` |
+| 'undefined' | `typeof undefined` |
+| 'object' | `typeof [1, 2, 3]` |
+| true | `[1, 2, 3] instanceof Array` |
+| true | `new Date() instanceof Date` |
 
 ### Преобразование Типов
 
-Преобразование между различными типами данных.
-
-```javascript
-// Преобразование в строку
-String(42) // '42'
-;(42).toString() // '42'
-
-// Преобразование в число
-Number('42') // 42
-parseInt('42px') // 42
-parseFloat('3.14') // 3.14
-
-// Преобразование в булево значение
-Boolean(0) // false
-Boolean('hello') // true
-!!'text' // true (двойное отрицание)
-```
+| Результат | Синтаксис |
+| --- | --- |
+| '42' | `String(42)` |
+| '42' | `(42).toString()` |
+| 42 | `Number('42')` |
+| 42 | `parseInt('42px')` |
+| 3.14 | `parseFloat('3.14')` |
+| false | `Boolean(0)` |
+| true | `Boolean('hello')` |
+| true (двойное отрицание) | `!!'text'` |
 
 ## Функции
 
 ### Объявления Функций
 
-Традиционный способ определения функций с поднятием (hoisting).
-
-```javascript
-// Объявление функции (hoisted)
-function greet(name) {
-  return `Hello, ${name}!`
-}
-
-// Функция с параметрами по умолчанию
-function multiply(a, b = 1) {
-  return a * b
-}
-
-// Остаточные параметры (Rest parameters)
-function sum(...numbers) {
-  return numbers.reduce((a, b) => a + b, 0)
-}
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Объявление функции (hoisted) | ``function greet(name) { return `Hello, ${name}!` }`` |
+| Функция с параметрами по умолчанию | `function multiply(a, b = 1) { return a * b }` |
+| Остаточные параметры (Rest parameters) | `function sum(...ns) { return ns.reduce((a, b) => a + b, 0) }` |
 
 ### Функциональные Выражения и Стрелочные Функции
 
-Современный синтаксис функций и анонимные функции.
+| Действие | Синтаксис |
+| --- | --- |
+| Функциональное выражение | `const add = function (a, b) { return a + b }` |
+| Стрелочная функция (краткая) | `const subtract = (a, b) => a - b` |
+| Стрелочная функция с блочным телом | `const square = x => { return x * x }` |
 
 ```javascript
-// Функциональное выражение
-const add = function (a, b) {
-  return a + b
-}
-
-// Стрелочная функция (краткая)
-const subtract = (a, b) => a - b
-
-// Стрелочная функция с блочным телом
 const processData = (data) => {
   const processed = data.filter((x) => x > 0)
   return processed.map((x) => x * 2)
 }
 ```
 
-<BaseQuiz id="javascript-arrow-1" correct="C">
-  <template #question>
-    Какая ключевая характеристика стрелочных функций?
-  </template>
-  
-  <BaseQuizOption value="A">Они поднимаются (hoisted) как объявления функций</BaseQuizOption>
-  <BaseQuizOption value="B">У них есть собственное связывание <code>this</code></BaseQuizOption>
-  <BaseQuizOption value="C" correct>Они наследуют <code>this</code> из окружающей области видимости</BaseQuizOption>
-  <BaseQuizOption value="D">Они не могут возвращать значения</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Стрелочные функции не имеют собственного связывания <code>this</code>. Вместо этого они наследуют <code>this</code> из лексической (окружающей) области видимости, что делает их полезными для колбэков и обработчиков событий, когда вы хотите сохранить контекст.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz javascript-arrow-1
+Какая ключевая характеристика стрелочных функций?
+
+- [ ] Они поднимаются (hoisted) как объявления функций
+- [ ] У них есть собственное связывание `this`
+- [x] Они наследуют `this` из окружающей области видимости
+- [ ] Они не могут возвращать значения
+
+Стрелочные функции не имеют собственного связывания `this`. Вместо этого они наследуют `this` из лексической (окружающей) области видимости, что делает их полезными для колбэков и обработчиков событий, когда вы хотите сохранить контекст.
+:::
 
 ### Функции Высшего Порядка
 
-Функции, которые принимают или возвращают другие функции.
+| Действие | Синтаксис |
+| --- | --- |
+| Функция, возвращающая функцию | `const multiplyBy = n => x => n * x` |
+| Функция как параметр | `[1, 2, 3].map(multiplyBy(2))` |
 
 ```javascript
 // Функция, возвращающая функцию
@@ -200,48 +142,41 @@ function applyOperation(arr, operation) {
 
 ### Методы Массивов: `map()`, `filter()`, `reduce()`
 
-Функциональное преобразование и манипулирование массивами.
+<!-- quick: ids.map(id => id * 2) -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Преобразование каждого элемента | `[1, 2, 3].map(x => x * 2)` |
+| Фильтрация элементов | `[1, 2, 3].filter(x => x % 2 === 0)` |
+| Свертка до одного значения | `[1, 2, 3].reduce((a, b) => a + b, 0)` |
+| Цепочка методов | `[1, 2, 3].filter(x => x > 1).map(x => x * 3)` |
 
 ```javascript
 const numbers = [1, 2, 3, 4, 5]
-
-// Преобразование каждого элемента
-const doubled = numbers.map((x) => x * 2)
-// [2, 4, 6, 8, 10]
-
-// Фильтрация элементов
-const evens = numbers.filter((x) => x % 2 === 0)
-// [2, 4]
-
-// Свертка до одного значения
-const sum = numbers.reduce((acc, curr) => acc + curr, 0)
-// 15
-
-// Цепочка методов
 const result = numbers
   .filter((x) => x > 2)
   .map((x) => x * 3)
   .reduce((a, b) => a + b, 0)
 ```
 
-<BaseQuiz id="javascript-array-1" correct="A">
-  <template #question>
-    Что возвращает <code>filter()</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Новый массив с элементами, прошедшими тест</BaseQuizOption>
-  <BaseQuizOption value="B">Первый элемент, прошедший тест</BaseQuizOption>
-  <BaseQuizOption value="C">Единственное значение, полученное путем свертки массива</BaseQuizOption>
-  <BaseQuizOption value="D">Исходный массив, измененный на месте</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Метод <code>filter()</code> создает новый массив, содержащий все элементы, прошедшие тест, реализованный предоставленной функцией. Он не изменяет исходный массив.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz javascript-array-1
+Что возвращает `filter()`?
+
+- [x] Новый массив с элементами, прошедшими тест
+- [ ] Первый элемент, прошедший тест
+- [ ] Единственное значение, полученное путем свертки массива
+- [ ] Исходный массив, измененный на месте
+
+Метод `filter()` создает новый массив, содержащий все элементы, прошедшие тест, реализованный предоставленной функцией. Он не изменяет исходный массив.
+:::
 
 ### Утилиты Массивов: `find()`, `includes()`, `sort()`
 
-Поиск, проверка и упорядочивание элементов массива.
+| Действие | Синтаксис |
+| --- | --- |
+| Поиск элемента | `[12, 34, 50].find(x => x > 30)` |
+| Проверка, содержит ли массив значение | `[1, 2, 3].includes(2)` |
+| Сортировка массива | `[10, 2, 1].sort((a, b) => a - b)` |
 
 ```javascript
 const users = [
@@ -262,10 +197,15 @@ const sorted = users.sort((a, b) => a.age - b.age)
 
 ### Создание и Манипуляции с Объектами
 
-Работа с объектами и их свойствами.
+| Действие | Синтаксис |
+| --- | --- |
+| Литерал объекта | `const person = { name: 'John', age: 30 }` |
+| ['name', 'age'] | `Object.keys(person)` |
+| ['John', 30] | `Object.values(person)` |
+| [['name', 'John'], ['age', 30]] | `Object.entries(person)` |
+| Присвоение объекта | `Object.assign({}, person, { age: 31 })` |
 
 ```javascript
-// Литерал объекта
 const person = {
   name: 'John',
   age: 30,
@@ -273,141 +213,100 @@ const person = {
     return `Hi, I'm ${this.name}`
   },
 }
-
-// Object.keys, values, entries
-Object.keys(person) // ['name', 'age', 'greet']
-Object.values(person) // ['John', 30, function]
-Object.entries(person) // [['name', 'John'], ...]
-
-// Присвоение объекта
-const newPerson = Object.assign({}, person, { age: 31 })
 ```
 
 ### Деструктурирующее Присваивание
 
-Извлечение значений из массивов и объектов.
+<!-- quick: const { name } = user; -->
 
-```javascript
-// Деструктуризация массива
-const [first, second, ...rest] = [1, 2, 3, 4, 5]
-// first: 1, second: 2, rest: [3, 4, 5]
-
-// Деструктуризация объекта
-const { name, age } = person
-const { name: userName, age: userAge = 18 } = person
-
-// Деструктуризация параметров функции
-function displayUser({ name, age }) {
-  console.log(`${name} is ${age} years old`)
-}
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Деструктуризация массива | `const [first, second, ...rest] = [1, 2, 3, 4, 5]` |
+| Деструктуризация объекта | `const { name, age } = person` |
+| userName / userAge | `const { name: userName, age: userAge = 18 } = person` |
+| Деструктуризация параметров функции | ``function displayUser({ name, age }) { return `${name}: ${age}` }`` |
 
 ## Манипуляции с DOM
 
 ### Выбор Элементов: `querySelector()`, `getElementById()`
 
-Поиск и выбор элементов HTML.
+<!-- quick: document.querySelector('main') -->
 
-```javascript
-// Выбор по ID
-const header = document.getElementById('main-header')
+| Действие | Синтаксис |
+| --- | --- |
+| Выбор по ID | `const header = document.getElementById('main-header')` |
+| Выбор по CSS-селектору (первое совпадение) | `const button = document.querySelector('.btn-primary')` |
+| input | `const input = document.querySelector('input[type="email"]')` |
+| Выбор нескольких элементов | `const allButtons = document.querySelectorAll('.btn')` |
+| li | `const listItems = document.querySelectorAll('li')` |
+| Преобразование NodeList в Array | `const buttonsArray = Array.from(allButtons)` |
 
-// Выбор по CSS-селектору (первое совпадение)
-const button = document.querySelector('.btn-primary')
-const input = document.querySelector('input[type="email"]')
+:::quiz javascript-dom-1
+Какова разница между `querySelector()` и `querySelectorAll()`?
 
-// Выбор нескольких элементов
-const allButtons = document.querySelectorAll('.btn')
-const listItems = document.querySelectorAll('li')
+- [ ] Разницы нет
+- [ ] querySelector быстрее
+- [x] querySelector возвращает первый совпадающий элемент, querySelectorAll возвращает все совпадающие элементы
+- [ ] querySelector работает с ID, querySelectorAll работает с классами
 
-// Преобразование NodeList в Array
-const buttonsArray = Array.from(allButtons)
-```
-
-<BaseQuiz id="javascript-dom-1" correct="C">
-  <template #question>
-    Какова разница между <code>querySelector()</code> и <code>querySelectorAll()</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Разницы нет</BaseQuizOption>
-  <BaseQuizOption value="B">querySelector быстрее</BaseQuizOption>
-  <BaseQuizOption value="C" correct>querySelector возвращает первый совпадающий элемент, querySelectorAll возвращает все совпадающие элементы</BaseQuizOption>
-  <BaseQuizOption value="D">querySelector работает с ID, querySelectorAll работает с классами</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>querySelector()</code> возвращает первый элемент, соответствующий CSS-селектору, в то время как <code>querySelectorAll()</code> возвращает NodeList, содержащий все совпадающие элементы. Используйте <code>querySelector()</code>, когда нужен один элемент, и <code>querySelectorAll()</code>, когда нужно несколько.
-  </BaseQuizAnswer>
-</BaseQuiz>
+`querySelector()` возвращает первый элемент, соответствующий CSS-селектору, в то время как `querySelectorAll()` возвращает NodeList, содержащий все совпадающие элементы. Используйте `querySelector()`, когда нужен один элемент, и `querySelectorAll()`, когда нужно несколько.
+:::
 
 ### Модификация Элементов
 
-Изменение содержимого, атрибутов и стилей.
-
-```javascript
-// Изменение текстового содержимого
-element.textContent = 'New text'
-element.innerHTML = 'Bold text'
-
-// Модификация атрибутов
-element.setAttribute('data-id', '123')
-element.removeAttribute('disabled')
-const value = element.getAttribute('data-id')
-
-// Изменение классов
-element.classList.add('active')
-element.classList.remove('hidden')
-element.classList.toggle('highlight')
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Изменение текстового содержимого | `element.textContent = 'New text'` |
+| HTML | `element.innerHTML = 'Bold text'` |
+| Модификация атрибутов | `element.setAttribute('data-id', '123')` |
+| removeAttribute | `element.removeAttribute('disabled')` |
+| getAttribute | `const value = element.getAttribute('data-id')` |
+| Изменение классов | `element.classList.add('active')` |
+| remove | `element.classList.remove('hidden')` |
+| toggle | `element.classList.toggle('highlight')` |
 
 ### Создание и Вставка Элементов
 
-Динамическое создание и добавление HTML-элементов.
-
-```javascript
-// Создание нового элемента
-const div = document.createElement('div')
-div.textContent = 'Hello World'
-div.className = 'container'
-
-// Вставка элементов
-const parent = document.querySelector('#container')
-parent.appendChild(div)
-parent.insertBefore(div, parent.firstChild)
-
-// Современные методы вставки
-parent.prepend(div) // Вставить в начало
-parent.append(div) // Вставить в конец
-div.before(newElement) // Вставить перед div
-div.after(newElement) // Вставить после div
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Создание нового элемента | `const div = document.createElement('div')` |
+| textContent | `div.textContent = 'Hello World'` |
+| className | `div.className = 'container'` |
+| parent | `const parent = document.querySelector('#container')` |
+| Вставка элементов | `parent.appendChild(div)` |
+| insertBefore | `parent.insertBefore(div, parent.firstChild)` |
+| Вставить в начало | `parent.prepend(div)` |
+| Вставить в конец | `parent.append(div)` |
+| Вставить перед div | `div.before(newElement)` |
+| Вставить после div | `div.after(newElement)` |
 
 ### Стилизация Элементов
 
-Применение CSS-стилей программно.
+| Действие | Синтаксис |
+| --- | --- |
+| Прямая модификация стиля | `element.style.color = 'red'` |
+| backgroundColor | `element.style.backgroundColor = 'blue'` |
+| fontSize | `element.style.fontSize = '16px'` |
+| Установка нескольких стилей | `Object.assign(element.style, { width: '100px', height: '50px' })` |
+| Получение вычисленных стилей | `getComputedStyle(element).getPropertyValue('color')` |
 
 ```javascript
-// Прямая модификация стиля
-element.style.color = 'red'
-element.style.backgroundColor = 'blue'
-element.style.fontSize = '16px'
-
-// Установка нескольких стилей
 Object.assign(element.style, {
   width: '100px',
   height: '50px',
   border: '1px solid black',
 })
-
-// Получение вычисленных стилей
-const styles = window.getComputedStyle(element)
-const color = styles.getPropertyValue('color')
 ```
 
 ## Обработка Событий
 
 ### Добавление Обработчиков Событий
 
-Реагирование на действия пользователя и события браузера.
+| Действие | Синтаксис |
+| --- | --- |
+| Базовый обработчик событий | `button.addEventListener('click', handleClick)` |
+| Обработчик событий со стрелочной функцией | `button.addEventListener('click', e => e.preventDefault())` |
+| Обработчик событий с опциями | `element.addEventListener('scroll', handler, { once: true })` |
 
 ```javascript
 // Базовый обработчик событий
@@ -430,29 +329,30 @@ element.addEventListener('scroll', handler, {
 
 ### Типы Событий и Свойства
 
-Общие события и свойства объекта события.
+| Действие | Синтаксис |
+| --- | --- |
+| События мыши | `element.addEventListener('click', handleClick)` |
+| mouseover | `element.addEventListener('mouseover', handleMouseOver)` |
+| mouseout | `element.addEventListener('mouseout', handleMouseOut)` |
+| События клавиатуры | `input.addEventListener('keydown', e => console.log(e.key))` |
+| События формы | `form.addEventListener('submit', handleSubmit)` |
 
 ```javascript
-// События мыши
-element.addEventListener('click', handleClick)
-element.addEventListener('mouseover', handleMouseOver)
-element.addEventListener('mouseout', handleMouseOut)
-
-// События клавиатуры
 input.addEventListener('keydown', (e) => {
   console.log('Key pressed:', e.key)
   if (e.key === 'Enter') {
     // Обработать клавишу Enter
   }
 })
-
-// События формы
-form.addEventListener('submit', handleSubmit)
 ```
 
 ### Делегирование Событий
 
-Эффективная обработка событий для нескольких элементов.
+| Действие | Синтаксис |
+| --- | --- |
+| Делегирование событий на родительском элементе | `event.target.matches('.list-item')` |
+| addEventListener | `button.addEventListener('click', handleClick)` |
+| Удаление обработчиков событий | `button.removeEventListener('click', handleClick)` |
 
 ```javascript
 // Делегирование событий на родительском элементе
@@ -472,7 +372,11 @@ button.removeEventListener('click', handleClick)
 
 ### Пользовательские События
 
-Создание и отправка пользовательских событий.
+| Действие | Синтаксис |
+| --- | --- |
+| Создание пользовательского события | `const login = new CustomEvent('userLogin', { detail: user })` |
+| Прослушивание пользовательского события | `element.addEventListener('userLogin', e => console.log(e.detail))` |
+| Отправка события | `element.dispatchEvent(login)` |
 
 ```javascript
 // Создание пользовательского события
@@ -480,20 +384,24 @@ const customEvent = new CustomEvent('userLogin', {
   detail: { username: 'john', timestamp: Date.now() },
 })
 
-// Отправка события
-element.dispatchEvent(customEvent)
-
 // Прослушивание пользовательского события
 element.addEventListener('userLogin', (e) => {
   console.log('User logged in:', e.detail.username)
 })
+
+// Отправка события
+element.dispatchEvent(customEvent)
 ```
 
 ## Асинхронное Программирование
 
 ### Промисы: `Promise`, `then()`, `catch()`
 
-Работа с асинхронными операциями с использованием промисов.
+| Действие | Синтаксис |
+| --- | --- |
+| Создание промиса | `const result = Promise.resolve('Hello')` |
+| Использование промисов | `result.then(console.log).catch(console.error)` |
+| finally | `result.finally(() => console.log('Done'))` |
 
 ```javascript
 // Создание промиса
@@ -517,7 +425,10 @@ fetchData
 
 ### Async/Await: `async`, `await`
 
-Современный синтаксис для обработки асинхронного кода.
+| Действие | Синтаксис |
+| --- | --- |
+| Асинхронная функция | `async function load() { return fetch('/api/data') }` |
+| Использование асинхронной функции | `load().then(r => r.json()).catch(console.error)` |
 
 ```javascript
 // Асинхронная функция
@@ -540,15 +451,12 @@ getData()
 
 ### API Fetch: `fetch()`
 
-Выполнение HTTP-запросов к серверам.
+| Действие | Синтаксис |
+| --- | --- |
+| GET запрос | `fetch('/api/users').then(r => r.json())` |
+| POST запрос | `fetch('/api/users', { method: 'POST', body: formData })` |
 
 ```javascript
-// GET запрос
-fetch('/api/users')
-  .then((response) => response.json())
-  .then((users) => console.log(users))
-
-// POST запрос
 fetch('/api/users', {
   method: 'POST',
   headers: {
@@ -562,7 +470,12 @@ fetch('/api/users', {
 
 ### Утилиты Промисов: `Promise.all()`, `Promise.race()`
 
-Одновременная работа с несколькими промисами.
+| Действие | Синтаксис |
+| --- | --- |
+| Ожидание разрешения всех промисов | `Promise.all(promises)` |
+| Первый завершившийся или отклонённый промис | `Promise.race(promises)` |
+| allSettled | `Promise.allSettled(promises)` |
+| any | `Promise.any(promises)` |
 
 ```javascript
 // Ожидание разрешения всех промисов
@@ -582,7 +495,12 @@ Promise.race(promises).then((firstResponse) => console.log('First response'))
 
 ### Шаблонные Литералы и Оператор Распространения (Spread Operator)
 
-Интерполяция строк и распространение массивов/объектов.
+| Действие | Синтаксис |
+| --- | --- |
+| Шаблонные литералы | `` const message = `Hello, ${user.name}!` `` |
+| Многострочные строки | `` const text = `first\nsecond` `` |
+| Оператор распространения | `const combined = [...arr1, ...arr2]` |
+| Object | `const obj2 = { ...obj1, c: 3 }` |
 
 ```javascript
 // Шаблонные литералы
@@ -597,19 +515,17 @@ const html = `
         Age: ${age}
     </div>
 `
-
-// Оператор распространения
-const arr1 = [1, 2, 3]
-const arr2 = [4, 5, 6]
-const combined = [...arr1, ...arr2] // [1,2,3,4,5,6]
-
-const obj1 = { a: 1, b: 2 }
-const obj2 = { ...obj1, c: 3 } // { a: 1, b: 2, c: 3 }
 ```
 
 ### Классы и Модули
 
-Объектно-ориентированное программирование и система модулей.
+| Действие | Синтаксис |
+| --- | --- |
+| ES6 Классы | `class Person { constructor(name) { this.name = name } }` |
+| Наследование | `class Student extends Person {}` |
+| export | `export const helper = () => 42` |
+| default | `export default Person` |
+| import | `import Person, { helper } from './person.js'` |
 
 ```javascript
 // ES6 Классы
@@ -635,19 +551,17 @@ class Student extends Person {
     this.grade = grade
   }
 }
-
-// Экспорт/импорт модулей
-export const helper = () => 'helper function'
-export default Person
-
-import Person, { helper } from './person.js'
 ```
 
 ## Обработка Ошибок
 
 ### Try/Catch/Finally
 
-Обработка синхронных и асинхронных ошибок.
+| Действие | Синтаксис |
+| --- | --- |
+| Базовая обработка ошибок | `try { run() } catch (err) { console.error(err) }` |
+| finally | `try { run() } finally { cleanup() }` |
+| Асинхронная обработка ошибок | `getData().catch(console.error)` |
 
 ```javascript
 // Базовая обработка ошибок
@@ -675,7 +589,13 @@ async function asyncOperation() {
 
 ### Пользовательские Ошибки и Отладка
 
-Создание пользовательских типов ошибок и эффективная отладка.
+| Действие | Синтаксис |
+| --- | --- |
+| Пользовательский класс ошибки | `class ValidationError extends Error {}` |
+| Выброс пользовательской ошибки | `throw new ValidationError('Invalid email')` |
+| Методы отладки в консоли | `console.table([{ age: 30 }])` |
+| console.time | `console.time('operation')` |
+| console.timeEnd | `console.timeEnd('operation')` |
 
 ```javascript
 // Пользовательский класс ошибки
@@ -693,117 +613,63 @@ function validateEmail(email) {
     throw new ValidationError('Invalid email format', 'email')
   }
 }
-
-// Методы отладки в консоли
-console.log('Basic log')
-console.warn('Warning message')
-console.error('Error message')
-console.table([{ name: 'John', age: 30 }])
-console.time('operation')
-// ... some code
-console.timeEnd('operation')
 ```
 
 ## Локальное Хранилище и JSON
 
 ### API LocalStorage
 
-Постоянное хранение данных в браузере.
-
-```javascript
-// Сохранение данных
-localStorage.setItem('username', 'john_doe')
-localStorage.setItem(
-  'settings',
-  JSON.stringify({
-    theme: 'dark',
-    notifications: true,
-  }),
-)
-
-// Получение данных
-const username = localStorage.getItem('username')
-const settings = JSON.parse(localStorage.getItem('settings'))
-
-// Удаление данных
-localStorage.removeItem('username')
-localStorage.clear() // Удалить все элементы
-
-// Проверка существования ключа
-if (localStorage.getItem('username') !== null) {
-  // Ключ существует
-}
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Сохранение данных | `localStorage.setItem('username', 'john_doe')` |
+| JSON | `localStorage.setItem('settings', JSON.stringify({ theme: 'dark' }))` |
+| Получение данных | `const username = localStorage.getItem('username')` |
+| JSON.parse | `const settings = JSON.parse(localStorage.getItem('settings'))` |
+| Удаление данных | `localStorage.removeItem('username')` |
+| Удалить все элементы | `localStorage.clear()` |
+| Проверка существования ключа | `localStorage.getItem('username') !== null` |
 
 ### Операции с JSON
 
-Разбор и сериализация данных JSON.
+<!-- quick: JSON.stringify(data, null, 2) -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| JavaScript объект в строку JSON | `const jsonString = JSON.stringify(user)` |
+| Строка JSON в объект JavaScript | `const userObj = JSON.parse(jsonString)` |
+| JSON с пользовательским replacer/reviver | `const filtered = JSON.stringify(user, ['name', 'age'])` |
+| reviver | `JSON.parse(jsonString, (k, v) => k === 'age' ? v + 1 : v)` |
 
 ```javascript
-// JavaScript объект в строку JSON
-const user = { name: 'Alice', age: 25, active: true }
-const jsonString = JSON.stringify(user)
-// '{"name":"Alice","age":25,"active":true}'
-
-// Строка JSON в объект JavaScript
-const jsonData = '{"name":"Bob","age":30}'
-const userObj = JSON.parse(jsonData)
-
 // Обработка ошибок разбора JSON
 try {
   const data = JSON.parse(invalidJson)
 } catch (error) {
   console.error('Invalid JSON:', error.message)
 }
-
-// JSON с пользовательским replacer/reviver
-const filtered = JSON.stringify(user, ['name', 'age'])
-const parsed = JSON.parse(jsonString, (key, value) => {
-  return key === 'age' ? value + 1 : value
-})
 ```
 
 ## Регулярные Выражения
 
 ### Создание и Тестирование Шаблонов
 
-Создание шаблонов regex и тестирование строк.
-
-```javascript
-// Литерал Regex
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-// Конструктор RegExp
-const phoneRegex = new RegExp(r'\d{3}-\d{3}-\d{4}');
-
-// Метод test
-const isValidEmail = emailRegex.test('user@example.com'); // true
-
-// Метод match
-const text = 'Call me at 123-456-7890';
-const phoneMatch = text.match(/\d{3}-\d{3}-\d{4}/);
-console.log(phoneMatch[0]); // '123-456-7890'
-
-// Глобальный поиск
-const allNumbers = text.match(/\d+/g); // ['123', '456', '7890']
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Литерал Regex | `const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/` |
+| Конструктор RegExp | `const phoneRegex = new RegExp('\\d{3}-\\d{3}-\\d{4}')` |
+| Метод test | `emailRegex.test('user@example.com')` |
+| Метод match | `'Call 123-456-7890'.match(phoneRegex)` |
+| Глобальный поиск | `'Call 123-456-7890'.match(/\d+/g)` |
 
 ### Методы Строк с Regex
 
-Использование regex с методами манипуляции строками.
+| Действие | Синтаксис |
+| --- | --- |
+| Замена с помощью regex | `'Hello World 123'.replace(/\d+/g, '')` |
+| Разделение с помощью regex | `'apple,banana;orange:grape'.split(/[,:;]/)` |
+| Метод search | `'Hello World 123'.search(/\d+/)` |
 
 ```javascript
-// Замена с помощью regex
-const text = 'Hello World 123'
-const cleaned = text.replace(/\d+/g, '') // 'Hello World '
-
-// Разделение с помощью regex
-const parts = 'apple,banana;orange:grape'.split(/[,:;]/)
-// ['apple', 'banana', 'orange', 'grape']
-
-// Метод search
-const position = text.search(/\d+/) // 12 (позиция первой цифры)
-
 // Общие шаблоны
 const patterns = {
   email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
@@ -818,48 +684,33 @@ const patterns = {
 
 ### Консоль Браузера
 
-Встроенная среда JavaScript в веб-браузерах.
-
-```javascript
-// Открыть инструменты разработчика браузера (F12)
-// Перейти на вкладку Console
-console.log('Hello JavaScript!')
-
-// Проверить код напрямую
-let x = 5
-let y = 10
-console.log(x + y) // 15
-
-// Включить скрипты в HTML
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Перейти на вкладку Console | `console.log('Hello JavaScript!')` |
+| Проверить код напрямую | `console.log(5 + 10)` |
+| Включить скрипты в HTML | `<script type="module" src="app.js"></script>` |
 
 ### Среда Node.js
 
-Среда выполнения JavaScript для серверной разработки.
-
-```bash
-# Установить Node.js с nodejs.org
-# Проверить установку
-node --version
-npm --version
-
-# Запустить JavaScript файл
-node script.js
-
-# Инициализировать npm проект
-npm init -y
-
-# Установить пакеты
-npm install lodash
-npm install --save-dev jest
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Проверить установку | `node --version` |
+| npm | `npm --version` |
+| Запустить JavaScript файл | `node script.js` |
+| Инициализировать npm проект | `npm init -y` |
+| Установить пакеты | `npm install lodash` |
+| devDependencies | `npm install --save-dev jest` |
 
 ### Современные Инструменты Разработки
 
-Основные инструменты для разработки на JavaScript.
+| Действие | Синтаксис |
+| --- | --- |
+| start | `npm start` |
+| test | `npm test` |
+| build | `npm run build` |
+| Babel | `npm install --save-dev @babel/core @babel/preset-env` |
 
 ```json
-// Скрипт Package.json
 {
   "scripts": {
     "start": "node index.js",
@@ -869,17 +720,15 @@ npm install --save-dev jest
 }
 ```
 
-```bash
-# Модули ES6 в браузере
-# Babel для поддержки старых браузеров
-npm install --save-dev @babel/core @babel/preset-env
-```
-
 ## Лучшие Практики и Производительность
 
 ### Оптимизация Производительности
 
-Техники для улучшения производительности JavaScript.
+| Действие | Синтаксис |
+| --- | --- |
+| Использование дебаунсированной функции | `const debouncedSearch = debounce(searchFunction, 300)` |
+| Эффективные запросы к DOM | `const elements = document.querySelectorAll('.item')` |
+| for…of | `for (const item of elements) { processItem(item) }` |
 
 ```javascript
 // Дебаунсинг (Debouncing) для частых событий
@@ -894,27 +743,19 @@ function debounce(func, delay) {
 // Использование дебаунсированной функции
 const debouncedSearch = debounce(searchFunction, 300)
 input.addEventListener('input', debouncedSearch)
-
-// Эффективные запросы к DOM
-const elements = document.querySelectorAll('.item')
-// Кэшировать длину, чтобы избежать пересчета
-for (let i = 0, len = elements.length; i < len; i++) {
-  // Обработать elements[i]
-}
 ```
 
 ### Организация Кода и Стандарты
 
-Структурирование кода для удобства сопровождения и читаемости.
+| Действие | Синтаксис |
+| --- | --- |
+| Использовать строгий режим | `'use strict'` |
+| camelCase | `const userName = 'john'` |
+| UPPER_CASE | `const API_URL = 'https://api.example.com'` |
+| const | `const config = { theme: 'dark' }` |
+| let | `let counter = 0` |
 
 ```javascript
-// Использовать строгий режим
-'use strict'
-
-// Соглашения об именовании
-const userName = 'john' // camelCase для переменных
-const API_URL = 'https://api.example.com' // CAPS для констант
-
 // Документация функций
 /**
  * Вычисляет площадь прямоугольника
@@ -925,21 +766,19 @@ const API_URL = 'https://api.example.com' // CAPS для констант
 function calculateArea(width, height) {
   return width * height
 }
-
-// Использовать const по умолчанию, let при необходимости переназначения
-const config = { theme: 'dark' }
-let counter = 0
 ```
 
 ## Тестирование JavaScript Кода
 
 ### Модульное Тестирование с Jest
 
-Написание и запуск тестов для функций JavaScript.
+| Действие | Синтаксис |
+| --- | --- |
+| Jest | `npm install --save-dev jest` |
+| toBe | `expect(add(1, 2)).toBe(3)` |
+| test | `npm test` |
 
 ```javascript
-// Установка Jest: npm install --save-dev jest
-
 // math.js
 export function add(a, b) {
   return a + b
@@ -948,7 +787,9 @@ export function add(a, b) {
 export function multiply(a, b) {
   return a * b
 }
+```
 
+```javascript
 // math.test.js
 import { add, multiply } from './math.js'
 
@@ -959,23 +800,21 @@ test('adds 1 + 2 to equal 3', () => {
 test('multiplies 3 * 4 to equal 12', () => {
   expect(multiply(3, 4)).toBe(12)
 })
-
-// Запуск тестов: npm test
 ```
 
 ### Тестирование в Браузере и Отладка
 
-Отладка JavaScript в инструментах разработчика браузера.
+| Действие | Синтаксис |
+| --- | --- |
+| Установка точек останова | `debugger` |
+| Методы консоли для отладки | `console.log('Variable value:', variable)` |
+| assert | `console.assert(x > 0, 'x should be positive')` |
+| trace | `console.trace('Function call stack')` |
+| Измерение производительности | `performance.mark('start')` |
+| measure | `performance.measure('operation', 'start', 'end')` |
+| Просмотр записей производительности | `const measurements = performance.getEntriesByType('measure')` |
 
 ```javascript
-// Установка точек останова
-debugger // Приостанавливает выполнение в инструментах разработчика
-
-// Методы консоли для отладки
-console.log('Variable value:', variable)
-console.assert(x > 0, 'x should be positive')
-console.trace('Function call stack')
-
 // Измерение производительности
 performance.mark('start')
 // ... код для измерения
@@ -988,7 +827,7 @@ const measurements = performance.getEntriesByType('measure')
 
 ## Соответствующие Ссылки
 
-- <router-link to="/html">Шпаргалка по HTML</router-link>
-- <router-link to="/css">Шпаргалка по CSS</router-link>
-- <router-link to="/react">Шпаргалка по React</router-link>
-- <router-link to="/web-development">Шпаргалка по Веб-Разработке</router-link>
+- [Шпаргалка по HTML](./html.md)
+- [Шпаргалка по CSS](./css.md)
+- [Шпаргалка по React](./react.md)
+- [Шпаргалка по Веб-Разработке](./web-development.md)

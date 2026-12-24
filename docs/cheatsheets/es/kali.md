@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Hoja de trucos de comandos Kali | LabEx'
 description: 'Hoja de trucos de comandos Kali para pruebas de penetración. Referencia rápida para apt, redes, Nmap, Metasploit, SQLmap, Hydra, John, pruebas web, herramientas inalámbricas y comandos forenses.'
 pdfUrl: '/cheatsheets/pdf/kali-linux-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Hoja de trucos de comandos Kali
-</base-title>
+# Hoja de trucos de comandos Kali
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/es/learn/kali">Practica comandos Kali con laboratorios prácticos</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Use esta hoja de trucos de comandos Kali como referencia rápida para flujos de pruebas de penetración. Cubre configuración del sistema, escaneo de red, enumeración, evaluación de vulnerabilidades, Metasploit, SQLmap, ataques de contraseñas, pruebas web, herramientas inalámbricas, forense, informes y auditoría responsable.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Practica comandos Kali con laboratorios prácticos](https://labex.io/es/learn/kali)
+>
+> Use esta hoja de trucos de comandos Kali como referencia rápida para flujos de pruebas de penetración. Cubre configuración del sistema, escaneo de red, enumeración, evaluación de vulnerabilidades, Metasploit, SQLmap, ataques de contraseñas, pruebas web, herramientas inalámbricas, forense, informes y auditoría responsable.
 
 ## Configuración y Puesta a Punto del Sistema
 
@@ -94,20 +86,16 @@ export WORDLIST=/usr/share/wordlists/rockyou.txt
 env | grep TARGET
 ```
 
-<BaseQuiz id="kali-env-1" correct="C">
-  <template #question>
-    ¿Qué sucede con las variables de entorno establecidas con <code>export</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Persisten a través de reinicios del sistema</BaseQuizOption>
-  <BaseQuizOption value="B">Solo están disponibles en el archivo actual</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Están disponibles para el shell actual y los procesos hijos</BaseQuizOption>
-  <BaseQuizOption value="D">Son variables globales del sistema</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Las variables de entorno establecidas con <code>export</code> están disponibles para la sesión de shell actual y todos los procesos hijos generados a partir de ella. Se pierden cuando finaliza la sesión del shell a menos que se añadan a archivos de configuración del shell como <code>.bashrc</code>.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-env-1
+¿Qué sucede con las variables de entorno establecidas con `export`?
+
+- [ ] Persisten a través de reinicios del sistema
+- [ ] Solo están disponibles en el archivo actual
+- [x] Están disponibles para el shell actual y los procesos hijos
+- [ ] Son variables globales del sistema
+
+Las variables de entorno establecidas con `export` están disponibles para la sesión de shell actual y todos los procesos hijos generados a partir de ella. Se pierden cuando finaliza la sesión del shell a menos que se añadan a archivos de configuración del shell como `.bashrc`.
+:::
 
 ### Instalación de Herramientas: `apt install`
 
@@ -154,20 +142,16 @@ nmap -sU 192.168.1.1
 nmap -sS 192.168.1.1
 ```
 
-<BaseQuiz id="kali-nmap-1" correct="B">
-  <template #question>
-    ¿Qué hace <code>nmap -sS</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Realiza un escaneo UDP</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Realiza un escaneo SYN sigiloso (escaneo medio abierto)</BaseQuizOption>
-  <BaseQuizOption value="C">Escanea todos los puertos</BaseQuizOption>
-  <BaseQuizOption value="D">Realiza detección de SO</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    El indicador <code>-sS</code> realiza un escaneo SYN (también llamado escaneo medio abierto) porque nunca completa el handshake TCP. Envía paquetes SYN y analiza las respuestas, haciéndolo más sigiloso que un escaneo de conexión TCP completo.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-nmap-1
+¿Qué hace `nmap -sS`?
+
+- [ ] Realiza un escaneo UDP
+- [x] Realiza un escaneo SYN sigiloso (escaneo medio abierto)
+- [ ] Escanea todos los puertos
+- [ ] Realiza detección de SO
+
+El indicador `-sS` realiza un escaneo SYN (también llamado escaneo medio abierto) porque nunca completa el handshake TCP. Envía paquetes SYN y analiza las respuestas, haciéndolo más sigiloso que un escaneo de conexión TCP completo.
+:::
 
 ### Enumeración de Servicios: `nmap -sV`
 
@@ -180,20 +164,18 @@ nmap -sV 192.168.1.1
 nmap -O 192.168.1.1
 ```
 
-<BaseQuiz id="kali-enumeration-1" correct="A">
-  <template #question>
-    ¿Qué hace <code>nmap -sV</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Detecta versiones de servicios en puertos abiertos</BaseQuizOption>
-  <BaseQuizOption value="B">Escanea solo puertos de control de versión</BaseQuizOption>
-  <BaseQuizOption value="C">Muestra solo servicios vulnerables</BaseQuizOption>
-  <BaseQuizOption value="D">Realiza solo detección de SO</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    El indicador <code>-sV</code> habilita la detección de versiones, que sondea los puertos abiertos para determinar qué servicio y versión se están ejecutando. Esto es útil para identificar vulnerabilidades potenciales asociadas con versiones de software específicas.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-enumeration-1
+¿Qué hace `nmap -sV`?
+
+- [x] Detecta versiones de servicios en puertos abiertos
+- [ ] Escanea solo puertos de control de versión
+- [ ] Muestra solo servicios vulnerables
+- [ ] Realiza solo detección de SO
+
+El indicador `-sV` habilita la detección de versiones, que sondea los puertos abiertos para determinar qué servicio y versión se están ejecutando. Esto es útil para identificar vulnerabilidades potenciales asociadas con versiones de software específicas.
+:::
+
+```bash
 # Escaneo con scripts
 nmap -sC 192.168.1.1
 # Escaneo exhaustivo
@@ -797,11 +779,11 @@ tmux attach -t pentest
 
 ## Enlaces Relevantes
 
-- <router-link to="/linux">Hoja de Trucos de Linux</router-link>
-- <router-link to="/shell">Hoja de Trucos de Shell</router-link>
-- <router-link to="/cybersecurity">Hoja de Trucos de Ciberseguridad</router-link>
-- <router-link to="/nmap">Hoja de Trucos de Nmap</router-link>
-- <router-link to="/wireshark">Hoja de Trucos de Wireshark</router-link>
-- <router-link to="/hydra">Hoja de Trucos de Hydra</router-link>
-- <router-link to="/devops">Hoja de Trucos de DevOps</router-link>
-- <router-link to="/docker">Hoja de Trucos de Docker</router-link>
+- [Hoja de Trucos de Linux](./linux.md)
+- [Hoja de Trucos de Shell](./shell.md)
+- [Hoja de Trucos de Ciberseguridad](./cybersecurity.md)
+- [Hoja de Trucos de Nmap](./nmap.md)
+- [Hoja de Trucos de Wireshark](./wireshark.md)
+- [Hoja de Trucos de Hydra](./hydra.md)
+- [Hoja de Trucos de DevOps](./devops.md)
+- [Hoja de Trucos de Docker](./docker.md)

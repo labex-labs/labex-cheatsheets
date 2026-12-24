@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Kali Befehle Spickzettel | LabEx'
 description: 'Kali Befehle Spickzettel für Penetrationstests. Schnelle Referenz für apt, Netzwerk, Nmap, Metasploit, SQLmap, Hydra, John, Webtests, Wireless-Tools und Forensik-Befehle.'
 pdfUrl: '/cheatsheets/pdf/kali-linux-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Kali Befehle Spickzettel
-</base-title>
+# Kali Befehle Spickzettel
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/de/learn/kali">Kali-Befehle mit praktischen Labs üben</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Nutzen Sie diesen Kali Befehle Spickzettel als schnelle Referenz für Penetrationstest-Workflows. Er behandelt Systemsetup, Netzwerk-Scanning, Enumeration, Schwachstellenbewertung, Metasploit, SQLmap, Passwortangriffe, Webtests, Wireless-Tools, Forensik, Reporting und verantwortungsvolle Sicherheitsaudits.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Kali-Befehle mit praktischen Labs üben](https://labex.io/de/learn/kali)
+>
+> Nutzen Sie diesen Kali Befehle Spickzettel als schnelle Referenz für Penetrationstest-Workflows. Er behandelt Systemsetup, Netzwerk-Scanning, Enumeration, Schwachstellenbewertung, Metasploit, SQLmap, Passwortangriffe, Webtests, Wireless-Tools, Forensik, Reporting und verantwortungsvolle Sicherheitsaudits.
 
 ## System-Setup & Konfiguration
 
@@ -94,20 +86,16 @@ export WORDLIST=/usr/share/wordlists/rockyou.txt
 env | grep TARGET
 ```
 
-<BaseQuiz id="kali-env-1" correct="C">
-  <template #question>
-    Was passiert mit Umgebungsvariablen, die mit <code>export</code> gesetzt werden?
-  </template>
-  
-  <BaseQuizOption value="A">Sie bleiben über Systemneustarts hinaus bestehen</BaseQuizOption>
-  <BaseQuizOption value="B">Sie sind nur in der aktuellen Datei verfügbar</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Sie sind für die aktuelle Shell und Kindprozesse verfügbar</BaseQuizOption>
-  <BaseQuizOption value="D">Sie sind globale Systemvariablen</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Umgebungsvariablen, die mit <code>export</code> gesetzt werden, sind für die aktuelle Shell-Sitzung und alle daraus erzeugten Kindprozesse verfügbar. Sie gehen verloren, wenn die Shell-Sitzung beendet wird, es sei denn, sie werden in Shell-Konfigurationsdateien wie <code>.bashrc</code> hinzugefügt.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-env-1
+Was passiert mit Umgebungsvariablen, die mit `export` gesetzt werden?
+
+- [ ] Sie bleiben über Systemneustarts hinaus bestehen
+- [ ] Sie sind nur in der aktuellen Datei verfügbar
+- [x] Sie sind für die aktuelle Shell und Kindprozesse verfügbar
+- [ ] Sie sind globale Systemvariablen
+
+Umgebungsvariablen, die mit `export` gesetzt werden, sind für die aktuelle Shell-Sitzung und alle daraus erzeugten Kindprozesse verfügbar. Sie gehen verloren, wenn die Shell-Sitzung beendet wird, es sei denn, sie werden in Shell-Konfigurationsdateien wie `.bashrc` hinzugefügt.
+:::
 
 ### Tool-Installation: `apt install`
 
@@ -154,20 +142,16 @@ nmap -sU 192.168.1.1
 nmap -sS 192.168.1.1
 ```
 
-<BaseQuiz id="kali-nmap-1" correct="B">
-  <template #question>
-    Was bewirkt <code>nmap -sS</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Führt einen UDP-Scan durch</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Führt einen Stealth-SYN-Scan durch (Halb-offener Scan)</BaseQuizOption>
-  <BaseQuizOption value="C">Scannt alle Ports</BaseQuizOption>
-  <BaseQuizOption value="D">Führt eine Betriebssystemerkennung durch</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Das Flag <code>-sS</code> führt einen SYN-Scan durch (auch Halb-offener Scan genannt), da es den TCP-Handshake niemals abschließt. Es sendet SYN-Pakete und analysiert Antworten, was es heimlicher macht als einen vollständigen TCP-Connect-Scan.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-nmap-1
+Was bewirkt `nmap -sS`?
+
+- [ ] Führt einen UDP-Scan durch
+- [x] Führt einen Stealth-SYN-Scan durch (Halb-offener Scan)
+- [ ] Scannt alle Ports
+- [ ] Führt eine Betriebssystemerkennung durch
+
+Das Flag `-sS` führt einen SYN-Scan durch (auch Halb-offener Scan genannt), da es den TCP-Handshake niemals abschließt. Es sendet SYN-Pakete und analysiert Antworten, was es heimlicher macht als einen vollständigen TCP-Connect-Scan.
+:::
 
 ### Dienst-Enumeration: `nmap -sV`
 
@@ -180,20 +164,18 @@ nmap -sV 192.168.1.1
 nmap -O 192.168.1.1
 ```
 
-<BaseQuiz id="kali-enumeration-1" correct="A">
-  <template #question>
-    Was bewirkt <code>nmap -sV</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Erkennt laufende Dienstversionen auf offenen Ports</BaseQuizOption>
-  <BaseQuizOption value="B">Scannt nur Versionskontroll-Ports</BaseQuizOption>
-  <BaseQuizOption value="C">Zeigt nur anfällige Dienste an</BaseQuizOption>
-  <BaseQuizOption value="D">Führt nur die Betriebssystemerkennung durch</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Das Flag <code>-sV</code> aktiviert die Versionserkennung, die offene Ports abfragt, um festzustellen, welcher Dienst und welche Version läuft. Dies ist nützlich, um potenzielle Schwachstellen zu identifizieren, die mit bestimmten Softwareversionen verbunden sind.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-enumeration-1
+Was bewirkt `nmap -sV`?
+
+- [x] Erkennt laufende Dienstversionen auf offenen Ports
+- [ ] Scannt nur Versionskontroll-Ports
+- [ ] Zeigt nur anfällige Dienste an
+- [ ] Führt nur die Betriebssystemerkennung durch
+
+Das Flag `-sV` aktiviert die Versionserkennung, die offene Ports abfragt, um festzustellen, welcher Dienst und welche Version läuft. Dies ist nützlich, um potenzielle Schwachstellen zu identifizieren, die mit bestimmten Softwareversionen verbunden sind.
+:::
+
+```bash
 # Skript-Scanning
 nmap -sC 192.168.1.1
 # Umfassender Scan
@@ -797,11 +779,11 @@ tmux attach -t pentest
 
 ## Relevante Links
 
-- <router-link to="/linux">Linux Spickzettel</router-link>
-- <router-link to="/shell">Shell Spickzettel</router-link>
-- <router-link to="/cybersecurity">Cybersecurity Spickzettel</router-link>
-- <router-link to="/nmap">Nmap Spickzettel</router-link>
-- <router-link to="/wireshark">Wireshark Spickzettel</router-link>
-- <router-link to="/hydra">Hydra Spickzettel</router-link>
-- <router-link to="/devops">DevOps Spickzettel</router-link>
-- <router-link to="/docker">Docker Spickzettel</router-link>
+- [Linux Spickzettel](./linux.md)
+- [Shell Spickzettel](./shell.md)
+- [Cybersecurity Spickzettel](./cybersecurity.md)
+- [Nmap Spickzettel](./nmap.md)
+- [Wireshark Spickzettel](./wireshark.md)
+- [Hydra Spickzettel](./hydra.md)
+- [DevOps Spickzettel](./devops.md)
+- [Docker Spickzettel](./docker.md)

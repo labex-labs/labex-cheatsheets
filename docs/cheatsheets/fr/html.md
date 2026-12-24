@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'Fiche de Référence HTML | LabEx'
 description: 'Apprenez le HTML5 avec cette fiche de référence complète. Référence rapide des balises HTML, éléments sémantiques, formulaires, accessibilité et normes de développement web modernes pour les développeurs frontend.'
 pdfUrl: '/cheatsheets/pdf/html-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Feuille de triche HTML
-</base-title>
+# Feuille de triche HTML
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/fr/learn/html">Apprendre le HTML avec des Labs Pratiques</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Apprenez la structure Web HTML grâce à des laboratoires pratiques et des scénarios réels. LabEx propose des cours HTML complets couvrant les éléments essentiels, le balisage sémantique, les formulaires, l'intégration multimédia et les fonctionnalités modernes de HTML5. Maîtrisez la structure de page Web efficace et l'organisation du contenu pour les flux de travail de développement Web modernes.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Apprendre le HTML avec des Labs Pratiques](https://labex.io/fr/learn/html)
+>
+> Apprenez la structure Web HTML grâce à des laboratoires pratiques et des scénarios réels. LabEx propose des cours HTML complets couvrant les éléments essentiels, le balisage sémantique, les formulaires, l'intégration multimédia et les fonctionnalités modernes de HTML5. Maîtrisez la structure de page Web efficace et l'organisation du contenu pour les flux de travail de développement Web modernes.
 
 ## Structure du Document HTML
 
 ### Document HTML de Base : `<!DOCTYPE html>`
 
-Chaque document HTML commence par une déclaration de type de document et suit une structure standard.
+| Action | Syntaxe |
+| --- | --- |
+| Chaque document HTML commence par une déclaration de type de document et suit une structure standard. | `<!doctype html>` |
 
 ```html
 <!DOCTYPE html>
@@ -39,41 +33,34 @@ Chaque document HTML commence par une déclaration de type de document et suit u
 </html>
 ```
 
-<BaseQuiz id="html-doctype-1" correct="A">
-  <template #question>
-    Quel est le but de <code><!DOCTYPE html></code> ?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Il déclare le type de document et la version HTML</BaseQuizOption>
-  <BaseQuizOption value="B">Il crée un nouvel élément HTML</BaseQuizOption>
-  <BaseQuizOption value="C">Il lie une feuille de style externe</BaseQuizOption>
-  <BaseQuizOption value="D">Il définit le titre de la page</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    La déclaration <code><!DOCTYPE html></code> indique au navigateur quelle version de HTML le document utilise. Pour HTML5, cette déclaration simple est suffisante et doit être la première ligne de chaque document HTML.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-doctype-1
+Quel est le but de `<!DOCTYPE html>` ?
+
+- [x] Il déclare le type de document et la version HTML
+- [ ] Il crée un nouvel élément HTML
+- [ ] Il lie une feuille de style externe
+- [ ] Il définit le titre de la page
+
+La déclaration `<!DOCTYPE html>` indique au navigateur quelle version de HTML le document utilise. Pour HTML5, cette déclaration simple est suffisante et doit être la première ligne de chaque document HTML.
+:::
 
 ### Éléments Head : `<head>`
 
-La section head contient les métadonnées sur le document.
+<!-- quick: <meta charset="utf-8"> -->
 
-```html
-<!-- Encodage des caractères -->
-<meta charset="UTF-8" />
-<!-- Viewport pour la conception réactive -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- Description de la page -->
-<meta name="description" content="Description de la page" />
-<!-- Lien vers la feuille de style CSS -->
-<link rel="stylesheet" href="styles.css" />
-<!-- Lien vers le favicon -->
-<link rel="icon" href="favicon.ico" />
-```
+| Action | Syntaxe |
+| --- | --- |
+| Encodage des caractères | `<meta charset="UTF-8" />` |
+| Viewport pour la conception réactive | `<meta name="viewport" content="width=device-width, initial-scale=1.0" />` |
+| Description de la page | `<meta name="description" content="Description de la page" />` |
+| Lien vers la feuille de style CSS | `<link rel="stylesheet" href="styles.css" />` |
+| Lien vers le favicon | `<link rel="icon" href="favicon.ico" />` |
 
 ### Commentaires HTML : `<!-- -->`
 
-Les commentaires ne sont pas affichés mais aident à documenter votre code.
+| Action | Syntaxe |
+| --- | --- |
+| Les commentaires ne sont pas affichés mais aident à documenter votre code. | `<!-- Note -->` |
 
 ```html
 <!-- Ceci est un commentaire -->
@@ -85,7 +72,9 @@ Les commentaires ne sont pas affichés mais aident à documenter votre code.
 
 ### Anatomie des Éléments HTML
 
-Les éléments HTML se composent de balises d'ouverture, de contenu et de balises de fermeture.
+| Action | Syntaxe |
+| --- | --- |
+| Les éléments HTML se composent de balises d'ouverture, de contenu et de balises de fermeture. | `<a href="/docs">Docs</a>` |
 
 ```html
 <!-- Élément avec contenu -->
@@ -106,7 +95,9 @@ Les éléments HTML se composent de balises d'ouverture, de contenu et de balise
 
 ### Titres : `h1` à `h6`
 
-Définissent la hiérarchie et l'importance des sections de contenu.
+| Action | Syntaxe |
+| --- | --- |
+| Définissent la hiérarchie et l'importance des sections de contenu. | `<h1>Page title</h1>` |
 
 ```html
 <h1>Titre Principal</h1>
@@ -117,24 +108,22 @@ Définissent la hiérarchie et l'importance des sections de contenu.
 <h6>Titre le Plus Petit</h6>
 ```
 
-<BaseQuiz id="html-headings-1" correct="B">
-  <template #question>
-    Quelle est la hiérarchie correcte des titres ?
-  </template>
-  
-  <BaseQuizOption value="A">h1 doit être utilisé plusieurs fois sur une page</BaseQuizOption>
-  <BaseQuizOption value="B" correct>h1 doit être utilisé une seule fois comme titre principal, suivi de h2, h3, etc.</BaseQuizOption>
-  <BaseQuizOption value="C">Tous les titres ont la même importance</BaseQuizOption>
-  <BaseQuizOption value="D">h6 est le titre le plus important</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Les titres HTML doivent suivre une hiérarchie logique : utilisez un seul <code>h1</code> pour le titre principal de la page, puis <code>h2</code> pour les sections majeures, <code>h3</code> pour les sous-sections, et ainsi de suite. Ceci est utile pour l'accessibilité et le SEO.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-headings-1
+Quelle est la hiérarchie correcte des titres ?
+
+- [ ] h1 doit être utilisé plusieurs fois sur une page
+- [x] h1 doit être utilisé une seule fois comme titre principal, suivi de h2, h3, etc.
+- [ ] Tous les titres ont la même importance
+- [ ] h6 est le titre le plus important
+
+Les titres HTML doivent suivre une hiérarchie logique : utilisez un seul `h1` pour le titre principal de la page, puis `h2` pour les sections majeures, `h3` pour les sous-sections, et ainsi de suite. Ceci est utile pour l'accessibilité et le SEO.
+:::
 
 ### Paragraphes : `p`
 
-L'élément le plus courant pour les blocs de contenu textuel.
+| Action | Syntaxe |
+| --- | --- |
+| L'élément le plus courant pour les blocs de contenu textuel. | `<p>Text</p>` |
 
 ```html
 <p>
@@ -149,7 +138,9 @@ L'élément le plus courant pour les blocs de contenu textuel.
 
 ### Formatage de Texte : `<strong>`, `<em>`, `<b>`, `<i>`
 
-Éléments pour mettre en évidence et styliser le texte en ligne.
+| Action | Syntaxe |
+| --- | --- |
+| Éléments pour mettre en évidence et styliser le texte en ligne. | `<strong>Important</strong> <em>Emphasis</em>` |
 
 ```html
 <strong>Importance forte (gras)</strong>
@@ -165,7 +156,9 @@ L'élément le plus courant pour les blocs de contenu textuel.
 
 ### Sauts de Ligne et Espacement : `<br>`, `<hr>`, `<pre>`
 
-Contrôler le flux de texte et l'espacement dans le contenu.
+| Action | Syntaxe |
+| --- | --- |
+| Contrôler le flux de texte et l'espacement dans le contenu. | `<pre>Line 1<br>Line 2</pre>` |
 
 ```html
 <!-- Saut de ligne -->
@@ -187,7 +180,9 @@ Ligne 2
 
 ### Listes Non Ordonnées : `<ul>`
 
-Crée des listes à puces pour les éléments non séquentiels.
+| Action | Syntaxe |
+| --- | --- |
+| Crée des listes à puces pour les éléments non séquentiels. | `<ul><li>Item</li></ul>` |
 
 ```html
 <ul>
@@ -209,7 +204,9 @@ Crée des listes à puces pour les éléments non séquentiels.
 
 ### Listes Ordonnées : `<ol>`
 
-Crée des listes numérotées pour les éléments séquentiels.
+| Action | Syntaxe |
+| --- | --- |
+| Crée des listes numérotées pour les éléments séquentiels. | `<ol><li>First</li></ol>` |
 
 ```html
 <ol>
@@ -231,7 +228,9 @@ Crée des listes numérotées pour les éléments séquentiels.
 
 ### Listes de Description : `<dl>`
 
-Crée des listes de termes et de leurs descriptions.
+| Action | Syntaxe |
+| --- | --- |
+| Crée des listes de termes et de leurs descriptions. | `<dl><dt>Term</dt><dd>Definition</dd></dl>` |
 
 ```html
 <dl>
@@ -248,7 +247,11 @@ Crée des listes de termes et de leurs descriptions.
 
 ### Liens et Navigation : `<a>`
 
-Crée des hyperliens et des structures de navigation.
+<!-- quick: <a href="/docs">Docs</a> -->
+
+| Action | Syntaxe |
+| --- | --- |
+| Crée des hyperliens et des structures de navigation. | `<a href="#intro">Introduction</a>` |
 
 ```html
 <!-- Lien de base -->
@@ -264,26 +267,24 @@ Crée des hyperliens et des structures de navigation.
 <h2 id="section1">Section 1</h2>
 ```
 
-<BaseQuiz id="html-links-1" correct="B">
-  <template #question>
-    Que fait <code>target="_blank"</code> dans une balise ancre ?
-  </template>
-  
-  <BaseQuizOption value="A">Ouvre le lien dans la même fenêtre</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Ouvre le lien dans un nouvel onglet ou une nouvelle fenêtre</BaseQuizOption>
-  <BaseQuizOption value="C">Ferme la fenêtre actuelle</BaseQuizOption>
-  <BaseQuizOption value="D">Télécharge le lien</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    L'attribut <code>target="_blank"</code> ouvre la page liée dans un nouvel onglet ou une nouvelle fenêtre du navigateur, permettant aux utilisateurs de garder la page originale ouverte.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-links-1
+Que fait `target="_blank"` dans une balise ancre ?
+
+- [ ] Ouvre le lien dans la même fenêtre
+- [x] Ouvre le lien dans un nouvel onglet ou une nouvelle fenêtre
+- [ ] Ferme la fenêtre actuelle
+- [ ] Télécharge le lien
+
+L'attribut `target="_blank"` ouvre la page liée dans un nouvel onglet ou une nouvelle fenêtre du navigateur, permettant aux utilisateurs de garder la page originale ouverte.
+:::
 
 ## Formulaires et Éléments d'Entrée
 
 ### Structure de Formulaire de Base : `<form>`
 
-La base de la collecte des entrées utilisateur.
+| Action | Syntaxe |
+| --- | --- |
+| La base de la collecte des entrées utilisateur. | `<form method="post"><button>Submit</button></form>` |
 
 ```html
 <form action="/submit" method="POST">
@@ -299,7 +300,11 @@ La base de la collecte des entrées utilisateur.
 
 ### Types d'Entrée : `<input>`
 
-Divers types d'entrée pour différents besoins de collecte de données.
+<!-- quick: <input type="email" name="email"> -->
+
+| Action | Syntaxe |
+| --- | --- |
+| Divers types d'entrée pour différents besoins de collecte de données. | `<input type="email" name="email">` |
 
 ```html
 <!-- Entrées texte -->
@@ -319,7 +324,9 @@ Divers types d'entrée pour différents besoins de collecte de données.
 
 ### Contrôles de Formulaire : `<checkbox>`, `<radio>`, `<select>`, `<textarea>`
 
-Éléments de formulaire supplémentaires pour l'interaction utilisateur.
+| Action | Syntaxe |
+| --- | --- |
+| Éléments de formulaire supplémentaires pour l'interaction utilisateur. | `<label><input type="checkbox" name="news"> News</label>` |
 
 ```html
 <!-- Cases à cocher -->
@@ -347,7 +354,9 @@ Divers types d'entrée pour différents besoins de collecte de données.
 
 ### Validation de Formulaire : `required`, `min`, `max`, `pattern`
 
-Attributs de validation de formulaire HTML intégrés.
+| Action | Syntaxe |
+| --- | --- |
+| Attributs de validation de formulaire HTML intégrés. | `<input type="number" min="1" max="10" required>` |
 
 ```html
 <input type="text" required />
@@ -357,26 +366,26 @@ Attributs de validation de formulaire HTML intégrés.
 <input type="text" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" />
 ```
 
-<BaseQuiz id="html-validation-1" correct="A">
-  <template #question>
-    Que fait l'attribut <code>required</code> dans une entrée HTML ?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Empêche la soumission du formulaire si le champ est vide</BaseQuizOption>
-  <BaseQuizOption value="B">Rend le champ en lecture seule</BaseQuizOption>
-  <BaseQuizOption value="C">Masque le champ</BaseQuizOption>
-  <BaseQuizOption value="D">Définit une valeur par défaut</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    L'attribut <code>required</code> rend un champ d'entrée obligatoire. Si le champ est vide lors de la soumission du formulaire, le navigateur empêchera la soumission et affichera un message de validation.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-validation-1
+Que fait l'attribut `required` dans une entrée HTML ?
+
+- [x] Empêche la soumission du formulaire si le champ est vide
+- [ ] Rend le champ en lecture seule
+- [ ] Masque le champ
+- [ ] Définit une valeur par défaut
+
+L'attribut `required` rend un champ d'entrée obligatoire. Si le champ est vide lors de la soumission du formulaire, le navigateur empêchera la soumission et affichera un message de validation.
+:::
 
 ## Éléments Multimédias
 
 ### Images : `<img>`, `<picture>`
 
-Afficher des images avec divers attributs et options.
+<!-- quick: <img src="map.png" alt="Site map"> -->
+
+| Action | Syntaxe |
+| --- | --- |
+| Afficher des images avec divers attributs et options. | `<img src="cat.jpg" alt="A sleeping cat">` |
 
 ```html
 <!-- Image de base -->
@@ -395,7 +404,9 @@ Afficher des images avec divers attributs et options.
 
 ### Audio : `<audio>`
 
-Intégrer du contenu audio avec des commandes de lecture.
+| Action | Syntaxe |
+| --- | --- |
+| Intégrer du contenu audio avec des commandes de lecture. | `<audio src="clip.ogg" controls></audio>` |
 
 ```html
 <!-- Audio de base -->
@@ -412,7 +423,9 @@ Intégrer du contenu audio avec des commandes de lecture.
 
 ### Vidéo : `<video>`
 
-Intégrer du contenu vidéo avec des options complètes.
+| Action | Syntaxe |
+| --- | --- |
+| Intégrer du contenu vidéo avec des options complètes. | `<video src="clip.mp4" controls></video>` |
 
 ```html
 <!-- Vidéo de base -->
@@ -430,7 +443,9 @@ Intégrer du contenu vidéo avec des options complètes.
 
 ### Contenu Intégré : `<iframe>`
 
-Intégrer du contenu et des applications externes.
+| Action | Syntaxe |
+| --- | --- |
+| Intégrer du contenu et des applications externes. | `<iframe src="/map" title="Map"></iframe>` |
 
 ```html
 <!-- iFrame pour contenu externe -->
@@ -449,7 +464,9 @@ Intégrer du contenu et des applications externes.
 
 ### Structure de Tableau de Base : `<table>`
 
-Créer des affichages de données structurées avec des tableaux.
+| Action | Syntaxe |
+| --- | --- |
+| Créer des affichages de données structurées avec des tableaux. | `<table><tr><th>Name</th><td>Sam</td></tr></table>` |
 
 ```html
 <table>
@@ -477,7 +494,9 @@ Créer des affichages de données structurées avec des tableaux.
 
 ### Fonctionnalités Avancées de Tableau : `rowspan`, `colspan`, `<caption>`
 
-Fonctionnalité de tableau améliorée avec fusion et regroupement.
+| Action | Syntaxe |
+| --- | --- |
+| Fonctionnalité de tableau améliorée avec fusion et regroupement. | `<th colspan="2">Total</th>` |
 
 ```html
 <table>
@@ -513,7 +532,9 @@ Fonctionnalité de tableau améliorée avec fusion et regroupement.
 
 ### Éléments de Structure de Page : `<header>`, `<nav>`, `<main>`, `<footer>`
 
-Définissent les principales sections de la mise en page de votre page.
+| Action | Syntaxe |
+| --- | --- |
+| Définissent les principales sections de la mise en page de votre page. | `<main><h1>Overview</h1></main>` |
 
 ```html
 <!-- En-tête de page -->
@@ -547,7 +568,9 @@ Définissent les principales sections de la mise en page de votre page.
 
 ### Éléments de Groupement de Contenu : `<section>`, `<article>`, `<div>`, `<figure>`
 
-Organisent et regroupent les sections de contenu associées.
+| Action | Syntaxe |
+| --- | --- |
+| Organisent et regroupent les sections de contenu associées. | `<article><h2>Title</h2><p>Text</p></article>` |
 
 ```html
 <!-- Section générique -->
@@ -578,28 +601,23 @@ Organisent et regroupent les sections de contenu associées.
 
 ### Attributs Globaux : `id`, `class`, `title`, `data-*`
 
-Attributs pouvant être utilisés sur n'importe quel élément HTML.
-
-```html
-<!-- ID pour identification unique -->
-<div id="unique-element">Contenu</div>
-<!-- Classe pour le style et la sélection -->
-<p class="highlight important">Texte</p>
-<!-- Titre pour les info-bulles -->
-<span title="Ceci est une info-bulle">Survolez-moi</span>
-<!-- Attributs de données -->
-<div data-user-id="123" data-role="admin">Utilisateur</div>
-<!-- Langue -->
-<p lang="es">Hola mundo</p>
-<!-- Direction du contenu -->
-<p dir="rtl">Texte de droite à gauche</p>
-<!-- Éléments masqués -->
-<div hidden>Ceci ne sera pas affiché</div>
-```
+| Action | Syntaxe |
+| --- | --- |
+| ID pour identification unique | `<div id="unique-element">Contenu</div>` |
+| Classe pour le style et la sélection | `<p class="highlight important">Texte</p>` |
+| Titre pour les info-bulles | `<span title="Ceci est une info-bulle">Survolez-moi</span>` |
+| Attributs de données | `<div data-user-id="123" data-role="admin">Utilisateur</div>` |
+| Langue | `<p lang="es">Hola mundo</p>` |
+| Direction du contenu | `<p dir="rtl">Texte de droite à gauche</p>` |
+| Éléments masqués | `<div hidden>Ceci ne sera pas affiché</div>` |
 
 ### Attributs d'Accessibilité : `alt`, `aria-*`, `tabindex`, `role`
 
-Attributs qui améliorent l'accessibilité et l'expérience utilisateur.
+<!-- quick: <button aria-label="Close">×</button> -->
+
+| Action | Syntaxe |
+| --- | --- |
+| Attributs qui améliorent l'accessibilité et l'expérience utilisateur. | `<button aria-label="Close">×</button>` |
 
 ```html
 <!-- Texte alternatif pour les images -->
@@ -622,7 +640,9 @@ Attributs qui améliorent l'accessibilité et l'expérience utilisateur.
 
 ### Nouvelles Fonctionnalités d'Entrée : `color`, `search`, `file`, `datalist`
 
-HTML5 a introduit de nouveaux types d'entrée et des attributs.
+| Action | Syntaxe |
+| --- | --- |
+| HTML5 a introduit de nouveaux types d'entrée et des attributs. | `<input type="color" name="accent">` |
 
 ```html
 <!-- Nouveaux types d'entrée -->
@@ -643,7 +663,9 @@ HTML5 a introduit de nouveaux types d'entrée et des attributs.
 
 ### Canvas et SVG : `<canvas>`, `<svg>`
 
-Capacités graphiques et de dessin en HTML5.
+| Action | Syntaxe |
+| --- | --- |
+| Capacités graphiques et de dessin en HTML5. | `<canvas id="chart" width="300" height="150"></canvas>` |
 
 ```html
 <!-- Canvas pour les graphiques dynamiques -->
@@ -658,7 +680,11 @@ Capacités graphiques et de dessin en HTML5.
 
 ### Détails et Résumé : `<details>`, `<summary>`
 
-Crée des sections de contenu rétractables sans JavaScript.
+<!-- quick: <details><summary>Info</summary>…</details> -->
+
+| Action | Syntaxe |
+| --- | --- |
+| Crée des sections de contenu rétractables sans JavaScript. | `<details><summary>More</summary>Text</details>` |
 
 ```html
 <details>
@@ -677,7 +703,9 @@ Crée des sections de contenu rétractables sans JavaScript.
 
 ### Élément Dialog : `<dialog>`
 
-Fonctionnalité native de boîte de dialogue et de modale.
+| Action | Syntaxe |
+| --- | --- |
+| Fonctionnalité native de boîte de dialogue et de modale. | `<dialog id="info">Details</dialog>` |
 
 ```html
 <!-- Élément Dialog -->
@@ -698,7 +726,9 @@ Fonctionnalité native de boîte de dialogue et de modale.
 
 ### Bonnes Pratiques HTML
 
-Écrire un HTML propre, maintenable et accessible.
+| Action | Syntaxe |
+| --- | --- |
+| Écrire un HTML propre, maintenable et accessible. | `<html lang="en">` |
 
 ```html
 <!-- Déclarer toujours le doctype -->
@@ -721,7 +751,9 @@ Fonctionnalité native de boîte de dialogue et de modale.
 
 ### Validation et Débogage HTML
 
-Assurez-vous que votre HTML est valide et accessible.
+| Action | Syntaxe |
+| --- | --- |
+| Assurez-vous que votre HTML est valide et accessible. | `<!doctype html>` |
 
 ```html
 <!-- Utiliser le validateur HTML W3C -->
@@ -748,7 +780,9 @@ Assurez-vous que votre HTML est valide et accessible.
 
 ### Moteurs de Modèles : Handlebars, Mustache
 
-Génération HTML dynamique avec des langages de modèles.
+| Action | Syntaxe |
+| --- | --- |
+| Génération HTML dynamique avec des langages de modèles. | `<p>{{name}}</p>` |
 
 ```html
 <!-- Modèle Handlebars -->
@@ -769,7 +803,9 @@ Génération HTML dynamique avec des langages de modèles.
 
 ### Composants Web : `<template>`, Éléments Personnalisés
 
-Éléments HTML personnalisés réutilisables.
+| Action | Syntaxe |
+| --- | --- |
+| Éléments HTML personnalisés réutilisables. | `<template id="row"><li></li></template>` |
 
 ```html
 <!-- Définition d'un élément personnalisé -->
@@ -793,7 +829,9 @@ Génération HTML dynamique avec des langages de modèles.
 
 ### Intégration de Framework : React JSX, Modèles Vue
 
-HTML au sein des frameworks JavaScript modernes.
+| Action | Syntaxe |
+| --- | --- |
+| HTML au sein des frameworks JavaScript modernes. | `<div className="item">{name}</div>` |
 
 ```html
 <!-- React JSX -->
@@ -814,11 +852,11 @@ function Component() { return (
 
 ## Liens Pertinents
 
-- <router-link to="/css">Feuille de triche CSS</router-link>
-- <router-link to="/javascript">Feuille de triche JavaScript</router-link>
-- <router-link to="/web-development">Feuille de triche Développement Web</router-link>
-- <router-link to="/react">Feuille de triche React</router-link>
-- <router-link to="/git">Feuille de triche Git</router-link>
-- <router-link to="/linux">Feuille de triche Linux</router-link>
-- <router-link to="/shell">Feuille de triche Shell</router-link>
-- <router-link to="/docker">Feuille de triche Docker</router-link>
+- [Feuille de triche CSS](./css.md)
+- [Feuille de triche JavaScript](./javascript.md)
+- [Feuille de triche Développement Web](./web-development.md)
+- [Feuille de triche React](./react.md)
+- [Feuille de triche Git](./git.md)
+- [Feuille de triche Linux](./linux.md)
+- [Feuille de triche Shell](./shell.md)
+- [Feuille de triche Docker](./docker.md)

@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'React 速查表 | LabEx'
-description: '使用这份全面的 React 速查表学习 React 开发。快速参考 React 钩子、组件、JSX、状态管理、Props 和现代前端开发模式。'
+description: '查阅 JSX、状态管理、事件处理、条件渲染和列表写法。点击事件示例使用上方定义的 open 和 setOpen。'
 pdfUrl: '/cheatsheets/pdf/react-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-React 速查表
-</base-title>
+# React 速查表
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/zh/learn/react">通过实践实验室学习 React</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-通过实践实验室和真实场景学习 React 前端开发。LabEx 提供全面的 React 课程，涵盖基本的组件创建、状态管理、Hooks、事件处理和性能优化。掌握为现代 Web 应用程序构建高效且可维护的用户界面。
-</base-disclaimer-content>
-</base-disclaimer>
+> [通过实践实验室学习 React](https://labex.io/zh/learn/react)
+>
+> 通过实践实验室和真实场景学习 React 前端开发。LabEx 提供全面的 React 课程，涵盖基本的组件创建、状态管理、Hooks、事件处理和性能优化。掌握为现代 Web 应用程序构建高效且可维护的用户界面。
 
 ## 组件创建和 JSX
 
 ### 函数式组件：`function` / `=>`
 
-使用函数语法创建组件。
+| 操作 | 语法 |
+| --- | --- |
+| 使用函数语法创建组件。 | `const Welcome = ({ name }) => <h1>Hello, {name}!</h1>` |
 
 ```javascript
 import React from 'react'
@@ -44,7 +38,9 @@ const Greeting = ({ name }) => <h1>Hello, {name}!</h1>
 
 ### 类组件：`class extends React.Component`
 
-使用 ES6 类语法创建组件。
+| 操作 | 语法 |
+| --- | --- |
+| 使用 ES6 类语法创建组件。 | `class App extends React.Component { render() { return <Home /> } }` |
 
 ```javascript
 import React, { Component } from 'react'
@@ -69,7 +65,11 @@ class Counter extends Component {
 
 ### JSX 元素：`<element>`
 
-在 JavaScript 中编写类似 HTML 的语法。
+<!-- quick: <h1>{title}</h1> -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 在 JavaScript 中编写类似 HTML 的语法。 | `const title = <h1>{message}</h1>` |
 
 ```javascript
 // JSX 元素
@@ -90,7 +90,9 @@ const element = (
 
 ### 组件导出：`export default` / `export`
 
-导出组件以便在其他文件中使用。
+| 操作 | 语法 |
+| --- | --- |
+| 导出组件以便在其他文件中使用。 | `export default App` |
 
 ```javascript
 // 默认导出
@@ -104,25 +106,18 @@ export const Button = () => <button>Click me</button>
 
 ### 组件导入：`import`
 
-从其他文件中导入组件。
-
-```javascript
-// 导入默认组件
-import App from './App'
-
-// 导入命名组件
-import { Button } from './Button'
-
-// 导入多个组件
-import React, { useState, useEffect } from 'react'
-
-// 使用别名导入
-import { Button as MyButton } from './Button'
-```
+| 操作 | 语法 |
+| --- | --- |
+| 导入默认组件 | `import App from './App'` |
+| 导入命名组件 | `import { Button } from './Button'` |
+| 导入多个组件 | `import React, { useState, useEffect } from 'react'` |
+| 使用别名导入 | `import { Button as MyButton } from './Button'` |
 
 ### 片段 (Fragment): `<React.Fragment>` / `<>`
 
-在不添加额外 DOM 节点的情况下对元素进行分组。
+| 操作 | 语法 |
+| --- | --- |
+| 在不添加额外 DOM 节点的情况下对元素进行分组。 | `<><Header /><Main /></>` |
 
 ```javascript
 // 使用 React.Fragment
@@ -146,7 +141,9 @@ return (
 
 ### Props: `props.name`
 
-将数据从父组件传递到子组件。
+| 操作 | 语法 |
+| --- | --- |
+| 将数据从父组件传递到子组件。 | `function User({ name }) { return <span>{name}</span> }` |
 
 ```javascript
 // 接收 props
@@ -169,24 +166,22 @@ function Welcome({ name = 'Guest' }) {
 }
 ```
 
-<BaseQuiz id="react-props-1" correct="B">
-  <template #question>
-    如何在 React 中将数据从父组件传递到子组件？
-  </template>
-  
-  <BaseQuizOption value="A">使用 state 变量</BaseQuizOption>
-  <BaseQuizOption value="B" correct>使用 props</BaseQuizOption>
-  <BaseQuizOption value="C">使用 refs</BaseQuizOption>
-  <BaseQuizOption value="D">使用 context API</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Props（properties 的缩写）是 React 中从父组件向子组件传递数据的首选方式。您在渲染子组件时将 props 作为属性传递。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz react-props-1
+如何在 React 中将数据从父组件传递到子组件？
+
+- [ ] 使用 state 变量
+- [x] 使用 props
+- [ ] 使用 refs
+- [ ] 使用 context API
+
+Props（properties 的缩写）是 React 中从父组件向子组件传递数据的首选方式。您在渲染子组件时将 props 作为属性传递。
+:::
 
 ### PropTypes: `Component.propTypes`
 
-验证传递给组件的 props 类型（需要 prop-types 包）。
+| 操作 | 语法 |
+| --- | --- |
+| 验证传递给组件的 props 类型（需要 prop-types 包）。 | `User.propTypes = { name: PropTypes.string.isRequired }` |
 
 ```javascript
 import PropTypes from 'prop-types'
@@ -211,7 +206,9 @@ Welcome.defaultProps = {
 
 ### Children: `props.children`
 
-访问组件开始和结束标签之间传递的内容。
+| 操作 | 语法 |
+| --- | --- |
+| 访问组件开始和结束标签之间传递的内容。 | `const Box = ({ children }) => <div>{children}</div>` |
 
 ```javascript
 // 使用 children 的组件
@@ -230,7 +227,11 @@ function Card({ children }) {
 
 ### useState Hook: `useState()`
 
-向函数式组件添加状态。
+<!-- quick: const [open, setOpen] = useState(false) -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 向函数式组件添加状态。 | `const [count, setCount] = useState(0)` |
 
 ```javascript
 import React, { useState } from 'react'
@@ -252,24 +253,22 @@ function Form() {
 }
 ```
 
-<BaseQuiz id="react-usestate-1" correct="A">
-  <template #question>
-    <code>useState(0)</code> 返回什么？
-  </template>
-  
-  <BaseQuizOption value="A" correct>一个包含状态值和更新函数的数组</BaseQuizOption>
-  <BaseQuizOption value="B">仅状态值</BaseQuizOption>
-  <BaseQuizOption value="C">一个更新状态的函数</BaseQuizOption>
-  <BaseQuizOption value="D">什么都不返回，它只设置状态</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>useState</code> 返回一个包含两个元素的数组：当前状态值和一个更新它的函数。初始值 (0) 作为参数传入。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz react-usestate-1
+`useState(0)` 返回什么？
+
+- [x] 一个包含状态值和更新函数的数组
+- [ ] 仅状态值
+- [ ] 一个更新状态的函数
+- [ ] 什么都不返回，它只设置状态
+
+`useState` 返回一个包含两个元素的数组：当前状态值和一个更新它的函数。初始值 (0) 作为参数传入。
+:::
 
 ### useEffect Hook: `useEffect()`
 
-在函数式组件中执行副作用操作。
+| 操作 | 语法 |
+| --- | --- |
+| 在函数式组件中执行副作用操作。 | `useEffect(() => { document.title = title }, [title])` |
 
 ```javascript
 import React, { useState, useEffect } from 'react'
@@ -290,24 +289,22 @@ function Timer() {
 }
 ```
 
-<BaseQuiz id="react-useeffect-1" correct="D">
-  <template #question>
-    <code>useEffect(() => {...}, [])</code> 中的空依赖数组 <code>[]</code> 是什么意思？
-  </template>
-  
-  <BaseQuizOption value="A">效果在每次渲染时运行</BaseQuizOption>
-  <BaseQuizOption value="B">效果从不运行</BaseQuizOption>
-  <BaseQuizOption value="C">效果运行两次</BaseQuizOption>
-  <BaseQuizOption value="D" correct>效果仅在初始渲染后运行一次</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    空依赖数组意味着副作用没有依赖项，因此它只在组件挂载后运行一次。这对于只需要运行一次的设置代码非常有用。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz react-useeffect-1
+`useEffect(() => {...}, [])` 中的空依赖数组 `[]` 是什么意思？
+
+- [ ] 效果在每次渲染时运行
+- [ ] 效果从不运行
+- [ ] 效果运行两次
+- [x] 效果仅在初始渲染后运行一次
+
+空依赖数组意味着副作用没有依赖项，因此它只在组件挂载后运行一次。这对于只需要运行一次的设置代码非常有用。
+:::
 
 ### 类组件状态：`this.state` / `setState()`
 
-在类组件中管理状态。
+| 操作 | 语法 |
+| --- | --- |
+| 在类组件中管理状态。 | `this.setState(({ count }) => ({ count: count + 1 }))` |
 
 ```javascript
 class Counter extends React.Component {
@@ -331,7 +328,9 @@ class Counter extends React.Component {
 
 ### 自定义 Hooks: `use...`
 
-创建可重用的有状态逻辑。
+| 操作 | 语法 |
+| --- | --- |
+| 创建可重用的有状态逻辑。 | `function useToggle() { return useState(false) }` |
 
 ```javascript
 // 自定义 hook
@@ -359,24 +358,24 @@ function Counter() {
 
 ## 事件处理
 
-<BaseQuiz id="react-props-2" correct="A">
-  <template #question>
-    PropTypes 在 React 中的目的是什么？
-  </template>
-  
-  <BaseQuizOption value="A" correct>验证传递给组件的 props 的类型</BaseQuizOption>
-  <BaseQuizOption value="B">提高组件性能</BaseQuizOption>
-  <BaseQuizOption value="C">自动样式化组件</BaseQuizOption>
-  <BaseQuizOption value="D">使组件运行更快</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    PropTypes 通过验证组件接收到正确类型的 props 来帮助捕获错误。它们提供运行时类型检查，在开发过程中尤其有用。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz react-props-2
+PropTypes 在 React 中的目的是什么？
+
+- [x] 验证传递给组件的 props 的类型
+- [ ] 提高组件性能
+- [ ] 自动样式化组件
+- [ ] 使组件运行更快
+
+PropTypes 通过验证组件接收到正确类型的 props 来帮助捕获错误。它们提供运行时类型检查，在开发过程中尤其有用。
+:::
 
 ### 点击事件：`onClick`
 
-处理按钮点击和元素交互。
+<!-- quick: onClick={() => setOpen(true)} -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 处理按钮点击和元素交互。 | `<button onClick={handleClick}>Save</button>` |
 
 ```javascript
 function Button() {
@@ -402,7 +401,9 @@ function Button() {
 
 ### 表单事件：`onChange` / `onSubmit`
 
-处理表单输入和提交。
+| 操作 | 语法 |
+| --- | --- |
+| 处理表单输入和提交。 | `<input value={name} onChange={e => setName(e.target.value)} />` |
 
 ```javascript
 function Form() {
@@ -430,7 +431,9 @@ function Form() {
 
 ### 事件对象：`event.target` / `event.preventDefault()`
 
-访问事件属性并控制默认行为。
+| 操作 | 语法 |
+| --- | --- |
+| 访问事件属性并控制默认行为。 | `const handleSubmit = e => e.preventDefault()` |
 
 ```javascript
 function handleInput(event) {
@@ -461,7 +464,9 @@ function List() {
 
 ### 键盘事件：`onKeyDown` / `onKeyUp`
 
-响应键盘交互。
+| 操作 | 语法 |
+| --- | --- |
+| 响应键盘交互。 | `<input onKeyDown={e => e.key === 'Enter' && save()} />` |
 
 ```javascript
 function KeyboardHandler() {
@@ -482,7 +487,11 @@ function KeyboardHandler() {
 
 ### 条件运算符：`&&` / `?:`
 
-根据条件显示/隐藏元素。
+<!-- quick: {open ? <Panel /> : null} -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 根据条件显示/隐藏元素。 | `{isReady ? <Content /> : <Spinner />}` |
 
 ```javascript
 function Greeting({ user }) {
@@ -502,7 +511,9 @@ function Status({ isOnline }) {
 
 ### If/Else 逻辑：`if` 语句
 
-使用传统的 JavaScript 逻辑处理复杂条件。
+| 操作 | 语法 |
+| --- | --- |
+| 使用传统的 JavaScript 逻辑处理复杂条件。 | `if (!user) return <Login />` |
 
 ```javascript
 function UserProfile({ user, isAdmin }) {
@@ -525,7 +536,9 @@ function Component({ data }) {
 
 ### Switch 语句：`switch`
 
-高效处理多个条件。
+| 操作 | 语法 |
+| --- | --- |
+| 高效处理多个条件。 | `switch (status) { case 'loading': return <Spinner /> }` |
 
 ```javascript
 function StatusIcon({ status }) {
@@ -544,7 +557,9 @@ function StatusIcon({ status }) {
 
 ### 动态样式：条件 CSS
 
-根据组件状态或 props 应用样式。
+| 操作 | 语法 |
+| --- | --- |
+| 根据组件状态或 props 应用样式。 | `<p className={active ? 'active' : ''}>{name}</p>` |
 
 ```javascript
 function Button({ variant, disabled }) {
@@ -568,7 +583,11 @@ function Button({ variant, disabled }) {
 
 ### Map 函数：`array.map()`
 
-根据数组数据渲染组件列表。
+<!-- quick: {ids.map(id => <li key={id}>{id}</li>)} -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 根据数组数据渲染组件列表。 | `{items.map(item => <li key={item.id}>{item.name}</li>)}` |
 
 ```javascript
 function TodoList({ todos }) {
@@ -595,7 +614,9 @@ function ItemList({ items }) {
 
 ### Key: `key` 属性
 
-为列表项提供唯一的标识符以优化渲染。
+| 操作 | 语法 |
+| --- | --- |
+| 为列表项提供唯一的标识符以优化渲染。 | `<Row key={item.id} item={item} />` |
 
 ```javascript
 // 好：使用唯一 ID
@@ -625,7 +646,9 @@ function CommentList({ comments }) {
 
 ### Filter 和 Map: 数组方法
 
-在渲染之前处理数组。
+| 操作 | 语法 |
+| --- | --- |
+| 在渲染之前处理数组。 | `{items.filter(x => x.active).map(x => <Row key={x.id} item={x} />)}` |
 
 ```javascript
 function TaskList({ tasks, showCompleted }) {
@@ -646,7 +669,9 @@ function TaskList({ tasks, showCompleted }) {
 
 ### 空状态：处理空数组
 
-在列表为空时显示适当的内容。
+| 操作 | 语法 |
+| --- | --- |
+| 在列表为空时显示适当的内容。 | `if (!items.length) return <p>No items</p>` |
 
 ```javascript
 function ProductList({ products }) {
@@ -667,7 +692,9 @@ function ProductList({ products }) {
 
 ### React.memo: `React.memo()`
 
-防止函数式组件不必要的重新渲染。
+| 操作 | 语法 |
+| --- | --- |
+| 防止函数式组件不必要的重新渲染。 | `const Row = React.memo(ItemRow)` |
 
 ```javascript
 const ExpensiveComponent = React.memo(function ExpensiveComponent({ data }) {
@@ -687,7 +714,9 @@ const MyComponent = React.memo(
 
 ### useMemo Hook: `useMemo()`
 
-记忆化昂贵的计算。
+| 操作 | 语法 |
+| --- | --- |
+| 记忆化昂贵的计算。 | `const total = useMemo(() => sum(items), [items])` |
 
 ```javascript
 function ExpensiveList({ items, searchTerm }) {
@@ -708,7 +737,9 @@ function ExpensiveList({ items, searchTerm }) {
 
 ### useCallback Hook: `useCallback()`
 
-记忆化函数引用以防止不必要的重新渲染。
+| 操作 | 语法 |
+| --- | --- |
+| 记忆化函数引用以防止不必要的重新渲染。 | `const onSave = useCallback(() => save(id), [id])` |
 
 ```javascript
 function Parent({ items }) {
@@ -727,7 +758,9 @@ function Parent({ items }) {
 
 ### 懒加载：`React.lazy()` / `Suspense`
 
-仅在需要时加载组件以减小包大小。
+| 操作 | 语法 |
+| --- | --- |
+| 仅在需要时加载组件以减小包大小。 | `const Panel = React.lazy(() => import('./Panel'))` |
 
 ```javascript
 const LazyComponent = React.lazy(() => import('./LazyComponent'))
@@ -747,7 +780,9 @@ function App() {
 
 ### Props 向下：父到子
 
-将数据从父组件传递到子组件。
+| 操作 | 语法 |
+| --- | --- |
+| 将数据从父组件传递到子组件。 | `<Profile user={user} />` |
 
 ```javascript
 function Parent() {
@@ -767,7 +802,9 @@ function ChildComponent({ user }) {
 
 ### 回调向上：子到父
 
-将数据从子组件发送回父组件。
+| 操作 | 语法 |
+| --- | --- |
+| 将数据从子组件发送回父组件。 | `<Editor onSave={setDocument} />` |
 
 ```javascript
 function Parent() {
@@ -792,7 +829,9 @@ function Child({ onMessage }) {
 
 ### Context API: `createContext` / `useContext`
 
-在不进行 prop 逐层传递的情况下共享多个组件的状态。
+| 操作 | 语法 |
+| --- | --- |
+| 在不进行 prop 逐层传递的情况下共享多个组件的状态。 | `const theme = useContext(ThemeContext)` |
 
 ```javascript
 const UserContext = React.createContext()
@@ -815,7 +854,11 @@ function Header() {
 
 ### Refs: `useRef` / `forwardRef`
 
-访问 DOM 元素或存储可变值。
+<!-- quick: const input = useRef(null) -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 访问 DOM 元素或存储可变值。 | `const inputRef = useRef(null)` |
 
 ```javascript
 function TextInput() {
@@ -841,7 +884,9 @@ const FancyInput = forwardRef((props, ref) => (
 
 ### React DevTools: 浏览器扩展
 
-调试 React 组件并检查组件树。
+| 操作 | 语法 |
+| --- | --- |
+| 调试 React 组件并检查组件树。 | `Components / Profiler` |
 
 ```javascript
 // 安装 React DevTools 浏览器扩展
@@ -858,7 +903,9 @@ function MyComponent(props) {
 
 ### 错误边界 (Error Boundaries): `componentDidCatch`
 
-捕获组件树中的 JavaScript 错误并显示备用 UI。
+| 操作 | 语法 |
+| --- | --- |
+| 捕获组件树中的 JavaScript 错误并显示备用 UI。 | `componentDidCatch(error, info) { logError(error, info) }` |
 
 ```javascript
 class ErrorBoundary extends React.Component {
@@ -883,7 +930,9 @@ class ErrorBoundary extends React.Component {
 
 ### 严格模式 (Strict Mode): `React.StrictMode`
 
-为开发启用额外的检查和警告。
+| 操作 | 语法 |
+| --- | --- |
+| 为开发启用额外的检查和警告。 | `<React.StrictMode><App /></React.StrictMode>` |
 
 ```javascript
 import React from 'react'
@@ -899,7 +948,9 @@ ReactDOM.render(
 
 ### 分析 (Profiling): 性能测量
 
-测量组件性能并识别瓶颈。
+| 操作 | 语法 |
+| --- | --- |
+| 测量组件性能并识别瓶颈。 | `<Profiler id="App" onRender={onRender}><App /></Profiler>` |
 
 ```javascript
 // 使用 React DevTools Profiler
@@ -919,7 +970,9 @@ function onRenderCallback(id, phase, actualDuration) {
 
 ### Create React App: `npx create-react-app`
 
-快速启动新的 React 项目。
+| 操作 | 语法 |
+| --- | --- |
+| 快速启动新的 React 项目。 | `npx create-react-app my-app` |
 
 ```bash
 # 创建新的 React 应用
@@ -938,7 +991,9 @@ npm test
 
 ### Vite: `npm create vite@latest`
 
-用于 React 项目的快速构建工具和开发服务器。
+| 操作 | 语法 |
+| --- | --- |
+| 用于 React 项目的快速构建工具和开发服务器。 | `npm create vite@latest my-app -- --template react` |
 
 ```bash
 # 创建新的 Vite React 应用
@@ -955,7 +1010,10 @@ npm run build
 
 ### 手动设置/导入
 
-将 React 添加到现有项目或使用 CDN。
+| 操作 | 语法 |
+| --- | --- |
+| 安装 React 和 ReactDOM | `npm install react react-dom` |
+| 用于开发 | `npm install --save-dev @vitejs/plugin-react` |
 
 ```bash
 # 安装 React 和 ReactDOM
@@ -979,7 +1037,9 @@ root.render(<App />)
 
 ### 高阶组件 (HOC)
 
-通过包装组件来重用组件逻辑。
+| 操作 | 语法 |
+| --- | --- |
+| 通过包装组件来重用组件逻辑。 | `const Enhanced = withAuth(Profile)` |
 
 ```javascript
 function withLoading(WrappedComponent) {
@@ -998,7 +1058,9 @@ const UserListWithLoading = withLoading(UserList)
 
 ### Render Props 模式
 
-通过将 prop 的值设置为函数来在组件之间共享代码。
+| 操作 | 语法 |
+| --- | --- |
+| 通过将 prop 的值设置为函数来在组件之间共享代码。 | `<Data render={data => <List items={data} />} />` |
 
 ```javascript
 function DataFetcher({ render, url }) {
@@ -1026,7 +1088,9 @@ function DataFetcher({ render, url }) {
 
 ### 复合组件 (Compound Components)
 
-创建协同工作的组件单元。
+| 操作 | 语法 |
+| --- | --- |
+| 创建协同工作的组件单元。 | `<Tabs><Tabs.Panel>Overview</Tabs.Panel></Tabs>` |
 
 ```javascript
 function Tabs({ children, activeTab }) {
@@ -1052,7 +1116,9 @@ function Tab({ children, isActive }) {
 
 ### Portal: `ReactDOM.createPortal()`
 
-将子组件渲染到父组件层次结构之外的 DOM 节点中。
+| 操作 | 语法 |
+| --- | --- |
+| 将子组件渲染到父组件层次结构之外的 DOM 节点中。 | `createPortal(<Dialog />, document.body)` |
 
 ```javascript
 import ReactDOM from 'react-dom'
@@ -1070,7 +1136,9 @@ function Modal({ children, isOpen }) {
 
 ### 组合优于继承
 
-使用组合模式而不是扩展类。
+| 操作 | 语法 |
+| --- | --- |
+| 使用组合模式而不是扩展类。 | `<Card><Profile /></Card>` |
 
 ```javascript
 // 好：组合
@@ -1094,7 +1162,9 @@ function IconButton({ icon, children, ...props }) {
 
 ### 组件模式：灵活的 API
 
-设计易于使用的灵活组件 API。
+| 操作 | 语法 |
+| --- | --- |
+| 设计易于使用的灵活组件 API。 | `<Button variant="primary" onClick={save}>Save</Button>` |
 
 ```javascript
 // 灵活的 Card 组件
@@ -1116,7 +1186,7 @@ function Card({ header, children, footer, variant = 'default' }) {
 
 ## 相关链接
 
-- <router-link to="/javascript">JavaScript 速查表</router-link>
-- <router-link to="/html">HTML 速查表</router-link>
-- <router-link to="/css">CSS 速查表</router-link>
-- <router-link to="/web-development">Web 开发速查表</router-link>
+- [JavaScript 速查表](./javascript.md)
+- [HTML 速查表](./html.md)
+- [CSS 速查表](./css.md)
+- [Web 开发速查表](./web-development.md)

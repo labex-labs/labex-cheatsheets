@@ -1,31 +1,56 @@
 ---
+reference: syntax
 title: 'Шпаргалка по Python | LabEx'
 description: 'Изучите программирование на Python с помощью этой исчерпывающей шпаргалки. Краткий справочник по синтаксису Python, структурам данных, функциям, классам, библиотекам и лучшим практикам для разработчиков Python.'
 pdfUrl: '/cheatsheets/pdf/python-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Шпаргалка по Python
-</base-title>
+# Шпаргалка по Python
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
+> [Посетить Python Cheat Sheet](https://pythoncheatsheet.org/)
+>
+> Для получения исчерпывающих справочных материалов по Python, примеров синтаксиса и подробной документации посетите [pythoncheatsheet.org](https://pythoncheatsheet.org/). Этот независимый сайт предоставляет обширные шпаргалки по Python, охватывающие основные команды, концепции и лучшие практики для разработчиков Python.
 
-<base-disclaimer>
-<base-disclaimer-title>
-<a href="https://pythoncheatsheet.org/" target="_blank">Посетить Python Cheat Sheet</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Для получения исчерпывающих справочных материалов по Python, примеров синтаксиса и подробной документации посетите <a href="https://pythoncheatsheet.org/" target="_blank">pythoncheatsheet.org</a>. Этот независимый сайт предоставляет обширные шпаргалки по Python, охватывающие основные команды, концепции и лучшие практики для разработчиков Python.
-</base-disclaimer-content>
-</base-disclaimer>
+## Основы Python
+
+### Значения и коллекции
+
+| Действие | Синтаксис |
+| --- | --- |
+| Целое число | `age = 25` |
+| Строка | `name = "Alice"` |
+| Список | `items = [1, 2, 3]` |
+| Словарь | `user = {"name": "Alice"}` |
+
+### Частые операции
+
+| Действие | Синтаксис |
+| --- | --- |
+| Число элементов | `len(items)` |
+| Первый элемент | `items[0]` |
+| Последний элемент | `items[-1]` |
+| Срез | `items[:2]` |
+| Добавить элемент | `items.append(4)` |
+| Доступ по ключу | `user.get("name")` |
+| Перебор значений | `for x in items: print(x)` |
+| Выбрать положительные числа | `[x for x in items if x > 0]` |
+
+### Функции
+
+| Действие | Синтаксис |
+| --- | --- |
+| Определить функцию | `def square(x): return x * x` |
+| Вызвать функцию | `square(4)` |
+| Анонимная функция | `lambda x: x * x` |
+| Сортировка по длине | `sorted(names, key=len)` |
 
 ## Соответствующие ссылки
 
-- <router-link to="/pandas">Шпаргалка по Pandas</router-link>
-- <router-link to="/javascript">Шпаргалка по JavaScript</router-link>
-- <router-link to="/git">Шпаргалка по Git</router-link>
-- <router-link to="/linux">Шпаргалка по Linux</router-link>
-- <router-link to="/shell">Шпаргалка по Shell</router-link>
-- <router-link to="/web-development">Шпаргалка по веб-разработке</router-link>
-- <router-link to="/datascience">Шпаргалка по науке о данных</router-link>
-- <router-link to="/docker">Шпаргалка по Docker</router-link>
+- [Шпаргалка по Pandas](./pandas.md)
+- [Шпаргалка по JavaScript](./javascript.md)
+- [Шпаргалка по Git](./git.md)
+- [Шпаргалка по Linux](./linux.md)
+- [Шпаргалка по Shell](./shell.md)
+- [Шпаргалка по веб-разработке](./web-development.md)
+- [Шпаргалка по науке о данных](./datascience.md)
+- [Шпаргалка по Docker](./docker.md)

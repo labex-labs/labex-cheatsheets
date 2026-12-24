@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'CompTIA Spickzettel | LabEx'
 description: 'Lernen Sie CompTIA IT-Zertifizierungen mit diesem umfassenden Spickzettel. Schnelle Referenz für CompTIA A+, Network+, Security+, Linux+ und IT-Grundlagen zur Prüfungsvorbereitung.'
 pdfUrl: '/cheatsheets/pdf/comptia-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-CompTIA Spickzettel
-</base-title>
+# CompTIA Spickzettel
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/de/learn/comptia">Lernen Sie CompTIA mit praktischen Labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Lernen Sie CompTIA-Zertifizierungen durch praktische Labs und reale Szenarien. LabEx bietet umfassende CompTIA-Kurse, die A+, Network+, Security+ und spezialisierte Zertifizierungen abdecken. Meistern Sie IT-Grundlagen, Netzwerke, Sicherheit und fördern Sie Ihre IT-Karriere mit branchenweit anerkannten Qualifikationen.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Lernen Sie CompTIA mit praktischen Labs](https://labex.io/de/learn/comptia)
+>
+> Lernen Sie CompTIA-Zertifizierungen durch praktische Labs und reale Szenarien. LabEx bietet umfassende CompTIA-Kurse, die A+, Network+, Security+ und spezialisierte Zertifizierungen abdecken. Meistern Sie IT-Grundlagen, Netzwerke, Sicherheit und fördern Sie Ihre IT-Karriere mit branchenweit anerkannten Qualifikationen.
 
 ## CompTIA Zertifizierungsübersicht
 
@@ -25,7 +17,7 @@ Lernen Sie CompTIA-Zertifizierungen durch praktische Labs und reale Szenarien. L
 
 Grundlagenzertifizierungen für den Erfolg in der IT-Karriere.
 
-```text
+```notes
 # CompTIA A+ (220-1101, 220-1102)
 - Hardware und mobile Geräte
 - Betriebssysteme und Software
@@ -47,26 +39,22 @@ Grundlagenzertifizierungen für den Erfolg in der IT-Karriere.
 - Governance, Risiko und Compliance
 ```
 
-<BaseQuiz id="comptia-core-1" correct="B">
-  <template #question>
-    Welche CompTIA-Zertifizierung konzentriert sich auf Netzwerkgrundlagen und Fehlerbehebung?
-  </template>
-  
-  <BaseQuizOption value="A">CompTIA A+</BaseQuizOption>
-  <BaseQuizOption value="B" correct>CompTIA Network+</BaseQuizOption>
-  <BaseQuizOption value="C">CompTIA Security+</BaseQuizOption>
-  <BaseQuizOption value="D">CompTIA Linux+</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    CompTIA Network+ (N10-008) konzentriert sich auf Netzwerkgrundlagen, Implementierungen, Betrieb, Sicherheit und Fehlerbehebung. Es ist für Netzwerkadministratoren und Techniker konzipiert.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-core-1
+Welche CompTIA-Zertifizierung konzentriert sich auf Netzwerkgrundlagen und Fehlerbehebung?
+
+- [ ] CompTIA A+
+- [x] CompTIA Network+
+- [ ] CompTIA Security+
+- [ ] CompTIA Linux+
+
+CompTIA Network+ (N10-008) konzentriert sich auf Netzwerkgrundlagen, Implementierungen, Betrieb, Sicherheit und Fehlerbehebung. Es ist für Netzwerkadministratoren und Techniker konzipiert.
+:::
 
 ### Spezialisierte Zertifizierungen
 
 Fortgeschrittene und spezialisierte IT-Qualifikationen.
 
-```text
+```notes
 # CompTIA PenTest+ (PT0-002)
 - Planung und Umfang von Penetrationstests
 - Informationsbeschaffung und Schwachstellenidentifizierung
@@ -112,7 +100,7 @@ Fortgeschrittene und spezialisierte IT-Qualifikationen.
 
 Wesentliches Wissen über Computer-Hardware und Fehlerbehebung.
 
-```text
+```notes
 # CPU-Typen und -Funktionen
 - Intel vs AMD Prozessoren
 - Sockeltypen (LGA, PGA, BGA)
@@ -136,7 +124,7 @@ Wesentliches Wissen über Computer-Hardware und Fehlerbehebung.
 
 Smartphones, Tablets und Verwaltung mobiler Geräte.
 
-```text
+```notes
 # Mobile Gerätetypen
 - iOS vs Android Architektur
 - Laptop vs Tablet Formfaktoren
@@ -160,7 +148,7 @@ Smartphones, Tablets und Verwaltung mobiler Geräte.
 
 Verwaltung von Windows, macOS, Linux und mobilen Betriebssystemen.
 
-```text
+```notes
 # Windows-Administration
 - Windows 10/11 Editionen
 - User Account Control (UAC)
@@ -186,7 +174,7 @@ Verwaltung von Windows, macOS, Linux und mobilen Betriebssystemen.
 
 Verständnis der Netzwerkschicht und Protokollkenntnisse.
 
-```text
+```notes
 # OSI 7-Schichten-Modell
 Schicht 7: Anwendung (HTTP, HTTPS, FTP)
 Schicht 6: Darstellung (SSL, TLS)
@@ -203,26 +191,22 @@ Schicht 1: Bitübertragung (Kabel, Hubs)
 - ARP und ICMP Protokolle
 ```
 
-<BaseQuiz id="comptia-osi-1" correct="C">
-  <template #question>
-    Auf welcher OSI-Schicht arbeitet TCP?
-  </template>
-  
-  <BaseQuizOption value="A">Schicht 3 (Netzwerk)</BaseQuizOption>
-  <BaseQuizOption value="B">Schicht 5 (Sitzung)</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Schicht 4 (Transport)</BaseQuizOption>
-  <BaseQuizOption value="D">Schicht 7 (Anwendung)</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    TCP (Transmission Control Protocol) arbeitet auf Schicht 4 (Transport) des OSI-Modells. Diese Schicht ist für die zuverlässige Datenübertragung, Fehlerprüfung und Flusskontrolle verantwortlich.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-osi-1
+Auf welcher OSI-Schicht arbeitet TCP?
+
+- [ ] Schicht 3 (Netzwerk)
+- [ ] Schicht 5 (Sitzung)
+- [x] Schicht 4 (Transport)
+- [ ] Schicht 7 (Anwendung)
+
+TCP (Transmission Control Protocol) arbeitet auf Schicht 4 (Transport) des OSI-Modells. Diese Schicht ist für die zuverlässige Datenübertragung, Fehlerprüfung und Flusskontrolle verantwortlich.
+:::
 
 ### Netzwerkgeräte
 
 Router, Switches und Netzwerk-Equipment.
 
-```text
+```notes
 # Schicht 2 Geräte
 - Switches und VLANs
 - Spanning Tree Protocol (STP)
@@ -239,7 +223,7 @@ Router, Switches und Netzwerk-Equipment.
 
 Wi-Fi-Standards, Sicherheit und Fehlerbehebung.
 
-```text
+```notes
 # Wi-Fi Standards
 802.11a: 5GHz, 54Mbps
 802.11b: 2.4GHz, 11Mbps
@@ -280,7 +264,7 @@ ipconfig/ifconfig       # IP-Konfiguration
 
 CIA-Triade und grundlegende Sicherheitsprinzipien.
 
-```text
+```notes
 # CIA-Triade
 Vertraulichkeit: Datenschutz und Verschlüsselung
 Integrität: Datenrichtigkeit und Authentizität
@@ -294,26 +278,22 @@ Etwas, das Sie tun: Verhaltensmuster
 Etwas, wo Sie sind: Standortbasiert
 ```
 
-<BaseQuiz id="comptia-cia-1" correct="A">
-  <template #question>
-    Was repräsentiert die CIA-Triade in der Cybersicherheit?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Vertraulichkeit, Integrität und Verfügbarkeit – die drei Kernprinzipien der Sicherheit</BaseQuizOption>
-  <BaseQuizOption value="B">Eine Regierungsbehörde</BaseQuizOption>
-  <BaseQuizOption value="C">Drei Arten von Angriffen</BaseQuizOption>
-  <BaseQuizOption value="D">Drei Authentifizierungsmethoden</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Die CIA-Triade repräsentiert die drei Grundprinzipien der Informationssicherheit: Vertraulichkeit (Schutz von Daten vor unbefugtem Zugriff), Integrität (Gewährleistung der Richtigkeit und Authentizität von Daten) und Verfügbarkeit (Sicherstellung, dass Systeme und Daten bei Bedarf zugänglich sind).
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-cia-1
+Was repräsentiert die CIA-Triade in der Cybersicherheit?
+
+- [x] Vertraulichkeit, Integrität und Verfügbarkeit – die drei Kernprinzipien der Sicherheit
+- [ ] Eine Regierungsbehörde
+- [ ] Drei Arten von Angriffen
+- [ ] Drei Authentifizierungsmethoden
+
+Die CIA-Triade repräsentiert die drei Grundprinzipien der Informationssicherheit: Vertraulichkeit (Schutz von Daten vor unbefugtem Zugriff), Integrität (Gewährleistung der Richtigkeit und Authentizität von Daten) und Verfügbarkeit (Sicherstellung, dass Systeme und Daten bei Bedarf zugänglich sind).
+:::
 
 ### Bedrohungslandschaft
 
 Häufige Angriffe und Bedrohungsakteure.
 
-```text
+```notes
 # Angriffstypen
 - Phishing und Social Engineering
 - Malware (Viren, Trojaner, Ransomware)
@@ -334,7 +314,7 @@ Häufige Angriffe und Bedrohungsakteure.
 
 Verschlüsselungsmethoden und Schlüsselverwaltung.
 
-```text
+```notes
 # Verschlüsselungstypen
 Symmetrisch: AES, 3DES (gleicher Schlüssel)
 Asymmetrisch: RSA, ECC (Schlüsselpaare)
@@ -348,26 +328,22 @@ Digitale Signaturen: Nichtabstreitbarkeit
 - Public Key Infrastructure (PKI)
 ```
 
-<BaseQuiz id="comptia-crypto-1" correct="B">
-  <template #question>
-    Was ist der Hauptunterschied zwischen symmetrischer und asymmetrischer Verschlüsselung?
-  </template>
-  
-  <BaseQuizOption value="A">Symmetrisch ist schneller, asymmetrisch ist langsamer</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Symmetrisch verwendet einen Schlüssel zur Ver-/Entschlüsselung, asymmetrisch verwendet ein Schlüsselpaar</BaseQuizOption>
-  <BaseQuizOption value="C">Symmetrisch ist für E-Mails, asymmetrisch für Dateien</BaseQuizOption>
-  <BaseQuizOption value="D">Es gibt keinen Unterschied</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Symmetrische Verschlüsselung verwendet denselben Schlüssel für Ver- und Entschlüsselung, was sie schneller macht, aber eine sichere Schlüsselverteilung erfordert. Asymmetrische Verschlüsselung verwendet ein öffentliches/privates Schlüsselpaar, löst das Problem der Schlüsselverteilung, ist aber rechnerisch aufwendiger.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-crypto-1
+Was ist der Hauptunterschied zwischen symmetrischer und asymmetrischer Verschlüsselung?
+
+- [ ] Symmetrisch ist schneller, asymmetrisch ist langsamer
+- [x] Symmetrisch verwendet einen Schlüssel zur Ver-/Entschlüsselung, asymmetrisch verwendet ein Schlüsselpaar
+- [ ] Symmetrisch ist für E-Mails, asymmetrisch für Dateien
+- [ ] Es gibt keinen Unterschied
+
+Symmetrische Verschlüsselung verwendet denselben Schlüssel für Ver- und Entschlüsselung, was sie schneller macht, aber eine sichere Schlüsselverteilung erfordert. Asymmetrische Verschlüsselung verwendet ein öffentliches/privates Schlüsselpaar, löst das Problem der Schlüsselverteilung, ist aber rechnerisch aufwendiger.
+:::
 
 ### Zugriffskontrolle
 
 Identitätsmanagement und Autorisierungsmodelle.
 
-```text
+```notes
 # Zugriffskontrollmodelle
 DAC: Discretionary Access Control (Diskretionäre Zugriffskontrolle)
 MAC: Mandatory Access Control (Obligatorische Zugriffskontrolle)
@@ -387,7 +363,7 @@ ABAC: Attribute-Based Access Control (Attributbasierte Zugriffskontrolle)
 
 Erstellen Sie einen strukturierten Ansatz zur Zertifizierungsvorbereitung.
 
-```text
+```notes
 # Studienplan
 Woche 1-2: Prüfungsziele überprüfen
 Woche 3-6: Kernmaterial studieren
@@ -407,7 +383,7 @@ Woche 11-12: Abschließende Wiederholung und Prüfung
 
 Praktische Erfahrung zur Festigung theoretischen Wissens.
 
-```text
+```notes
 # Laborumgebungen
 - VMware oder VirtualBox VMs
 - Heimlabor-Setup
@@ -425,7 +401,7 @@ Praktische Erfahrung zur Festigung theoretischen Wissens.
 
 Testtechniken für CompTIA-Prüfungen.
 
-```text
+```notes
 # Fragetypen
 Multiple Choice: Alle Optionen lesen
 Performance-basiert: Simulationen üben
@@ -443,7 +419,7 @@ Hot Spot: Benutzeroberflächen-Layouts kennen
 
 Häufig behandelte Themen in CompTIA-Prüfungen.
 
-```text
+```notes
 # Häufig geprüfte Bereiche
 - Fehlerbehebungsmethodiken
 - Best Practices für Sicherheit
@@ -459,7 +435,7 @@ Häufig behandelte Themen in CompTIA-Prüfungen.
 
 Gängige Netzwerkbegriffe und Abkürzungen.
 
-```text
+```notes
 # Protokolle & Standards
 HTTP/HTTPS: Webprotokolle
 FTP/SFTP: Dateiübertragung
@@ -483,7 +459,7 @@ QoS: Quality of Service
 
 Computer-Hardware- und Software-Terminologie.
 
-```text
+```notes
 # Speicher & Arbeitsspeicher
 HDD: Hard Disk Drive (Festplattenlaufwerk)
 SSD: Solid State Drive (Solid-State-Laufwerk)
@@ -505,7 +481,7 @@ RJ45: Ethernet-Anschluss
 
 Begriffe und Konzepte der Informationssicherheit.
 
-```text
+```notes
 # Sicherheits-Frameworks
 CIA: Confidentiality, Integrity, Availability (Vertraulichkeit, Integrität, Verfügbarkeit)
 AAA: Authentication, Authorization, Accounting (Authentifizierung, Autorisierung, Abrechnung)
@@ -527,7 +503,7 @@ ISO 27001: Sicherheitsmanagementstandard
 
 Terminologie der modernen IT-Infrastruktur.
 
-```text
+```notes
 # Cloud-Dienste
 IaaS: Infrastructure as a Service (Infrastruktur als Dienstleistung)
 PaaS: Platform as a Service (Plattform als Dienstleistung)
@@ -541,47 +517,27 @@ CDN: Content Delivery Network
 
 ### Einstiegslevel
 
-Grundlagenzertifizierung für IT-Support-Rollen, die Hardware, Software und grundlegende Fehlerbehebungsfähigkeiten abdeckt.
+**CompTIA A+**
 
-```text
-1. Einstiegslevel
-CompTIA A+
-Grundlagenzertifizierung für IT-Support-Rollen, die
-Hardware, Software und grundlegende Fehlerbehebungsfähigkeiten abdeckt.
-```
+Grundlagenzertifizierung für IT-Support-Rollen, die Hardware, Software und grundlegende Fehlerbehebungsfähigkeiten abdeckt.
 
 ### Infrastruktur
 
-Aufbau von Fachwissen in Netzwerk- und Serveradministration für Infrastrukturrollen.
+**Network+ & Server+**
 
-```text
-2. Infrastruktur
-Network+ & Server+
-Aufbau von Fachwissen in Netzwerk- und Serveradministration für
-Infrastrukturrollen.
-```
+Aufbau von Fachwissen in Netzwerk- und Serveradministration für Infrastrukturrollen.
 
 ### Sicherheitsfokus
 
-Entwicklung von Cybersicherheitskenntnissen für Positionen als Sicherheitsanalyst und -administrator.
+**Security+ & CySA+**
 
-```text
-3. Sicherheitsfokus
-Security+ & CySA+
-Entwicklung von Cybersicherheitskenntnissen für Positionen als
-Sicherheitsanalyst und -administrator.
-```
+Entwicklung von Cybersicherheitskenntnissen für Positionen als Sicherheitsanalyst und -administrator.
 
 ### Spezialisierung
 
-Fortgeschrittene Spezialisierungen in Penetrationstests und Cloud-Technologien.
+**PenTest+ & Cloud+**
 
-```text
-4. Spezialisierung
-PenTest+ & Cloud+
-Fortgeschrittene Spezialisierungen in Penetrationstests und
-Cloud-Technologien.
-```
+Fortgeschrittene Spezialisierungen in Penetrationstests und Cloud-Technologien.
 
 ## Häufige Portnummern
 
@@ -589,7 +545,7 @@ Cloud-Technologien.
 
 Standard-Ports für gängige Netzwerkdienste.
 
-```text
+```notes
 Port 20/21: FTP (File Transfer Protocol)
 Port 22: SSH (Secure Shell)
 Port 23: Telnet
@@ -610,7 +566,7 @@ Port 995: POP3S (POP3 Secure)
 
 Häufige Anwendungs- und Datenbank-Ports.
 
-```text
+```notes
 # Datenbank & Anwendungen
 Port 1433: Microsoft SQL Server
 Port 1521: Oracle Database
@@ -635,20 +591,20 @@ Port 989/990: FTPS (FTP Secure)
 
 Standardmethodik zur Lösung technischer Probleme.
 
-```text
+```notes
 # 6-Schritte-Prozess
-1. Problem identifizieren
+# 1. Problem identifizieren
    - Informationen sammeln
    - Benutzer nach Symptomen befragen
    - Änderungen am System identifizieren
    - Problem bei Möglichkeit reproduzieren
 
-2. Theorie der wahrscheinlichen Ursache aufstellen
+# 2. Theorie der wahrscheinlichen Ursache aufstellen
    - Das Offensichtliche hinterfragen
    - Mehrere Ansätze in Betracht ziehen
    - Mit einfachen Lösungen beginnen
 
-3. Theorie testen, um Ursache festzustellen
+# 3. Theorie testen, um Ursache festzustellen
    - Wenn Theorie bestätigt, fortfahren
    - Wenn nicht, neue Theorie aufstellen
    - Bei Bedarf eskalieren
@@ -658,19 +614,19 @@ Standardmethodik zur Lösung technischer Probleme.
 
 Abschließende Schritte im Fehlerbehebungsprozess.
 
-```text
+```notes
 # Verbleibende Schritte
-4. Maßnahmeplan festlegen
+# 4. Maßnahmeplan festlegen
    - Schritte zur Lösung bestimmen
    - Mögliche Auswirkungen identifizieren
    - Lösung implementieren oder eskalieren
 
-5. Lösung implementieren oder eskalieren
+# 5. Lösung implementieren oder eskalieren
    - Geeignete Korrektur anwenden
    - Lösung gründlich testen
    - Volle Funktionalität überprüfen
 
-6. Ergebnisse, Maßnahmen und Ergebnisse dokumentieren
+# 6. Ergebnisse, Maßnahmen und Ergebnisse dokumentieren
    - Ticketsysteme aktualisieren
    - Gelernte Lektionen teilen
    - Zukünftige Vorkommnisse verhindern
@@ -682,7 +638,7 @@ Abschließende Schritte im Fehlerbehebungsprozess.
 
 Häufige Simulationsszenarien und Lösungen.
 
-```text
+```notes
 # Hardware-Fehlerbehebung
 - Fehlerhafte Komponenten in PC-Builds identifizieren
 - BIOS/UEFI-Einstellungen konfigurieren
@@ -702,7 +658,7 @@ Häufige Simulationsszenarien und Lösungen.
 
 Netzwerkkonfigurations- und Fehlerbehebungsszenarien.
 
-```text
+```notes
 # Netzwerkkonfiguration
 - VLAN-Einrichtung und Portzuweisungen
 - Konfiguration von Router-ACLs
@@ -722,7 +678,7 @@ Netzwerkkonfigurations- und Fehlerbehebungsszenarien.
 
 Implementierung von Sicherheit und Reaktion auf Vorfälle.
 
-```text
+```notes
 # Sicherheitskonfiguration
 - Erstellung von Firewall-Regeln
 - Einrichtung der Benutzerzugriffskontrolle
@@ -742,7 +698,7 @@ Implementierung von Sicherheit und Reaktion auf Vorfälle.
 
 Best Practices für Performance-Based Questions.
 
-```text
+```notes
 # Erfolgsstrategien
 - Anweisungen sorgfältig und vollständig lesen
 - Screenshots machen, bevor Änderungen vorgenommen werden
@@ -759,7 +715,7 @@ Best Practices für Performance-Based Questions.
 
 Schritte zur Planung und Vorbereitung auf CompTIA-Prüfungen.
 
-```text
+```notes
 # Registrierungsschritte
 1. Pearson VUE Konto erstellen
 2. Zertifizierungsprüfung auswählen
@@ -781,7 +737,7 @@ CompTIA CySA+: $392
 
 Was am Prüfungstag erwartet wird und mitzubringen ist.
 
-```text
+```notes
 # Erforderliche Gegenstände
 - Gültiger amtlicher Lichtbildausweis
 - Bestätigungs-E-Mail/Nummer
@@ -802,7 +758,7 @@ Was am Prüfungstag erwartet wird und mitzubringen ist.
 
 Weiterbildung und Erneuerung der Zertifizierung.
 
-```text
+```notes
 # Gültigkeit der Zertifizierung
 Die meisten CompTIA-Zertifizierungen: 3 Jahre
 CompTIA A+: Permanent (kein Ablaufdatum)
@@ -824,7 +780,7 @@ Cloud+: 30 CEUs über 3 Jahre
 
 Wert und Anerkennung von CompTIA-Zertifizierungen.
 
-```text
+```notes
 # Branchenanerkennung
 - DOD 8570 genehmigt (Security+)
 - Anforderungen von Regierungskontraktoren
@@ -837,11 +793,11 @@ Wert und Anerkennung von CompTIA-Zertifizierungen.
 
 ## Relevante Links
 
-- <router-link to="/linux">Linux Spickzettel</router-link>
-- <router-link to="/cybersecurity">Cybersicherheits Spickzettel</router-link>
-- <router-link to="/network">Netzwerk Spickzettel</router-link>
-- <router-link to="/rhel">Red Hat Enterprise Linux Spickzettel</router-link>
-- <router-link to="/devops">DevOps Spickzettel</router-link>
-- <router-link to="/docker">Docker Spickzettel</router-link>
-- <router-link to="/kubernetes">Kubernetes Spickzettel</router-link>
-- <router-link to="/ansible">Ansible Spickzettel</router-link>
+- [Linux Spickzettel](./linux.md)
+- [Cybersicherheits Spickzettel](./cybersecurity.md)
+- [Netzwerk Spickzettel](./linux.md#netzwerkoperationen)
+- [Red Hat Enterprise Linux Spickzettel](./rhel.md)
+- [DevOps Spickzettel](./devops.md)
+- [Docker Spickzettel](./docker.md)
+- [Kubernetes Spickzettel](./kubernetes.md)
+- [Ansible Spickzettel](./ansible.md)

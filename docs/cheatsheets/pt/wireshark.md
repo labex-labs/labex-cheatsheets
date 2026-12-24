@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Guia Rápido Wireshark | LabEx'
 description: 'Aprenda análise de rede com Wireshark usando este guia completo. Referência rápida para captura de pacotes, análise de protocolos de rede, inspeção de tráfego, solução de problemas e monitoramento de segurança de rede.'
 pdfUrl: '/cheatsheets/pdf/wireshark-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Folha de Dicas do Wireshark
-</base-title>
+# Folha de Dicas do Wireshark
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/pt/learn/wireshark">Aprenda Wireshark com Laboratórios Práticos</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Aprenda análise de pacotes de rede com Wireshark através de laboratórios práticos e cenários do mundo real. O LabEx oferece cursos abrangentes de Wireshark que cobrem captura de pacotes essencial, filtros de exibição, análise de protocolo, solução de problemas de rede e monitoramento de segurança. Domine a análise de tráfego de rede e as técnicas de inspeção de pacotes.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Aprenda Wireshark com Laboratórios Práticos](https://labex.io/pt/learn/wireshark)
+>
+> Aprenda análise de pacotes de rede com Wireshark através de laboratórios práticos e cenários do mundo real. O LabEx oferece cursos abrangentes de Wireshark que cobrem captura de pacotes essencial, filtros de exibição, análise de protocolo, solução de problemas de rede e monitoramento de segurança. Domine a análise de tráfego de rede e as técnicas de inspeção de pacotes.
 
 ## Filtros de Captura e Captura de Tráfego
 
@@ -36,20 +28,16 @@ dst host 192.168.1.100
 net 192.168.1.0/24
 ```
 
-<BaseQuiz id="wireshark-filter-1" correct="A">
-  <template #question>
-    O que o filtro <code>host 192.168.1.100</code> filtra no Wireshark?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Todo o tráfego de ou para 192.168.1.100</BaseQuizOption>
-  <BaseQuizOption value="B">Apenas tráfego de 192.168.1.100</BaseQuizOption>
-  <BaseQuizOption value="C">Apenas tráfego para 192.168.1.100</BaseQuizOption>
-  <BaseQuizOption value="D">Tráfego na porta 192.168.1.100</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    O filtro <code>host</code> captura todo o tráfego onde o endereço IP especificado é a origem ou o destino. Use <code>src host</code> para apenas origem ou <code>dst host</code> para apenas destino.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz wireshark-filter-1
+O que o filtro `host 192.168.1.100` filtra no Wireshark?
+
+- [x] Todo o tráfego de ou para 192.168.1.100
+- [ ] Apenas tráfego de 192.168.1.100
+- [ ] Apenas tráfego para 192.168.1.100
+- [ ] Tráfego na porta 192.168.1.100
+
+O filtro `host` captura todo o tráfego onde o endereço IP especificado é a origem ou o destino. Use `src host` para apenas origem ou `dst host` para apenas destino.
+:::
 
 ### Filtragem de Porta
 
@@ -68,20 +56,16 @@ port 53
 portrange 1000-2000
 ```
 
-<BaseQuiz id="wireshark-port-1" correct="D">
-  <template #question>
-    O que o filtro <code>port 80</code> filtra no Wireshark?
-  </template>
-  
-  <BaseQuizOption value="A">Apenas requisições HTTP</BaseQuizOption>
-  <BaseQuizOption value="B">Apenas respostas HTTP</BaseQuizOption>
-  <BaseQuizOption value="C">Apenas pacotes TCP</BaseQuizOption>
-  <BaseQuizOption value="D" correct>Todo o tráfego na porta 80 (tanto origem quanto destino)</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    O filtro <code>port</code> captura todo o tráfego onde a porta 80 é a porta de origem ou destino. Isso inclui tanto requisições quanto respostas HTTP, bem como qualquer outro tráfego que use a porta 80.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz wireshark-port-1
+O que o filtro `port 80` filtra no Wireshark?
+
+- [ ] Apenas requisições HTTP
+- [ ] Apenas respostas HTTP
+- [ ] Apenas pacotes TCP
+- [x] Todo o tráfego na porta 80 (tanto origem quanto destino)
+
+O filtro `port` captura todo o tráfego onde a porta 80 é a porta de origem ou destino. Isso inclui tanto requisições quanto respostas HTTP, bem como qualquer outro tráfego que use a porta 80.
+:::
 
 ### Filtragem de Protocolo
 
@@ -113,20 +97,16 @@ host 192.168.1.100 and host 192.168.1.200
 port 80 or port 443
 ```
 
-<BaseQuiz id="wireshark-advanced-1" correct="B">
-  <template #question>
-    O que o filtro <code>tcp and not port 22</code> captura?
-  </template>
-  
-  <BaseQuizOption value="A">Apenas tráfego SSH</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Todo o tráfego TCP exceto SSH (porta 22)</BaseQuizOption>
-  <BaseQuizOption value="C">Tráfego UDP na porta 22</BaseQuizOption>
-  <BaseQuizOption value="D">Todo o tráfego de rede</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Este filtro captura todo o tráfego TCP, mas exclui pacotes na porta 22 (SSH). O operador <code>and not</code> exclui a porta especificada, mantendo todo o outro tráfego TCP.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz wireshark-advanced-1
+O que o filtro `tcp and not port 22` captura?
+
+- [ ] Apenas tráfego SSH
+- [x] Todo o tráfego TCP exceto SSH (porta 22)
+- [ ] Tráfego UDP na porta 22
+- [ ] Todo o tráfego de rede
+
+Este filtro captura todo o tráfego TCP, mas exclui pacotes na porta 22 (SSH). O operador `and not` exclui a porta especificada, mantendo todo o outro tráfego TCP.
+:::
 
 ### Seleção de Interface
 
@@ -768,11 +748,11 @@ bootp.option.dhcp == 1 or bootp.option.dhcp == 2
 
 ## Links Relevantes
 
-- <router-link to="/nmap">Folha de Dicas do Nmap</router-link>
-- <router-link to="/cybersecurity">Folha de Dicas de Cibersegurança</router-link>
-- <router-link to="/kali">Folha de Dicas do Kali Linux</router-link>
-- <router-link to="/linux">Folha de Dicas do Linux</router-link>
-- <router-link to="/shell">Folha de Dicas do Shell</router-link>
-- <router-link to="/network">Folha de Dicas de Rede</router-link>
-- <router-link to="/devops">Folha de Dicas de DevOps</router-link>
-- <router-link to="/docker">Folha de Dicas do Docker</router-link>
+- [Folha de Dicas do Nmap](./nmap.md)
+- [Folha de Dicas de Cibersegurança](./cybersecurity.md)
+- [Folha de Dicas do Kali Linux](./kali.md)
+- [Folha de Dicas do Linux](./linux.md)
+- [Folha de Dicas do Shell](./shell.md)
+- [Folha de Dicas de Rede](./linux.md#operacoes-de-rede)
+- [Folha de Dicas de DevOps](./devops.md)
+- [Folha de Dicas do Docker](./docker.md)

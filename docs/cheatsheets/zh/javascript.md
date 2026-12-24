@@ -1,185 +1,127 @@
 ---
+reference: syntax
 title: 'JavaScript 速查表 | LabEx'
-description: '使用这份全面的速查表学习 JavaScript 编程。快速参考 JS 语法、ES6+、DOM 操作、async/await、Node.js 和现代 Web 开发。'
+description: '查看变量类型、转换数组、解构对象，或根据选择器查找 DOM 元素。下表中的 ids 是一个数字数组。'
 pdfUrl: '/cheatsheets/pdf/javascript-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-JavaScript 速查表
-</base-title>
+# JavaScript 速查表
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/zh/learn/javascript">通过实践实验室学习 JavaScript</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-通过实践实验室和真实场景学习 JavaScript 编程。LabEx 提供全面的 JavaScript 课程，涵盖基本语法、函数、DOM 操作、异步编程和现代 ES6+ 特性。掌握 JavaScript，实现高效的 Web 开发和编程工作流程。
-</base-disclaimer-content>
-</base-disclaimer>
+> [通过实践实验室学习 JavaScript](https://labex.io/zh/learn/javascript)
+>
+> 通过实践实验室和真实场景学习 JavaScript 编程。LabEx 提供全面的 JavaScript 课程，涵盖基本语法、函数、DOM 操作、异步编程和现代 ES6+ 特性。掌握 JavaScript，实现高效的 Web 开发和编程工作流程。
 
 ## 变量和数据类型
 
 ### 变量声明：`let`, `const`, `var`
 
-使用不同作用域和可变性的方式声明变量。
+<!-- quick: const ids = [1, 2, 3]; -->
 
-```javascript
-// 块级作用域，可变
-let name = 'John'
-let age = 25
-age = 26 // 可以重新赋值
+| 操作 | 语法 |
+| --- | --- |
+| 块级作用域，可变 | `let age = 25` |
+| 可以重新赋值 | `age = 26` |
+| 禁止重新赋值 | `const PI = 3.14159` |
+| 创建对象 | `const user = { name: 'Alice' }` |
+| 对象属性可以修改 | `user.age = 30` |
+| 函数作用域（现代 JavaScript 中应避免使用） | `var oldVariable = 'legacy'` |
 
-// 块级作用域，不可变
-const PI = 3.14159
-const user = { name: 'Alice' }
-user.age = 30 // 对象属性可以修改
+:::quiz javascript-let-const-1
+`let` 和 `const` 的主要区别是什么？
 
-// 函数作用域（现代 JavaScript 中应避免使用）
-var oldVariable = 'legacy'
-```
+- [ ] let 是函数作用域，const 是块级作用域
+- [x] let 允许重新赋值，const 不允许重新赋值
+- [ ] const 只能用于数字，let 可用于任何类型
+- [ ] 没有区别
 
-<BaseQuiz id="javascript-let-const-1" correct="B">
-  <template #question>
-    <code>let</code> 和 <code>const</code> 的主要区别是什么？
-  </template>
-  
-  <BaseQuizOption value="A">let 是函数作用域，const 是块级作用域</BaseQuizOption>
-  <BaseQuizOption value="B" correct>let 允许重新赋值，const 不允许重新赋值</BaseQuizOption>
-  <BaseQuizOption value="C">const 只能用于数字，let 可用于任何类型</BaseQuizOption>
-  <BaseQuizOption value="D">没有区别</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>let</code> 和 <code>const</code> 都是块级作用域，但 <code>let</code> 允许你重新给变量赋值，而 <code>const</code> 禁止重新赋值。然而，<code>const</code> 对象仍然可以修改其属性。
-  </BaseQuizAnswer>
-</BaseQuiz>
+`let` 和 `const` 都是块级作用域，但 `let` 允许你重新给变量赋值，而 `const` 禁止重新赋值。然而，`const` 对象仍然可以修改其属性。
+:::
 
 ### 原始类型 (Primitive Types)
 
-JavaScript 中的基本数据类型。
-
-```javascript
-// 字符串 (String)
-let message = 'Hello World'
-let template = `Welcome ${name}`
-
-// 数字 (Number)
-let integer = 42
-let float = 3.14
-let scientific = 2e5 // 200000
-
-// 布尔值 (Boolean)
-let isActive = true
-let isComplete = false
-
-// 其他原始类型
-let nothing = null
-let notDefined = undefined
-let unique = Symbol('id')
-```
+| 操作 | 语法 |
+| --- | --- |
+| 字符串 (String) | `let message = 'Hello World'` |
+| 模板字符串 | `` const greeting = `Welcome ${name}` `` |
+| 数字 (Number) | `let integer = 42` |
+| 小数 | `let float = 3.14` |
+| 科学计数法 | `let scientific = 2e5` |
+| 布尔值 (Boolean) | `let isActive = true` |
+| Boolean | `let isComplete = false` |
+| null | `let nothing = null` |
+| undefined | `let notDefined = undefined` |
+| Symbol | `let unique = Symbol('id')` |
+| 大整数 | `const large = 42n` |
 
 ### 类型检查：`typeof`, `instanceof`
 
-确定变量和值的数据类型。
+<!-- quick: typeof value -->
 
-```javascript
-// 检查原始类型
-typeof 42 // 'number'
-typeof 'hello' // 'string'
-typeof true // 'boolean'
-typeof undefined // 'undefined'
-
-// 检查对象类型
-let arr = [1, 2, 3]
-typeof arr // 'object'
-arr instanceof Array // true
-
-let date = new Date()
-date instanceof Date // true
-```
+| 结果 | 语法 |
+| --- | --- |
+| 'number' | `typeof 42` |
+| 'string' | `typeof 'hello'` |
+| 'boolean' | `typeof true` |
+| 'undefined' | `typeof undefined` |
+| 'object' | `typeof [1, 2, 3]` |
+| true | `[1, 2, 3] instanceof Array` |
+| true | `new Date() instanceof Date` |
 
 ### 类型转换 (Type Conversion)
 
-在不同数据类型之间进行转换。
-
-```javascript
-// 字符串转换
-String(42) // '42'
-;(42).toString() // '42'
-
-// 数字转换
-Number('42') // 42
-parseInt('42px') // 42
-parseFloat('3.14') // 3.14
-
-// 布尔值转换
-Boolean(0) // false
-Boolean('hello') // true
-!!'text' // true (双重否定)
-```
+| 结果 | 语法 |
+| --- | --- |
+| '42' | `String(42)` |
+| '42' | `(42).toString()` |
+| 42 | `Number('42')` |
+| 42 | `parseInt('42px')` |
+| 3.14 | `parseFloat('3.14')` |
+| false | `Boolean(0)` |
+| true | `Boolean('hello')` |
+| true (双重否定) | `!!'text'` |
 
 ## 函数 (Functions)
 
 ### 函数声明 (Function Declarations)
 
-定义函数的传统方式，存在变量提升（hoisting）。
-
-```javascript
-// 函数声明（可提升）
-function greet(name) {
-  return `Hello, ${name}!`
-}
-
-// 带有默认参数的函数
-function multiply(a, b = 1) {
-  return a * b
-}
-
-// 剩余参数 (Rest parameters)
-function sum(...numbers) {
-  return numbers.reduce((a, b) => a + b, 0)
-}
-```
+| 操作 | 语法 |
+| --- | --- |
+| 函数声明（可提升） | ``function greet(name) { return `Hello, ${name}!` }`` |
+| 带有默认参数的函数 | `function multiply(a, b = 1) { return a * b }` |
+| 剩余参数 (Rest parameters) | `function sum(...ns) { return ns.reduce((a, b) => a + b, 0) }` |
 
 ### 函数表达式和箭头函数 (Function Expressions & Arrow Functions)
 
-现代函数语法和匿名函数。
+| 操作 | 语法 |
+| --- | --- |
+| 函数表达式 | `const add = function (a, b) { return a + b }` |
+| 箭头函数（简洁） | `const subtract = (a, b) => a - b` |
+| 带有块体的箭头函数 | `const square = x => { return x * x }` |
 
 ```javascript
-// 函数表达式
-const add = function (a, b) {
-  return a + b
-}
-
-// 箭头函数（简洁）
-const subtract = (a, b) => a - b
-
-// 带有块体的箭头函数
 const processData = (data) => {
   const processed = data.filter((x) => x > 0)
   return processed.map((x) => x * 2)
 }
 ```
 
-<BaseQuiz id="javascript-arrow-1" correct="C">
-  <template #question>
-    箭头函数的一个关键特性是什么？
-  </template>
-  
-  <BaseQuizOption value="A">它们像函数声明一样被提升</BaseQuizOption>
-  <BaseQuizOption value="B">它们有自己的 <code>this</code> 绑定</BaseQuizOption>
-  <BaseQuizOption value="C" correct>它们从封闭作用域继承 <code>this</code></BaseQuizOption>
-  <BaseQuizOption value="D">它们不能返回值</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    箭头函数没有自己的 <code>this</code> 绑定。相反，它们从词法（封闭）作用域继承 <code>this</code>，这使得它们在回调和事件处理程序中非常有用，因为可以保留上下文。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz javascript-arrow-1
+箭头函数的一个关键特性是什么？
+
+- [ ] 它们像函数声明一样被提升
+- [ ] 它们有自己的 `this` 绑定
+- [x] 它们从封闭作用域继承 `this`
+- [ ] 它们不能返回值
+
+箭头函数没有自己的 `this` 绑定。相反，它们从词法（封闭）作用域继承 `this`，这使得它们在回调和事件处理程序中非常有用，因为可以保留上下文。
+:::
 
 ### 高阶函数 (Higher-Order Functions)
 
-接受或返回其他函数的函数。
+| 操作 | 语法 |
+| --- | --- |
+| 返回一个函数的函数 | `const multiplyBy = n => x => n * x` |
+| 作为参数的函数 | `[1, 2, 3].map(multiplyBy(2))` |
 
 ```javascript
 // 返回一个函数的函数
@@ -200,48 +142,41 @@ function applyOperation(arr, operation) {
 
 ### 数组方法：`map()`, `filter()`, `reduce()`
 
-函数式地转换和操作数组。
+<!-- quick: ids.map(id => id * 2) -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 转换每个元素 | `[1, 2, 3].map(x => x * 2)` |
+| 过滤元素 | `[1, 2, 3].filter(x => x % 2 === 0)` |
+| 归约为单个值 | `[1, 2, 3].reduce((a, b) => a + b, 0)` |
+| 方法链式调用 | `[1, 2, 3].filter(x => x > 1).map(x => x * 3)` |
 
 ```javascript
 const numbers = [1, 2, 3, 4, 5]
-
-// 转换每个元素
-const doubled = numbers.map((x) => x * 2)
-// [2, 4, 6, 8, 10]
-
-// 过滤元素
-const evens = numbers.filter((x) => x % 2 === 0)
-// [2, 4]
-
-// 归约为单个值
-const sum = numbers.reduce((acc, curr) => acc + curr, 0)
-// 15
-
-// 方法链式调用
 const result = numbers
   .filter((x) => x > 2)
   .map((x) => x * 3)
   .reduce((a, b) => a + b, 0)
 ```
 
-<BaseQuiz id="javascript-array-1" correct="A">
-  <template #question>
-    <code>filter()</code> 返回什么？
-  </template>
-  
-  <BaseQuizOption value="A" correct>一个包含通过测试元素的新数组</BaseQuizOption>
-  <BaseQuizOption value="B">通过测试的第一个元素</BaseQuizOption>
-  <BaseQuizOption value="C">从数组中归约出的单个值</BaseQuizOption>
-  <BaseQuizOption value="D">原地修改的原始数组</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>filter()</code> 方法创建一个新数组，其中包含通过所提供的函数实现的测试的所有元素。它不会修改原始数组。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz javascript-array-1
+`filter()` 返回什么？
+
+- [x] 一个包含通过测试元素的新数组
+- [ ] 通过测试的第一个元素
+- [ ] 从数组中归约出的单个值
+- [ ] 原地修改的原始数组
+
+`filter()` 方法创建一个新数组，其中包含通过所提供的函数实现的测试的所有元素。它不会修改原始数组。
+:::
 
 ### 数组工具：`find()`, `includes()`, `sort()`
 
-搜索、检查和组织数组元素。
+| 操作 | 语法 |
+| --- | --- |
+| 查找元素 | `[12, 34, 50].find(x => x > 30)` |
+| 检查数组是否包含某个值 | `[1, 2, 3].includes(2)` |
+| 排序数组 | `[10, 2, 1].sort((a, b) => a - b)` |
 
 ```javascript
 const users = [
@@ -262,10 +197,15 @@ const sorted = users.sort((a, b) => a.age - b.age)
 
 ### 对象创建和操作
 
-处理对象及其属性。
+| 操作 | 语法 |
+| --- | --- |
+| 对象字面量 | `const person = { name: 'John', age: 30 }` |
+| ['name', 'age'] | `Object.keys(person)` |
+| ['John', 30] | `Object.values(person)` |
+| [['name', 'John'], ['age', 30]] | `Object.entries(person)` |
+| 对象赋值 | `Object.assign({}, person, { age: 31 })` |
 
 ```javascript
-// 对象字面量
 const person = {
   name: 'John',
   age: 30,
@@ -273,141 +213,100 @@ const person = {
     return `Hi, I'm ${this.name}`
   },
 }
-
-// Object.keys, values, entries
-Object.keys(person) // ['name', 'age', 'greet']
-Object.values(person) // ['John', 30, function]
-Object.entries(person) // [['name', 'John'], ...]
-
-// 对象赋值
-const newPerson = Object.assign({}, person, { age: 31 })
 ```
 
 ### 解构赋值 (Destructuring Assignment)
 
-从数组和对象中提取值。
+<!-- quick: const { name } = user; -->
 
-```javascript
-// 数组解构
-const [first, second, ...rest] = [1, 2, 3, 4, 5]
-// first: 1, second: 2, rest: [3, 4, 5]
-
-// 对象解构
-const { name, age } = person
-const { name: userName, age: userAge = 18 } = person
-
-// 函数参数解构
-function displayUser({ name, age }) {
-  console.log(`${name} is ${age} years old`)
-}
-```
+| 操作 | 语法 |
+| --- | --- |
+| 数组解构 | `const [first, second, ...rest] = [1, 2, 3, 4, 5]` |
+| 对象解构 | `const { name, age } = person` |
+| userName / userAge | `const { name: userName, age: userAge = 18 } = person` |
+| 函数参数解构 | ``function displayUser({ name, age }) { return `${name}: ${age}` }`` |
 
 ## DOM 操作
 
 ### 元素选择：`querySelector()`, `getElementById()`
 
-查找和选择 HTML 元素。
+<!-- quick: document.querySelector('main') -->
 
-```javascript
-// 按 ID 选择
-const header = document.getElementById('main-header')
+| 操作 | 语法 |
+| --- | --- |
+| 按 ID 选择 | `const header = document.getElementById('main-header')` |
+| 按 CSS 选择器选择（第一个匹配项） | `const button = document.querySelector('.btn-primary')` |
+| input | `const input = document.querySelector('input[type="email"]')` |
+| 选择多个元素 | `const allButtons = document.querySelectorAll('.btn')` |
+| li | `const listItems = document.querySelectorAll('li')` |
+| 将 NodeList 转换为 Array | `const buttonsArray = Array.from(allButtons)` |
 
-// 按 CSS 选择器选择（第一个匹配项）
-const button = document.querySelector('.btn-primary')
-const input = document.querySelector('input[type="email"]')
+:::quiz javascript-dom-1
+`querySelector()` 和 `querySelectorAll()` 有什么区别？
 
-// 选择多个元素
-const allButtons = document.querySelectorAll('.btn')
-const listItems = document.querySelectorAll('li')
+- [ ] 没有区别
+- [ ] querySelector 更快
+- [x] querySelector 返回第一个匹配的元素，querySelectorAll 返回所有匹配的元素
+- [ ] querySelector 用于 ID，querySelectorAll 用于类
 
-// 将 NodeList 转换为 Array
-const buttonsArray = Array.from(allButtons)
-```
-
-<BaseQuiz id="javascript-dom-1" correct="C">
-  <template #question>
-    <code>querySelector()</code> 和 <code>querySelectorAll()</code> 有什么区别？
-  </template>
-  
-  <BaseQuizOption value="A">没有区别</BaseQuizOption>
-  <BaseQuizOption value="B">querySelector 更快</BaseQuizOption>
-  <BaseQuizOption value="C" correct>querySelector 返回第一个匹配的元素，querySelectorAll 返回所有匹配的元素</BaseQuizOption>
-  <BaseQuizOption value="D">querySelector 用于 ID，querySelectorAll 用于类</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>querySelector()</code> 返回匹配 CSS 选择器的第一个元素，而 <code>querySelectorAll()</code> 返回一个包含所有匹配元素的 NodeList。当你需要一个元素时使用 <code>querySelector()</code>，需要多个元素时使用 <code>querySelectorAll()</code>。
-  </BaseQuizAnswer>
-</BaseQuiz>
+`querySelector()` 返回匹配 CSS 选择器的第一个元素，而 `querySelectorAll()` 返回一个包含所有匹配元素的 NodeList。当你需要一个元素时使用 `querySelector()`，需要多个元素时使用 `querySelectorAll()`。
+:::
 
 ### 元素修改
 
-更改内容、属性和样式。
-
-```javascript
-// 更改文本内容
-element.textContent = '新文本'
-element.innerHTML = '粗体文本'
-
-// 修改属性
-element.setAttribute('data-id', '123')
-element.removeAttribute('disabled')
-const value = element.getAttribute('data-id')
-
-// 更改类名
-element.classList.add('active')
-element.classList.remove('hidden')
-element.classList.toggle('highlight')
-```
+| 操作 | 语法 |
+| --- | --- |
+| 更改文本内容 | `element.textContent = '新文本'` |
+| HTML | `element.innerHTML = '粗体文本'` |
+| 修改属性 | `element.setAttribute('data-id', '123')` |
+| removeAttribute | `element.removeAttribute('disabled')` |
+| getAttribute | `const value = element.getAttribute('data-id')` |
+| 更改类名 | `element.classList.add('active')` |
+| remove | `element.classList.remove('hidden')` |
+| toggle | `element.classList.toggle('highlight')` |
 
 ### 创建和插入元素
 
-动态创建和添加 HTML 元素。
-
-```javascript
-// 创建新元素
-const div = document.createElement('div')
-div.textContent = 'Hello World'
-div.className = 'container'
-
-// 插入元素
-const parent = document.querySelector('#container')
-parent.appendChild(div)
-parent.insertBefore(div, parent.firstChild)
-
-// 现代插入方法
-parent.prepend(div) // 插入到开头
-parent.append(div) // 插入到末尾
-div.before(newElement) // 插入到 div 之前
-div.after(newElement) // 插入到 div 之后
-```
+| 操作 | 语法 |
+| --- | --- |
+| 创建新元素 | `const div = document.createElement('div')` |
+| textContent | `div.textContent = 'Hello World'` |
+| className | `div.className = 'container'` |
+| parent | `const parent = document.querySelector('#container')` |
+| 插入元素 | `parent.appendChild(div)` |
+| insertBefore | `parent.insertBefore(div, parent.firstChild)` |
+| 插入到开头 | `parent.prepend(div)` |
+| 插入到末尾 | `parent.append(div)` |
+| 插入到 div 之前 | `div.before(newElement)` |
+| 插入到 div 之后 | `div.after(newElement)` |
 
 ### 样式化元素
 
-以编程方式应用 CSS 样式。
+| 操作 | 语法 |
+| --- | --- |
+| 直接修改样式 | `element.style.color = 'red'` |
+| backgroundColor | `element.style.backgroundColor = 'blue'` |
+| fontSize | `element.style.fontSize = '16px'` |
+| 设置多个样式 | `Object.assign(element.style, { width: '100px', height: '50px' })` |
+| 获取计算后的样式 | `getComputedStyle(element).getPropertyValue('color')` |
 
 ```javascript
-// 直接修改样式
-element.style.color = 'red'
-element.style.backgroundColor = 'blue'
-element.style.fontSize = '16px'
-
-// 设置多个样式
 Object.assign(element.style, {
   width: '100px',
   height: '50px',
   border: '1px solid black',
 })
-
-// 获取计算后的样式
-const styles = window.getComputedStyle(element)
-const color = styles.getPropertyValue('color')
 ```
 
 ## 事件处理 (Event Handling)
 
 ### 添加事件监听器
 
-响应用户交互和浏览器事件。
+| 操作 | 语法 |
+| --- | --- |
+| 基本事件监听器 | `button.addEventListener('click', handleClick)` |
+| 箭头函数事件处理程序 | `button.addEventListener('click', e => e.preventDefault())` |
+| 带有选项的事件监听器 | `element.addEventListener('scroll', handler, { once: true })` |
 
 ```javascript
 // 基本事件监听器
@@ -430,29 +329,30 @@ element.addEventListener('scroll', handler, {
 
 ### 事件类型和属性
 
-常见事件和事件对象属性。
+| 操作 | 语法 |
+| --- | --- |
+| 鼠标事件 | `element.addEventListener('click', handleClick)` |
+| mouseover | `element.addEventListener('mouseover', handleMouseOver)` |
+| mouseout | `element.addEventListener('mouseout', handleMouseOut)` |
+| 键盘事件 | `input.addEventListener('keydown', e => console.log(e.key))` |
+| 表单事件 | `form.addEventListener('submit', handleSubmit)` |
 
 ```javascript
-// 鼠标事件
-element.addEventListener('click', handleClick)
-element.addEventListener('mouseover', handleMouseOver)
-element.addEventListener('mouseout', handleMouseOut)
-
-// 键盘事件
 input.addEventListener('keydown', (e) => {
   console.log('按键：', e.key)
   if (e.key === 'Enter') {
     // 处理回车键
   }
 })
-
-// 表单事件
-form.addEventListener('submit', handleSubmit)
 ```
 
 ### 事件委托 (Event Delegation)
 
-高效地处理多个元素的事件。
+| 操作 | 语法 |
+| --- | --- |
+| 在父元素上进行事件委托 | `event.target.matches('.list-item')` |
+| addEventListener | `button.addEventListener('click', handleClick)` |
+| 移除事件监听器 | `button.removeEventListener('click', handleClick)` |
 
 ```javascript
 // 在父元素上进行事件委托
@@ -472,7 +372,11 @@ button.removeEventListener('click', handleClick)
 
 ### 自定义事件 (Custom Events)
 
-创建和派发自定义事件。
+| 操作 | 语法 |
+| --- | --- |
+| 创建自定义事件 | `const login = new CustomEvent('userLogin', { detail: user })` |
+| 监听自定义事件 | `element.addEventListener('userLogin', e => console.log(e.detail))` |
+| 派发事件 | `element.dispatchEvent(login)` |
 
 ```javascript
 // 创建自定义事件
@@ -480,20 +384,24 @@ const customEvent = new CustomEvent('userLogin', {
   detail: { username: 'john', timestamp: Date.now() },
 })
 
-// 派发事件
-element.dispatchEvent(customEvent)
-
 // 监听自定义事件
 element.addEventListener('userLogin', (e) => {
   console.log('用户已登录：', e.detail.username)
 })
+
+// 派发事件
+element.dispatchEvent(customEvent)
 ```
 
 ## 异步编程 (Asynchronous Programming)
 
 ### Promises: `Promise`, `then()`, `catch()`
 
-使用 Promise 处理异步操作。
+| 操作 | 语法 |
+| --- | --- |
+| 创建一个 Promise | `const result = Promise.resolve('Hello')` |
+| 使用 Promise | `result.then(console.log).catch(console.error)` |
+| finally | `result.finally(() => console.log('Done'))` |
 
 ```javascript
 // 创建一个 Promise
@@ -517,7 +425,10 @@ fetchData
 
 ### Async/Await: `async`, `await`
 
-处理异步代码的现代语法。
+| 操作 | 语法 |
+| --- | --- |
+| Async 函数 | `async function load() { return fetch('/api/data') }` |
+| 使用 async 函数 | `load().then(r => r.json()).catch(console.error)` |
 
 ```javascript
 // Async 函数
@@ -540,15 +451,12 @@ getData()
 
 ### Fetch API: `fetch()`
 
-向服务器发起 HTTP 请求。
+| 操作 | 语法 |
+| --- | --- |
+| GET 请求 | `fetch('/api/users').then(r => r.json())` |
+| POST 请求 | `fetch('/api/users', { method: 'POST', body: formData })` |
 
 ```javascript
-// GET 请求
-fetch('/api/users')
-  .then((response) => response.json())
-  .then((users) => console.log(users))
-
-// POST 请求
 fetch('/api/users', {
   method: 'POST',
   headers: {
@@ -562,7 +470,12 @@ fetch('/api/users', {
 
 ### Promise 工具：`Promise.all()`, `Promise.race()`
 
-同时处理多个 Promise。
+| 操作 | 语法 |
+| --- | --- |
+| 等待所有 Promise 解析 | `Promise.all(promises)` |
+| 采用最先完成或拒绝的 Promise 的结果 | `Promise.race(promises)` |
+| allSettled | `Promise.allSettled(promises)` |
+| any | `Promise.any(promises)` |
 
 ```javascript
 // 等待所有 Promise 解析
@@ -582,7 +495,12 @@ Promise.race(promises).then((firstResponse) => console.log('第一个响应'))
 
 ### 模板字面量和扩展运算符 (Template Literals & Spread Operator)
 
-字符串插值和数组/对象的展开。
+| 操作 | 语法 |
+| --- | --- |
+| 模板字面量 | `` const message = `Hello, ${user.name}!` `` |
+| 多行字符串 | `` const text = `first\nsecond` `` |
+| 扩展运算符 | `const combined = [...arr1, ...arr2]` |
+| Object | `const obj2 = { ...obj1, c: 3 }` |
 
 ```javascript
 // 模板字面量
@@ -597,19 +515,17 @@ const html = `
         Age: ${age}
     </div>
 `
-
-// 扩展运算符
-const arr1 = [1, 2, 3]
-const arr2 = [4, 5, 6]
-const combined = [...arr1, ...arr2] // [1,2,3,4,5,6]
-
-const obj1 = { a: 1, b: 2 }
-const obj2 = { ...obj1, c: 3 } // { a: 1, b: 2, c: 3 }
 ```
 
 ### 类和模块 (Classes & Modules)
 
-面向对象编程和模块系统。
+| 操作 | 语法 |
+| --- | --- |
+| ES6 类 | `class Person { constructor(name) { this.name = name } }` |
+| 继承 | `class Student extends Person {}` |
+| export | `export const helper = () => 42` |
+| default | `export default Person` |
+| import | `import Person, { helper } from './person.js'` |
 
 ```javascript
 // ES6 类
@@ -635,19 +551,17 @@ class Student extends Person {
     this.grade = grade
   }
 }
-
-// 模块导出/导入
-export const helper = () => 'helper function'
-export default Person
-
-import Person, { helper } from './person.js'
 ```
 
 ## 错误处理 (Error Handling)
 
 ### Try/Catch/Finally
 
-处理同步和异步错误。
+| 操作 | 语法 |
+| --- | --- |
+| 基本错误处理 | `try { run() } catch (err) { console.error(err) }` |
+| finally | `try { run() } finally { cleanup() }` |
+| 异步错误处理 | `getData().catch(console.error)` |
 
 ```javascript
 // 基本错误处理
@@ -675,7 +589,13 @@ async function asyncOperation() {
 
 ### 自定义错误和调试
 
-创建自定义错误类型并有效调试。
+| 操作 | 语法 |
+| --- | --- |
+| 自定义错误类 | `class ValidationError extends Error {}` |
+| 抛出自定义错误 | `throw new ValidationError('Invalid email')` |
+| Console 调试方法 | `console.table([{ age: 30 }])` |
+| console.time | `console.time('operation')` |
+| console.timeEnd | `console.timeEnd('operation')` |
 
 ```javascript
 // 自定义错误类
@@ -693,117 +613,63 @@ function validateEmail(email) {
     throw new ValidationError('无效的电子邮件格式', 'email')
   }
 }
-
-// Console 调试方法
-console.log('基本日志')
-console.warn('警告信息')
-console.error('错误信息')
-console.table([{ name: 'John', age: 30 }])
-console.time('operation')
-// ... 一些代码
-console.timeEnd('operation')
 ```
 
 ## 本地存储和 JSON (Local Storage & JSON)
 
 ### LocalStorage API
 
-在浏览器中持久存储数据。
-
-```javascript
-// 存储数据
-localStorage.setItem('username', 'john_doe')
-localStorage.setItem(
-  'settings',
-  JSON.stringify({
-    theme: 'dark',
-    notifications: true,
-  }),
-)
-
-// 检索数据
-const username = localStorage.getItem('username')
-const settings = JSON.parse(localStorage.getItem('settings'))
-
-// 移除数据
-localStorage.removeItem('username')
-localStorage.clear() // 移除所有项
-
-// 检查键是否存在
-if (localStorage.getItem('username') !== null) {
-  // 键存在
-}
-```
+| 操作 | 语法 |
+| --- | --- |
+| 存储数据 | `localStorage.setItem('username', 'john_doe')` |
+| JSON | `localStorage.setItem('settings', JSON.stringify({ theme: 'dark' }))` |
+| 检索数据 | `const username = localStorage.getItem('username')` |
+| JSON.parse | `const settings = JSON.parse(localStorage.getItem('settings'))` |
+| 移除数据 | `localStorage.removeItem('username')` |
+| 移除所有项 | `localStorage.clear()` |
+| 检查键是否存在 | `localStorage.getItem('username') !== null` |
 
 ### JSON 操作
 
-解析和序列化 JSON 数据。
+<!-- quick: JSON.stringify(data, null, 2) -->
+
+| 操作 | 语法 |
+| --- | --- |
+| JavaScript 对象转 JSON 字符串 | `const jsonString = JSON.stringify(user)` |
+| JSON 字符串转 JavaScript 对象 | `const userObj = JSON.parse(jsonString)` |
+| 带有自定义 replacer/reviver 的 JSON | `const filtered = JSON.stringify(user, ['name', 'age'])` |
+| reviver | `JSON.parse(jsonString, (k, v) => k === 'age' ? v + 1 : v)` |
 
 ```javascript
-// JavaScript 对象转 JSON 字符串
-const user = { name: 'Alice', age: 25, active: true }
-const jsonString = JSON.stringify(user)
-// '{"name":"Alice","age":25,"active":true}'
-
-// JSON 字符串转 JavaScript 对象
-const jsonData = '{"name":"Bob","age":30}'
-const userObj = JSON.parse(jsonData)
-
 // 处理 JSON 解析错误
 try {
   const data = JSON.parse(invalidJson)
 } catch (error) {
   console.error('无效的 JSON:', error.message)
 }
-
-// 带有自定义 replacer/reviver 的 JSON
-const filtered = JSON.stringify(user, ['name', 'age'])
-const parsed = JSON.parse(jsonString, (key, value) => {
-  return key === 'age' ? value + 1 : value
-})
 ```
 
 ## 正则表达式 (Regular Expressions)
 
 ### 创建和测试模式
 
-创建正则表达式模式并测试字符串。
-
-```javascript
-// Regex 字面量
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-// RegExp 构造函数
-const phoneRegex = new RegExp(r'\d{3}-\d{3}-\d{4}');
-
-// test 方法
-const isValidEmail = emailRegex.test('user@example.com'); // true
-
-// match 方法
-const text = 'Call me at 123-456-7890';
-const phoneMatch = text.match(/\d{3}-\d{3}-\d{4}/);
-console.log(phoneMatch[0]); // '123-456-7890'
-
-// 全局搜索
-const allNumbers = text.match(/\d+/g); // ['123', '456', '7890']
-```
+| 操作 | 语法 |
+| --- | --- |
+| Regex 字面量 | `const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/` |
+| RegExp 构造函数 | `const phoneRegex = new RegExp('\\d{3}-\\d{3}-\\d{4}')` |
+| test 方法 | `emailRegex.test('user@example.com')` |
+| match 方法 | `'Call 123-456-7890'.match(phoneRegex)` |
+| 全局搜索 | `'Call 123-456-7890'.match(/\d+/g)` |
 
 ### 带正则表达式的字符串方法
 
-将正则表达式与字符串操作方法结合使用。
+| 操作 | 语法 |
+| --- | --- |
+| 使用正则表达式替换 | `'Hello World 123'.replace(/\d+/g, '')` |
+| 使用正则表达式分割 | `'apple,banana;orange:grape'.split(/[,:;]/)` |
+| search 方法 | `'Hello World 123'.search(/\d+/)` |
 
 ```javascript
-// 使用正则表达式替换
-const text = 'Hello World 123'
-const cleaned = text.replace(/\d+/g, '') // 'Hello World '
-
-// 使用正则表达式分割
-const parts = 'apple,banana;orange:grape'.split(/[,:;]/)
-// ['apple', 'banana', 'orange', 'grape']
-
-// search 方法
-const position = text.search(/\d+/) // 12 (第一个数字的位置)
-
 // 常见模式
 const patterns = {
   email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
@@ -818,48 +684,33 @@ const patterns = {
 
 ### 浏览器控制台 (Browser Console)
 
-Web 浏览器中内置的 JavaScript 环境。
-
-```javascript
-// 打开浏览器开发者工具 (F12)
-// 转到 Console 标签页
-console.log('Hello JavaScript!')
-
-// 直接测试代码
-let x = 5
-let y = 10
-console.log(x + y) // 15
-
-// 在 HTML 中包含脚本
-```
+| 操作 | 语法 |
+| --- | --- |
+| 转到 Console 标签页 | `console.log('Hello JavaScript!')` |
+| 直接测试代码 | `console.log(5 + 10)` |
+| 在 HTML 中包含脚本 | `<script type="module" src="app.js"></script>` |
 
 ### Node.js 环境
 
-用于服务器端开发的 JavaScript 运行时。
-
-```bash
-# 从 nodejs.org 安装 Node.js
-# 检查安装情况
-node --version
-npm --version
-
-# 运行 JavaScript 文件
-node script.js
-
-# 初始化 npm 项目
-npm init -y
-
-# 安装包
-npm install lodash
-npm install --save-dev jest
-```
+| 操作 | 语法 |
+| --- | --- |
+| 检查安装情况 | `node --version` |
+| npm | `npm --version` |
+| 运行 JavaScript 文件 | `node script.js` |
+| 初始化 npm 项目 | `npm init -y` |
+| 安装包 | `npm install lodash` |
+| devDependencies | `npm install --save-dev jest` |
 
 ### 现代开发工具
 
-JavaScript 开发的基本工具。
+| 操作 | 语法 |
+| --- | --- |
+| start | `npm start` |
+| test | `npm test` |
+| build | `npm run build` |
+| Babel | `npm install --save-dev @babel/core @babel/preset-env` |
 
 ```json
-// package.json 脚本
 {
   "scripts": {
     "start": "node index.js",
@@ -869,20 +720,18 @@ JavaScript 开发的基本工具。
 }
 ```
 
-```bash
-# 浏览器中的 ES6 模块
-# Babel 用于旧版浏览器支持
-npm install --save-dev @babel/core @babel/preset-env
-```
-
 ## 最佳实践和性能
 
 ### 性能优化
 
-提高 JavaScript 性能的技术。
+| 操作 | 语法 |
+| --- | --- |
+| 使用防抖函数 | `const debouncedSearch = debounce(searchFunction, 300)` |
+| 高效的 DOM 查询 | `const elements = document.querySelectorAll('.item')` |
+| for…of | `for (const item of elements) { processItem(item) }` |
 
 ```javascript
-// 节流 (Debouncing) 频繁事件
+// 防抖 (Debouncing) 频繁事件
 function debounce(func, delay) {
   let timeoutId
   return function (...args) {
@@ -891,30 +740,22 @@ function debounce(func, delay) {
   }
 }
 
-// 使用节流函数
+// 使用防抖函数
 const debouncedSearch = debounce(searchFunction, 300)
 input.addEventListener('input', debouncedSearch)
-
-// 高效的 DOM 查询
-const elements = document.querySelectorAll('.item')
-// 缓存长度以避免重新计算
-for (let i = 0, len = elements.length; i < len; i++) {
-  // 处理 elements[i]
-}
 ```
 
 ### 代码组织和标准
 
-为可维护性和可读性构建代码结构。
+| 操作 | 语法 |
+| --- | --- |
+| 使用严格模式 | `'use strict'` |
+| camelCase | `const userName = 'john'` |
+| UPPER_CASE | `const API_URL = 'https://api.example.com'` |
+| const | `const config = { theme: 'dark' }` |
+| let | `let counter = 0` |
 
 ```javascript
-// 使用严格模式
-'use strict'
-
-// 一致的命名约定
-const userName = 'john' // 变量使用 camelCase
-const API_URL = 'https://api.example.com' // 常量使用 CAPS
-
 // 函数文档
 /**
  * 计算矩形的面积
@@ -925,21 +766,19 @@ const API_URL = 'https://api.example.com' // 常量使用 CAPS
 function calculateArea(width, height) {
   return width * height
 }
-
-// 默认使用 const，需要重新赋值时使用 let
-const config = { theme: 'dark' }
-let counter = 0
 ```
 
 ## 测试 JavaScript 代码
 
 ### 使用 Jest 进行单元测试
 
-为 JavaScript 函数编写和运行测试。
+| 操作 | 语法 |
+| --- | --- |
+| Jest | `npm install --save-dev jest` |
+| toBe | `expect(add(1, 2)).toBe(3)` |
+| test | `npm test` |
 
 ```javascript
-// 安装 Jest: npm install --save-dev jest
-
 // math.js
 export function add(a, b) {
   return a + b
@@ -948,7 +787,9 @@ export function add(a, b) {
 export function multiply(a, b) {
   return a * b
 }
+```
 
+```javascript
 // math.test.js
 import { add, multiply } from './math.js'
 
@@ -959,23 +800,21 @@ test('adds 1 + 2 to equal 3', () => {
 test('multiplies 3 * 4 to equal 12', () => {
   expect(multiply(3, 4)).toBe(12)
 })
-
-// 运行测试：npm test
 ```
 
 ### 浏览器测试和调试
 
-在浏览器开发者工具中调试 JavaScript。
+| 操作 | 语法 |
+| --- | --- |
+| 设置断点 | `debugger` |
+| Console 调试方法 | `console.log('变量值：', variable)` |
+| assert | `console.assert(x > 0, 'x 应该是正数')` |
+| trace | `console.trace('函数调用堆栈')` |
+| 性能计时 | `performance.mark('start')` |
+| measure | `performance.measure('operation', 'start', 'end')` |
+| 检查性能条目 | `const measurements = performance.getEntriesByType('measure')` |
 
 ```javascript
-// 设置断点
-debugger // 在开发者工具中暂停执行
-
-// Console 调试方法
-console.log('变量值：', variable)
-console.assert(x > 0, 'x 应该是正数')
-console.trace('函数调用堆栈')
-
 // 性能计时
 performance.mark('start')
 // ... 要测量的代码
@@ -988,7 +827,7 @@ const measurements = performance.getEntriesByType('measure')
 
 ## 相关链接
 
-- <router-link to="/html">HTML 速查表</router-link>
-- <router-link to="/css">CSS 速查表</router-link>
-- <router-link to="/react">React 速查表</router-link>
-- <router-link to="/web-development">Web 开发速查表</router-link>
+- [HTML 速查表](./html.md)
+- [CSS 速查表](./css.md)
+- [React 速查表](./react.md)
+- [Web 开发速查表](./web-development.md)

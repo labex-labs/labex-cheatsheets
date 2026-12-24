@@ -1,31 +1,56 @@
 ---
+reference: syntax
 title: 'Python Cheat Sheet | LabEx'
 description: 'Learn Python programming with this comprehensive cheat sheet. Quick reference for Python syntax, data structures, functions, classes, libraries, and best practices for Python developers.'
 pdfUrl: '/cheatsheets/pdf/python-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Python Cheat Sheet
-</base-title>
+# Python Cheat Sheet
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
+> [Visit Python Cheat Sheet](https://pythoncheatsheet.org/)
+>
+> For comprehensive Python reference materials, syntax examples, and detailed documentation, please visit [pythoncheatsheet.org](https://pythoncheatsheet.org/). This independent site provides extensive Python cheat sheets covering essential commands, concepts, and best practices for Python developers.
 
-<base-disclaimer>
-<base-disclaimer-title>
-<a href="https://pythoncheatsheet.org/" target="_blank">Visit Python Cheat Sheet</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-For comprehensive Python reference materials, syntax examples, and detailed documentation, please visit <a href="https://pythoncheatsheet.org/" target="_blank">pythoncheatsheet.org</a>. This independent site provides extensive Python cheat sheets covering essential commands, concepts, and best practices for Python developers.
-</base-disclaimer-content>
-</base-disclaimer>
+## Python basics
+
+### Values and collections
+
+| Task | Syntax |
+| --- | --- |
+| Integer | `age = 25` |
+| String | `name = "Alice"` |
+| List | `items = [1, 2, 3]` |
+| Dictionary | `user = {"name": "Alice"}` |
+
+### Common operations
+
+| Task | Syntax |
+| --- | --- |
+| Count items | `len(items)` |
+| First item | `items[0]` |
+| Last item | `items[-1]` |
+| Slice | `items[:2]` |
+| Append an item | `items.append(4)` |
+| Read a key | `user.get("name")` |
+| Loop over values | `for x in items: print(x)` |
+| Keep positive values | `[x for x in items if x > 0]` |
+
+### Functions
+
+| Task | Syntax |
+| --- | --- |
+| Define a function | `def square(x): return x * x` |
+| Call a function | `square(4)` |
+| Anonymous function | `lambda x: x * x` |
+| Sort by length | `sorted(names, key=len)` |
 
 ## Relevant Links
 
-- <router-link to="/pandas">Pandas Cheat Sheet</router-link>
-- <router-link to="/javascript">JavaScript Cheat Sheet</router-link>
-- <router-link to="/git">Git Cheat Sheet</router-link>
-- <router-link to="/linux">Linux Cheat Sheet</router-link>
-- <router-link to="/shell">Shell Cheat Sheet</router-link>
-- <router-link to="/web-development">Web Development Cheat Sheet</router-link>
-- <router-link to="/datascience">Data Science Cheat Sheet</router-link>
-- <router-link to="/docker">Docker Cheat Sheet</router-link>
+- [Pandas Cheat Sheet](./pandas.md)
+- [JavaScript Cheat Sheet](./javascript.md)
+- [Git Cheat Sheet](./git.md)
+- [Linux Cheat Sheet](./linux.md)
+- [Shell Cheat Sheet](./shell.md)
+- [Web Development Cheat Sheet](./web-development.md)
+- [Data Science Cheat Sheet](./datascience.md)
+- [Docker Cheat Sheet](./docker.md)

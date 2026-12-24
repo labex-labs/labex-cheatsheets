@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Hoja de Trucos de Wireshark | LabEx'
 description: 'Aprenda análisis de red con Wireshark usando esta hoja de trucos completa. Referencia rápida para captura de paquetes, análisis de protocolos de red, inspección de tráfico, solución de problemas y monitoreo de seguridad de red.'
 pdfUrl: '/cheatsheets/pdf/wireshark-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Hoja de Trucos de Wireshark
-</base-title>
+# Hoja de Trucos de Wireshark
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/es/learn/wireshark">Aprenda Wireshark con Laboratorios Prácticos</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Aprenda el análisis de paquetes de red con Wireshark a través de laboratorios prácticos y escenarios del mundo real. LabEx ofrece cursos completos de Wireshark que cubren captura de paquetes esencial, filtros de visualización, análisis de protocolos, solución de problemas de red y monitoreo de seguridad. Domine las técnicas de análisis de tráfico de red e inspección de paquetes.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Aprenda Wireshark con Laboratorios Prácticos](https://labex.io/es/learn/wireshark)
+>
+> Aprenda el análisis de paquetes de red con Wireshark a través de laboratorios prácticos y escenarios del mundo real. LabEx ofrece cursos completos de Wireshark que cubren captura de paquetes esencial, filtros de visualización, análisis de protocolos, solución de problemas de red y monitoreo de seguridad. Domine las técnicas de análisis de tráfico de red e inspección de paquetes.
 
 ## Filtros de Captura y Captura de Tráfico
 
@@ -36,20 +28,16 @@ dst host 192.168.1.100
 net 192.168.1.0/24
 ```
 
-<BaseQuiz id="wireshark-filter-1" correct="A">
-  <template #question>
-    ¿Qué filtra <code>host 192.168.1.100</code> en Wireshark?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Todo el tráfico hacia o desde 192.168.1.100</BaseQuizOption>
-  <BaseQuizOption value="B">Solo el tráfico desde 192.168.1.100</BaseQuizOption>
-  <BaseQuizOption value="C">Solo el tráfico hacia 192.168.1.100</BaseQuizOption>
-  <BaseQuizOption value="D">Tráfico en el puerto 192.168.1.100</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    El filtro <code>host</code> captura todo el tráfico donde la dirección IP especificada es la fuente o el destino. Use <code>src host</code> para solo fuente o <code>dst host</code> para solo destino.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz wireshark-filter-1
+¿Qué filtra `host 192.168.1.100` en Wireshark?
+
+- [x] Todo el tráfico hacia o desde 192.168.1.100
+- [ ] Solo el tráfico desde 192.168.1.100
+- [ ] Solo el tráfico hacia 192.168.1.100
+- [ ] Tráfico en el puerto 192.168.1.100
+
+El filtro `host` captura todo el tráfico donde la dirección IP especificada es la fuente o el destino. Use `src host` para solo fuente o `dst host` para solo destino.
+:::
 
 ### Filtrado por Puerto
 
@@ -68,20 +56,16 @@ port 53
 portrange 1000-2000
 ```
 
-<BaseQuiz id="wireshark-port-1" correct="D">
-  <template #question>
-    ¿Qué filtra <code>port 80</code> en Wireshark?
-  </template>
-  
-  <BaseQuizOption value="A">Solo solicitudes HTTP</BaseQuizOption>
-  <BaseQuizOption value="B">Solo respuestas HTTP</BaseQuizOption>
-  <BaseQuizOption value="C">Solo paquetes TCP</BaseQuizOption>
-  <BaseQuizOption value="D" correct>Todo el tráfico en el puerto 80 (tanto fuente como destino)</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    El filtro <code>port</code> captura todo el tráfico donde el puerto 80 es el puerto de origen o destino. Esto incluye tanto las solicitudes como las respuestas HTTP, así como cualquier otro tráfico que utilice el puerto 80.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz wireshark-port-1
+¿Qué filtra `port 80` en Wireshark?
+
+- [ ] Solo solicitudes HTTP
+- [ ] Solo respuestas HTTP
+- [ ] Solo paquetes TCP
+- [x] Todo el tráfico en el puerto 80 (tanto fuente como destino)
+
+El filtro `port` captura todo el tráfico donde el puerto 80 es el puerto de origen o destino. Esto incluye tanto las solicitudes como las respuestas HTTP, así como cualquier otro tráfico que utilice el puerto 80.
+:::
 
 ### Filtrado por Protocolo
 
@@ -113,20 +97,16 @@ host 192.168.1.100 and host 192.168.1.200
 port 80 or port 443
 ```
 
-<BaseQuiz id="wireshark-advanced-1" correct="B">
-  <template #question>
-    ¿Qué captura <code>tcp and not port 22</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Solo tráfico SSH</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Todo el tráfico TCP excepto SSH (puerto 22)</BaseQuizOption>
-  <BaseQuizOption value="C">Tráfico UDP en el puerto 22</BaseQuizOption>
-  <BaseQuizOption value="D">Todo el tráfico de red</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Este filtro captura todo el tráfico TCP pero excluye los paquetes en el puerto 22 (SSH). El operador <code>and not</code> excluye el puerto especificado mientras mantiene todo el demás tráfico TCP.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz wireshark-advanced-1
+¿Qué captura `tcp and not port 22`?
+
+- [ ] Solo tráfico SSH
+- [x] Todo el tráfico TCP excepto SSH (puerto 22)
+- [ ] Tráfico UDP en el puerto 22
+- [ ] Todo el tráfico de red
+
+Este filtro captura todo el tráfico TCP pero excluye los paquetes en el puerto 22 (SSH). El operador `and not` excluye el puerto especificado mientras mantiene todo el demás tráfico TCP.
+:::
 
 ### Selección de Interfaz
 
@@ -768,11 +748,11 @@ bootp.option.dhcp == 1 or bootp.option.dhcp == 2
 
 ## Enlaces Relevantes
 
-- <router-link to="/nmap">Hoja de Trucos de Nmap</router-link>
-- <router-link to="/cybersecurity">Hoja de Trucos de Ciberseguridad</router-link>
-- <router-link to="/kali">Hoja de Trucos de Kali Linux</router-link>
-- <router-link to="/linux">Hoja de Trucos de Linux</router-link>
-- <router-link to="/shell">Hoja de Trucos de Shell</router-link>
-- <router-link to="/network">Hoja de Trucos de Redes</router-link>
-- <router-link to="/devops">Hoja de Trucos de DevOps</router-link>
-- <router-link to="/docker">Hoja de Trucos de Docker</router-link>
+- [Hoja de Trucos de Nmap](./nmap.md)
+- [Hoja de Trucos de Ciberseguridad](./cybersecurity.md)
+- [Hoja de Trucos de Kali Linux](./kali.md)
+- [Hoja de Trucos de Linux](./linux.md)
+- [Hoja de Trucos de Shell](./shell.md)
+- [Hoja de Trucos de Redes](./linux.md#operaciones-de-red)
+- [Hoja de Trucos de DevOps](./devops.md)
+- [Hoja de Trucos de Docker](./docker.md)

@@ -1,37 +1,30 @@
 ---
+reference: commands
 title: 'Kubernetes コマンドチートシート | LabEx'
-description: 'kubectl 向けの Kubernetes コマンドチートシート。Pod、Deployment、Service、Ingress、ConfigMap、Secret、ログ、exec、スケーリング、rollout、トラブルシューティングのクイックリファレンス。'
+description: 'kubectl の現在のコンテキストを確認し、全名前空間の Pod、Deployment、Service、イベントを調べます。'
 pdfUrl: '/cheatsheets/pdf/kubernetes-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Kubernetes コマンドチートシート
-</base-title>
+# Kubernetes コマンドチートシート
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ja/learn/kubernetes">ハンズオンラボで Kubernetes コマンドを練習</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-この Kubernetes コマンドチートシートを、kubectl ワークフローのクイックリファレンスとして使用してください。クラスタアクセス、Pod、Deployment、Service、Ingress、Namespace、ConfigMap、Secret、ログ、exec、スケーリング、ロールアウト、リソース確認、トラブルシューティングを扱います。
-</base-disclaimer-content>
-</base-disclaimer>
+> [ハンズオンラボで Kubernetes コマンドを練習](https://labex.io/ja/learn/kubernetes)
+>
+> この Kubernetes コマンドチートシートを、kubectl ワークフローのクイックリファレンスとして使用してください。クラスタアクセス、Pod、Deployment、Service、Ingress、Namespace、ConfigMap、Secret、ログ、exec、スケーリング、ロールアウト、リソース確認、トラブルシューティングを扱います。
 
 ## インストールとセットアップ
 
 ### kubectl のインストール
 
-Kubernetes コマンドラインツールをインストールします。
+| コマンド | 操作 |
+| --- | --- |
+| `brew install kubectl` | macOS (Homebrew使用) |
+| `choco install kubernetes-cli` | Windows (Chocolatey使用) |
 
 ```bash
 # macOS (Homebrew使用)
 brew install kubectl
 # Linux (公式バイナリ)
-curl -LO "https://dl.k8s.io/release/$(curl -L -s
-https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kube
-ctl"
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
 chmod +x kubectl
 sudo mv kubectl /usr/local/bin/
 # Windows (Chocolatey使用)
@@ -40,381 +33,255 @@ choco install kubernetes-cli
 
 ### インストールの確認
 
-kubectl のバージョンとクラスター接続を確認します。
-
-```bash
-# kubectlのバージョンを確認
-kubectl version --client
-# クライアントとサーバーの両方のバージョンを確認
-kubectl version
-# クラスター情報を取得
-kubectl cluster-info
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl version --client` | kubectlのバージョンを確認 |
+| `kubectl version` | クライアントとサーバーの両方のバージョンを確認 |
+| `kubectl cluster-info` | クラスター情報を取得 |
 
 ### kubectl の設定
 
-クラスターアクセスとコンテキストを設定します。
-
-```bash
-# 現在の設定を表示
-kubectl config view
-# すべてのコンテキストを一覧表示
-kubectl config get-contexts
-# コンテキストを切り替え
-kubectl config use-context my-cluster
-# デフォルトネームスペースを設定
-kubectl config set-context --current --namespace=my-
-namespace
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl config view` | 現在の設定を表示 |
+| `kubectl config get-contexts` | すべてのコンテキストを一覧表示 |
+| `kubectl config use-context my-cluster` | コンテキストを切り替え |
+| `kubectl config set-context --current --namespace=my-namespace` | デフォルトネームスペースを設定 |
 
 ### Minikube のセットアップ
 
-開発用のローカル Kubernetes クラスターを素早く立ち上げます。
-
-```bash
-# Minikubeを開始
-minikube start
-# ステータスを確認
-minikube status
-# ダッシュボードにアクセス
-minikube dashboard
-# クラスターを停止
-minikube stop
-```
+| コマンド | 操作 |
+| --- | --- |
+| `minikube start` | Minikubeを開始 |
+| `minikube status` | ステータスを確認 |
+| `minikube dashboard` | ダッシュボードにアクセス |
+| `minikube stop` | クラスターを停止 |
 
 ## 基本コマンドとクラスター情報
 
 ### クラスター情報：`kubectl cluster-info`
 
-重要なクラスターの詳細とサービスのエンドポイントを表示します。
+<!-- quick: kubectl cluster-info -->
 
-```bash
-# クラスター情報を取得
-kubectl cluster-info
-# クラスター設定を取得
-kubectl config view
-# 利用可能なAPIリソースを確認
-kubectl api-resources
-# サポートされているAPIバージョンを表示
-kubectl api-versions
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl cluster-info` | クラスター情報を取得 |
+| `kubectl config view` | クラスター設定を取得 |
+| `kubectl api-resources` | 利用可能なAPIリソースを確認 |
+| `kubectl api-versions` | サポートされているAPIバージョンを表示 |
 
 ### ノード管理：`kubectl get nodes`
 
-クラスターノードを表示および管理します。
+<!-- quick: kubectl get nodes -->
 
-```bash
-# すべてのノードを一覧表示
-kubectl get nodes
-# 詳細なノード情報
-kubectl get nodes -o wide
-# 特定のノードを記述
-kubectl describe node
-# ノードのリソース使用量を取得
-kubectl top nodes
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl get nodes` | すべてのノードを一覧表示 |
+| `kubectl get nodes -o wide` | 詳細なノード情報 |
+| `kubectl describe node worker-1` | 特定のノードを記述 |
+| `kubectl top nodes` | ノードのリソース使用量を取得 |
 
 ### ネームスペース操作：`kubectl get namespaces`
 
-ネームスペースを使用してクラスターリソースを整理および分離します。
+<!-- quick: kubectl get namespaces -->
 
-```bash
-# すべてのネームスペースを一覧表示
-kubectl get namespaces
-# ネームスペースを作成
-kubectl create namespace my-
-namespace
-# ネームスペースを削除
-kubectl delete namespace my-
-namespace
-# 特定のネームスペースのリソースを取得
-kubectl get all -n my-namespace
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl get namespaces` | すべてのネームスペースを一覧表示 |
+| `kubectl create namespace my-namespace` | ネームスペースを作成 |
+| `kubectl delete namespace my-namespace` | ネームスペースを削除 |
+| `kubectl get all -n my-namespace` | 特定のネームスペースのリソースを取得 |
 
-<BaseQuiz id="kubernetes-namespace-1" correct="B">
-  <template #question>
-    Kubernetes ネームスペースの主な目的は何ですか？
-  </template>
-  
-  <BaseQuizOption value="A">クラスターパフォーマンスを向上させるため</BaseQuizOption>
-  <BaseQuizOption value="B" correct>クラスター内のリソースを整理および分離するため</BaseQuizOption>
-  <BaseQuizOption value="C">クラスター同士を接続するため</BaseQuizOption>
-  <BaseQuizOption value="D">コンテナイメージを保存するため</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    ネームスペースは、複数のユーザーまたはチーム間でクラスターリソースを分割する方法を提供します。リソースの整理に役立ち、名前のスコープを提供することで、異なるネームスペースで同じ名前のリソースを持つことができます。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kubernetes-namespace-1
+Kubernetes ネームスペースの主な目的は何ですか？
+
+- [ ] クラスターパフォーマンスを向上させるため
+- [x] クラスター内のリソースを整理および分離するため
+- [ ] クラスター同士を接続するため
+- [ ] コンテナイメージを保存するため
+
+ネームスペースは、複数のユーザーまたはチーム間でクラスターリソースを分割する方法を提供します。リソースの整理に役立ち、名前のスコープを提供することで、異なるネームスペースで同じ名前のリソースを持つことができます。
+:::
 
 ## Pod の管理
 
 ### Pod の作成と実行：`kubectl run` / `kubectl create`
 
-コンテナを起動し、そのライフサイクルを管理します。
-
-```bash
-# シンプルなPodを実行
-kubectl run nginx --image=nginx
-# YAMLファイルからPodを作成
-kubectl create -f pod.yaml
-# コマンド付きでPodを実行
-kubectl run busybox --image=busybox -- echo "Hello
-World"
-# ジョブを作成
-kubectl create job hello --image=busybox:1.28 -- echo
-"Hello World"
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl run nginx --image=nginx` | シンプルなPodを実行 |
+| `kubectl create -f pod.yaml` | YAMLファイルからPodを作成 |
+| `kubectl run busybox --image=busybox -- echo "Hello World"` | コマンド付きでPodを実行 |
+| `kubectl create job hello --image=busybox:1.28 -- echo "Hello World"` | ジョブを作成 |
 
 ### Pod 情報の表示：`kubectl get pods`
 
-実行中の Pod を一覧表示し、検査します。
+<!-- quick: kubectl get pods -A -->
 
-```bash
-# デフォルトネームスペース内のすべてのPodを一覧表示
-kubectl get pods
-# より詳細なPodを一覧表示
-kubectl get pods -o wide
-# すべてのネームスペースのPodを一覧表示
-kubectl get pods --all-namespaces
-# Podの状態変更を監視
-kubectl get pods --watch
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl get pods` | デフォルトネームスペース内のすべてのPodを一覧表示 |
+| `kubectl get pods -o wide` | より詳細なPodを一覧表示 |
+| `kubectl get pods --all-namespaces` | すべてのネームスペースのPodを一覧表示 |
+| `kubectl get pods --watch` | Podの状態変更を監視 |
 
-<BaseQuiz id="kubernetes-pods-1" correct="C">
-  <template #question>
-    <code>kubectl get pods --all-namespaces</code>は何をしますか？
-  </template>
-  
-  <BaseQuizOption value="A">実行中の Pod のみを一覧表示する</BaseQuizOption>
-  <BaseQuizOption value="B">デフォルトネームスペース内の Pod を一覧表示する</BaseQuizOption>
-  <BaseQuizOption value="C" correct>クラスター内のすべてのネームスペースの Pod を一覧表示する</BaseQuizOption>
-  <BaseQuizOption value="D">すべての Pod を削除する</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>--all-namespaces</code> フラグ（または <code>-A</code>）は、デフォルトネームスペースだけでなく、すべてのネームスペースの Pod を表示します。これはクラスター全体の可視化に役立ちます。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kubernetes-pods-1
+`kubectl get pods --all-namespaces`は何をしますか？
+
+- [ ] 実行中の Pod のみを一覧表示する
+- [ ] デフォルトネームスペース内の Pod を一覧表示する
+- [x] クラスター内のすべてのネームスペースの Pod を一覧表示する
+- [ ] すべての Pod を削除する
+
+`--all-namespaces` フラグ（または `-A`）は、デフォルトネームスペースだけでなく、すべてのネームスペースの Pod を表示します。これはクラスター全体の可視化に役立ちます。
+:::
 
 ### Pod の詳細：`kubectl describe pod`
 
-特定の Pod に関する包括的な情報を取得します。
-
-```bash
-# 特定のPodを記述
-kubectl describe pod
-# 特定のネームスペースのPodを記述
-kubectl describe pod  -n
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl describe pod web` | 特定のPodを記述 |
+| `kubectl describe pod web -n default` | 特定のネームスペースのPodを記述 |
 
 ### Pod 操作：`kubectl exec` / `kubectl delete`
 
-Pod 内でコマンドを実行し、Pod のライフサイクルを管理します。
-
-```bash
-# Podのログを取得
-kubectl logs
-# リアルタイムでログをフォロー
-kubectl logs -f
-# Pod内でコマンドを実行
-kubectl exec -it  -- /bin/bash
-# 特定のコンテナ内でコマンドを実行
-kubectl exec -it  -c  -- sh
-# Podを削除
-kubectl delete pod
-# Podを強制削除
-kubectl delete pod  --grace-period=0 --force
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl logs web` | Podのログを取得 |
+| `kubectl logs -f web` | リアルタイムでログをフォロー |
+| `kubectl exec -it web -- /bin/bash` | Pod内でコマンドを実行 |
+| `kubectl exec -it web -c nginx -- sh` | 特定のコンテナ内でコマンドを実行 |
+| `kubectl delete pod web` | Podを削除 |
+| `kubectl delete pod web --grace-period=0 --force` | Podを強制削除 |
 
 ## デプロイメントと ReplicaSet
 
 ### デプロイメントの作成：`kubectl create deployment`
 
-宣言的にアプリケーションのデプロイと管理を行います。
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl create deployment nginx --image=nginx` | デプロイメントを作成 |
+| `kubectl create deployment webapp --image=nginx --replicas=3` | レプリカ数を持つデプロイメントを作成 |
+| `kubectl apply -f deployment.yaml` | YAMLファイルから作成 |
+| `kubectl expose deployment nginx --port=80 --type=LoadBalancer` | サービスとしてデプロイメントを公開 |
 
-```bash
-# デプロイメントを作成
-kubectl create deployment nginx --image=nginx
-# レプリカ数を持つデプロイメントを作成
-kubectl create deployment webapp --image=nginx --
-replicas=3
-# YAMLファイルから作成
-kubectl apply -f deployment.yaml
-# サービスとしてデプロイメントを公開
-kubectl expose deployment nginx --port=80 --
-type=LoadBalancer
-```
+:::quiz kubernetes-deployment-1
+Kubernetes デプロイメントの主な目的は何ですか？
 
-<BaseQuiz id="kubernetes-deployment-1" correct="A">
-  <template #question>
-    Kubernetes デプロイメントの主な目的は何ですか？
-  </template>
-  
-  <BaseQuizOption value="A" correct>指定された数の Pod レプリカを管理および維持すること</BaseQuizOption>
-  <BaseQuizOption value="B">Pod を外部トラフィックに公開すること</BaseQuizOption>
-  <BaseQuizOption value="C">設定データを保存すること</BaseQuizOption>
-  <BaseQuizOption value="D">クラスターノードを管理すること</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    デプロイメントは ReplicaSet を管理し、指定された数の Pod レプリカが実行されていることを保証します。宣言的な更新、ローリングアップデート、ロールバック機能を提供します。
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [x] 指定された数の Pod レプリカを管理および維持すること
+- [ ] Pod を外部トラフィックに公開すること
+- [ ] 設定データを保存すること
+- [ ] クラスターノードを管理すること
+
+デプロイメントは ReplicaSet を管理し、指定された数の Pod レプリカが実行されていることを保証します。宣言的な更新、ローリングアップデート、ロールバック機能を提供します。
+:::
 
 ### デプロイメントの管理：`kubectl get deployments`
 
-デプロイメントのステータスと設定を表示および制御します。
+<!-- quick: kubectl get deployments -->
 
-```bash
-# デプロイメントを一覧表示
-kubectl get deployments
-# デプロイメントを記述
-kubectl describe deployment
-# デプロイメントを編集
-kubectl edit deployment
-# デプロイメントを削除
-kubectl delete deployment
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl get deployments` | デプロイメントを一覧表示 |
+| `kubectl describe deployment nginx` | デプロイメントを記述 |
+| `kubectl edit deployment nginx` | デプロイメントを編集 |
+| `kubectl delete deployment nginx` | デプロイメントを削除 |
 
 ### スケーリング：`kubectl scale`
 
-実行中のレプリカ数を調整します。
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl scale deployment nginx --replicas=5` | デプロイメントをスケーリング |
+| `kubectl scale rs web-rs --replicas=3` | ReplicaSetをスケーリング |
+| `kubectl autoscale deployment nginx --min=2 --max=10 --cpu-percent=80` | デプロイメントを自動スケーリング |
 
-```bash
-# デプロイメントをスケーリング
-kubectl scale deployment nginx --replicas=5
-# ReplicaSetをスケーリング
-kubectl scale rs  --replicas=3
-# デプロイメントを自動スケーリング
-kubectl autoscale deployment nginx --min=2 --max=10 --
-cpu-percent=80
-```
+:::quiz kubernetes-scale-1
+`kubectl scale deployment nginx --replicas=5`は何をしますか？
 
-<BaseQuiz id="kubernetes-scale-1" correct="B">
-  <template #question>
-    <code>kubectl scale deployment nginx --replicas=5</code>は何をしますか？
-  </template>
-  
-  <BaseQuizOption value="A">5 つの新しいデプロイメントを作成する</BaseQuizOption>
-  <BaseQuizOption value="B" correct>nginx デプロイメントを 5 つの Pod レプリカでスケーリングする</BaseQuizOption>
-  <BaseQuizOption value="C">デプロイメントから 5 つの Pod を削除する</BaseQuizOption>
-  <BaseQuizOption value="D">デプロイメントイメージを更新する</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>scale</code> コマンドはデプロイメントのレプリカ数を調整します。このコマンドは、nginx デプロイメントが正確に 5 つの Pod レプリカを実行するように保証し、必要に応じて Pod を作成または削除します。
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] 5 つの新しいデプロイメントを作成する
+- [x] nginx デプロイメントを 5 つの Pod レプリカでスケーリングする
+- [ ] デプロイメントから 5 つの Pod を削除する
+- [ ] デプロイメントイメージを更新する
+
+`scale` コマンドはデプロイメントのレプリカ数を調整します。このコマンドは、nginx デプロイメントが正確に 5 つの Pod レプリカを実行するように保証し、必要に応じて Pod を作成または削除します。
+:::
 
 ### ローリングアップデート：`kubectl rollout`
 
-デプロイメントの更新とロールバックを管理します。
-
-```bash
-# デプロイメントのロールアウトステータスを確認
-kubectl rollout status deployment/nginx
-# ロールアウト履歴を表示
-kubectl rollout history deployment/nginx
-# 以前のバージョンにロールバック
-kubectl rollout undo deployment/nginx
-# 特定のリビジョンにロールバック
-kubectl rollout undo deployment/nginx --to-revision=2
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl rollout status deployment/nginx` | デプロイメントのロールアウトステータスを確認 |
+| `kubectl rollout history deployment/nginx` | ロールアウト履歴を表示 |
+| `kubectl rollout undo deployment/nginx` | 以前のバージョンにロールバック |
+| `kubectl rollout undo deployment/nginx --to-revision=2` | 特定のリビジョンにロールバック |
 
 ## サービスとネットワーキング
 
 ### サービスの公開：`kubectl expose`
 
-ネットワークサービスを介してアプリケーションへのアクセスを可能にします。
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl expose deployment nginx --port=80` | デプロイメントをClusterIPサービスとして公開 |
+| `kubectl expose deployment nginx --port=80 --type=NodePort` | NodePortサービスとして公開 |
+| `kubectl expose deployment nginx --port=80 --type=LoadBalancer` | LoadBalancerとして公開 |
+| `kubectl apply -f service.yaml` | YAMLからサービスを作成 |
 
-```bash
-# デプロイメントをClusterIPサービスとして公開
-kubectl expose deployment nginx --port=80
-# NodePortサービスとして公開
-kubectl expose deployment nginx --port=80 --
-type=NodePort
-# LoadBalancerとして公開
-kubectl expose deployment nginx --port=80 --
-type=LoadBalancer
-# YAMLからサービスを作成
-kubectl apply -f service.yaml
-```
+:::quiz kubernetes-service-1
+`kubectl expose`を使用した場合のデフォルトのサービスタイプは何ですか？
 
-<BaseQuiz id="kubernetes-service-1" correct="A">
-  <template #question>
-    <code>kubectl expose</code>を使用した場合のデフォルトのサービスタイプは何ですか？
-  </template>
-  
-  <BaseQuizOption value="A" correct>ClusterIP</BaseQuizOption>
-  <BaseQuizOption value="B">NodePort</BaseQuizOption>
-  <BaseQuizOption value="C">LoadBalancer</BaseQuizOption>
-  <BaseQuizOption value="D">ExternalName</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    ClusterIP がデフォルトのサービスタイプです。これはサービスをクラスター内部 IP で公開し、クラスター内からのみアクセス可能にします。NodePort および LoadBalancer タイプは外部アクセスを提供します。
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [x] ClusterIP
+- [ ] NodePort
+- [ ] LoadBalancer
+- [ ] ExternalName
+
+ClusterIP がデフォルトのサービスタイプです。これはサービスをクラスター内部 IP で公開し、クラスター内からのみアクセス可能にします。NodePort および LoadBalancer タイプは外部アクセスを提供します。
+:::
 
 ### サービスディスカバリ：`kubectl get services`
 
-クラスター内のサービスを一覧表示し、検査します。
+<!-- quick: kubectl get services -->
 
-```bash
-# すべてのサービスを一覧表示
-kubectl get services
-# より詳細なサービスを一覧表示
-kubectl get svc -o wide
-# 特定のサービスを記述
-kubectl describe service
-# サービスのENDPOINTを取得
-kubectl get endpoints
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl get services` | すべてのサービスを一覧表示 |
+| `kubectl get svc -o wide` | より詳細なサービスを一覧表示 |
+| `kubectl describe service nginx` | 特定のサービスを記述 |
+| `kubectl get endpoints` | サービスのENDPOINTを取得 |
 
 ### ポートフォワーディング：`kubectl port-forward`
 
-テストおよびデバッグのためにローカルマシンからアプリケーションにアクセスします。
-
-```bash
-# Podポートをローカルマシンにフォワード
-kubectl port-forward pod/ 8080:80
-# サービスポートをフォワード
-kubectl port-forward svc/ 8080:80
-# デプロイメントポートをフォワード
-kubectl port-forward deployment/ 8080:80
-# 複数のポートをフォワード
-kubectl port-forward pod/ 8080:80 8443:443
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl port-forward pod/web 8080:80` | Podポートをローカルマシンにフォワード |
+| `kubectl port-forward svc/web 8080:80` | サービスポートをフォワード |
+| `kubectl port-forward deployment/web 8080:80` | デプロイメントポートをフォワード |
+| `kubectl port-forward pod/web 8080:80 8443:443` | 複数のポートをフォワード |
 
 ### Ingress の管理
 
-HTTP/HTTPSルートを介したサービスへの外部アクセスを管理します。
-
-```bash
-# Ingressリソースを一覧表示
-kubectl get ingress
-# Ingressを記述
-kubectl describe ingress
-# YAMLからIngressを作成
-kubectl apply -f ingress.yaml
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl get ingress` | Ingressリソースを一覧表示 |
+| `kubectl describe ingress web` | Ingressを記述 |
+| `kubectl apply -f ingress.yaml` | YAMLからIngressを作成 |
 
 ## ConfigMap と Secret
 
 ### ConfigMap: `kubectl create configmap`
 
-機密性のない設定データをキーと値のペアで保存します。
-
-```bash
-# リテラルからConfigMapを作成
-kubectl create configmap app-config --from-
-literal=database_url=localhost --from-literal=debug=true
-# ファイルから作成
-kubectl create configmap app-config --from-
-file=app.properties
-# ディレクトリから作成
-kubectl create configmap app-config --from-file=config/
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl create configmap app-config --from-literal=database_url=localhost --from-literal=debug=true` | リテラルからConfigMapを作成 |
+| `kubectl create configmap app-config --from-file=app.properties` | ファイルから作成 |
+| `kubectl create configmap app-config --from-file=config/` | ディレクトリから作成 |
 
 ### ConfigMap の使用
 
-Pod 内で環境変数またはボリュームとして ConfigMap を使用します。
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl get configmap app-config -o yaml` | ConfigMapのYAMLを取得 |
+| `kubectl edit configmap app-config` | ConfigMapを編集 |
+| `kubectl delete configmap app-config` | ConfigMapを削除 |
 
 ```bash
 # ConfigMapを表示
@@ -430,193 +297,140 @@ kubectl delete configmap app-config
 
 ### Secret: `kubectl create secret`
 
-パスワードや API キーなどの機密情報を保存および管理します。
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl create secret generic db-secret --from-literal=username=admin --from-literal=password=secret123` | ジェネリックシークレットを作成 |
+| `kubectl create secret generic ssl-certs --from-file=tls.crt --from-file=tls.key` | ファイルからシークレットを作成 |
 
 ```bash
 # ジェネリックシークレットを作成
-kubectl create secret generic db-secret --from-
-literal=username=admin --from-
-literal=password=secret123
+kubectl create secret generic db-secret --from-literal=username=admin --from-literal=password=secret123
 # ファイルからシークレットを作成
-kubectl create secret generic ssl-certs --from-file=tls.crt --
-from-file=tls.key
+kubectl create secret generic ssl-certs --from-file=tls.crt --from-file=tls.key
 # Dockerレジストリシークレットを作成
-kubectl create secret docker-registry my-registry --
-docker-server=myregistry.com --docker-username=user -
--docker-password=pass
+kubectl create secret docker-registry my-registry --docker-server=myregistry.com --docker-username=user --docker-password=pass
 ```
 
 ### Secret の管理
 
-シークレットを安全に表示および管理します。
-
-```bash
-# シークレットを一覧表示
-kubectl get secrets
-# シークレットを記述（値は隠されている）
-kubectl describe secret db-secret
-# シークレットの値をデコード
-kubectl get secret db-secret -o
-jsonpath='{.data.password}' | base64 -d
-# シークレットを削除
-kubectl delete secret db-secret
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl get secrets` | シークレットを一覧表示 |
+| `kubectl describe secret db-secret` | シークレットを記述（値は隠されている） |
+| `kubectl get secret db-secret -o jsonpath='{.data.password}' \| base64 -d` | シークレットの値をデコード |
+| `kubectl delete secret db-secret` | シークレットを削除 |
 
 ## ストレージとボリューム
 
 ### Persistent Volume: `kubectl get pv`
 
-クラスター全体のストレージリソースを管理します。
-
-```bash
-# Persistent Volumeを一覧表示
-kubectl get pv
-# Persistent Volumeを記述
-kubectl describe pv
-# YAMLからPVを作成
-kubectl apply -f persistent-volume.yaml
-# Persistent Volumeを削除
-kubectl delete pv
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl get pv` | Persistent Volumeを一覧表示 |
+| `kubectl describe pv my-pv` | Persistent Volumeを記述 |
+| `kubectl apply -f persistent-volume.yaml` | YAMLからPVを作成 |
+| `kubectl delete pv my-pv` | Persistent Volumeを削除 |
 
 ### Persistent Volume Claim: `kubectl get pvc`
 
-Pod 用のストレージリソースを要求します。
-
-```bash
-# PVCを一覧表示
-kubectl get pvc
-# PVCを記述
-kubectl describe pvc
-# YAMLからPVCを作成
-kubectl apply -f pvc.yaml
-# PVCを削除
-kubectl delete pvc
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl get pvc` | PVCを一覧表示 |
+| `kubectl describe pvc my-pvc` | PVCを記述 |
+| `kubectl apply -f pvc.yaml` | YAMLからPVCを作成 |
+| `kubectl delete pvc my-pvc` | PVCを削除 |
 
 ### StorageClass: `kubectl get storageclass`
 
-さまざまなプロパティを持つストレージタイプを定義します。
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl get storageclass` | StorageClassを一覧表示 |
+| `kubectl describe storageclass standard` | StorageClassを記述 |
 
 ```bash
 # StorageClassを一覧表示
 kubectl get storageclass
 # StorageClassを記述
-kubectl describe storageclass
+kubectl describe storageclass standard
 # デフォルトのStorageClassを設定
-kubectl patch storageclass  -p '{"metadata":
-{"annotations":{"storageclass.kubernetes.io/is-default-
-class":"true"}}}'
+kubectl patch storageclass standard -p '{"metadata": {"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'
 ```
 
 ### ボリューム操作
 
-Pod 内でさまざまなボリュームタイプを操作します。
-
-```bash
-# Pod内のボリュームマウントを確認
-kubectl describe pod  | grep -A5 "Mounts:"
-# Pod内のボリュームを一覧表示
-kubectl get pod  -o yaml | grep -A10 "volumes:"
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl describe pod web \| grep -A5 "Mounts:"` | Pod内のボリュームマウントを確認 |
+| `kubectl get pod web -o yaml \| grep -A10 "volumes:"` | Pod内のボリュームを一覧表示 |
 
 ## トラブルシューティングとデバッグ
 
 ### ログとイベント：`kubectl logs` / `kubectl get events`
 
-デバッグのためにアプリケーションログとクラスターイベントを調べます。
+<!-- quick: kubectl get events -->
 
-```bash
-# Podのログを表示
-kubectl logs
-# リアルタイムでログをフォロー
-kubectl logs -f
-# 前回のコンテナのログを表示
-kubectl logs  --previous
-# 特定のコンテナのログを表示
-kubectl logs  -c
-# クラスターイベントを表示
-kubectl get events --sort-
-by=.metadata.creationTimestamp
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl logs web` | Podのログを表示 |
+| `kubectl logs -f web` | リアルタイムでログをフォロー |
+| `kubectl logs web --previous` | 前回のコンテナのログを表示 |
+| `kubectl logs web -c nginx` | 特定のコンテナのログを表示 |
+| `kubectl get events --sort-by=.metadata.creationTimestamp` | クラスターイベントを表示 |
 
 ### リソースの検査：`kubectl describe`
 
-任意の Kubernetes リソースに関する詳細情報を取得します。
-
-```bash
-# Podを記述
-kubectl describe pod
-# デプロイメントを記述
-kubectl describe deployment
-# サービスを記述
-kubectl describe service
-# ノードを記述
-kubectl describe node
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl describe pod web` | Podを記述 |
+| `kubectl describe deployment nginx` | デプロイメントを記述 |
+| `kubectl describe service nginx` | サービスを記述 |
+| `kubectl describe node worker-1` | ノードを記述 |
 
 ### リソース使用率：`kubectl top`
 
-クラスター全体の Pod とノードのリソース消費量を監視します。
-
-```bash
-# ノードのリソース使用量を確認
-kubectl top nodes
-# Podのリソース使用量を確認
-kubectl top pods
-# ネームスペース内のPodのリソース使用量を確認
-kubectl top pods -n
-# CPU使用率でPodをソート
-kubectl top pods --sort-by=cpu
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl top nodes` | ノードのリソース使用量を確認 |
+| `kubectl top pods` | Podのリソース使用量を確認 |
+| `kubectl top pods -n default` | ネームスペース内のPodのリソース使用量を確認 |
+| `kubectl top pods --sort-by=cpu` | CPU使用率でPodをソート |
 
 ### 対話型デバッグ：`kubectl exec` / `kubectl debug`
 
-実行中のコンテナにアクセスして、ハンズオンでのトラブルシューティングを行います。
-
-```bash
-# 対話型シェルを実行
-kubectl exec -it  -- /bin/bash
-# エフェメラルコンテナでデバッグ (K8s 1.23以降)
-kubectl debug  -it --image=busybox
-# Podからファイルをコピー
-kubectl cp :/path/to/file ./local-file
-# Podにファイルをコピー
-kubectl cp ./local-file :/path/to/destination
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl exec -it web -- /bin/bash` | 対話型シェルを実行 |
+| `kubectl debug web -it --image=busybox` | エフェメラルコンテナでデバッグ (K8s 1.23以降) |
+| `kubectl cp web:/path/to/file ./local-file` | Podからファイルをコピー |
+| `kubectl cp ./local-file web:/path/to/destination` | Podにファイルをコピー |
 
 ## リソース管理
 
 ### リソースの適用：`kubectl apply`
 
-宣言的な設定ファイルを使用してリソースを作成または更新します。
-
-```bash
-# 単一ファイルを適用
-kubectl apply -f deployment.yaml
-# 複数ファイルを適用
-kubectl apply -f deployment.yaml -f service.yaml
-# ディレクトリ全体を適用
-kubectl apply -f ./k8s-configs/
-# URLから適用
-kubectl apply -f https://example.com/manifest.yaml
-# 適用内容を表示（ドライラン）
-kubectl apply -f deployment.yaml --dry-run=client -o yaml
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl apply -f deployment.yaml` | 単一ファイルを適用 |
+| `kubectl apply -f deployment.yaml -f service.yaml` | 複数ファイルを適用 |
+| `kubectl apply -f ./k8s-configs/` | ディレクトリ全体を適用 |
+| `kubectl apply -f https://example.com/manifest.yaml` | URLから適用 |
+| `kubectl apply -f deployment.yaml --dry-run=client -o yaml` | 適用内容を表示（ドライラン） |
 
 ### リソース操作：`kubectl get` / `kubectl delete`
 
-Kubernetes リソースを一覧表示、検査、および削除します。
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl get all` | ネームスペース内のすべてのリソースを取得 |
+| `kubectl get pods -o custom-columns=NAME:.metadata.name,STATUS:.status.phase` | カスタム列でリソースを取得 |
 
 ```bash
 # ネームスペース内のすべてのリソースを取得
 kubectl get all
 # カスタム列でリソースを取得
-kubectl get pods -o custom-
-columns=NAME:.metadata.name,STATUS:.status.phase
+kubectl get pods -o custom-columns=NAME:.metadata.name,STATUS:.status.phase
 # リソースをJSON/YAMLとして取得
 kubectl get deployment nginx -o yaml
-kubectl get pod  -o json
+kubectl get pod web -o json
 # リソースを削除
 kubectl delete -f deployment.yaml
 kubectl delete pod,service -l app=nginx
@@ -624,69 +438,59 @@ kubectl delete pod,service -l app=nginx
 
 ### リソースの編集：`kubectl edit` / `kubectl patch`
 
-既存のリソースを直接変更します。
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl edit deployment nginx` | リソースを対話形式で編集 |
+| `kubectl patch deployment nginx -p '{"spec": {"replicas":3}}'` | 戦略的マージでリソースをパッチ |
+| `kubectl replace -f updated-deployment.yaml` | リソース全体を置き換え |
 
 ```bash
 # リソースを対話形式で編集
-kubectl edit deployment
+kubectl edit deployment nginx
 # 戦略的マージでリソースをパッチ
-kubectl patch deployment nginx -p '{"spec":
-{"replicas":3}}'
+kubectl patch deployment nginx -p '{"spec": {"replicas":3}}'
 # JSONマージでパッチ
-kubectl patch pod  --type='json' -p='[{"op": "replace",
-"path": "/metadata/labels/env", "value": "prod"}]'
+kubectl patch pod web --type='json' -p='[{"op": "replace", "path": "/metadata/labels/env", "value": "prod"}]'
 # リソース全体を置き換え
 kubectl replace -f updated-deployment.yaml
 ```
 
 ### リソースの検証：`kubectl diff` / `kubectl explain`
 
-設定を比較し、リソーススキーマを理解します。
-
-```bash
-# 適用前の差分を表示
-kubectl diff -f deployment.yaml
-# リソース構造を説明
-kubectl explain pod.spec.containers
-# 例付きで説明
-kubectl explain deployment --recursive
-# 適用せずにリソースを検証
-kubectl apply -f deployment.yaml --dry-run=client --
-validate=true
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl diff -f deployment.yaml` | 適用前の差分を表示 |
+| `kubectl explain pod.spec.containers` | リソース構造を説明 |
+| `kubectl explain deployment --recursive` | 例付きで説明 |
+| `kubectl apply -f deployment.yaml --dry-run=client --validate=true` | 適用せずにリソースを検証 |
 
 ## 高度な操作
 
 ### ノード管理：`kubectl cordon` / `kubectl drain`
 
-メンテナンスと更新のためにノードの可用性を管理します。
-
-```bash
-# ノードをスケジューリング不可としてマーク
-kubectl cordon
-# ノードをスケジューリング可能としてマーク
-kubectl uncordon
-# メンテナンスのためにノードをドレイン
-kubectl drain  --ignore-daemonsets --delete-emptydir-
-data
-# ノードにテイントを追加
-kubectl taint nodes  key=value:NoSchedule
-# ノードからテイントを削除
-kubectl taint nodes  key:NoSchedule-
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl cordon worker-1` | ノードをスケジューリング不可としてマーク |
+| `kubectl uncordon worker-1` | ノードをスケジューリング可能としてマーク |
+| `kubectl drain worker-1 --ignore-daemonsets --delete-emptydir-data` | メンテナンスのためにノードをドレイン |
+| `kubectl taint nodes worker-1 key=value:NoSchedule` | ノードにテイントを追加 |
+| `kubectl taint nodes worker-1 key:NoSchedule-` | ノードからテイントを削除 |
 
 ### ラベル付けとアノテーション：`kubectl label` / `kubectl annotate`
 
-リソースにメタデータを追加して整理し、選択できるようにします。
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl label pod web environment=production` | リソースにラベルを追加 |
+| `kubectl label pod web environment-` | リソースからラベルを削除 |
+| `kubectl annotate pod web description="Frontend web server"` | リソースにアノテーションを追加 |
 
 ```bash
 # リソースにラベルを追加
-kubectl label pod  environment=production
+kubectl label pod web environment=production
 # リソースからラベルを削除
-kubectl label pod  environment-
+kubectl label pod web environment-
 # リソースにアノテーションを追加
-kubectl annotate pod  description="Frontend web
-server"
+kubectl annotate pod web description="Frontend web server"
 # ラベルでリソースを選択
 kubectl get pods -l environment=production
 kubectl get pods -l 'environment in (production,staging)'
@@ -694,44 +498,40 @@ kubectl get pods -l 'environment in (production,staging)'
 
 ### プロキシと認証：`kubectl proxy` / `kubectl auth`
 
-クラスターAPI へのアクセスと認証の管理を行います。
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl proxy --port=8080` | Kubernetes APIへのプロキシを開始 |
+| `kubectl get pods --as=system:serviceaccount:default:my-sa` | ユーザーをなりすまし |
+| `kubectl config view --raw -o jsonpath='{.users[*].name}'` | ユーザー認証情報を表示 |
 
 ```bash
 # Kubernetes APIへのプロキシを開始
 kubectl proxy --port=8080
 # ユーザーがアクションを実行できるか確認
 kubectl auth can-i create pods
-kubectl auth can-i '*' '*' --
-as=system:serviceaccount:default:my-sa
+kubectl auth can-i '*' '*' --as=system:serviceaccount:default:my-sa
 # ユーザーをなりすまし
-kubectl get pods --as=system:serviceaccount:default:my-
-sa
+kubectl get pods --as=system:serviceaccount:default:my-sa
 # ユーザー認証情報を表示
 kubectl config view --raw -o jsonpath='{.users[*].name}'
 ```
 
 ### ユーティリティコマンド
 
-Kubernetes 操作に役立つ追加のコマンド。
-
-```bash
-# 条件を待機
-kubectl wait --for=condition=Ready pod/ --timeout=300s
-# テスト用に一時的なPodを実行
-kubectl run tmp-pod --rm -i --tty --image=busybox --
-/bin/sh
-# 作成せずにリソースYAMLを生成
-kubectl create deployment nginx --image=nginx --dry-
-run=client -o yaml
-# 作成タイムスタンプでリソースをソート
-kubectl get pods --sort-by=.metadata.creationTimestamp
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl wait --for=condition=Ready pod/web --timeout=300s` | 条件を待機 |
+| `kubectl run tmp-pod --rm -i --tty --image=busybox -- /bin/sh` | テスト用に一時的なPodを実行 |
+| `kubectl create deployment nginx --image=nginx --dry-run=client -o yaml` | 作成せずにリソースYAMLを生成 |
+| `kubectl get pods --sort-by=.metadata.creationTimestamp` | 作成タイムスタンプでリソースをソート |
 
 ## パフォーマンスと監視
 
 ### リソースメトリック：`kubectl top`
 
-クラスター全体のリアルタイムのリソース使用状況を表示します。
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl top pods --containers=true` | コンテナのリソース使用量 |
 
 ```bash
 # ノードのリソース使用量
@@ -742,17 +542,19 @@ kubectl top pods --sort-by=cpu
 kubectl top pods --sort-by=memory -A
 # コンテナのリソース使用量
 kubectl top pods --containers=true
-# 履歴のリソース使用量 (metrics-serverが必要)
-kubectl top pods --previous
 ```
 
 ### ヘルスチェックとステータス
 
-アプリケーションとクラスターのヘルスを監視します。
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl rollout status deployment/web` | デプロイメントのロールアウトステータスを確認 |
+| `kubectl get pods --field-selector=status.phase=Running` | Podの準備完了状態を確認 |
+| `kubectl get componentstatuses` | クラスターコンポーネントのステータスを確認 |
 
 ```bash
 # デプロイメントのロールアウトステータスを確認
-kubectl rollout status deployment/
+kubectl rollout status deployment/web
 # Podの準備完了状態を確認
 kubectl get pods --field-selector=status.phase=Running
 # リソースクォータを監視
@@ -764,71 +566,55 @@ kubectl get componentstatuses
 
 ### パフォーマンス最適化
 
-クラスターのパフォーマンス最適化に役立つコマンド。
-
-```bash
-# リソースのリクエストと制限を表示
-kubectl describe node  | grep -A5 "Allocated resources:"
-# Pod Disruption Budgetを確認
-kubectl get pdb
-# Horizontal Pod Autoscalerを確認
-kubectl get hpa
-# ネットワークポリシーを確認
-kubectl get networkpolicy
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl describe node worker-1 \| grep -A5 "Allocated resources:"` | リソースのリクエストと制限を表示 |
+| `kubectl get pdb` | Pod Disruption Budgetを確認 |
+| `kubectl get hpa` | Horizontal Pod Autoscalerを確認 |
+| `kubectl get networkpolicy` | ネットワークポリシーを確認 |
 
 ### バックアップとリカバリ
 
-クラスターのバックアップと災害復旧のための必須コマンド。
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl get all -o yaml -n default > backup.yaml` | ネームスペース内のすべてのリソースをバックアップ |
+| `kubectl get deployment nginx -o yaml > deployment-backup.yaml` | 特定のリソースをエクスポート |
 
 ```bash
 # ネームスペース内のすべてのリソースをバックアップ
-kubectl get all -o yaml -n  > backup.yaml
+kubectl get all -o yaml -n default > backup.yaml
 # 特定のリソースをエクスポート
-kubectl get deployment  -o yaml > deployment-
-backup.yaml
+kubectl get deployment nginx -o yaml > deployment-backup.yaml
 # バックアップ用のすべてのリソース名を一覧表示
-kubectl api-resources --verbs=list --namespaced -o name
-| xargs -n 1 kubectl get --show-kind --ignore-not-found -n
+kubectl api-resources --verbs=list --namespaced -o name | xargs -n 1 kubectl get --show-kind --ignore-not-found -n default
 ```
 
 ## 設定とコンテキスト管理
 
 ### コンテキスト管理
 
-異なる Kubernetes クラスターとユーザーを切り替えます。
+<!-- quick: kubectl config current-context -->
 
-```bash
-# 現在のコンテキストを表示
-kubectl config current-context
-# すべてのコンテキストを一覧表示
-kubectl config get-contexts
-# コンテキストを切り替え
-kubectl config use-context
-# 新しいコンテキストを作成
-kubectl config set-context dev-
-context --cluster=dev-cluster --
-user=dev-user --
-namespace=development
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl config current-context` | 現在のコンテキストを表示 |
+| `kubectl config get-contexts` | すべてのコンテキストを一覧表示 |
+| `kubectl config use-context my-cluster` | コンテキストを切り替え |
+| `kubectl config set-context dev-context --cluster=dev-cluster --user=dev-user --namespace=development` | 新しいコンテキストを作成 |
 
 ### Kubeconfig 管理
 
-複数のクラスターで kubectl が動作するように設定します。
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl config view` | 複数のクラスターで kubectl が動作するように設定します。 |
 
 ```bash
 # マージされたkubeconfigを表示
 kubectl config view
 # クラスター情報を設定
-kubectl config set-cluster  --
-server=https://cluster-api-url --
-certificate-
-authority=/path/to/ca.crt
+kubectl config set-cluster dev-cluster --server=https://cluster-api-url --certificate-authority=/path/to/ca.crt
 # ユーザー認証情報を設定
-kubectl config set-credentials  --
-client-
-certificate=/path/to/client.crt --
-client-key=/path/to/client.key
+kubectl config set-credentials dev-user --client-certificate=/path/to/client.crt --client-key=/path/to/client.key
 # kubeconfigファイルをマージ
 KUBECONFIG=~/.kube/config:~/.
 kube/config2 kubectl config
@@ -838,18 +624,15 @@ view --merge --flatten >
 
 ### デフォルト設定
 
-kubectl 操作のデフォルトのネームスペースと環境設定を行います。
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl config current-context` | kubectl 操作のデフォルトのネームスペースと環境設定を行います。 |
 
 ```bash
 # 現在のコンテキストのデフォルトネームスペースを設定
-kubectl config set-context --
-current --namespace=
-# デフォルトの出力形式を設定
-kubectl config set-context --
-current --output=yaml
+kubectl config set-context --current --namespace=
 # 設定の詳細を表示
-kubectl config view -o
-jsonpath='{.users[*].name}'
+kubectl config view -o jsonpath='{.users[*].name}'
 kubectl config view --raw
 ```
 
@@ -857,7 +640,9 @@ kubectl config view --raw
 
 ### コマンド効率化
 
-日々の操作を高速化するためのショートカットとエイリアス。
+| コマンド | 操作 |
+| --- | --- |
+| `alias k=kubectl` | 日々の操作を高速化するためのショートカットとエイリアス。 |
 
 ```bash
 # 一般的なkubectlエイリアス
@@ -878,7 +663,9 @@ kubectl get events --watch
 
 ### リソース選択
 
-リソースを選択しフィルタリングするための効率的な方法。
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl get pods -l app=web` | リソースを選択しフィルタリングするための効率的な方法。 |
 
 ```bash
 # ラベルで選択
@@ -887,16 +674,16 @@ kubectl get pods -l 'environment in (prod,staging)'
 kubectl get pods -l app=nginx,version!=v1.0
 # フィールドで選択
 kubectl get pods --field-selector=status.phase=Running
-kubectl get pods --field-
-selector=spec.nodeName=worker-node-1
+kubectl get pods --field-selector=spec.nodeName=worker-node-1
 # セレクターの組み合わせ
-kubectl get pods -l app=nginx --field-
-selector=status.phase=Running
+kubectl get pods -l app=nginx --field-selector=status.phase=Running
 ```
 
 ### 出力形式
 
-読みやすさや処理のためにコマンド出力をカスタマイズします。
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl get pods -o wide` | 読みやすさや処理のためにコマンド出力をカスタマイズします。 |
 
 ```bash
 # 異なる出力形式
@@ -905,38 +692,28 @@ kubectl get pods -o yaml
 kubectl get pods -o json
 kubectl get pods -o name
 # カスタム列
-kubectl get pods -o custom-
-columns=NAME:.metadata.name,STATUS:.status.phase,N
-ODE:.spec.nodeName
+kubectl get pods -o custom-columns=NAME:.metadata.name,STATUS:.status.phase,NODE:.spec.nodeName
 # JSONPathクエリ
 kubectl get pods -o jsonpath='{.items[*].metadata.name}'
-kubectl get pods -o
-jsonpath='{.items[*].spec.containers[*].image}'
+kubectl get pods -o jsonpath='{.items[*].spec.containers[*].image}'
 ```
 
 ### 安全性と検証
 
-安全な操作と設定の検証のためのコマンド。
-
-```bash
-# 変更をプレビューするためのドライラン
-kubectl apply -f deployment.yaml --dry-run=client -o yaml
-# 設定の検証
-kubectl apply -f deployment.yaml --validate=true --dry-
-run=client
-# 適用前の差分を表示
-kubectl diff -f deployment.yaml
-# グレース期間を指定して強制削除
-kubectl delete pod  --grace-period=0 --force
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl apply -f deployment.yaml --dry-run=client -o yaml` | 変更をプレビューするためのドライラン |
+| `kubectl apply -f deployment.yaml --validate=true --dry-run=client` | 設定の検証 |
+| `kubectl diff -f deployment.yaml` | 適用前の差分を表示 |
+| `kubectl delete pod web --grace-period=0 --force` | グレース期間を指定して強制削除 |
 
 ## 関連リンク
 
-- <router-link to="/docker">Docker チートシート</router-link>
-- <router-link to="/linux">Linux チートシート</router-link>
-- <router-link to="/shell">Shell チートシート</router-link>
-- <router-link to="/devops">DevOps チートシート</router-link>
-- <router-link to="/ansible">Ansible チートシート</router-link>
-- <router-link to="/git">Git チートシート</router-link>
-- <router-link to="/rhel">Red Hat Enterprise Linux チートシート</router-link>
-- <router-link to="/cybersecurity">サイバーセキュリティ チートシート</router-link>
+- [Docker チートシート](./docker.md)
+- [Linux チートシート](./linux.md)
+- [Shell チートシート](./shell.md)
+- [DevOps チートシート](./devops.md)
+- [Ansible チートシート](./ansible.md)
+- [Git チートシート](./git.md)
+- [Red Hat Enterprise Linux チートシート](./rhel.md)
+- [サイバーセキュリティ チートシート](./cybersecurity.md)

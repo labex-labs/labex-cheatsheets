@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Шпаргалка по Wireshark | LabEx'
 description: 'Изучите анализ сети с помощью Wireshark с этой исчерпывающей шпаргалкой. Краткий справочник по захвату пакетов, анализу сетевых протоколов, инспекции трафика, устранению неполадок и мониторингу сетевой безопасности.'
 pdfUrl: '/cheatsheets/pdf/wireshark-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Шпаргалка по Wireshark
-</base-title>
+# Шпаргалка по Wireshark
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ru/learn/wireshark">Изучите Wireshark с практическими лабораториями</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Изучите анализ сетевых пакетов Wireshark с помощью практических лабораторий и сценариев реального мира. LabEx предлагает комплексные курсы по Wireshark, охватывающие основные методы захвата пакетов, фильтры отображения, анализ протоколов, устранение неполадок в сети и мониторинг безопасности. Освойте методы анализа сетевого трафика и инспекции пакетов.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Изучите Wireshark с практическими лабораториями](https://labex.io/ru/learn/wireshark)
+>
+> Изучите анализ сетевых пакетов Wireshark с помощью практических лабораторий и сценариев реального мира. LabEx предлагает комплексные курсы по Wireshark, охватывающие основные методы захвата пакетов, фильтры отображения, анализ протоколов, устранение неполадок в сети и мониторинг безопасности. Освойте методы анализа сетевого трафика и инспекции пакетов.
 
 ## Фильтры Захвата и Захват Трафика
 
@@ -36,20 +28,16 @@ dst host 192.168.1.100
 net 192.168.1.0/24
 ```
 
-<BaseQuiz id="wireshark-filter-1" correct="A">
-  <template #question>
-    Что фильтрует <code>host 192.168.1.100</code> в Wireshark?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Весь трафик к 192.168.1.100 или от него</BaseQuizOption>
-  <BaseQuizOption value="B">Только трафик от 192.168.1.100</BaseQuizOption>
-  <BaseQuizOption value="C">Только трафик к 192.168.1.100</BaseQuizOption>
-  <BaseQuizOption value="D">Трафик на порту 192.168.1.100</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Фильтр <code>host</code> захватывает весь трафик, где указанный IP-адрес является либо источником, либо получателем. Используйте <code>src host</code> для фильтрации только по источнику или <code>dst host</code> для фильтрации только по получателю.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz wireshark-filter-1
+Что фильтрует `host 192.168.1.100` в Wireshark?
+
+- [x] Весь трафик к 192.168.1.100 или от него
+- [ ] Только трафик от 192.168.1.100
+- [ ] Только трафик к 192.168.1.100
+- [ ] Трафик на порту 192.168.1.100
+
+Фильтр `host` захватывает весь трафик, где указанный IP-адрес является либо источником, либо получателем. Используйте `src host` для фильтрации только по источнику или `dst host` для фильтрации только по получателю.
+:::
 
 ### Фильтрация по Порту
 
@@ -68,20 +56,16 @@ port 53
 portrange 1000-2000
 ```
 
-<BaseQuiz id="wireshark-port-1" correct="D">
-  <template #question>
-    Что фильтрует <code>port 80</code> в Wireshark?
-  </template>
-  
-  <BaseQuizOption value="A">Только запросы HTTP</BaseQuizOption>
-  <BaseQuizOption value="B">Только ответы HTTP</BaseQuizOption>
-  <BaseQuizOption value="C">Только пакеты TCP</BaseQuizOption>
-  <BaseQuizOption value="D" correct>Весь трафик на порту 80 (как источник, так и получатель)</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Фильтр <code>port</code> захватывает весь трафик, где порт 80 является либо исходным, либо целевым портом. Это включает как запросы HTTP, так и ответы, а также любой другой трафик, использующий порт 80.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz wireshark-port-1
+Что фильтрует `port 80` в Wireshark?
+
+- [ ] Только запросы HTTP
+- [ ] Только ответы HTTP
+- [ ] Только пакеты TCP
+- [x] Весь трафик на порту 80 (как источник, так и получатель)
+
+Фильтр `port` захватывает весь трафик, где порт 80 является либо исходным, либо целевым портом. Это включает как запросы HTTP, так и ответы, а также любой другой трафик, использующий порт 80.
+:::
 
 ### Фильтрация по Протоколу
 
@@ -113,20 +97,16 @@ host 192.168.1.100 and host 192.168.1.200
 port 80 or port 443
 ```
 
-<BaseQuiz id="wireshark-advanced-1" correct="B">
-  <template #question>
-    Что фильтрует <code>tcp and not port 22</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Только трафик SSH</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Весь трафик TCP, кроме SSH (порт 22)</BaseQuizOption>
-  <BaseQuizOption value="C">Трафик UDP на порту 22</BaseQuizOption>
-  <BaseQuizOption value="D">Весь сетевой трафик</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Этот фильтр захватывает весь трафик TCP, но исключает пакеты на порту 22 (SSH). Оператор <code>and not</code> исключает указанный порт, сохраняя весь остальной трафик TCP.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz wireshark-advanced-1
+Что фильтрует `tcp and not port 22`?
+
+- [ ] Только трафик SSH
+- [x] Весь трафик TCP, кроме SSH (порт 22)
+- [ ] Трафик UDP на порту 22
+- [ ] Весь сетевой трафик
+
+Этот фильтр захватывает весь трафик TCP, но исключает пакеты на порту 22 (SSH). Оператор `and not` исключает указанный порт, сохраняя весь остальной трафик TCP.
+:::
 
 ### Выбор Интерфейса
 
@@ -768,11 +748,11 @@ bootp.option.dhcp == 1 or bootp.option.dhcp == 2
 
 ## Соответствующие Ссылки
 
-- <router-link to="/nmap">Шпаргалка по Nmap</router-link>
-- <router-link to="/cybersecurity">Шпаргалка по Кибербезопасности</router-link>
-- <router-link to="/kali">Шпаргалка по Kali Linux</router-link>
-- <router-link to="/linux">Шпаргалка по Linux</router-link>
-- <router-link to="/shell">Шпаргалка по Shell</router-link>
-- <router-link to="/network">Шпаргалка по Сети</router-link>
-- <router-link to="/devops">Шпаргалка по DevOps</router-link>
-- <router-link to="/docker">Шпаргалка по Docker</router-link>
+- [Шпаргалка по Nmap](./nmap.md)
+- [Шпаргалка по Кибербезопасности](./cybersecurity.md)
+- [Шпаргалка по Kali Linux](./kali.md)
+- [Шпаргалка по Linux](./linux.md)
+- [Шпаргалка по Shell](./shell.md)
+- [Шпаргалка по Сети](./linux.md#Сетевые-операции)
+- [Шпаргалка по DevOps](./devops.md)
+- [Шпаргалка по Docker](./docker.md)

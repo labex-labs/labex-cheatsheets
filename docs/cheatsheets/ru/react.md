@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'Шпаргалка по React | LabEx'
 description: 'Изучите разработку на React с помощью этой исчерпывающей шпаргалки. Быстрый справочник по хукам React, компонентам, JSX, управлению состоянием, пропсам и современным паттернам фронтенд-разработки.'
 pdfUrl: '/cheatsheets/pdf/react-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Шпаргалка по React
-</base-title>
+# Шпаргалка по React
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ru/learn/react">Изучите React с практическими лабораториями</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Изучите разработку фронтенда на React с помощью практических лабораторий и сценариев реального мира. LabEx предлагает комплексные курсы по React, охватывающие создание основных компонентов, управление состоянием, хуки, обработку событий и оптимизацию производительности. Освойте создание эффективных и поддерживаемых пользовательских интерфейсов для современных веб-приложений.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Изучите React с практическими лабораториями](https://labex.io/ru/learn/react)
+>
+> Изучите разработку фронтенда на React с помощью практических лабораторий и сценариев реального мира. LabEx предлагает комплексные курсы по React, охватывающие создание основных компонентов, управление состоянием, хуки, обработку событий и оптимизацию производительности. Освойте создание эффективных и поддерживаемых пользовательских интерфейсов для современных веб-приложений.
 
 ## Создание компонентов и JSX
 
 ### Функциональные компоненты: `function` / `=>`
 
-Создавайте компоненты с использованием синтаксиса функций.
+| Действие | Синтаксис |
+| --- | --- |
+| Создавайте компоненты с использованием синтаксиса функций. | `const Welcome = ({ name }) => <h1>Hello, {name}!</h1>` |
 
 ```javascript
 import React from 'react'
@@ -44,7 +38,9 @@ const Greeting = ({ name }) => <h1>Hello, {name}!</h1>
 
 ### Классовые компоненты: `class extends React.Component`
 
-Создавайте компоненты с использованием синтаксиса классов ES6.
+| Действие | Синтаксис |
+| --- | --- |
+| Создавайте компоненты с использованием синтаксиса классов ES6. | `class App extends React.Component { render() { return <Home /> } }` |
 
 ```javascript
 import React, { Component } from 'react'
@@ -69,7 +65,11 @@ class Counter extends Component {
 
 ### Элементы JSX: `<element>`
 
-Пишите синтаксис, похожий на HTML, внутри JavaScript.
+<!-- quick: <h1>{title}</h1> -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Пишите синтаксис, похожий на HTML, внутри JavaScript. | `const title = <h1>{message}</h1>` |
 
 ```javascript
 // Элемент JSX
@@ -90,7 +90,9 @@ const element = (
 
 ### Экспорт компонента: `export default` / `export`
 
-Экспортируйте компоненты для использования в других файлах.
+| Действие | Синтаксис |
+| --- | --- |
+| Экспортируйте компоненты для использования в других файлах. | `export default App` |
 
 ```javascript
 // Экспорт по умолчанию
@@ -104,25 +106,18 @@ export const Button = () => <button>Click me</button>
 
 ### Импорт компонента: `import`
 
-Импортируйте компоненты из других файлов.
-
-```javascript
-// Импорт компонента по умолчанию
-import App from './App'
-
-// Импорт именованного компонента
-import { Button } from './Button'
-
-// Импорт нескольких компонентов
-import React, { useState, useEffect } from 'react'
-
-// Импорт с псевдонимом
-import { Button as MyButton } from './Button'
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Импорт компонента по умолчанию | `import App from './App'` |
+| Импорт именованного компонента | `import { Button } from './Button'` |
+| Импорт нескольких компонентов | `import React, { useState, useEffect } from 'react'` |
+| Импорт с псевдонимом | `import { Button as MyButton } from './Button'` |
 
 ### Фрагмент: `<React.Fragment>` / `<>`
 
-Группируйте элементы без добавления лишних узлов DOM.
+| Действие | Синтаксис |
+| --- | --- |
+| Группируйте элементы без добавления лишних узлов DOM. | `<><Header /><Main /></>` |
 
 ```javascript
 // Использование React.Fragment
@@ -146,7 +141,9 @@ return (
 
 ### Props: `props.name`
 
-Передача данных от родительских компонентов к дочерним.
+| Действие | Синтаксис |
+| --- | --- |
+| Передача данных от родительских компонентов к дочерним. | `function User({ name }) { return <span>{name}</span> }` |
 
 ```javascript
 // Получение props
@@ -169,24 +166,22 @@ function Welcome({ name = 'Guest' }) {
 }
 ```
 
-<BaseQuiz id="react-props-1" correct="B">
-  <template #question>
-    How do you pass data from a parent component to a child component in React?
-  </template>
-  
-  <BaseQuizOption value="A">Using state variables</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Using props</BaseQuizOption>
-  <BaseQuizOption value="C">Using refs</BaseQuizOption>
-  <BaseQuizOption value="D">Using context API</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Props (short for properties) are the primary way to pass data from parent to child components in React. You pass props as attributes when rendering the child component.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz react-props-1
+How do you pass data from a parent component to a child component in React?
+
+- [ ] Using state variables
+- [x] Using props
+- [ ] Using refs
+- [ ] Using context API
+
+Props (short for properties) are the primary way to pass data from parent to child components in React. You pass props as attributes when rendering the child component.
+:::
 
 ### PropTypes: `Component.propTypes`
 
-Проверка типов передаваемых props компонентам (требуется пакет prop-types).
+| Действие | Синтаксис |
+| --- | --- |
+| Проверка типов передаваемых props компонентам (требуется пакет prop-types). | `User.propTypes = { name: PropTypes.string.isRequired }` |
 
 ```javascript
 import PropTypes from 'prop-types'
@@ -211,7 +206,9 @@ Welcome.defaultProps = {
 
 ### Children: `props.children`
 
-Доступ к содержимому, переданному между открывающим и закрывающим тегами компонента.
+| Действие | Синтаксис |
+| --- | --- |
+| Доступ к содержимому, переданному между открывающим и закрывающим тегами компонента. | `const Box = ({ children }) => <div>{children}</div>` |
 
 ```javascript
 // Компонент, использующий children
@@ -230,7 +227,11 @@ function Card({ children }) {
 
 ### Хук useState: `useState()`
 
-Добавление состояния в функциональные компоненты.
+<!-- quick: const [open, setOpen] = useState(false) -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Добавление состояния в функциональные компоненты. | `const [count, setCount] = useState(0)` |
 
 ```javascript
 import React, { useState } from 'react'
@@ -252,24 +253,22 @@ function Form() {
 }
 ```
 
-<BaseQuiz id="react-usestate-1" correct="A">
-  <template #question>
-    What does <code>useState(0)</code> return?
-  </template>
-  
-  <BaseQuizOption value="A" correct>An array with the state value and a function to update it</BaseQuizOption>
-  <BaseQuizOption value="B">Just the state value</BaseQuizOption>
-  <BaseQuizOption value="C">A function to update the state</BaseQuizOption>
-  <BaseQuizOption value="D">Nothing, it just sets the state</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>useState</code> returns an array with two elements: the current state value and a function to update it. The initial value (0) is passed as an argument.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz react-usestate-1
+What does `useState(0)` return?
+
+- [x] An array with the state value and a function to update it
+- [ ] Just the state value
+- [ ] A function to update the state
+- [ ] Nothing, it just sets the state
+
+`useState` returns an array with two elements: the current state value and a function to update it. The initial value (0) is passed as an argument.
+:::
 
 ### Хук useEffect: `useEffect()`
 
-Выполнение побочных эффектов в функциональных компонентах.
+| Действие | Синтаксис |
+| --- | --- |
+| Выполнение побочных эффектов в функциональных компонентах. | `useEffect(() => { document.title = title }, [title])` |
 
 ```javascript
 import React, { useState, useEffect } from 'react'
@@ -290,24 +289,22 @@ function Timer() {
 }
 ```
 
-<BaseQuiz id="react-useeffect-1" correct="D">
-  <template #question>
-    What does the empty dependency array <code>[]</code> in <code>useEffect(() => {...}, [])</code> mean?
-  </template>
-  
-  <BaseQuizOption value="A">The effect runs on every render</BaseQuizOption>
-  <BaseQuizOption value="B">The effect never runs</BaseQuizOption>
-  <BaseQuizOption value="C">The effect runs twice</BaseQuizOption>
-  <BaseQuizOption value="D" correct>The effect runs only once after the initial render</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    An empty dependency array means the effect has no dependencies, so it will only run once after the component mounts. This is useful for setup code that should only run once.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz react-useeffect-1
+What does the empty dependency array `[]` in `useEffect(() => {...}, [])` mean?
+
+- [ ] The effect runs on every render
+- [ ] The effect never runs
+- [ ] The effect runs twice
+- [x] The effect runs only once after the initial render
+
+An empty dependency array means the effect has no dependencies, so it will only run once after the component mounts. This is useful for setup code that should only run once.
+:::
 
 ### Состояние класса: `this.state` / `setState()`
 
-Управление состоянием в классовых компонентах.
+| Действие | Синтаксис |
+| --- | --- |
+| Управление состоянием в классовых компонентах. | `this.setState(({ count }) => ({ count: count + 1 }))` |
 
 ```javascript
 class Counter extends React.Component {
@@ -331,7 +328,9 @@ class Counter extends React.Component {
 
 ### Пользовательские хуки: `use...`
 
-Создание многократно используемой логики состояния.
+| Действие | Синтаксис |
+| --- | --- |
+| Создание многократно используемой логики состояния. | `function useToggle() { return useState(false) }` |
 
 ```javascript
 // Пользовательский хук
@@ -359,24 +358,24 @@ function Counter() {
 
 ## Обработка событий
 
-<BaseQuiz id="react-props-2" correct="A">
-  <template #question>
-    What is the purpose of PropTypes in React?
-  </template>
-  
-  <BaseQuizOption value="A" correct>To validate the types of props passed to components</BaseQuizOption>
-  <BaseQuizOption value="B">To improve component performance</BaseQuizOption>
-  <BaseQuizOption value="C">To automatically style components</BaseQuizOption>
-  <BaseQuizOption value="D">To make components faster</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    PropTypes help catch bugs by validating that components receive props of the correct type. They provide runtime type checking and are especially useful during development.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz react-props-2
+What is the purpose of PropTypes in React?
+
+- [x] To validate the types of props passed to components
+- [ ] To improve component performance
+- [ ] To automatically style components
+- [ ] To make components faster
+
+PropTypes help catch bugs by validating that components receive props of the correct type. They provide runtime type checking and are especially useful during development.
+:::
 
 ### События клика: `onClick`
 
-Обработка кликов по кнопкам и взаимодействий с элементами.
+<!-- quick: onClick={() => setOpen(true)} -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Обработка кликов по кнопкам и взаимодействий с элементами. | `<button onClick={handleClick}>Save</button>` |
 
 ```javascript
 function Button() {
@@ -402,7 +401,9 @@ function Button() {
 
 ### События формы: `onChange` / `onSubmit`
 
-Обработка ввода данных в формах и их отправки.
+| Действие | Синтаксис |
+| --- | --- |
+| Обработка ввода данных в формах и их отправки. | `<input value={name} onChange={e => setName(e.target.value)} />` |
 
 ```javascript
 function Form() {
@@ -430,7 +431,9 @@ function Form() {
 
 ### Объект события: `event.target` / `event.preventDefault()`
 
-Доступ к свойствам события и управление поведением по умолчанию.
+| Действие | Синтаксис |
+| --- | --- |
+| Доступ к свойствам события и управление поведением по умолчанию. | `const handleSubmit = e => e.preventDefault()` |
 
 ```javascript
 function handleInput(event) {
@@ -461,7 +464,9 @@ function List() {
 
 ### События клавиатуры: `onKeyDown` / `onKeyUp`
 
-Реагирование на нажатия клавиш.
+| Действие | Синтаксис |
+| --- | --- |
+| Реагирование на нажатия клавиш. | `<input onKeyDown={e => e.key === 'Enter' && save()} />` |
 
 ```javascript
 function KeyboardHandler() {
@@ -482,7 +487,11 @@ function KeyboardHandler() {
 
 ### Условные операторы: `&&` / `?:`
 
-Показать/скрыть элементы на основе условий.
+<!-- quick: {open ? <Panel /> : null} -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Показать/скрыть элементы на основе условий. | `{isReady ? <Content /> : <Spinner />}` |
 
 ```javascript
 function Greeting({ user }) {
@@ -502,7 +511,9 @@ function Status({ isOnline }) {
 
 ### Логика If/Else: операторы `if`
 
-Использование традиционной логики JavaScript для сложных условий.
+| Действие | Синтаксис |
+| --- | --- |
+| Использование традиционной логики JavaScript для сложных условий. | `if (!user) return <Login />` |
 
 ```javascript
 function UserProfile({ user, isAdmin }) {
@@ -525,7 +536,9 @@ function Component({ data }) {
 
 ### Операторы Switch: `switch`
 
-Эффективная обработка множества условий.
+| Действие | Синтаксис |
+| --- | --- |
+| Эффективная обработка множества условий. | `switch (status) { case 'loading': return <Spinner /> }` |
 
 ```javascript
 function StatusIcon({ status }) {
@@ -544,7 +557,9 @@ function StatusIcon({ status }) {
 
 ### Динамические стили: Условный CSS
 
-Применение стилей на основе состояния или props компонента.
+| Действие | Синтаксис |
+| --- | --- |
+| Применение стилей на основе состояния или props компонента. | `<p className={active ? 'active' : ''}>{name}</p>` |
 
 ```javascript
 function Button({ variant, disabled }) {
@@ -568,7 +583,11 @@ function Button({ variant, disabled }) {
 
 ### Функция Map: `array.map()`
 
-Рендеринг списков компонентов из данных массива.
+<!-- quick: {ids.map(id => <li key={id}>{id}</li>)} -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Рендеринг списков компонентов из данных массива. | `{items.map(item => <li key={item.id}>{item.name}</li>)}` |
 
 ```javascript
 function TodoList({ todos }) {
@@ -595,7 +614,9 @@ function ItemList({ items }) {
 
 ### Ключи: prop `key`
 
-Предоставление уникальных идентификаторов для элементов списка для оптимизации рендеринга.
+| Действие | Синтаксис |
+| --- | --- |
+| Предоставление уникальных идентификаторов для элементов списка для оптимизации рендеринга. | `<Row key={item.id} item={item} />` |
 
 ```javascript
 // Хорошо: использование уникального ID
@@ -625,7 +646,9 @@ function CommentList({ comments }) {
 
 ### Filter и Map: Методы массива
 
-Обработка массивов перед их рендерингом.
+| Действие | Синтаксис |
+| --- | --- |
+| Обработка массивов перед их рендерингом. | `{items.filter(x => x.active).map(x => <Row key={x.id} item={x} />)}` |
 
 ```javascript
 function TaskList({ tasks, showCompleted }) {
@@ -646,7 +669,9 @@ function TaskList({ tasks, showCompleted }) {
 
 ### Состояния пустого списка: Обработка пустых массивов
 
-Отображение соответствующего содержимого, когда списки пусты.
+| Действие | Синтаксис |
+| --- | --- |
+| Отображение соответствующего содержимого, когда списки пусты. | `if (!items.length) return <p>No items</p>` |
 
 ```javascript
 function ProductList({ products }) {
@@ -667,7 +692,9 @@ function ProductList({ products }) {
 
 ### React.memo: `React.memo()`
 
-Предотвращение ненужных повторных рендерингов функциональных компонентов.
+| Действие | Синтаксис |
+| --- | --- |
+| Предотвращение ненужных повторных рендерингов функциональных компонентов. | `const Row = React.memo(ItemRow)` |
 
 ```javascript
 const ExpensiveComponent = React.memo(function ExpensiveComponent({ data }) {
@@ -687,7 +714,9 @@ const MyComponent = React.memo(
 
 ### Хук useMemo: `useMemo()`
 
-Мемоизация дорогостоящих вычислений.
+| Действие | Синтаксис |
+| --- | --- |
+| Мемоизация дорогостоящих вычислений. | `const total = useMemo(() => sum(items), [items])` |
 
 ```javascript
 function ExpensiveList({ items, searchTerm }) {
@@ -708,7 +737,9 @@ function ExpensiveList({ items, searchTerm }) {
 
 ### Хук useCallback: `useCallback()`
 
-Мемоизация ссылок на функции для предотвращения ненужных повторных рендерингов.
+| Действие | Синтаксис |
+| --- | --- |
+| Мемоизация ссылок на функции для предотвращения ненужных повторных рендерингов. | `const onSave = useCallback(() => save(id), [id])` |
 
 ```javascript
 function Parent({ items }) {
@@ -727,7 +758,9 @@ function Parent({ items }) {
 
 ### Ленивая загрузка: `React.lazy()` / `Suspense`
 
-Загрузка компонентов только при необходимости для уменьшения размера бандла.
+| Действие | Синтаксис |
+| --- | --- |
+| Загрузка компонентов только при необходимости для уменьшения размера бандла. | `const Panel = React.lazy(() => import('./Panel'))` |
 
 ```javascript
 const LazyComponent = React.lazy(() => import('./LazyComponent'))
@@ -747,7 +780,9 @@ function App() {
 
 ### Props Down: Родитель к Дочернему
 
-Передача данных от родительских компонентов к дочерним.
+| Действие | Синтаксис |
+| --- | --- |
+| Передача данных от родительских компонентов к дочерним. | `<Profile user={user} />` |
 
 ```javascript
 function Parent() {
@@ -767,7 +802,9 @@ function ChildComponent({ user }) {
 
 ### Callbacks Up: Дочерний к Родительскому
 
-Отправка данных от дочерних компонентов обратно родительским.
+| Действие | Синтаксис |
+| --- | --- |
+| Отправка данных от дочерних компонентов обратно родительским. | `<Editor onSave={setDocument} />` |
 
 ```javascript
 function Parent() {
@@ -792,7 +829,9 @@ function Child({ onMessage }) {
 
 ### Context API: `createContext` / `useContext`
 
-Совместное использование состояния между несколькими компонентами без "проброса пропсов" (prop drilling).
+| Действие | Синтаксис |
+| --- | --- |
+| Совместное использование состояния между несколькими компонентами без "проброса пропсов" (prop drilling). | `const theme = useContext(ThemeContext)` |
 
 ```javascript
 const UserContext = React.createContext()
@@ -815,7 +854,11 @@ function Header() {
 
 ### Refs: `useRef` / `forwardRef`
 
-Доступ к элементам DOM или хранение изменяемых значений.
+<!-- quick: const input = useRef(null) -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Доступ к элементам DOM или хранение изменяемых значений. | `const inputRef = useRef(null)` |
 
 ```javascript
 function TextInput() {
@@ -841,7 +884,9 @@ const FancyInput = forwardRef((props, ref) => (
 
 ### React DevTools: Расширение браузера
 
-Отладка компонентов React и инспекция дерева компонентов.
+| Действие | Синтаксис |
+| --- | --- |
+| Отладка компонентов React и инспекция дерева компонентов. | `Components / Profiler` |
 
 ```javascript
 // Установите расширение React DevTools для браузера
@@ -858,7 +903,9 @@ function MyComponent(props) {
 
 ### Границы ошибок: `componentDidCatch`
 
-Перехват ошибок JavaScript в дереве компонентов и отображение резервного UI.
+| Действие | Синтаксис |
+| --- | --- |
+| Перехват ошибок JavaScript в дереве компонентов и отображение резервного UI. | `componentDidCatch(error, info) { logError(error, info) }` |
 
 ```javascript
 class ErrorBoundary extends React.Component {
@@ -883,7 +930,9 @@ class ErrorBoundary extends React.Component {
 
 ### Strict Mode: `React.StrictMode`
 
-Включение дополнительных проверок и предупреждений для режима разработки.
+| Действие | Синтаксис |
+| --- | --- |
+| Включение дополнительных проверок и предупреждений для режима разработки. | `<React.StrictMode><App /></React.StrictMode>` |
 
 ```javascript
 import React from 'react'
@@ -899,7 +948,9 @@ ReactDOM.render(
 
 ### Профилирование: Измерение производительности
 
-Измерение производительности компонентов и выявление узких мест.
+| Действие | Синтаксис |
+| --- | --- |
+| Измерение производительности компонентов и выявление узких мест. | `<Profiler id="App" onRender={onRender}><App /></Profiler>` |
 
 ```javascript
 // Использование React DevTools Profiler
@@ -919,7 +970,9 @@ function onRenderCallback(id, phase, actualDuration) {
 
 ### Create React App: `npx create-react-app`
 
-Быстрый старт нового проекта React.
+| Действие | Синтаксис |
+| --- | --- |
+| Быстрый старт нового проекта React. | `npx create-react-app my-app` |
 
 ```bash
 # Создать новое приложение React
@@ -938,7 +991,9 @@ npm test
 
 ### Vite: `npm create vite@latest`
 
-Быстрый инструмент сборки и сервер разработки для проектов React.
+| Действие | Синтаксис |
+| --- | --- |
+| Быстрый инструмент сборки и сервер разработки для проектов React. | `npm create vite@latest my-app -- --template react` |
 
 ```bash
 # Создать новое приложение Vite React
@@ -955,7 +1010,10 @@ npm run build
 
 ### Ручная настройка / Импорт
 
-Добавление React в существующий проект или использование CDN.
+| Действие | Синтаксис |
+| --- | --- |
+| Установить React и ReactDOM | `npm install react react-dom` |
+| Для разработки | `npm install --save-dev @vitejs/plugin-react` |
 
 ```bash
 # Установить React и ReactDOM
@@ -979,7 +1037,9 @@ root.render(<App />)
 
 ### Компонент высшего порядка (HOC)
 
-Повторное использование логики компонентов путем оборачивания компонентов.
+| Действие | Синтаксис |
+| --- | --- |
+| Повторное использование логики компонентов путем оборачивания компонентов. | `const Enhanced = withAuth(Profile)` |
 
 ```javascript
 function withLoading(WrappedComponent) {
@@ -998,7 +1058,9 @@ const UserListWithLoading = withLoading(UserList)
 
 ### Шаблон Render Props
 
-Совместное использование кода между компонентами с помощью prop, значением которого является функция.
+| Действие | Синтаксис |
+| --- | --- |
+| Совместное использование кода между компонентами с помощью prop, значением которого является функция. | `<Data render={data => <List items={data} />} />` |
 
 ```javascript
 function DataFetcher({ render, url }) {
@@ -1026,7 +1088,9 @@ function DataFetcher({ render, url }) {
 
 ### Составные компоненты
 
-Создание компонентов, которые работают вместе как единое целое.
+| Действие | Синтаксис |
+| --- | --- |
+| Создание компонентов, которые работают вместе как единое целое. | `<Tabs><Tabs.Panel>Overview</Tabs.Panel></Tabs>` |
 
 ```javascript
 function Tabs({ children, activeTab }) {
@@ -1052,7 +1116,9 @@ function Tab({ children, isActive }) {
 
 ### Портал: `ReactDOM.createPortal()`
 
-Рендеринг дочерних элементов в узел DOM за пределами иерархии родительского компонента.
+| Действие | Синтаксис |
+| --- | --- |
+| Рендеринг дочерних элементов в узел DOM за пределами иерархии родительского компонента. | `createPortal(<Dialog />, document.body)` |
 
 ```javascript
 import ReactDOM from 'react-dom'
@@ -1070,7 +1136,9 @@ function Modal({ children, isOpen }) {
 
 ### Композиция вместо наследования
 
-Использование шаблонов композиции вместо расширения классов.
+| Действие | Синтаксис |
+| --- | --- |
+| Использование шаблонов композиции вместо расширения классов. | `<Card><Profile /></Card>` |
 
 ```javascript
 // Хорошо: Композиция
@@ -1094,7 +1162,9 @@ function IconButton({ icon, children, ...props }) {
 
 ### Шаблоны компонентов: Гибкие API
 
-Проектирование API компонентов, которые являются гибкими и простыми в использовании.
+| Действие | Синтаксис |
+| --- | --- |
+| Проектирование API компонентов, которые являются гибкими и простыми в использовании. | `<Button variant="primary" onClick={save}>Save</Button>` |
 
 ```javascript
 // Гибкий компонент Card
@@ -1116,7 +1186,7 @@ function Card({ header, children, footer, variant = 'default' }) {
 
 ## Соответствующие ссылки
 
-- <router-link to="/javascript">Шпаргалка по JavaScript</router-link>
-- <router-link to="/html">Шпаргалка по HTML</router-link>
-- <router-link to="/css">Шпаргалка по CSS</router-link>
-- <router-link to="/web-development">Шпаргалка по веб-разработке</router-link>
+- [Шпаргалка по JavaScript](./javascript.md)
+- [Шпаргалка по HTML](./html.md)
+- [Шпаргалка по CSS](./css.md)
+- [Шпаргалка по веб-разработке](./web-development.md)

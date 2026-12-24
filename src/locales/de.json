@@ -1,11 +1,17 @@
 {
   "sidebar": {
-    "introduction": "Einführung",
-    "cheatsheet": "Spickzettel",
-    "gettingStarted": "Erste Schritte"
+    "all": "Alle Spickzettel",
+    "categories": {
+      "linux": "Linux und Shell",
+      "devops": "DevOps und Git",
+      "programming": "Programmierung",
+      "databases": "Datenbanken",
+      "web": "Webentwicklung",
+      "data": "Datenwissenschaft",
+      "cybersecurity": "Cybersicherheit"
+    }
   },
   "navbar": {
-    "repositoryLink": "Python Spickzettel Repository",
     "cheatsheets": "Spickzettel",
     "login": "Anmelden"
   },
@@ -16,7 +22,6 @@
   },
   "common": {
     "language": "Sprache",
-    "practiceInLabexVm": "In LabEx VM üben",
     "downloadPdf": "PDF herunterladen",
     "previousPage": "Vorherige Seite",
     "nextPage": "Nächste Seite",
@@ -30,7 +35,11 @@
       "ru": "Русский",
       "ko": "한국어",
       "pt": "Português"
-    }
+    },
+    "contents": "Auf dieser Seite",
+    "practice": "Auf LabEx üben",
+    "share": "Teilen",
+    "breadcrumb": "Brotkrumennavigation"
   },
   "error404": {
     "title": "404 Nicht gefunden",
@@ -41,51 +50,13 @@
   },
   "home": {
     "title": "LabEx Spickzettel",
-    "description": "LabEx Spickzettel bietet umfassende technische Referenzleitfäden, die Linux, DevOps, Cybersicherheit, Datenbank, Data Science, Docker, Kubernetes, Python, Git, Java, Go, C++ und viele weitere Technologien abdecken. Laden Sie PDF-Versionen für den Offline-Zugriff herunter.",
-    "cardLinks": {
-      "linux": "Linux",
-      "linuxDesc": "Umfassendes Linux-Befehlsreferenz- und Systemverwaltungsleitfaden.",
-      "devops": "DevOps",
-      "devopsDesc": "Wesentliche DevOps-Tools, Praktiken und Automatisierungstechniken.",
-      "cybersecurity": "Cybersicherheit",
-      "cybersecurityDesc": "Sicherheitstools, Techniken und Best Practices zum Schutz von Systemen.",
-      "viewOnGithub": "Auf GitHub anzeigen",
-      "viewOnGithubDesc": "Hinterlassen Sie einen Stern auf GitHub, wenn Sie dieses Projekt nützlich finden."
-    }
-  },
-  "navigation": {
-    "cheatsheet": {
-      "basics": "Grundlagen",
-      "built-in-functions": "Integrierte Funktionen",
-      "control-flow": "Kontrollfluss",
-      "functions": "Funktionen",
-      "lists-and-tuples": "Listen und Tupel",
-      "dictionaries": "Wörterbücher",
-      "sets": "Mengen",
-      "comprehensions": "List-Comprehensions",
-      "manipulating-strings": "Zeichenketten-Manipulation",
-      "string-formatting": "Zeichenketten-Formatierung",
-      "regular-expressions": "Reguläre Ausdrücke",
-      "file-directory-path": "Dateien und Verzeichnispfade",
-      "reading-and-writing-files": "Lesen und Schreiben von Dateien",
-      "json-yaml": "JSON und YAML",
-      "exception-handling": "Ausnahmebehandlung",
-      "debugging": "Debugging",
-      "args-and-kwargs": "Args und kwargs",
-      "decorators": "Dekoratoren",
-      "context-manager": "Kontext-Manager",
-      "oop-basics": "OOP",
-      "dataclasses": "Datenklassen",
-      "setup-py": "setup.py",
-      "main": "Hauptprogramm: Top-Level-Skript",
-      "virtual-environments": "Virtuelle Umgebungen"
-    }
+    "description": "Durchsuche die LabEx-Spickzettel nach Themen oder Befehlen. Kopiere Beispiele zu Linux, Git, Docker und SQL oder lade ein PDF für unterwegs herunter.",
+    "intro": "Finde Befehle, Codebeispiele und PDF-Downloads nach Thema.",
+    "viewOnGithub": "Auf GitHub anzeigen"
   },
   "codeBlock": {
     "copy": "Kopieren",
-    "copied": "Kopiert",
-    "expand": "Erweitern",
-    "collapse": "Einklappen"
+    "copied": "Kopiert"
   },
   "quiz": {
     "label": "Quiz",
@@ -101,9 +72,54 @@
     "loginRefreshDesc": "Bitte aktualisieren Sie diese Seite nach der Anmeldung, um fortzufahren",
     "refresh": "Aktualisieren"
   },
-  "meta": {
-    "title": "LabEx Spickzettel",
-    "description": "Technische Referenzleitfäden für Linux, DevOps, Cybersicherheit, Datenbank, Data Science, Docker, Kubernetes, Python, Git, Java, Go, C++ und mehr. PDF-Versionen für Offline-Zugriff herunterladen.",
-    "keywords": "labex spickzettel, technische spickzettel, linux spickzettel, devops spickzettel, cybersicherheit spickzettel, datenbank spickzettel, docker spickzettel, kubernetes spickzettel, python spickzettel, git spickzettel, programmierung referenz"
+  "footer": {
+    "learn": "Lernen",
+    "playgrounds": "Online-Umgebungen",
+    "paths": "Lernpfade",
+    "resources": "Ressourcen",
+    "challenges": "Challenges",
+    "pythonLab": "Python online",
+    "gitLab": "Git online",
+    "blog": "Blog",
+    "teams": "Teams",
+    "pricing": "Preise",
+    "terminal": "Online-Linux-Terminal",
+    "kali": "Kali Linux online",
+    "dockerLab": "Docker online",
+    "kubernetesLab": "Kubernetes online",
+    "security": "Cybersicherheit",
+    "allPaths": "Alle Lernpfade",
+    "labs": "Kostenlose Labs",
+    "tutorials": "Tutorials",
+    "exercises": "Übungen",
+    "flashcards": "Lernkarten",
+    "forum": "Forum",
+    "support": "Hilfezentrum",
+    "heading": "Lernen Sie Linux, DevOps & Cybersecurity mit",
+    "accent": "Praktischen Laboren",
+    "suffix": "",
+    "explore": "LabEx entdecken"
+  },
+  "tools": {
+    "quick": "Schnellreferenz",
+    "search": "Suche",
+    "find": "Thema oder Befehl suchen",
+    "nothing": "Keine Treffer. Anderen Suchbegriff versuchen.",
+    "error": "Suche konnte nicht geladen werden. Bitte erneut öffnen.",
+    "close": "Schließen",
+    "theme": "Dunkler Modus",
+    "reader": "Lesemodus",
+    "exit": "Lesemodus beenden",
+    "smaller": "Kleinere Schrift",
+    "larger": "Größere Schrift",
+    "top": "Nach oben",
+    "link": "Link kopiert",
+    "failed": "Kopieren fehlgeschlagen",
+    "section": "Zum Abschnitt",
+    "skip": "Zum Inhalt",
+    "task": "Aufgabe",
+    "example": "Beispiel",
+    "copyLink": "Link kopieren",
+    "print": "Drucken"
   }
 }

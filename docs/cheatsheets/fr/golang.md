@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'Fiche de Référence Golang | LabEx'
 description: 'Apprenez la programmation Go avec cette fiche de référence complète. Référence rapide pour la syntaxe Go, les goroutines, les canaux, les interfaces, la gestion des erreurs et la programmation concurrente pour les développeurs backend.'
 pdfUrl: '/cheatsheets/pdf/golang-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Feuille de triche Golang
-</base-title>
+# Feuille de triche Golang
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/fr/learn/golang">Apprenez Golang avec des Labs Pratiques</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Apprenez la programmation Go grâce à des laboratoires pratiques et des scénarios réels. LabEx propose des cours Go complets couvrant la syntaxe essentielle, les modèles de concurrence, la gestion des erreurs et les techniques avancées. Maîtrisez les fonctionnalités uniques de Go telles que les goroutines, les canaux et les interfaces pour créer des applications concurrentes et efficaces.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Apprenez Golang avec des Labs Pratiques](https://labex.io/fr/learn/golang)
+>
+> Apprenez la programmation Go grâce à des laboratoires pratiques et des scénarios réels. LabEx propose des cours Go complets couvrant la syntaxe essentielle, les modèles de concurrence, la gestion des erreurs et les techniques avancées. Maîtrisez les fonctionnalités uniques de Go telles que les goroutines, les canaux et les interfaces pour créer des applications concurrentes et efficaces.
 
 ## Installation et Configuration
 
 ### Installer Go : Télécharger et Extraire
 
-Téléchargez et installez Go depuis le site officiel.
+| Action | Syntaxe |
+| --- | --- |
+| Téléchargez et installez Go depuis le site officiel. | `go version` |
 
 ```bash
 # Télécharger depuis https://golang.org/dl/
@@ -37,7 +31,9 @@ go version
 
 ### Gestionnaire de Paquets : Utilisation de Homebrew (macOS)
 
-Installer Go en utilisant Homebrew sur macOS.
+| Action | Syntaxe |
+| --- | --- |
+| Installer Go en utilisant Homebrew sur macOS. | `brew install go` |
 
 ```bash
 # Installer Go avec Homebrew
@@ -49,7 +45,9 @@ go env GOPATH
 
 ### Installation sous Windows
 
-Installer Go sur les systèmes Windows.
+| Action | Syntaxe |
+| --- | --- |
+| Installer Go sur les systèmes Windows. | `go version` |
 
 ```bash
 # Télécharger le programme d'installation .msi depuis https://golang.org/dl/
@@ -61,7 +59,9 @@ echo %GOPATH%
 
 ### Configuration de l'Espace de Travail : `go mod init`
 
-Initialiser un nouveau module et un espace de travail Go.
+| Action | Syntaxe |
+| --- | --- |
+| Initialiser un nouveau module et un espace de travail Go. | `go mod init example.com/app` |
 
 ```bash
 # Créer un nouveau répertoire et initialiser le module
@@ -80,7 +80,9 @@ go run main.go
 
 ### Variables d'Environnement
 
-Variables d'environnement Go importantes.
+| Action | Syntaxe |
+| --- | --- |
+| Variables d'environnement Go importantes. | `go env GOPATH` |
 
 ```bash
 # Afficher toutes les variables d'environnement Go
@@ -94,7 +96,9 @@ go env GOARCH    # Architecture
 
 ### Configuration de l'IDE : VS Code
 
-Configurer VS Code pour le développement Go.
+| Action | Syntaxe |
+| --- | --- |
+| Configurer VS Code pour le développement Go. | `code --install-extension golang.go` |
 
 ```bash
 # Installer l'extension Go dans VS Code
@@ -110,7 +114,9 @@ Configurer VS Code pour le développement Go.
 
 ### Package et Imports
 
-Chaque fichier Go commence par une déclaration de package et des imports.
+| Action | Syntaxe |
+| --- | --- |
+| Chaque fichier Go commence par une déclaration de package et des imports. | `import "fmt"` |
 
 ```go
 package main
@@ -125,7 +131,11 @@ import "os"
 
 ### Variables et Constantes
 
-Déclarer et initialiser des variables et des constantes.
+<!-- quick: count := 0 -->
+
+| Action | Syntaxe |
+| --- | --- |
+| Déclarer et initialiser des variables et des constantes. | `count := 42` |
 
 ```go
 // Déclarations de variables
@@ -140,24 +150,22 @@ const Pi = 3.14159
 const Message = "Hello, Go!"
 ```
 
-<BaseQuiz id="golang-variables-1" correct="B">
-  <template #question>
-    Quelle est la différence entre <code>var name string = "Go"</code> et <code>name := "Go"</code> ?
-  </template>
-  
-  <BaseQuizOption value="A">Il n'y a aucune différence</BaseQuizOption>
-  <BaseQuizOption value="B" correct> <code>:=</code> est une déclaration courte qui infère le type, <code>var</code> déclare explicitement le type</BaseQuizOption>
-  <BaseQuizOption value="C"><code>:=</code> ne peut être utilisé que pour les constantes</BaseQuizOption>
-  <BaseQuizOption value="D"><code>var</code> ne peut être utilisé qu'à l'intérieur des fonctions</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    L'opérateur <code>:=</code> est un raccourci pour la déclaration et l'initialisation de variables, et Go en déduit automatiquement le type. <code>var</code> déclare explicitement le type de la variable et peut être utilisé au niveau du package ou de la fonction.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz golang-variables-1
+Quelle est la différence entre `var name string = "Go"` et `name := "Go"` ?
+
+- [ ] Il n'y a aucune différence
+- [x] `:=` est une déclaration courte qui infère le type, `var` déclare explicitement le type
+- [ ] `:=` ne peut être utilisé que pour les constantes
+- [ ] `var` ne peut être utilisé qu'à l'intérieur des fonctions
+
+L'opérateur `:=` est un raccourci pour la déclaration et l'initialisation de variables, et Go en déduit automatiquement le type. `var` déclare explicitement le type de la variable et peut être utilisé au niveau du package ou de la fonction.
+:::
 
 ### Types de Données de Base
 
-Types fondamentaux disponibles en Go.
+| Action | Syntaxe |
+| --- | --- |
+| Types fondamentaux disponibles en Go. | `var name string` |
 
 ```go
 // Types numériques
@@ -175,7 +183,9 @@ var b bool = true
 
 ### Conditionnelles : `if` / `else` / `switch`
 
-Contrôler le flux d'exécution du programme avec des instructions conditionnelles.
+| Action | Syntaxe |
+| --- | --- |
+| Contrôler le flux d'exécution du programme avec des instructions conditionnelles. | `if n > 0 { fmt.Println(n) }` |
 
 ```go
 // Instructions If
@@ -199,7 +209,9 @@ default:
 
 ### Boucles : `for` / `range`
 
-Itérer en utilisant diverses constructions de boucles.
+| Action | Syntaxe |
+| --- | --- |
+| Itérer en utilisant diverses constructions de boucles. | `for i := 0; i < 5; i++ { fmt.Println(i) }` |
 
 ```go
 // Boucle for traditionnelle
@@ -218,7 +230,11 @@ for {
 
 ### Itération avec Range
 
-Itérer sur des slices, des tableaux, des maps et des chaînes de caractères.
+<!-- quick: for i, v := range items { fmt.Println(i, v) } -->
+
+| Action | Syntaxe |
+| --- | --- |
+| Itérer sur des slices, des tableaux, des maps et des chaînes de caractères. | `for i, v := range items { fmt.Println(i, v) }` |
 
 ```go
 // Itérer sur un slice
@@ -237,24 +253,22 @@ for i, char := range "Hello" {
 }
 ```
 
-<BaseQuiz id="golang-range-1" correct="B">
-  <template #question>
-    Que retourne <code>range</code> lors de l'itération sur un slice en Go ?
-  </template>
-  
-  <BaseQuizOption value="A">Seulement la valeur</BaseQuizOption>
-  <BaseQuizOption value="B" correct>L'index et la valeur</BaseQuizOption>
-  <BaseQuizOption value="C">Seulement l'index</BaseQuizOption>
-  <BaseQuizOption value="D">La longueur du slice</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Lors de l'utilisation de <code>range</code> avec un slice, il retourne deux valeurs : l'index (position) et la valeur à cet index. Vous pouvez utiliser <code>_</code> pour ignorer l'une ou l'autre valeur si vous n'en avez pas besoin.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz golang-range-1
+Que retourne `range` lors de l'itération sur un slice en Go ?
+
+- [ ] Seulement la valeur
+- [x] L'index et la valeur
+- [ ] Seulement l'index
+- [ ] La longueur du slice
+
+Lors de l'utilisation de `range` avec un slice, il retourne deux valeurs : l'index (position) et la valeur à cet index. Vous pouvez utiliser `_` pour ignorer l'une ou l'autre valeur si vous n'en avez pas besoin.
+:::
 
 ### Instructions de Contrôle : `break` / `continue`
 
-Contrôler le flux d'exécution de la boucle.
+| Action | Syntaxe |
+| --- | --- |
+| Contrôler le flux d'exécution de la boucle. | `if done { break }` |
 
 ```go
 // Sortir de la boucle
@@ -273,26 +287,24 @@ for i := 0; i < 5; i++ {
 }
 ```
 
-<BaseQuiz id="golang-control-1" correct="C">
-  <template #question>
-    Quelle est la différence entre <code>break</code> et <code>continue</code> dans les boucles Go ?
-  </template>
-  
-  <BaseQuizOption value="A">Il n'y a aucune différence</BaseQuizOption>
-  <BaseQuizOption value="B">break saute l'itération courante, continue quitte la boucle</BaseQuizOption>
-  <BaseQuizOption value="C" correct>break quitte complètement la boucle, continue passe à l'itération suivante</BaseQuizOption>
-  <BaseQuizOption value="D">Les deux quittent la boucle</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>break</code> sort immédiatement de la boucle et continue l'exécution après la boucle. <code>continue</code> saute le reste de l'itération courante et passe à l'itération suivante de la boucle.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz golang-control-1
+Quelle est la différence entre `break` et `continue` dans les boucles Go ?
+
+- [ ] Il n'y a aucune différence
+- [ ] break saute l'itération courante, continue quitte la boucle
+- [x] break quitte complètement la boucle, continue passe à l'itération suivante
+- [ ] Les deux quittent la boucle
+
+`break` sort immédiatement de la boucle et continue l'exécution après la boucle. `continue` saute le reste de l'itération courante et passe à l'itération suivante de la boucle.
+:::
 
 ## Fonctions
 
 ### Déclaration de Fonction : `func`
 
-Définir des fonctions avec des paramètres et des valeurs de retour.
+| Action | Syntaxe |
+| --- | --- |
+| Définir des fonctions avec des paramètres et des valeurs de retour. | `func add(a, b int) int { return a + b }` |
 
 ```go
 // Fonction de base
@@ -314,7 +326,9 @@ func divide(a, b float64) (float64, error) {
 
 ### Retours Nommés et Fonctions Variadiques
 
-Fonctionnalités avancées des fonctions et modèles.
+| Action | Syntaxe |
+| --- | --- |
+| Fonctionnalités avancées des fonctions et modèles. | `func sum(nums ...int) (total int) { for _, n := range nums { total += n }; return }` |
 
 ```go
 // Valeurs de retour nommées
@@ -337,7 +351,9 @@ result := sum(1, 2, 3, 4, 5)
 
 ### Types de Fonctions et Fermetures (Closures)
 
-Les fonctions comme citoyens de première classe en Go.
+| Action | Syntaxe |
+| --- | --- |
+| Les fonctions comme citoyens de première classe en Go. | `square := func(x int) int { return x * x }` |
 
 ```go
 // Fonction comme variable
@@ -365,7 +381,9 @@ fmt.Println(c()) // 2
 
 ### Instruction Defer
 
-Différer l'exécution des fonctions jusqu'à ce que la fonction environnante retourne.
+| Action | Syntaxe |
+| --- | --- |
+| Différer l'exécution des fonctions jusqu'à ce que la fonction environnante retourne. | `defer file.Close()` |
 
 ```go
 func processFile(filename string) {
@@ -384,7 +402,11 @@ func processFile(filename string) {
 
 ### Tableaux et Slices
 
-Séquences d'éléments fixes et dynamiques.
+<!-- quick: ids := []int{1, 2, 3} -->
+
+| Action | Syntaxe |
+| --- | --- |
+| Séquences d'éléments fixes et dynamiques. | `ids := []int{1, 2, 3}` |
 
 ```go
 // Tableaux (taille fixe)
@@ -402,7 +424,11 @@ copy(slice2, slice)   // Copier les éléments
 
 ### Maps
 
-Paires clé-valeur pour des recherches efficaces.
+<!-- quick: counts := map[string]int{} -->
+
+| Action | Syntaxe |
+| --- | --- |
+| Paires clé-valeur pour des recherches efficaces. | `scores := map[string]int{"Ada": 10}` |
 
 ```go
 // Déclaration et initialisation de map
@@ -422,7 +448,9 @@ age, exists := ages["Alice"] // Vérifier l'existence
 
 ### Structs
 
-Regrouper des données connexes avec des types personnalisés.
+| Action | Syntaxe |
+| --- | --- |
+| Regrouper des données connexes avec des types personnalisés. | `type Point struct { X, Y int }` |
 
 ```go
 // Définition de struct
@@ -445,7 +473,9 @@ p1.Age = 31
 
 ### Pointeur
 
-Référence les adresses mémoire des variables.
+| Action | Syntaxe |
+| --- | --- |
+| Référence les adresses mémoire des variables. | `p := &value` |
 
 ```go
 // Déclaration de pointeur
@@ -464,7 +494,9 @@ person.Age = 31  // Déréférencement automatique
 
 ### Méthodes
 
-Attacher des fonctionnalités à des types personnalisés.
+| Action | Syntaxe |
+| --- | --- |
+| Attacher des fonctionnalités à des types personnalisés. | `func (p Point) Sum() int { return p.X + p.Y }` |
 
 ```go
 type Rectangle struct {
@@ -487,7 +519,9 @@ rect.Scale(2)            // Modifie rect
 
 ### Interfaces
 
-Définir des contrats que les types doivent satisfaire.
+| Action | Syntaxe |
+| --- | --- |
+| Définir des contrats que les types doivent satisfaire. | `type Stringer interface { String() string }` |
 
 ```go
 // Définition d'interface
@@ -508,7 +542,9 @@ func printShapeInfo(s Shape) {
 
 ### Interface Vide et Assertions de Type
 
-Travailler avec des valeurs de types inconnus.
+| Action | Syntaxe |
+| --- | --- |
+| Travailler avec des valeurs de types inconnus. | `s, ok := value.(string)` |
 
 ```go
 // L'interface vide peut contenir n'importe quelle valeur
@@ -534,7 +570,9 @@ default:
 
 ### Intégration (Embedding)
 
-Composer des types en intégrant d'autres types.
+| Action | Syntaxe |
+| --- | --- |
+| Composer des types en intégrant d'autres types. | `type Admin struct { User }` |
 
 ```go
 type Person struct {
@@ -560,7 +598,9 @@ fmt.Println(emp.Name) // "Alice"
 
 ### Gestion des Erreurs de Base
 
-Utiliser l'interface d'erreur intégrée pour la gestion des erreurs.
+| Action | Syntaxe |
+| --- | --- |
+| Utiliser l'interface d'erreur intégrée pour la gestion des erreurs. | `if err != nil { return err }` |
 
 ```go
 import "errors"
@@ -581,7 +621,9 @@ fmt.Printf("Résultat: %.2f\n", result)
 
 ### Erreurs Personnalisées
 
-Créer des types d'erreurs personnalisés pour des conditions d'erreur spécifiques.
+| Action | Syntaxe |
+| --- | --- |
+| Créer des types d'erreurs personnalisés pour des conditions d'erreur spécifiques. | `var ErrNotFound = errors.New("not found")` |
 
 ```go
 // Type d'erreur personnalisé
@@ -607,7 +649,9 @@ func validateAge(age int) error {
 
 ### Enveloppement d'Erreurs (Error Wrapping)
 
-Ajouter du contexte aux erreurs tout en préservant l'erreur d'origine.
+| Action | Syntaxe |
+| --- | --- |
+| Ajouter du contexte aux erreurs tout en préservant l'erreur d'origine. | `return fmt.Errorf("read: %w", err)` |
 
 ```go
 import "fmt"
@@ -635,7 +679,9 @@ if err != nil {
 
 ### Panic et Recovery
 
-Gérer les situations exceptionnelles avec `panic` et `recover`.
+| Action | Syntaxe |
+| --- | --- |
+| Gérer les situations exceptionnelles avec panic et recover. | `defer func() { if r := recover(); r != nil { log.Print(r) } }()` |
 
 ```go
 // Fonction qui pourrait paniquer
@@ -657,7 +703,9 @@ riskyOperation() // Le programme continue après la panique
 
 ### Goroutines
 
-Threads légers gérés par le runtime Go.
+| Action | Syntaxe |
+| --- | --- |
+| Threads légers gérés par le runtime Go. | `go process(item)` |
 
 ```go
 import "time"
@@ -681,7 +729,9 @@ func main() {
 
 ### Canaux (Channels)
 
-Communication entre goroutines à l'aide de canaux.
+| Action | Syntaxe |
+| --- | --- |
+| Communication entre goroutines à l'aide de canaux. | `ch := make(chan int)` |
 
 ```go
 // Créer un canal
@@ -699,7 +749,9 @@ close(ch)
 
 ### Modèles de Canaux
 
-Modèles courants pour la communication par canaux.
+| Action | Syntaxe |
+| --- | --- |
+| Modèles courants pour la communication par canaux. | `for v := range ch { fmt.Println(v) }` |
 
 ```go
 // Modèle de travailleur (Worker pattern)
@@ -725,7 +777,9 @@ close(jobs)
 
 ### Instruction Select
 
-Gérer plusieurs opérations de canal simultanément.
+| Action | Syntaxe |
+| --- | --- |
+| Gérer plusieurs opérations de canal simultanément. | `select { case v := <-ch: fmt.Println(v); default: }` |
 
 ```go
 func main() {
@@ -758,7 +812,9 @@ func main() {
 
 ### Opérations sur les Fichiers
 
-Lire et écrire des fichiers en utilisant diverses méthodes.
+| Action | Syntaxe |
+| --- | --- |
+| Lire et écrire des fichiers en utilisant diverses méthodes. | `data, err := os.ReadFile("data.txt")` |
 
 ```go
 import (
@@ -784,7 +840,9 @@ defer file.Close()
 
 ### Gestion des CSV
 
-Lire et écrire des fichiers CSV.
+| Action | Syntaxe |
+| --- | --- |
+| Lire et écrire des fichiers CSV. | `records, err := csv.NewReader(file).ReadAll()` |
 
 ```go
 import (
@@ -807,7 +865,9 @@ writer.Write([]string{"Alice", "30", "NYC"})
 
 ### Traitement JSON
 
-Encoder et décoder des données JSON.
+| Action | Syntaxe |
+| --- | --- |
+| Encoder et décoder des données JSON. | `data, err := json.Marshal(user)` |
 
 ```go
 import "encoding/json"
@@ -830,7 +890,9 @@ err = json.Unmarshal(jsonData, &p)
 
 ### Requêtes HTTP
 
-Effectuer des requêtes HTTP et gérer les réponses.
+| Action | Syntaxe |
+| --- | --- |
+| Effectuer des requêtes HTTP et gérer les réponses. | `resp, err := http.Get(url)` |
 
 ```go
 import "net/http"
@@ -852,7 +914,11 @@ resp, err = http.Post("https://api.example.com/users",
 
 ### Tests Unitaires : `go test`
 
-Écrire et exécuter des tests en utilisant le framework de test de Go.
+<!-- quick: go test ./... -->
+
+| Action | Syntaxe |
+| --- | --- |
+| Écrire et exécuter des tests en utilisant le framework de test de Go. | `go test ./...` |
 
 ```go
 // math.go
@@ -878,7 +944,9 @@ func TestAdd(t *testing.T) {
 
 ### Tests Pilotés par Tableaux (Table-Driven Tests)
 
-Tester plusieurs cas efficacement.
+| Action | Syntaxe |
+| --- | --- |
+| Tester plusieurs cas efficacement. | `for _, tc := range tests { t.Run(tc.name, tc.run) }` |
 
 ```go
 func TestAddMultiple(t *testing.T) {
@@ -905,7 +973,9 @@ func TestAddMultiple(t *testing.T) {
 
 ### Benchmarking
 
-Mesurer la performance des fonctions.
+| Action | Syntaxe |
+| --- | --- |
+| Mesurer la performance des fonctions. | `go test -bench=. ./...` |
 
 ```go
 func BenchmarkAdd(b *testing.B) {
@@ -920,7 +990,9 @@ func BenchmarkAdd(b *testing.B) {
 
 ### Tests d'Exemple
 
-Créer des exemples exécutables qui servent de documentation.
+| Action | Syntaxe |
+| --- | --- |
+| Créer des exemples exécutables qui servent de documentation. | `func ExampleAdd() { fmt.Println(add(2, 3)) }` |
 
 ```go
 import "fmt"
@@ -942,7 +1014,9 @@ func ExampleAdd_negative() {
 
 ### Gestion des Modules
 
-Initialiser et gérer les modules Go pour la gestion des dépendances.
+| Action | Syntaxe |
+| --- | --- |
+| Initialiser et gérer les modules Go pour la gestion des dépendances. | `go mod tidy` |
 
 ```bash
 # Initialiser un nouveau module
@@ -960,7 +1034,9 @@ go mod vendor
 
 ### Fichier go.mod
 
-Comprendre le fichier de définition du module.
+| Action | Syntaxe |
+| --- | --- |
+| Comprendre le fichier de définition du module. | `go mod edit -json` |
 
 ```go
 module github.com/username/myproject
@@ -977,7 +1053,9 @@ require (
 
 ### Création de Packages
 
-Structurer le code en packages réutilisables.
+| Action | Syntaxe |
+| --- | --- |
+| Structurer le code en packages réutilisables. | `package utils` |
 
 ```go
 // Structure du package
@@ -1011,7 +1089,11 @@ func main() {
 
 ### Commandes Go Courantes
 
-Commandes essentielles pour le développement Go.
+<!-- quick: go run . -->
+
+| Action | Syntaxe |
+| --- | --- |
+| Commandes essentielles pour le développement Go. | `go fmt ./...` |
 
 ```bash
 # Exécuter un programme Go
@@ -1031,11 +1113,11 @@ go clean -cache
 
 ## Liens Pertinents
 
-- <router-link to="/linux">Feuille de triche Linux</router-link>
-- <router-link to="/shell">Feuille de triche Shell</router-link>
-- <router-link to="/devops">Feuille de triche DevOps</router-link>
-- <router-link to="/docker">Feuille de triche Docker</router-link>
-- <router-link to="/kubernetes">Feuille de triche Kubernetes</router-link>
-- <router-link to="/python">Feuille de triche Python</router-link>
-- <router-link to="/javascript">Feuille de triche JavaScript</router-link>
-- <router-link to="/java">Feuille de triche Java</router-link>
+- [Feuille de triche Linux](./linux.md)
+- [Feuille de triche Shell](./shell.md)
+- [Feuille de triche DevOps](./devops.md)
+- [Feuille de triche Docker](./docker.md)
+- [Feuille de triche Kubernetes](./kubernetes.md)
+- [Feuille de triche Python](./python.md)
+- [Feuille de triche JavaScript](./javascript.md)
+- [Feuille de triche Java](./java.md)

@@ -1,159 +1,116 @@
 ---
+reference: commands
 title: 'Cheat Sheet DevOps | LabEx'
 description: "Apprenez les pratiques DevOps avec cette antisèche complète. Référence rapide pour l'intégration continue/déploiement continu (CI/CD), l'automatisation, l'infrastructure as code, la surveillance et la conteneurisation."
 pdfUrl: '/cheatsheets/pdf/devops-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Feuille de triche DevOps
-</base-title>
+# Feuille de triche DevOps
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/fr/learn/devops">Apprenez le DevOps avec des Labs Pratiques</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Apprenez les pratiques DevOps grâce à des laboratoires pratiques et des scénarios du monde réel. LabEx propose des cours DevOps complets couvrant les opérations essentielles, la gestion de l'infrastructure, les pipelines CI/CD, la conteneurisation, la surveillance et l'automatisation. Apprenez à déployer des applications, à gérer l'infrastructure en tant que code, à automatiser les flux de travail et à mettre en œuvre des pratiques DevOps modernes pour une livraison logicielle efficace.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Apprenez le DevOps avec des Labs Pratiques](https://labex.io/fr/learn/devops)
+>
+> Apprenez les pratiques DevOps grâce à des laboratoires pratiques et des scénarios du monde réel. LabEx propose des cours DevOps complets couvrant les opérations essentielles, la gestion de l'infrastructure, les pipelines CI/CD, la conteneurisation, la surveillance et l'automatisation. Apprenez à déployer des applications, à gérer l'infrastructure en tant que code, à automatiser les flux de travail et à mettre en œuvre des pratiques DevOps modernes pour une livraison logicielle efficace.
 
 ## Infrastructure as Code (IaC)
 
 ### Terraform: Provisionnement d'Infrastructure
 
-Définissez et provisionnez l'infrastructure à l'aide d'un langage de configuration déclaratif.
+<!-- quick: terraform validate -->
 
-```bash
-# Initialiser Terraform
-terraform init
-# Planifier les changements d'infrastructure
-terraform plan
-# Appliquer les changements d'infrastructure
-terraform apply
-# Détruire l'infrastructure
-terraform destroy
-# Formater les fichiers de configuration
-terraform fmt
-# Valider la configuration
-terraform validate
-```
+| Commande | Action |
+| --- | --- |
+| `terraform init` | Initialiser Terraform |
+| `terraform plan` | Planifier les changements d'infrastructure |
+| `terraform apply` | Appliquer les changements d'infrastructure |
+| `terraform destroy` | Détruire l'infrastructure |
+| `terraform fmt` | Formater les fichiers de configuration |
+| `terraform validate` | Valider la configuration |
 
-<BaseQuiz id="devops-terraform-1" correct="B">
-  <template #question>
-    Que fait <code>terraform plan</code> ?
-  </template>
-  
-  <BaseQuizOption value="A">Applique les changements d'infrastructure immédiatement</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Montre les changements qui seront effectués sans les appliquer</BaseQuizOption>
-  <BaseQuizOption value="C">Détruit toute l'infrastructure</BaseQuizOption>
-  <BaseQuizOption value="D">Initialise Terraform</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>terraform plan</code> crée un plan d'exécution montrant ce que Terraform fera lorsque vous exécutez <code>terraform apply</code>. C'est un essai à blanc qui vous aide à examiner les changements avant de les appliquer.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz devops-terraform-1
+Que fait `terraform plan` ?
+
+- [ ] Applique les changements d'infrastructure immédiatement
+- [x] Montre les changements qui seront effectués sans les appliquer
+- [ ] Détruit toute l'infrastructure
+- [ ] Initialise Terraform
+
+`terraform plan` crée un plan d'exécution montrant ce que Terraform fera lorsque vous exécutez `terraform apply`. C'est un essai à blanc qui vous aide à examiner les changements avant de les appliquer.
+:::
 
 ### Ansible: Gestion de Configuration
 
-Automatisez le déploiement d'applications et la gestion de configuration.
+<!-- quick: ansible --version -->
 
-```bash
-# Exécuter le playbook
-ansible-playbook site.yml
-# Exécuter le playbook sur des hôtes spécifiques
-ansible-playbook -i inventory site.yml
-# Vérifier la syntaxe
-ansible-playbook --syntax-check site.yml
-# Exécuter avec un utilisateur spécifique
-ansible-playbook -u ubuntu site.yml
-```
+| Commande | Action |
+| --- | --- |
+| `ansible-playbook site.yml` | Exécuter le playbook |
+| `ansible-playbook -i inventory site.yml` | Exécuter le playbook sur des hôtes spécifiques |
+| `ansible-playbook --syntax-check site.yml` | Vérifier la syntaxe |
+| `ansible-playbook -u ubuntu site.yml` | Exécuter avec un utilisateur spécifique |
 
 ### CloudFormation: IaC Natif AWS
 
-Provisionnez des ressources AWS à l'aide de modèles JSON/YAML.
-
-```bash
-# Créer une pile
-aws cloudformation create-stack --stack-name mystack --template-body file://template.yml
-# Mettre à jour la pile
-aws cloudformation update-stack --stack-name mystack --template-body file://template.yml
-# Supprimer la pile
-aws cloudformation delete-stack --stack-name mystack
-```
+| Commande | Action |
+| --- | --- |
+| `aws cloudformation create-stack --stack-name mystack --template-body file://template.yml` | Créer une pile |
+| `aws cloudformation update-stack --stack-name mystack --template-body file://template.yml` | Mettre à jour la pile |
+| `aws cloudformation delete-stack --stack-name mystack` | Supprimer la pile |
 
 ## Gestion des Conteneurs
 
 ### Docker: Conteneurisation
 
-Construire, expédier et exécuter des applications dans des conteneurs.
+<!-- quick: docker compose config --services -->
 
-```bash
-# Construire l'image
-docker build -t myapp:latest .
-# Exécuter le conteneur
-docker run -d -p 8080:80 myapp:latest
-# Lister les conteneurs en cours d'exécution
-docker ps
-# Arrêter le conteneur
-docker stop container_id
-# Supprimer le conteneur
-docker rm container_id
-```
+| Commande | Action |
+| --- | --- |
+| `docker build -t myapp:latest .` | Construire l'image |
+| `docker run -d -p 8080:80 myapp:latest` | Exécuter le conteneur |
+| `docker ps` | Lister les conteneurs en cours d'exécution |
+| `docker stop container_id` | Arrêter le conteneur |
+| `docker rm container_id` | Supprimer le conteneur |
 
 ### Kubernetes: Orchestration de Conteneurs
 
-Déployer et gérer des applications conteneurisées à grande échelle.
+<!-- quick: kubectl config get-contexts -->
 
-```bash
-# Appliquer la configuration
-kubectl apply -f deployment.yml
-# Obtenir les pods
-kubectl get pods
-# Mettre à l'échelle le déploiement
-kubectl scale deployment myapp --replicas=5
-# Voir les logs
-kubectl logs pod_name
-# Supprimer les ressources
-kubectl delete -f deployment.yml
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl apply -f deployment.yml` | Appliquer la configuration |
+| `kubectl get pods` | Obtenir les pods |
+| `kubectl scale deployment myapp --replicas=5` | Mettre à l'échelle le déploiement |
+| `kubectl logs pod_name` | Voir les logs |
+| `kubectl delete -f deployment.yml` | Supprimer les ressources |
 
-<BaseQuiz id="devops-k8s-1" correct="A">
-  <template #question>
-    Que fait <code>kubectl apply -f deployment.yml</code> ?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Crée ou met à jour les ressources définies dans le fichier YAML</BaseQuizOption>
-  <BaseQuizOption value="B">Supprime toutes les ressources du cluster</BaseQuizOption>
-  <BaseQuizOption value="C">Crée uniquement de nouvelles ressources</BaseQuizOption>
-  <BaseQuizOption value="D">Montre ce qui serait créé sans appliquer</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>kubectl apply</code> est une commande déclarative qui crée des ressources si elles n'existent pas ou les met à jour si elles existent. Elle est idempotente, ce qui signifie que vous pouvez l'exécuter plusieurs fois en toute sécurité.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz devops-k8s-1
+Que fait `kubectl apply -f deployment.yml` ?
+
+- [x] Crée ou met à jour les ressources définies dans le fichier YAML
+- [ ] Supprime toutes les ressources du cluster
+- [ ] Crée uniquement de nouvelles ressources
+- [ ] Montre ce qui serait créé sans appliquer
+
+`kubectl apply` est une commande déclarative qui crée des ressources si elles n'existent pas ou les met à jour si elles existent. Elle est idempotente, ce qui signifie que vous pouvez l'exécuter plusieurs fois en toute sécurité.
+:::
 
 ### Helm: Gestionnaire de Paquets Kubernetes
 
-Gérer les applications Kubernetes à l'aide de charts.
+<!-- quick: helm list -->
 
-```bash
-# Installer un chart
-helm install myrelease stable/nginx
-# Mettre à jour la release
-helm upgrade myrelease stable/nginx
-# Lister les releases
-helm list
-# Désinstaller la release
-helm uninstall myrelease
-```
+| Commande | Action |
+| --- | --- |
+| `helm install myrelease stable/nginx` | Installer un chart |
+| `helm upgrade myrelease stable/nginx` | Mettre à jour la release |
+| `helm list` | Lister les releases |
+| `helm uninstall myrelease` | Désinstaller la release |
 
 ## Gestion des Pipelines CI/CD
 
 ### Jenkins: Automatisation de Construction
 
-Configurer et gérer des pipelines d'intégration continue.
+| Commande | Action |
+| --- | --- |
+| `pipeline { agent any; stages { stage("Build") { steps { echo "Build" } } } }` | Configurer et gérer des pipelines d'intégration continue. |
 
 ```groovy
 // Exemple Jenkinsfile
@@ -181,7 +138,9 @@ pipeline {
 
 ### GitHub Actions: CI/CD Cloud
 
-Automatisez les flux de travail directement depuis les dépôts GitHub.
+| Commande | Action |
+| --- | --- |
+| `runs-on: ubuntu-latest` | Automatisez les flux de travail directement depuis les dépôts GitHub. |
 
 ```yaml
 # .github/workflows/ci.yml
@@ -202,7 +161,9 @@ jobs:
 
 ### GitLab CI: DevOps Intégré
 
-Utilisez les capacités CI/CD intégrées de GitLab pour des flux de travail DevOps complets.
+| Commande | Action |
+| --- | --- |
+| `stages: [build, test, deploy]` | Utilisez les capacités CI/CD intégrées de GitLab pour des flux de travail DevOps complets. |
 
 ```yaml
 # .gitlab-ci.yml
@@ -224,62 +185,45 @@ test_job:
 
 ### Git: Système de Contrôle de Version
 
-Suivre les changements et collaborer sur le développement de code.
+<!-- quick: git status -sb -->
 
-```bash
-# Cloner le dépôt
-git clone https://github.com/user/repo.git
-# Vérifier le statut
-git status
-# Ajouter les changements
-git add .
-# Commiter les changements
-git commit -m "Add feature"
-# Pousser vers le distant
-git push origin main
-# Tirer les derniers changements
-git pull origin main
-```
+| Commande | Action |
+| --- | --- |
+| `git clone https://github.com/user/repo.git` | Cloner le dépôt |
+| `git status` | Vérifier le statut |
+| `git add .` | Ajouter les changements |
+| `git commit -m "Add feature"` | Commiter les changements |
+| `git push origin main` | Pousser vers le distant |
+| `git pull origin main` | Tirer les derniers changements |
 
-<BaseQuiz id="devops-git-1" correct="D">
-  <template #question>
-    Quelle est la différence entre <code>git pull</code> et <code>git fetch</code> ?
-  </template>
-  
-  <BaseQuizOption value="A">Il n'y a pas de différence</BaseQuizOption>
-  <BaseQuizOption value="B">git pull pousse les changements, git fetch tire les changements</BaseQuizOption>
-  <BaseQuizOption value="C">git pull fonctionne localement, git fetch fonctionne à distance</BaseQuizOption>
-  <BaseQuizOption value="D" correct>git fetch télécharge les changements sans fusionner, git pull télécharge et fusionne les changements</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>git fetch</code> télécharge les changements depuis le dépôt distant mais ne les fusionne pas dans votre branche actuelle. <code>git pull</code> effectue les deux opérations : il récupère puis fusionne les changements.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz devops-git-1
+Quelle est la différence entre `git pull` et `git fetch` ?
+
+- [ ] Il n'y a pas de différence
+- [ ] git pull pousse les changements, git fetch tire les changements
+- [ ] git pull fonctionne localement, git fetch fonctionne à distance
+- [x] git fetch télécharge les changements sans fusionner, git pull télécharge et fusionne les changements
+
+`git fetch` télécharge les changements depuis le dépôt distant mais ne les fusionne pas dans votre branche actuelle. `git pull` effectue les deux opérations : il récupère puis fusionne les changements.
+:::
 
 ### Gestion des Branches
 
-Gérer différents flux de développement et de publication.
-
-```bash
-# Créer une branche
-git checkout -b feature-branch
-# Fusionner une branche
-git merge feature-branch
-# Lister les branches
-git branch -a
-# Changer de branche
-git checkout main
-# Supprimer une branche
-git branch -d feature-branch
-# Revenir à un commit précédent
-git reset --hard HEAD~1
-# Voir l'historique des commits
-git log --oneline
-```
+| Commande | Action |
+| --- | --- |
+| `git checkout -b feature-branch` | Créer une branche |
+| `git merge feature-branch` | Fusionner une branche |
+| `git branch -a` | Lister les branches |
+| `git checkout main` | Changer de branche |
+| `git branch -d feature-branch` | Supprimer une branche |
+| `git reset --hard HEAD~1` | Revenir à un commit précédent |
+| `git log --oneline` | Voir l'historique des commits |
 
 ### GitHub: Hébergement de Code et Collaboration
 
-Héberger des dépôts et gérer le développement collaboratif.
+| Commande | Action |
+| --- | --- |
+| `gh pr list` | Héberger des dépôts et gérer le développement collaboratif. |
 
 ```bash
 # Commandes GitHub CLI
@@ -297,7 +241,9 @@ git push -u origin feature-branch
 
 ### Revue de Code et Qualité
 
-Assurer la qualité du code par la revue par les pairs et les vérifications automatisées.
+| Commande | Action |
+| --- | --- |
+| `gh pr diff` | Assurer la qualité du code par la revue par les pairs et les vérifications automatisées. |
 
 ```bash
 # Exemple de hooks pre-commit
@@ -314,7 +260,9 @@ fi
 
 ### Prometheus: Collecte de Métriques
 
-Surveiller les métriques système et applicatives avec des données de séries temporelles.
+| Commande | Action |
+| --- | --- |
+| `rate(http_requests_total[5m])` | Surveiller les métriques système et applicatives avec des données de séries temporelles. |
 
 ```promql
 # Utilisation du CPU
@@ -331,7 +279,9 @@ ALERT HighCPUUsage
 
 ### Grafana: Tableau de Bord de Visualisation
 
-Créer des tableaux de bord et des visualisations pour les données de surveillance.
+| Commande | Action |
+| --- | --- |
+| `grafana-server -v` | Créer des tableaux de bord et des visualisations pour les données de surveillance. |
 
 ```bash
 # Créer un tableau de bord
@@ -344,7 +294,9 @@ curl http://admin:admin@localhost:3000/api/dashboards/uid/dashboard-uid
 
 ### Pile ELK: Gestion des Logs
 
-Collecter, rechercher et analyser les données de logs à travers l'infrastructure.
+| Commande | Action |
+| --- | --- |
+| `GET /_cluster/health` | Collecter, rechercher et analyser les données de logs à travers l'infrastructure. |
 
 ```json
 # Requêtes Elasticsearch
@@ -400,7 +352,12 @@ statsd.histogram('web.response_time', 0.75)
 
 ### AWS CLI: Amazon Web Services
 
-Interagir avec les services AWS depuis la ligne de commande.
+| Commande | Action |
+| --- | --- |
+| `aws configure` | Configurer AWS CLI |
+| `aws ec2 describe-instances` | Lister les instances EC2 |
+| `aws s3 mb s3://my-bucket-name` | Créer un bucket S3 |
+| `aws ecs list-services --cluster my-cluster` | Lister les services en cours d'exécution |
 
 ```bash
 # Configurer AWS CLI
@@ -417,7 +374,11 @@ aws ecs list-services --cluster my-cluster
 
 ### Azure CLI: Microsoft Azure
 
-Gérer les ressources et services Azure.
+| Commande | Action |
+| --- | --- |
+| `az login` | Se connecter à Azure |
+| `az group create --name myResourceGroup --location eastus` | Créer un groupe de ressources |
+| `az webapp list` | Lister les applications web |
 
 ```bash
 # Se connecter à Azure
@@ -432,24 +393,20 @@ az webapp list
 
 ### Google Cloud: GCP
 
-Déployer et gérer des applications sur Google Cloud Platform.
-
-```bash
-# S'authentifier auprès de GCP
-gcloud auth login
-# Définir le projet
-gcloud config set project my-project-id
-# Déployer l'application App Engine
-gcloud app deploy
-# Créer une instance Compute Engine
-gcloud compute instances create my-instance --zone=us-central1-a
-# Gérer le cluster Kubernetes
-gcloud container clusters create my-cluster --num-nodes=3
-```
+| Commande | Action |
+| --- | --- |
+| `gcloud auth login` | S'authentifier auprès de GCP |
+| `gcloud config set project my-project-id` | Définir le projet |
+| `gcloud app deploy` | Déployer l'application App Engine |
+| `gcloud compute instances create my-instance --zone=us-central1-a` | Créer une instance Compute Engine |
+| `gcloud container clusters create my-cluster --num-nodes=3` | Gérer le cluster Kubernetes |
 
 ### Gestion Multi-Cloud
 
-Outils pour gérer les ressources sur plusieurs fournisseurs de cloud.
+| Commande | Action |
+| --- | --- |
+| `bucket = aws.s3.Bucket("my-bucket")` | Créer un bucket S3 AWS |
+| `gcp_bucket = gcp.storage.Bucket("my-gcp-bucket")` | Créer un bucket de stockage GCP |
 
 ```python
 # Pulumi (IaC multi-cloud)
@@ -465,52 +422,37 @@ gcp_bucket = gcp.storage.Bucket("my-gcp-bucket")
 
 ### HashiCorp Vault: Gestion des Secrets
 
-HashiCorp Vault est un outil pour accéder aux secrets en toute sécurité. Un secret est tout ce que vous souhaitez contrôler strictement l'accès, comme les clés API, les mots de passe ou les certificats.
-
-```bash
-# Écrire un secret
-vault kv put secret/myapp/config username=myuser password=mypassword
-# Lire un secret
-vault kv get secret/myapp/config
-# Supprimer un secret
-vault kv delete secret/myapp/config
-# Activer la méthode d'authentification
-vault auth enable kubernetes
-# Créer une politique
-vault policy write myapp-policy myapp-policy.hcl
-```
+| Commande | Action |
+| --- | --- |
+| `vault kv put secret/myapp/config username=myuser password=mypassword` | Écrire un secret |
+| `vault kv get secret/myapp/config` | Lire un secret |
+| `vault kv delete secret/myapp/config` | Supprimer un secret |
+| `vault auth enable kubernetes` | Activer la méthode d'authentification |
+| `vault policy write myapp-policy myapp-policy.hcl` | Créer une politique |
 
 ### Analyse de Sécurité: Trivy & SonarQube
 
-Analyser les conteneurs et le code pour les vulnérabilités de sécurité.
-
-```bash
-# Analyse de conteneur Trivy
-trivy image nginx:latest
-# Analyser le système de fichiers
-trivy fs /path/to/project
-# Analyse SonarQube
-sonar-scanner -Dsonar.projectKey=myproject -Dsonar.sources=. -Dsonar.host.url=http://localhost:9000
-```
+| Commande | Action |
+| --- | --- |
+| `trivy image nginx:latest` | Analyse de conteneur Trivy |
+| `trivy fs /path/to/project` | Analyser le système de fichiers |
+| `sonar-scanner -Dsonar.projectKey=myproject -Dsonar.sources=. -Dsonar.host.url=http://localhost:9000` | Analyse SonarQube |
 
 ### Gestion des Certificats SSL/TLS
 
-Gérer les certificats SSL pour des communications sécurisées.
-
-```bash
-# Let's Encrypt avec Certbot
-certbot --nginx -d example.com
-# Renouveler les certificats
-certbot renew
-# Vérifier l'expiration du certificat
-openssl x509 -in cert.pem -text -noout | grep "Not After"
-# Générer un certificat auto-signé
-openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365
-```
+| Commande | Action |
+| --- | --- |
+| `certbot --nginx -d example.com` | Let's Encrypt avec Certbot |
+| `certbot renew` | Renouveler les certificats |
+| `openssl x509 -in cert.pem -text -noout \| grep "Not After"` | Vérifier l'expiration du certificat |
+| `openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365` | Générer un certificat auto-signé |
 
 ### Sécurité des Conteneurs
 
-Sécuriser les applications conteneurisées et les environnements d'exécution.
+| Commande | Action |
+| --- | --- |
+| `docker run --user 1000:1000 myapp` | Exécuter le conteneur en tant qu'utilisateur non-root |
+| `docker scan myapp:latest` | Analyser l'image pour les vulnérabilités |
 
 ```bash
 # Exécuter le conteneur en tant qu'utilisateur non-root
@@ -530,56 +472,38 @@ ENTRYPOINT ["java", "-jar", "/app.jar"]
 
 ### Surveillance des Performances Système
 
-Que vous gériez des serveurs, configuriez des déploiements ou répariez quelque chose qui vient de casser en production, ces commandes vous aident à travailler plus vite et plus intelligemment.
-
-```bash
-# Utilisation du CPU et de la mémoire
-htop
-# Utilisation du disque
-df -h
-# Connexions réseau
-netstat -tulpn
-# Surveillance des processus
-ps aux | grep process_name
-# Charge système
-uptime
-# Détails de la mémoire
-free -h
-```
+| Commande | Action |
+| --- | --- |
+| `htop` | Utilisation du CPU et de la mémoire |
+| `df -h` | Utilisation du disque |
+| `netstat -tulpn` | Connexions réseau |
+| `ps aux \| grep process_name` | Surveillance des processus |
+| `uptime` | Charge système |
+| `free -h` | Détails de la mémoire |
 
 ### Optimisation des Performances Applicatives
 
-Optimiser les performances des applications et l'utilisation des ressources.
-
-```bash
-# Surveillance des performances JVM
-jstat -gc -t PID 1s
-# Performance Node.js
-node --inspect app.js
-# Optimisation des requêtes de base de données
-EXPLAIN ANALYZE SELECT * FROM table WHERE condition;
-# Optimisation Nginx
-nginx -t && nginx -s reload
-```
+| Commande | Action |
+| --- | --- |
+| `jstat -gc -t PID 1s` | Surveillance des performances JVM |
+| `node --inspect app.js` | Performance Node.js |
+| `EXPLAIN ANALYZE SELECT * FROM table WHERE condition;` | Optimisation des requêtes de base de données |
+| `nginx -t && nginx -s reload` | Optimisation Nginx |
 
 ### Tests de Charge et Benchmarking
 
-Tester les performances de l'application sous diverses conditions de charge.
-
-```bash
-# Apache Bench
-ab -n 1000 -c 10 http://example.com/
-# wrk HTTP benchmarking
-wrk -t12 -c400 -d30s http://example.com/
-# Test de charge Artillery
-artillery run load-test.yml
-# Autoscaler horizontal de pods Kubernetes
-kubectl autoscale deployment myapp --cpu-percent=70 --min=1 --max=10
-```
+| Commande | Action |
+| --- | --- |
+| `ab -n 1000 -c 10 http://example.com/` | Apache Bench |
+| `wrk -t12 -c400 -d30s http://example.com/` | wrk HTTP benchmarking |
+| `artillery run load-test.yml` | Test de charge Artillery |
+| `kubectl autoscale deployment myapp --cpu-percent=70 --min=1 --max=10` | Autoscaler horizontal de pods Kubernetes |
 
 ### Performances des Bases de Données
 
-Surveiller et optimiser les performances et les requêtes des bases de données.
+| Commande | Action |
+| --- | --- |
+| `EXPLAIN SELECT * FROM users WHERE id = 1;` | Surveiller et optimiser les performances et les requêtes des bases de données. |
 
 ```sql
 # Performances MySQL
@@ -602,20 +526,17 @@ redis-cli info memory
 
 ### Gestionnaires de Paquets
 
-Installer des outils à l'aide des gestionnaires de paquets système.
-
-```bash
-# Ubuntu/Debian
-apt update && apt install -y docker.io kubectl terraform
-# CentOS/RHEL
-yum install -y docker kubernetes-client terraform
-# macOS Homebrew
-brew install docker kubectl terraform ansible
-```
+| Commande | Action |
+| --- | --- |
+| `apt update && apt install -y docker.io kubectl terraform` | Ubuntu/Debian |
+| `yum install -y docker kubernetes-client terraform` | CentOS/RHEL |
+| `brew install docker kubectl terraform ansible` | macOS Homebrew |
 
 ### Installation du Runtime de Conteneurs
 
-Configurer Docker et les outils d'orchestration de conteneurs.
+| Commande | Action |
+| --- | --- |
+| `docker info` | Configurer Docker et les outils d'orchestration de conteneurs. |
 
 ```bash
 # Installer Docker
@@ -629,7 +550,10 @@ chmod +x /usr/local/bin/docker-compose
 
 ### Outils CLI Cloud
 
-Installer les interfaces de ligne de commande pour les principaux fournisseurs de cloud.
+| Commande | Action |
+| --- | --- |
+| `curl -sL https://aka.ms/InstallAzureCLIDeb \| bash` | Azure CLI |
+| `curl https://sdk.cloud.google.com \| bash` | SDK Google Cloud |
 
 ```bash
 # AWS CLI
@@ -645,7 +569,11 @@ curl https://sdk.cloud.google.com | bash
 
 ### Gestion des Variables d'Environnement
 
-Gérer la configuration entre différents environnements de manière sécurisée.
+| Commande | Action |
+| --- | --- |
+| `export $(cat .env \| xargs)` | Charger les variables d'environnement |
+| `docker run -e NODE_ENV=production -e API_KEY=secret myapp` | Variables d'environnement Docker |
+| `kubectl create configmap app-config --from-env-file=.env` | ConfigMap Kubernetes |
 
 ```bash
 # Exemple de fichier .env
@@ -662,7 +590,10 @@ kubectl create configmap app-config --from-env-file=.env
 
 ### Découverte de Services et Configuration
 
-Gérer la découverte de services et la configuration dynamique.
+| Commande | Action |
+| --- | --- |
+| `consul services register myservice.json` | Enregistrement de service Consul |
+| `consul health service web` | Obtenir l'état de santé du service |
 
 ```bash
 # Enregistrement de service Consul
@@ -676,7 +607,9 @@ etcdctl get /config/database/host
 
 ### Configuration de l'Environnement de Développement
 
-Configurer des environnements de développement cohérents à l'aide de conteneurs.
+| Commande | Action |
+| --- | --- |
+| `docker compose up -d` | Configurer des environnements de développement cohérents à l'aide de conteneurs. |
 
 ```dockerfile
 # Dockerfile de Développement
@@ -708,7 +641,9 @@ services:
 
 ### Durcissement de l'Environnement de Production
 
-Sécuriser et optimiser les environnements de production.
+| Commande | Action |
+| --- | --- |
+| `After=network.target` | Sécuriser et optimiser les environnements de production. |
 
 ```ini
 # Configuration de service Systemd
@@ -730,7 +665,9 @@ WantedBy=multi-user.target
 
 ### Automatisation d'Infrastructure avec Ansible
 
-Automatiser le provisionnement d'infrastructure et la gestion de configuration.
+| Commande | Action |
+| --- | --- |
+| `terraform plan` | Automatiser le provisionnement d'infrastructure et la gestion de configuration. |
 
 ```yaml
 # Exemple de playbook Ansible
@@ -755,7 +692,9 @@ Automatiser le provisionnement d'infrastructure et la gestion de configuration.
 
 ### Orchestration de Flux de Travail
 
-Orchestrer des flux de travail complexes et des pipelines de données.
+| Commande | Action |
+| --- | --- |
+| `airflow dags list` | Orchestrer des flux de travail complexes et des pipelines de données. |
 
 ```python
 # Exemple DAG Apache Airflow
@@ -778,7 +717,9 @@ extract >> transform
 
 ### Automatisation Pilotée par les Événements
 
-Déclencher l'automatisation en fonction des événements système et des webhooks.
+| Commande | Action |
+| --- | --- |
+| `if [ "$1" = "push" ]; then echo "Push received"; fi` | Déclencher l'automatisation en fonction des événements système et des webhooks. |
 
 ```bash
 # Gestionnaire de webhook GitHub
@@ -796,7 +737,9 @@ curl -X POST http://webhook-handler/deploy \
 
 ### Intégration ChatOps
 
-Intégrer les opérations DevOps avec des plateformes de chat pour une automatisation collaborative.
+| Commande | Action |
+| --- | --- |
+| `/status` | Intégrer les opérations DevOps avec des plateformes de chat pour une automatisation collaborative. |
 
 ```bash
 # Exemple de commande de bot Slack
@@ -812,11 +755,11 @@ curl -H "Content-Type: application/json" \
 
 ## Liens Pertinents
 
-- <router-link to="/linux">Feuille de triche Linux</router-link>
-- <router-link to="/shell">Feuille de triche Shell</router-link>
-- <router-link to="/git">Feuille de triche Git</router-link>
-- <router-link to="/docker">Feuille de triche Docker</router-link>
-- <router-link to="/kubernetes">Feuille de triche Kubernetes</router-link>
-- <router-link to="/ansible">Feuille de triche Ansible</router-link>
-- <router-link to="/jenkins">Feuille de triche Jenkins</router-link>
-- <router-link to="/python">Feuille de triche Python</router-link>
+- [Feuille de triche Linux](./linux.md)
+- [Feuille de triche Shell](./shell.md)
+- [Feuille de triche Git](./git.md)
+- [Feuille de triche Docker](./docker.md)
+- [Feuille de triche Kubernetes](./kubernetes.md)
+- [Feuille de triche Ansible](./ansible.md)
+- [Feuille de triche Jenkins](./jenkins.md)
+- [Feuille de triche Python](./python.md)

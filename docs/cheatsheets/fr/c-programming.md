@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'Fiche de Référence C | LabEx'
 description: 'Apprenez la programmation C avec cette fiche de référence complète. Référence rapide pour la syntaxe C, les pointeurs, la gestion mémoire, les structures de données et les bases de la programmation système pour développeurs.'
 pdfUrl: '/cheatsheets/pdf/c-programming-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Feuille de triche C
-</base-title>
+# Feuille de triche C
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/fr/learn/c">Apprenez la programmation C avec des laboratoires pratiques</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Apprenez la programmation C grâce à des laboratoires pratiques et des scénarios réels. LabEx propose des cours C complets couvrant la syntaxe essentielle, la gestion de la mémoire, les pointeurs, les structures de données et les techniques avancées. Maîtrisez les puissantes fonctionnalités de C pour créer des applications système efficaces et comprendre les concepts de programmation de bas niveau.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Apprenez la programmation C avec des laboratoires pratiques](https://labex.io/fr/learn/c)
+>
+> Apprenez la programmation C grâce à des laboratoires pratiques et des scénarios réels. LabEx propose des cours C complets couvrant la syntaxe essentielle, la gestion de la mémoire, les pointeurs, les structures de données et les techniques avancées. Maîtrisez les puissantes fonctionnalités de C pour créer des applications système efficaces et comprendre les concepts de programmation de bas niveau.
 
 ## Syntaxe et Structure de Base
 
 ### Programme Hello World
 
-Structure de base d'un programme C.
+| Action | Syntaxe |
+| --- | --- |
+| Structure de base d'un programme C. | `printf("Hello, World!\n");` |
 
 ```c
 #include <stdio.h>
@@ -35,7 +29,9 @@ int main() {
 
 ### En-têtes et Préprocesseur
 
-Inclure des bibliothèques et utiliser des directives de préprocesseur.
+| Action | Syntaxe |
+| --- | --- |
+| Inclure des bibliothèques et utiliser des directives de préprocesseur. | `#include <stdio.h>` |
 
 ```c
 #include <stdio.h>    // Entrée/sortie standard
@@ -48,7 +44,9 @@ Inclure des bibliothèques et utiliser des directives de préprocesseur.
 
 ### Commentaires
 
-Commentaires sur une seule ligne et sur plusieurs lignes.
+| Action | Syntaxe |
+| --- | --- |
+| Commentaires sur une seule ligne et sur plusieurs lignes. | `/* Comment */` |
 
 ```c
 // Commentaire sur une seule ligne
@@ -63,7 +61,9 @@ lignes
 
 ### Fonction Main
 
-Point d'entrée du programme avec valeurs de retour.
+| Action | Syntaxe |
+| --- | --- |
+| Point d'entrée du programme avec valeurs de retour. | `int main(void) { return 0; }` |
 
 ```c
 int main() {
@@ -77,24 +77,24 @@ int main(int argc, char *argv[]) {
 }
 ```
 
-<BaseQuiz id="c-main-1" correct="C">
-  <template #question>
-    Que signifie <code>return 0</code> dans la fonction main ?
-  </template>
-  
-  <BaseQuizOption value="A">Le programme a échoué</BaseQuizOption>
-  <BaseQuizOption value="B">Le programme est toujours en cours d'exécution</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Le programme s'est exécuté avec succès</BaseQuizOption>
-  <BaseQuizOption value="D">Le programme n'a retourné aucune valeur</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    En C, <code>return 0</code> depuis la fonction main indique une exécution réussie du programme. Les valeurs de retour non nulles indiquent généralement des erreurs ou une terminaison anormale.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz c-main-1
+Que signifie `return 0` dans la fonction main ?
+
+- [ ] Le programme a échoué
+- [ ] Le programme est toujours en cours d'exécution
+- [x] Le programme s'est exécuté avec succès
+- [ ] Le programme n'a retourné aucune valeur
+
+En C, `return 0` depuis la fonction main indique une exécution réussie du programme. Les valeurs de retour non nulles indiquent généralement des erreurs ou une terminaison anormale.
+:::
 
 ### Sortie de Base
 
-Afficher du texte et des variables sur la console.
+<!-- quick: printf("%d\n", count); -->
+
+| Action | Syntaxe |
+| --- | --- |
+| Afficher du texte et des variables sur la console. | `printf("%d\n", n);` |
 
 ```c
 printf("Hello\n");
@@ -105,7 +105,9 @@ printf("Nom: %s, Âge: %d\n", name, age);
 
 ### Entrée de Base
 
-Lire l'entrée utilisateur depuis la console.
+| Action | Syntaxe |
+| --- | --- |
+| Lire l'entrée utilisateur depuis la console. | `if (scanf("%d", &n) == 1) { printf("%d\n", n); }` |
 
 ```c
 int age;
@@ -120,7 +122,9 @@ fgets(name, sizeof(name), stdin);
 
 ### Types Primitifs
 
-Types de données de base pour stocker différents types de valeurs.
+| Action | Syntaxe |
+| --- | --- |
+| Types de données de base pour stocker différents types de valeurs. | `double price = 9.5;` |
 
 ```c
 // Types entiers
@@ -138,7 +142,11 @@ int is_valid = 1;  // 1 pour vrai, 0 pour faux
 
 ### Tableaux et Chaînes
 
-Tableaux et gestion des chaînes en C.
+<!-- quick: int ids[] = {1, 2, 3}; -->
+
+| Action | Syntaxe |
+| --- | --- |
+| Tableaux et gestion des chaînes en C. | `char name[] = "Alice";` |
 
 ```c
 // Tableaux
@@ -153,24 +161,22 @@ int len = strlen(name);
 int size = sizeof(buffer);
 ```
 
-<BaseQuiz id="c-arrays-1" correct="C">
-  <template #question>
-    Comment les chaînes sont-elles représentées en C ?
-  </template>
-  
-  <BaseQuizOption value="A">Comme un type chaîne spécial</BaseQuizOption>
-  <BaseQuizOption value="B">Comme des entiers</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Comme des tableaux de caractères</BaseQuizOption>
-  <BaseQuizOption value="D">Uniquement comme des pointeurs</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    En C, les chaînes sont représentées comme des tableaux de caractères (<code>char</code>). La chaîne est terminée par un caractère nul (<code>\0</code>), qui marque la fin de la chaîne.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz c-arrays-1
+Comment les chaînes sont-elles représentées en C ?
+
+- [ ] Comme un type chaîne spécial
+- [ ] Comme des entiers
+- [x] Comme des tableaux de caractères
+- [ ] Uniquement comme des pointeurs
+
+En C, les chaînes sont représentées comme des tableaux de caractères (`char`). La chaîne est terminée par un caractère nul (`\0`), qui marque la fin de la chaîne.
+:::
 
 ### Constantes et Modificateurs
 
-Valeurs immuables et modificateurs de stockage.
+| Action | Syntaxe |
+| --- | --- |
+| Valeurs immuables et modificateurs de stockage. | `const int limit = 10;` |
 
 ```c
 // Constantes
@@ -190,7 +196,9 @@ register int fast_var;    // Indice de registre
 
 ### Instructions Conditionnelles
 
-Prendre des décisions basées sur des conditions.
+| Action | Syntaxe |
+| --- | --- |
+| Prendre des décisions basées sur des conditions. | `if (n > 0) { puts("positive"); }` |
 
 ```c
 // Instruction If-else
@@ -218,7 +226,11 @@ switch (grade) {
 
 ### Boucles For
 
-Itérer avec des boucles basées sur un compteur.
+<!-- quick: for (int i = 0; i < 5; ++i) {} -->
+
+| Action | Syntaxe |
+| --- | --- |
+| Itérer avec des boucles basées sur un compteur. | `for (int i = 0; i < 5; ++i) { printf("%d\n", i); }` |
 
 ```c
 // Boucle for traditionnelle
@@ -239,24 +251,22 @@ for (int i = 0; i < 3; i++) {
 }
 ```
 
-<BaseQuiz id="c-for-loop-1" correct="A">
-  <template #question>
-    Que calcule <code>sizeof(numbers) / sizeof(numbers[0])</code> ?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Le nombre d'éléments dans le tableau</BaseQuizOption>
-  <BaseQuizOption value="B">La taille mémoire totale du tableau</BaseQuizOption>
-  <BaseQuizOption value="C">L'indice du dernier élément</BaseQuizOption>
-  <BaseQuizOption value="D">La taille d'un élément</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Cette expression calcule la longueur du tableau en divisant la taille totale du tableau par la taille d'un élément. C'est une idiome C courante car les tableaux ne stockent pas leur longueur.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz c-for-loop-1
+Que calcule `sizeof(numbers) / sizeof(numbers[0])` ?
+
+- [x] Le nombre d'éléments dans le tableau
+- [ ] La taille mémoire totale du tableau
+- [ ] L'indice du dernier élément
+- [ ] La taille d'un élément
+
+Cette expression calcule la longueur du tableau en divisant la taille totale du tableau par la taille d'un élément. C'est une idiome C courante car les tableaux ne stockent pas leur longueur.
+:::
 
 ### Boucles While
 
-Itération basée sur une condition.
+| Action | Syntaxe |
+| --- | --- |
+| Itération basée sur une condition. | `while (n > 0) { --n; }` |
 
 ```c
 // Boucle While
@@ -275,7 +285,9 @@ do {
 
 ### Contrôle de Boucle
 
-Instructions `break` et `continue`.
+| Action | Syntaxe |
+| --- | --- |
+| Instructions break et continue. | `if (done) break;` |
 
 ```c
 for (int i = 0; i < 10; i++) {
@@ -300,7 +312,9 @@ for (int i = 0; i < 3; i++) {
 
 ### Déclaration et Définition de Fonction
 
-Créer des blocs de code réutilisables.
+| Action | Syntaxe |
+| --- | --- |
+| Créer des blocs de code réutilisables. | `int add(int a, int b) { return a + b; }` |
 
 ```c
 // Déclaration de fonction (prototype)
@@ -320,7 +334,9 @@ printMessage("Hello, functions!");
 
 ### Passage de Tableaux aux Fonctions
 
-Fonctions qui travaillent avec des tableaux.
+| Action | Syntaxe |
+| --- | --- |
+| Fonctions qui travaillent avec des tableaux. | `void print_array(const int a[], size_t n);` |
 
 ```c
 // Tableau comme paramètre (pointeur)
@@ -340,7 +356,9 @@ void doubleValues(int arr[], int size) {
 
 ### Fonctions Récursives
 
-Fonctions qui s'appellent elles-mêmes.
+| Action | Syntaxe |
+| --- | --- |
+| Fonctions qui s'appellent elles-mêmes. | `int fact(int n) { return n < 2 ? 1 : n * fact(n - 1); }` |
 
 ```c
 // Calcul de factorielle
@@ -361,7 +379,9 @@ int fibonacci(int n) {
 
 ### Pointeurs de Fonction
 
-Pointeurs vers des fonctions pour un comportement dynamique.
+| Action | Syntaxe |
+| --- | --- |
+| Pointeurs vers des fonctions pour un comportement dynamique. | `int (*op)(int, int) = add;` |
 
 ```c
 // Déclaration de pointeur de fonction
@@ -378,7 +398,11 @@ result = operations[0](10, 5);
 
 ### Bases des Pointeurs
 
-Déclarer et utiliser des pointeurs pour accéder aux adresses mémoire.
+<!-- quick: int *ptr = &count; -->
+
+| Action | Syntaxe |
+| --- | --- |
+| Déclarer et utiliser des pointeurs pour accéder aux adresses mémoire. | `int *p = &n;` |
 
 ```c
 int x = 10;
@@ -396,7 +420,9 @@ int *null_ptr = NULL;
 
 ### Tableaux et Pointeurs
 
-Relation entre les tableaux et les pointeurs.
+| Action | Syntaxe |
+| --- | --- |
+| Relation entre les tableaux et les pointeurs. | `int *first = &values[0];` |
 
 ```c
 int arr[5] = {1, 2, 3, 4, 5};
@@ -413,7 +439,9 @@ for (int i = 0; i < 5; i++) {
 
 ### Allocation Dynamique de Mémoire
 
-Allouer et libérer de la mémoire à l'exécution.
+| Action | Syntaxe |
+| --- | --- |
+| Allouer et libérer de la mémoire à l'exécution. | `int *p = malloc(n * sizeof *p);` |
 
 ```c
 #include <stdlib.h>
@@ -436,7 +464,9 @@ if (arr != NULL) {
 
 ### Pointeurs de Chaînes
 
-Travailler avec des chaînes et des pointeurs de caractères.
+| Action | Syntaxe |
+| --- | --- |
+| Travailler avec des chaînes et des pointeurs de caractères. | `const char *s = "Hello";` |
 
 ```c
 // Littéraux de chaîne et pointeurs
@@ -456,7 +486,9 @@ free(str3);
 
 ### Définition de Structure
 
-Définir des types de données personnalisés avec plusieurs champs.
+| Action | Syntaxe |
+| --- | --- |
+| Définir des types de données personnalisés avec plusieurs champs. | `struct Point { int x, y; };` |
 
 ```c
 // Définition de structure
@@ -480,7 +512,9 @@ printf("Étudiant: %s, Âge: %d\n", student1.name, student1.age);
 
 ### Structures Imbriquées
 
-Structures contenant d'autres structures.
+| Action | Syntaxe |
+| --- | --- |
+| Structures contenant d'autres structures. | `struct Line { struct Point start, end; };` |
 
 ```c
 typedef struct {
@@ -504,7 +538,9 @@ printf("Né le : %d/%d/%d\n",
 
 ### Pointeurs vers des Structures
 
-Utiliser des pointeurs pour accéder et modifier des structures.
+| Action | Syntaxe |
+| --- | --- |
+| Utiliser des pointeurs pour accéder et modifier des structures. | `point->x = 10;` |
 
 ```c
 Student *student_ptr = &student1;
@@ -526,7 +562,9 @@ if (new_student != NULL) {
 
 ### Unions et Enums
 
-Méthodes alternatives d'organisation des données.
+| Action | Syntaxe |
+| --- | --- |
+| Méthodes alternatives d'organisation des données. | `enum Color { RED, GREEN, BLUE };` |
 
 ```c
 // Union - espace mémoire partagé
@@ -551,7 +589,9 @@ printf("Aujourd'hui est le jour %d\n", today);
 
 ### Lecture de Fichiers
 
-Lire des données à partir de fichiers texte.
+| Action | Syntaxe |
+| --- | --- |
+| Lire des données à partir de fichiers texte. | `FILE *file = fopen("data.txt", "r");` |
 
 ```c
 #include <stdio.h>
@@ -582,7 +622,9 @@ fclose(numbers);
 
 ### Vérification des Erreurs
 
-Gérer les opérations de fichiers en toute sécurité.
+| Action | Syntaxe |
+| --- | --- |
+| Gérer les opérations de fichiers en toute sécurité. | `if (!file) { perror("fopen"); return 1; }` |
 
 ```c
 FILE *file = fopen("data.txt", "r");
@@ -604,7 +646,9 @@ fclose(file);
 
 ### Écriture de Fichiers
 
-Écrire des données dans des fichiers texte.
+| Action | Syntaxe |
+| --- | --- |
+| Écrire des données dans des fichiers texte. | `fprintf(file, "%s\n", text);` |
 
 ```c
 // Écrire dans un fichier
@@ -631,7 +675,9 @@ fclose(numfile);
 
 ### Opérations sur Fichiers Binaires
 
-Lire et écrire des données binaires efficacement.
+| Action | Syntaxe |
+| --- | --- |
+| Lire et écrire des données binaires efficacement. | `fread(buffer, 1, sizeof buffer, file);` |
 
 ```c
 // Écrire des données binaires
@@ -654,7 +700,11 @@ fclose(readbin);
 
 ### Fonctions de Chaîne
 
-Opérations courantes de chaîne issues de la bibliothèque string.h.
+<!-- quick: size_t n = strlen(text); -->
+
+| Action | Syntaxe |
+| --- | --- |
+| Opérations courantes de chaîne issues de la bibliothèque string.h. | `size_t len = strlen(text);` |
 
 ```c
 #include <string.h>
@@ -680,7 +730,9 @@ if (result == 0) {
 
 ### Recherche de Chaînes
 
-Trouver des sous-chaînes et des caractères dans des chaînes.
+| Action | Syntaxe |
+| --- | --- |
+| Trouver des sous-chaînes et des caractères dans des chaînes. | `const char *hit = strstr(text, "abc");` |
 
 ```c
 char text[] = "The quick brown fox";
@@ -702,7 +754,9 @@ if (ptr != NULL) {
 
 ### Conversion de Chaînes
 
-Convertir des chaînes en nombres et vice versa.
+| Action | Syntaxe |
+| --- | --- |
+| Convertir des chaînes en nombres et vice versa. | `long value = strtol(text, &end, 10);` |
 
 ```c
 #include <stdlib.h>
@@ -724,7 +778,9 @@ printf("Chaîne: %s\n", buffer);
 
 ### Traitement Personnalisé de Chaînes
 
-Techniques manuelles de manipulation de chaînes.
+| Action | Syntaxe |
+| --- | --- |
+| Techniques manuelles de manipulation de chaînes. | `for (char *p = text; *p; ++p) { putchar(*p); }` |
 
 ```c
 // Compter les caractères dans une chaîne
@@ -751,43 +807,32 @@ void reverseString(char *str) {
 
 ### Compilation GCC
 
-GNU Compiler Collection pour C.
+<!-- quick: gcc -Wall -Wextra main.c -o app -->
 
-```bash
-# Compilation de base
-gcc -o program main.c
-# Avec informations de débogage
-gcc -g -o program main.c
-# Niveaux d'optimisation
-gcc -O2 -o program main.c
-# Fichiers source multiples
-gcc -o program main.c utils.c math.c
-# Inclure des répertoires supplémentaires
-gcc -I/usr/local/include -o program main.c
-# Lier des bibliothèques
-gcc -o program main.c -lm -lpthread
-```
+| Action | Syntaxe |
+| --- | --- |
+| Compilation de base | `gcc -o program main.c` |
+| Avec informations de débogage | `gcc -g -o program main.c` |
+| Niveaux d'optimisation | `gcc -O2 -o program main.c` |
+| Fichiers source multiples | `gcc -o program main.c utils.c math.c` |
+| Inclure des répertoires supplémentaires | `gcc -I/usr/local/include -o program main.c` |
+| Lier des bibliothèques | `gcc -o program main.c -lm -lpthread` |
 
 ### Normes C
 
-Compiler avec des versions standard C spécifiques.
-
-```bash
-# Standard C90/C89 (ANSI C)
-gcc -std=c89 -o program main.c
-# Standard C99
-gcc -std=c99 -o program main.c
-# Standard C11 (recommandé)
-gcc -std=c11 -o program main.c
-# Standard C18 (le plus récent)
-gcc -std=c18 -o program main.c
-# Activer tous les avertissements
-gcc -Wall -Wextra -std=c11 -o program main.c
-```
+| Action | Syntaxe |
+| --- | --- |
+| Standard C90/C89 (ANSI C) | `gcc -std=c89 -o program main.c` |
+| Standard C99 | `gcc -std=c99 -o program main.c` |
+| Standard C11 (recommandé) | `gcc -std=c11 -o program main.c` |
+| Standard C18 (le plus récent) | `gcc -std=c18 -o program main.c` |
+| Activer tous les avertissements | `gcc -Wall -Wextra -std=c11 -o program main.c` |
 
 ### Bases de Makefile
 
-Automatiser la compilation avec l'utilitaire make.
+| Action | Syntaxe |
+| --- | --- |
+| Automatiser la compilation avec l'utilitaire make. | `make` |
 
 ```makefile
 # Makefile simple
@@ -806,7 +851,9 @@ rm -f $(TARGET)
 
 ### Conventions de Nommage
 
-Un nommage cohérent rend le code plus lisible.
+| Action | Syntaxe |
+| --- | --- |
+| Un nommage cohérent rend le code plus lisible. | `const int MAX_SIZE = 100;` |
 
 ```c
 // Variables et fonctions : snake_case
@@ -828,7 +875,9 @@ void process_data(int *input_array, int array_size);
 
 ### Sécurité de la Mémoire
 
-Prévenir les bugs courants liés à la mémoire.
+| Action | Syntaxe |
+| --- | --- |
+| Prévenir les bugs courants liés à la mémoire. | `free(p);` |
 
 ```c
 // Toujours initialiser les variables
@@ -852,7 +901,9 @@ for (int i = 0; i < array_size; i++) {
 
 ### Conseils de Performance
 
-Écrire du code C efficace.
+| Action | Syntaxe |
+| --- | --- |
+| Écrire du code C efficace. | `gcc -O2 main.c -o app` |
 
 ```c
 // Utiliser les types de données appropriés
@@ -873,7 +924,9 @@ int *dynamic_array = malloc(100 * sizeof(int));
 
 ### Organisation du Code
 
-Structurer le code pour la maintenabilité.
+| Action | Syntaxe |
+| --- | --- |
+| Structurer le code pour la maintenabilité. | `#include "utils.h"` |
 
 ```c
 // Fichier d'en-tête (utils.h)
@@ -897,11 +950,11 @@ double calculate_area(double radius) {
 
 ## Liens Pertinents
 
-- <router-link to="/cpp">Feuille de triche C++</router-link>
-- <router-link to="/java">Feuille de triche Java</router-link>
-- <router-link to="/python">Feuille de triche Python</router-link>
-- <router-link to="/javascript">Feuille de triche JavaScript</router-link>
-- <router-link to="/golang">Feuille de triche Golang</router-link>
-- <router-link to="/linux">Feuille de triche Linux</router-link>
-- <router-link to="/shell">Feuille de triche Shell</router-link>
-- <router-link to="/devops">Feuille de triche DevOps</router-link>
+- [Feuille de triche C++](./cpp.md)
+- [Feuille de triche Java](./java.md)
+- [Feuille de triche Python](./python.md)
+- [Feuille de triche JavaScript](./javascript.md)
+- [Feuille de triche Golang](./golang.md)
+- [Feuille de triche Linux](./linux.md)
+- [Feuille de triche Shell](./shell.md)
+- [Feuille de triche DevOps](./devops.md)

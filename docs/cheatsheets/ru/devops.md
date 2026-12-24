@@ -1,159 +1,116 @@
 ---
+reference: commands
 title: 'Шпаргалка по DevOps | LabEx'
 description: 'Изучите практики DevOps с помощью этой комплексной шпаргалки. Краткий справочник по CI/CD, автоматизации, инфраструктуре как коду, мониторингу, контейнеризации и современным рабочим процессам доставки ПО.'
 pdfUrl: '/cheatsheets/pdf/devops-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-DevOps Шпаргалка
-</base-title>
+# DevOps Шпаргалка
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ru/learn/devops">Изучите DevOps с практическими лабораториями</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Изучите практики DevOps с помощью практических лабораторий и сценариев реального мира. LabEx предлагает комплексные курсы по DevOps, охватывающие основные операции, управление инфраструктурой, конвейеры CI/CD, контейнеризацию, мониторинг и автоматизацию. Научитесь развертывать приложения, управлять инфраструктурой как кодом, автоматизировать рабочие процессы и внедрять современные практики DevOps для эффективной поставки программного обеспечения.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Изучите DevOps с практическими лабораториями](https://labex.io/ru/learn/devops)
+>
+> Изучите практики DevOps с помощью практических лабораторий и сценариев реального мира. LabEx предлагает комплексные курсы по DevOps, охватывающие основные операции, управление инфраструктурой, конвейеры CI/CD, контейнеризацию, мониторинг и автоматизацию. Научитесь развертывать приложения, управлять инфраструктурой как кодом, автоматизировать рабочие процессы и внедрять современные практики DevOps для эффективной поставки программного обеспечения.
 
 ## Infrastructure as Code (IaC)
 
 ### Terraform: Provisioning Инфраструктуры
 
-Определение и предоставление инфраструктуры с использованием декларативного языка конфигурации.
+<!-- quick: terraform validate -->
 
-```bash
-# Инициализация Terraform
-terraform init
-# Планирование изменений инфраструктуры
-terraform plan
-# Применение изменений инфраструктуры
-terraform apply
-# Уничтожение инфраструктуры
-terraform destroy
-# Форматирование файлов конфигурации
-terraform fmt
-# Проверка конфигурации
-terraform validate
-```
+| Команда | Действие |
+| --- | --- |
+| `terraform init` | Инициализация Terraform |
+| `terraform plan` | Планирование изменений инфраструктуры |
+| `terraform apply` | Применение изменений инфраструктуры |
+| `terraform destroy` | Уничтожение инфраструктуры |
+| `terraform fmt` | Форматирование файлов конфигурации |
+| `terraform validate` | Проверка конфигурации |
 
-<BaseQuiz id="devops-terraform-1" correct="B">
-  <template #question>
-    Что делает команда <code>terraform plan</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Немедленно применяет изменения инфраструктуры</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Показывает, какие изменения будут внесены, без их применения</BaseQuizOption>
-  <BaseQuizOption value="C">Уничтожает всю инфраструктуру</BaseQuizOption>
-  <BaseQuizOption value="D">Инициализирует Terraform</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>terraform plan</code> создает план выполнения, показывающий, что Terraform сделает при запуске <code>terraform apply</code>. Это пробный запуск, который помогает просмотреть изменения перед их применением.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz devops-terraform-1
+Что делает команда `terraform plan`?
+
+- [ ] Немедленно применяет изменения инфраструктуры
+- [x] Показывает, какие изменения будут внесены, без их применения
+- [ ] Уничтожает всю инфраструктуру
+- [ ] Инициализирует Terraform
+
+`terraform plan` создает план выполнения, показывающий, что Terraform сделает при запуске `terraform apply`. Это пробный запуск, который помогает просмотреть изменения перед их применением.
+:::
 
 ### Ansible: Управление Конфигурацией
 
-Автоматизация развертывания приложений и управления конфигурацией.
+<!-- quick: ansible --version -->
 
-```bash
-# Запуск плейбука
-ansible-playbook site.yml
-# Запуск плейбука на определенных хостах
-ansible-playbook -i inventory site.yml
-# Проверка синтаксиса
-ansible-playbook --syntax-check site.yml
-# Запуск с указанием пользователя
-ansible-playbook -u ubuntu site.yml
-```
+| Команда | Действие |
+| --- | --- |
+| `ansible-playbook site.yml` | Запуск плейбука |
+| `ansible-playbook -i inventory site.yml` | Запуск плейбука на определенных хостах |
+| `ansible-playbook --syntax-check site.yml` | Проверка синтаксиса |
+| `ansible-playbook -u ubuntu site.yml` | Запуск с указанием пользователя |
 
 ### CloudFormation: Собственный IaC для AWS
 
-Предоставление ресурсов AWS с использованием шаблонов JSON/YAML.
-
-```bash
-# Создание стека
-aws cloudformation create-stack --stack-name mystack --template-body file://template.yml
-# Обновление стека
-aws cloudformation update-stack --stack-name mystack --template-body file://template.yml
-# Удаление стека
-aws cloudformation delete-stack --stack-name mystack
-```
+| Команда | Действие |
+| --- | --- |
+| `aws cloudformation create-stack --stack-name mystack --template-body file://template.yml` | Создание стека |
+| `aws cloudformation update-stack --stack-name mystack --template-body file://template.yml` | Обновление стека |
+| `aws cloudformation delete-stack --stack-name mystack` | Удаление стека |
 
 ## Управление Контейнерами
 
 ### Docker: Контейнеризация
 
-Сборка, доставка и запуск приложений в контейнерах.
+<!-- quick: docker compose config --services -->
 
-```bash
-# Сборка образа
-docker build -t myapp:latest .
-# Запуск контейнера
-docker run -d -p 8080:80 myapp:latest
-# Список запущенных контейнеров
-docker ps
-# Остановка контейнера
-docker stop container_id
-# Удаление контейнера
-docker rm container_id
-```
+| Команда | Действие |
+| --- | --- |
+| `docker build -t myapp:latest .` | Сборка образа |
+| `docker run -d -p 8080:80 myapp:latest` | Запуск контейнера |
+| `docker ps` | Список запущенных контейнеров |
+| `docker stop container_id` | Остановка контейнера |
+| `docker rm container_id` | Удаление контейнера |
 
 ### Kubernetes: Оркестрация Контейнеров
 
-Развертывание и управление контейнеризированными приложениями в масштабе.
+<!-- quick: kubectl config get-contexts -->
 
-```bash
-# Применение конфигурации
-kubectl apply -f deployment.yml
-# Получение подов
-kubectl get pods
-# Масштабирование развертывания
-kubectl scale deployment myapp --replicas=5
-# Просмотр логов
-kubectl logs pod_name
-# Удаление ресурсов
-kubectl delete -f deployment.yml
-```
+| Команда | Действие |
+| --- | --- |
+| `kubectl apply -f deployment.yml` | Применение конфигурации |
+| `kubectl get pods` | Получение подов |
+| `kubectl scale deployment myapp --replicas=5` | Масштабирование развертывания |
+| `kubectl logs pod_name` | Просмотр логов |
+| `kubectl delete -f deployment.yml` | Удаление ресурсов |
 
-<BaseQuiz id="devops-k8s-1" correct="A">
-  <template #question>
-    Что делает команда <code>kubectl apply -f deployment.yml</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Создает или обновляет ресурсы, определенные в YAML-файле</BaseQuizOption>
-  <BaseQuizOption value="B">Удаляет все ресурсы в кластере</BaseQuizOption>
-  <BaseQuizOption value="C">Создает только новые ресурсы</BaseQuizOption>
-  <BaseQuizOption value="D">Показывает, что будет создано, без применения</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>kubectl apply</code> — это декларативная команда, которая создает ресурсы, если они не существуют, или обновляет их, если существуют. Она идемпотентна, то есть ее можно безопасно запускать несколько раз.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz devops-k8s-1
+Что делает команда `kubectl apply -f deployment.yml`?
+
+- [x] Создает или обновляет ресурсы, определенные в YAML-файле
+- [ ] Удаляет все ресурсы в кластере
+- [ ] Создает только новые ресурсы
+- [ ] Показывает, что будет создано, без применения
+
+`kubectl apply` — это декларативная команда, которая создает ресурсы, если они не существуют, или обновляет их, если существуют. Она идемпотентна, то есть ее можно безопасно запускать несколько раз.
+:::
 
 ### Helm: Менеджер Пакетов Kubernetes
 
-Управление приложениями Kubernetes с помощью чартов.
+<!-- quick: helm list -->
 
-```bash
-# Установка чарта
-helm install myrelease stable/nginx
-# Обновление релиза
-helm upgrade myrelease stable/nginx
-# Список релизов
-helm list
-# Удаление релиза
-helm uninstall myrelease
-```
+| Команда | Действие |
+| --- | --- |
+| `helm install myrelease stable/nginx` | Установка чарта |
+| `helm upgrade myrelease stable/nginx` | Обновление релиза |
+| `helm list` | Список релизов |
+| `helm uninstall myrelease` | Удаление релиза |
 
 ## Управление CI/CD Конвейерами
 
 ### Jenkins: Автоматизация Сборки
 
-Настройка и управление конвейерами непрерывной интеграции.
+| Команда | Действие |
+| --- | --- |
+| `pipeline { agent any; stages { stage("Build") { steps { echo "Build" } } } }` | Настройка и управление конвейерами непрерывной интеграции. |
 
 ```groovy
 // Пример Jenkinsfile
@@ -181,7 +138,9 @@ pipeline {
 
 ### GitHub Actions: Облачный CI/CD
 
-Автоматизация рабочих процессов непосредственно из репозиториев GitHub.
+| Команда | Действие |
+| --- | --- |
+| `runs-on: ubuntu-latest` | Автоматизация рабочих процессов непосредственно из репозиториев GitHub. |
 
 ```yaml
 # .github/workflows/ci.yml
@@ -202,7 +161,9 @@ jobs:
 
 ### GitLab CI: Интегрированный DevOps
 
-Использование встроенных возможностей CI/CD GitLab для полных рабочих процессов DevOps.
+| Команда | Действие |
+| --- | --- |
+| `stages: [build, test, deploy]` | Использование встроенных возможностей CI/CD GitLab для полных рабочих процессов DevOps. |
 
 ```yaml
 # .gitlab-ci.yml
@@ -224,62 +185,45 @@ test_job:
 
 ### Git: Система Контроля Версий
 
-Отслеживание изменений и совместная работа над разработкой кода.
+<!-- quick: git status -sb -->
 
-```bash
-# Клонирование репозитория
-git clone https://github.com/user/repo.git
-# Проверка статуса
-git status
-# Добавление изменений
-git add .
-# Фиксация изменений
-git commit -m "Add feature"
-# Отправка на удаленный репозиторий
-git push origin main
-# Получение последних изменений
-git pull origin main
-```
+| Команда | Действие |
+| --- | --- |
+| `git clone https://github.com/user/repo.git` | Клонирование репозитория |
+| `git status` | Проверка статуса |
+| `git add .` | Добавление изменений |
+| `git commit -m "Add feature"` | Фиксация изменений |
+| `git push origin main` | Отправка на удаленный репозиторий |
+| `git pull origin main` | Получение последних изменений |
 
-<BaseQuiz id="devops-git-1" correct="D">
-  <template #question>
-    В чем разница между <code>git pull</code> и <code>git fetch</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Разницы нет</BaseQuizOption>
-  <BaseQuizOption value="B">git pull отправляет изменения, git fetch получает изменения</BaseQuizOption>
-  <BaseQuizOption value="C">git pull работает локально, git fetch работает удаленно</BaseQuizOption>
-  <BaseQuizOption value="D" correct>git fetch загружает изменения без слияния, git pull загружает и сливает изменения</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>git fetch</code> загружает изменения из удаленного репозитория, но не сливает их в вашу текущую ветку. <code>git pull</code> выполняет обе операции: он получает, а затем сливает изменения.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz devops-git-1
+В чем разница между `git pull` и `git fetch`?
+
+- [ ] Разницы нет
+- [ ] git pull отправляет изменения, git fetch получает изменения
+- [ ] git pull работает локально, git fetch работает удаленно
+- [x] git fetch загружает изменения без слияния, git pull загружает и сливает изменения
+
+`git fetch` загружает изменения из удаленного репозитория, но не сливает их в вашу текущую ветку. `git pull` выполняет обе операции: он получает, а затем сливает изменения.
+:::
 
 ### Управление Ветками
 
-Управление различными потоками разработки и выпусками.
-
-```bash
-# Создание ветки
-git checkout -b feature-branch
-# Слияние ветки
-git merge feature-branch
-# Список веток
-git branch -a
-# Переключение ветки
-git checkout main
-# Удаление ветки
-git branch -d feature-branch
-# Сброс к предыдущему коммиту
-git reset --hard HEAD~1
-# Просмотр истории коммитов
-git log --oneline
-```
+| Команда | Действие |
+| --- | --- |
+| `git checkout -b feature-branch` | Создание ветки |
+| `git merge feature-branch` | Слияние ветки |
+| `git branch -a` | Список веток |
+| `git checkout main` | Переключение ветки |
+| `git branch -d feature-branch` | Удаление ветки |
+| `git reset --hard HEAD~1` | Сброс к предыдущему коммиту |
+| `git log --oneline` | Просмотр истории коммитов |
 
 ### GitHub: Хостинг Кода и Сотрудничество
 
-Размещение репозиториев и управление совместной разработкой.
+| Команда | Действие |
+| --- | --- |
+| `gh pr list` | Размещение репозиториев и управление совместной разработкой. |
 
 ```bash
 # Команды GitHub CLI
@@ -297,7 +241,9 @@ git push -u origin feature-branch
 
 ### Code Review и Качество Кода
 
-Обеспечение качества кода посредством взаимного обзора и автоматизированных проверок.
+| Команда | Действие |
+| --- | --- |
+| `gh pr diff` | Обеспечение качества кода посредством взаимного обзора и автоматизированных проверок. |
 
 ```bash
 # Пример pre-commit хуков
@@ -314,7 +260,9 @@ fi
 
 ### Prometheus: Сбор Метрик
 
-Мониторинг метрик системы и приложений с помощью данных временных рядов.
+| Команда | Действие |
+| --- | --- |
+| `rate(http_requests_total[5m])` | Мониторинг метрик системы и приложений с помощью данных временных рядов. |
 
 ```promql
 # Использование ЦП
@@ -331,7 +279,9 @@ ALERT HighCPUUsage
 
 ### Grafana: Панели Визуализации
 
-Создание панелей и визуализаций для данных мониторинга.
+| Команда | Действие |
+| --- | --- |
+| `grafana-server -v` | Создание панелей и визуализаций для данных мониторинга. |
 
 ```bash
 # Создание панели
@@ -344,7 +294,9 @@ curl http://admin:admin@localhost:3000/api/dashboards/uid/dashboard-uid
 
 ### Стек ELK: Управление Логами
 
-Сбор, поиск и анализ данных логов в инфраструктуре.
+| Команда | Действие |
+| --- | --- |
+| `GET /_cluster/health` | Сбор, поиск и анализ данных логов в инфраструктуре. |
 
 ```json
 # Запросы Elasticsearch
@@ -400,7 +352,12 @@ statsd.histogram('web.response_time', 0.75)
 
 ### AWS CLI: Amazon Web Services
 
-Взаимодействие с сервисами AWS из командной строки.
+| Команда | Действие |
+| --- | --- |
+| `aws configure` | Настройка AWS CLI |
+| `aws ec2 describe-instances` | Список инстансов EC2 |
+| `aws s3 mb s3://my-bucket-name` | Создание бакета S3 |
+| `aws ecs list-services --cluster my-cluster` | Список запущенных сервисов |
 
 ```bash
 # Настройка AWS CLI
@@ -417,7 +374,11 @@ aws ecs list-services --cluster my-cluster
 
 ### Azure CLI: Microsoft Azure
 
-Управление ресурсами и сервисами Azure.
+| Команда | Действие |
+| --- | --- |
+| `az login` | Вход в Azure |
+| `az group create --name myResourceGroup --location eastus` | Создание группы ресурсов |
+| `az webapp list` | Список веб-приложений |
 
 ```bash
 # Вход в Azure
@@ -432,24 +393,20 @@ az webapp list
 
 ### Google Cloud: GCP
 
-Развертывание и управление приложениями на Google Cloud Platform.
-
-```bash
-# Аутентификация в GCP
-gcloud auth login
-# Установка проекта
-gcloud config set project my-project-id
-# Развертывание приложения App Engine
-gcloud app deploy
-# Создание инстанса Compute Engine
-gcloud compute instances create my-instance --zone=us-central1-a
-# Управление кластером Kubernetes
-gcloud container clusters create my-cluster --num-nodes=3
-```
+| Команда | Действие |
+| --- | --- |
+| `gcloud auth login` | Аутентификация в GCP |
+| `gcloud config set project my-project-id` | Установка проекта |
+| `gcloud app deploy` | Развертывание приложения App Engine |
+| `gcloud compute instances create my-instance --zone=us-central1-a` | Создание инстанса Compute Engine |
+| `gcloud container clusters create my-cluster --num-nodes=3` | Управление кластером Kubernetes |
 
 ### Мультиоблачное Управление
 
-Инструменты для управления ресурсами в нескольких облачных провайдерах.
+| Команда | Действие |
+| --- | --- |
+| `bucket = aws.s3.Bucket("my-bucket")` | Создание бакета AWS S3 |
+| `gcp_bucket = gcp.storage.Bucket("my-gcp-bucket")` | Создание бакета GCP storage |
 
 ```python
 # Pulumi (мультиоблачный IaC)
@@ -465,52 +422,37 @@ gcp_bucket = gcp.storage.Bucket("my-gcp-bucket")
 
 ### HashiCorp Vault: Управление Секретами
 
-HashiCorp Vault — это инструмент для безопасного доступа к секретам. Секрет — это все, к чему вы хотите строго контролировать доступ, например, ключи API, пароли или сертификаты.
-
-```bash
-# Запись секрета
-vault kv put secret/myapp/config username=myuser password=mypassword
-# Чтение секрета
-vault kv get secret/myapp/config
-# Удаление секрета
-vault kv delete secret/myapp/config
-# Включение метода аутентификации
-vault auth enable kubernetes
-# Создание политики
-vault policy write myapp-policy myapp-policy.hcl
-```
+| Команда | Действие |
+| --- | --- |
+| `vault kv put secret/myapp/config username=myuser password=mypassword` | Запись секрета |
+| `vault kv get secret/myapp/config` | Чтение секрета |
+| `vault kv delete secret/myapp/config` | Удаление секрета |
+| `vault auth enable kubernetes` | Включение метода аутентификации |
+| `vault policy write myapp-policy myapp-policy.hcl` | Создание политики |
 
 ### Сканирование Безопасности: Trivy & SonarQube
 
-Сканирование контейнеров и кода на наличие уязвимостей безопасности.
-
-```bash
-# Сканирование контейнера Trivy
-trivy image nginx:latest
-# Сканирование файловой системы
-trivy fs /path/to/project
-# Анализ SonarQube
-sonar-scanner -Dsonar.projectKey=myproject -Dsonar.sources=. -Dsonar.host.url=http://localhost:9000
-```
+| Команда | Действие |
+| --- | --- |
+| `trivy image nginx:latest` | Сканирование контейнера Trivy |
+| `trivy fs /path/to/project` | Сканирование файловой системы |
+| `sonar-scanner -Dsonar.projectKey=myproject -Dsonar.sources=. -Dsonar.host.url=http://localhost:9000` | Анализ SonarQube |
 
 ### Управление SSL/TLS Сертификатами
 
-Управление SSL-сертификатами для безопасной связи.
-
-```bash
-# Let's Encrypt с Certbot
-certbot --nginx -d example.com
-# Продление сертификатов
-certbot renew
-# Проверка срока действия сертификата
-openssl x509 -in cert.pem -text -noout | grep "Not After"
-# Генерация самоподписанного сертификата
-openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365
-```
+| Команда | Действие |
+| --- | --- |
+| `certbot --nginx -d example.com` | Let's Encrypt с Certbot |
+| `certbot renew` | Продление сертификатов |
+| `openssl x509 -in cert.pem -text -noout \| grep "Not After"` | Проверка срока действия сертификата |
+| `openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365` | Генерация самоподписанного сертификата |
 
 ### Безопасность Контейнеров
 
-Защита контейнеризированных приложений и сред выполнения.
+| Команда | Действие |
+| --- | --- |
+| `docker run --user 1000:1000 myapp` | Запуск контейнера от имени непривилегированного пользователя |
+| `docker scan myapp:latest` | Сканирование образа на уязвимости |
 
 ```bash
 # Запуск контейнера от имени непривилегированного пользователя
@@ -530,56 +472,38 @@ ENTRYPOINT ["java", "-jar", "/app.jar"]
 
 ### Мониторинг Производительности Системы
 
-Независимо от того, управляете ли вы серверами, настраиваете развертывания или исправляете что-то, что только что сломалось в продакшене, эти команды помогут вам работать быстрее и умнее.
-
-```bash
-# Использование ЦП и памяти
-htop
-# Использование диска
-df -h
-# Сетевые подключения
-netstat -tulpn
-# Мониторинг процессов
-ps aux | grep process_name
-# Нагрузка системы
-uptime
-# Детали памяти
-free -h
-```
+| Команда | Действие |
+| --- | --- |
+| `htop` | Использование ЦП и памяти |
+| `df -h` | Использование диска |
+| `netstat -tulpn` | Сетевые подключения |
+| `ps aux \| grep process_name` | Мониторинг процессов |
+| `uptime` | Нагрузка системы |
+| `free -h` | Детали памяти |
 
 ### Настройка Производительности Приложений
 
-Оптимизация производительности приложений и утилизации ресурсов.
-
-```bash
-# Мониторинг производительности JVM
-jstat -gc -t PID 1s
-# Производительность Node.js
-node --inspect app.js
-# Оптимизация запросов к базе данных
-EXPLAIN ANALYZE SELECT * FROM table WHERE condition;
-# Настройка Nginx
-nginx -t && nginx -s reload
-```
+| Команда | Действие |
+| --- | --- |
+| `jstat -gc -t PID 1s` | Мониторинг производительности JVM |
+| `node --inspect app.js` | Производительность Node.js |
+| `EXPLAIN ANALYZE SELECT * FROM table WHERE condition;` | Оптимизация запросов к базе данных |
+| `nginx -t && nginx -s reload` | Настройка Nginx |
 
 ### Тестирование Нагрузки и Бенчмаркинг
 
-Тестирование производительности приложений в различных условиях нагрузки.
-
-```bash
-# Apache Bench
-ab -n 1000 -c 10 http://example.com/
-# wrk HTTP benchmarking
-wrk -t12 -c400 -d30s http://example.com/
-# Artillery load testing
-artillery run load-test.yml
-# Kubernetes horizontal pod autoscaler
-kubectl autoscale deployment myapp --cpu-percent=70 --min=1 --max=10
-```
+| Команда | Действие |
+| --- | --- |
+| `ab -n 1000 -c 10 http://example.com/` | Apache Bench |
+| `wrk -t12 -c400 -d30s http://example.com/` | wrk HTTP benchmarking |
+| `artillery run load-test.yml` | Artillery load testing |
+| `kubectl autoscale deployment myapp --cpu-percent=70 --min=1 --max=10` | Kubernetes horizontal pod autoscaler |
 
 ### Производительность Базы Данных
 
-Мониторинг и оптимизация производительности и запросов базы данных.
+| Команда | Действие |
+| --- | --- |
+| `EXPLAIN SELECT * FROM users WHERE id = 1;` | Мониторинг и оптимизация производительности и запросов базы данных. |
 
 ```sql
 # Производительность MySQL
@@ -602,20 +526,17 @@ redis-cli info memory
 
 ### Менеджеры Пакетов
 
-Установка инструментов с использованием системных менеджеров пакетов.
-
-```bash
-# Ubuntu/Debian
-apt update && apt install -y docker.io kubectl terraform
-# CentOS/RHEL
-yum install -y docker kubernetes-client terraform
-# macOS Homebrew
-brew install docker kubectl terraform ansible
-```
+| Команда | Действие |
+| --- | --- |
+| `apt update && apt install -y docker.io kubectl terraform` | Ubuntu/Debian |
+| `yum install -y docker kubernetes-client terraform` | CentOS/RHEL |
+| `brew install docker kubectl terraform ansible` | macOS Homebrew |
 
 ### Установка Среды Выполнения Контейнеров
 
-Настройка Docker и инструментов оркестрации контейнеров.
+| Команда | Действие |
+| --- | --- |
+| `docker info` | Настройка Docker и инструментов оркестрации контейнеров. |
 
 ```bash
 # Установка Docker
@@ -629,7 +550,10 @@ chmod +x /usr/local/bin/docker-compose
 
 ### Инструменты Командной Строки Облачных Платформ
 
-Установка интерфейсов командной строки для основных облачных провайдеров.
+| Команда | Действие |
+| --- | --- |
+| `curl -sL https://aka.ms/InstallAzureCLIDeb \| bash` | Azure CLI |
+| `curl https://sdk.cloud.google.com \| bash` | Google Cloud SDK |
 
 ```bash
 # AWS CLI
@@ -645,7 +569,11 @@ curl https://sdk.cloud.google.com | bash
 
 ### Управление Переменными Окружения
 
-Управление конфигурацией в различных средах безопасно.
+| Команда | Действие |
+| --- | --- |
+| `export $(cat .env \| xargs)` | Загрузка переменных окружения |
+| `docker run -e NODE_ENV=production -e API_KEY=secret myapp` | Переменные окружения Docker |
+| `kubectl create configmap app-config --from-env-file=.env` | Kubernetes configmap |
 
 ```bash
 # Пример файла .env
@@ -662,7 +590,10 @@ kubectl create configmap app-config --from-env-file=.env
 
 ### Обнаружение Сервисов и Конфигурация
 
-Управление обнаружением сервисов и динамической конфигурацией.
+| Команда | Действие |
+| --- | --- |
+| `consul services register myservice.json` | Регистрация сервиса Consul |
+| `consul health service web` | Проверка здоровья сервиса |
 
 ```bash
 # Регистрация сервиса Consul
@@ -676,7 +607,9 @@ etcdctl get /config/database/host
 
 ### Настройка Среды Разработки
 
-Настройка согласованных сред разработки с использованием контейнеров.
+| Команда | Действие |
+| --- | --- |
+| `docker compose up -d` | Настройка согласованных сред разработки с использованием контейнеров. |
 
 ```dockerfile
 # Dockerfile для разработки
@@ -708,7 +641,9 @@ services:
 
 ### Укрепление Производственной Среды
 
-Защита и оптимизация производственных сред.
+| Команда | Действие |
+| --- | --- |
+| `After=network.target` | Защита и оптимизация производственных сред. |
 
 ```ini
 # Конфигурация сервиса Systemd
@@ -730,7 +665,9 @@ WantedBy=multi-user.target
 
 ### Автоматизация Инфраструктуры с Ansible
 
-Автоматизация предоставления инфраструктуры и управления конфигурацией.
+| Команда | Действие |
+| --- | --- |
+| `terraform plan` | Автоматизация предоставления инфраструктуры и управления конфигурацией. |
 
 ```yaml
 # Пример плейбука Ansible
@@ -755,7 +692,9 @@ WantedBy=multi-user.target
 
 ### Оркестрация Рабочих Процессов
 
-Оркестрация сложных рабочих процессов и конвейеров данных.
+| Команда | Действие |
+| --- | --- |
+| `airflow dags list` | Оркестрация сложных рабочих процессов и конвейеров данных. |
 
 ```python
 # Пример DAG Apache Airflow
@@ -778,7 +717,9 @@ extract >> transform
 
 ### Автоматизация на Основе Событий
 
-Запуск автоматизации на основе системных событий и вебхуков.
+| Команда | Действие |
+| --- | --- |
+| `if [ "$1" = "push" ]; then echo "Push received"; fi` | Запуск автоматизации на основе системных событий и вебхуков. |
 
 ```bash
 # Обработчик вебхука GitHub
@@ -796,7 +737,9 @@ curl -X POST http://webhook-handler/deploy \
 
 ### Интеграция ChatOps
 
-Интеграция операций DevOps с платформами чата для совместной автоматизации.
+| Команда | Действие |
+| --- | --- |
+| `/status` | Интеграция операций DevOps с платформами чата для совместной автоматизации. |
 
 ```bash
 # Пример команды бота Slack
@@ -812,11 +755,11 @@ curl -H "Content-Type: application/json" \
 
 ## Соответствующие Ссылки
 
-- <router-link to="/linux">Шпаргалка по Linux</router-link>
-- <router-link to="/shell">Шпаргалка по Shell</router-link>
-- <router-link to="/git">Шпаргалка по Git</router-link>
-- <router-link to="/docker">Шпаргалка по Docker</router-link>
-- <router-link to="/kubernetes">Шпаргалка по Kubernetes</router-link>
-- <router-link to="/ansible">Шпаргалка по Ansible</router-link>
-- <router-link to="/jenkins">Шпаргалка по Jenkins</router-link>
-- <router-link to="/python">Шпаргалка по Python</router-link>
+- [Шпаргалка по Linux](./linux.md)
+- [Шпаргалка по Shell](./shell.md)
+- [Шпаргалка по Git](./git.md)
+- [Шпаргалка по Docker](./docker.md)
+- [Шпаргалка по Kubernetes](./kubernetes.md)
+- [Шпаргалка по Ansible](./ansible.md)
+- [Шпаргалка по Jenkins](./jenkins.md)
+- [Шпаргалка по Python](./python.md)

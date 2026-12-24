@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Folha de Cola de Cibersegurança | LabEx'
 description: 'Aprenda cibersegurança com esta folha de cola abrangente. Referência rápida para conceitos de segurança, deteção de ameaças, avaliação de vulnerabilidades, testes de penetração e melhores práticas de segurança da informação.'
 pdfUrl: '/cheatsheets/pdf/cybersecurity-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Folha de Dicas de Cibersegurança
-</base-title>
+# Folha de Dicas de Cibersegurança
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/pt/learn/cybersecurity">Aprenda Cibersegurança com Laboratórios Práticos</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Aprenda cibersegurança através de laboratórios práticos e cenários do mundo real. O LabEx oferece cursos abrangentes de cibersegurança cobrindo identificação de ameaças, avaliação de segurança, endurecimento de sistemas, resposta a incidentes e técnicas de monitoramento. Aprenda a proteger sistemas e dados contra ameaças cibernéticas usando ferramentas padrão da indústria e melhores práticas.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Aprenda Cibersegurança com Laboratórios Práticos](https://labex.io/pt/learn/cybersecurity)
+>
+> Aprenda cibersegurança através de laboratórios práticos e cenários do mundo real. O LabEx oferece cursos abrangentes de cibersegurança cobrindo identificação de ameaças, avaliação de segurança, endurecimento de sistemas, resposta a incidentes e técnicas de monitoramento. Aprenda a proteger sistemas e dados contra ameaças cibernéticas usando ferramentas padrão da indústria e melhores práticas.
 
 ## Fundamentos de Segurança de Sistemas
 
@@ -53,20 +45,16 @@ chmod -R 755 directory/
 ls -la
 ```
 
-<BaseQuiz id="cybersecurity-chmod-1" correct="C">
-  <template #question>
-    O que <code>chmod 644 file.txt</code> define para as permissões do arquivo?
-  </template>
-  
-  <BaseQuizOption value="A">Leitura, escrita, execução para todos os usuários</BaseQuizOption>
-  <BaseQuizOption value="B">Leitura, escrita, execução para o proprietário; leitura para os outros</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Leitura, escrita para o proprietário; leitura para o grupo e outros</BaseQuizOption>
-  <BaseQuizOption value="D">Apenas leitura para todos os usuários</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>chmod 644</code> define: proprietário = 6 (rw-), grupo = 4 (r--), outros = 4 (r--). Este é um conjunto de permissões comum para arquivos que devem ser legíveis por todos, mas graváveis apenas pelo proprietário.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-chmod-1
+O que `chmod 644 file.txt` define para as permissões do arquivo?
+
+- [ ] Leitura, escrita, execução para todos os usuários
+- [ ] Leitura, escrita, execução para o proprietário; leitura para os outros
+- [x] Leitura, escrita para o proprietário; leitura para o grupo e outros
+- [ ] Apenas leitura para todos os usuários
+
+`chmod 644` define: proprietário = 6 (rw-), grupo = 4 (r--), outros = 4 (r--). Este é um conjunto de permissões comum para arquivos que devem ser legíveis por todos, mas graváveis apenas pelo proprietário.
+:::
 
 ### Configuração de Segurança de Rede
 
@@ -82,20 +70,16 @@ netstat -tuln
 sudo ss -tuln
 ```
 
-<BaseQuiz id="cybersecurity-firewall-1" correct="B">
-  <template #question>
-    O que <code>sudo ufw allow 22/tcp</code> faz?
-  </template>
-  
-  <BaseQuizOption value="A">Bloqueia a porta 22</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Permite tráfego TCP na porta 22 (SSH)</BaseQuizOption>
-  <BaseQuizOption value="C">Habilita UDP na porta 22</BaseQuizOption>
-  <BaseQuizOption value="D">Mostra o status do firewall</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>ufw allow 22/tcp</code> cria uma regra de firewall que permite conexões TCP de entrada na porta 22, que é a porta padrão do SSH. Isso é essencial para o acesso remoto ao servidor.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-firewall-1
+O que `sudo ufw allow 22/tcp` faz?
+
+- [ ] Bloqueia a porta 22
+- [x] Permite tráfego TCP na porta 22 (SSH)
+- [ ] Habilita UDP na porta 22
+- [ ] Mostra o status do firewall
+
+`ufw allow 22/tcp` cria uma regra de firewall que permite conexões TCP de entrada na porta 22, que é a porta padrão do SSH. Isso é essencial para o acesso remoto ao servidor.
+:::
 
 ### Atualizações de Sistema e Patches
 
@@ -137,20 +121,16 @@ sudo journalctl -f
 grep "Failed password" /var/log/auth.log
 ```
 
-<BaseQuiz id="cybersecurity-logs-1" correct="A">
-  <template #question>
-    O que <code>tail -f /var/log/auth.log</code> faz?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Segue o arquivo de log de autenticação em tempo real</BaseQuizOption>
-  <BaseQuizOption value="B">Mostra apenas tentativas de login falhas</BaseQuizOption>
-  <BaseQuizOption value="C">Exclui entradas de log antigas</BaseQuizOption>
-  <BaseQuizOption value="D">Arquiva o arquivo de log</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    O flag <code>-f</code> faz com que o <code>tail</code> siga o arquivo, exibindo novas entradas de log à medida que são escritas. Isso é útil para monitoramento em tempo real de eventos de autenticação e incidentes de segurança.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-logs-1
+O que `tail -f /var/log/auth.log` faz?
+
+- [x] Segue o arquivo de log de autenticação em tempo real
+- [ ] Mostra apenas tentativas de login falhas
+- [ ] Exclui entradas de log antigas
+- [ ] Arquiva o arquivo de log
+
+O flag `-f` faz com que o `tail` siga o arquivo, exibindo novas entradas de log à medida que são escritas. Isso é útil para monitoramento em tempo real de eventos de autenticação e incidentes de segurança.
+:::
 
 ## Segurança de Senhas e Autenticação
 
@@ -805,11 +785,11 @@ Construa uma cultura organizacional consciente da segurança.
 
 ## Links Relevantes
 
-- <router-link to="/linux">Folha de Dicas Linux</router-link>
-- <router-link to="/shell">Folha de Dicas Shell</router-link>
-- <router-link to="/kali">Folha de Dicas Kali Linux</router-link>
-- <router-link to="/nmap">Folha de Dicas Nmap</router-link>
-- <router-link to="/wireshark">Folha de Dicas Wireshark</router-link>
-- <router-link to="/hydra">Folha de Dicas Hydra</router-link>
-- <router-link to="/devops">Folha de Dicas DevOps</router-link>
-- <router-link to="/git">Folha de Dicas Git</router-link>
+- [Folha de Dicas Linux](./linux.md)
+- [Folha de Dicas Shell](./shell.md)
+- [Folha de Dicas Kali Linux](./kali.md)
+- [Folha de Dicas Nmap](./nmap.md)
+- [Folha de Dicas Wireshark](./wireshark.md)
+- [Folha de Dicas Hydra](./hydra.md)
+- [Folha de Dicas DevOps](./devops.md)
+- [Folha de Dicas Git](./git.md)

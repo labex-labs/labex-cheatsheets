@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Wireshark チートシート | LabEx'
 description: 'この包括的なチートシートで Wireshark のネットワーク解析を学ぶ。パケットキャプチャ、ネットワークプロトコル解析、トラフィック検査、トラブルシューティング、ネットワークセキュリティ監視のためのクイックリファレンス。'
 pdfUrl: '/cheatsheets/pdf/wireshark-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Wireshark チートシート
-</base-title>
+# Wireshark チートシート
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ja/learn/wireshark">ハンズオンラボで Wireshark を学ぶ</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-ハンズオンラボと実世界のシナリオを通じて、Wireshark ネットワークパケット解析を学びます。LabEx は、必須のパケットキャプチャ、表示フィルター、プロトコル解析、ネットワークトラブルシューティング、セキュリティ監視を網羅した包括的な Wireshark コースを提供します。ネットワークトラフィック分析とパケット検査技術を習得しましょう。
-</base-disclaimer-content>
-</base-disclaimer>
+> [ハンズオンラボで Wireshark を学ぶ](https://labex.io/ja/learn/wireshark)
+>
+> ハンズオンラボと実世界のシナリオを通じて、Wireshark ネットワークパケット解析を学びます。LabEx は、必須のパケットキャプチャ、表示フィルター、プロトコル解析、ネットワークトラブルシューティング、セキュリティ監視を網羅した包括的な Wireshark コースを提供します。ネットワークトラフィック分析とパケット検査技術を習得しましょう。
 
 ## キャプチャフィルターとトラフィックキャプチャ
 
@@ -36,20 +28,16 @@ dst host 192.168.1.100
 net 192.168.1.0/24
 ```
 
-<BaseQuiz id="wireshark-filter-1" correct="A">
-  <template #question>
-    Wireshark で<code>host 192.168.1.100</code>は何をフィルタリングしますか？
-  </template>
-  
-  <BaseQuizOption value="A" correct>192.168.1.100 とのすべてのトラフィック（送受信）</BaseQuizOption>
-  <BaseQuizOption value="B">192.168.1.100 からのトラフィックのみ</BaseQuizOption>
-  <BaseQuizOption value="C">192.168.1.100 へのトラフィックのみ</BaseQuizOption>
-  <BaseQuizOption value="D">192.168.1.100 のポート上のトラフィック</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>host</code> フィルターは、指定された IP アドレスが送信元または宛先のすべてのトラフィックをキャプチャします。送信元のみの場合は<code>src host</code>、宛先のみの場合は<code>dst host</code>を使用します。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz wireshark-filter-1
+Wireshark で`host 192.168.1.100`は何をフィルタリングしますか？
+
+- [x] 192.168.1.100 とのすべてのトラフィック（送受信）
+- [ ] 192.168.1.100 からのトラフィックのみ
+- [ ] 192.168.1.100 へのトラフィックのみ
+- [ ] 192.168.1.100 のポート上のトラフィック
+
+`host` フィルターは、指定された IP アドレスが送信元または宛先のすべてのトラフィックをキャプチャします。送信元のみの場合は`src host`、宛先のみの場合は`dst host`を使用します。
+:::
 
 ### ポートフィルタリング
 
@@ -68,20 +56,16 @@ port 53
 portrange 1000-2000
 ```
 
-<BaseQuiz id="wireshark-port-1" correct="D">
-  <template #question>
-    Wireshark で<code>port 80</code>は何をフィルタリングしますか？
-  </template>
-  
-  <BaseQuizOption value="A">HTTP リクエストのみ</BaseQuizOption>
-  <BaseQuizOption value="B">HTTP レスポンスのみ</BaseQuizOption>
-  <BaseQuizOption value="C">TCP パケットのみ</BaseQuizOption>
-  <BaseQuizOption value="D" correct>ポート 80 上のすべてのトラフィック（送信元と宛先の両方）</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>port</code> フィルターは、ポート 80 が送信元ポートまたは宛先ポートのいずれかであるすべてのトラフィックをキャプチャします。これには、ポート 80 を使用する HTTP リクエストとレスポンスの両方が含まれます。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz wireshark-port-1
+Wireshark で`port 80`は何をフィルタリングしますか？
+
+- [ ] HTTP リクエストのみ
+- [ ] HTTP レスポンスのみ
+- [ ] TCP パケットのみ
+- [x] ポート 80 上のすべてのトラフィック（送信元と宛先の両方）
+
+`port` フィルターは、ポート 80 が送信元ポートまたは宛先ポートのいずれかであるすべてのトラフィックをキャプチャします。これには、ポート 80 を使用する HTTP リクエストとレスポンスの両方が含まれます。
+:::
 
 ### プロトコルフィルタリング
 
@@ -113,20 +97,16 @@ host 192.168.1.100 and host 192.168.1.200
 port 80 or port 443
 ```
 
-<BaseQuiz id="wireshark-advanced-1" correct="B">
-  <template #question>
-    <code>tcp and not port 22</code>は何をキャプチャしますか？
-  </template>
-  
-  <BaseQuizOption value="A">SSH トラフィックのみ</BaseQuizOption>
-  <BaseQuizOption value="B" correct>SSH（ポート 22）を除くすべての TCP トラフィック</BaseQuizOption>
-  <BaseQuizOption value="C">ポート 22 の UDP トラフィック</BaseQuizOption>
-  <BaseQuizOption value="D">すべてのネットワークトラフィック</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    このフィルターは、ポート 22（SSH）を除くすべての TCP トラフィックをキャプチャします。<code>and not</code>演算子は、指定されたポートを除外しながら、他のすべての TCP トラフィックを保持します。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz wireshark-advanced-1
+`tcp and not port 22`は何をキャプチャしますか？
+
+- [ ] SSH トラフィックのみ
+- [x] SSH（ポート 22）を除くすべての TCP トラフィック
+- [ ] ポート 22 の UDP トラフィック
+- [ ] すべてのネットワークトラフィック
+
+このフィルターは、ポート 22（SSH）を除くすべての TCP トラフィックをキャプチャします。`and not`演算子は、指定されたポートを除外しながら、他のすべての TCP トラフィックを保持します。
+:::
 
 ### インターフェイスの選択
 
@@ -769,11 +749,11 @@ bootp.option.dhcp == 1 or bootp.option.dhcp == 2
 
 ## 関連リンク
 
-- <router-link to="/nmap">Nmap チートシート</router-link>
-- <router-link to="/cybersecurity">サイバーセキュリティ チートシート</router-link>
-- <router-link to="/kali">Kali Linux チートシート</router-link>
-- <router-link to="/linux">Linux チートシート</router-link>
-- <router-link to="/shell">Shell チートシート</router-link>
-- <router-link to="/network">ネットワーク チートシート</router-link>
-- <router-link to="/devops">DevOps チートシート</router-link>
-- <router-link to="/docker">Docker チートシート</router-link>
+- [Nmap チートシート](./nmap.md)
+- [サイバーセキュリティ チートシート](./cybersecurity.md)
+- [Kali Linux チートシート](./kali.md)
+- [Linux チートシート](./linux.md)
+- [Shell チートシート](./shell.md)
+- [ネットワーク チートシート](./linux.md#ネットワーク操作)
+- [DevOps チートシート](./devops.md)
+- [Docker チートシート](./docker.md)

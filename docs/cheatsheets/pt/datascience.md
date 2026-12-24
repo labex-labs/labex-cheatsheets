@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'Folha de Cola de Ciência de Dados | LabEx'
 description: 'Aprenda ciência de dados com esta folha de cola abrangente. Referência rápida para análise de dados, aprendizado de máquina, estatística, visualização, bibliotecas Python e fluxos de trabalho de ciência de dados.'
 pdfUrl: '/cheatsheets/pdf/data-science-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Folha de Dicas de Ciência de Dados
-</base-title>
+# Folha de Dicas de Ciência de Dados
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/pt/learn/datascience">Aprenda Ciência de Dados com Laboratórios Práticos</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Aprenda ciência de dados através de laboratórios práticos e cenários do mundo real. O LabEx oferece cursos abrangentes de ciência de dados que cobrem bibliotecas essenciais do Python, manipulação de dados, análise estatística, aprendizado de máquina e visualização de dados. Domine técnicas de coleta, limpeza, análise de dados e implantação de modelos.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Aprenda Ciência de Dados com Laboratórios Práticos](https://labex.io/pt/learn/datascience)
+>
+> Aprenda ciência de dados através de laboratórios práticos e cenários do mundo real. O LabEx oferece cursos abrangentes de ciência de dados que cobrem bibliotecas essenciais do Python, manipulação de dados, análise estatística, aprendizado de máquina e visualização de dados. Domine técnicas de coleta, limpeza, análise de dados e implantação de modelos.
 
 ## Bibliotecas Essenciais do Python
 
 ### Pilha Central de Ciência de Dados
 
-Bibliotecas chave como NumPy, Pandas, Matplotlib, Seaborn e scikit-learn formam a base dos fluxos de trabalho de ciência de dados.
+| Ação | Sintaxe |
+| --- | --- |
+| Instalar bibliotecas básicas | `pip install numpy pandas matplotlib seaborn scikit-learn` |
 
 ```python
 # Importações essenciais para ciência de dados
@@ -39,7 +33,11 @@ classification_report
 
 ### NumPy: `import numpy as np`
 
-Pacote fundamental para computação numérica com Python.
+<!-- quick: np.mean(values) -->
+
+| Ação | Sintaxe |
+| --- | --- |
+| Pacote fundamental para computação numérica com Python. | `np.array([1, 2, 3])` |
 
 ```python
 # Criar arrays
@@ -56,7 +54,12 @@ normal aleatória
 
 ### Pandas: `import pandas as pd`
 
-Biblioteca de manipulação e análise de dados.
+<!-- quick: df.head() -->
+
+| Ação | Sintaxe |
+| --- | --- |
+| Criar DataFrame | `df = pd.DataFrame({'A': [1, 2, 3], 'B': [4, 5, 6]})` |
+| Ler dados | `df = pd.read_csv('data.csv')` |
 
 ```python
 # Criar DataFrame
@@ -72,24 +75,24 @@ df.groupby('column').mean()
 df.fillna(df.mean())  # Lidar com valores ausentes
 ```
 
-<BaseQuiz id="datascience-pandas-1" correct="C">
-  <template #question>
-    O que <code>df.head()</code> retorna no Pandas?
-  </template>
-  
-  <BaseQuizOption value="A">As últimas 5 linhas do DataFrame</BaseQuizOption>
-  <BaseQuizOption value="B">Um resumo do DataFrame</BaseQuizOption>
-  <BaseQuizOption value="C" correct>As primeiras 5 linhas do DataFrame</BaseQuizOption>
-  <BaseQuizOption value="D">Todas as linhas do DataFrame</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>df.head()</code> exibe as primeiras 5 linhas do DataFrame por padrão. Você pode especificar um número diferente, como <code>df.head(10)</code> para ver as primeiras 10 linhas. É útil para inspecionar rapidamente seus dados.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz datascience-pandas-1
+O que `df.head()` retorna no Pandas?
+
+- [ ] As últimas 5 linhas do DataFrame
+- [ ] Um resumo do DataFrame
+- [x] As primeiras 5 linhas do DataFrame
+- [ ] Todas as linhas do DataFrame
+
+`df.head()` exibe as primeiras 5 linhas do DataFrame por padrão. Você pode especificar um número diferente, como `df.head(10)` para ver as primeiras 10 linhas. É útil para inspecionar rapidamente seus dados.
+:::
 
 ### Matplotlib & Seaborn: Visualização
 
-Criação de visualizações estatísticas e gráficos.
+<!-- quick: plt.plot(x, y) -->
+
+| Ação | Sintaxe |
+| --- | --- |
+| Criação de visualizações estatísticas e gráficos. | `sns.scatterplot(data=df, x="x", y="y")` |
 
 ```python
 # Fundamentos do Matplotlib
@@ -119,7 +122,9 @@ sucesso?
 
 ### 2. Coleta e Importação de Dados
 
-Reúna dados de várias fontes e formatos.
+| Ação | Sintaxe |
+| --- | --- |
+| Reúna dados de várias fontes e formatos. | `df = pd.read_csv("data.csv")` |
 
 ```python
 # Múltiplas fontes de dados
@@ -136,7 +141,9 @@ m/data')
 
 ### 3. Exploração de Dados (EDA)
 
-Compreender a estrutura, os padrões e a qualidade dos dados.
+| Ação | Sintaxe |
+| --- | --- |
+| Compreender a estrutura, os padrões e a qualidade dos dados. | `df.describe(include="all")` |
 
 ```python
 # Análise Exploratória de Dados
@@ -158,7 +165,11 @@ sns.heatmap(df.corr(), annot=True)
 
 ### Tratamento de Dados Ausentes
 
-Antes de analisar os dados, eles devem ser limpos e preparados. Isso inclui lidar com dados ausentes, remover duplicatas e normalizar variáveis. A limpeza de dados é frequentemente o aspecto mais demorado, mas crucial, do processo de ciência de dados.
+<!-- quick: df.isna().sum() -->
+
+| Ação | Sintaxe |
+| --- | --- |
+| Contar valores ausentes | `df.isna().sum()` |
 
 ```python
 # Identificar valores ausentes
@@ -175,24 +186,22 @@ imputer = SimpleImputer(strategy='median')
 df_filled = pd.DataFrame(imputer.fit_transform(df))
 ```
 
-<BaseQuiz id="datascience-missing-1" correct="B">
-  <template #question>
-    Para que serve o preenchimento para frente (<code>method='forward'</code>)?
-  </template>
-  
-  <BaseQuizOption value="A">Preencher valores ausentes com a média</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Preencher valores ausentes com o valor não nulo anterior</BaseQuizOption>
-  <BaseQuizOption value="C">Preencher valores ausentes com valores aleatórios</BaseQuizOption>
-  <BaseQuizOption value="D">Remover valores ausentes</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    O preenchimento para frente propaga a última observação válida para preencher valores ausentes. Isso é útil para dados de séries temporais onde você deseja manter o valor anterior até que novos dados estejam disponíveis.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz datascience-missing-1
+Para que serve o preenchimento para frente (`method='forward'`)?
+
+- [ ] Preencher valores ausentes com a média
+- [x] Preencher valores ausentes com o valor não nulo anterior
+- [ ] Preencher valores ausentes com valores aleatórios
+- [ ] Remover valores ausentes
+
+O preenchimento para frente propaga a última observação válida para preencher valores ausentes. Isso é útil para dados de séries temporais onde você deseja manter o valor anterior até que novos dados estejam disponíveis.
+:::
 
 ### Transformação de Dados
 
-A normalização de dados (escalonamento de dados para um intervalo padrão como [0, 1]) ajuda a evitar vieses devido a diferenças na magnitude das características.
+| Ação | Sintaxe |
+| --- | --- |
+| Padronizar variáveis | `StandardScaler().fit_transform(X_train)` |
 
 ```python
 # Escalonamento e normalização
@@ -211,24 +220,22 @@ le = LabelEncoder()
 df['encoded'] = le.fit_transform(df['category'])
 ```
 
-<BaseQuiz id="datascience-scaling-1" correct="C">
-  <template #question>
-    Qual é a diferença entre StandardScaler e MinMaxScaler?
-  </template>
-  
-  <BaseQuizOption value="A">Não há diferença</BaseQuizOption>
-  <BaseQuizOption value="B">StandardScaler escala para [0,1], MinMaxScaler escala para média=0, dp=1</BaseQuizOption>
-  <BaseQuizOption value="C" correct>StandardScaler normaliza para média=0 e dp=1, MinMaxScaler escala para o intervalo [0,1]</BaseQuizOption>
-  <BaseQuizOption value="D">StandardScaler é mais rápido</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    StandardScaler transforma dados para ter uma média de 0 e desvio padrão de 1 (normalização z-score). MinMaxScaler escala dados para um intervalo fixo, tipicamente [0, 1]. Ambos são úteis, mas para cenários diferentes.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz datascience-scaling-1
+Qual é a diferença entre StandardScaler e MinMaxScaler?
+
+- [ ] Não há diferença
+- [ ] StandardScaler escala para [0,1], MinMaxScaler escala para média=0, dp=1
+- [x] StandardScaler normaliza para média=0 e dp=1, MinMaxScaler escala para o intervalo [0,1]
+- [ ] StandardScaler é mais rápido
+
+StandardScaler transforma dados para ter uma média de 0 e desvio padrão de 1 (normalização z-score). MinMaxScaler escala dados para um intervalo fixo, tipicamente [0, 1]. Ambos são úteis, mas para cenários diferentes.
+:::
 
 ### Detecção e Tratamento de Outliers
 
-Identificar e lidar com valores extremos que podem distorcer a análise.
+| Ação | Sintaxe |
+| --- | --- |
+| Identificar e lidar com valores extremos que podem distorcer a análise. | `df["value"].quantile([0.25, 0.75])` |
 
 ```python
 # Detecção estatística de outliers
@@ -248,7 +255,9 @@ df_no_outliers = df[z_scores < 3]
 
 ### Engenharia de Características (Feature Engineering)
 
-Criar novas variáveis para melhorar o desempenho do modelo.
+| Ação | Sintaxe |
+| --- | --- |
+| Criar novas variáveis para melhorar o desempenho do modelo. | `pd.get_dummies(df, columns=["category"])` |
 
 ```python
 # Criar novas características
@@ -269,7 +278,11 @@ df['age_group'] = pd.cut(df['age'], bins=[0, 18, 35, 50, 100],
 
 ### Estatísticas Descritivas
 
-Essas medidas de tendência central resumem os dados e fornecem insights sobre sua distribuição. Elas são fundamentais para entender qualquer conjunto de dados. A média é a média de todos os valores em um conjunto de dados. É altamente sensível a outliers.
+<!-- quick: df.describe() -->
+
+| Ação | Sintaxe |
+| --- | --- |
+| Resumir colunas numéricas | `df.describe()` |
 
 ```python
 # Tendência central
@@ -289,7 +302,10 @@ percentiles = df['column'].quantile([0.25, 0.5, 0.75, 0.95])
 
 ### Teste de Hipóteses
 
-Testar hipóteses estatísticas e validar suposições.
+| Ação | Sintaxe |
+| --- | --- |
+| Teste t para comparar médias | `from scipy.stats import ttest_ind, ttest_1samp` |
+| Teste t de uma amostra | `t_stat, p_value = ttest_1samp(data, population_mean)` |
 
 ```python
 # Teste t para comparar médias
@@ -308,7 +324,11 @@ chi2_contingency(contingency_table)
 
 ### Análise de Correlação
 
-Compreender as relações entre as variáveis.
+<!-- quick: df.corr(numeric_only=True) -->
+
+| Ação | Sintaxe |
+| --- | --- |
+| Compreender as relações entre as variáveis. | `df.corr(numeric_only=True)` |
 
 ```python
 # Matriz de correlação
@@ -327,7 +347,9 @@ correlation, p_value = pearsonr(df['var1'], df['var2'])
 
 ### ANOVA e Regressão
 
-Analisar a variância e as relações entre as variáveis.
+| Ação | Sintaxe |
+| --- | --- |
+| Analisar a variância e as relações entre as variáveis. | `stats.f_oneway(group_a, group_b, group_c)` |
 
 ```python
 # ANOVA de uma via
@@ -349,7 +371,9 @@ r2 = r2_score(y, y_pred)
 
 ### Aprendizado Supervisionado - Classificação
 
-Árvores de Decisão: Um modelo em forma de árvore de decisões e suas possíveis consequências. Cada nó representa um teste em um atributo, e cada ramificação representa o resultado. É comumente usado para tarefas de classificação.
+| Ação | Sintaxe |
+| --- | --- |
+| Treinar uma floresta aleatória | `RandomForestClassifier(random_state=42).fit(X_train, y_train)` |
 
 ```python
 # Divisão treino-teste
@@ -373,7 +397,9 @@ rf.fit(X_train, y_train)
 
 ### Aprendizado Supervisionado - Regressão
 
-Prever variáveis alvo contínuas.
+| Ação | Sintaxe |
+| --- | --- |
+| Prever variáveis alvo contínuas. | `LinearRegression().fit(X_train, y_train)` |
 
 ```python
 # Regressão Linear
@@ -395,7 +421,9 @@ lasso.fit(X_train, y_train)
 
 ### Aprendizado Não Supervisionado
 
-Descobrir padrões em dados sem resultados rotulados.
+| Ação | Sintaxe |
+| --- | --- |
+| Descobrir padrões em dados sem resultados rotulados. | `KMeans(n_clusters=3, random_state=42).fit_predict(X)` |
 
 ```python
 # Agrupamento K-Means
@@ -415,7 +443,9 @@ dendrogram(linkage_matrix)
 
 ### Avaliação de Modelo
 
-Avaliar o desempenho do modelo usando métricas apropriadas.
+| Ação | Sintaxe |
+| --- | --- |
+| Avaliar o desempenho do modelo usando métricas apropriadas. | `classification_report(y_test, y_pred)` |
 
 ```python
 # Métricas de classificação
@@ -441,7 +471,9 @@ rmse = np.sqrt(mse)
 
 ### Visualizações Exploratórias
 
-Compreender as distribuições e relações dos dados.
+| Ação | Sintaxe |
+| --- | --- |
+| Compreender as distribuições e relações dos dados. | `df.hist(figsize=(10, 6))` |
 
 ```python
 # Gráficos de distribuição
@@ -464,7 +496,9 @@ sns.barplot(data=df, x='category', y='value')
 
 ### Visualizações Avançadas
 
-Criação de dashboards e relatórios abrangentes.
+| Ação | Sintaxe |
+| --- | --- |
+| Criação de dashboards e relatórios abrangentes. | `sns.heatmap(df.corr(numeric_only=True), annot=True)` |
 
 ```python
 # Subplots para múltiplas visualizações
@@ -483,7 +517,9 @@ fig.show()
 
 ### Gráficos Estatísticos
 
-Visualizar relações estatísticas e resultados de modelos.
+| Ação | Sintaxe |
+| --- | --- |
+| Visualizar relações estatísticas e resultados de modelos. | `sns.boxplot(data=df, x="group", y="value")` |
 
 ```python
 # Pair plots para correlação
@@ -507,7 +543,9 @@ plt.plot(fpr, tpr, label=f'Curva ROC (AUC = {roc_auc:.2f})')
 
 ### Personalização e Estilo
 
-Formatação profissional de visualização.
+| Ação | Sintaxe |
+| --- | --- |
+| Formatação profissional de visualização. | `plt.tight_layout()` |
 
 ```python
 # Definir estilo e cores
@@ -531,7 +569,9 @@ bbox_inches='tight')
 
 ### Persistência de Modelo
 
-Salvar e carregar modelos treinados para uso em produção.
+| Ação | Sintaxe |
+| --- | --- |
+| Salvar e carregar modelos treinados para uso em produção. | `joblib.dump(model, "model.joblib")` |
 
 ```python
 # Salvar modelos com pickle
@@ -554,7 +594,9 @@ model_name = f'model_{timestamp}.pkl'
 
 ### Validação Cruzada e Ajuste de Hiperparâmetros
 
-Otimizar o desempenho do modelo e prevenir o sobreajuste (overfitting).
+| Ação | Sintaxe |
+| --- | --- |
+| Otimizar o desempenho do modelo e prevenir o sobreajuste (overfitting). | `cross_val_score(model, X, y, cv=5)` |
 
 ```python
 # Validação cruzada
@@ -579,7 +621,9 @@ best_model = grid_search.best_estimator_
 
 ### Monitoramento de Desempenho
 
-Ter acesso rápido a conceitos essenciais e comandos pode fazer toda a diferença em seu fluxo de trabalho. Se você é um iniciante encontrando seu caminho ou um profissional experiente procurando uma referência confiável, as folhas de dicas servem como companheiros inestimáveis.
+| Ação | Sintaxe |
+| --- | --- |
+| Medir o tempo de previsão | `timeit.timeit(lambda: model.predict(X_test), number=1)` |
 
 ```python
 # Rastreamento de desempenho do modelo
@@ -591,8 +635,7 @@ print(f"Tempo de inferência: {inference_time:.4f} segundos")
 # Monitoramento do uso de memória
 import psutil
 process = psutil.Process()
-memory_usage = process.memory_info().rss / 1024 /
-1024  # MB
+memory_usage = process.memory_info().rss / 1024 / 1024  # MB
 print(f"Uso de memória: {memory_usage:.2f} MB")
 # Análise de importância das características
 feature_importance = model.feature_importances_
@@ -604,7 +647,9 @@ importance_df = pd.DataFrame({
 
 ### Documentação do Modelo
 
-Documentar suposições, desempenho e uso do modelo.
+| Ação | Sintaxe |
+| --- | --- |
+| Documentar suposições, desempenho e uso do modelo. | `model.get_params()` |
 
 ```python
 # Criar relatório do modelo
@@ -632,7 +677,9 @@ with open('model_metadata.json', 'w') as f:
 
 ### Organização do Código
 
-Estruturar projetos para reprodutibilidade e colaboração.
+| Ação | Sintaxe |
+| --- | --- |
+| Estruturar projetos para reprodutibilidade e colaboração. | `def load_data(path): return pd.read_csv(path)` |
 
 ```python
 # Estrutura do projeto
@@ -657,15 +704,15 @@ projeto de ciência de dados"
 
 ### Gerenciamento de Ambiente
 
-Garantir ambientes reprodutíveis em diferentes sistemas.
+| Ação | Sintaxe |
+| --- | --- |
+| Criar um ambiente virtual | `python -m venv ds_env` |
 
 ```bash
 # Criar ambiente virtual
 python -m venv ds_env
-source ds_env/bin/activate  #
-Linux/Mac
-# ds_env\Scripts\activate   #
-Windows
+source ds_env/bin/activate  # Linux/Mac
+# ds_env\Scripts\activate   # Windows
 # Arquivo de requisitos
 pip freeze > requirements.txt
 # Ambiente Conda
@@ -679,7 +726,9 @@ jupyter
 
 ### Verificações de Qualidade de Dados
 
-Validar a integridade dos dados em todo o pipeline.
+| Ação | Sintaxe |
+| --- | --- |
+| Validar a integridade dos dados em todo o pipeline. | `df.duplicated().sum()` |
 
 ```python
 # Funções de validação de dados
@@ -708,11 +757,11 @@ def data_quality_report(df):
 
 ## Links Relevantes
 
-- <router-link to="/python">Folha de Dicas de Python</router-link>
-- <router-link to="/pandas">Folha de Dicas de Pandas</router-link>
-- <router-link to="/numpy">Folha de Dicas de NumPy</router-link>
-- <router-link to="/matplotlib">Folha de Dicas de Matplotlib</router-link>
-- <router-link to="/sklearn">Folha de Dicas de Scikit-learn</router-link>
-- <router-link to="/database">Folha de Dicas de Banco de Dados</router-link>
-- <router-link to="/javascript">Folha de Dicas de JavaScript</router-link>
-- <router-link to="/devops">Folha de Dicas de DevOps</router-link>
+- [Folha de Dicas de Python](./python.md)
+- [Folha de Dicas de Pandas](./pandas.md)
+- [Folha de Dicas de NumPy](./numpy.md)
+- [Folha de Dicas de Matplotlib](./matplotlib.md)
+- [Folha de Dicas de Scikit-learn](./sklearn.md)
+- [Folha de Dicas de Banco de Dados](./database.md)
+- [Folha de Dicas de JavaScript](./javascript.md)
+- [Folha de Dicas de DevOps](./devops.md)

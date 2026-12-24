@@ -1,117 +1,81 @@
 ---
+reference: commands
 title: 'Bash Commands Cheat Sheet | LabEx'
-description: 'Bash commands cheat sheet for Linux and Unix shells. Quick reference for file commands, navigation, permissions, text processing, pipes, redirection, processes, history, and scripting.'
+description: 'Navigate directories, find files by name and search their contents. Combine Bash commands with pipes and redirection.'
 pdfUrl: '/cheatsheets/pdf/shell-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Bash Commands Cheat Sheet
-</base-title>
+# Bash Commands Cheat Sheet
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/learn/shell">Practice Bash Commands with Hands-On Labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Use this Bash commands cheat sheet as a quick reference for shell work: files and directories, navigation, permissions, search, text processing, pipes, redirection, process management, history, aliases, variables, loops, functions, and automation scripts.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Practice Bash Commands with Hands-On Labs](https://labex.io/learn/shell)
+>
+> Use this Bash commands cheat sheet as a quick reference for shell work: files and directories, navigation, permissions, search, text processing, pipes, redirection, process management, history, aliases, variables, loops, functions, and automation scripts.
 
 ## File & Directory Operations
 
 ### List Files: `ls`
 
-Display files and directories in the current location.
+<!-- quick: ls -la -->
 
-```bash
-# List files in current directory
-ls
-# List with detailed information
-ls -l
-# Show hidden files
-ls -a
-# List with human-readable file sizes
-ls -lh
-# Sort by modification time
-ls -lt
-```
+| Command | Task |
+| --- | --- |
+| `ls` | List files in current directory |
+| `ls -l` | List with detailed information |
+| `ls -a` | Show hidden files |
+| `ls -lh` | List with human-readable file sizes |
+| `ls -lt` | Sort by modification time |
 
 ### Create Files: `touch`
 
-Create empty files or update timestamps.
-
-```bash
-# Create a new file
-touch newfile.txt
-# Create multiple files
-touch file1.txt file2.txt file3.txt
-# Update timestamp of existing file
-touch existing_file.txt
-```
+| Command | Task |
+| --- | --- |
+| `touch newfile.txt` | Create a new file |
+| `touch file1.txt file2.txt file3.txt` | Create multiple files |
+| `touch existing_file.txt` | Update timestamp of existing file |
 
 ### Create Directories: `mkdir`
 
-Create new directories.
-
-```bash
-# Create a directory
-mkdir my_directory
-# Create nested directories
-mkdir -p parent/child/grandchild
-# Create multiple directories
-mkdir dir1 dir2 dir3
-```
+| Command | Task |
+| --- | --- |
+| `mkdir my_directory` | Create a directory |
+| `mkdir -p parent/child/grandchild` | Create nested directories |
+| `mkdir dir1 dir2 dir3` | Create multiple directories |
 
 ### Copy Files: `cp`
 
-Copy files and directories.
-
-```bash
-# Copy a file
-cp source.txt destination.txt
-# Copy directory recursively
-cp -r source_dir dest_dir
-# Copy with confirmation prompt
-cp -i file1.txt file2.txt
-# Preserve file attributes
-cp -p original.txt copy.txt
-```
+| Command | Task |
+| --- | --- |
+| `cp source.txt destination.txt` | Copy a file |
+| `cp -r source_dir dest_dir` | Copy directory recursively |
+| `cp -i file1.txt file2.txt` | Copy with confirmation prompt |
+| `cp -p original.txt copy.txt` | Preserve file attributes |
 
 ### Move/Rename: `mv`
 
-Move or rename files and directories.
-
-```bash
-# Rename a file
-mv oldname.txt newname.txt
-# Move file to directory
-mv file.txt /path/to/directory/
-# Move multiple files
-mv file1 file2 file3 target_directory/
-```
+| Command | Task |
+| --- | --- |
+| `mv oldname.txt newname.txt` | Rename a file |
+| `mv file.txt /path/to/directory/` | Move file to directory |
+| `mv file1 file2 file3 target_directory/` | Move multiple files |
 
 ### Delete Files: `rm`
 
-Remove files and directories.
-
-```bash
-# Delete a file
-rm file.txt
-# Delete directory and contents
-rm -r directory/
-# Force delete without confirmation
-rm -f file.txt
-# Interactive deletion (confirm each)
-rm -i *.txt
-```
+| Command | Task |
+| --- | --- |
+| `rm file.txt` | Delete a file |
+| `rm -r directory/` | Delete directory and contents |
+| `rm -f file.txt` | Force delete without confirmation |
+| `rm -i *.txt` | Interactive deletion (confirm each) |
 
 ## Navigation & Path Management
 
 ### Current Directory: `pwd`
 
-Print the current working directory path.
+<!-- quick: pwd -->
+
+| Command | Task |
+| --- | --- |
+| `pwd` | Print the current working directory path. |
 
 ```bash
 # Show current directory
@@ -122,139 +86,101 @@ pwd
 
 ### Change Directory: `cd`
 
-Change to a different directory.
+<!-- quick: cd - -->
 
-```bash
-# Go to home directory
-cd ~
-# Go to parent directory
-cd ..
-# Go to previous directory
-cd -
-# Go to specific directory
-cd /path/to/directory
-```
+| Command | Task |
+| --- | --- |
+| `cd ~` | Go to home directory |
+| `cd ..` | Go to parent directory |
+| `cd -` | Go to previous directory |
+| `cd /path/to/directory` | Go to specific directory |
 
-<BaseQuiz id="shell-cd-1" correct="A">
-  <template #question>
-    What does <code>cd ~</code> do?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Changes to the home directory</BaseQuizOption>
-  <BaseQuizOption value="B">Changes to the root directory</BaseQuizOption>
-  <BaseQuizOption value="C">Changes to the parent directory</BaseQuizOption>
-  <BaseQuizOption value="D">Creates a new directory</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>~</code> symbol is a shortcut for the home directory. <code>cd ~</code> navigates to your home directory, which is equivalent to <code>cd $HOME</code> or <code>cd /home/username</code>.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz shell-cd-1
+What does `cd ~` do?
+
+- [x] Changes to the home directory
+- [ ] Changes to the root directory
+- [ ] Changes to the parent directory
+- [ ] Creates a new directory
+
+The `~` symbol is a shortcut for the home directory. `cd ~` navigates to your home directory, which is equivalent to `cd $HOME` or `cd /home/username`.
+:::
 
 ### Directory Tree: `tree`
 
-Display directory structure in tree format.
-
-```bash
-# Show directory tree
-tree
-# Limit depth to 2 levels
-tree -L 2
-# Show only directories
-tree -d
-```
+| Command | Task |
+| --- | --- |
+| `tree` | Show directory tree |
+| `tree -L 2` | Limit depth to 2 levels |
+| `tree -d` | Show only directories |
 
 ## Text Processing & Search
 
 ### View Files: `cat` / `less` / `head` / `tail`
 
-Display file contents in different ways.
+<!-- quick: head -n 10 README.md -->
 
-```bash
-# Display entire file
-cat file.txt
-# View file page by page
-less file.txt
-# Show first 10 lines
-head file.txt
-# Show last 10 lines
-tail file.txt
-# Show last 20 lines
-tail -n 20 file.txt
-# Follow file changes (useful for logs)
-tail -f logfile.txt
-```
+| Command | Task |
+| --- | --- |
+| `cat file.txt` | Display entire file |
+| `less file.txt` | View file page by page |
+| `head file.txt` | Show first 10 lines |
+| `tail file.txt` | Show last 10 lines |
+| `tail -n 20 file.txt` | Show last 20 lines |
+| `tail -f logfile.txt` | Follow file changes (useful for logs) |
 
 ### Search in Files: `grep`
 
-Search for patterns in text files.
+<!-- quick: grep -n 'TODO' README.md -->
 
-```bash
-# Search for pattern in file
-grep "pattern" file.txt
-# Case-insensitive search
-grep -i "pattern" file.txt
-# Search recursively in directories
-grep -r "pattern" directory/
-# Show line numbers
-grep -n "pattern" file.txt
-# Count matching lines
-grep -c "pattern" file.txt
-```
+| Command | Task |
+| --- | --- |
+| `grep "pattern" file.txt` | Search for pattern in file |
+| `grep -i "pattern" file.txt` | Case-insensitive search |
+| `grep -r "pattern" directory/` | Search recursively in directories |
+| `grep -n "pattern" file.txt` | Show line numbers |
+| `grep -c "pattern" file.txt` | Count matching lines |
 
-<BaseQuiz id="shell-grep-1" correct="B">
-  <template #question>
-    What does <code>grep -r "pattern" directory/</code> do?
-  </template>
-  
-  <BaseQuizOption value="A">Searches only in the current file</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Searches recursively through all files in the directory</BaseQuizOption>
-  <BaseQuizOption value="C">Replaces the pattern in files</BaseQuizOption>
-  <BaseQuizOption value="D">Deletes files containing the pattern</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>-r</code> flag makes grep search recursively through all files and subdirectories. This is useful for finding text patterns across an entire directory tree.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz shell-grep-1
+What does `grep -r "pattern" directory/` do?
+
+- [ ] Searches only in the current file
+- [x] Searches recursively through all files in the directory
+- [ ] Replaces the pattern in files
+- [ ] Deletes files containing the pattern
+
+The `-r` flag makes grep search recursively through all files and subdirectories. This is useful for finding text patterns across an entire directory tree.
+:::
 
 ### Find Files: `find`
 
-Locate files and directories based on criteria.
+<!-- quick: find . -type f -name '*.sh' -->
 
-```bash
-# Find files by name
-find . -name "*.txt"
-# Find files by type
-find . -type f -name "config*"
-# Find directories
-find . -type d -name "backup"
-# Find files modified in last 7 days
-find . -mtime -7
-# Find and execute command
-find . -name "*.log" -delete
-```
+| Command | Task |
+| --- | --- |
+| `find . -name "*.txt"` | Find files by name |
+| `find . -type f -name "config*"` | Find files by type |
+| `find . -type d -name "backup"` | Find directories |
+| `find . -mtime -7` | Find files modified in last 7 days |
+| `find . -name "*.log" -delete` | Find and execute command |
 
 ### Text Manipulation: `sed` / `awk` / `sort`
 
-Process and manipulate text data.
-
-```bash
-# Replace text in file
-sed 's/old/new/g' file.txt
-# Extract specific columns
-awk '{print $1, $3}' file.txt
-# Sort file contents
-sort file.txt
-# Remove duplicate lines
-sort file.txt | uniq
-# Count word frequency
-cat file.txt | tr ' ' '\n' | sort | uniq -c
-```
+| Command | Task |
+| --- | --- |
+| `sed 's/old/new/g' file.txt` | Replace text in file |
+| `awk '{print $1, $3}' file.txt` | Extract specific columns |
+| `sort file.txt` | Sort file contents |
+| `sort file.txt \| uniq` | Remove duplicate lines |
+| `cat file.txt \| tr ' ' '\n' \| sort \| uniq -c` | Count word frequency |
 
 ## File Permissions & Ownership
 
 ### View Permissions: `ls -l`
 
-Display detailed file permissions and ownership.
+| Command | Task |
+| --- | --- |
+| `ls -l` | Display detailed file permissions and ownership. |
 
 ```bash
 # Show detailed file information
@@ -266,52 +192,38 @@ ls -l
 
 ### Change Permissions: `chmod`
 
-Modify file and directory permissions.
+| Command | Task |
+| --- | --- |
+| `chmod +x script.sh` | Give execute permission to owner |
+| `chmod 755 file.txt` | Set specific permissions (755) |
+| `chmod go-w file.txt` | Remove write permission for group/others |
+| `chmod -R 644 directory/` | Recursive permission change |
 
-```bash
-# Give execute permission to owner
-chmod +x script.sh
-# Set specific permissions (755)
-chmod 755 file.txt
-# Remove write permission for group/others
-chmod go-w file.txt
-# Recursive permission change
-chmod -R 644 directory/
-```
+:::quiz shell-chmod-1
+What does `chmod 755 file.txt` set?
 
-<BaseQuiz id="shell-chmod-1" correct="C">
-  <template #question>
-    What does <code>chmod 755 file.txt</code> set?
-  </template>
-  
-  <BaseQuizOption value="A">Read, write, execute for all users</BaseQuizOption>
-  <BaseQuizOption value="B">Read and write for owner, read for others</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Read, write, execute for owner; read, execute for group and others</BaseQuizOption>
-  <BaseQuizOption value="D">Read only for all users</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>chmod 755</code> sets permissions as: owner = 7 (rwx), group = 5 (r-x), others = 5 (r-x). This is a common permission set for executable files and directories.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Read, write, execute for all users
+- [ ] Read and write for owner, read for others
+- [x] Read, write, execute for owner; read, execute for group and others
+- [ ] Read only for all users
+
+`chmod 755` sets permissions as: owner = 7 (rwx), group = 5 (r-x), others = 5 (r-x). This is a common permission set for executable files and directories.
+:::
 
 ### Change Ownership: `chown` / `chgrp`
 
-Change file owner and group.
-
-```bash
-# Change owner
-chown newowner file.txt
-# Change owner and group
-chown newowner:newgroup file.txt
-# Change group only
-chgrp newgroup file.txt
-# Recursive ownership change
-chown -R user:group directory/
-```
+| Command | Task |
+| --- | --- |
+| `chown newowner file.txt` | Change owner |
+| `chown newowner:newgroup file.txt` | Change owner and group |
+| `chgrp newgroup file.txt` | Change group only |
+| `chown -R user:group directory/` | Recursive ownership change |
 
 ### Permission Numbers
 
-Understanding numeric permission notation.
+| Command | Task |
+| --- | --- |
+| `755 = rwxr-xr-x` | Understanding numeric permission notation. |
 
 ```text
 # Permission calculation:
@@ -326,73 +238,52 @@ Understanding numeric permission notation.
 
 ### View Processes: `ps` / `top` / `htop`
 
-Display information about running processes.
-
-```bash
-# Show processes for current user
-ps
-# Show all processes with details
-ps aux
-# Show processes in tree format
-ps -ef --forest
-# Interactive process viewer
-top
-# Enhanced process viewer (if available)
-htop
-```
+| Command | Task |
+| --- | --- |
+| `ps` | Show processes for current user |
+| `ps aux` | Show all processes with details |
+| `ps -ef --forest` | Show processes in tree format |
+| `top` | Interactive process viewer |
+| `htop` | Enhanced process viewer (if available) |
 
 ### Background Jobs: `&` / `jobs` / `fg` / `bg`
 
-Manage background and foreground processes.
-
-```bash
-# Run command in background
-command &
-# List active jobs
-jobs
-# Bring job to foreground
-fg %1
-# Send job to background
-bg %1
-# Suspend current process
-Ctrl+Z
-```
+| Command | Task |
+| --- | --- |
+| `command &` | Run command in background |
+| `jobs` | List active jobs |
+| `fg %1` | Bring job to foreground |
+| `bg %1` | Send job to background |
+| `Ctrl+Z` | Suspend current process |
 
 ### Kill Processes: `kill` / `killall`
 
-Terminate processes by PID or name.
-
-```bash
-# Kill process by PID
-kill 1234
-# Force kill process
-kill -9 1234
-# Kill all processes with name
-killall firefox
-# Send specific signal
-kill -TERM 1234
-```
+| Command | Task |
+| --- | --- |
+| `kill 1234` | Kill process by PID |
+| `kill -9 1234` | Force kill process |
+| `killall firefox` | Kill all processes with name |
+| `kill -TERM 1234` | Send specific signal |
 
 ### System Monitoring: `free` / `df` / `du`
 
-Monitor system resources and disk usage.
-
-```bash
-# Show memory usage
-free -h
-# Show disk space
-df -h
-# Show directory size
-du -sh directory/
-# Show largest directories
-du -h --max-depth=1 | sort -hr
-```
+| Command | Task |
+| --- | --- |
+| `free -h` | Show memory usage |
+| `df -h` | Show disk space |
+| `du -sh directory/` | Show directory size |
+| `du -h --max-depth=1 \| sort -hr` | Show largest directories |
 
 ## Input/Output Redirection
 
 ### Redirection: `>` / `>>` / `<`
 
-Redirect command output and input.
+| Command | Task |
+| --- | --- |
+| `command > output.txt` | Redirect output to file (overwrite) |
+| `command >> output.txt` | Append output to file |
+| `command > output.txt 2>&1` | Redirect both output and errors |
+| `command > /dev/null` | Discard output |
 
 ```bash
 # Redirect output to file (overwrite)
@@ -407,48 +298,33 @@ command > output.txt 2>&1
 command > /dev/null
 ```
 
-<BaseQuiz id="shell-redirect-1" correct="B">
-  <template #question>
-    What is the difference between <code>></code> and <code>>></code> in shell redirection?
-  </template>
-  
-  <BaseQuizOption value="A"><code>></code> appends, <code>>></code> overwrites</BaseQuizOption>
-  <BaseQuizOption value="B" correct><code>></code> overwrites the file, <code>>></code> appends to the file</BaseQuizOption>
-  <BaseQuizOption value="C"><code>></code> redirects stdout, <code>>></code> redirects stderr</BaseQuizOption>
-  <BaseQuizOption value="D">There is no difference</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>></code> operator overwrites the target file if it exists, while <code>>></code> appends output to the end of the file. Use <code>>></code> when you want to preserve existing content.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz shell-redirect-1
+What is the difference between `>` and `>>` in shell redirection?
+
+- [ ] `>` appends, `>>` overwrites
+- [x] `>` overwrites the file, `>>` appends to the file
+- [ ] `>` redirects stdout, `>>` redirects stderr
+- [ ] There is no difference
+
+The `>` operator overwrites the target file if it exists, while `>>` appends output to the end of the file. Use `>>` when you want to preserve existing content.
+:::
 
 ### Pipes: `|`
 
-Chain commands together using pipes.
-
-```bash
-# Basic pipe usage
-command1 | command2
-# Multiple pipes
-cat file.txt | grep "pattern" | sort | uniq
-# Count lines in output
-ps aux | wc -l
-# Page through long output
-ls -la | less
-```
+| Command | Task |
+| --- | --- |
+| `command1 \| command2` | Basic pipe usage |
+| `cat file.txt \| grep "pattern" \| sort \| uniq` | Multiple pipes |
+| `ps aux \| wc -l` | Count lines in output |
+| `ls -la \| less` | Page through long output |
 
 ### Tee: `tee`
 
-Write output to both file and stdout.
-
-```bash
-# Save output and display it
-command | tee output.txt
-# Append to file
-command | tee -a output.txt
-# Multiple outputs
-command | tee file1.txt file2.txt
-```
+| Command | Task |
+| --- | --- |
+| `command \| tee output.txt` | Save output and display it |
+| `command \| tee -a output.txt` | Append to file |
+| `command \| tee file1.txt file2.txt` | Multiple outputs |
 
 ### Here Documents: `<<`
 
@@ -472,7 +348,9 @@ EOF
 
 ### Variables: Assignment & Usage
 
-Create and use shell variables.
+| Command | Task |
+| --- | --- |
+| `name="Alice"` | Create and use shell variables. |
 
 ```bash
 # Assign variables (no spaces around =)
@@ -489,7 +367,10 @@ date_today=$(date +%Y-%m-%d)
 
 ### Environment Variables: `export` / `env`
 
-Manage environment variables.
+| Command | Task |
+| --- | --- |
+| `env` | View all environment variables |
+| `unset MY_VAR` | Unset variable |
 
 ```bash
 # Export variable to environment
@@ -506,24 +387,22 @@ unset MY_VAR
 
 ### Special Variables
 
-Built-in shell variables with special meanings.
-
-```bash
-# Script arguments
-$0  # Script name
-$1, $2, $3...  # First, second, third argument
-$#  # Number of arguments
-$@  # All arguments as separate words
-$*  # All arguments as single word
-$?  # Exit status of last command
-# Process information
-$$  # Current shell PID
-$!  # PID of last background command
-```
+| Command | Task |
+| --- | --- |
+| `$0` | Script name |
+| `$1, $2, $3...` | First, second, third argument |
+| `$#` | Number of arguments |
+| `$@` | All arguments as separate words |
+| `$*` | All arguments as single word |
+| `$?` | Exit status of last command |
+| `$$` | Current shell PID |
+| `$!` | PID of last background command |
 
 ### Parameter Expansion
 
-Advanced variable manipulation techniques.
+| Command | Task |
+| --- | --- |
+| `${name:-Guest}` | Advanced variable manipulation techniques. |
 
 ```bash
 # Default values
@@ -542,7 +421,10 @@ ${var%%pattern}  # Remove longest match from end
 
 ### Script Structure
 
-Basic script format and execution.
+| Command | Task |
+| --- | --- |
+| `chmod +x script.sh` | Make script executable |
+| `./script.sh` | Run script |
 
 ```bash
 #!/bin/bash
@@ -561,7 +443,9 @@ chmod +x script.sh
 
 ### Conditional Statements: `if`
 
-Control script flow with conditions.
+| Command | Task |
+| --- | --- |
+| `if [ -f file.txt ]; then echo "Found"; fi` | Control script flow with conditions. |
 
 ```bash
 #!/bin/bash
@@ -584,7 +468,9 @@ fi
 
 ### Loops: `for` / `while`
 
-Repeat commands using loops.
+| Command | Task |
+| --- | --- |
+| `for f in *.txt; do echo "$f"; done` | Repeat commands using loops. |
 
 ```bash
 #!/bin/bash
@@ -606,7 +492,9 @@ done
 
 ### Functions
 
-Create reusable code blocks.
+| Command | Task |
+| --- | --- |
+| `greet() { echo "Hello, $1"; }` | Create reusable code blocks. |
 
 ```bash
 #!/bin/bash
@@ -630,7 +518,12 @@ echo "Sum: $result"
 
 ### Network Commands
 
-Test connectivity and network configuration.
+| Command | Task |
+| --- | --- |
+| `ping -c 4 google.com` | Send only 4 packets |
+| `dig google.com` | Network configuration |
+| `ip addr show` | Show IP addresses |
+| `ip route show` | Show routing table |
 
 ```bash
 # Test network connectivity
@@ -649,24 +542,25 @@ curl -O https://example.com/file.txt
 
 ### System Information: `uname` / `whoami` / `date`
 
-Get system and user information.
-
-```bash
-# System information
-uname -a      # All system info
-uname -r      # Kernel version
-hostname      # Computer name
-whoami        # Current username
-id            # User ID and groups
-# Date and time
-date          # Current date/time
-date +%Y-%m-%d # Custom format
-uptime        # System uptime
-```
+| Command | Task |
+| --- | --- |
+| `uname -a` | All system info |
+| `uname -r` | Kernel version |
+| `hostname` | Computer name |
+| `whoami` | Current username |
+| `id` | User ID and groups |
+| `date` | Current date/time |
+| `date +%Y-%m-%d` | Custom format |
+| `uptime` | System uptime |
 
 ### Archive & Compression: `tar` / `zip`
 
-Create and extract compressed archives.
+| Command | Task |
+| --- | --- |
+| `tar -czf archive.tar.gz directory/` | Create tar archive |
+| `tar -xzf archive.tar.gz` | Extract tar archive |
+| `zip -r archive.zip directory/` | Create zip archive |
+| `unzip archive.zip` | Extract zip archive |
 
 ```bash
 # Create tar archive
@@ -684,43 +578,34 @@ unzip -l archive.zip
 
 ### File Transfer: `scp` / `rsync`
 
-Transfer files between systems.
-
-```bash
-# Copy file to remote server
-scp file.txt user@server:/path/to/destination
-# Copy from remote server
-scp user@server:/path/to/file.txt .
-# Sync directories (local to remote)
-rsync -avz local_dir/ user@server:/remote_dir/
-# Sync with delete (mirror)
-rsync -avz --delete local_dir/ user@server:/remote_dir/
-```
+| Command | Task |
+| --- | --- |
+| `scp file.txt user@server:/path/to/destination` | Copy file to remote server |
+| `scp user@server:/path/to/file.txt .` | Copy from remote server |
+| `rsync -avz local_dir/ user@server:/remote_dir/` | Sync directories (local to remote) |
+| `rsync -avz --delete local_dir/ user@server:/remote_dir/` | Sync with delete (mirror) |
 
 ## Command History & Shortcuts
 
 ### Command History: `history`
 
-View and reuse previous commands.
-
-```bash
-# Show command history
-history
-# Show last 10 commands
-history 10
-# Execute previous command
-!!
-# Execute command by number
-!123
-# Execute last command starting with 'ls'
-!ls
-# Search history interactively
-Ctrl+R
-```
+| Command | Task |
+| --- | --- |
+| `history` | Show command history |
+| `history 10` | Show last 10 commands |
+| `!!` | Execute previous command |
+| `!123` | Execute command by number |
+| `!ls` | Execute last command starting with 'ls' |
+| `Ctrl+R` | Search history interactively |
 
 ### History Expansion
 
-Reuse parts of previous commands.
+| Command | Task |
+| --- | --- |
+| `!$` | Last argument of previous command |
+| `!^` | First argument of previous command |
+| `!*` | All arguments of previous command |
+| `cd !$` | Goes to /very/long/path/to/file.txt |
 
 ```bash
 # Last command's arguments
@@ -734,49 +619,39 @@ cd !$  # Goes to /very/long/path/to/file.txt
 
 ### Keyboard Shortcuts
 
-Essential shortcuts for efficient command line usage.
-
-```bash
-# Navigation
-Ctrl+A  # Move to beginning of line
-Ctrl+E  # Move to end of line
-Ctrl+F  # Move forward one character
-Ctrl+B  # Move backward one character
-Alt+F   # Move forward one word
-Alt+B   # Move backward one word
-# Editing
-Ctrl+U  # Clear line before cursor
-Ctrl+K  # Clear line after cursor
-Ctrl+W  # Delete word before cursor
-Ctrl+Y  # Paste last deleted text
-# Process control
-Ctrl+C  # Interrupt current command
-Ctrl+Z  # Suspend current command
-Ctrl+D  # Exit shell or EOF
-```
+| Command | Task |
+| --- | --- |
+| `Ctrl+A` | Move to beginning of line |
+| `Ctrl+E` | Move to end of line |
+| `Ctrl+F` | Move forward one character |
+| `Ctrl+B` | Move backward one character |
+| `Alt+F` | Move forward one word |
+| `Alt+B` | Move backward one word |
+| `Ctrl+U` | Clear line before cursor |
+| `Ctrl+K` | Clear line after cursor |
+| `Ctrl+W` | Delete word before cursor |
+| `Ctrl+Y` | Paste last deleted text |
+| `Ctrl+C` | Interrupt current command |
+| `Ctrl+Z` | Suspend current command |
+| `Ctrl+D` | Exit shell or EOF |
 
 ## Command Combinations & Tips
 
 ### Useful Command Combinations
 
-Powerful one-liners for common tasks.
-
-```bash
-# Find and replace text in multiple files
-find . -name "*.txt" -exec sed -i 's/old/new/g' {} \;
-# Find largest files in current directory
-du -ah . | sort -rh | head -10
-# Monitor log file for specific pattern
-tail -f /var/log/syslog | grep "ERROR"
-# Count files in directory
-ls -1 | wc -l
-# Create backup with timestamp
-cp file.txt file.txt.backup.$(date +%Y%m%d-%H%M%S)
-```
+| Command | Task |
+| --- | --- |
+| `find . -name "*.txt" -exec sed -i 's/old/new/g' {} \;` | Find and replace text in multiple files |
+| `du -ah . \| sort -rh \| head -10` | Find largest files in current directory |
+| `tail -f /var/log/syslog \| grep "ERROR"` | Monitor log file for specific pattern |
+| `ls -1 \| wc -l` | Count files in directory |
+| `cp file.txt file.txt.backup.$(date +%Y%m%d-%H%M%S)` | Create backup with timestamp |
 
 ### Aliases & Functions
 
-Create shortcuts for frequently used commands.
+| Command | Task |
+| --- | --- |
+| `alias ll='ls -la'` | Create shortcuts for frequently used commands. |
 
 ```bash
 # Create aliases (add to ~/.bashrc)
@@ -795,7 +670,13 @@ source ~/.bashrc
 
 ### Job Control & Screen Sessions
 
-Manage long-running processes and sessions.
+| Command | Task |
+| --- | --- |
+| `nohup long_running_command &` | Start command in background |
+| `screen -S mysession` | Start screen session |
+| `screen -r mysession` | Reattach to screen |
+| `screen -ls` | List screen sessions |
+| `tmux new -s mysession` | Alternative: tmux |
 
 ```bash
 # Start command in background
@@ -815,7 +696,10 @@ tmux attach -t mysession
 
 ### System Maintenance
 
-Common system administration tasks.
+| Command | Task |
+| --- | --- |
+| `sudo apt update && sudo apt upgrade` | Update package lists (Ubuntu/Debian) |
+| `dpkg -l \| grep package_name` | Search for installed packages |
 
 ```bash
 # Check disk usage
@@ -835,12 +719,13 @@ dpkg -l | grep package_name
 
 ## Relevant Links
 
-- <router-link to="/linux">Ubuntu Commands Cheat Sheet</router-link>
-- <router-link to="/rhel">Red Hat Enterprise Linux Cheat Sheet</router-link>
-- <router-link to="/vim">Vim Commands Cheat Sheet</router-link>
-- <router-link to="/git">Git Commands Cheat Sheet</router-link>
-- <router-link to="/docker">Docker Commands Cheat Sheet</router-link>
-- <router-link to="/kubernetes">Kubernetes Commands Cheat Sheet</router-link>
-- <router-link to="/ansible">Ansible Cheat Sheet</router-link>
-- <router-link to="/devops">DevOps Cheat Sheet</router-link>
-- <router-link to="/python">Python Cheat Sheet</router-link>
+- [Ubuntu Commands Cheat Sheet](./linux.md)
+- [tmux Cheat Sheet](./tmux.md)
+- [Red Hat Enterprise Linux Cheat Sheet](./rhel.md)
+- [Vim Commands Cheat Sheet](./vim.md)
+- [Git Commands Cheat Sheet](./git.md)
+- [Docker Commands Cheat Sheet](./docker.md)
+- [Kubernetes Commands Cheat Sheet](./kubernetes.md)
+- [Ansible Cheat Sheet](./ansible.md)
+- [DevOps Cheat Sheet](./devops.md)
+- [Python Cheat Sheet](./python.md)

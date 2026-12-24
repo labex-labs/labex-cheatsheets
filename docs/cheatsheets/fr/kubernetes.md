@@ -1,37 +1,30 @@
 ---
+reference: commands
 title: 'Aide-mémoire des commandes Kubernetes | LabEx'
-description: 'Aide-mémoire des commandes Kubernetes pour kubectl. Référence rapide pour pods, deployments, services, ingress, config maps, secrets, logs, exec, scaling, rollout et dépannage.'
+description: 'Vérifiez le contexte de kubectl, cherchez les pods dans tous les espaces de noms et consultez les déploiements, services et événements récents.'
 pdfUrl: '/cheatsheets/pdf/kubernetes-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Aide-mémoire des commandes Kubernetes
-</base-title>
+# Aide-mémoire des commandes Kubernetes
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/fr/learn/kubernetes">Pratiquer les commandes Kubernetes avec des labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Utilisez cet aide-mémoire des commandes Kubernetes comme référence rapide pour les workflows kubectl : accès cluster, pods, deployments, services, ingress, namespaces, config maps, secrets, logs, exec, scaling, rollouts, inspection des ressources et dépannage.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Pratiquer les commandes Kubernetes avec des labs](https://labex.io/fr/learn/kubernetes)
+>
+> Utilisez cet aide-mémoire des commandes Kubernetes comme référence rapide pour les workflows kubectl : accès cluster, pods, deployments, services, ingress, namespaces, config maps, secrets, logs, exec, scaling, rollouts, inspection des ressources et dépannage.
 
 ## Installation et Configuration
 
 ### Installer kubectl
 
-Installez l'outil de ligne de commande Kubernetes.
+| Commande | Action |
+| --- | --- |
+| `brew install kubectl` | macOS avec Homebrew |
+| `choco install kubernetes-cli` | Windows avec Chocolatey |
 
 ```bash
 # macOS avec Homebrew
 brew install kubectl
 # Linux (binaire officiel)
-curl -LO "https://dl.k8s.io/release/$(curl -L -s
-https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kube
-ctl"
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
 chmod +x kubectl
 sudo mv kubectl /usr/local/bin/
 # Windows avec Chocolatey
@@ -40,381 +33,255 @@ choco install kubernetes-cli
 
 ### Vérifier l'Installation
 
-Vérifiez la version de kubectl et la connexion au cluster.
-
-```bash
-# Vérifier la version de kubectl
-kubectl version --client
-# Vérifier les versions client et serveur
-kubectl version
-# Obtenir les informations du cluster
-kubectl cluster-info
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl version --client` | Vérifier la version de kubectl |
+| `kubectl version` | Vérifier les versions client et serveur |
+| `kubectl cluster-info` | Obtenir les informations du cluster |
 
 ### Configurer kubectl
 
-Configurez l'accès au cluster et le contexte.
-
-```bash
-# Voir la configuration actuelle
-kubectl config view
-# Lister tous les contextes
-kubectl config get-contexts
-# Basculer vers un contexte
-kubectl config use-context my-cluster
-# Définir l'espace de noms par défaut
-kubectl config set-context --current --namespace=my-
-namespace
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl config view` | Voir la configuration actuelle |
+| `kubectl config get-contexts` | Lister tous les contextes |
+| `kubectl config use-context my-cluster` | Basculer vers un contexte |
+| `kubectl config set-context --current --namespace=my-namespace` | Définir l'espace de noms par défaut |
 
 ### Configuration Minikube
 
-Cluster Kubernetes local rapide pour le développement.
-
-```bash
-# Démarrer Minikube
-minikube start
-# Vérifier le statut
-minikube status
-# Accéder au tableau de bord
-minikube dashboard
-# Arrêter le cluster
-minikube stop
-```
+| Commande | Action |
+| --- | --- |
+| `minikube start` | Démarrer Minikube |
+| `minikube status` | Vérifier le statut |
+| `minikube dashboard` | Accéder au tableau de bord |
+| `minikube stop` | Arrêter le cluster |
 
 ## Commandes de Base et Informations sur le Cluster
 
 ### Informations sur le Cluster : `kubectl cluster-info`
 
-Afficher les détails essentiels du cluster et les points d'accès des services.
+<!-- quick: kubectl cluster-info -->
 
-```bash
-# Obtenir les informations du cluster
-kubectl cluster-info
-# Obtenir la configuration du cluster
-kubectl config view
-# Vérifier les ressources API disponibles
-kubectl api-resources
-# Afficher les versions API supportées
-kubectl api-versions
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl cluster-info` | Obtenir les informations du cluster |
+| `kubectl config view` | Obtenir la configuration du cluster |
+| `kubectl api-resources` | Vérifier les ressources API disponibles |
+| `kubectl api-versions` | Afficher les versions API supportées |
 
 ### Gestion des Nœuds : `kubectl get nodes`
 
-Visualiser et gérer les nœuds du cluster.
+<!-- quick: kubectl get nodes -->
 
-```bash
-# Lister tous les nœuds
-kubectl get nodes
-# Informations détaillées sur les nœuds
-kubectl get nodes -o wide
-# Décrire un nœud spécifique
-kubectl describe node
-# Obtenir l'utilisation des ressources du nœud
-kubectl top nodes
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl get nodes` | Lister tous les nœuds |
+| `kubectl get nodes -o wide` | Informations détaillées sur les nœuds |
+| `kubectl describe node worker-1` | Décrire un nœud spécifique |
+| `kubectl top nodes` | Obtenir l'utilisation des ressources du nœud |
 
 ### Opérations sur les Espaces de Noms : `kubectl get namespaces`
 
-Organiser et isoler les ressources à l'aide des espaces de noms.
+<!-- quick: kubectl get namespaces -->
 
-```bash
-# Lister tous les espaces de noms
-kubectl get namespaces
-# Créer un espace de noms
-kubectl create namespace my-
-namespace
-# Supprimer un espace de noms
-kubectl delete namespace my-
-namespace
-# Obtenir les ressources dans un espace de noms spécifique
-kubectl get all -n my-namespace
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl get namespaces` | Lister tous les espaces de noms |
+| `kubectl create namespace my-namespace` | Créer un espace de noms |
+| `kubectl delete namespace my-namespace` | Supprimer un espace de noms |
+| `kubectl get all -n my-namespace` | Obtenir les ressources dans un espace de noms spécifique |
 
-<BaseQuiz id="kubernetes-namespace-1" correct="B">
-  <template #question>
-    Quel est l'objectif principal des espaces de noms Kubernetes ?
-  </template>
-  
-  <BaseQuizOption value="A">Améliorer les performances du cluster</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Organiser et isoler les ressources au sein d'un cluster</BaseQuizOption>
-  <BaseQuizOption value="C">Connecter les clusters entre eux</BaseQuizOption>
-  <BaseQuizOption value="D">Stocker les images de conteneurs</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Les espaces de noms fournissent un moyen de diviser les ressources du cluster entre plusieurs utilisateurs ou équipes. Ils aident à organiser les ressources et fournissent une portée pour les noms, vous permettant d'avoir des ressources portant le même nom dans différents espaces de noms.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kubernetes-namespace-1
+Quel est l'objectif principal des espaces de noms Kubernetes ?
+
+- [ ] Améliorer les performances du cluster
+- [x] Organiser et isoler les ressources au sein d'un cluster
+- [ ] Connecter les clusters entre eux
+- [ ] Stocker les images de conteneurs
+
+Les espaces de noms fournissent un moyen de diviser les ressources du cluster entre plusieurs utilisateurs ou équipes. Ils aident à organiser les ressources et fournissent une portée pour les noms, vous permettant d'avoir des ressources portant le même nom dans différents espaces de noms.
+:::
 
 ## Gestion des Pods
 
 ### Créer et Exécuter des Pods : `kubectl run` / `kubectl create`
 
-Lancer des conteneurs et gérer leur cycle de vie.
-
-```bash
-# Exécuter un pod simple
-kubectl run nginx --image=nginx
-# Créer un pod à partir d'un fichier YAML
-kubectl create -f pod.yaml
-# Exécuter un pod avec une commande
-kubectl run busybox --image=busybox -- echo "Hello
-World"
-# Créer un job
-kubectl create job hello --image=busybox:1.28 -- echo
-"Hello World"
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl run nginx --image=nginx` | Exécuter un pod simple |
+| `kubectl create -f pod.yaml` | Créer un pod à partir d'un fichier YAML |
+| `kubectl run busybox --image=busybox -- echo "Hello World"` | Exécuter un pod avec une commande |
+| `kubectl create job hello --image=busybox:1.28 -- echo "Hello World"` | Créer un job |
 
 ### Voir les Informations sur les Pods : `kubectl get pods`
 
-Lister et inspecter les pods en cours d'exécution.
+<!-- quick: kubectl get pods -A -->
 
-```bash
-# Lister tous les pods dans l'espace de noms par défaut
-kubectl get pods
-# Lister les pods avec plus de détails
-kubectl get pods -o wide
-# Lister les pods dans tous les espaces de noms
-kubectl get pods --all-namespaces
-# Surveiller les changements d'état des pods
-kubectl get pods --watch
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl get pods` | Lister tous les pods dans l'espace de noms par défaut |
+| `kubectl get pods -o wide` | Lister les pods avec plus de détails |
+| `kubectl get pods --all-namespaces` | Lister les pods dans tous les espaces de noms |
+| `kubectl get pods --watch` | Surveiller les changements d'état des pods |
 
-<BaseQuiz id="kubernetes-pods-1" correct="C">
-  <template #question>
-    Que fait <code>kubectl get pods --all-namespaces</code> ?
-  </template>
-  
-  <BaseQuizOption value="A">Liste uniquement les pods en cours d'exécution</BaseQuizOption>
-  <BaseQuizOption value="B">Liste les pods dans l'espace de noms par défaut</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Liste les pods dans tous les espaces de noms du cluster</BaseQuizOption>
-  <BaseQuizOption value="D">Supprime tous les pods</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Le drapeau <code>--all-namespaces</code> (ou <code>-A</code>) affiche les pods de tous les espaces de noms, pas seulement de l'espace de noms par défaut. Ceci est utile pour une visibilité à l'échelle du cluster.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kubernetes-pods-1
+Que fait `kubectl get pods --all-namespaces` ?
+
+- [ ] Liste uniquement les pods en cours d'exécution
+- [ ] Liste les pods dans l'espace de noms par défaut
+- [x] Liste les pods dans tous les espaces de noms du cluster
+- [ ] Supprime tous les pods
+
+Le drapeau `--all-namespaces` (ou `-A`) affiche les pods de tous les espaces de noms, pas seulement de l'espace de noms par défaut. Ceci est utile pour une visibilité à l'échelle du cluster.
+:::
 
 ### Détails des Pods : `kubectl describe pod`
 
-Obtenir des informations complètes sur des pods spécifiques.
-
-```bash
-# Décrire un pod spécifique
-kubectl describe pod
-# Décrire un pod dans un espace de noms spécifique
-kubectl describe pod  -n
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl describe pod web` | Décrire un pod spécifique |
+| `kubectl describe pod web -n default` | Décrire un pod dans un espace de noms spécifique |
 
 ### Opérations sur les Pods : `kubectl exec` / `kubectl delete`
 
-Exécuter des commandes dans les pods et gérer le cycle de vie des pods.
-
-```bash
-# Obtenir les logs du pod
-kubectl logs
-# Suivre les logs en temps réel
-kubectl logs -f
-# Exécuter une commande dans le pod
-kubectl exec -it  -- /bin/bash
-# Exécuter une commande dans un conteneur spécifique
-kubectl exec -it  -c  -- sh
-# Supprimer un pod
-kubectl delete pod
-# Supprimer un pod de force
-kubectl delete pod  --grace-period=0 --force
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl logs web` | Obtenir les logs du pod |
+| `kubectl logs -f web` | Suivre les logs en temps réel |
+| `kubectl exec -it web -- /bin/bash` | Exécuter une commande dans le pod |
+| `kubectl exec -it web -c nginx -- sh` | Exécuter une commande dans un conteneur spécifique |
+| `kubectl delete pod web` | Supprimer un pod |
+| `kubectl delete pod web --grace-period=0 --force` | Supprimer un pod de force |
 
 ## Déploiements et ReplicaSets
 
 ### Créer des Déploiements : `kubectl create deployment`
 
-Déployer et gérer des applications de manière déclarative.
+| Commande | Action |
+| --- | --- |
+| `kubectl create deployment nginx --image=nginx` | Créer un déploiement |
+| `kubectl create deployment webapp --image=nginx --replicas=3` | Créer un déploiement avec des réplicas |
+| `kubectl apply -f deployment.yaml` | Créer à partir d'un fichier YAML |
+| `kubectl expose deployment nginx --port=80 --type=LoadBalancer` | Exposer le déploiement comme service |
 
-```bash
-# Créer un déploiement
-kubectl create deployment nginx --image=nginx
-# Créer un déploiement avec des réplicas
-kubectl create deployment webapp --image=nginx --
-replicas=3
-# Créer à partir d'un fichier YAML
-kubectl apply -f deployment.yaml
-# Exposer le déploiement comme service
-kubectl expose deployment nginx --port=80 --
-type=LoadBalancer
-```
+:::quiz kubernetes-deployment-1
+Quel est l'objectif principal d'un Déploiement Kubernetes ?
 
-<BaseQuiz id="kubernetes-deployment-1" correct="A">
-  <template #question>
-    Quel est l'objectif principal d'un Déploiement Kubernetes ?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Gérer et maintenir un nombre souhaité de réplicas de pods</BaseQuizOption>
-  <BaseQuizOption value="B">Exposer les pods au trafic externe</BaseQuizOption>
-  <BaseQuizOption value="C">Stocker des données de configuration</BaseQuizOption>
-  <BaseQuizOption value="D">Gérer les nœuds du cluster</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Un Déploiement gère un ReplicaSet, qui assure qu'un nombre spécifié de réplicas de pods est en cours d'exécution. Il fournit des mises à jour déclaratives, des mises à jour progressives et des capacités de retour en arrière.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [x] Gérer et maintenir un nombre souhaité de réplicas de pods
+- [ ] Exposer les pods au trafic externe
+- [ ] Stocker des données de configuration
+- [ ] Gérer les nœuds du cluster
+
+Un Déploiement gère un ReplicaSet, qui assure qu'un nombre spécifié de réplicas de pods est en cours d'exécution. Il fournit des mises à jour déclaratives, des mises à jour progressives et des capacités de retour en arrière.
+:::
 
 ### Gérer les Déploiements : `kubectl get deployments`
 
-Visualiser et contrôler l'état et la configuration du déploiement.
+<!-- quick: kubectl get deployments -->
 
-```bash
-# Lister les déploiements
-kubectl get deployments
-# Décrire le déploiement
-kubectl describe deployment
-# Éditer le déploiement
-kubectl edit deployment
-# Supprimer le déploiement
-kubectl delete deployment
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl get deployments` | Lister les déploiements |
+| `kubectl describe deployment nginx` | Décrire le déploiement |
+| `kubectl edit deployment nginx` | Éditer le déploiement |
+| `kubectl delete deployment nginx` | Supprimer le déploiement |
 
 ### Mise à l'Échelle : `kubectl scale`
 
-Ajuster le nombre de réplicas en cours d'exécution.
+| Commande | Action |
+| --- | --- |
+| `kubectl scale deployment nginx --replicas=5` | Mettre à l'échelle le déploiement |
+| `kubectl scale rs web-rs --replicas=3` | Mettre à l'échelle le ReplicaSet |
+| `kubectl autoscale deployment nginx --min=2 --max=10 --cpu-percent=80` | Mise à l'échelle automatique du déploiement |
 
-```bash
-# Mettre à l'échelle le déploiement
-kubectl scale deployment nginx --replicas=5
-# Mettre à l'échelle le ReplicaSet
-kubectl scale rs  --replicas=3
-# Mise à l'échelle automatique du déploiement
-kubectl autoscale deployment nginx --min=2 --max=10 --
-cpu-percent=80
-```
+:::quiz kubernetes-scale-1
+Que fait `kubectl scale deployment nginx --replicas=5` ?
 
-<BaseQuiz id="kubernetes-scale-1" correct="B">
-  <template #question>
-    Que fait <code>kubectl scale deployment nginx --replicas=5</code> ?
-  </template>
-  
-  <BaseQuizOption value="A">Crée 5 nouveaux déploiements</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Met à l'échelle le déploiement nginx pour exécuter 5 réplicas de pods</BaseQuizOption>
-  <BaseQuizOption value="C">Supprime 5 pods du déploiement</BaseQuizOption>
-  <BaseQuizOption value="D">Met à jour l'image du déploiement</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    La commande <code>scale</code> ajuste le nombre de réplicas pour un déploiement. Cette commande garantit que le déploiement nginx exécute exactement 5 réplicas de pods, en créant ou supprimant des pods si nécessaire.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Crée 5 nouveaux déploiements
+- [x] Met à l'échelle le déploiement nginx pour exécuter 5 réplicas de pods
+- [ ] Supprime 5 pods du déploiement
+- [ ] Met à jour l'image du déploiement
+
+La commande `scale` ajuste le nombre de réplicas pour un déploiement. Cette commande garantit que le déploiement nginx exécute exactement 5 réplicas de pods, en créant ou supprimant des pods si nécessaire.
+:::
 
 ### Mises à Jour Progressives : `kubectl rollout`
 
-Gérer les mises à jour de déploiement et les retours en arrière.
-
-```bash
-# Vérifier le statut du déploiement progressif
-kubectl rollout status deployment/nginx
-# Voir l'historique des déploiements progressifs
-kubectl rollout history deployment/nginx
-# Retour en arrière vers la version précédente
-kubectl rollout undo deployment/nginx
-# Retour en arrière vers une révision spécifique
-kubectl rollout undo deployment/nginx --to-revision=2
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl rollout status deployment/nginx` | Vérifier le statut du déploiement progressif |
+| `kubectl rollout history deployment/nginx` | Voir l'historique des déploiements progressifs |
+| `kubectl rollout undo deployment/nginx` | Retour en arrière vers la version précédente |
+| `kubectl rollout undo deployment/nginx --to-revision=2` | Retour en arrière vers une révision spécifique |
 
 ## Services et Réseau
 
 ### Exposer des Services : `kubectl expose`
 
-Rendre les applications accessibles via des services réseau.
+| Commande | Action |
+| --- | --- |
+| `kubectl expose deployment nginx --port=80` | Exposer le déploiement comme service ClusterIP |
+| `kubectl expose deployment nginx --port=80 --type=NodePort` | Exposer comme service NodePort |
+| `kubectl expose deployment nginx --port=80 --type=LoadBalancer` | Exposer comme LoadBalancer |
+| `kubectl apply -f service.yaml` | Créer un service à partir de YAML |
 
-```bash
-# Exposer le déploiement comme service ClusterIP
-kubectl expose deployment nginx --port=80
-# Exposer comme service NodePort
-kubectl expose deployment nginx --port=80 --
-type=NodePort
-# Exposer comme LoadBalancer
-kubectl expose deployment nginx --port=80 --
-type=LoadBalancer
-# Créer un service à partir de YAML
-kubectl apply -f service.yaml
-```
+:::quiz kubernetes-service-1
+Quel est le type de service par défaut lors de l'utilisation de `kubectl expose` ?
 
-<BaseQuiz id="kubernetes-service-1" correct="A">
-  <template #question>
-    Quel est le type de service par défaut lors de l'utilisation de <code>kubectl expose</code> ?
-  </template>
-  
-  <BaseQuizOption value="A" correct>ClusterIP</BaseQuizOption>
-  <BaseQuizOption value="B">NodePort</BaseQuizOption>
-  <BaseQuizOption value="C">LoadBalancer</BaseQuizOption>
-  <BaseQuizOption value="D">ExternalName</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    ClusterIP est le type de service par défaut. Il expose le service sur une IP interne au cluster, le rendant accessible uniquement à l'intérieur du cluster. Les types NodePort et LoadBalancer fournissent un accès externe.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [x] ClusterIP
+- [ ] NodePort
+- [ ] LoadBalancer
+- [ ] ExternalName
+
+ClusterIP est le type de service par défaut. Il expose le service sur une IP interne au cluster, le rendant accessible uniquement à l'intérieur du cluster. Les types NodePort et LoadBalancer fournissent un accès externe.
+:::
 
 ### Découverte de Services : `kubectl get services`
 
-Lister et inspecter les services dans votre cluster.
+<!-- quick: kubectl get services -->
 
-```bash
-# Lister tous les services
-kubectl get services
-# Lister les services avec plus de détails
-kubectl get svc -o wide
-# Décrire un service spécifique
-kubectl describe service
-# Obtenir les points d'accès du service
-kubectl get endpoints
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl get services` | Lister tous les services |
+| `kubectl get svc -o wide` | Lister les services avec plus de détails |
+| `kubectl describe service nginx` | Décrire un service spécifique |
+| `kubectl get endpoints` | Obtenir les points d'accès du service |
 
 ### Transfert de Ports : `kubectl port-forward`
 
-Accéder aux applications localement pour les tests et le débogage.
-
-```bash
-# Transférer le port du pod vers la machine locale
-kubectl port-forward pod/ 8080:80
-# Transférer le port du service
-kubectl port-forward svc/ 8080:80
-# Transférer le port du déploiement
-kubectl port-forward deployment/ 8080:80
-# Transférer plusieurs ports
-kubectl port-forward pod/ 8080:80 8443:443
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl port-forward pod/web 8080:80` | Transférer le port du pod vers la machine locale |
+| `kubectl port-forward svc/web 8080:80` | Transférer le port du service |
+| `kubectl port-forward deployment/web 8080:80` | Transférer le port du déploiement |
+| `kubectl port-forward pod/web 8080:80 8443:443` | Transférer plusieurs ports |
 
 ### Gestion d'Ingress
 
-Gérer l'accès externe aux services via des routes HTTP/HTTPS.
-
-```bash
-# Lister les ressources Ingress
-kubectl get ingress
-# Décrire l'Ingress
-kubectl describe ingress
-# Créer l'Ingress à partir de YAML
-kubectl apply -f ingress.yaml
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl get ingress` | Lister les ressources Ingress |
+| `kubectl describe ingress web` | Décrire l'Ingress |
+| `kubectl apply -f ingress.yaml` | Créer l'Ingress à partir de YAML |
 
 ## ConfigMaps et Secrets
 
 ### ConfigMaps : `kubectl create configmap`
 
-Stocker des données de configuration non confidentielles sous forme de paires clé-valeur.
-
-```bash
-# Créer un ConfigMap à partir de littéraux
-kubectl create configmap app-config --from-
-literal=database_url=localhost --from-literal=debug=true
-# Créer à partir d'un fichier
-kubectl create configmap app-config --from-
-file=app.properties
-# Créer à partir d'un répertoire
-kubectl create configmap app-config --from-file=config/
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl create configmap app-config --from-literal=database_url=localhost --from-literal=debug=true` | Créer un ConfigMap à partir de littéraux |
+| `kubectl create configmap app-config --from-file=app.properties` | Créer à partir d'un fichier |
+| `kubectl create configmap app-config --from-file=config/` | Créer à partir d'un répertoire |
 
 ### Utilisation de ConfigMap
 
-Utiliser des ConfigMaps dans les pods comme variables d'environnement ou volumes.
+| Commande | Action |
+| --- | --- |
+| `kubectl get configmap app-config -o yaml` | Obtenir le YAML du ConfigMap |
+| `kubectl edit configmap app-config` | Éditer le ConfigMap |
+| `kubectl delete configmap app-config` | Supprimer le ConfigMap |
 
 ```bash
 # Voir le ConfigMap
@@ -430,193 +297,140 @@ kubectl delete configmap app-config
 
 ### Secrets : `kubectl create secret`
 
-Stocker et gérer des informations sensibles comme les mots de passe et les clés API.
+| Commande | Action |
+| --- | --- |
+| `kubectl create secret generic db-secret --from-literal=username=admin --from-literal=password=secret123` | Créer un secret générique |
+| `kubectl create secret generic ssl-certs --from-file=tls.crt --from-file=tls.key` | Créer un secret à partir d'un fichier |
 
 ```bash
 # Créer un secret générique
-kubectl create secret generic db-secret --from-
-literal=username=admin --from-
-literal=password=secret123
+kubectl create secret generic db-secret --from-literal=username=admin --from-literal=password=secret123
 # Créer un secret à partir d'un fichier
-kubectl create secret generic ssl-certs --from-file=tls.crt --
-from-file=tls.key
+kubectl create secret generic ssl-certs --from-file=tls.crt --from-file=tls.key
 # Créer un secret de registre docker
-kubectl create secret docker-registry my-registry --
-docker-server=myregistry.com --docker-username=user -
--docker-password=pass
+kubectl create secret docker-registry my-registry --docker-server=myregistry.com --docker-username=user --docker-password=pass
 ```
 
 ### Gestion des Secrets
 
-Visualiser et gérer les secrets en toute sécurité.
-
-```bash
-# Lister les secrets
-kubectl get secrets
-# Décrire le secret (les valeurs sont masquées)
-kubectl describe secret db-secret
-# Décoder les valeurs de secret
-kubectl get secret db-secret -o
-jsonpath='{.data.password}' | base64 -d
-# Supprimer le secret
-kubectl delete secret db-secret
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl get secrets` | Lister les secrets |
+| `kubectl describe secret db-secret` | Décrire le secret (les valeurs sont masquées) |
+| `kubectl get secret db-secret -o jsonpath='{.data.password}' \| base64 -d` | Décoder les valeurs de secret |
+| `kubectl delete secret db-secret` | Supprimer le secret |
 
 ## Stockage et Volumes
 
 ### Volumes Persistants : `kubectl get pv`
 
-Gérer les ressources de stockage à l'échelle du cluster.
-
-```bash
-# Lister les volumes persistants
-kubectl get pv
-# Décrire le volume persistant
-kubectl describe pv
-# Créer un PV à partir de YAML
-kubectl apply -f persistent-volume.yaml
-# Supprimer le volume persistant
-kubectl delete pv
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl get pv` | Lister les volumes persistants |
+| `kubectl describe pv my-pv` | Décrire le volume persistant |
+| `kubectl apply -f persistent-volume.yaml` | Créer un PV à partir de YAML |
+| `kubectl delete pv my-pv` | Supprimer le volume persistant |
 
 ### Demandes de Volume Persistant : `kubectl get pvc`
 
-Demander des ressources de stockage pour les pods.
-
-```bash
-# Lister les PVC
-kubectl get pvc
-# Décrire le PVC
-kubectl describe pvc
-# Créer un PVC à partir de YAML
-kubectl apply -f pvc.yaml
-# Supprimer le PVC
-kubectl delete pvc
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl get pvc` | Lister les PVC |
+| `kubectl describe pvc my-pvc` | Décrire le PVC |
+| `kubectl apply -f pvc.yaml` | Créer un PVC à partir de YAML |
+| `kubectl delete pvc my-pvc` | Supprimer le PVC |
 
 ### Classes de Stockage : `kubectl get storageclass`
 
-Définir différents types de stockage avec diverses propriétés.
+| Commande | Action |
+| --- | --- |
+| `kubectl get storageclass` | Lister les classes de stockage |
+| `kubectl describe storageclass standard` | Décrire la classe de stockage |
 
 ```bash
 # Lister les classes de stockage
 kubectl get storageclass
 # Décrire la classe de stockage
-kubectl describe storageclass
+kubectl describe storageclass standard
 # Définir la classe de stockage par défaut
-kubectl patch storageclass  -p '{"metadata":
-{"annotations":{"storageclass.kubernetes.io/is-default-
-class":"true"}}}'
+kubectl patch storageclass standard -p '{"metadata": {"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'
 ```
 
 ### Opérations sur les Volumes
 
-Travailler avec différents types de volumes dans vos pods.
-
-```bash
-# Vérifier les montages de volume dans le pod
-kubectl describe pod  | grep -A5 "Mounts:"
-# Lister les volumes dans le pod
-kubectl get pod  -o yaml | grep -A10 "volumes:"
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl describe pod web \| grep -A5 "Mounts:"` | Vérifier les montages de volume dans le pod |
+| `kubectl get pod web -o yaml \| grep -A10 "volumes:"` | Lister les volumes dans le pod |
 
 ## Dépannage et Débogage
 
 ### Logs et Événements : `kubectl logs` / `kubectl get events`
 
-Examiner les logs des applications et les événements du cluster pour le débogage.
+<!-- quick: kubectl get events -->
 
-```bash
-# Voir les logs du pod
-kubectl logs
-# Suivre les logs en temps réel
-kubectl logs -f
-# Voir les logs du conteneur précédent
-kubectl logs  --previous
-# Voir les logs d'un conteneur spécifique
-kubectl logs  -c
-# Voir les événements du cluster
-kubectl get events --sort-
-by=.metadata.creationTimestamp
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl logs web` | Voir les logs du pod |
+| `kubectl logs -f web` | Suivre les logs en temps réel |
+| `kubectl logs web --previous` | Voir les logs du conteneur précédent |
+| `kubectl logs web -c nginx` | Voir les logs d'un conteneur spécifique |
+| `kubectl get events --sort-by=.metadata.creationTimestamp` | Voir les événements du cluster |
 
 ### Inspection des Ressources : `kubectl describe`
 
-Obtenir des informations détaillées sur toute ressource Kubernetes.
-
-```bash
-# Décrire le pod
-kubectl describe pod
-# Décrire le déploiement
-kubectl describe deployment
-# Décrire le service
-kubectl describe service
-# Décrire le nœud
-kubectl describe node
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl describe pod web` | Décrire le pod |
+| `kubectl describe deployment nginx` | Décrire le déploiement |
+| `kubectl describe service nginx` | Décrire le service |
+| `kubectl describe node worker-1` | Décrire le nœud |
 
 ### Utilisation des Ressources : `kubectl top`
 
-Surveiller la consommation des ressources à travers les pods et les nœuds.
-
-```bash
-# Voir l'utilisation des ressources des nœuds
-kubectl top nodes
-# Voir l'utilisation des ressources des pods
-kubectl top pods
-# Voir l'utilisation des ressources des pods dans un espace de noms
-kubectl top pods -n
-# Trier les pods par utilisation de CPU
-kubectl top pods --sort-by=cpu
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl top nodes` | Voir l'utilisation des ressources des nœuds |
+| `kubectl top pods` | Voir l'utilisation des ressources des pods |
+| `kubectl top pods -n default` | Voir l'utilisation des ressources des pods dans un espace de noms |
+| `kubectl top pods --sort-by=cpu` | Trier les pods par utilisation de CPU |
 
 ### Débogage Interactif : `kubectl exec` / `kubectl debug`
 
-Accéder aux conteneurs en cours d'exécution pour un dépannage pratique.
-
-```bash
-# Exécuter un shell interactif
-kubectl exec -it  -- /bin/bash
-# Déboguer avec un conteneur éphémère (K8s 1.23+)
-kubectl debug  -it --image=busybox
-# Copier des fichiers depuis le pod
-kubectl cp :/path/to/file ./local-file
-# Copier des fichiers vers le pod
-kubectl cp ./local-file :/path/to/destination
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl exec -it web -- /bin/bash` | Exécuter un shell interactif |
+| `kubectl debug web -it --image=busybox` | Déboguer avec un conteneur éphémère (K8s 1.23+) |
+| `kubectl cp web:/path/to/file ./local-file` | Copier des fichiers depuis le pod |
+| `kubectl cp ./local-file web:/path/to/destination` | Copier des fichiers vers le pod |
 
 ## Gestion des Ressources
 
 ### Appliquer des Ressources : `kubectl apply`
 
-Créer ou mettre à jour des ressources à l'aide de fichiers de configuration déclaratifs.
-
-```bash
-# Appliquer un seul fichier
-kubectl apply -f deployment.yaml
-# Appliquer plusieurs fichiers
-kubectl apply -f deployment.yaml -f service.yaml
-# Appliquer un répertoire entier
-kubectl apply -f ./k8s-configs/
-# Appliquer depuis une URL
-kubectl apply -f https://example.com/manifest.yaml
-# Montrer ce qui serait appliqué (essai à blanc)
-kubectl apply -f deployment.yaml --dry-run=client -o yaml
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl apply -f deployment.yaml` | Appliquer un seul fichier |
+| `kubectl apply -f deployment.yaml -f service.yaml` | Appliquer plusieurs fichiers |
+| `kubectl apply -f ./k8s-configs/` | Appliquer un répertoire entier |
+| `kubectl apply -f https://example.com/manifest.yaml` | Appliquer depuis une URL |
+| `kubectl apply -f deployment.yaml --dry-run=client -o yaml` | Montrer ce qui serait appliqué (essai à blanc) |
 
 ### Opérations sur les Ressources : `kubectl get` / `kubectl delete`
 
-Lister, inspecter et supprimer des ressources Kubernetes.
+| Commande | Action |
+| --- | --- |
+| `kubectl get all` | Obtenir toutes les ressources dans l'espace de noms |
+| `kubectl get pods -o custom-columns=NAME:.metadata.name,STATUS:.status.phase` | Obtenir les ressources avec des colonnes personnalisées |
 
 ```bash
 # Obtenir toutes les ressources dans l'espace de noms
 kubectl get all
 # Obtenir les ressources avec des colonnes personnalisées
-kubectl get pods -o custom-
-columns=NAME:.metadata.name,STATUS:.status.phase
+kubectl get pods -o custom-columns=NAME:.metadata.name,STATUS:.status.phase
 # Obtenir les ressources au format JSON/YAML
 kubectl get deployment nginx -o yaml
-kubectl get pod  -o json
+kubectl get pod web -o json
 # Supprimer des ressources
 kubectl delete -f deployment.yaml
 kubectl delete pod,service -l app=nginx
@@ -624,69 +438,59 @@ kubectl delete pod,service -l app=nginx
 
 ### Édition des Ressources : `kubectl edit` / `kubectl patch`
 
-Modifier les ressources existantes directement.
+| Commande | Action |
+| --- | --- |
+| `kubectl edit deployment nginx` | Éditer la ressource interactivement |
+| `kubectl patch deployment nginx -p '{"spec": {"replicas":3}}'` | Patch de la ressource avec fusion stratégique |
+| `kubectl replace -f updated-deployment.yaml` | Remplacer entièrement la ressource |
 
 ```bash
 # Éditer la ressource interactivement
-kubectl edit deployment
+kubectl edit deployment nginx
 # Patch de la ressource avec fusion stratégique
-kubectl patch deployment nginx -p '{"spec":
-{"replicas":3}}'
+kubectl patch deployment nginx -p '{"spec": {"replicas":3}}'
 # Patch avec fusion JSON
-kubectl patch pod  --type='json' -p='[{"op": "replace",
-"path": "/metadata/labels/env", "value": "prod"}]'
+kubectl patch pod web --type='json' -p='[{"op": "replace", "path": "/metadata/labels/env", "value": "prod"}]'
 # Remplacer entièrement la ressource
 kubectl replace -f updated-deployment.yaml
 ```
 
 ### Validation des Ressources : `kubectl diff` / `kubectl explain`
 
-Comparer les configurations et comprendre les schémas de ressources.
-
-```bash
-# Afficher les différences avant d'appliquer
-kubectl diff -f deployment.yaml
-# Expliquer la structure de la ressource
-kubectl explain pod.spec.containers
-# Expliquer avec des exemples
-kubectl explain deployment --recursive
-# Valider la ressource sans appliquer
-kubectl apply -f deployment.yaml --dry-run=client --
-validate=true
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl diff -f deployment.yaml` | Afficher les différences avant d'appliquer |
+| `kubectl explain pod.spec.containers` | Expliquer la structure de la ressource |
+| `kubectl explain deployment --recursive` | Expliquer avec des exemples |
+| `kubectl apply -f deployment.yaml --dry-run=client --validate=true` | Valider la ressource sans appliquer |
 
 ## Opérations Avancées
 
 ### Gestion des Nœuds : `kubectl cordon` / `kubectl drain`
 
-Gérer la disponibilité des nœuds pour la maintenance et les mises à jour.
-
-```bash
-# Marquer le nœud comme non planifiable
-kubectl cordon
-# Marquer le nœud comme planifiable
-kubectl uncordon
-# Vider le nœud pour maintenance
-kubectl drain  --ignore-daemonsets --delete-emptydir-
-data
-# Ajouter un "taint" au nœud
-kubectl taint nodes  key=value:NoSchedule
-# Supprimer un "taint" du nœud
-kubectl taint nodes  key:NoSchedule-
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl cordon worker-1` | Marquer le nœud comme non planifiable |
+| `kubectl uncordon worker-1` | Marquer le nœud comme planifiable |
+| `kubectl drain worker-1 --ignore-daemonsets --delete-emptydir-data` | Vider le nœud pour maintenance |
+| `kubectl taint nodes worker-1 key=value:NoSchedule` | Ajouter un "taint" au nœud |
+| `kubectl taint nodes worker-1 key:NoSchedule-` | Supprimer un "taint" du nœud |
 
 ### Étiquetage et Annotations : `kubectl label` / `kubectl annotate`
 
-Ajouter des métadonnées aux ressources pour l'organisation et la sélection.
+| Commande | Action |
+| --- | --- |
+| `kubectl label pod web environment=production` | Ajouter une étiquette à la ressource |
+| `kubectl label pod web environment-` | Supprimer une étiquette de la ressource |
+| `kubectl annotate pod web description="Frontend web server"` | Ajouter une annotation à la ressource |
 
 ```bash
 # Ajouter une étiquette à la ressource
-kubectl label pod  environment=production
+kubectl label pod web environment=production
 # Supprimer une étiquette de la ressource
-kubectl label pod  environment-
+kubectl label pod web environment-
 # Ajouter une annotation à la ressource
-kubectl annotate pod  description="Frontend web
-server"
+kubectl annotate pod web description="Frontend web server"
 # Sélectionner des ressources par étiquette
 kubectl get pods -l environment=production
 kubectl get pods -l 'environment in (production,staging)'
@@ -694,44 +498,40 @@ kubectl get pods -l 'environment in (production,staging)'
 
 ### Proxy et Authentification : `kubectl proxy` / `kubectl auth`
 
-Accéder aux API du cluster et gérer l'authentification.
+| Commande | Action |
+| --- | --- |
+| `kubectl proxy --port=8080` | Démarrer un proxy vers l'API Kubernetes |
+| `kubectl get pods --as=system:serviceaccount:default:my-sa` | Usurper l'identité de l'utilisateur |
+| `kubectl config view --raw -o jsonpath='{.users[*].name}'` | Voir les informations d'authentification de l'utilisateur |
 
 ```bash
 # Démarrer un proxy vers l'API Kubernetes
 kubectl proxy --port=8080
 # Vérifier si l'utilisateur peut effectuer une action
 kubectl auth can-i create pods
-kubectl auth can-i '*' '*' --
-as=system:serviceaccount:default:my-sa
+kubectl auth can-i '*' '*' --as=system:serviceaccount:default:my-sa
 # Usurper l'identité de l'utilisateur
-kubectl get pods --as=system:serviceaccount:default:my-
-sa
+kubectl get pods --as=system:serviceaccount:default:my-sa
 # Voir les informations d'authentification de l'utilisateur
 kubectl config view --raw -o jsonpath='{.users[*].name}'
 ```
 
 ### Commandes Utilitaires
 
-Commandes utiles supplémentaires pour les opérations Kubernetes.
-
-```bash
-# Attendre une condition
-kubectl wait --for=condition=Ready pod/ --timeout=300s
-# Exécuter un pod temporaire pour le test
-kubectl run tmp-pod --rm -i --tty --image=busybox --
-/bin/sh
-# Générer le YAML de la ressource sans la créer
-kubectl create deployment nginx --image=nginx --dry-
-run=client -o yaml
-# Trier les ressources par date de création
-kubectl get pods --sort-by=.metadata.creationTimestamp
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl wait --for=condition=Ready pod/web --timeout=300s` | Attendre une condition |
+| `kubectl run tmp-pod --rm -i --tty --image=busybox -- /bin/sh` | Exécuter un pod temporaire pour le test |
+| `kubectl create deployment nginx --image=nginx --dry-run=client -o yaml` | Générer le YAML de la ressource sans la créer |
+| `kubectl get pods --sort-by=.metadata.creationTimestamp` | Trier les ressources par date de création |
 
 ## Performance et Surveillance
 
 ### Métriques des Ressources : `kubectl top`
 
-Visualiser l'utilisation des ressources en temps réel à travers le cluster.
+| Commande | Action |
+| --- | --- |
+| `kubectl top pods --containers=true` | Utilisation des ressources des conteneurs |
 
 ```bash
 # Utilisation des ressources des nœuds
@@ -742,17 +542,19 @@ kubectl top pods --sort-by=cpu
 kubectl top pods --sort-by=memory -A
 # Utilisation des ressources des conteneurs
 kubectl top pods --containers=true
-# Utilisation des ressources historiques (nécessite metrics-server)
-kubectl top pods --previous
 ```
 
 ### Vérifications d'État
 
-Surveiller la santé des applications et du cluster.
+| Commande | Action |
+| --- | --- |
+| `kubectl rollout status deployment/web` | Vérifier le statut du déploiement progressif |
+| `kubectl get pods --field-selector=status.phase=Running` | Vérifier la préparation des pods |
+| `kubectl get componentstatuses` | Vérifier l'état des composants du cluster |
 
 ```bash
 # Vérifier le statut du déploiement progressif
-kubectl rollout status deployment/
+kubectl rollout status deployment/web
 # Vérifier la préparation des pods
 kubectl get pods --field-selector=status.phase=Running
 # Surveiller les quotas de ressources
@@ -764,71 +566,55 @@ kubectl get componentstatuses
 
 ### Optimisation des Performances
 
-Commandes pour aider à optimiser les performances du cluster.
-
-```bash
-# Voir les demandes et limites de ressources
-kubectl describe node  | grep -A5 "Allocated resources:"
-# Vérifier les budgets de perturbation des pods
-kubectl get pdb
-# Voir les autoscalers de pods horizontaux
-kubectl get hpa
-# Vérifier les politiques réseau
-kubectl get networkpolicy
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl describe node worker-1 \| grep -A5 "Allocated resources:"` | Voir les demandes et limites de ressources |
+| `kubectl get pdb` | Vérifier les budgets de perturbation des pods |
+| `kubectl get hpa` | Voir les autoscalers de pods horizontaux |
+| `kubectl get networkpolicy` | Vérifier les politiques réseau |
 
 ### Sauvegarde et Récupération
 
-Commandes essentielles pour la sauvegarde et la reprise après sinistre du cluster.
+| Commande | Action |
+| --- | --- |
+| `kubectl get all -o yaml -n default > backup.yaml` | Sauvegarder toutes les ressources dans l'espace de noms |
+| `kubectl get deployment nginx -o yaml > deployment-backup.yaml` | Exporter une ressource spécifique |
 
 ```bash
 # Sauvegarder toutes les ressources dans l'espace de noms
-kubectl get all -o yaml -n  > backup.yaml
+kubectl get all -o yaml -n default > backup.yaml
 # Exporter une ressource spécifique
-kubectl get deployment  -o yaml > deployment-
-backup.yaml
+kubectl get deployment nginx -o yaml > deployment-backup.yaml
 # Lister toutes les ressources pour la sauvegarde
-kubectl api-resources --verbs=list --namespaced -o name
-| xargs -n 1 kubectl get --show-kind --ignore-not-found -n
+kubectl api-resources --verbs=list --namespaced -o name | xargs -n 1 kubectl get --show-kind --ignore-not-found -n default
 ```
 
 ## Gestion de la Configuration et du Contexte
 
 ### Gestion des Contextes
 
-Basculer entre différents clusters et utilisateurs Kubernetes.
+<!-- quick: kubectl config current-context -->
 
-```bash
-# Voir le contexte actuel
-kubectl config current-context
-# Lister tous les contextes
-kubectl config get-contexts
-# Changer de contexte
-kubectl config use-context
-# Créer un nouveau contexte
-kubectl config set-context dev-
-context --cluster=dev-cluster --
-user=dev-user --
-namespace=development
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl config current-context` | Voir le contexte actuel |
+| `kubectl config get-contexts` | Lister tous les contextes |
+| `kubectl config use-context my-cluster` | Changer de contexte |
+| `kubectl config set-context dev-context --cluster=dev-cluster --user=dev-user --namespace=development` | Créer un nouveau contexte |
 
 ### Gestion Kubeconfig
 
-Configurer kubectl pour fonctionner avec plusieurs clusters.
+| Commande | Action |
+| --- | --- |
+| `kubectl config view` | Configurer kubectl pour fonctionner avec plusieurs clusters. |
 
 ```bash
 # Voir le kubeconfig fusionné
 kubectl config view
 # Définir les informations du cluster
-kubectl config set-cluster  --
-server=https://cluster-api-url --
-certificate-
-authority=/path/to/ca.crt
+kubectl config set-cluster dev-cluster --server=https://cluster-api-url --certificate-authority=/path/to/ca.crt
 # Définir les informations d'identification de l'utilisateur
-kubectl config set-credentials  --
-client-
-certificate=/path/to/client.crt --
-client-key=/path/to/client.key
+kubectl config set-credentials dev-user --client-certificate=/path/to/client.crt --client-key=/path/to/client.key
 # Fusionner les fichiers kubeconfig
 KUBECONFIG=~/.kube/config:~/.
 kube/config2 kubectl config
@@ -838,18 +624,15 @@ view --merge --flatten >
 
 ### Paramètres par Défaut
 
-Définir les espaces de noms et les préférences par défaut pour les opérations kubectl.
+| Commande | Action |
+| --- | --- |
+| `kubectl config current-context` | Définir les espaces de noms et les préférences par défaut pour les opérations kubectl. |
 
 ```bash
 # Définir l'espace de noms par défaut pour le contexte actuel
-kubectl config set-context --
-current --namespace=
-# Définir un format de sortie par défaut
-kubectl config set-context --
-current --output=yaml
+kubectl config set-context --current --namespace=
 # Voir les détails de configuration
-kubectl config view -o
-jsonpath='{.users[*].name}'
+kubectl config view -o jsonpath='{.users[*].name}'
 kubectl config view --raw
 ```
 
@@ -857,7 +640,9 @@ kubectl config view --raw
 
 ### Efficacité des Commandes
 
-Raccourcis et alias pour accélérer les opérations quotidiennes.
+| Commande | Action |
+| --- | --- |
+| `alias k=kubectl` | Raccourcis et alias pour accélérer les opérations quotidiennes. |
 
 ```bash
 # Alias kubectl courants
@@ -878,7 +663,9 @@ kubectl get events --watch
 
 ### Sélection des Ressources
 
-Manières efficaces de sélectionner et filtrer les ressources.
+| Commande | Action |
+| --- | --- |
+| `kubectl get pods -l app=web` | Manières efficaces de sélectionner et filtrer les ressources. |
 
 ```bash
 # Sélectionner par étiquettes
@@ -887,16 +674,16 @@ kubectl get pods -l 'environment in (prod,staging)'
 kubectl get pods -l app=nginx,version!=v1.0
 # Sélectionner par champ
 kubectl get pods --field-selector=status.phase=Running
-kubectl get pods --field-
-selector=spec.nodeName=worker-node-1
+kubectl get pods --field-selector=spec.nodeName=worker-node-1
 # Combiner les sélecteurs
-kubectl get pods -l app=nginx --field-
-selector=status.phase=Running
+kubectl get pods -l app=nginx --field-selector=status.phase=Running
 ```
 
 ### Formatage de la Sortie
 
-Personnaliser la sortie des commandes pour une meilleure lisibilité et un meilleur traitement.
+| Commande | Action |
+| --- | --- |
+| `kubectl get pods -o wide` | Personnaliser la sortie des commandes pour une meilleure lisibilité et un meilleur traitement. |
 
 ```bash
 # Différents formats de sortie
@@ -905,38 +692,28 @@ kubectl get pods -o yaml
 kubectl get pods -o json
 kubectl get pods -o name
 # Colonnes personnalisées
-kubectl get pods -o custom-
-columns=NAME:.metadata.name,STATUS:.status.phase,N
-ODE:.spec.nodeName
+kubectl get pods -o custom-columns=NAME:.metadata.name,STATUS:.status.phase,NODE:.spec.nodeName
 # Requêtes JSONPath
 kubectl get pods -o jsonpath='{.items[*].metadata.name}'
-kubectl get pods -o
-jsonpath='{.items[*].spec.containers[*].image}'
+kubectl get pods -o jsonpath='{.items[*].spec.containers[*].image}'
 ```
 
 ### Sécurité et Validation
 
-Commandes pour assurer des opérations sûres et valider les configurations.
-
-```bash
-# Essai à blanc pour prévisualiser les changements
-kubectl apply -f deployment.yaml --dry-run=client -o yaml
-# Valider la configuration
-kubectl apply -f deployment.yaml --validate=true --dry-
-run=client
-# Afficher les différences avant d'appliquer
-kubectl diff -f deployment.yaml
-# Suppression forcée avec période de grâce
-kubectl delete pod  --grace-period=0 --force
-```
+| Commande | Action |
+| --- | --- |
+| `kubectl apply -f deployment.yaml --dry-run=client -o yaml` | Essai à blanc pour prévisualiser les changements |
+| `kubectl apply -f deployment.yaml --validate=true --dry-run=client` | Valider la configuration |
+| `kubectl diff -f deployment.yaml` | Afficher les différences avant d'appliquer |
+| `kubectl delete pod web --grace-period=0 --force` | Suppression forcée avec période de grâce |
 
 ## Liens Pertinents
 
-- <router-link to="/docker">Feuille de triche Docker</router-link>
-- <router-link to="/linux">Feuille de triche Linux</router-link>
-- <router-link to="/shell">Feuille de triche Shell</router-link>
-- <router-link to="/devops">Feuille de triche DevOps</router-link>
-- <router-link to="/ansible">Feuille de triche Ansible</router-link>
-- <router-link to="/git">Feuille de triche Git</router-link>
-- <router-link to="/rhel">Feuille de triche Red Hat Enterprise Linux</router-link>
-- <router-link to="/cybersecurity">Feuille de triche Cybersécurité</router-link>
+- [Feuille de triche Docker](./docker.md)
+- [Feuille de triche Linux](./linux.md)
+- [Feuille de triche Shell](./shell.md)
+- [Feuille de triche DevOps](./devops.md)
+- [Feuille de triche Ansible](./ansible.md)
+- [Feuille de triche Git](./git.md)
+- [Feuille de triche Red Hat Enterprise Linux](./rhel.md)
+- [Feuille de triche Cybersécurité](./cybersecurity.md)

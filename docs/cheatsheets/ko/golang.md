@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'Golang 치트 시트 | LabEx'
 description: '포괄적인 치트 시트로 Go 프로그래밍을 학습하세요. 백엔드 개발자를 위한 Go 구문, 고루틴, 채널, 인터페이스, 오류 처리 및 동시성 프로그래밍에 대한 빠른 참조입니다.'
 pdfUrl: '/cheatsheets/pdf/golang-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Golang 치트 시트
-</base-title>
+# Golang 치트 시트
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ko/learn/golang">Hands-On 랩으로 Golang 배우기</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-실습 랩과 실제 시나리오를 통해 Go 프로그래밍을 배우십시오. LabEx 는 필수 구문, 동시성 패턴, 오류 처리 및 고급 기술을 다루는 포괄적인 Go 과정을 제공합니다. 고루틴, 채널, 인터페이스와 같은 Go 의 고유한 기능을 마스터하여 효율적이고 동시적인 애플리케이션을 구축하십시오.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Hands-On 랩으로 Golang 배우기](https://labex.io/ko/learn/golang)
+>
+> 실습 랩과 실제 시나리오를 통해 Go 프로그래밍을 배우십시오. LabEx 는 필수 구문, 동시성 패턴, 오류 처리 및 고급 기술을 다루는 포괄적인 Go 과정을 제공합니다. 고루틴, 채널, 인터페이스와 같은 Go 의 고유한 기능을 마스터하여 효율적이고 동시적인 애플리케이션을 구축하십시오.
 
 ## 설치 및 설정 (Installation & Setup)
 
 ### Go 설치: 다운로드 및 압축 해제 (Install Go: Download & Extract)
 
-공식 웹사이트에서 Go 를 다운로드하여 설치합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 공식 웹사이트에서 Go 를 다운로드하여 설치합니다. | `go version` |
 
 ```bash
 # https://golang.org/dl/ 에서 다운로드
@@ -37,7 +31,9 @@ go version
 
 ### 패키지 관리자: Homebrew 사용 (macOS) (Package Manager: Using Homebrew (macOS))
 
-macOS 에서 Homebrew 를 사용하여 Go 를 설치합니다.
+| 작업 | 구문 |
+| --- | --- |
+| macOS 에서 Homebrew 를 사용하여 Go 를 설치합니다. | `brew install go` |
 
 ```bash
 # Homebrew로 Go 설치
@@ -49,7 +45,9 @@ go env GOPATH
 
 ### Windows 설치 (Windows Installation)
 
-Windows 시스템에 Go 를 설치합니다.
+| 작업 | 구문 |
+| --- | --- |
+| Windows 시스템에 Go 를 설치합니다. | `go version` |
 
 ```bash
 # https://golang.org/dl/ 에서 .msi 설치 파일 다운로드
@@ -61,7 +59,9 @@ echo %GOPATH%
 
 ### 작업 공간 설정: `go mod init` (Workspace Setup: `go mod init`)
 
-새로운 Go 모듈 및 작업 공간을 초기화합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 새로운 Go 모듈 및 작업 공간을 초기화합니다. | `go mod init example.com/app` |
 
 ```bash
 # 새 디렉토리 생성 및 모듈 초기화
@@ -80,7 +80,9 @@ go run main.go
 
 ### 환경 변수 (Environment Variables)
 
-주요 Go 환경 변수.
+| 작업 | 구문 |
+| --- | --- |
+| 주요 Go 환경 변수. | `go env GOPATH` |
 
 ```bash
 # 모든 Go 환경 변수 보기
@@ -94,7 +96,9 @@ go env GOARCH    # 아키텍처
 
 ### IDE 설정: VS Code (IDE Setup: VS Code)
 
-Go 개발을 위해 VS Code 를 구성합니다.
+| 작업 | 구문 |
+| --- | --- |
+| Go 개발을 위해 VS Code 를 구성합니다. | `code --install-extension golang.go` |
 
 ```bash
 # VS Code에서 Go 확장 프로그램 설치
@@ -110,7 +114,9 @@ Go 개발을 위해 VS Code 를 구성합니다.
 
 ### 패키지 및 임포트 (Package & Imports)
 
-모든 Go 파일은 패키지 선언과 임포트로 시작합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 모든 Go 파일은 패키지 선언과 임포트로 시작합니다. | `import "fmt"` |
 
 ```go
 package main
@@ -125,7 +131,11 @@ import "os"
 
 ### 변수 및 상수 (Variables & Constants)
 
-변수와 상수를 선언하고 초기화합니다.
+<!-- quick: count := 0 -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 변수와 상수를 선언하고 초기화합니다. | `count := 42` |
 
 ```go
 // 변수 선언
@@ -140,24 +150,22 @@ const Pi = 3.14159
 const Message = "Hello, Go!"
 ```
 
-<BaseQuiz id="golang-variables-1" correct="B">
-  <template #question>
-    <code>var name string = "Go"</code>와 <code>name := "Go"</code>의 차이점은 무엇입니까?
-  </template>
-  
-  <BaseQuizOption value="A">차이점이 없습니다</BaseQuizOption>
-  <BaseQuizOption value="B" correct><code>:=</code> 는 타입을 추론하는 짧은 선언이며, <code>var</code> 는 타입을 명시적으로 선언합니다</BaseQuizOption>
-  <BaseQuizOption value="C"><code>:=</code> 는 상수에서만 사용할 수 있습니다</BaseQuizOption>
-  <BaseQuizOption value="D"><code>var</code> 는 함수 내부에서만 사용할 수 있습니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>:=</code> 연산자는 변수 선언 및 초기화의 약식이며 Go 가 자동으로 타입을 추론합니다. <code>var</code> 는 변수 타입을 명시적으로 선언하며 패키지 수준 또는 함수 수준에서 사용할 수 있습니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz golang-variables-1
+`var name string = "Go"`와 `name := "Go"`의 차이점은 무엇입니까?
+
+- [ ] 차이점이 없습니다
+- [x] `:=` 는 타입을 추론하는 짧은 선언이며, `var` 는 타입을 명시적으로 선언합니다
+- [ ] `:=` 는 상수에서만 사용할 수 있습니다
+- [ ] `var` 는 함수 내부에서만 사용할 수 있습니다
+
+`:=` 연산자는 변수 선언 및 초기화의 약식이며 Go 가 자동으로 타입을 추론합니다. `var` 는 변수 타입을 명시적으로 선언하며 패키지 수준 또는 함수 수준에서 사용할 수 있습니다.
+:::
 
 ### 기본 데이터 타입 (Basic Data Types)
 
-Go 에서 사용 가능한 기본 타입.
+| 작업 | 구문 |
+| --- | --- |
+| Go 에서 사용 가능한 기본 타입. | `var name string` |
 
 ```go
 // 숫자 타입
@@ -175,7 +183,9 @@ var b bool = true
 
 ### 조건문: `if` / `else` / `switch` (Conditionals: `if` / `else` / `switch`)
 
-조건문을 사용하여 프로그램 흐름을 제어합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 조건문을 사용하여 프로그램 흐름을 제어합니다. | `if n > 0 { fmt.Println(n) }` |
 
 ```go
 // If 문
@@ -199,7 +209,9 @@ default:
 
 ### 반복문: `for` / `range` (Loops: `for` / `range`)
 
-다양한 반복 구조를 사용하여 반복합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 다양한 반복 구조를 사용하여 반복합니다. | `for i := 0; i < 5; i++ { fmt.Println(i) }` |
 
 ```go
 // 전통적인 for 루프
@@ -218,7 +230,11 @@ for {
 
 ### Range 반복 (Range Iteration)
 
-슬라이스, 배열, 맵 및 문자열을 반복합니다.
+<!-- quick: for i, v := range items { fmt.Println(i, v) } -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 슬라이스, 배열, 맵 및 문자열을 반복합니다. | `for i, v := range items { fmt.Println(i, v) }` |
 
 ```go
 // 슬라이스 반복
@@ -237,24 +253,22 @@ for i, char := range "Hello" {
 }
 ```
 
-<BaseQuiz id="golang-range-1" correct="B">
-  <template #question>
-    Go 에서 슬라이스를 반복할 때 <code>range</code> 는 무엇을 반환합니까?
-  </template>
-  
-  <BaseQuizOption value="A">값만</BaseQuizOption>
-  <BaseQuizOption value="B" correct>인덱스와 값 모두</BaseQuizOption>
-  <BaseQuizOption value="C">인덱스만</BaseQuizOption>
-  <BaseQuizOption value="D">슬라이스의 길이</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>range</code> 를 슬라이스와 함께 사용할 때, 인덱스 (위치) 와 해당 인덱스의 값을 반환합니다. 필요하지 않은 값은 <code>_</code> 를 사용하여 무시할 수 있습니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz golang-range-1
+Go 에서 슬라이스를 반복할 때 `range` 는 무엇을 반환합니까?
+
+- [ ] 값만
+- [x] 인덱스와 값 모두
+- [ ] 인덱스만
+- [ ] 슬라이스의 길이
+
+`range` 를 슬라이스와 함께 사용할 때, 인덱스 (위치) 와 해당 인덱스의 값을 반환합니다. 필요하지 않은 값은 `_` 를 사용하여 무시할 수 있습니다.
+:::
 
 ### 제어문: `break` / `continue` (Control Statements: `break` / `continue`)
 
-루프 실행 흐름을 제어합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 루프 실행 흐름을 제어합니다. | `if done { break }` |
 
 ```go
 // 루프 탈출
@@ -273,26 +287,24 @@ for i := 0; i < 5; i++ {
 }
 ```
 
-<BaseQuiz id="golang-control-1" correct="C">
-  <template #question>
-    Go 루프에서 <code>break</code> 와 <code>continue</code> 의 차이점은 무엇입니까?
-  </template>
-  
-  <BaseQuizOption value="A">차이점이 없습니다</BaseQuizOption>
-  <BaseQuizOption value="B">break 는 현재 반복을 건너뛰고, continue 는 루프를 종료합니다</BaseQuizOption>
-  <BaseQuizOption value="C" correct>break 는 루프를 완전히 종료하고, continue 는 다음 반복으로 건너뜁니다</BaseQuizOption>
-  <BaseQuizOption value="D">둘 다 루프를 종료합니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>break</code> 는 루프를 즉시 종료하고 루프 다음의 실행을 계속합니다. <code>continue</code> 는 현재 반복의 나머지 부분을 건너뛰고 루프의 다음 반복으로 이동합니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz golang-control-1
+Go 루프에서 `break` 와 `continue` 의 차이점은 무엇입니까?
+
+- [ ] 차이점이 없습니다
+- [ ] break 는 현재 반복을 건너뛰고, continue 는 루프를 종료합니다
+- [x] break 는 루프를 완전히 종료하고, continue 는 다음 반복으로 건너뜁니다
+- [ ] 둘 다 루프를 종료합니다
+
+`break` 는 루프를 즉시 종료하고 루프 다음의 실행을 계속합니다. `continue` 는 현재 반복의 나머지 부분을 건너뛰고 루프의 다음 반복으로 이동합니다.
+:::
 
 ## 함수 (Functions)
 
 ### 함수 선언: `func` (Function Declaration: `func`)
 
-매개변수와 반환 값을 가진 함수를 정의합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 매개변수와 반환 값을 가진 함수를 정의합니다. | `func add(a, b int) int { return a + b }` |
 
 ```go
 // 기본 함수
@@ -314,7 +326,9 @@ func divide(a, b float64) (float64, error) {
 
 ### 명명된 반환 값 및 가변 함수 (Named Returns & Variadic Functions)
 
-고급 함수 기능 및 패턴.
+| 작업 | 구문 |
+| --- | --- |
+| 고급 함수 기능 및 패턴. | `func sum(nums ...int) (total int) { for _, n := range nums { total += n }; return }` |
 
 ```go
 // 명명된 반환 값
@@ -337,7 +351,9 @@ result := sum(1, 2, 3, 4, 5)
 
 ### 함수 타입 및 클로저 (Function Types & Closures)
 
-Go 에서 일급 시민으로서의 함수.
+| 작업 | 구문 |
+| --- | --- |
+| Go 에서 일급 시민으로서의 함수. | `square := func(x int) int { return x * x }` |
 
 ```go
 // 변수로서의 함수
@@ -365,7 +381,9 @@ fmt.Println(c()) // 2
 
 ### Defer 문 (Defer Statement)
 
-주변 함수가 반환될 때까지 함수 실행을 연기합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 주변 함수가 반환될 때까지 함수 실행을 연기합니다. | `defer file.Close()` |
 
 ```go
 func processFile(filename string) {
@@ -384,7 +402,11 @@ func processFile(filename string) {
 
 ### 배열 및 슬라이스 (Arrays & Slices)
 
-고정 및 동적 요소 시퀀스.
+<!-- quick: ids := []int{1, 2, 3} -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 고정 및 동적 요소 시퀀스. | `ids := []int{1, 2, 3}` |
 
 ```go
 // 배열 (고정 크기)
@@ -402,7 +424,11 @@ copy(slice2, slice)   // 요소 복사
 
 ### 맵 (Maps)
 
-효율적인 조회를 위한 키 - 값 쌍.
+<!-- quick: counts := map[string]int{} -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 효율적인 조회를 위한 키 - 값 쌍. | `scores := map[string]int{"Ada": 10}` |
 
 ```go
 // 맵 선언 및 초기화
@@ -422,7 +448,9 @@ age, exists := ages["Alice"] // 존재 여부 확인
 
 ### 구조체 (Structs)
 
-관련 데이터를 사용자 정의 타입으로 그룹화합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 관련 데이터를 사용자 정의 타입으로 그룹화합니다. | `type Point struct { X, Y int }` |
 
 ```go
 // 구조체 정의
@@ -445,7 +473,9 @@ p1.Age = 31
 
 ### 포인터 (Pointers)
 
-변수의 메모리 주소를 참조합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 변수의 메모리 주소를 참조합니다. | `p := &value` |
 
 ```go
 // 포인터 선언
@@ -464,7 +494,9 @@ person.Age = 31  // 자동 역참조
 
 ### 메서드 (Methods)
 
-사용자 정의 타입에 기능을 연결합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 사용자 정의 타입에 기능을 연결합니다. | `func (p Point) Sum() int { return p.X + p.Y }` |
 
 ```go
 type Rectangle struct {
@@ -487,7 +519,9 @@ rect.Scale(2)            // rect 수정
 
 ### 인터페이스 (Interfaces)
 
-타입이 만족해야 하는 계약을 정의합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 타입이 만족해야 하는 계약을 정의합니다. | `type Stringer interface { String() string }` |
 
 ```go
 // 인터페이스 정의
@@ -508,7 +542,9 @@ func printShapeInfo(s Shape) {
 
 ### 빈 인터페이스 및 타입 단언 (Empty Interface & Type Assertions)
 
-알 수 없는 타입의 값 처리.
+| 작업 | 구문 |
+| --- | --- |
+| 알 수 없는 타입의 값 처리. | `s, ok := value.(string)` |
 
 ```go
 // 빈 인터페이스는 모든 값을 가질 수 있습니다
@@ -534,7 +570,9 @@ default:
 
 ### 임베딩 (Embedding)
 
-다른 타입을 임베드하여 타입을 구성합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 다른 타입을 임베드하여 타입을 구성합니다. | `type Admin struct { User }` |
 
 ```go
 type Person struct {
@@ -560,7 +598,9 @@ fmt.Println(emp.Name) // "Alice"
 
 ### 기본 오류 처리 (Basic Error Handling)
 
-오류 처리를 위해 내장된 error 인터페이스를 사용합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 오류 처리를 위해 내장된 error 인터페이스를 사용합니다. | `if err != nil { return err }` |
 
 ```go
 import "errors"
@@ -581,7 +621,9 @@ fmt.Printf("Result: %.2f\n", result)
 
 ### 사용자 정의 오류 (Custom Errors)
 
-특정 오류 조건에 대해 사용자 정의 오류 타입을 생성합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 특정 오류 조건에 대해 사용자 정의 오류 타입을 생성합니다. | `var ErrNotFound = errors.New("not found")` |
 
 ```go
 // 사용자 정의 오류 타입
@@ -607,7 +649,9 @@ func validateAge(age int) error {
 
 ### 오류 래핑 (Error Wrapping)
 
-원래 오류를 보존하면서 오류에 추가 컨텍스트를 추가합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 원래 오류를 보존하면서 오류에 추가 컨텍스트를 추가합니다. | `return fmt.Errorf("read: %w", err)` |
 
 ```go
 import "fmt"
@@ -635,7 +679,9 @@ if err != nil {
 
 ### Panic 및 복구 (Panic & Recovery)
 
-panic 과 recover 를 사용하여 예외적인 상황을 처리합니다.
+| 작업 | 구문 |
+| --- | --- |
+| panic 과 recover 를 사용하여 예외적인 상황을 처리합니다. | `defer func() { if r := recover(); r != nil { log.Print(r) } }()` |
 
 ```go
 // panic 을 유발할 수 있는 함수
@@ -657,7 +703,9 @@ riskyOperation() // 패닉 후 프로그램 계속 실행
 
 ### 고루틴 (Goroutines)
 
-Go 런타임이 관리하는 경량 스레드.
+| 작업 | 구문 |
+| --- | --- |
+| Go 런타임이 관리하는 경량 스레드. | `go process(item)` |
 
 ```go
 import "time"
@@ -681,7 +729,9 @@ func main() {
 
 ### 채널 (Channels)
 
-채널을 사용하여 고루틴 간의 통신.
+| 작업 | 구문 |
+| --- | --- |
+| 채널을 사용하여 고루틴 간의 통신. | `ch := make(chan int)` |
 
 ```go
 // 채널 생성
@@ -699,7 +749,9 @@ close(ch)
 
 ### 채널 패턴 (Channel Patterns)
 
-채널 통신의 일반적인 패턴.
+| 작업 | 구문 |
+| --- | --- |
+| 채널 통신의 일반적인 패턴. | `for v := range ch { fmt.Println(v) }` |
 
 ```go
 // 작업자 패턴
@@ -725,7 +777,9 @@ close(jobs)
 
 ### Select 문 (Select Statement)
 
-여러 채널 작업을 동시에 처리합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 여러 채널 작업을 동시에 처리합니다. | `select { case v := <-ch: fmt.Println(v); default: }` |
 
 ```go
 func main() {
@@ -758,7 +812,9 @@ func main() {
 
 ### 파일 작업 (File Operations)
 
-다양한 방법을 사용하여 파일을 읽고 씁니다.
+| 작업 | 구문 |
+| --- | --- |
+| 다양한 방법을 사용하여 파일을 읽고 씁니다. | `data, err := os.ReadFile("data.txt")` |
 
 ```go
 import (
@@ -784,7 +840,9 @@ defer file.Close()
 
 ### CSV 처리 (CSV Handling)
 
-CSV 파일을 읽고 씁니다.
+| 작업 | 구문 |
+| --- | --- |
+| CSV 파일을 읽고 씁니다. | `records, err := csv.NewReader(file).ReadAll()` |
 
 ```go
 import (
@@ -807,7 +865,9 @@ writer.Write([]string{"Alice", "30", "NYC"})
 
 ### JSON 처리 (JSON Processing)
 
-JSON 데이터를 인코딩하고 디코딩합니다.
+| 작업 | 구문 |
+| --- | --- |
+| JSON 데이터를 인코딩하고 디코딩합니다. | `data, err := json.Marshal(user)` |
 
 ```go
 import "encoding/json"
@@ -830,7 +890,9 @@ err = json.Unmarshal(jsonData, &p)
 
 ### HTTP 요청 (HTTP Requests)
 
-HTTP 요청을 보내고 응답을 처리합니다.
+| 작업 | 구문 |
+| --- | --- |
+| HTTP 요청을 보내고 응답을 처리합니다. | `resp, err := http.Get(url)` |
 
 ```go
 import "net/http"
@@ -852,7 +914,11 @@ resp, err = http.Post("https://api.example.com/users",
 
 ### 단위 테스트: `go test` (Unit Testing: `go test`)
 
-Go 의 테스트 프레임워크를 사용하여 테스트를 작성하고 실행합니다.
+<!-- quick: go test ./... -->
+
+| 작업 | 구문 |
+| --- | --- |
+| Go 의 테스트 프레임워크를 사용하여 테스트를 작성하고 실행합니다. | `go test ./...` |
 
 ```go
 // math.go
@@ -878,7 +944,9 @@ func TestAdd(t *testing.T) {
 
 ### 테이블 기반 테스트 (Table-Driven Tests)
 
-여러 케이스를 효율적으로 테스트합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 여러 케이스를 효율적으로 테스트합니다. | `for _, tc := range tests { t.Run(tc.name, tc.run) }` |
 
 ```go
 func TestAddMultiple(t *testing.T) {
@@ -905,7 +973,9 @@ func TestAddMultiple(t *testing.T) {
 
 ### 벤치마킹 (Benchmarking)
 
-함수의 성능을 측정합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 함수의 성능을 측정합니다. | `go test -bench=. ./...` |
 
 ```go
 func BenchmarkAdd(b *testing.B) {
@@ -920,7 +990,9 @@ func BenchmarkAdd(b *testing.B) {
 
 ### 예제 테스트 (Example Tests)
 
-문서 역할을 하는 실행 가능한 예제를 생성합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 문서 역할을 하는 실행 가능한 예제를 생성합니다. | `func ExampleAdd() { fmt.Println(add(2, 3)) }` |
 
 ```go
 import "fmt"
@@ -942,7 +1014,9 @@ func ExampleAdd_negative() {
 
 ### 모듈 관리 (Module Management)
 
-의존성 관리를 위해 Go 모듈을 초기화하고 관리합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 의존성 관리를 위해 Go 모듈을 초기화하고 관리합니다. | `go mod tidy` |
 
 ```bash
 # 새 모듈 초기화
@@ -960,7 +1034,9 @@ go mod vendor
 
 ### go.mod 파일 (go.mod File)
 
-모듈 정의 파일 이해하기.
+| 작업 | 구문 |
+| --- | --- |
+| 모듈 정의 파일 이해하기. | `go mod edit -json` |
 
 ```go
 module github.com/username/myproject
@@ -977,7 +1053,9 @@ require (
 
 ### 패키지 생성 (Creating Packages)
 
-코드를 재사용 가능한 패키지로 구성합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 코드를 재사용 가능한 패키지로 구성합니다. | `package utils` |
 
 ```go
 // 패키지 구조
@@ -1011,7 +1089,11 @@ func main() {
 
 ### 일반적인 Go 명령어 (Common Go Commands)
 
-Go 개발을 위한 필수 명령어.
+<!-- quick: go run . -->
+
+| 작업 | 구문 |
+| --- | --- |
+| Go 개발을 위한 필수 명령어. | `go fmt ./...` |
 
 ```bash
 # Go 프로그램 실행
@@ -1031,11 +1113,11 @@ go clean -cache
 
 ## 관련 링크 (Relevant Links)
 
-- <router-link to="/linux">Linux 치트 시트</router-link>
-- <router-link to="/shell">Shell 치트 시트</router-link>
-- <router-link to="/devops">DevOps 치트 시트</router-link>
-- <router-link to="/docker">Docker 치트 시트</router-link>
-- <router-link to="/kubernetes">Kubernetes 치트 시트</router-link>
-- <router-link to="/python">Python 치트 시트</router-link>
-- <router-link to="/javascript">JavaScript 치트 시트</router-link>
-- <router-link to="/java">Java 치트 시트</router-link>
+- [Linux 치트 시트](./linux.md)
+- [Shell 치트 시트](./shell.md)
+- [DevOps 치트 시트](./devops.md)
+- [Docker 치트 시트](./docker.md)
+- [Kubernetes 치트 시트](./kubernetes.md)
+- [Python 치트 시트](./python.md)
+- [JavaScript 치트 시트](./javascript.md)
+- [Java 치트 시트](./java.md)

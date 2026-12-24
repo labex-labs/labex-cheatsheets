@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'CompTIA チートシート | LabEx'
 description: 'この包括的なチートシートで CompTIA IT 認定資格を学習。CompTIA A+、Network+、Security+、Linux+、および IT 基礎知識の試験対策用クイックリファレンス。'
 pdfUrl: '/cheatsheets/pdf/comptia-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-CompTIA チートシート
-</base-title>
+# CompTIA チートシート
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ja/learn/comptia">ハンズオンラボで CompTIA を学ぶ</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-ハンズオンラボと現実世界のシナリオを通じて CompTIA 認定資格を学びましょう。LabEx は、A+、Network+、Security+、および専門認定資格を網羅した包括的な CompTIA コースを提供します。業界で認められた資格を取得し、IT の基礎、ネットワーキング、セキュリティを習得し、IT キャリアを前進させましょう。
-</base-disclaimer-content>
-</base-disclaimer>
+> [ハンズオンラボで CompTIA を学ぶ](https://labex.io/ja/learn/comptia)
+>
+> ハンズオンラボと現実世界のシナリオを通じて CompTIA 認定資格を学びましょう。LabEx は、A+、Network+、Security+、および専門認定資格を網羅した包括的な CompTIA コースを提供します。業界で認められた資格を取得し、IT の基礎、ネットワーキング、セキュリティを習得し、IT キャリアを前進させましょう。
 
 ## CompTIA 認定資格の概要
 
@@ -25,7 +17,7 @@ CompTIA チートシート
 
 IT キャリア成功のための基礎認定資格。
 
-```text
+```notes
 # CompTIA A+ (220-1101, 220-1102)
 - ハードウェアとモバイルデバイス
 - オペレーティングシステムとソフトウェア
@@ -47,26 +39,22 @@ IT キャリア成功のための基礎認定資格。
 - ガバナンス、リスク、コンプライアンス
 ```
 
-<BaseQuiz id="comptia-core-1" correct="B">
-  <template #question>
-    ネットワークの基礎とトラブルシューティングに焦点を当てている CompTIA 認定資格はどれですか？
-  </template>
-  
-  <BaseQuizOption value="A">CompTIA A+</BaseQuizOption>
-  <BaseQuizOption value="B" correct>CompTIA Network+</BaseQuizOption>
-  <BaseQuizOption value="C">CompTIA Security+</BaseQuizOption>
-  <BaseQuizOption value="D">CompTIA Linux+</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    CompTIA Network+ (N10-008) は、ネットワークの基礎、実装、運用、セキュリティ、トラブルシューティングに焦点を当てています。ネットワーク管理者および技術者向けに設計されています。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-core-1
+ネットワークの基礎とトラブルシューティングに焦点を当てている CompTIA 認定資格はどれですか？
+
+- [ ] CompTIA A+
+- [x] CompTIA Network+
+- [ ] CompTIA Security+
+- [ ] CompTIA Linux+
+
+CompTIA Network+ (N10-008) は、ネットワークの基礎、実装、運用、セキュリティ、トラブルシューティングに焦点を当てています。ネットワーク管理者および技術者向けに設計されています。
+:::
 
 ### 専門認定資格
 
 高度な専門 IT 資格。
 
-```text
+```notes
 # CompTIA PenTest+ (PT0-002)
 - ペネトレーションテストの計画とスコープ設定
 - 情報収集と脆弱性の特定
@@ -112,7 +100,7 @@ IT キャリア成功のための基礎認定資格。
 
 必須のコンピューターハードウェアの知識とトラブルシューティング。
 
-```text
+```notes
 # CPU の種類と機能
 - Intel 対 AMD プロセッサ
 - ソケットタイプ (LGA, PGA, BGA)
@@ -136,7 +124,7 @@ IT キャリア成功のための基礎認定資格。
 
 スマートフォン、タブレット、モバイルデバイス管理。
 
-```text
+```notes
 # モバイルデバイスの種類
 - iOS 対 Android アーキテクチャ
 - ラップトップ 対 タブレットのフォームファクタ
@@ -160,7 +148,7 @@ IT キャリア成功のための基礎認定資格。
 
 Windows、macOS、Linux、およびモバイル OS の管理。
 
-```text
+```notes
 # Windows 管理
 - Windows 10/11 エディション
 - ユーザーアカウント制御 (UAC)
@@ -186,7 +174,7 @@ Windows、macOS、Linux、およびモバイル OS の管理。
 
 ネットワーク層の理解とプロトコルの知識。
 
-```text
+```notes
 # OSI 7 層モデル
 レイヤー 7: アプリケーション (HTTP, HTTPS, FTP)
 レイヤー 6: プレゼンテーション (SSL, TLS)
@@ -203,26 +191,22 @@ Windows、macOS、Linux、およびモバイル OS の管理。
 - ARP および ICMP プロトコル
 ```
 
-<BaseQuiz id="comptia-osi-1" correct="C">
-  <template #question>
-    TCP は OSI モデルのどのレイヤーで動作しますか？
-  </template>
-  
-  <BaseQuizOption value="A">レイヤー 3 (ネットワーク)</BaseQuizOption>
-  <BaseQuizOption value="B">レイヤー 5 (セッション)</BaseQuizOption>
-  <BaseQuizOption value="C" correct>レイヤー 4 (トランスポート)</BaseQuizOption>
-  <BaseQuizOption value="D">レイヤー 7 (アプリケーション)</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    TCP (Transmission Control Protocol) は、OSI モデルのレイヤー 4 (トランスポート) で動作します。このレイヤーは、信頼性の高いデータ転送、エラーチェック、フロー制御を担当します。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-osi-1
+TCP は OSI モデルのどのレイヤーで動作しますか？
+
+- [ ] レイヤー 3 (ネットワーク)
+- [ ] レイヤー 5 (セッション)
+- [x] レイヤー 4 (トランスポート)
+- [ ] レイヤー 7 (アプリケーション)
+
+TCP (Transmission Control Protocol) は、OSI モデルのレイヤー 4 (トランスポート) で動作します。このレイヤーは、信頼性の高いデータ転送、エラーチェック、フロー制御を担当します。
+:::
 
 ### ネットワークデバイス
 
 ルーター、スイッチ、ネットワーキング機器。
 
-```text
+```notes
 # レイヤー 2 デバイス
 - スイッチと VLAN
 - スパニングツリープロトコル (STP)
@@ -239,7 +223,7 @@ Windows、macOS、Linux、およびモバイル OS の管理。
 
 Wi-Fi 規格、セキュリティ、トラブルシューティング。
 
-```text
+```notes
 # Wi-Fi 規格
 802.11a: 5GHz, 54Mbps
 802.11b: 2.4GHz, 11Mbps
@@ -280,7 +264,7 @@ ipconfig/ifconfig       # IP 設定
 
 CIA トライアドと基本的なセキュリティ原則。
 
-```text
+```notes
 # CIA トライアド
 機密性 (Confidentiality): データのプライバシーと暗号化
 完全性 (Integrity): データの正確性と真正性
@@ -294,26 +278,22 @@ CIA トライアドと基本的なセキュリティ原則。
 あなたがどこにいるか：位置情報
 ```
 
-<BaseQuiz id="comptia-cia-1" correct="A">
-  <template #question>
-    CIA トライアドはサイバーセキュリティにおいて何を意味しますか？
-  </template>
-  
-  <BaseQuizOption value="A" correct>機密性、完全性、可用性 - 3 つのコアセキュリティ原則</BaseQuizOption>
-  <BaseQuizOption value="B">政府機関</BaseQuizOption>
-  <BaseQuizOption value="C">3 つの攻撃タイプ</BaseQuizOption>
-  <BaseQuizOption value="D">3 つの認証方法</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    CIA トライアドは、情報セキュリティの 3 つの基本原則、すなわち機密性（不正アクセスからのデータ保護）、完全性（データの正確性と真正性の確保）、可用性（必要なときにシステムとデータにアクセスできるようにすること）を表します。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-cia-1
+CIA トライアドはサイバーセキュリティにおいて何を意味しますか？
+
+- [x] 機密性、完全性、可用性 - 3 つのコアセキュリティ原則
+- [ ] 政府機関
+- [ ] 3 つの攻撃タイプ
+- [ ] 3 つの認証方法
+
+CIA トライアドは、情報セキュリティの 3 つの基本原則、すなわち機密性（不正アクセスからのデータ保護）、完全性（データの正確性と真正性の確保）、可用性（必要なときにシステムとデータにアクセスできるようにすること）を表します。
+:::
 
 ### 脅威の状況
 
 一般的な攻撃と脅威アクター。
 
-```text
+```notes
 # 攻撃タイプ
 - フィッシングとソーシャルエンジニアリング
 - マルウェア (ウイルス、トロイの木馬、ランサムウェア)
@@ -334,7 +314,7 @@ CIA トライアドと基本的なセキュリティ原則。
 
 暗号化方式と鍵管理。
 
-```text
+```notes
 # 暗号化のタイプ
 対称鍵：AES、3DES (同じ鍵を使用)
 非対称鍵：RSA、ECC (鍵ペアを使用)
@@ -348,26 +328,22 @@ CIA トライアドと基本的なセキュリティ原則。
 - 公開鍵基盤 (PKI)
 ```
 
-<BaseQuiz id="comptia-crypto-1" correct="B">
-  <template #question>
-    対称暗号化と非対称暗号化の主な違いは何ですか？
-  </template>
-  
-  <BaseQuizOption value="A">対称鍵は高速で、非対称鍵は低速である</BaseQuizOption>
-  <BaseQuizOption value="B" correct>対称鍵は暗号化/復号化に 1 つの鍵を使用し、非対称鍵は鍵ペアを使用する</BaseQuizOption>
-  <BaseQuizOption value="C">対称鍵はメール用で、非対称鍵はファイル用である</BaseQuizOption>
-  <BaseQuizOption value="D">違いはない</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    対称暗号化は暗号化と復号化に同じ鍵を使用するため高速ですが、安全な鍵配布が必要です。非対称暗号化は公開鍵/秘密鍵ペアを使用し、鍵配布の問題を解決しますが、計算コストが高くなります。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-crypto-1
+対称暗号化と非対称暗号化の主な違いは何ですか？
+
+- [ ] 対称鍵は高速で、非対称鍵は低速である
+- [x] 対称鍵は暗号化/復号化に 1 つの鍵を使用し、非対称鍵は鍵ペアを使用する
+- [ ] 対称鍵はメール用で、非対称鍵はファイル用である
+- [ ] 違いはない
+
+対称暗号化は暗号化と復号化に同じ鍵を使用するため高速ですが、安全な鍵配布が必要です。非対称暗号化は公開鍵/秘密鍵ペアを使用し、鍵配布の問題を解決しますが、計算コストが高くなります。
+:::
 
 ### アクセス制御
 
 ID 管理と認可モデル。
 
-```text
+```notes
 # アクセス制御モデル
 DAC: 任意アクセス制御 (Discretionary Access Control)
 MAC: 強制アクセス制御 (Mandatory Access Control)
@@ -387,7 +363,7 @@ ABAC: 属性ベースアクセス制御 (Attribute-Based Access Control)
 
 認定資格準備のための構造化されたアプローチを作成します。
 
-```text
+```notes
 # 学習スケジュール
 1-2 週目：試験範囲の確認
 3-6 週目：コア教材の学習
@@ -407,7 +383,7 @@ ABAC: 属性ベースアクセス制御 (Attribute-Based Access Control)
 
 理論的知識を強化するための実践的な経験。
 
-```text
+```notes
 # ラボ環境
 - VMware または VirtualBox VM
 - ホームラボのセットアップ
@@ -425,7 +401,7 @@ ABAC: 属性ベースアクセス制御 (Attribute-Based Access Control)
 
 CompTIA 試験のためのテスト受験テクニック。
 
-```text
+```notes
 # 問題のタイプ
 複数選択：すべての選択肢を読む
 パフォーマンスベース：模擬演習
@@ -443,7 +419,7 @@ CompTIA 試験のためのテスト受験テクニック。
 
 CompTIA 試験全体で頻出するトピック。
 
-```text
+```notes
 # 頻出テスト分野
 - トラブルシューティングの手法
 - セキュリティのベストプラクティス
@@ -459,7 +435,7 @@ CompTIA 試験全体で頻出するトピック。
 
 一般的なネットワーキング用語と略語。
 
-```text
+```notes
 # プロトコルと規格
 HTTP/HTTPS: Web プロトコル
 FTP/SFTP: ファイル転送
@@ -483,7 +459,7 @@ QoS: サービス品質
 
 コンピューターハードウェアとソフトウェアの用語。
 
-```text
+```notes
 # ストレージとメモリ
 HDD: ハードディスクドライブ
 SSD: ソリッドステートドライブ
@@ -505,7 +481,7 @@ RJ45: イーサネットコネクタ
 
 情報セキュリティの用語と概念。
 
-```text
+```notes
 # セキュリティフレームワーク
 CIA: 機密性、完全性、可用性
 AAA: 認証、認可、アカウンティング
@@ -527,7 +503,7 @@ ISO 27001: 情報セキュリティ管理基準
 
 最新の IT インフラストラクチャ用語。
 
-```text
+```notes
 # クラウドサービス
 IaaS: インフラストラクチャ・アズ・ア・サービス
 PaaS: プラットフォーム・アズ・ア・サービス
@@ -541,43 +517,27 @@ CDN: コンテンツデリバリーネットワーク
 
 ### エントリーレベル
 
-ハードウェア、ソフトウェア、基本的なトラブルシューティングスキルを網羅した、IT サポート職向けの基礎認定資格。
+**CompTIA A+**
 
-```text
-1. エントリーレベル
-CompTIA A+
 ハードウェア、ソフトウェア、基本的なトラブルシューティングスキルを網羅した、IT サポート職向けの基礎認定資格。
-```
 
 ### インフラストラクチャ
 
-インフラストラクチャ職向けに、ネットワーキングとサーバー管理の専門知識を構築します。
+**Network+ & Server+**
 
-```text
-2. インフラストラクチャ
-Network+ & Server+
 インフラストラクチャ職向けに、ネットワーキングとサーバー管理の専門知識を構築します。
-```
 
 ### セキュリティ重視
 
-セキュリティアナリストおよび管理者職向けにサイバーセキュリティの知識を深めます。
+**Security+ & CySA+**
 
-```text
-3. セキュリティ重視
-Security+ & CySA+
 セキュリティアナリストおよび管理者職向けにサイバーセキュリティの知識を深めます。
-```
 
 ### 専門化
 
-ペネトレーションテストとクラウド技術における高度な専門化。
+**PenTest+ & Cloud+**
 
-```text
-4. 専門化
-PenTest+ & Cloud+
 ペネトレーションテストとクラウド技術における高度な専門化。
-```
 
 ## 一般的なポート番号
 
@@ -585,7 +545,7 @@ PenTest+ & Cloud+
 
 一般的なネットワークサービスのための標準ポート。
 
-```text
+```notes
 ポート 20/21: FTP (ファイル転送プロトコル)
 ポート 22: SSH (セキュアシェル)
 ポート 23: Telnet
@@ -606,7 +566,7 @@ PenTest+ & Cloud+
 
 一般的なアプリケーションおよびデータベースポート。
 
-```text
+```notes
 # データベースとアプリケーション
 ポート 1433: Microsoft SQL Server
 ポート 1521: Oracle データベース
@@ -631,20 +591,20 @@ PenTest+ & Cloud+
 
 技術的な問題解決のための標準的な手法。
 
-```text
+```notes
 # 6 ステッププロセス
-1. 問題の特定
+# 1. 問題の特定
    - 情報の収集
    - ユーザーへの症状に関する質問
    - システムへの変更点の特定
    - 可能な場合は問題を再現する
 
-2. 推定原因の理論を確立する
+# 2. 推定原因の理論を確立する
    - 明らかなことから疑う
    - 複数のアプローチを検討する
    - 単純な解決策から始める
 
-3. 原因を特定するために理論をテストする
+# 3. 原因を特定するために理論をテストする
    - 理論が確認されたら、続行する
    - 確認されなかった場合は、新しい理論を確立する
    - 必要に応じてエスカレーションする
@@ -654,19 +614,19 @@ PenTest+ & Cloud+
 
 トラブルシューティングプロセスの最終ステップ。
 
-```bash
+```notes
 # 残りのステップ
-4. 実行計画の確立
+# 4. 実行計画の確立
    - 解決のためのステップを決定する
    - 潜在的な影響を特定する
    - 解決策を実装するか、エスカレーションする
 
-5. 解決策の実装またはエスカレーション
+# 5. 解決策の実装またはエスカレーション
    - 適切な修正を適用する
    - 解決策を徹底的にテストする
    - 完全な機能を確認する
 
-6. 調査結果、アクション、および結果の文書化
+# 6. 調査結果、アクション、および結果の文書化
    - チケットシステムを更新する
    - 学んだ教訓を共有する
    - 将来の発生を防ぐ
@@ -678,7 +638,7 @@ PenTest+ & Cloud+
 
 一般的なシミュレーションシナリオと解決策。
 
-```text
+```notes
 # ハードウェアのトラブルシューティング
 - PC 構築における故障コンポーネントの特定
 - BIOS/UEFI 設定の構成
@@ -698,7 +658,7 @@ PenTest+ & Cloud+
 
 ネットワーク構成とトラブルシューティングのシナリオ。
 
-```text
+```notes
 # ネットワーク構成
 - VLAN の設定とポート割り当て
 - ルーター ACL の構成
@@ -718,7 +678,7 @@ PenTest+ & Cloud+
 
 セキュリティの実装とインシデント対応。
 
-```text
+```notes
 # セキュリティ構成
 - ファイアウォールルールの作成
 - ユーザーアクセス制御の設定
@@ -738,7 +698,7 @@ PenTest+ & Cloud+
 
 パフォーマンスベースの質問に対するベストプラクティス。
 
-```text
+```notes
 # 成功戦略
 - 指示を注意深く、完全に読む
 - 変更を加える前にスクリーンショットを撮る
@@ -755,7 +715,7 @@ PenTest+ & Cloud+
 
 CompTIA 試験のスケジュール設定と準備の手順。
 
-```text
+```notes
 # 登録手順
 1. Pearson VUE アカウントの作成
 2. 認定試験の選択
@@ -777,7 +737,7 @@ CompTIA CySA+: $392
 
 試験当日に期待されることと持参するもの。
 
-```text
+```notes
 # 必要な持ち物
 - 有効な政府発行の写真付き ID
 - 確認メール/番号
@@ -798,7 +758,7 @@ CompTIA CySA+: $392
 
 継続教育と認定資格の更新。
 
-```text
+```notes
 # 認定資格の有効性
 ほとんどの CompTIA 認定資格：3 年間
 CompTIA A+: 永続的 (失効なし)
@@ -820,7 +780,7 @@ Cloud+: 3 年間で 30 CEU
 
 CompTIA 認定資格の価値と認知度。
 
-```text
+```notes
 # 業界の認知度
 - DOD 8570 承認 (Security+)
 - 政府契約業者の要件
@@ -833,11 +793,11 @@ CompTIA 認定資格の価値と認知度。
 
 ## 関連リンク
 
-- <router-link to="/linux">Linux チートシート</router-link>
-- <router-link to="/cybersecurity">サイバーセキュリティ チートシート</router-link>
-- <router-link to="/network">ネットワーク チートシート</router-link>
-- <router-link to="/rhel">Red Hat Enterprise Linux チートシート</router-link>
-- <router-link to="/devops">DevOps チートシート</router-link>
-- <router-link to="/docker">Docker チートシート</router-link>
-- <router-link to="/kubernetes">Kubernetes チートシート</router-link>
-- <router-link to="/ansible">Ansible チートシート</router-link>
+- [Linux チートシート](./linux.md)
+- [サイバーセキュリティ チートシート](./cybersecurity.md)
+- [ネットワーク チートシート](./linux.md#ネットワーク操作)
+- [Red Hat Enterprise Linux チートシート](./rhel.md)
+- [DevOps チートシート](./devops.md)
+- [Docker チートシート](./docker.md)
+- [Kubernetes チートシート](./kubernetes.md)
+- [Ansible チートシート](./ansible.md)

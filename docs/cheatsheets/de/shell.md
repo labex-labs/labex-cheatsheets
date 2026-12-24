@@ -1,117 +1,81 @@
 ---
+reference: commands
 title: 'Bash Befehle Spickzettel | LabEx'
-description: 'Bash Befehle Spickzettel für Linux- und Unix-Shells. Schnelle Referenz für Dateibefehle, Navigation, Berechtigungen, Textverarbeitung, Pipes, Umleitung, Prozesse, Verlauf und Skripting.'
+description: 'Wechsle Verzeichnisse und suche Dateien nach Namen oder Inhalt. Kombiniere Bash-Befehle mit Pipes und Umleitungen.'
 pdfUrl: '/cheatsheets/pdf/shell-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Bash Befehle Spickzettel
-</base-title>
+# Bash Befehle Spickzettel
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/de/learn/shell">Bash-Befehle mit praktischen Labs üben</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Nutzen Sie diesen Bash Befehle Spickzettel als schnelle Shell-Referenz: Dateien und Verzeichnisse, Navigation, Berechtigungen, Suche, Textverarbeitung, Pipes, Umleitung, Prozessverwaltung, Verlauf, Aliase, Variablen, Schleifen, Funktionen und Automatisierung.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Bash-Befehle mit praktischen Labs üben](https://labex.io/de/learn/shell)
+>
+> Nutzen Sie diesen Bash Befehle Spickzettel als schnelle Shell-Referenz: Dateien und Verzeichnisse, Navigation, Berechtigungen, Suche, Textverarbeitung, Pipes, Umleitung, Prozessverwaltung, Verlauf, Aliase, Variablen, Schleifen, Funktionen und Automatisierung.
 
 ## Datei- & Verzeichnisoperationen
 
 ### Dateien auflisten: `ls`
 
-Dateien und Verzeichnisse am aktuellen Ort anzeigen.
+<!-- quick: ls -la -->
 
-```bash
-# Dateien im aktuellen Verzeichnis auflisten
-ls
-# Mit detaillierten Informationen auflisten
-ls -l
-# Versteckte Dateien anzeigen
-ls -a
-# Mit menschenlesbaren Dateigrößen auflisten
-ls -lh
-# Nach Änderungszeit sortieren
-ls -lt
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `ls` | Dateien im aktuellen Verzeichnis auflisten |
+| `ls -l` | Mit detaillierten Informationen auflisten |
+| `ls -a` | Versteckte Dateien anzeigen |
+| `ls -lh` | Mit menschenlesbaren Dateigrößen auflisten |
+| `ls -lt` | Nach Änderungszeit sortieren |
 
 ### Dateien erstellen: `touch`
 
-Leere Dateien erstellen oder Zeitstempel aktualisieren.
-
-```bash
-# Eine neue Datei erstellen
-touch neue_datei.txt
-# Mehrere Dateien erstellen
-touch datei1.txt datei2.txt datei3.txt
-# Zeitstempel der vorhandenen Datei aktualisieren
-touch vorhandene_datei.txt
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `touch neue_datei.txt` | Eine neue Datei erstellen |
+| `touch datei1.txt datei2.txt datei3.txt` | Mehrere Dateien erstellen |
+| `touch vorhandene_datei.txt` | Zeitstempel der vorhandenen Datei aktualisieren |
 
 ### Verzeichnisse erstellen: `mkdir`
 
-Neue Verzeichnisse erstellen.
-
-```bash
-# Ein Verzeichnis erstellen
-mkdir mein_verzeichnis
-# Verschachtelte Verzeichnisse erstellen
-mkdir -p eltern/kind/enkel
-# Mehrere Verzeichnisse erstellen
-mkdir verz1 verz2 verz3
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `mkdir mein_verzeichnis` | Ein Verzeichnis erstellen |
+| `mkdir -p eltern/kind/enkel` | Verschachtelte Verzeichnisse erstellen |
+| `mkdir verz1 verz2 verz3` | Mehrere Verzeichnisse erstellen |
 
 ### Dateien kopieren: `cp`
 
-Dateien und Verzeichnisse kopieren.
-
-```bash
-# Eine Datei kopieren
-cp quelle.txt ziel.txt
-# Verzeichnis rekursiv kopieren
-cp -r quelle_verz ziel_verz
-# Mit Bestätigungsaufforderung kopieren
-cp -i datei1.txt datei2.txt
-# Dateiattribute beibehalten
-cp -p original.txt kopie.txt
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `cp quelle.txt ziel.txt` | Eine Datei kopieren |
+| `cp -r quelle_verz ziel_verz` | Verzeichnis rekursiv kopieren |
+| `cp -i datei1.txt datei2.txt` | Mit Bestätigungsaufforderung kopieren |
+| `cp -p original.txt kopie.txt` | Dateiattribute beibehalten |
 
 ### Verschieben/Umbenennen: `mv`
 
-Dateien und Verzeichnisse verschieben oder umbenennen.
-
-```bash
-# Eine Datei umbenennen
-mv alter_name.txt neuer_name.txt
-# Datei in Verzeichnis verschieben
-mv datei.txt /pfad/zum/verzeichnis/
-# Mehrere Dateien verschieben
-mv datei1 datei2 datei3 ziel_verzeichnis/
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `mv alter_name.txt neuer_name.txt` | Eine Datei umbenennen |
+| `mv datei.txt /pfad/zum/verzeichnis/` | Datei in Verzeichnis verschieben |
+| `mv datei1 datei2 datei3 ziel_verzeichnis/` | Mehrere Dateien verschieben |
 
 ### Dateien löschen: `rm`
 
-Dateien und Verzeichnisse entfernen.
-
-```bash
-# Eine Datei löschen
-rm datei.txt
-# Verzeichnis und Inhalt löschen
-rm -r verzeichnis/
-# Ohne Bestätigung erzwingen
-rm -f datei.txt
-# Interaktives Löschen (jede bestätigen)
-rm -i *.txt
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `rm datei.txt` | Eine Datei löschen |
+| `rm -r verzeichnis/` | Verzeichnis und Inhalt löschen |
+| `rm -f datei.txt` | Ohne Bestätigung erzwingen |
+| `rm -i *.txt` | Interaktives Löschen (jede bestätigen) |
 
 ## Navigation & Pfadverwaltung
 
 ### Aktuelles Verzeichnis: `pwd`
 
-Den Pfad des aktuellen Arbeitsverzeichnisses ausgeben.
+<!-- quick: pwd -->
+
+| Befehl | Aufgabe |
+| --- | --- |
+| `pwd` | Den Pfad des aktuellen Arbeitsverzeichnisses ausgeben. |
 
 ```bash
 # Aktuelles Verzeichnis anzeigen
@@ -122,139 +86,101 @@ pwd
 
 ### Verzeichnis wechseln: `cd`
 
-In ein anderes Verzeichnis wechseln.
+<!-- quick: cd - -->
 
-```bash
-# Zum Home-Verzeichnis wechseln
-cd ~
-# Zum Elternverzeichnis wechseln
-cd ..
-# Zum vorherigen Verzeichnis wechseln
-cd -
-# Zu einem bestimmten Verzeichnis wechseln
-cd /pfad/zum/verzeichnis
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `cd ~` | Zum Home-Verzeichnis wechseln |
+| `cd ..` | Zum Elternverzeichnis wechseln |
+| `cd -` | Zum vorherigen Verzeichnis wechseln |
+| `cd /pfad/zum/verzeichnis` | Zu einem bestimmten Verzeichnis wechseln |
 
-<BaseQuiz id="shell-cd-1" correct="A">
-  <template #question>
-    Was bewirkt <code>cd ~</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Wechselt in das Home-Verzeichnis</BaseQuizOption>
-  <BaseQuizOption value="B">Wechselt in das Root-Verzeichnis</BaseQuizOption>
-  <BaseQuizOption value="C">Wechselt in das Elternverzeichnis</BaseQuizOption>
-  <BaseQuizOption value="D">Erstellt ein neues Verzeichnis</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Das Symbol <code>~</code> ist eine Abkürzung für das Home-Verzeichnis. <code>cd ~</code> navigiert zu Ihrem Home-Verzeichnis, was äquivalent zu <code>cd $HOME</code> oder <code>cd /home/benutzername</code> ist.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz shell-cd-1
+Was bewirkt `cd ~`?
+
+- [x] Wechselt in das Home-Verzeichnis
+- [ ] Wechselt in das Root-Verzeichnis
+- [ ] Wechselt in das Elternverzeichnis
+- [ ] Erstellt ein neues Verzeichnis
+
+Das Symbol `~` ist eine Abkürzung für das Home-Verzeichnis. `cd ~` navigiert zu Ihrem Home-Verzeichnis, was äquivalent zu `cd $HOME` oder `cd /home/benutzername` ist.
+:::
 
 ### Verzeichnisstruktur: `tree`
 
-Anzeige der Verzeichnisstruktur im Baumformat.
-
-```bash
-# Verzeichnisbaum anzeigen
-tree
-# Tiefe auf 2 Ebenen begrenzen
-tree -L 2
-# Nur Verzeichnisse anzeigen
-tree -d
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `tree` | Verzeichnisbaum anzeigen |
+| `tree -L 2` | Tiefe auf 2 Ebenen begrenzen |
+| `tree -d` | Nur Verzeichnisse anzeigen |
 
 ## Textverarbeitung & Suche
 
 ### Dateien anzeigen: `cat` / `less` / `head` / `tail`
 
-Dateiinhalte auf unterschiedliche Weise anzeigen.
+<!-- quick: head -n 10 README.md -->
 
-```bash
-# Gesamte Datei anzeigen
-cat datei.txt
-# Datei seitenweise anzeigen
-less datei.txt
-# Erste 10 Zeilen anzeigen
-head datei.txt
-# Letzte 10 Zeilen anzeigen
-tail datei.txt
-# Letzte 20 Zeilen anzeigen
-tail -n 20 datei.txt
-# Dateiänderungen verfolgen (nützlich für Logs)
-tail -f protokoll.txt
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `cat datei.txt` | Gesamte Datei anzeigen |
+| `less datei.txt` | Datei seitenweise anzeigen |
+| `head datei.txt` | Erste 10 Zeilen anzeigen |
+| `tail datei.txt` | Letzte 10 Zeilen anzeigen |
+| `tail -n 20 datei.txt` | Letzte 20 Zeilen anzeigen |
+| `tail -f protokoll.txt` | Dateiänderungen verfolgen (nützlich für Logs) |
 
 ### In Dateien suchen: `grep`
 
-Nach Mustern in Textdateien suchen.
+<!-- quick: grep -n 'TODO' README.md -->
 
-```bash
-# Nach Muster in Datei suchen
-grep "muster" datei.txt
-# Suche ohne Berücksichtigung der Groß-/Kleinschreibung
-grep -i "muster" datei.txt
-# Rekursiv in Verzeichnissen suchen
-grep -r "muster" verzeichnis/
-# Zeilennummern anzeigen
-grep -n "muster" datei.txt
-# Übereinstimmende Zeilen zählen
-grep -c "muster" datei.txt
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `grep "muster" datei.txt` | Nach Muster in Datei suchen |
+| `grep -i "muster" datei.txt` | Suche ohne Berücksichtigung der Groß-/Kleinschreibung |
+| `grep -r "muster" verzeichnis/` | Rekursiv in Verzeichnissen suchen |
+| `grep -n "muster" datei.txt` | Zeilennummern anzeigen |
+| `grep -c "muster" datei.txt` | Übereinstimmende Zeilen zählen |
 
-<BaseQuiz id="shell-grep-1" correct="B">
-  <template #question>
-    Was bewirkt <code>grep -r "muster" verzeichnis/</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Sucht nur in der aktuellen Datei</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Sucht rekursiv in allen Dateien im Verzeichnis</BaseQuizOption>
-  <BaseQuizOption value="C">Ersetzt das Muster in Dateien</BaseQuizOption>
-  <BaseQuizOption value="D">Löscht Dateien, die das Muster enthalten</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Die Option <code>-r</code> bewirkt, dass grep rekursiv alle Dateien und Unterverzeichnisse durchsucht. Dies ist nützlich, um Textmuster in einer gesamten Verzeichnisstruktur zu finden.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz shell-grep-1
+Was bewirkt `grep -r "muster" verzeichnis/`?
+
+- [ ] Sucht nur in der aktuellen Datei
+- [x] Sucht rekursiv in allen Dateien im Verzeichnis
+- [ ] Ersetzt das Muster in Dateien
+- [ ] Löscht Dateien, die das Muster enthalten
+
+Die Option `-r` bewirkt, dass grep rekursiv alle Dateien und Unterverzeichnisse durchsucht. Dies ist nützlich, um Textmuster in einer gesamten Verzeichnisstruktur zu finden.
+:::
 
 ### Dateien finden: `find`
 
-Dateien und Verzeichnisse anhand von Kriterien lokalisieren.
+<!-- quick: find . -type f -name '*.sh' -->
 
-```bash
-# Dateien nach Namen finden
-find . -name "*.txt"
-# Dateien nach Typ finden
-find . -type f -name "konfig*"
-# Verzeichnisse finden
-find . -type d -name "backup"
-# Dateien finden, die in den letzten 7 Tagen geändert wurden
-find . -mtime -7
-# Finden und Befehl ausführen
-find . -name "*.log" -delete
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `find . -name "*.txt"` | Dateien nach Namen finden |
+| `find . -type f -name "konfig*"` | Dateien nach Typ finden |
+| `find . -type d -name "backup"` | Verzeichnisse finden |
+| `find . -mtime -7` | Dateien finden, die in den letzten 7 Tagen geändert wurden |
+| `find . -name "*.log" -delete` | Finden und Befehl ausführen |
 
 ### Textmanipulation: `sed` / `awk` / `sort`
 
-Textdaten verarbeiten und manipulieren.
-
-```bash
-# Text in Datei ersetzen
-sed 's/alt/neu/g' datei.txt
-# Spezifische Spalten extrahieren
-awk '{print $1, $3}' datei.txt
-# Dateiinhalt sortieren
-sort datei.txt
-# Doppelte Zeilen entfernen
-sort datei.txt | uniq
-# Worthäufigkeit zählen
-cat datei.txt | tr ' ' '\n' | sort | uniq -c
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `sed 's/alt/neu/g' datei.txt` | Text in Datei ersetzen |
+| `awk '{print $1, $3}' datei.txt` | Spezifische Spalten extrahieren |
+| `sort datei.txt` | Dateiinhalt sortieren |
+| `sort datei.txt \| uniq` | Doppelte Zeilen entfernen |
+| `cat datei.txt \| tr ' ' '\n' \| sort \| uniq -c` | Worthäufigkeit zählen |
 
 ## Dateiberechtigungen & Eigentümerschaft
 
 ### Berechtigungen anzeigen: `ls -l`
 
-Detaillierte Datei- und Eigentümerberechtigungen anzeigen.
+| Befehl | Aufgabe |
+| --- | --- |
+| `ls -l` | Detaillierte Datei- und Eigentümerberechtigungen anzeigen. |
 
 ```bash
 # Detaillierte Dateiinformationen anzeigen
@@ -266,52 +192,38 @@ ls -l
 
 ### Berechtigungen ändern: `chmod`
 
-Datei- und Verzeichnisberechtigungen ändern.
+| Befehl | Aufgabe |
+| --- | --- |
+| `chmod +x script.sh` | Ausführungsberechtigung für den Besitzer geben |
+| `chmod 755 datei.txt` | Spezifische Berechtigungen setzen (755) |
+| `chmod go-w datei.txt` | Schreibberechtigung für Gruppe/Andere entfernen |
+| `chmod -R 644 verzeichnis/` | Rekursive Berechtigungsänderung |
 
-```bash
-# Ausführungsberechtigung für den Besitzer geben
-chmod +x script.sh
-# Spezifische Berechtigungen setzen (755)
-chmod 755 datei.txt
-# Schreibberechtigung für Gruppe/Andere entfernen
-chmod go-w datei.txt
-# Rekursive Berechtigungsänderung
-chmod -R 644 verzeichnis/
-```
+:::quiz shell-chmod-1
+Was setzt `chmod 755 datei.txt`?
 
-<BaseQuiz id="shell-chmod-1" correct="C">
-  <template #question>
-    Was setzt <code>chmod 755 datei.txt</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Lesen, Schreiben, Ausführen für alle Benutzer</BaseQuizOption>
-  <BaseQuizOption value="B">Lesen und Schreiben für den Besitzer, Lesen für andere</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Lesen, Schreiben, Ausführen für den Besitzer; Lesen, Ausführen für Gruppe und andere</BaseQuizOption>
-  <BaseQuizOption value="D">Nur Lesen für alle Benutzer</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>chmod 755</code> setzt die Berechtigungen wie folgt: Besitzer = 7 (rwx), Gruppe = 5 (r-x), andere = 5 (r-x). Dies ist eine übliche Berechtigungseinstellung für ausführbare Dateien und Verzeichnisse.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Lesen, Schreiben, Ausführen für alle Benutzer
+- [ ] Lesen und Schreiben für den Besitzer, Lesen für andere
+- [x] Lesen, Schreiben, Ausführen für den Besitzer; Lesen, Ausführen für Gruppe und andere
+- [ ] Nur Lesen für alle Benutzer
+
+`chmod 755` setzt die Berechtigungen wie folgt: Besitzer = 7 (rwx), Gruppe = 5 (r-x), andere = 5 (r-x). Dies ist eine übliche Berechtigungseinstellung für ausführbare Dateien und Verzeichnisse.
+:::
 
 ### Eigentümerschaft ändern: `chown` / `chgrp`
 
-Datei-Eigentümer und Gruppe ändern.
-
-```bash
-# Eigentümer ändern
-chown neuer_eigentuemer datei.txt
-# Eigentümer und Gruppe ändern
-chown neuer_eigentuemer:neue_gruppe datei.txt
-# Nur Gruppe ändern
-chgrp neue_gruppe datei.txt
-# Rekursive Eigentümeränderung
-chown -R benutzer:gruppe verzeichnis/
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `chown neuer_eigentuemer datei.txt` | Eigentümer ändern |
+| `chown neuer_eigentuemer:neue_gruppe datei.txt` | Eigentümer und Gruppe ändern |
+| `chgrp neue_gruppe datei.txt` | Nur Gruppe ändern |
+| `chown -R benutzer:gruppe verzeichnis/` | Rekursive Eigentümeränderung |
 
 ### Berechtigungszahlen
 
-Verständnis der numerischen Berechtigungsnotation.
+| Befehl | Aufgabe |
+| --- | --- |
+| `755 = rwxr-xr-x` | Verständnis der numerischen Berechtigungsnotation. |
 
 ```text
 # Berechnungsformel:
@@ -326,73 +238,52 @@ Verständnis der numerischen Berechtigungsnotation.
 
 ### Prozesse anzeigen: `ps` / `top` / `htop`
 
-Informationen über laufende Prozesse anzeigen.
-
-```bash
-# Prozesse für den aktuellen Benutzer anzeigen
-ps
-# Alle Prozesse mit Details anzeigen
-ps aux
-# Prozesse im Baumformat anzeigen
-ps -ef --forest
-# Interaktiver Prozess-Viewer
-top
-# Verbesserter Prozess-Viewer (falls verfügbar)
-htop
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `ps` | Prozesse für den aktuellen Benutzer anzeigen |
+| `ps aux` | Alle Prozesse mit Details anzeigen |
+| `ps -ef --forest` | Prozesse im Baumformat anzeigen |
+| `top` | Interaktiver Prozess-Viewer |
+| `htop` | Verbesserter Prozess-Viewer (falls verfügbar) |
 
 ### Hintergrundjobs: `&` / `jobs` / `fg` / `bg`
 
-Hintergrund- und Vordergrundprozesse verwalten.
-
-```bash
-# Befehl im Hintergrund ausführen
-befehl &
-# Aktive Jobs auflisten
-jobs
-# Job in den Vordergrund holen
-fg %1
-# Job in den Hintergrund senden
-bg %1
-# Aktuellen Prozess anhalten
-Ctrl+Z
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `befehl &` | Befehl im Hintergrund ausführen |
+| `jobs` | Aktive Jobs auflisten |
+| `fg %1` | Job in den Vordergrund holen |
+| `bg %1` | Job in den Hintergrund senden |
+| `Ctrl+Z` | Aktuellen Prozess anhalten |
 
 ### Prozesse beenden: `kill` / `killall`
 
-Prozesse nach PID oder Namen beenden.
-
-```bash
-# Prozess nach PID beenden
-kill 1234
-# Prozess erzwingen
-kill -9 1234
-# Alle Prozesse mit Namen beenden
-killall firefox
-# Spezifisches Signal senden
-kill -TERM 1234
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `kill 1234` | Prozess nach PID beenden |
+| `kill -9 1234` | Prozess erzwingen |
+| `killall firefox` | Alle Prozesse mit Namen beenden |
+| `kill -TERM 1234` | Spezifisches Signal senden |
 
 ### Systemüberwachung: `free` / `df` / `du`
 
-Systemressourcen und Festplattennutzung überwachen.
-
-```bash
-# Speichernutzung anzeigen
-free -h
-# Festplattenspeicher anzeigen
-df -h
-# Verzeichnisgröße anzeigen
-du -sh verzeichnis/
-# Größte Verzeichnisse anzeigen
-du -h --max-depth=1 | sort -hr
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `free -h` | Speichernutzung anzeigen |
+| `df -h` | Festplattenspeicher anzeigen |
+| `du -sh verzeichnis/` | Verzeichnisgröße anzeigen |
+| `du -h --max-depth=1 \| sort -hr` | Größte Verzeichnisse anzeigen |
 
 ## Eingabe-/Ausgabe-Umleitung
 
 ### Umleitung: `>` / `>>` / `<`
 
-Befehlsausgabe und Eingabe umleiten.
+| Befehl | Aufgabe |
+| --- | --- |
+| `befehl > ausgabe.txt` | Ausgabe in Datei umleiten (überschreiben) |
+| `befehl >> ausgabe.txt` | Ausgabe an Datei anhängen |
+| `befehl > ausgabe.txt 2>&1` | Ausgabe und Fehler umleiten |
+| `befehl > /dev/null` | Ausgabe verwerfen |
 
 ```bash
 # Ausgabe in Datei umleiten (überschreiben)
@@ -407,48 +298,33 @@ befehl > ausgabe.txt 2>&1
 befehl > /dev/null
 ```
 
-<BaseQuiz id="shell-redirect-1" correct="B">
-  <template #question>
-    Was ist der Unterschied zwischen <code>></code> und <code>>></code> bei der Shell-Umleitung?
-  </template>
-  
-  <BaseQuizOption value="A"><code>></code> hängt an, <code>>></code> überschreibt</BaseQuizOption>
-  <BaseQuizOption value="B" correct><code>></code> überschreibt die Datei, <code>>></code> hängt an die Datei an</BaseQuizOption>
-  <BaseQuizOption value="C"><code>></code> leitet stdout um, <code>>></code> leitet stderr um</BaseQuizOption>
-  <BaseQuizOption value="D">Es gibt keinen Unterschied</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Der Operator <code>></code> überschreibt die Zieldatei, falls sie existiert, während <code>>></code> die Ausgabe am Ende der Datei anhängt. Verwenden Sie <code>>></code>, wenn Sie vorhandene Inhalte beibehalten möchten.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz shell-redirect-1
+Was ist der Unterschied zwischen `>` und `>>` bei der Shell-Umleitung?
+
+- [ ] `>` hängt an, `>>` überschreibt
+- [x] `>` überschreibt die Datei, `>>` hängt an die Datei an
+- [ ] `>` leitet stdout um, `>>` leitet stderr um
+- [ ] Es gibt keinen Unterschied
+
+Der Operator `>` überschreibt die Zieldatei, falls sie existiert, während `>>` die Ausgabe am Ende der Datei anhängt. Verwenden Sie `>>`, wenn Sie vorhandene Inhalte beibehalten möchten.
+:::
 
 ### Pipes: `|`
 
-Befehle mithilfe von Pipes verketten.
-
-```bash
-# Grundlegende Pipe-Verwendung
-befehl1 | befehl2
-# Mehrere Pipes
-cat datei.txt | grep "muster" | sort | uniq
-# Zeilenanzahl der Ausgabe
-ps aux | wc -l
-# Lange Ausgabe seitenweise anzeigen
-ls -la | less
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `befehl1 \| befehl2` | Grundlegende Pipe-Verwendung |
+| `cat datei.txt \| grep "muster" \| sort \| uniq` | Mehrere Pipes |
+| `ps aux \| wc -l` | Zeilenanzahl der Ausgabe |
+| `ls -la \| less` | Lange Ausgabe seitenweise anzeigen |
 
 ### Tee: `tee`
 
-Ausgabe sowohl in Datei als auch in stdout schreiben.
-
-```bash
-# Ausgabe speichern und anzeigen
-befehl | tee ausgabe.txt
-# An Datei anhängen
-befehl | tee -a ausgabe.txt
-# Mehrere Ausgaben
-befehl | tee datei1.txt datei2.txt
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `befehl \| tee ausgabe.txt` | Ausgabe speichern und anzeigen |
+| `befehl \| tee -a ausgabe.txt` | An Datei anhängen |
+| `befehl \| tee datei1.txt datei2.txt` | Mehrere Ausgaben |
 
 ### Here Documents: `<<`
 
@@ -472,7 +348,9 @@ EOF
 
 ### Variablen: Zuweisung & Verwendung
 
-Shell-Variablen erstellen und verwenden.
+| Befehl | Aufgabe |
+| --- | --- |
+| `name="Alice"` | Shell-Variablen erstellen und verwenden. |
 
 ```bash
 # Variablen zuweisen (keine Leerzeichen um =)
@@ -489,7 +367,10 @@ heutiges_datum=$(date +%Y-%m-%d)
 
 ### Umgebungsvariablen: `export` / `env`
 
-Umgebungsvariablen verwalten.
+| Befehl | Aufgabe |
+| --- | --- |
+| `env` | Alle Umgebungsvariablen anzeigen |
+| `unset MEINE_VAR` | Variable entfernen |
 
 ```bash
 # Variable in die Umgebung exportieren
@@ -506,24 +387,22 @@ unset MEINE_VAR
 
 ### Spezielle Variablen
 
-Eingebaute Shell-Variablen mit spezieller Bedeutung.
-
-```bash
-# Skriptargumente
-$0  # Skriptname
-$1, $2, $3...  # Erstes, zweites, drittes Argument
-$#  # Anzahl der Argumente
-$@  # Alle Argumente als separate Wörter
-$*  # Alle Argumente als ein Wort
-$?  # Exit-Status des letzten Befehls
-# Prozessinformationen
-$$  # Aktuelle Shell-PID
-$!  # PID des letzten Hintergrundbefehls
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `$0` | Skriptname |
+| `$1, $2, $3...` | Erstes, zweites, drittes Argument |
+| `$#` | Anzahl der Argumente |
+| `$@` | Alle Argumente als separate Wörter |
+| `$*` | Alle Argumente als ein Wort |
+| `$?` | Exit-Status des letzten Befehls |
+| `$$` | Aktuelle Shell-PID |
+| `$!` | PID des letzten Hintergrundbefehls |
 
 ### Parameter-Expansion
 
-Fortgeschrittene Techniken zur Variablenmanipulation.
+| Befehl | Aufgabe |
+| --- | --- |
+| `${name:-Guest}` | Fortgeschrittene Techniken zur Variablenmanipulation. |
 
 ```bash
 # Standardwerte
@@ -540,7 +419,10 @@ ${var%%muster}  # Längste Übereinstimmung vom Ende entfernen
 
 ### Skriptstruktur
 
-Grundlegendes Skriptformat und Ausführung.
+| Befehl | Aufgabe |
+| --- | --- |
+| `chmod +x script.sh` | Skript ausführbar machen |
+| `./script.sh` | Skript ausführen |
 
 ```bash
 #!/bin/bash
@@ -559,7 +441,9 @@ chmod +x script.sh
 
 ### Bedingte Anweisungen: `if`
 
-Steuerung des Skriptflusses mit Bedingungen.
+| Befehl | Aufgabe |
+| --- | --- |
+| `if [ -f file.txt ]; then echo "Found"; fi` | Steuerung des Skriptflusses mit Bedingungen. |
 
 ```bash
 #!/bin/bash
@@ -582,7 +466,9 @@ fi
 
 ### Schleifen: `for` / `while`
 
-Befehle mithilfe von Schleifen wiederholen.
+| Befehl | Aufgabe |
+| --- | --- |
+| `for f in *.txt; do echo "$f"; done` | Befehle mithilfe von Schleifen wiederholen. |
 
 ```bash
 #!/bin/bash
@@ -604,7 +490,9 @@ done
 
 ### Funktionen
 
-Wiederverwendbare Codeblöcke erstellen.
+| Befehl | Aufgabe |
+| --- | --- |
+| `greet() { echo "Hello, $1"; }` | Wiederverwendbare Codeblöcke erstellen. |
 
 ```bash
 #!/bin/bash
@@ -628,7 +516,12 @@ echo "Summe: $ergebnis"
 
 ### Netzwerkbefehle
 
-Konnektivität und Netzwerkkonfiguration testen.
+| Befehl | Aufgabe |
+| --- | --- |
+| `ping -c 4 google.com` | Nur 4 Pakete senden |
+| `dig google.com` | Netzwerkkonfiguration |
+| `ip addr show` | IP-Adressen anzeigen |
+| `ip route show` | Routing-Tabelle anzeigen |
 
 ```bash
 # Netzwerkverbindung testen
@@ -647,24 +540,25 @@ curl -O https://example.com/datei.txt
 
 ### Systeminformationen: `uname` / `whoami` / `date`
 
-System- und Benutzerinformationen abrufen.
-
-```bash
-# Systeminformationen
-uname -a      # Alle Systeminfos
-uname -r      # Kernel-Version
-hostname      # Computername
-whoami        # Aktueller Benutzername
-id            # Benutzer-ID und Gruppen
-# Datum und Uhrzeit
-date          # Aktuelles Datum/Uhrzeit
-date +%Y-%m-%d # Benutzerdefiniertes Format
-uptime        # Systemlaufzeit
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `uname -a` | Alle Systeminfos |
+| `uname -r` | Kernel-Version |
+| `hostname` | Computername |
+| `whoami` | Aktueller Benutzername |
+| `id` | Benutzer-ID und Gruppen |
+| `date` | Aktuelles Datum/Uhrzeit |
+| `date +%Y-%m-%d` | Benutzerdefiniertes Format |
+| `uptime` | Systemlaufzeit |
 
 ### Archiv & Komprimierung: `tar` / `zip`
 
-Komprimierte Archive erstellen und extrahieren.
+| Befehl | Aufgabe |
+| --- | --- |
+| `tar -czf archiv.tar.gz verzeichnis/` | Tar-Archiv erstellen |
+| `tar -xzf archiv.tar.gz` | Tar-Archiv extrahieren |
+| `zip -r archiv.zip verzeichnis/` | Zip-Archiv erstellen |
+| `unzip archiv.zip` | Zip-Archiv extrahieren |
 
 ```bash
 # Tar-Archiv erstellen
@@ -682,43 +576,34 @@ unzip -l archiv.zip
 
 ### Dateiübertragung: `scp` / `rsync`
 
-Dateien zwischen Systemen übertragen.
-
-```bash
-# Datei auf entfernten Server kopieren
-scp datei.txt benutzer@server:/pfad/zum/ziel
-# Von entferntem Server kopieren
-scp benutzer@server:/pfad/zur/datei.txt .
-# Verzeichnisse synchronisieren (lokal zu remote)
-rsync -avz lokales_verz/ benutzer@server:/entferntes_verz/
-# Synchronisieren mit Löschen (Spiegeln)
-rsync -avz --delete lokales_verz/ benutzer@server:/entferntes_verz/
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `scp datei.txt benutzer@server:/pfad/zum/ziel` | Datei auf entfernten Server kopieren |
+| `scp benutzer@server:/pfad/zur/datei.txt .` | Von entferntem Server kopieren |
+| `rsync -avz lokales_verz/ benutzer@server:/entferntes_verz/` | Verzeichnisse synchronisieren (lokal zu remote) |
+| `rsync -avz --delete lokales_verz/ benutzer@server:/entferntes_verz/` | Synchronisieren mit Löschen (Spiegeln) |
 
 ## Befehlshistorie & Tastenkürzel
 
 ### Befehlshistorie: `history`
 
-Vorherige Befehle anzeigen und wiederverwenden.
-
-```bash
-# Befehlshistorie anzeigen
-history
-# Letzte 10 Befehle anzeigen
-history 10
-# Vorherigen Befehl ausführen
-!!
-# Befehl nach Nummer ausführen
-!123
-# Letzten Befehl ausführen, der mit 'ls' beginnt
-!ls
-# Interaktive Suche in der Historie
-Ctrl+R
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `history` | Befehlshistorie anzeigen |
+| `history 10` | Letzte 10 Befehle anzeigen |
+| `!!` | Vorherigen Befehl ausführen |
+| `!123` | Befehl nach Nummer ausführen |
+| `!ls` | Letzten Befehl ausführen, der mit 'ls' beginnt |
+| `Ctrl+R` | Interaktive Suche in der Historie |
 
 ### Historie-Expansion
 
-Teile vorheriger Befehle wiederverwenden.
+| Befehl | Aufgabe |
+| --- | --- |
+| `!$` | Letztes Argument des vorherigen Befehls |
+| `!^` | Erstes Argument des vorherigen Befehls |
+| `!*` | Alle Argumente des vorherigen Befehls |
+| `cd !$` | Wechselt zu /sehr/langer/pfad/zur/datei.txt |
 
 ```bash
 # Argumente des letzten Befehls
@@ -732,49 +617,39 @@ cd !$  # Wechselt zu /sehr/langer/pfad/zur/datei.txt
 
 ### Tastenkürzel
 
-Wesentliche Abkürzungen für effiziente Befehlszeilennutzung.
-
-```bash
-# Navigation
-Ctrl+A  # Zum Zeilenanfang bewegen
-Ctrl+E  # Zum Zeilenende bewegen
-Ctrl+F  # Ein Zeichen vorwärts bewegen
-Ctrl+B  # Ein Zeichen rückwärts bewegen
-Alt+F   # Ein Wort vorwärts bewegen
-Alt+B   # Ein Wort rückwärts bewegen
-# Bearbeitung
-Ctrl+U  # Zeile vor dem Cursor löschen
-Ctrl+K  # Zeile nach dem Cursor löschen
-Ctrl+W  # Wort vor dem Cursor löschen
-Ctrl+Y  # Zuletzt gelöschten Text einfügen
-# Prozesssteuerung
-Ctrl+C  # Aktuellen Befehl unterbrechen
-Ctrl+Z  # Aktuellen Befehl suspendieren
-Ctrl+D  # Shell beenden oder EOF
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `Ctrl+A` | Zum Zeilenanfang bewegen |
+| `Ctrl+E` | Zum Zeilenende bewegen |
+| `Ctrl+F` | Ein Zeichen vorwärts bewegen |
+| `Ctrl+B` | Ein Zeichen rückwärts bewegen |
+| `Alt+F` | Ein Wort vorwärts bewegen |
+| `Alt+B` | Ein Wort rückwärts bewegen |
+| `Ctrl+U` | Zeile vor dem Cursor löschen |
+| `Ctrl+K` | Zeile nach dem Cursor löschen |
+| `Ctrl+W` | Wort vor dem Cursor löschen |
+| `Ctrl+Y` | Zuletzt gelöschten Text einfügen |
+| `Ctrl+C` | Aktuellen Befehl unterbrechen |
+| `Ctrl+Z` | Aktuellen Befehl suspendieren |
+| `Ctrl+D` | Shell beenden oder EOF |
 
 ## Befehlskombinationen & Tipps
 
 ### Nützliche Befehlskombinationen
 
-Leistungsstarke Einzeiler für häufige Aufgaben.
-
-```bash
-# Text in mehreren Dateien finden und ersetzen
-find . -name "*.txt" -exec sed -i 's/alt/neu/g' {} \;
-# Größte Dateien im aktuellen Verzeichnis finden
-du -ah . | sort -rh | head -10
-# Log-Datei auf bestimmtes Muster überwachen
-tail -f /var/log/syslog | grep "FEHLER"
-# Dateien in einem Verzeichnis zählen
-ls -1 | wc -l
-# Backup mit Zeitstempel erstellen
-cp datei.txt datei.txt.backup.$(date +%Y%m%d-%H%M%S)
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `find . -name "*.txt" -exec sed -i 's/alt/neu/g' {} \;` | Text in mehreren Dateien finden und ersetzen |
+| `du -ah . \| sort -rh \| head -10` | Größte Dateien im aktuellen Verzeichnis finden |
+| `tail -f /var/log/syslog \| grep "FEHLER"` | Log-Datei auf bestimmtes Muster überwachen |
+| `ls -1 \| wc -l` | Dateien in einem Verzeichnis zählen |
+| `cp datei.txt datei.txt.backup.$(date +%Y%m%d-%H%M%S)` | Backup mit Zeitstempel erstellen |
 
 ### Aliase & Funktionen
 
-Verknüpfungen für häufig verwendete Befehle erstellen.
+| Befehl | Aufgabe |
+| --- | --- |
+| `alias ll='ls -la'` | Verknüpfungen für häufig verwendete Befehle erstellen. |
 
 ```bash
 # Aliase erstellen (zu ~/.bashrc hinzufügen)
@@ -793,7 +668,13 @@ source ~/.bashrc
 
 ### Jobsteuerung & Screen-Sitzungen
 
-Langlaufende Prozesse und Sitzungen verwalten.
+| Befehl | Aufgabe |
+| --- | --- |
+| `nohup langlaufender_befehl &` | Befehl im Hintergrund starten |
+| `screen -S meine_sitzung` | Screen-Sitzung starten |
+| `screen -r meine_sitzung` | Erneut mit Screen verbinden |
+| `screen -ls` | Screen-Sitzungen auflisten |
+| `tmux new -s meine_sitzung` | Alternative: tmux |
 
 ```bash
 # Befehl im Hintergrund starten
@@ -813,7 +694,10 @@ tmux attach -t meine_sitzung
 
 ### Systemwartung
 
-Häufige Systemadministrationsaufgaben.
+| Befehl | Aufgabe |
+| --- | --- |
+| `sudo apt update && sudo apt upgrade` | Paketlisten aktualisieren (Ubuntu/Debian) |
+| `dpkg -l \| grep paket_name` | Nach installierten Paketen suchen |
 
 ```bash
 # Festplattennutzung prüfen
@@ -833,11 +717,12 @@ dpkg -l | grep paket_name
 
 ## Relevante Links
 
-- <router-link to="/linux">Linux Spickzettel</router-link>
-- <router-link to="/rhel">Red Hat Enterprise Linux Spickzettel</router-link>
-- <router-link to="/git">Git Spickzettel</router-link>
-- <router-link to="/docker">Docker Spickzettel</router-link>
-- <router-link to="/kubernetes">Kubernetes Spickzettel</router-link>
-- <router-link to="/ansible">Ansible Spickzettel</router-link>
-- <router-link to="/devops">DevOps Spickzettel</router-link>
-- <router-link to="/python">Python Spickzettel</router-link>
+- [Linux Spickzettel](./linux.md)
+- [tmux Cheat Sheet](./tmux.md)
+- [Red Hat Enterprise Linux Spickzettel](./rhel.md)
+- [Git Spickzettel](./git.md)
+- [Docker Spickzettel](./docker.md)
+- [Kubernetes Spickzettel](./kubernetes.md)
+- [Ansible Spickzettel](./ansible.md)
+- [DevOps Spickzettel](./devops.md)
+- [Python Spickzettel](./python.md)

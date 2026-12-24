@@ -1,185 +1,127 @@
 ---
+reference: syntax
 title: 'JavaScript Cheat Sheet | LabEx'
-description: 'Learn JavaScript programming with this comprehensive cheat sheet. Quick reference for JS syntax, ES6+, DOM manipulation, async/await, Node.js, and modern web development.'
+description: 'Check a value’s type, transform arrays, read object properties and select elements in the DOM. The examples use modern JavaScript.'
 pdfUrl: '/cheatsheets/pdf/javascript-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-JavaScript Cheat Sheet
-</base-title>
+# JavaScript Cheat Sheet
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/learn/javascript">Learn JavaScript with Hands-On Labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Learn JavaScript programming through hands-on labs and real-world scenarios. LabEx provides comprehensive JavaScript courses covering essential syntax, functions, DOM manipulation, asynchronous programming, and modern ES6+ features. Master JavaScript for efficient web development and programming workflows.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Learn JavaScript with Hands-On Labs](https://labex.io/learn/javascript)
+>
+> Learn JavaScript programming through hands-on labs and real-world scenarios. LabEx provides comprehensive JavaScript courses covering essential syntax, functions, DOM manipulation, asynchronous programming, and modern ES6+ features. Master JavaScript for efficient web development and programming workflows.
 
 ## Variables & Data Types
 
 ### Variable Declarations: `let`, `const`, `var`
 
-Declare variables with different scopes and mutability.
+<!-- quick: const ids = [1, 2, 3]; -->
 
-```javascript
-// Block-scoped, mutable
-let name = 'John'
-let age = 25
-age = 26 // Can be reassigned
+| Task | Syntax |
+| --- | --- |
+| Declare a block-scoped variable | `let age = 25` |
+| Reassign a value | `age = 26` |
+| Prevent reassignment | `const PI = 3.14159` |
+| Create an object | `const user = { name: 'Alice' }` |
+| Update a property | `user.age = 30` |
+| Function-scoped (avoid in modern JS) | `var oldVariable = 'legacy'` |
 
-// Block-scoped, immutable
-const PI = 3.14159
-const user = { name: 'Alice' }
-user.age = 30 // Object properties can be modified
+:::quiz javascript-let-const-1
+What is the main difference between `let` and `const`?
 
-// Function-scoped (avoid in modern JS)
-var oldVariable = 'legacy'
-```
+- [ ] let is function-scoped, const is block-scoped
+- [x] let allows reassignment, const does not allow reassignment
+- [ ] const can only be used for numbers, let can be used for any type
+- [ ] There is no difference
 
-<BaseQuiz id="javascript-let-const-1" correct="B">
-  <template #question>
-    What is the main difference between <code>let</code> and <code>const</code>?
-  </template>
-  
-  <BaseQuizOption value="A">let is function-scoped, const is block-scoped</BaseQuizOption>
-  <BaseQuizOption value="B" correct>let allows reassignment, const does not allow reassignment</BaseQuizOption>
-  <BaseQuizOption value="C">const can only be used for numbers, let can be used for any type</BaseQuizOption>
-  <BaseQuizOption value="D">There is no difference</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Both <code>let</code> and <code>const</code> are block-scoped, but <code>let</code> allows you to reassign the variable, while <code>const</code> prevents reassignment. However, <code>const</code> objects can still have their properties modified.
-  </BaseQuizAnswer>
-</BaseQuiz>
+Both `let` and `const` are block-scoped, but `let` allows you to reassign the variable, while `const` prevents reassignment. However, `const` objects can still have their properties modified.
+:::
 
 ### Primitive Types
 
-Basic data types in JavaScript.
-
-```javascript
-// String
-let message = 'Hello World'
-let template = `Welcome ${name}`
-
-// Number
-let integer = 42
-let float = 3.14
-let scientific = 2e5 // 200000
-
-// Boolean
-let isActive = true
-let isComplete = false
-
-// Other primitives
-let nothing = null
-let notDefined = undefined
-let unique = Symbol('id')
-```
+| Task | Syntax |
+| --- | --- |
+| String | `let message = 'Hello World'` |
+| Template literal | `` const greeting = `Welcome ${name}` `` |
+| Number | `let integer = 42` |
+| Decimal | `let float = 3.14` |
+| Scientific notation | `let scientific = 2e5` |
+| Boolean | `let isActive = true` |
+| Boolean | `let isComplete = false` |
+| null | `let nothing = null` |
+| undefined | `let notDefined = undefined` |
+| Symbol | `let unique = Symbol('id')` |
+| BigInt | `const large = 42n` |
 
 ### Type Checking: `typeof`, `instanceof`
 
-Determine the type of variables and values.
+<!-- quick: typeof value -->
 
-```javascript
-// Check primitive types
-typeof 42 // 'number'
-typeof 'hello' // 'string'
-typeof true // 'boolean'
-typeof undefined // 'undefined'
-
-// Check object types
-let arr = [1, 2, 3]
-typeof arr // 'object'
-arr instanceof Array // true
-
-let date = new Date()
-date instanceof Date // true
-```
+| Result | Syntax |
+| --- | --- |
+| 'number' | `typeof 42` |
+| 'string' | `typeof 'hello'` |
+| 'boolean' | `typeof true` |
+| 'undefined' | `typeof undefined` |
+| 'object' | `typeof [1, 2, 3]` |
+| true | `[1, 2, 3] instanceof Array` |
+| true | `new Date() instanceof Date` |
 
 ### Type Conversion
 
-Convert between different data types.
-
-```javascript
-// String conversion
-String(42) // '42'
-;(42).toString() // '42'
-
-// Number conversion
-Number('42') // 42
-parseInt('42px') // 42
-parseFloat('3.14') // 3.14
-
-// Boolean conversion
-Boolean(0) // false
-Boolean('hello') // true
-!!'text' // true (double negation)
-```
+| Result | Syntax |
+| --- | --- |
+| '42' | `String(42)` |
+| '42' | `(42).toString()` |
+| 42 | `Number('42')` |
+| 42 | `parseInt('42px')` |
+| 3.14 | `parseFloat('3.14')` |
+| false | `Boolean(0)` |
+| true | `Boolean('hello')` |
+| true (double negation) | `!!'text'` |
 
 ## Functions
 
 ### Function Declarations
 
-Traditional way to define functions with hoisting.
-
-```javascript
-// Function declaration (hoisted)
-function greet(name) {
-  return `Hello, ${name}!`
-}
-
-// Function with default parameters
-function multiply(a, b = 1) {
-  return a * b
-}
-
-// Rest parameters
-function sum(...numbers) {
-  return numbers.reduce((a, b) => a + b, 0)
-}
-```
+| Task | Syntax |
+| --- | --- |
+| Function declaration (hoisted) | ``function greet(name) { return `Hello, ${name}!` }`` |
+| Function with default parameters | `function multiply(a, b = 1) { return a * b }` |
+| Rest parameters | `function sum(...ns) { return ns.reduce((a, b) => a + b, 0) }` |
 
 ### Function Expressions & Arrow Functions
 
-Modern function syntax and anonymous functions.
+| Task | Syntax |
+| --- | --- |
+| Function expression | `const add = function (a, b) { return a + b }` |
+| Arrow function (concise) | `const subtract = (a, b) => a - b` |
+| Arrow function with block body | `const square = x => { return x * x }` |
 
 ```javascript
-// Function expression
-const add = function (a, b) {
-  return a + b
-}
-
-// Arrow function (concise)
-const subtract = (a, b) => a - b
-
-// Arrow function with block body
 const processData = (data) => {
   const processed = data.filter((x) => x > 0)
   return processed.map((x) => x * 2)
 }
 ```
 
-<BaseQuiz id="javascript-arrow-1" correct="C">
-  <template #question>
-    What is a key characteristic of arrow functions?
-  </template>
-  
-  <BaseQuizOption value="A">They are hoisted like function declarations</BaseQuizOption>
-  <BaseQuizOption value="B">They have their own <code>this</code> binding</BaseQuizOption>
-  <BaseQuizOption value="C" correct>They inherit <code>this</code> from the enclosing scope</BaseQuizOption>
-  <BaseQuizOption value="D">They cannot return values</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Arrow functions do not have their own <code>this</code> binding. Instead, they inherit <code>this</code> from the lexical (enclosing) scope, which makes them useful for callbacks and event handlers where you want to preserve the context.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz javascript-arrow-1
+What is a key characteristic of arrow functions?
+
+- [ ] They are hoisted like function declarations
+- [ ] They have their own `this` binding
+- [x] They inherit `this` from the enclosing scope
+- [ ] They cannot return values
+
+Arrow functions do not have their own `this` binding. Instead, they inherit `this` from the lexical (enclosing) scope, which makes them useful for callbacks and event handlers where you want to preserve the context.
+:::
 
 ### Higher-Order Functions
 
-Functions that take or return other functions.
+| Task | Syntax |
+| --- | --- |
+| Function that returns a function | `const multiplyBy = n => x => n * x` |
+| Function as parameter | `[1, 2, 3].map(multiplyBy(2))` |
 
 ```javascript
 // Function that returns a function
@@ -200,48 +142,41 @@ function applyOperation(arr, operation) {
 
 ### Array Methods: `map()`, `filter()`, `reduce()`
 
-Transform and manipulate arrays functionally.
+<!-- quick: ids.map(id => id * 2) -->
+
+| Task | Syntax |
+| --- | --- |
+| Transform each element | `[1, 2, 3].map(x => x * 2)` |
+| Filter elements | `[1, 2, 3].filter(x => x % 2 === 0)` |
+| Reduce to single value | `[1, 2, 3].reduce((a, b) => a + b, 0)` |
+| Chain methods | `[1, 2, 3].filter(x => x > 1).map(x => x * 3)` |
 
 ```javascript
 const numbers = [1, 2, 3, 4, 5]
-
-// Transform each element
-const doubled = numbers.map((x) => x * 2)
-// [2, 4, 6, 8, 10]
-
-// Filter elements
-const evens = numbers.filter((x) => x % 2 === 0)
-// [2, 4]
-
-// Reduce to single value
-const sum = numbers.reduce((acc, curr) => acc + curr, 0)
-// 15
-
-// Chain methods
 const result = numbers
   .filter((x) => x > 2)
   .map((x) => x * 3)
   .reduce((a, b) => a + b, 0)
 ```
 
-<BaseQuiz id="javascript-array-1" correct="A">
-  <template #question>
-    What does <code>filter()</code> return?
-  </template>
-  
-  <BaseQuizOption value="A" correct>A new array with elements that pass the test</BaseQuizOption>
-  <BaseQuizOption value="B">The first element that passes the test</BaseQuizOption>
-  <BaseQuizOption value="C">A single value reduced from the array</BaseQuizOption>
-  <BaseQuizOption value="D">The original array modified in place</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>filter()</code> method creates a new array containing all elements that pass the test implemented by the provided function. It does not modify the original array.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz javascript-array-1
+What does `filter()` return?
+
+- [x] A new array with elements that pass the test
+- [ ] The first element that passes the test
+- [ ] A single value reduced from the array
+- [ ] The original array modified in place
+
+The `filter()` method creates a new array containing all elements that pass the test implemented by the provided function. It does not modify the original array.
+:::
 
 ### Array Utilities: `find()`, `includes()`, `sort()`
 
-Search, check, and organize array elements.
+| Task | Syntax |
+| --- | --- |
+| Find element | `[12, 34, 50].find(x => x > 30)` |
+| Check if array includes value | `[1, 2, 3].includes(2)` |
+| Sort array | `[10, 2, 1].sort((a, b) => a - b)` |
 
 ```javascript
 const users = [
@@ -262,10 +197,15 @@ const sorted = users.sort((a, b) => a.age - b.age)
 
 ### Object Creation & Manipulation
 
-Work with objects and their properties.
+| Task | Syntax |
+| --- | --- |
+| Object literal | `const person = { name: 'John', age: 30 }` |
+| ['name', 'age'] | `Object.keys(person)` |
+| ['John', 30] | `Object.values(person)` |
+| [['name', 'John'], ['age', 30]] | `Object.entries(person)` |
+| Object assignment | `Object.assign({}, person, { age: 31 })` |
 
 ```javascript
-// Object literal
 const person = {
   name: 'John',
   age: 30,
@@ -273,141 +213,100 @@ const person = {
     return `Hi, I'm ${this.name}`
   },
 }
-
-// Object.keys, values, entries
-Object.keys(person) // ['name', 'age', 'greet']
-Object.values(person) // ['John', 30, function]
-Object.entries(person) // [['name', 'John'], ...]
-
-// Object assignment
-const newPerson = Object.assign({}, person, { age: 31 })
 ```
 
 ### Destructuring Assignment
 
-Extract values from arrays and objects.
+<!-- quick: const { name } = user; -->
 
-```javascript
-// Array destructuring
-const [first, second, ...rest] = [1, 2, 3, 4, 5]
-// first: 1, second: 2, rest: [3, 4, 5]
-
-// Object destructuring
-const { name, age } = person
-const { name: userName, age: userAge = 18 } = person
-
-// Function parameter destructuring
-function displayUser({ name, age }) {
-  console.log(`${name} is ${age} years old`)
-}
-```
+| Task | Syntax |
+| --- | --- |
+| Array destructuring | `const [first, second, ...rest] = [1, 2, 3, 4, 5]` |
+| Object destructuring | `const { name, age } = person` |
+| userName / userAge | `const { name: userName, age: userAge = 18 } = person` |
+| Function parameter destructuring | ``function displayUser({ name, age }) { return `${name}: ${age}` }`` |
 
 ## DOM Manipulation
 
 ### Element Selection: `querySelector()`, `getElementById()`
 
-Find and select HTML elements.
+<!-- quick: document.querySelector('main') -->
 
-```javascript
-// Select by ID
-const header = document.getElementById('main-header')
+| Task | Syntax |
+| --- | --- |
+| Select by ID | `const header = document.getElementById('main-header')` |
+| Select by CSS selector (first match) | `const button = document.querySelector('.btn-primary')` |
+| input | `const input = document.querySelector('input[type="email"]')` |
+| Select multiple elements | `const allButtons = document.querySelectorAll('.btn')` |
+| li | `const listItems = document.querySelectorAll('li')` |
+| Convert NodeList to Array | `const buttonsArray = Array.from(allButtons)` |
 
-// Select by CSS selector (first match)
-const button = document.querySelector('.btn-primary')
-const input = document.querySelector('input[type="email"]')
+:::quiz javascript-dom-1
+What is the difference between `querySelector()` and `querySelectorAll()`?
 
-// Select multiple elements
-const allButtons = document.querySelectorAll('.btn')
-const listItems = document.querySelectorAll('li')
+- [ ] There is no difference
+- [ ] querySelector is faster
+- [x] querySelector returns the first matching element, querySelectorAll returns all matching elements
+- [ ] querySelector works with IDs, querySelectorAll works with classes
 
-// Convert NodeList to Array
-const buttonsArray = Array.from(allButtons)
-```
-
-<BaseQuiz id="javascript-dom-1" correct="C">
-  <template #question>
-    What is the difference between <code>querySelector()</code> and <code>querySelectorAll()</code>?
-  </template>
-  
-  <BaseQuizOption value="A">There is no difference</BaseQuizOption>
-  <BaseQuizOption value="B">querySelector is faster</BaseQuizOption>
-  <BaseQuizOption value="C" correct>querySelector returns the first matching element, querySelectorAll returns all matching elements</BaseQuizOption>
-  <BaseQuizOption value="D">querySelector works with IDs, querySelectorAll works with classes</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>querySelector()</code> returns the first element that matches the CSS selector, while <code>querySelectorAll()</code> returns a NodeList containing all matching elements. Use <code>querySelector()</code> when you need one element, and <code>querySelectorAll()</code> when you need multiple.
-  </BaseQuizAnswer>
-</BaseQuiz>
+`querySelector()` returns the first element that matches the CSS selector, while `querySelectorAll()` returns a NodeList containing all matching elements. Use `querySelector()` when you need one element, and `querySelectorAll()` when you need multiple.
+:::
 
 ### Element Modification
 
-Change content, attributes, and styles.
-
-```javascript
-// Change text content
-element.textContent = 'New text'
-element.innerHTML = 'Bold text'
-
-// Modify attributes
-element.setAttribute('data-id', '123')
-element.removeAttribute('disabled')
-const value = element.getAttribute('data-id')
-
-// Change classes
-element.classList.add('active')
-element.classList.remove('hidden')
-element.classList.toggle('highlight')
-```
+| Task | Syntax |
+| --- | --- |
+| Change text content | `element.textContent = 'New text'` |
+| HTML | `element.innerHTML = 'Bold text'` |
+| Modify attributes | `element.setAttribute('data-id', '123')` |
+| removeAttribute | `element.removeAttribute('disabled')` |
+| getAttribute | `const value = element.getAttribute('data-id')` |
+| Change classes | `element.classList.add('active')` |
+| remove | `element.classList.remove('hidden')` |
+| toggle | `element.classList.toggle('highlight')` |
 
 ### Creating & Inserting Elements
 
-Dynamically create and add HTML elements.
-
-```javascript
-// Create new element
-const div = document.createElement('div')
-div.textContent = 'Hello World'
-div.className = 'container'
-
-// Insert elements
-const parent = document.querySelector('#container')
-parent.appendChild(div)
-parent.insertBefore(div, parent.firstChild)
-
-// Modern insertion methods
-parent.prepend(div) // Insert at beginning
-parent.append(div) // Insert at end
-div.before(newElement) // Insert before div
-div.after(newElement) // Insert after div
-```
+| Task | Syntax |
+| --- | --- |
+| Create new element | `const div = document.createElement('div')` |
+| textContent | `div.textContent = 'Hello World'` |
+| className | `div.className = 'container'` |
+| parent | `const parent = document.querySelector('#container')` |
+| Insert elements | `parent.appendChild(div)` |
+| insertBefore | `parent.insertBefore(div, parent.firstChild)` |
+| Insert at beginning | `parent.prepend(div)` |
+| Insert at end | `parent.append(div)` |
+| Insert before div | `div.before(newElement)` |
+| Insert after div | `div.after(newElement)` |
 
 ### Styling Elements
 
-Apply CSS styles programmatically.
+| Task | Syntax |
+| --- | --- |
+| Direct style modification | `element.style.color = 'red'` |
+| backgroundColor | `element.style.backgroundColor = 'blue'` |
+| fontSize | `element.style.fontSize = '16px'` |
+| Set multiple styles | `Object.assign(element.style, { width: '100px', height: '50px' })` |
+| Get computed styles | `getComputedStyle(element).getPropertyValue('color')` |
 
 ```javascript
-// Direct style modification
-element.style.color = 'red'
-element.style.backgroundColor = 'blue'
-element.style.fontSize = '16px'
-
-// Set multiple styles
 Object.assign(element.style, {
   width: '100px',
   height: '50px',
   border: '1px solid black',
 })
-
-// Get computed styles
-const styles = window.getComputedStyle(element)
-const color = styles.getPropertyValue('color')
 ```
 
 ## Event Handling
 
 ### Adding Event Listeners
 
-Respond to user interactions and browser events.
+| Task | Syntax |
+| --- | --- |
+| Basic event listener | `button.addEventListener('click', handleClick)` |
+| Arrow function event handler | `button.addEventListener('click', e => e.preventDefault())` |
+| Event listener with options | `element.addEventListener('scroll', handler, { once: true })` |
 
 ```javascript
 // Basic event listener
@@ -430,29 +329,30 @@ element.addEventListener('scroll', handler, {
 
 ### Event Types & Properties
 
-Common events and event object properties.
+| Task | Syntax |
+| --- | --- |
+| Mouse events | `element.addEventListener('click', handleClick)` |
+| mouseover | `element.addEventListener('mouseover', handleMouseOver)` |
+| mouseout | `element.addEventListener('mouseout', handleMouseOut)` |
+| Keyboard events | `input.addEventListener('keydown', e => console.log(e.key))` |
+| Form events | `form.addEventListener('submit', handleSubmit)` |
 
 ```javascript
-// Mouse events
-element.addEventListener('click', handleClick)
-element.addEventListener('mouseover', handleMouseOver)
-element.addEventListener('mouseout', handleMouseOut)
-
-// Keyboard events
 input.addEventListener('keydown', (e) => {
   console.log('Key pressed:', e.key)
   if (e.key === 'Enter') {
     // Handle enter key
   }
 })
-
-// Form events
-form.addEventListener('submit', handleSubmit)
 ```
 
 ### Event Delegation
 
-Handle events on multiple elements efficiently.
+| Task | Syntax |
+| --- | --- |
+| Event delegation on parent element | `event.target.matches('.list-item')` |
+| addEventListener | `button.addEventListener('click', handleClick)` |
+| Removing event listeners | `button.removeEventListener('click', handleClick)` |
 
 ```javascript
 // Event delegation on parent element
@@ -472,7 +372,11 @@ button.removeEventListener('click', handleClick)
 
 ### Custom Events
 
-Create and dispatch custom events.
+| Task | Syntax |
+| --- | --- |
+| Create custom event | `const login = new CustomEvent('userLogin', { detail: user })` |
+| Listen for custom event | `element.addEventListener('userLogin', e => console.log(e.detail))` |
+| Dispatch event | `element.dispatchEvent(login)` |
 
 ```javascript
 // Create custom event
@@ -480,20 +384,24 @@ const customEvent = new CustomEvent('userLogin', {
   detail: { username: 'john', timestamp: Date.now() },
 })
 
-// Dispatch event
-element.dispatchEvent(customEvent)
-
 // Listen for custom event
 element.addEventListener('userLogin', (e) => {
   console.log('User logged in:', e.detail.username)
 })
+
+// Dispatch event
+element.dispatchEvent(customEvent)
 ```
 
 ## Asynchronous Programming
 
 ### Promises: `Promise`, `then()`, `catch()`
 
-Work with asynchronous operations using promises.
+| Task | Syntax |
+| --- | --- |
+| Creating a promise | `const result = Promise.resolve('Hello')` |
+| Using promises | `result.then(console.log).catch(console.error)` |
+| finally | `result.finally(() => console.log('Done'))` |
 
 ```javascript
 // Creating a promise
@@ -517,7 +425,10 @@ fetchData
 
 ### Async/Await: `async`, `await`
 
-Modern syntax for handling asynchronous code.
+| Task | Syntax |
+| --- | --- |
+| Async function | `async function load() { return fetch('/api/data') }` |
+| Using async function | `load().then(r => r.json()).catch(console.error)` |
 
 ```javascript
 // Async function
@@ -540,15 +451,12 @@ getData()
 
 ### Fetch API: `fetch()`
 
-Make HTTP requests to servers.
+| Task | Syntax |
+| --- | --- |
+| GET request | `fetch('/api/users').then(r => r.json())` |
+| POST request | `fetch('/api/users', { method: 'POST', body: formData })` |
 
 ```javascript
-// GET request
-fetch('/api/users')
-  .then((response) => response.json())
-  .then((users) => console.log(users))
-
-// POST request
 fetch('/api/users', {
   method: 'POST',
   headers: {
@@ -562,7 +470,12 @@ fetch('/api/users', {
 
 ### Promise Utilities: `Promise.all()`, `Promise.race()`
 
-Work with multiple promises simultaneously.
+| Task | Syntax |
+| --- | --- |
+| Wait for all promises to resolve | `Promise.all(promises)` |
+| First promise to settle | `Promise.race(promises)` |
+| allSettled | `Promise.allSettled(promises)` |
+| any | `Promise.any(promises)` |
 
 ```javascript
 // Wait for all promises to resolve
@@ -574,7 +487,7 @@ Promise.all(promises)
     console.log('Posts:', posts)
   })
 
-// Race - first promise to resolve wins
+// First promise to settle
 Promise.race(promises).then((firstResponse) => console.log('First response'))
 ```
 
@@ -582,7 +495,12 @@ Promise.race(promises).then((firstResponse) => console.log('First response'))
 
 ### Template Literals & Spread Operator
 
-String interpolation and array/object spreading.
+| Task | Syntax |
+| --- | --- |
+| Template literals | `` const message = `Hello, ${user.name}!` `` |
+| Multi-line strings | `` const text = `first\nsecond` `` |
+| Spread operator | `const combined = [...arr1, ...arr2]` |
+| Object | `const obj2 = { ...obj1, c: 3 }` |
 
 ```javascript
 // Template literals
@@ -597,19 +515,17 @@ const html = `
         Age: ${age}
     </div>
 `
-
-// Spread operator
-const arr1 = [1, 2, 3]
-const arr2 = [4, 5, 6]
-const combined = [...arr1, ...arr2] // [1,2,3,4,5,6]
-
-const obj1 = { a: 1, b: 2 }
-const obj2 = { ...obj1, c: 3 } // { a: 1, b: 2, c: 3 }
 ```
 
 ### Classes & Modules
 
-Object-oriented programming and module system.
+| Task | Syntax |
+| --- | --- |
+| ES6 Classes | `class Person { constructor(name) { this.name = name } }` |
+| Inheritance | `class Student extends Person {}` |
+| export | `export const helper = () => 42` |
+| default | `export default Person` |
+| import | `import Person, { helper } from './person.js'` |
 
 ```javascript
 // ES6 Classes
@@ -635,19 +551,17 @@ class Student extends Person {
     this.grade = grade
   }
 }
-
-// Module exports/imports
-export const helper = () => 'helper function'
-export default Person
-
-import Person, { helper } from './person.js'
 ```
 
 ## Error Handling
 
 ### Try/Catch/Finally
 
-Handle synchronous and asynchronous errors.
+| Task | Syntax |
+| --- | --- |
+| Basic error handling | `try { run() } catch (err) { console.error(err) }` |
+| finally | `try { run() } finally { cleanup() }` |
+| Async error handling | `getData().catch(console.error)` |
 
 ```javascript
 // Basic error handling
@@ -675,7 +589,13 @@ async function asyncOperation() {
 
 ### Custom Errors & Debugging
 
-Create custom error types and debug effectively.
+| Task | Syntax |
+| --- | --- |
+| Custom error class | `class ValidationError extends Error {}` |
+| Throw custom error | `throw new ValidationError('Invalid email')` |
+| Console debugging methods | `console.table([{ age: 30 }])` |
+| console.time | `console.time('operation')` |
+| console.timeEnd | `console.timeEnd('operation')` |
 
 ```javascript
 // Custom error class
@@ -693,117 +613,63 @@ function validateEmail(email) {
     throw new ValidationError('Invalid email format', 'email')
   }
 }
-
-// Console debugging methods
-console.log('Basic log')
-console.warn('Warning message')
-console.error('Error message')
-console.table([{ name: 'John', age: 30 }])
-console.time('operation')
-// ... some code
-console.timeEnd('operation')
 ```
 
 ## Local Storage & JSON
 
 ### LocalStorage API
 
-Store data persistently in the browser.
-
-```javascript
-// Store data
-localStorage.setItem('username', 'john_doe')
-localStorage.setItem(
-  'settings',
-  JSON.stringify({
-    theme: 'dark',
-    notifications: true,
-  }),
-)
-
-// Retrieve data
-const username = localStorage.getItem('username')
-const settings = JSON.parse(localStorage.getItem('settings'))
-
-// Remove data
-localStorage.removeItem('username')
-localStorage.clear() // Remove all items
-
-// Check if key exists
-if (localStorage.getItem('username') !== null) {
-  // Key exists
-}
-```
+| Task | Syntax |
+| --- | --- |
+| Store data | `localStorage.setItem('username', 'john_doe')` |
+| JSON | `localStorage.setItem('settings', JSON.stringify({ theme: 'dark' }))` |
+| Retrieve data | `const username = localStorage.getItem('username')` |
+| JSON.parse | `const settings = JSON.parse(localStorage.getItem('settings'))` |
+| Remove data | `localStorage.removeItem('username')` |
+| Remove all items | `localStorage.clear()` |
+| Check if key exists | `localStorage.getItem('username') !== null` |
 
 ### JSON Operations
 
-Parse and stringify JSON data.
+<!-- quick: JSON.stringify(data, null, 2) -->
+
+| Task | Syntax |
+| --- | --- |
+| JavaScript object to JSON string | `const jsonString = JSON.stringify(user)` |
+| JSON string to JavaScript object | `const userObj = JSON.parse(jsonString)` |
+| JSON with custom replacer/reviver | `const filtered = JSON.stringify(user, ['name', 'age'])` |
+| reviver | `JSON.parse(jsonString, (k, v) => k === 'age' ? v + 1 : v)` |
 
 ```javascript
-// JavaScript object to JSON string
-const user = { name: 'Alice', age: 25, active: true }
-const jsonString = JSON.stringify(user)
-// '{"name":"Alice","age":25,"active":true}'
-
-// JSON string to JavaScript object
-const jsonData = '{"name":"Bob","age":30}'
-const userObj = JSON.parse(jsonData)
-
 // Handle JSON parsing errors
 try {
   const data = JSON.parse(invalidJson)
 } catch (error) {
   console.error('Invalid JSON:', error.message)
 }
-
-// JSON with custom replacer/reviver
-const filtered = JSON.stringify(user, ['name', 'age'])
-const parsed = JSON.parse(jsonString, (key, value) => {
-  return key === 'age' ? value + 1 : value
-})
 ```
 
 ## Regular Expressions
 
 ### Creating & Testing Patterns
 
-Create regex patterns and test against strings.
-
-```javascript
-// Regex literal
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-// RegExp constructor
-const phoneRegex = new RegExp(r'\d{3}-\d{3}-\d{4}');
-
-// Test method
-const isValidEmail = emailRegex.test('user@example.com'); // true
-
-// Match method
-const text = 'Call me at 123-456-7890';
-const phoneMatch = text.match(/\d{3}-\d{3}-\d{4}/);
-console.log(phoneMatch[0]); // '123-456-7890'
-
-// Global search
-const allNumbers = text.match(/\d+/g); // ['123', '456', '7890']
-```
+| Task | Syntax |
+| --- | --- |
+| Regex literal | `const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/` |
+| RegExp constructor | `const phoneRegex = new RegExp('\\d{3}-\\d{3}-\\d{4}')` |
+| Test method | `emailRegex.test('user@example.com')` |
+| Match method | `'Call 123-456-7890'.match(phoneRegex)` |
+| Global search | `'Call 123-456-7890'.match(/\d+/g)` |
 
 ### String Methods with Regex
 
-Use regex with string manipulation methods.
+| Task | Syntax |
+| --- | --- |
+| Replace with regex | `'Hello World 123'.replace(/\d+/g, '')` |
+| Split with regex | `'apple,banana;orange:grape'.split(/[,:;]/)` |
+| Search method | `'Hello World 123'.search(/\d+/)` |
 
 ```javascript
-// Replace with regex
-const text = 'Hello World 123'
-const cleaned = text.replace(/\d+/g, '') // 'Hello World '
-
-// Split with regex
-const parts = 'apple,banana;orange:grape'.split(/[,:;]/)
-// ['apple', 'banana', 'orange', 'grape']
-
-// Search method
-const position = text.search(/\d+/) // 12 (position of first digit)
-
 // Common patterns
 const patterns = {
   email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
@@ -818,48 +684,33 @@ const patterns = {
 
 ### Browser Console
 
-Built-in JavaScript environment in web browsers.
-
-```javascript
-// Open browser developer tools (F12)
-// Go to Console tab
-console.log('Hello JavaScript!')
-
-// Test code directly
-let x = 5
-let y = 10
-console.log(x + y) // 15
-
-// Include scripts in HTML
-```
+| Task | Syntax |
+| --- | --- |
+| Go to Console tab | `console.log('Hello JavaScript!')` |
+| Test code directly | `console.log(5 + 10)` |
+| Include scripts in HTML | `<script type="module" src="app.js"></script>` |
 
 ### Node.js Environment
 
-JavaScript runtime for server-side development.
-
-```bash
-# Install Node.js from nodejs.org
-# Check installation
-node --version
-npm --version
-
-# Run JavaScript file
-node script.js
-
-# Initialize npm project
-npm init -y
-
-# Install packages
-npm install lodash
-npm install --save-dev jest
-```
+| Task | Syntax |
+| --- | --- |
+| Check installation | `node --version` |
+| npm | `npm --version` |
+| Run JavaScript file | `node script.js` |
+| Initialize npm project | `npm init -y` |
+| Install packages | `npm install lodash` |
+| devDependencies | `npm install --save-dev jest` |
 
 ### Modern Development Tools
 
-Essential tools for JavaScript development.
+| Task | Syntax |
+| --- | --- |
+| start | `npm start` |
+| test | `npm test` |
+| build | `npm run build` |
+| Babel | `npm install --save-dev @babel/core @babel/preset-env` |
 
 ```json
-// Package.json script
 {
   "scripts": {
     "start": "node index.js",
@@ -869,17 +720,15 @@ Essential tools for JavaScript development.
 }
 ```
 
-```bash
-# ES6 modules in browser
-# Babel for older browser support
-npm install --save-dev @babel/core @babel/preset-env
-```
-
 ## Best Practices & Performance
 
 ### Performance Optimization
 
-Techniques to improve JavaScript performance.
+| Task | Syntax |
+| --- | --- |
+| Use debounced function | `const debouncedSearch = debounce(searchFunction, 300)` |
+| Efficient DOM queries | `const elements = document.querySelectorAll('.item')` |
+| for…of | `for (const item of elements) { processItem(item) }` |
 
 ```javascript
 // Debouncing for frequent events
@@ -894,27 +743,19 @@ function debounce(func, delay) {
 // Use debounced function
 const debouncedSearch = debounce(searchFunction, 300)
 input.addEventListener('input', debouncedSearch)
-
-// Efficient DOM queries
-const elements = document.querySelectorAll('.item')
-// Cache length to avoid recalculation
-for (let i = 0, len = elements.length; i < len; i++) {
-  // Process elements[i]
-}
 ```
 
 ### Code Organization & Standards
 
-Structure code for maintainability and readability.
+| Task | Syntax |
+| --- | --- |
+| Use strict mode | `'use strict'` |
+| camelCase | `const userName = 'john'` |
+| UPPER_CASE | `const API_URL = 'https://api.example.com'` |
+| const | `const config = { theme: 'dark' }` |
+| let | `let counter = 0` |
 
 ```javascript
-// Use strict mode
-'use strict'
-
-// Consistent naming conventions
-const userName = 'john' // camelCase for variables
-const API_URL = 'https://api.example.com' // CAPS for constants
-
 // Function documentation
 /**
  * Calculates the area of a rectangle
@@ -925,21 +766,19 @@ const API_URL = 'https://api.example.com' // CAPS for constants
 function calculateArea(width, height) {
   return width * height
 }
-
-// Use const by default, let when reassignment needed
-const config = { theme: 'dark' }
-let counter = 0
 ```
 
 ## Testing JavaScript Code
 
 ### Unit Testing with Jest
 
-Write and run tests for JavaScript functions.
+| Task | Syntax |
+| --- | --- |
+| Jest | `npm install --save-dev jest` |
+| toBe | `expect(add(1, 2)).toBe(3)` |
+| test | `npm test` |
 
 ```javascript
-// Install Jest: npm install --save-dev jest
-
 // math.js
 export function add(a, b) {
   return a + b
@@ -948,7 +787,9 @@ export function add(a, b) {
 export function multiply(a, b) {
   return a * b
 }
+```
 
+```javascript
 // math.test.js
 import { add, multiply } from './math.js'
 
@@ -959,36 +800,34 @@ test('adds 1 + 2 to equal 3', () => {
 test('multiplies 3 * 4 to equal 12', () => {
   expect(multiply(3, 4)).toBe(12)
 })
-
-// Run tests: npm test
 ```
 
 ### Browser Testing & Debugging
 
-Debug JavaScript in browser developer tools.
+| Task | Syntax |
+| --- | --- |
+| Set breakpoints | `debugger` |
+| Console methods for debugging | `console.log('Variable value:', variable)` |
+| assert | `console.assert(x > 0, 'x should be positive')` |
+| trace | `console.trace('Function call stack')` |
+| Performance timing | `performance.mark('start')` |
+| measure | `performance.measure('operation', 'start', 'end')` |
+| Read measurements | `const measurements = performance.getEntriesByType('measure')` |
 
 ```javascript
-// Set breakpoints
-debugger // Pauses execution in dev tools
-
-// Console methods for debugging
-console.log('Variable value:', variable)
-console.assert(x > 0, 'x should be positive')
-console.trace('Function call stack')
-
 // Performance timing
 performance.mark('start')
 // ... code to measure
 performance.mark('end')
 performance.measure('operation', 'start', 'end')
 
-// Check performance entries
+// Read measurements
 const measurements = performance.getEntriesByType('measure')
 ```
 
 ## Relevant Links
 
-- <router-link to="/html">HTML Cheat Sheet</router-link>
-- <router-link to="/css">CSS Cheat Sheet</router-link>
-- <router-link to="/react">React Cheat Sheet</router-link>
-- <router-link to="/web-development">Web Development Cheat Sheet</router-link>
+- [HTML Cheat Sheet](./html.md)
+- [CSS Cheat Sheet](./css.md)
+- [React Cheat Sheet](./react.md)
+- [Web Development Cheat Sheet](./web-development.md)

@@ -1,11 +1,17 @@
 {
   "sidebar": {
-    "introduction": "Introduction",
-    "cheatsheet": "Aide-mémoire",
-    "gettingStarted": "Pour commencer"
+    "all": "Toutes les fiches",
+    "categories": {
+      "linux": "Linux et shell",
+      "devops": "DevOps et Git",
+      "programming": "Programmation",
+      "databases": "Bases de données",
+      "web": "Développement web",
+      "data": "Science des données",
+      "cybersecurity": "Cybersécurité"
+    }
   },
   "navbar": {
-    "repositoryLink": "dépôt de l'aide-mémoire Python",
     "cheatsheets": "Aides-mémoire",
     "login": "Connexion"
   },
@@ -16,7 +22,6 @@
   },
   "common": {
     "language": "Langue",
-    "practiceInLabexVm": "Pratiquer dans LabEx VM",
     "downloadPdf": "Télécharger PDF",
     "previousPage": "Page précédente",
     "nextPage": "Page suivante",
@@ -30,7 +35,11 @@
       "ru": "Русский",
       "ko": "한국어",
       "pt": "Português"
-    }
+    },
+    "contents": "Sur cette page",
+    "practice": "Pratiquer sur LabEx",
+    "share": "Partager",
+    "breadcrumb": "Fil d’Ariane"
   },
   "error404": {
     "title": "404 Non trouvé",
@@ -41,51 +50,13 @@
   },
   "home": {
     "title": "LabEx Aides-mémoire",
-    "description": "LabEx Aides-mémoire fournit des guides de référence technique complets couvrant Linux, DevOps, Cybersécurité, Base de données, Science des données, Docker, Kubernetes, Python, Git, Java, Go, C++ et bien d'autres technologies. Téléchargez les versions PDF pour un accès hors ligne.",
-    "cardLinks": {
-      "linux": "Linux",
-      "linuxDesc": "Guide complet de référence des commandes Linux et d'administration système.",
-      "devops": "DevOps",
-      "devopsDesc": "Outils DevOps essentiels, pratiques et techniques d'automatisation.",
-      "cybersecurity": "Cybersécurité",
-      "cybersecurityDesc": "Outils de sécurité, techniques et meilleures pratiques pour protéger les systèmes.",
-      "viewOnGithub": "Voir sur GitHub",
-      "viewOnGithubDesc": "Laissez une étoile sur GitHub si vous trouvez ce projet utile."
-    }
-  },
-  "navigation": {
-    "cheatsheet": {
-      "basics": "Bases",
-      "built-in-functions": "Fonctions intégrées",
-      "control-flow": "Flux de contrôle",
-      "functions": "Fonctions",
-      "lists-and-tuples": "Listes et tuples",
-      "dictionaries": "Dictionnaires",
-      "sets": "Ensembles",
-      "comprehensions": "Compréhensions",
-      "manipulating-strings": "Manipulation de chaînes",
-      "string-formatting": "Formatage de chaînes",
-      "regular-expressions": "Expressions régulières",
-      "file-directory-path": "Fichiers et chemins de répertoire",
-      "reading-and-writing-files": "Lecture et écriture de fichiers",
-      "json-yaml": "JSON et YAML",
-      "exception-handling": "Gestion des exceptions",
-      "debugging": "Débogage",
-      "args-and-kwargs": "Args et kwargs",
-      "decorators": "Décorateurs",
-      "context-manager": "Gestionnaire de contexte",
-      "oop-basics": "POO",
-      "dataclasses": "Classes de données",
-      "setup-py": "setup.py",
-      "main": "Principal : Script de niveau supérieur",
-      "virtual-environments": "Environnements virtuels"
-    }
+    "description": "Cherchez un sujet ou une commande dans les aide-mémoire LabEx. Copiez des exemples Linux, Git, Docker et SQL ou téléchargez un PDF à consulter hors ligne.",
+    "intro": "Retrouvez les commandes, les exemples de code et les PDF à télécharger par thème.",
+    "viewOnGithub": "Voir sur GitHub"
   },
   "codeBlock": {
     "copy": "Copier",
-    "copied": "Copié",
-    "expand": "Développer",
-    "collapse": "Réduire"
+    "copied": "Copié"
   },
   "quiz": {
     "label": "Quiz",
@@ -101,9 +72,54 @@
     "loginRefreshDesc": "Veuillez actualiser cette page après vous être connecté pour continuer",
     "refresh": "Actualiser"
   },
-  "meta": {
-    "title": "LabEx Aides-mémoire",
-    "description": "Guides de référence technique pour Linux, DevOps, Cybersécurité, Base de données, Science des données, Docker, Kubernetes, Python, Git, Java, Go, C++ et plus. Téléchargez PDF pour accès hors ligne.",
-    "keywords": "labex aides-mémoire, aides-mémoire technique, aide-mémoire linux, aide-mémoire devops, aide-mémoire cybersécurité, aide-mémoire base de données, aide-mémoire docker, aide-mémoire kubernetes, aide-mémoire python, aide-mémoire git, guide référence programmation"
+  "footer": {
+    "learn": "Apprendre",
+    "playgrounds": "Environnements",
+    "paths": "Parcours",
+    "resources": "Ressources",
+    "challenges": "Défis",
+    "pythonLab": "Python en ligne",
+    "gitLab": "Git en ligne",
+    "blog": "Blog",
+    "teams": "Équipes",
+    "pricing": "Tarifs",
+    "terminal": "Terminal Linux en ligne",
+    "kali": "Kali Linux en ligne",
+    "dockerLab": "Docker en ligne",
+    "kubernetesLab": "Kubernetes en ligne",
+    "security": "Cybersécurité",
+    "allPaths": "Tous les parcours",
+    "labs": "Labos gratuits",
+    "tutorials": "Tutoriels",
+    "exercises": "Exercices",
+    "flashcards": "Fiches de révision",
+    "forum": "Forum",
+    "support": "Centre d’aide",
+    "heading": "Apprenez Linux, DevOps & Cybersécurité avec des",
+    "accent": "Labs pratiques",
+    "suffix": "",
+    "explore": "Explorer LabEx"
+  },
+  "tools": {
+    "quick": "Aide-mémoire",
+    "search": "Rechercher",
+    "find": "Chercher un sujet ou une commande",
+    "nothing": "Aucun résultat. Essayez un autre terme.",
+    "error": "Recherche indisponible. Rouvrez pour réessayer.",
+    "close": "Fermer",
+    "theme": "Mode sombre",
+    "reader": "Mode lecture",
+    "exit": "Quitter le mode lecture",
+    "smaller": "Réduire le texte",
+    "larger": "Agrandir le texte",
+    "top": "Haut de page",
+    "link": "Lien copié",
+    "failed": "Échec de la copie",
+    "section": "Aller à la section",
+    "skip": "Aller au contenu",
+    "task": "Action",
+    "example": "Exemple",
+    "copyLink": "Copier le lien",
+    "print": "Imprimer"
   }
 }

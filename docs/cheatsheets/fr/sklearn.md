@@ -1,42 +1,31 @@
 ---
+reference: syntax
 title: 'Fiche de triche scikit-learn | LabEx'
 description: "Apprenez le machine learning avec scikit-learn grâce à cette fiche de référence complète. Référence rapide pour les algorithmes ML, l'entraînement de modèles, le prétraitement, l'évaluation et les flux de travail Python en ML."
-pdfUrl: '/cheatsheets/pdf/sklearn-cheatsheet.pdf'
+pdfUrl: '/cheatsheets/pdf/scikit-learn-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Cheat Sheet scikit-learn
-</base-title>
+# Cheat Sheet scikit-learn
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/fr/learn/sklearn">Apprendre scikit-learn avec des Labs Pratiques</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Apprenez le machine learning avec scikit-learn grâce à des laboratoires pratiques et des scénarios réels. LabEx propose des cours complets sur scikit-learn couvrant le prétraitement des données essentiel, la sélection de modèles, l'entraînement, l'évaluation et l'ingénierie des fonctionnalités. Maîtrisez les algorithmes de machine learning et construisez des modèles prédictifs avec Python.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Apprendre scikit-learn avec des Labs Pratiques](https://labex.io/fr/learn/sklearn)
+>
+> Apprenez le machine learning avec scikit-learn grâce à des laboratoires pratiques et des scénarios réels. LabEx propose des cours complets sur scikit-learn couvrant le prétraitement des données essentiel, la sélection de modèles, l'entraînement, l'évaluation et l'ingénierie des fonctionnalités. Maîtrisez les algorithmes de machine learning et construisez des modèles prédictifs avec Python.
 
 ## Installation et Imports
 
 ### Installation : `pip install scikit-learn`
 
-Installer scikit-learn et les dépendances courantes.
-
-```bash
-# Installer scikit-learn
-pip install scikit-learn
-# Installer avec des paquets additionnels
-pip install scikit-learn pandas numpy matplotlib
-# Mettre à jour vers la dernière version
-pip install scikit-learn --upgrade
-```
+| Action | Syntaxe |
+| --- | --- |
+| Installer scikit-learn | `pip install scikit-learn` |
+| Installer avec des paquets additionnels | `pip install scikit-learn pandas numpy matplotlib` |
+| Mettre à jour vers la dernière version | `pip install scikit-learn --upgrade` |
 
 ### Imports Essentiels
 
-Imports standards pour les flux de travail scikit-learn.
+| Action | Syntaxe |
+| --- | --- |
+| Imports standards pour les flux de travail scikit-learn. | `from sklearn.model_selection import train_test_split` |
 
 ```python
 # Imports principaux
@@ -57,7 +46,9 @@ from sklearn.tree import DecisionTreeClassifier
 
 ### Vérifier la Version
 
-Vérifier votre installation de scikit-learn.
+| Action | Syntaxe |
+| --- | --- |
+| Vérifier votre installation de scikit-learn. | `import sklearn; print(sklearn.__version__)` |
 
 ```python
 import sklearn
@@ -68,7 +59,11 @@ sklearn.show_versions()
 
 ### Chargement de Jeu de Données
 
-Charger des jeux de données intégrés pour la pratique.
+<!-- quick: X, y = load_iris(return_X_y=True) -->
+
+| Action | Syntaxe |
+| --- | --- |
+| Charger des jeux de données intégrés pour la pratique. | `X, y = load_iris(return_X_y=True)` |
 
 ```python
 from sklearn.datasets import load_iris, load_boston,
@@ -85,7 +80,12 @@ n_features=20, n_informative=10, random_state=42)
 
 ### Séparation Entraînement-Test : `train_test_split()`
 
-Diviser les données en ensembles d'entraînement et de test.
+<!-- quick: train_test_split(X, y, random_state=42) -->
+
+| Action | Syntaxe |
+| --- | --- |
+| Séparation de base (80% entraînement, 20% test) | `X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)` |
+| Séparation stratifiée pour la classification | `X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)` |
 
 ```python
 # Séparation de base (80% entraînement, 20% test)
@@ -105,24 +105,24 @@ train_test_split(X_temp, y_temp,
 test_size=0.5, random_state=42)
 ```
 
-<BaseQuiz id="sklearn-split-1" correct="B">
-  <template #question>
-    Pourquoi est-il important de séparer les données en ensembles d'entraînement et de test ?
-  </template>
-  
-  <BaseQuizOption value="A">Pour réduire la taille de l'ensemble de données</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Pour évaluer la performance du modèle sur des données non vues et prévenir le surapprentissage (overfitting)</BaseQuizOption>
-  <BaseQuizOption value="C">Pour accélérer l'entraînement du modèle</BaseQuizOption>
-  <BaseQuizOption value="D">Pour équilibrer l'ensemble de données</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Séparer les données permet d'entraîner le modèle sur une partie et de le tester sur une autre. Cela aide à évaluer à quel point le modèle se généralise à de nouvelles données non vues et empêche le surapprentissage aux données d'entraînement.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz sklearn-split-1
+Pourquoi est-il important de séparer les données en ensembles d'entraînement et de test ?
+
+- [ ] Pour réduire la taille de l'ensemble de données
+- [x] Pour évaluer la performance du modèle sur des données non vues et prévenir le surapprentissage (overfitting)
+- [ ] Pour accélérer l'entraînement du modèle
+- [ ] Pour équilibrer l'ensemble de données
+
+Séparer les données permet d'entraîner le modèle sur une partie et de le tester sur une autre. Cela aide à évaluer à quel point le modèle se généralise à de nouvelles données non vues et empêche le surapprentissage aux données d'entraînement.
+:::
 
 ### Mise à l'Échelle des Caractéristiques : `StandardScaler()` / `MinMaxScaler()`
 
-Normaliser les caractéristiques à des échelles similaires.
+<!-- quick: StandardScaler().fit_transform(X_train) -->
+
+| Action | Syntaxe |
+| --- | --- |
+| Normaliser les caractéristiques à des échelles similaires. | `StandardScaler().fit_transform(X_train)` |
 
 ```python
 # Standardisation (moyenne=0, écart-type=1)
@@ -141,24 +141,22 @@ X_test_minmax =
 minmax_scaler.transform(X_test)
 ```
 
-<BaseQuiz id="sklearn-scaling-1" correct="A">
-  <template #question>
-    Pourquoi la mise à l'échelle des caractéristiques est-elle importante en machine learning ?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Elle garantit que toutes les caractéristiques sont sur une échelle similaire, empêchant certaines caractéristiques de dominer</BaseQuizOption>
-  <BaseQuizOption value="B">Elle supprime les valeurs manquantes</BaseQuizOption>
-  <BaseQuizOption value="C">Elle augmente le nombre de caractéristiques</BaseQuizOption>
-  <BaseQuizOption value="D">Elle supprime les lignes dupliquées</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    La mise à l'échelle des caractéristiques est importante car les algorithmes comme SVM, KNN et les réseaux neuronaux sont sensibles aux échelles des caractéristiques. Sans mise à l'échelle, les caractéristiques avec des plages plus grandes peuvent dominer le processus d'apprentissage du modèle.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz sklearn-scaling-1
+Pourquoi la mise à l'échelle des caractéristiques est-elle importante en machine learning ?
+
+- [x] Elle garantit que toutes les caractéristiques sont sur une échelle similaire, empêchant certaines caractéristiques de dominer
+- [ ] Elle supprime les valeurs manquantes
+- [ ] Elle augmente le nombre de caractéristiques
+- [ ] Elle supprime les lignes dupliquées
+
+La mise à l'échelle des caractéristiques est importante car les algorithmes comme SVM, KNN et les réseaux neuronaux sont sensibles aux échelles des caractéristiques. Sans mise à l'échelle, les caractéristiques avec des plages plus grandes peuvent dominer le processus d'apprentissage du modèle.
+:::
 
 ### Encodage : `LabelEncoder()` / `OneHotEncoder()`
 
-Convertir les variables catégorielles en format numérique.
+| Action | Syntaxe |
+| --- | --- |
+| Convertir les variables catégorielles en format numérique. | `OneHotEncoder(handle_unknown="ignore").fit_transform(X_train)` |
 
 ```python
 # Encodage des étiquettes pour la variable cible
@@ -184,7 +182,11 @@ encoder.get_feature_names_out()
 
 ### Régression Logistique : `LogisticRegression()`
 
-Modèle linéaire pour la classification binaire et multiclasse.
+<!-- quick: LogisticRegression().fit(X_train, y_train) -->
+
+| Action | Syntaxe |
+| --- | --- |
+| Modèle linéaire pour la classification binaire et multiclasse. | `LogisticRegression(max_iter=1000).fit(X_train, y_train)` |
 
 ```python
 # Régression logistique de base
@@ -201,7 +203,9 @@ solver='liblinear')
 
 ### Arbre de Décision : `DecisionTreeClassifier()`
 
-Modèle basé sur des arbres pour les tâches de classification.
+| Action | Syntaxe |
+| --- | --- |
+| Modèle basé sur des arbres pour les tâches de classification. | `DecisionTreeClassifier(max_depth=5, random_state=42)` |
 
 ```python
 # Classifieur par arbre de décision
@@ -219,7 +223,9 @@ plot_tree(tree_clf, max_depth=3, filled=True)
 
 ### Forêt Aléatoire : `RandomForestClassifier()`
 
-Méthode d'ensemble combinant plusieurs arbres de décision.
+| Action | Syntaxe |
+| --- | --- |
+| Méthode d'ensemble combinant plusieurs arbres de décision. | `RandomForestClassifier(n_estimators=100, random_state=42)` |
 
 ```python
 # Classifieur par forêt aléatoire
@@ -238,24 +244,22 @@ rf_clf = RandomForestClassifier(
 )
 ```
 
-<BaseQuiz id="sklearn-randomforest-1" correct="A">
-  <template #question>
-    Que contrôle <code>n_estimators</code> dans RandomForestClassifier ?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Le nombre d'arbres de décision dans la forêt</BaseQuizOption>
-  <BaseQuizOption value="B">La profondeur maximale de chaque arbre</BaseQuizOption>
-  <BaseQuizOption value="C">Le nombre de caractéristiques à considérer</BaseQuizOption>
-  <BaseQuizOption value="D">La graine aléatoire (random seed)</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>n_estimators</code> spécifie le nombre d'arbres de décision à inclure dans la forêt aléatoire. Plus d'arbres améliorent généralement la performance mais augmentent le temps de calcul. La valeur par défaut est généralement 100.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz sklearn-randomforest-1
+Que contrôle `n_estimators` dans RandomForestClassifier ?
+
+- [x] Le nombre d'arbres de décision dans la forêt
+- [ ] La profondeur maximale de chaque arbre
+- [ ] Le nombre de caractéristiques à considérer
+- [ ] La graine aléatoire (random seed)
+
+`n_estimators` spécifie le nombre d'arbres de décision à inclure dans la forêt aléatoire. Plus d'arbres améliorent généralement la performance mais augmentent le temps de calcul. La valeur par défaut est généralement 100.
+:::
 
 ### Machine à Vecteurs de Support : `SVC()`
 
-Classifieur puissant utilisant des méthodes de noyau (kernel).
+| Action | Syntaxe |
+| --- | --- |
+| Classifieur puissant utilisant des méthodes de noyau (kernel). | `SVC(kernel="rbf", C=1.0)` |
 
 ```python
 # Classifieur SVM
@@ -274,7 +278,9 @@ svm_rbf = SVC(kernel='rbf', gamma=0.1)
 
 ### Régression Linéaire : `LinearRegression()`
 
-Modèle linéaire de base pour les variables cibles continues.
+| Action | Syntaxe |
+| --- | --- |
+| Modèle linéaire de base pour les variables cibles continues. | `LinearRegression().fit(X_train, y_train)` |
 
 ```python
 # Régression linéaire simple
@@ -290,7 +296,9 @@ print(f"Score R² : {lin_reg.score(X_test, y_test)}")
 
 ### Régression Ridge : `Ridge()`
 
-Régression linéaire avec régularisation L2.
+| Action | Syntaxe |
+| --- | --- |
+| Régression linéaire avec régularisation L2. | `Ridge(alpha=1.0)` |
 
 ```python
 # Régression Ridge (régularisation L2)
@@ -306,7 +314,9 @@ ridge_cv.fit(X_train, y_train)
 
 ### Régression Lasso : `Lasso()`
 
-Régression linéaire avec régularisation L1 pour la sélection de caractéristiques.
+| Action | Syntaxe |
+| --- | --- |
+| Régression linéaire avec régularisation L1 pour la sélection de caractéristiques. | `Lasso(alpha=0.1)` |
 
 ```python
 # Régression Lasso (régularisation L1)
@@ -321,7 +331,9 @@ print(f"Caractéristiques sélectionnées : {len(selected_features)}")
 
 ### Régression Forêt Aléatoire : `RandomForestRegressor()`
 
-Méthode d'ensemble pour les tâches de régression.
+| Action | Syntaxe |
+| --- | --- |
+| Méthode d'ensemble pour les tâches de régression. | `RandomForestRegressor(n_estimators=100, random_state=42)` |
 
 ```python
 # Régresseur par forêt aléatoire
@@ -338,7 +350,11 @@ feature_importance = rf_reg.feature_importances_
 
 ### Métriques de Classification
 
-Évaluer la performance du modèle de classification.
+<!-- quick: accuracy_score(y_test, predictions) -->
+
+| Action | Syntaxe |
+| --- | --- |
+| Évaluer la performance du modèle de classification. | `classification_report(y_test, y_pred)` |
 
 ```python
 # Précision de base
@@ -359,7 +375,9 @@ cm = confusion_matrix(y_test, y_pred)
 
 ### Courbe ROC et AUC
 
-Tracer la courbe ROC et calculer l'Aire Sous la Courbe.
+| Action | Syntaxe |
+| --- | --- |
+| Tracer la courbe ROC et calculer l'Aire Sous la Courbe. | `roc_auc_score(y_test, y_score)` |
 
 ```python
 # Courbe ROC pour la classification binaire
@@ -378,7 +396,9 @@ plt.legend()
 
 ### Métriques de Régression
 
-Évaluer la performance du modèle de régression.
+| Action | Syntaxe |
+| --- | --- |
+| Évaluer la performance du modèle de régression. | `mean_squared_error(y_test, y_pred)` |
 
 ```python
 # Métriques de régression
@@ -396,7 +416,11 @@ print(f"R² : {r2:.4f}")
 
 ### Validation Croisée
 
-Évaluation robuste du modèle utilisant la validation croisée.
+<!-- quick: cross_val_score(model, X, y, cv=5) -->
+
+| Action | Syntaxe |
+| --- | --- |
+| Évaluation robuste du modèle utilisant la validation croisée. | `cross_val_score(model, X, y, cv=5)` |
 
 ```python
 # Validation croisée K-fold
@@ -417,7 +441,9 @@ scoring='f1_weighted')
 
 ### Clustering K-Means : `KMeans()`
 
-Partitionner les données en k clusters.
+| Action | Syntaxe |
+| --- | --- |
+| Partitionner les données en k clusters. | `KMeans(n_clusters=3, random_state=42).fit_predict(X)` |
 
 ```python
 # Clustering K-means
@@ -436,7 +462,9 @@ for k in K_range:
 
 ### Analyse en Composantes Principales : `PCA()`
 
-Technique de réduction de dimensionnalité.
+| Action | Syntaxe |
+| --- | --- |
+| Technique de réduction de dimensionnalité. | `PCA(n_components=2).fit_transform(X)` |
 
 ```python
 # PCA pour la réduction de dimensionnalité
@@ -455,7 +483,9 @@ n_components = np.argmax(cumsum >= 0.95) + 1
 
 ### Clustering DBSCAN : `DBSCAN()`
 
-Algorithme de clustering basé sur la densité.
+| Action | Syntaxe |
+| --- | --- |
+| Algorithme de clustering basé sur la densité. | `DBSCAN(eps=0.5, min_samples=5).fit_predict(X)` |
 
 ```python
 # Clustering DBSCAN
@@ -471,7 +501,9 @@ print(f"Nombre de points de bruit : {n_noise}")
 
 ### Clustering Hiérarchique : `AgglomerativeClustering()`
 
-Construire une hiérarchie de clusters.
+| Action | Syntaxe |
+| --- | --- |
+| Construire une hiérarchie de clusters. | `AgglomerativeClustering(n_clusters=3).fit_predict(X)` |
 
 ```python
 # Clustering agglomératif
@@ -490,7 +522,9 @@ dendrogram(linked)
 
 ### Recherche par Grille : `GridSearchCV()`
 
-Recherche exhaustive sur une grille de paramètres.
+| Action | Syntaxe |
+| --- | --- |
+| Recherche exhaustive sur une grille de paramètres. | `GridSearchCV(model, param_grid, cv=5)` |
 
 ```python
 # Recherche par grille pour le réglage des hyperparamètres
@@ -511,7 +545,9 @@ best_params = grid_search.best_params_
 
 ### Recherche Aléatoire : `RandomizedSearchCV()`
 
-Échantillonnage aléatoire à partir de distributions de paramètres.
+| Action | Syntaxe |
+| --- | --- |
+| Échantillonnage aléatoire à partir de distributions de paramètres. | `RandomizedSearchCV(model, params, n_iter=10, random_state=42)` |
 
 ```python
 # Recherche aléatoire (plus rapide pour les grands espaces de paramètres)
@@ -533,7 +569,9 @@ random_search.fit(X_train, y_train)
 
 ### Pipeline : `Pipeline()`
 
-Chaîner les étapes de prétraitement et de modélisation.
+| Action | Syntaxe |
+| --- | --- |
+| Chaîner les étapes de prétraitement et de modélisation. | `make_pipeline(StandardScaler(), LogisticRegression())` |
 
 ```python
 # Créer un pipeline de prétraitement et de modélisation
@@ -555,7 +593,9 @@ grid_search.fit(X_train, y_train)
 
 ### Sélection de Caractéristiques : `SelectKBest()` / `RFE()`
 
-Sélectionner les caractéristiques les plus informatives.
+| Action | Syntaxe |
+| --- | --- |
+| Sélectionner les caractéristiques les plus informatives. | `SelectKBest(k=5).fit_transform(X_train, y_train)` |
 
 ```python
 # Sélection de caractéristiques univariée
@@ -575,7 +615,9 @@ X_rfe = rfe.fit_transform(X_train, y_train)
 
 ### Méthodes d'Ensemble : `VotingClassifier()` / `BaggingClassifier()`
 
-Combiner plusieurs modèles pour une meilleure performance.
+| Action | Syntaxe |
+| --- | --- |
+| Combiner plusieurs modèles pour une meilleure performance. | `VotingClassifier(estimators=models, voting="soft")` |
 
 ```python
 # Classifieur à vote (ensemble de différents algorithmes)
@@ -598,7 +640,9 @@ bagging_clf.fit(X_train, y_train)
 
 ### Gradient Boosting : `GradientBoostingClassifier()`
 
-Méthode d'ensemble séquentielle avec correction d'erreur.
+| Action | Syntaxe |
+| --- | --- |
+| Méthode d'ensemble séquentielle avec correction d'erreur. | `GradientBoostingClassifier(random_state=42)` |
 
 ```python
 # Classifieur par Gradient Boosting
@@ -618,7 +662,9 @@ learning_curve(gb_clf, X, y, cv=5)
 
 ### Gestion des Données Déséquilibrées : `SMOTE()` / Poids des Classes
 
-Aborder le déséquilibre des classes dans les jeux de données.
+| Action | Syntaxe |
+| --- | --- |
+| Aborder le déséquilibre des classes dans les jeux de données. | `LogisticRegression(class_weight="balanced")` |
 
 ```python
 # Installer imbalanced-learn : pip install imbalanced-learn
@@ -641,7 +687,9 @@ weight_dict = dict(zip(np.unique(y_train), class_weights))
 
 ### Persistance du Modèle : `joblib`
 
-Sauvegarder et charger des modèles entraînés.
+| Action | Syntaxe |
+| --- | --- |
+| Sauvegarder et charger des modèles entraînés. | `joblib.dump(model, "model.joblib")` |
 
 ```python
 # Sauvegarder le modèle
@@ -666,7 +714,9 @@ with open('model.pkl', 'rb') as f:
 
 ### Courbes d'Apprentissage : `learning_curve()`
 
-Diagnostiquer le surapprentissage et le sous-apprentissage.
+| Action | Syntaxe |
+| --- | --- |
+| Diagnostiquer le surapprentissage et le sous-apprentissage. | `learning_curve(model, X, y, cv=5)` |
 
 ```python
 # Tracer les courbes d'apprentissage
@@ -686,7 +736,9 @@ plt.legend()
 
 ### Courbes de Validation : `validation_curve()`
 
-Analyser l'effet des hyperparamètres.
+| Action | Syntaxe |
+| --- | --- |
+| Analyser l'effet des hyperparamètres. | `validation_curve(model, X, y, param_name="C", param_range=values)` |
 
 ```python
 # Courbe de validation pour un seul hyperparamètre
@@ -708,7 +760,9 @@ plt.ylabel('Score')
 
 ### Visualisation de l'Importance des Caractéristiques
 
-Comprendre quelles caractéristiques pilotent les prédictions du modèle.
+| Action | Syntaxe |
+| --- | --- |
+| Comprendre quelles caractéristiques pilotent les prédictions du modèle. | `model.feature_importances_` |
 
 ```python
 # Tracer l'importance des caractéristiques
@@ -729,7 +783,9 @@ shap.summary_plot(shap_values, X_test)
 
 ### Comparaison de Modèles
 
-Comparer plusieurs algorithmes de manière systématique.
+| Action | Syntaxe |
+| --- | --- |
+| Comparer plusieurs algorithmes de manière systématique. | `cross_val_score(model, X, y, scoring="accuracy")` |
 
 ```python
 # Comparer plusieurs modèles
@@ -756,7 +812,9 @@ scoring='accuracy')
 
 ### État Aléatoire et Reproductibilité
 
-Assurer des résultats cohérents entre les exécutions.
+| Action | Syntaxe |
+| --- | --- |
+| Assurer des résultats cohérents entre les exécutions. | `train_test_split(X, y, random_state=42)` |
 
 ```python
 # Définir l'état aléatoire pour la
@@ -777,7 +835,9 @@ shuffle=True, random_state=42)
 
 ### Mémoire et Performance
 
-Optimiser pour les grands jeux de données et l'efficacité computationnelle.
+| Action | Syntaxe |
+| --- | --- |
+| Optimiser pour les grands jeux de données et l'efficacité computationnelle. | `X.astype("float32")` |
 
 ```python
 # Utiliser n_jobs=-1 pour le traitement
@@ -801,7 +861,9 @@ chunk_y)
 
 ### Avertissements et Débogage
 
-Gérer les problèmes courants et déboguer les modèles.
+| Action | Syntaxe |
+| --- | --- |
+| Gérer les problèmes courants et déboguer les modèles. | `sklearn.show_versions()` |
 
 ```python
 # Supprimer les avertissements (à utiliser
@@ -822,9 +884,9 @@ dans la boucle CV
 
 ## Liens Pertinents
 
-- <router-link to="/python">Cheat Sheet Python</router-link>
-- <router-link to="/pandas">Cheat Sheet Pandas</router-link>
-- <router-link to="/numpy">Cheat Sheet NumPy</router-link>
-- <router-link to="/matplotlib">Cheat Sheet Matplotlib</router-link>
-- <router-link to="/datascience">Cheat Sheet Science des Données</router-link>
-- <router-link to="/database">Cheat Sheet Base de Données</router-link>
+- [Cheat Sheet Python](./python.md)
+- [Cheat Sheet Pandas](./pandas.md)
+- [Cheat Sheet NumPy](./numpy.md)
+- [Cheat Sheet Matplotlib](./matplotlib.md)
+- [Cheat Sheet Science des Données](./datascience.md)
+- [Cheat Sheet Base de Données](./database.md)

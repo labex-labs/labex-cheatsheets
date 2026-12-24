@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Hydra Spickzettel | LabEx'
 description: 'Lernen Sie Hydra Passwort-Cracking mit diesem umfassenden Spickzettel. Schnelle Referenz für Brute-Force-Angriffe, Passwort-Auditing, Sicherheitstests, Authentifizierungsprotokolle und Penetrationstest-Tools.'
 pdfUrl: '/cheatsheets/pdf/hydra-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Hydra Spickzettel
-</base-title>
+# Hydra Spickzettel
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/de/learn/hydra">Lernen Sie Hydra mit praktischen Labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Lernen Sie Hydra Passwort-Cracking und Penetrationstests durch praktische Labs und reale Szenarien. LabEx bietet umfassende Hydra-Kurse zu Protokollangriffen, Webformular-Exploits, Leistungsoptimierung und ethischer Nutzung. Meistern Sie Brute-Force-Techniken für autorisierte Sicherheitstests und Schwachstellenbewertungen.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Lernen Sie Hydra mit praktischen Labs](https://labex.io/de/learn/hydra)
+>
+> Lernen Sie Hydra Passwort-Cracking und Penetrationstests durch praktische Labs und reale Szenarien. LabEx bietet umfassende Hydra-Kurse zu Protokollangriffen, Webformular-Exploits, Leistungsoptimierung und ethischer Nutzung. Meistern Sie Brute-Force-Techniken für autorisierte Sicherheitstests und Schwachstellenbewertungen.
 
 ## Grundlegende Syntax & Installation
 
@@ -49,20 +41,16 @@ hydra -L benutzer.txt -P passwoerter.txt ziel.com ssh
 hydra -l admin -p passwort123 192.168.1.100 ftp
 ```
 
-<BaseQuiz id="hydra-syntax-1" correct="B">
-  <template #question>
-    Was ist der Unterschied zwischen <code>-l</code> und <code>-L</code> in Hydra?
-  </template>
-  
-  <BaseQuizOption value="A"><code>-l</code> ist für Passwörter, <code>-L</code> ist für Benutzernamen</BaseQuizOption>
-  <BaseQuizOption value="B" correct><code>-l</code> gibt einen einzelnen Benutzernamen an, <code>-L</code> gibt eine Datei mit einer Liste von Benutzernamen an</BaseQuizOption>
-  <BaseQuizOption value="C">Es gibt keinen Unterschied</BaseQuizOption>
-  <BaseQuizOption value="D"><code>-l</code> ist Kleinbuchstabe, <code>-L</code> ist Großbuchstabe</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Die Option <code>-l</code> wird für einen einzelnen Benutzernamen verwendet, während <code>-L</code> für eine Datei verwendet wird, die eine Liste von Benutzernamen enthält. In ähnlicher Weise wird <code>-p</code> für ein einzelnes Passwort und <code>-P</code> für eine Passwortlistendatei verwendet.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz hydra-syntax-1
+Was ist der Unterschied zwischen `-l` und `-L` in Hydra?
+
+- [ ] `-l` ist für Passwörter, `-L` ist für Benutzernamen
+- [x] `-l` gibt einen einzelnen Benutzernamen an, `-L` gibt eine Datei mit einer Liste von Benutzernamen an
+- [ ] Es gibt keinen Unterschied
+- [ ] `-l` ist Kleinbuchstabe, `-L` ist Großbuchstabe
+
+Die Option `-l` wird für einen einzelnen Benutzernamen verwendet, während `-L` für eine Datei verwendet wird, die eine Liste von Benutzernamen enthält. In ähnlicher Weise wird `-p` für ein einzelnes Passwort und `-P` für eine Passwortlistendatei verwendet.
+:::
 
 ### Kernoptionen: `-l`, `-L`, `-p`, `-P`
 
@@ -93,20 +81,16 @@ hydra -l admin -P passwoerter.txt ziel.com ssh -b json
 hydra -l admin -P passwoerter.txt ziel.com ssh -V
 ```
 
-<BaseQuiz id="hydra-output-1" correct="A">
-  <template #question>
-    Was bewirkt <code>hydra -V</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Aktiviert eine ausführliche Ausgabe, die detaillierte Fortschritte zeigt</BaseQuizOption>
-  <BaseQuizOption value="B">Validiert die Wortlistendatei</BaseQuizOption>
-  <BaseQuizOption value="C">Zeigt die Version von Hydra an</BaseQuizOption>
-  <BaseQuizOption value="D">Läuft nur im ausführlichen Modus</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Das Flag <code>-V</code> aktiviert den ausführlichen Modus, der detaillierte Ausgaben einschließlich jedes Anmeldeversuchs anzeigt, was die Überwachung des Fortschritts und das Debuggen von Problemen während Passwortangriffen erleichtert.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz hydra-output-1
+Was bewirkt `hydra -V`?
+
+- [x] Aktiviert eine ausführliche Ausgabe, die detaillierte Fortschritte zeigt
+- [ ] Validiert die Wortlistendatei
+- [ ] Zeigt die Version von Hydra an
+- [ ] Läuft nur im ausführlichen Modus
+
+Das Flag `-V` aktiviert den ausführlichen Modus, der detaillierte Ausgaben einschließlich jedes Anmeldeversuchs anzeigt, was die Überwachung des Fortschritts und das Debuggen von Problemen während Passwortangriffen erleichtert.
+:::
 
 ## Protokollspezifische Angriffe
 
@@ -125,20 +109,16 @@ hydra -l admin -P passwoerter.txt 192.168.1.100 -s 2222 ssh
 hydra -l root -P passwoerter.txt -t 6 ssh://192.168.1.100
 ```
 
-<BaseQuiz id="hydra-ssh-1" correct="C">
-  <template #question>
-    Was bewirkt das Flag <code>-s</code> in Hydra?
-  </template>
-  
-  <BaseQuizOption value="A">Legt den Diensttyp fest</BaseQuizOption>
-  <BaseQuizOption value="B">Aktiviert den Stealth-Modus</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Gibt eine benutzerdefinierte Portnummer an</BaseQuizOption>
-  <BaseQuizOption value="D">Legt die Anzahl der Threads fest</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Das Flag <code>-s</code> gibt eine benutzerdefinierte Portnummer an, wenn der Dienst auf einem Nicht-Standard-Port läuft. Zum Beispiel zielt <code>-s 2222</code> auf SSH auf Port 2222 anstelle des Standardports 22.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz hydra-ssh-1
+Was bewirkt das Flag `-s` in Hydra?
+
+- [ ] Legt den Diensttyp fest
+- [ ] Aktiviert den Stealth-Modus
+- [x] Gibt eine benutzerdefinierte Portnummer an
+- [ ] Legt die Anzahl der Threads fest
+
+Das Flag `-s` gibt eine benutzerdefinierte Portnummer an, wenn der Dienst auf einem Nicht-Standard-Port läuft. Zum Beispiel zielt `-s 2222` auf SSH auf Port 2222 anstelle des Standardports 22.
+:::
 
 ### FTP: `hydra ziel ftp`
 
@@ -527,11 +507,11 @@ nice -n 19 hydra -l admin -P passwoerter.txt ziel.com ssh
 
 ## Relevante Links
 
-- <router-link to="/kali">Kali Linux Spickzettel</router-link>
-- <router-link to="/cybersecurity">Cybersicherheit Spickzettel</router-link>
-- <router-link to="/nmap">Nmap Spickzettel</router-link>
-- <router-link to="/wireshark">Wireshark Spickzettel</router-link>
-- <router-link to="/comptia">CompTIA Spickzettel</router-link>
-- <router-link to="/linux">Linux Spickzettel</router-link>
-- <router-link to="/shell">Shell Spickzettel</router-link>
-- <router-link to="/devops">DevOps Spickzettel</router-link>
+- [Kali Linux Spickzettel](./kali.md)
+- [Cybersicherheit Spickzettel](./cybersecurity.md)
+- [Nmap Spickzettel](./nmap.md)
+- [Wireshark Spickzettel](./wireshark.md)
+- [CompTIA Spickzettel](./comptia.md)
+- [Linux Spickzettel](./linux.md)
+- [Shell Spickzettel](./shell.md)
+- [DevOps Spickzettel](./devops.md)

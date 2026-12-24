@@ -1,89 +1,63 @@
 ---
+reference: syntax
 title: 'Fiche de Référence MySQL | LabEx'
 description: "Maîtrisez la gestion des bases de données MySQL avec cette fiche complète. Référence rapide pour les requêtes SQL, les jointures, les index, les transactions, les procédures stockées et l'administration de bases de données."
 pdfUrl: '/cheatsheets/pdf/mysql-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Feuille de triche MySQL
-</base-title>
+# Feuille de triche MySQL
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/fr/learn/mysql">Apprenez MySQL avec des Labs Pratiques</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Apprenez la gestion de bases de données MySQL grâce à des laboratoires pratiques et des scénarios réels. LabEx propose des cours MySQL complets couvrant les opérations SQL essentielles, l'administration de bases de données, l'optimisation des performances et les techniques de requête avancées. Maîtrisez l'un des systèmes de gestion de bases de données relationnelles les plus populaires au monde.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Apprenez MySQL avec des Labs Pratiques](https://labex.io/fr/learn/mysql)
+>
+> Apprenez la gestion de bases de données MySQL grâce à des laboratoires pratiques et des scénarios réels. LabEx propose des cours MySQL complets couvrant les opérations SQL essentielles, l'administration de bases de données, l'optimisation des performances et les techniques de requête avancées. Maîtrisez l'un des systèmes de gestion de bases de données relationnelles les plus populaires au monde.
 
 ## Connexion et Gestion de Base de Données
 
 ### Se connecter au Serveur : `mysql -u username -p`
 
-Se connecter au serveur MySQL via la ligne de commande.
-
-```bash
-# Se connecter avec le nom d'utilisateur et l'invite de mot de passe
-mysql -u root -p
-# Se connecter à une base de données spécifique
-mysql -u username -p nom_base_de_donnees
-# Se connecter à un serveur distant
-mysql -h hostname -u username -p
-# Se connecter avec spécification de port
-mysql -h hostname -P 3306 -u username -p nom_base_de_donnees
-```
+| Action | Syntaxe |
+| --- | --- |
+| Se connecter avec le nom d'utilisateur et l'invite de mot de passe | `mysql -u root -p` |
+| Se connecter à une base de données spécifique | `mysql -u username -p nom_base_de_donnees` |
+| Se connecter à un serveur distant | `mysql -h hostname -u username -p` |
+| Se connecter avec spécification de port | `mysql -h hostname -P 3306 -u username -p nom_base_de_donnees` |
 
 ### Opérations sur les Bases de Données : `CREATE` / `DROP` / `USE`
 
-Gérer les bases de données sur le serveur.
+<!-- quick: SHOW DATABASES; -->
 
-```sql
-# Créer une nouvelle base de données
-CREATE DATABASE company_db;
-# Lister toutes les bases de données
-SHOW DATABASES;
-# Sélectionner une base de données à utiliser
-USE company_db;
-# Supprimer une base de données (suppression permanente)
-DROP DATABASE old_database;
-```
+| Action | Syntaxe |
+| --- | --- |
+| Créer une nouvelle base de données | `CREATE DATABASE company_db;` |
+| Lister toutes les bases de données | `SHOW DATABASES;` |
+| Sélectionner une base de données à utiliser | `USE company_db;` |
+| Supprimer une base de données (suppression permanente) | `DROP DATABASE old_database;` |
 
-<BaseQuiz id="mysql-database-1" correct="C">
-  <template #question>
-    Que fait <code>USE nom_base_de_donnees</code> ?
-  </template>
-  
-  <BaseQuizOption value="A">Crée une nouvelle base de données</BaseQuizOption>
-  <BaseQuizOption value="B">Supprime la base de données</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Sélectionne la base de données pour les opérations suivantes</BaseQuizOption>
-  <BaseQuizOption value="D">Affiche toutes les tables de la base de données</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    L'instruction <code>USE</code> sélectionne une base de données, la rendant active pour toutes les instructions SQL suivantes. Ceci est équivalent à sélectionner une base de données lors de la connexion avec <code>mysql -u user -p database_name</code>.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz mysql-database-1
+Que fait `USE nom_base_de_donnees` ?
+
+- [ ] Crée une nouvelle base de données
+- [ ] Supprime la base de données
+- [x] Sélectionne la base de données pour les opérations suivantes
+- [ ] Affiche toutes les tables de la base de données
+
+L'instruction `USE` sélectionne une base de données, la rendant active pour toutes les instructions SQL suivantes. Ceci est équivalent à sélectionner une base de données lors de la connexion avec `mysql -u user -p database_name`.
+:::
 
 ### Exporter des Données : `mysqldump`
 
-Sauvegarder les données de la base de données dans un fichier SQL.
-
-```bash
-# Exporter la base de données entière
-mysqldump -u username -p nom_base_de_donnees > backup.sql
-# Exporter une table spécifique
-mysqldump -u username -p nom_base_de_donnees nom_table > table_backup.sql
-# Exporter avec structure seule
-mysqldump -u username -p --no-data nom_base_de_donnees > structure.sql
-# Sauvegarde complète de la base de données avec routines et déclencheurs
-mysqldump -u username -p --routines --triggers nom_base_de_donnees > backup.sql
-```
+| Action | Syntaxe |
+| --- | --- |
+| Exporter la base de données entière | `mysqldump -u username -p nom_base_de_donnees > backup.sql` |
+| Exporter une table spécifique | `mysqldump -u username -p nom_base_de_donnees nom_table > table_backup.sql` |
+| Exporter avec structure seule | `mysqldump -u username -p --no-data nom_base_de_donnees > structure.sql` |
+| Sauvegarde complète de la base de données avec routines et déclencheurs | `mysqldump -u username -p --routines --triggers nom_base_de_donnees > backup.sql` |
 
 ### Importer des Données : `mysql < file.sql`
 
-Importer un fichier SQL dans une base de données MySQL.
+| Action | Syntaxe |
+| --- | --- |
+| Importer un fichier SQL dans une base de données MySQL. | `mysql -u root -p mydb < backup.sql` |
 
 ```bash
 # Importer un fichier SQL dans une base de données
@@ -94,37 +68,30 @@ mysql -u username -p < full_backup.sql
 
 ### Gestion des Utilisateurs : `CREATE USER` / `GRANT`
 
-Gérer les utilisateurs et les permissions de la base de données.
-
-```sql
-# Créer un nouvel utilisateur
-CREATE USER 'newuser'@'localhost' IDENTIFIED BY 'password';
-# Accorder tous les privilèges
-GRANT ALL PRIVILEGES ON nom_base_de_donnees.* TO 'user'@'localhost';
-# Accorder des privilèges spécifiques
-GRANT SELECT, INSERT, UPDATE ON nom_table TO 'user'@'localhost';
-# Appliquer les changements de privilèges
-FLUSH PRIVILEGES;
-```
+| Action | Syntaxe |
+| --- | --- |
+| Créer un nouvel utilisateur | `CREATE USER 'newuser'@'localhost' IDENTIFIED BY 'password';` |
+| Accorder tous les privilèges | `GRANT ALL PRIVILEGES ON nom_base_de_donnees.* TO 'user'@'localhost';` |
+| Accorder des privilèges spécifiques | `GRANT SELECT, INSERT, UPDATE ON nom_table TO 'user'@'localhost';` |
+| Appliquer les changements de privilèges | `FLUSH PRIVILEGES;` |
 
 ### Afficher les Informations du Serveur : `SHOW STATUS` / `SHOW VARIABLES`
 
-Afficher la configuration et l'état du serveur.
+<!-- quick: SELECT VERSION(); -->
 
-```sql
-# Afficher l'état du serveur
-SHOW STATUS;
-# Afficher les variables de configuration
-SHOW VARIABLES;
-# Afficher les processus en cours
-SHOW PROCESSLIST;
-```
+| Action | Syntaxe |
+| --- | --- |
+| Afficher l'état du serveur | `SHOW STATUS;` |
+| Afficher les variables de configuration | `SHOW VARIABLES;` |
+| Afficher les processus en cours | `SHOW PROCESSLIST;` |
 
 ## Structure et Schéma des Tables
 
 ### Création de Table : `CREATE TABLE`
 
-Créer de nouvelles tables avec des colonnes et des types de données spécifiés.
+| Action | Syntaxe |
+| --- | --- |
+| Créer de nouvelles tables avec des colonnes et des types de données spécifiés. | `CREATE TABLE users (id INT PRIMARY KEY, name VARCHAR(80));` |
 
 ```sql
 # Créer une table avec divers types de données
@@ -146,39 +113,32 @@ CREATE TABLE orders (
 
 ### Informations sur la Table : `DESCRIBE` / `SHOW`
 
-Visualiser la structure de la table et le contenu de la base de données.
+<!-- quick: DESCRIBE users; -->
 
-```sql
-# Afficher la structure de la table
-DESCRIBE users;
-# Syntaxe alternative
-SHOW COLUMNS FROM users;
-# Lister toutes les tables
-SHOW TABLES;
-# Afficher l'instruction CREATE pour la table
-SHOW CREATE TABLE users;
-```
+| Action | Syntaxe |
+| --- | --- |
+| Afficher la structure de la table | `DESCRIBE users;` |
+| Syntaxe alternative | `SHOW COLUMNS FROM users;` |
+| Lister toutes les tables | `SHOW TABLES;` |
+| Afficher l'instruction CREATE pour la table | `SHOW CREATE TABLE users;` |
 
 ### Modifier les Tables : `ALTER TABLE`
 
-Modifier la structure existante de la table, ajouter ou supprimer des colonnes.
-
-```sql
-# Ajouter une nouvelle colonne
-ALTER TABLE users ADD COLUMN phone VARCHAR(20);
-# Supprimer une colonne
-ALTER TABLE users DROP COLUMN age;
-# Modifier le type de colonne
-ALTER TABLE users MODIFY COLUMN username VARCHAR(100);
-# Renommer une colonne
-ALTER TABLE users CHANGE old_name new_name VARCHAR(50);
-```
+| Action | Syntaxe |
+| --- | --- |
+| Ajouter une nouvelle colonne | `ALTER TABLE users ADD COLUMN phone VARCHAR(20);` |
+| Supprimer une colonne | `ALTER TABLE users DROP COLUMN age;` |
+| Modifier le type de colonne | `ALTER TABLE users MODIFY COLUMN username VARCHAR(100);` |
+| Renommer une colonne | `ALTER TABLE users CHANGE old_name new_name VARCHAR(50);` |
 
 ## Manipulation et Opérations CRUD de Données
 
 ### Insérer des Données : `INSERT INTO`
 
-Ajouter de nouveaux enregistrements dans les tables.
+| Action | Syntaxe |
+| --- | --- |
+| Insérer un seul enregistrement | `INSERT INTO users (username, email, age) VALUES ('john_doe', 'john@email.com', 25);` |
+| Insérer à partir d'une autre table | `INSERT INTO users_backup SELECT * FROM users;` |
 
 ```sql
 # Insérer un seul enregistrement
@@ -192,38 +152,32 @@ INSERT INTO users (username, email, age) VALUES
 INSERT INTO users_backup SELECT * FROM users;
 ```
 
-<BaseQuiz id="mysql-insert-1" correct="A">
-  <template #question>
-    Quelle est la syntaxe correcte pour insérer un seul enregistrement ?
-  </template>
-  
-  <BaseQuizOption value="A" correct><code>INSERT INTO table_name (column1, column2) VALUES (value1, value2);</code></BaseQuizOption>
-  <BaseQuizOption value="B"><code>INSERT table_name VALUES (value1, value2);</code></BaseQuizOption>
-  <BaseQuizOption value="C"><code>ADD INTO table_name (column1, column2) VALUES (value1, value2);</code></BaseQuizOption>
-  <BaseQuizOption value="D"><code>INSERT table_name (column1, column2) = (value1, value2);</code></BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    La syntaxe correcte est <code>INSERT INTO nom_table (colonnes) VALUES (valeurs)</code>. Le mot-clé <code>INTO</code> est requis, et vous devez spécifier à la fois les noms des colonnes et les valeurs correspondantes.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz mysql-insert-1
+Quelle est la syntaxe correcte pour insérer un seul enregistrement ?
+
+- [x] `INSERT INTO table_name (column1, column2) VALUES (value1, value2);`
+- [ ] `INSERT table_name VALUES (value1, value2);`
+- [ ] `ADD INTO table_name (column1, column2) VALUES (value1, value2);`
+- [ ] `INSERT table_name (column1, column2) = (value1, value2);`
+
+La syntaxe correcte est `INSERT INTO nom_table (colonnes) VALUES (valeurs)`. Le mot-clé `INTO` est requis, et vous devez spécifier à la fois les noms des colonnes et les valeurs correspondantes.
+:::
 
 ### Mettre à Jour les Données : `UPDATE`
 
-Modifier les enregistrements existants dans les tables.
-
-```sql
-# Mettre à jour un enregistrement spécifique
-UPDATE users SET age = 26 WHERE username = 'john_doe';
-# Mettre à jour plusieurs colonnes
-UPDATE users SET age = 31, email = 'alice_new@email.com'
-WHERE username = 'alice';
-# Mettre à jour avec calcul
-UPDATE products SET price = price * 1.1 WHERE category = 'electronics';
-```
+| Action | Syntaxe |
+| --- | --- |
+| Mettre à jour un enregistrement spécifique | `UPDATE users SET age = 26 WHERE username = 'john_doe';` |
+| Mettre à jour plusieurs colonnes | `UPDATE users SET age = 31, email = 'alice_new@email.com' WHERE username = 'alice';` |
+| Mettre à jour avec calcul | `UPDATE products SET price = price * 1.1 WHERE category = 'electronics';` |
 
 ### Supprimer des Données : `DELETE` / `TRUNCATE`
 
-Supprimer des enregistrements des tables.
+| Action | Syntaxe |
+| --- | --- |
+| Supprimer tous les enregistrements (conserver la structure) | `DELETE FROM users;` |
+| Supprimer tous les enregistrements (plus rapide, réinitialise AUTO_INCREMENT) | `TRUNCATE TABLE users;` |
+| Supprimer avec JOIN | `DELETE u FROM users u JOIN inactive_accounts i ON u.id = i.user_id;` |
 
 ```sql
 # Supprimer des enregistrements spécifiques
@@ -239,7 +193,9 @@ JOIN inactive_accounts i ON u.id = i.user_id;
 
 ### Remplacer des Données : `REPLACE` / `INSERT ... ON DUPLICATE KEY`
 
-Gérer les situations de clé dupliquée lors des insertions.
+| Action | Syntaxe |
+| --- | --- |
+| Gérer les situations de clé dupliquée lors des insertions. | `REPLACE INTO users (id, name) VALUES (1, 'Ada');` |
 
 ```sql
 # Remplacer l'existant ou insérer un nouveau
@@ -255,84 +211,62 @@ ON DUPLICATE KEY UPDATE email = VALUES(email);
 
 ### SELECT de Base : `SELECT * FROM`
 
-Récupérer des données des tables avec diverses conditions.
+<!-- quick: SELECT * FROM users LIMIT 10; -->
 
-```sql
-# Sélectionner toutes les colonnes
-SELECT * FROM users;
-# Sélectionner des colonnes spécifiques
-SELECT username, email FROM users;
-# Sélectionner avec condition WHERE
-SELECT * FROM users WHERE age > 25;
-# Sélectionner avec conditions multiples
-SELECT * FROM users WHERE age > 20 AND email LIKE '%gmail.com';
-```
+| Action | Syntaxe |
+| --- | --- |
+| Sélectionner toutes les colonnes | `SELECT * FROM users;` |
+| Sélectionner des colonnes spécifiques | `SELECT username, email FROM users;` |
+| Sélectionner avec condition WHERE | `SELECT * FROM users WHERE age > 25;` |
+| Sélectionner avec conditions multiples | `SELECT * FROM users WHERE age > 20 AND email LIKE '%gmail.com';` |
 
-<BaseQuiz id="mysql-select-1" correct="D">
-  <template #question>
-    Que retourne <code>SELECT * FROM users</code> ?
-  </template>
-  
-  <BaseQuizOption value="A">Seule la première ligne de la table users</BaseQuizOption>
-  <BaseQuizOption value="B">Seule la colonne username</BaseQuizOption>
-  <BaseQuizOption value="C">La structure de la table</BaseQuizOption>
-  <BaseQuizOption value="D" correct>Toutes les colonnes et toutes les lignes de la table users</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Le joker <code>*</code> sélectionne toutes les colonnes, et sans clause WHERE, il retourne toutes les lignes. Ceci est utile pour visualiser toutes les données mais doit être utilisé avec prudence sur de grandes tables.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz mysql-select-1
+Que retourne `SELECT * FROM users` ?
+
+- [ ] Seule la première ligne de la table users
+- [ ] Seule la colonne username
+- [ ] La structure de la table
+- [x] Toutes les colonnes et toutes les lignes de la table users
+
+Le joker `*` sélectionne toutes les colonnes, et sans clause WHERE, il retourne toutes les lignes. Ceci est utile pour visualiser toutes les données mais doit être utilisé avec prudence sur de grandes tables.
+:::
 
 ### Tri et Limitation : `ORDER BY` / `LIMIT`
 
-Contrôler l'ordre et le nombre de résultats retournés.
-
-```sql
-# Trier les résultats
-SELECT * FROM users ORDER BY age DESC;
-# Trier par plusieurs colonnes
-SELECT * FROM users ORDER BY age DESC, username ASC;
-# Limiter les résultats
-SELECT * FROM users LIMIT 10;
-# Pagination (sauter les 10 premiers, prendre les 10 suivants)
-SELECT * FROM users LIMIT 10 OFFSET 10;
-```
+| Action | Syntaxe |
+| --- | --- |
+| Trier les résultats | `SELECT * FROM users ORDER BY age DESC;` |
+| Trier par plusieurs colonnes | `SELECT * FROM users ORDER BY age DESC, username ASC;` |
+| Limiter les résultats | `SELECT * FROM users LIMIT 10;` |
+| Pagination (sauter les 10 premiers, prendre les 10 suivants) | `SELECT * FROM users LIMIT 10 OFFSET 10;` |
 
 ### Filtrage : `WHERE` / `LIKE` / `IN`
 
-Filtrer les données en utilisant divers opérateurs de comparaison.
-
-```sql
-# Correspondance de motif
-SELECT * FROM users WHERE username LIKE 'john%';
-# Valeurs multiples
-SELECT * FROM users WHERE age IN (25, 30, 35);
-# Filtrage par plage
-SELECT * FROM users WHERE age BETWEEN 20 AND 30;
-# Vérifications NULL
-SELECT * FROM users WHERE email IS NOT NULL;
-```
+| Action | Syntaxe |
+| --- | --- |
+| Correspondance de motif | `SELECT * FROM users WHERE username LIKE 'john%';` |
+| Valeurs multiples | `SELECT * FROM users WHERE age IN (25, 30, 35);` |
+| Filtrage par plage | `SELECT * FROM users WHERE age BETWEEN 20 AND 30;` |
+| Vérifications NULL | `SELECT * FROM users WHERE email IS NOT NULL;` |
 
 ### Regroupement : `GROUP BY` / `HAVING`
 
-Regrouper les données et appliquer des fonctions d'agrégation.
+<!-- quick: SELECT city, COUNT(*) FROM users GROUP BY city; -->
 
-```sql
-# Grouper par colonne
-SELECT age, COUNT(*) FROM users GROUP BY age;
-# Grouper avec condition sur les groupes
-SELECT age, COUNT(*) as count FROM users
-GROUP BY age HAVING count > 1;
-# Colonnes de regroupement multiples
-SELECT age, gender, COUNT(*) FROM users
-GROUP BY age, gender;
-```
+| Action | Syntaxe |
+| --- | --- |
+| Grouper par colonne | `SELECT age, COUNT(*) FROM users GROUP BY age;` |
+| Grouper avec condition sur les groupes | `SELECT age, COUNT(*) as count FROM users GROUP BY age HAVING count > 1;` |
+| Colonnes de regroupement multiples | `SELECT age, gender, COUNT(*) FROM users GROUP BY age, gender;` |
 
 ## Interrogation Avancée
 
 ### Opérations JOIN : `INNER` / `LEFT` / `RIGHT`
 
-Combiner des données provenant de plusieurs tables.
+| Action | Syntaxe |
+| --- | --- |
+| Jointure interne (enregistrements correspondants uniquement) | `SELECT u.username, o.order_date FROM users u INNER JOIN orders o ON u.id = o.user_id;` |
+| Jointure gauche (tous les utilisateurs, commandes correspondantes) | `SELECT u.username, o.order_date FROM users u LEFT JOIN orders o ON u.id = o.user_id;` |
 
 ```sql
 # Jointure interne (enregistrements correspondants uniquement)
@@ -350,41 +284,31 @@ JOIN orders o ON u.id = o.user_id
 JOIN products p ON o.product_id = p.id;
 ```
 
-<BaseQuiz id="mysql-join-1" correct="B">
-  <template #question>
-    Quelle est la différence entre INNER JOIN et LEFT JOIN ?
-  </template>
-  
-  <BaseQuizOption value="A">Il n'y a pas de différence</BaseQuizOption>
-  <BaseQuizOption value="B" correct>INNER JOIN retourne uniquement les lignes correspondantes, LEFT JOIN retourne toutes les lignes de la table de gauche</BaseQuizOption>
-  <BaseQuizOption value="C">INNER JOIN est plus rapide</BaseQuizOption>
-  <BaseQuizOption value="D">LEFT JOIN ne fonctionne qu'avec deux tables</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    INNER JOIN retourne uniquement les lignes où il y a une correspondance dans les deux tables. LEFT JOIN retourne toutes les lignes de la table de gauche et les lignes correspondantes de la table de droite, avec des valeurs NULL pour les lignes non correspondantes de la table de droite.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz mysql-join-1
+Quelle est la différence entre INNER JOIN et LEFT JOIN ?
+
+- [ ] Il n'y a pas de différence
+- [x] INNER JOIN retourne uniquement les lignes correspondantes, LEFT JOIN retourne toutes les lignes de la table de gauche
+- [ ] INNER JOIN est plus rapide
+- [ ] LEFT JOIN ne fonctionne qu'avec deux tables
+
+INNER JOIN retourne uniquement les lignes où il y a une correspondance dans les deux tables. LEFT JOIN retourne toutes les lignes de la table de gauche et les lignes correspondantes de la table de droite, avec des valeurs NULL pour les lignes non correspondantes de la table de droite.
+:::
 
 ### Sous-requêtes : `SELECT` dans `SELECT`
 
-Utiliser des requêtes imbriquées pour une récupération de données complexe.
-
-```sql
-# Sous-requête dans la clause WHERE
-SELECT * FROM users
-WHERE id IN (SELECT user_id FROM orders WHERE total > 100);
-# Sous-requête corrélée
-SELECT username FROM users u1
-WHERE age > (SELECT AVG(age) FROM users u2);
-# Sous-requête dans SELECT
-SELECT username,
-(SELECT COUNT(*) FROM orders WHERE user_id = users.id) as order_count
-FROM users;
-```
+| Action | Syntaxe |
+| --- | --- |
+| Sous-requête dans la clause WHERE | `SELECT * FROM users WHERE id IN (SELECT user_id FROM orders WHERE total > 100);` |
+| Sous-requête corrélée | `SELECT username FROM users u1 WHERE age > (SELECT AVG(age) FROM users u2);` |
+| Sous-requête dans SELECT | `SELECT username, (SELECT COUNT(*) FROM orders WHERE user_id = users.id) as order_count FROM users;` |
 
 ### Fonctions d'Agrégation : `COUNT` / `SUM` / `AVG`
 
-Calculer des statistiques et des résumés à partir des données.
+| Action | Syntaxe |
+| --- | --- |
+| Agrégat avec regroupement | `SELECT department, AVG(salary) FROM employees GROUP BY department;` |
+| Agrégats multiples | `SELECT COUNT(*) as total_users, AVG(age) as avg_age, MAX(created_at) as latest_signup FROM users;` |
 
 ```sql
 # Agrégats de base
@@ -404,43 +328,31 @@ FROM users;
 
 ### Fonctions de Fenêtre : `OVER` / `PARTITION BY`
 
-Effectuer des calculs sur des ensembles de lignes de table.
-
-```sql
-# Fonctions de classement
-SELECT username, age,
-RANK() OVER (ORDER BY age DESC) as age_rank
-FROM users;
-# Partition par groupe
-SELECT username, department, salary,
-AVG(salary) OVER (PARTITION BY department) as dept_avg
-FROM employees;
-# Totaux courants
-SELECT order_date, total,
-SUM(total) OVER (ORDER BY order_date) as running_total
-FROM orders;
-```
+| Action | Syntaxe |
+| --- | --- |
+| Fonctions de classement | `SELECT username, age, RANK() OVER (ORDER BY age DESC) as age_rank FROM users;` |
+| Partition par groupe | `SELECT username, department, salary, AVG(salary) OVER (PARTITION BY department) as dept_avg FROM employees;` |
+| Totaux courants | `SELECT order_date, total, SUM(total) OVER (ORDER BY order_date) as running_total FROM orders;` |
 
 ## Index et Performances
 
 ### Créer des Index : `CREATE INDEX`
 
-Améliorer les performances des requêtes avec des index de base de données.
-
-```sql
-# Créer un index régulier
-CREATE INDEX idx_username ON users(username);
-# Créer un index composite
-CREATE INDEX idx_user_age ON users(username, age);
-# Créer un index unique
-CREATE UNIQUE INDEX idx_email ON users(email);
-# Afficher les index sur la table
-SHOW INDEXES FROM users;
-```
+| Action | Syntaxe |
+| --- | --- |
+| Créer un index régulier | `CREATE INDEX idx_username ON users(username);` |
+| Créer un index composite | `CREATE INDEX idx_user_age ON users(username, age);` |
+| Créer un index unique | `CREATE UNIQUE INDEX idx_email ON users(email);` |
+| Afficher les index sur la table | `SHOW INDEXES FROM users;` |
 
 ### Analyse des Requêtes : `EXPLAIN`
 
-Analyser les plans d'exécution des requêtes et les performances.
+<!-- quick: EXPLAIN SELECT * FROM users WHERE id = 1; -->
+
+| Action | Syntaxe |
+| --- | --- |
+| Afficher le plan d'exécution de la requête | `EXPLAIN SELECT * FROM users WHERE age > 25;` |
+| Analyse détaillée | `EXPLAIN FORMAT=JSON SELECT u.*, o.total FROM users u JOIN orders o ON u.id = o.user_id;` |
 
 ```sql
 # Afficher le plan d'exécution de la requête
@@ -455,7 +367,11 @@ SET profiling = 1;
 
 ### Optimiser les Requêtes : Bonnes Pratiques
 
-Techniques pour écrire des requêtes SQL efficaces.
+| Action | Syntaxe |
+| --- | --- |
+| Utiliser des colonnes spécifiques au lieu de * | `SELECT username, email FROM users WHERE id = 1;` |
+| Utiliser LIMIT pour les grands ensembles de données | `SELECT * FROM logs ORDER BY created_at DESC LIMIT 1000;` |
+| Utiliser des conditions WHERE appropriées | `SELECT * FROM orders WHERE user_id = 123 AND status = 'pending';` |
 
 ```sql
 # Utiliser des colonnes spécifiques au lieu de *
@@ -469,24 +385,20 @@ SELECT * FROM orders WHERE user_id = 123 AND status = 'pending';
 
 ### Maintenance des Tables : `OPTIMIZE` / `ANALYZE`
 
-Maintenir les performances et les statistiques des tables.
-
-```sql
-# Optimiser le stockage de la table
-OPTIMIZE TABLE users;
-# Mettre à jour les statistiques de la table
-ANALYZE TABLE users;
-# Vérifier l'intégrité de la table
-CHECK TABLE users;
-# Réparer la table si nécessaire
-REPAIR TABLE users;
-```
+| Action | Syntaxe |
+| --- | --- |
+| Optimiser le stockage de la table | `OPTIMIZE TABLE users;` |
+| Mettre à jour les statistiques de la table | `ANALYZE TABLE users;` |
+| Vérifier l'intégrité de la table | `CHECK TABLE users;` |
+| Réparer la table si nécessaire | `REPAIR TABLE users;` |
 
 ## Importation/Exportation de Données
 
 ### Charger des Données : `LOAD DATA INFILE`
 
-Importer des données à partir de fichiers CSV et texte.
+| Action | Syntaxe |
+| --- | --- |
+| Importer des données à partir de fichiers CSV et texte. | `LOAD DATA LOCAL INFILE 'data.csv' INTO TABLE users FIELDS TERMINATED BY ',';` |
 
 ```sql
 # Charger un fichier CSV
@@ -503,7 +415,9 @@ INTO TABLE users (username, email, age);
 
 ### Exporter des Données : `SELECT INTO OUTFILE`
 
-Exporter les résultats des requêtes vers des fichiers.
+| Action | Syntaxe |
+| --- | --- |
+| Exporter les résultats des requêtes vers des fichiers. | `SELECT * FROM users INTO OUTFILE '/tmp/users.csv' FIELDS TERMINATED BY ',';` |
 
 ```sql
 # Exporter vers un fichier CSV
@@ -517,7 +431,11 @@ LINES TERMINATED BY '\n';
 
 ### Sauvegarde et Restauration : `mysqldump` / `mysql`
 
-Créer et restaurer des sauvegardes de bases de données.
+| Action | Syntaxe |
+| --- | --- |
+| Sauvegarder des tables spécifiques | `mysqldump -u username -p nom_base_de_donnees table1 table2 > tables_backup.sql` |
+| Exporter depuis un serveur distant | `mysqldump -h remote_host -u username -p nom_base_de_donnees > remote_backup.sql` |
+| Copie directe de données entre serveurs | `mysqldump -h source_host -u user -p db_name \| mysql -h dest_host -u user -p db_name` |
 
 ```bash
 # Sauvegarder des tables spécifiques
@@ -536,7 +454,12 @@ mysqldump -h source_host -u user -p db_name | mysql -h dest_host -u user -p db_n
 
 ### Types de Données Courants : Nombres, Texte, Dates
 
-Choisir les types de données appropriés pour vos colonnes.
+| Action | Syntaxe |
+| --- | --- |
+| Types numériques | `INT, BIGINT, DECIMAL(10,2), FLOAT, DOUBLE` |
+| Types chaîne | `VARCHAR(255), TEXT, CHAR(10), MEDIUMTEXT, LONGTEXT` |
+| Types date et heure | `DATE, TIME, DATETIME, TIMESTAMP, YEAR` |
+| Booléen et binaire | `BOOLEAN, BLOB, VARBINARY` |
 
 ```sql
 # Types numériques
@@ -559,7 +482,10 @@ CREATE TABLE products (
 
 ### Fonctions de Chaîne : `CONCAT` / `SUBSTRING` / `LENGTH`
 
-Manipuler des données textuelles avec des fonctions de chaîne intégrées.
+| Action | Syntaxe |
+| --- | --- |
+| Concaténation de chaînes | `SELECT CONCAT(first_name, ' ', last_name) as full_name FROM users;` |
+| Correspondance de motif et remplacement | `SELECT REPLACE(phone, '-', '.') FROM users WHERE phone LIKE '___-___-____';` |
 
 ```sql
 # Concaténation de chaînes
@@ -573,7 +499,10 @@ SELECT REPLACE(phone, '-', '.') FROM users WHERE phone LIKE '___-___-____';
 
 ### Fonctions de Date : `NOW()` / `DATE_ADD` / `DATEDIFF`
 
-Travailler efficacement avec les dates et les heures.
+| Action | Syntaxe |
+| --- | --- |
+| Date et heure actuelles | `SELECT NOW(), CURDATE(), CURTIME();` |
+| Formatage de date | `SELECT DATE_FORMAT(created_at, '%Y-%m-%d %H:%i') as formatted_date FROM orders;` |
 
 ```sql
 # Date et heure actuelles
@@ -587,22 +516,22 @@ SELECT DATE_FORMAT(created_at, '%Y-%m-%d %H:%i') as formatted_date FROM orders;
 
 ### Fonctions Numériques : `ROUND` / `ABS` / `RAND`
 
-Effectuer des opérations mathématiques sur des données numériques.
-
-```sql
-# Fonctions mathématiques
-SELECT ROUND(price, 2), ABS(profit_loss), SQRT(area) FROM products;
-# Aléatoire et statistique
-SELECT RAND(), FLOOR(price), CEIL(rating) FROM products;
-# Mathématiques d'agrégation
-SELECT AVG(price), STDDEV(price), VARIANCE(price) FROM products;
-```
+| Action | Syntaxe |
+| --- | --- |
+| Fonctions mathématiques | `SELECT ROUND(price, 2), ABS(profit_loss), SQRT(area) FROM products;` |
+| Aléatoire et statistique | `SELECT RAND(), FLOOR(price), CEIL(rating) FROM products;` |
+| Mathématiques d'agrégation | `SELECT AVG(price), STDDEV(price), VARIANCE(price) FROM products;` |
 
 ## Gestion des Transactions
 
 ### Contrôle des Transactions : `BEGIN` / `COMMIT` / `ROLLBACK`
 
-Gérer les transactions de base de données pour la cohérence des données.
+| Action | Syntaxe |
+| --- | --- |
+| Démarrer la transaction | `BEGIN;` |
+| ou | `START TRANSACTION;` |
+| Valider les changements | `COMMIT;` |
+| Ou annuler en cas d'erreur | `ROLLBACK;` |
 
 ```sql
 # Démarrer la transaction
@@ -620,7 +549,9 @@ ROLLBACK;
 
 ### Niveau d'Isolation des Transactions : `SET TRANSACTION ISOLATION`
 
-Contrôler la manière dont les transactions interagissent les unes avec les autres.
+| Action | Syntaxe |
+| --- | --- |
+| Contrôler la manière dont les transactions interagissent les unes avec les autres. | `SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;` |
 
 ```sql
 # Définir le niveau d'isolation
@@ -633,7 +564,9 @@ SELECT @@transaction_isolation;
 
 ### Verrouillage : `LOCK TABLES` / `SELECT FOR UPDATE`
 
-Contrôler l'accès concurrent aux données.
+| Action | Syntaxe |
+| --- | --- |
+| Contrôler l'accès concurrent aux données. | `SELECT * FROM users WHERE id = 1 FOR UPDATE;` |
 
 ```sql
 # Verrouiller les tables pour un accès exclusif
@@ -650,7 +583,9 @@ COMMIT;
 
 ### Points de Sauvegarde : `SAVEPOINT` / `ROLLBACK TO`
 
-Créer des points de retour arrière au sein des transactions.
+| Action | Syntaxe |
+| --- | --- |
+| Créer des points de retour arrière au sein des transactions. | `SAVEPOINT before_edit;` |
 
 ```sql
 BEGIN;
@@ -668,7 +603,9 @@ COMMIT;
 
 ### Expressions de Table Communes (CTE) : `WITH`
 
-Créer des ensembles de résultats temporaires pour des requêtes complexes.
+| Action | Syntaxe |
+| --- | --- |
+| Créer des ensembles de résultats temporaires pour des requêtes complexes. | `WITH active AS (SELECT * FROM users WHERE active = 1) SELECT * FROM active;` |
 
 ```sql
 # CTE simple
@@ -686,7 +623,9 @@ WHERE uo.total_spent > 1000;
 
 ### Procédures Stockées : `CREATE PROCEDURE`
 
-Créer des procédures de base de données réutilisables.
+| Action | Syntaxe |
+| --- | --- |
+| Créer des procédures de base de données réutilisables. | `CREATE PROCEDURE list_users() SELECT * FROM users;` |
 
 ```sql
 # Créer une procédure stockée
@@ -705,7 +644,9 @@ CALL GetUserOrders(123);
 
 ### Triggers : `CREATE TRIGGER`
 
-Exécuter automatiquement du code en réponse à des événements de base de données.
+| Action | Syntaxe |
+| --- | --- |
+| Exécuter automatiquement du code en réponse à des événements de base de données. | `SHOW TRIGGERS;` |
 
 ```sql
 # Créer un déclencheur pour la journalisation des mises à jour d'utilisateur
@@ -722,7 +663,10 @@ SHOW TRIGGERS;
 
 ### Vues : `CREATE VIEW`
 
-Créer des tables virtuelles basées sur les résultats de requêtes.
+| Action | Syntaxe |
+| --- | --- |
+| Utiliser la vue comme une table | `SELECT * FROM active_users WHERE username LIKE 'john%';` |
+| Supprimer la vue | `DROP VIEW active_users;` |
 
 ```sql
 # Créer une vue
@@ -740,7 +684,11 @@ DROP VIEW active_users;
 
 ### Installation : Gestionnaires de Paquets
 
-Installer MySQL à l'aide des gestionnaires de paquets du système.
+| Action | Syntaxe |
+| --- | --- |
+| CentOS/RHEL | `sudo yum install mysql-server` |
+| macOS avec Homebrew | `brew install mysql` |
+| Démarrer le service MySQL | `sudo systemctl start mysql` |
 
 ```bash
 # Ubuntu/Debian
@@ -756,39 +704,29 @@ sudo systemctl start mysql
 
 ### Docker : `docker run mysql`
 
-Exécuter MySQL dans des conteneurs Docker pour le développement.
-
-```bash
-# Exécuter le conteneur MySQL
-docker run --name mysql-dev -e MYSQL_ROOT_PASSWORD=password -p 3306:3306 -d mysql:8.0
-# Se connecter au MySQL conteneurisé
-docker exec -it mysql-dev mysql -u root -p
-# Créer une base de données dans le conteneur
-docker exec -it mysql-dev mysql -u root -p -e "CREATE DATABASE testdb;"
-```
+| Action | Syntaxe |
+| --- | --- |
+| Exécuter le conteneur MySQL | `docker run --name mysql-dev -e MYSQL_ROOT_PASSWORD=password -p 3306:3306 -d mysql:8.0` |
+| Se connecter au MySQL conteneurisé | `docker exec -it mysql-dev mysql -u root -p` |
+| Créer une base de données dans le conteneur | `docker exec -it mysql-dev mysql -u root -p -e "CREATE DATABASE testdb;"` |
 
 ### Configuration Initiale et Sécurité
 
-Sécuriser votre installation MySQL et vérifier la configuration.
-
-```bash
-# Exécuter le script de sécurité
-sudo mysql_secure_installation
-# Se connecter à MySQL
-mysql -u root -p
-# Afficher la version de MySQL
-SELECT VERSION();
-# Vérifier l'état de la connexion
-STATUS;
-# Définir le mot de passe root
-ALTER USER 'root'@'localhost' IDENTIFIED BY 'new_password';
-```
+| Action | Syntaxe |
+| --- | --- |
+| Exécuter le script de sécurité | `sudo mysql_secure_installation` |
+| Se connecter à MySQL | `mysql -u root -p` |
+| Afficher la version de MySQL | `SELECT VERSION();` |
+| Vérifier l'état de la connexion | `STATUS;` |
+| Définir le mot de passe root | `ALTER USER 'root'@'localhost' IDENTIFIED BY 'new_password';` |
 
 ## Configuration et Paramètres
 
 ### Fichiers de Configuration : `my.cnf`
 
-Modifier les paramètres de configuration du serveur MySQL.
+| Action | Syntaxe |
+| --- | --- |
+| Modifier les paramètres de configuration du serveur MySQL. | `mysql --help` |
 
 ```ini
 # Emplacements de configuration courants
@@ -806,7 +744,9 @@ long_query_time = 2
 
 ### Configuration à l'Exécution : `SET GLOBAL`
 
-Modifier les paramètres pendant que MySQL est en cours d'exécution.
+| Action | Syntaxe |
+| --- | --- |
+| Modifier les paramètres pendant que MySQL est en cours d'exécution. | `SHOW GLOBAL VARIABLES;` |
 
 ```sql
 # Définir les variables globales
@@ -819,7 +759,9 @@ SHOW GLOBAL STATUS LIKE 'Slow_queries';
 
 ### Optimisation des Performances : Mémoire et Cache
 
-Optimiser les paramètres de performance de MySQL.
+| Action | Syntaxe |
+| --- | --- |
+| Optimiser les paramètres de performance de MySQL. | `EXPLAIN SELECT * FROM users WHERE id = 1;` |
 
 ```sql
 # Afficher l'utilisation de la mémoire
@@ -834,7 +776,9 @@ SET GLOBAL innodb_buffer_pool_size = 2147483648; -- 2GB
 
 ### Configuration des Journaux : Journaux d'Erreur et de Requête
 
-Configurer la journalisation MySQL pour la surveillance et le débogage.
+| Action | Syntaxe |
+| --- | --- |
+| Configurer la journalisation MySQL pour la surveillance et le débogage. | `SHOW VARIABLES LIKE 'slow_query_log';` |
 
 ```sql
 # Activer la journalisation des requêtes
@@ -849,11 +793,11 @@ SHOW VARIABLES LIKE '%log%';
 
 ## Liens Pertinents
 
-- <router-link to="/database">Feuille de triche Base de Données</router-link>
-- <router-link to="/postgresql">Feuille de triche PostgreSQL</router-link>
-- <router-link to="/sqlite">Feuille de triche SQLite</router-link>
-- <router-link to="/mongodb">Feuille de triche MongoDB</router-link>
-- <router-link to="/redis">Feuille de triche Redis</router-link>
-- <router-link to="/python">Feuille de triche Python</router-link>
-- <router-link to="/javascript">Feuille de triche JavaScript</router-link>
-- <router-link to="/devops">Feuille de triche DevOps</router-link>
+- [Feuille de triche Base de Données](./database.md)
+- [Feuille de triche PostgreSQL](./postgresql.md)
+- [Feuille de triche SQLite](./sqlite.md)
+- [Feuille de triche MongoDB](./mongodb.md)
+- [Feuille de triche Redis](./redis.md)
+- [Feuille de triche Python](./python.md)
+- [Feuille de triche JavaScript](./javascript.md)
+- [Feuille de triche DevOps](./devops.md)

@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'HTML 치트 시트 | LabEx'
 description: '이 포괄적인 치트 시트로 HTML5 를 학습하세요. 프론트엔드 개발자를 위한 HTML 태그, 시맨틱 요소, 폼, 접근성 및 최신 웹 개발 표준에 대한 빠른 참조 자료입니다.'
 pdfUrl: '/cheatsheets/pdf/html-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-HTML 치트 시트
-</base-title>
+# HTML 치트 시트
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ko/learn/html">실습 랩을 통해 HTML 학습하기</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-실습 랩과 실제 시나리오를 통해 HTML 웹 구조를 학습하세요. LabEx 는 필수 요소, 시맨틱 마크업, 폼, 미디어 통합 및 최신 HTML5 기능을 다루는 포괄적인 HTML 과정을 제공합니다. 현대 웹 개발 워크플로우를 위한 효율적인 웹 페이지 구조 및 콘텐츠 구성을 마스터하세요.
-</base-disclaimer-content>
-</base-disclaimer>
+> [실습 랩을 통해 HTML 학습하기](https://labex.io/ko/learn/html)
+>
+> 실습 랩과 실제 시나리오를 통해 HTML 웹 구조를 학습하세요. LabEx 는 필수 요소, 시맨틱 마크업, 폼, 미디어 통합 및 최신 HTML5 기능을 다루는 포괄적인 HTML 과정을 제공합니다. 현대 웹 개발 워크플로우를 위한 효율적인 웹 페이지 구조 및 콘텐츠 구성을 마스터하세요.
 
 ## HTML 문서 구조
 
 ### 기본 HTML 문서: `<!DOCTYPE html>`
 
-모든 HTML 문서는 문서 유형 선언으로 시작하며 표준 구조를 따릅니다.
+| 작업 | 구문 |
+| --- | --- |
+| 모든 HTML 문서는 문서 유형 선언으로 시작하며 표준 구조를 따릅니다. | `<!doctype html>` |
 
 ```html
 <!DOCTYPE html>
@@ -39,41 +33,34 @@ HTML 치트 시트
 </html>
 ```
 
-<BaseQuiz id="html-doctype-1" correct="A">
-  <template #question>
-    <code><!DOCTYPE html></code>의 목적은 무엇입니까?
-  </template>
-  
-  <BaseQuizOption value="A" correct>문서 유형과 HTML 버전을 선언합니다</BaseQuizOption>
-  <BaseQuizOption value="B">새로운 HTML 요소를 생성합니다</BaseQuizOption>
-  <BaseQuizOption value="C">외부 스타일시트를 연결합니다</BaseQuizOption>
-  <BaseQuizOption value="D">페이지 제목을 설정합니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code><!DOCTYPE html></code> 선언은 브라우저에 문서가 사용하는 HTML 버전을 알려줍니다. HTML5 의 경우, 이 간단한 선언만으로 충분하며 모든 HTML 문서의 첫 번째 줄에 있어야 합니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-doctype-1
+`<!DOCTYPE html>`의 목적은 무엇입니까?
+
+- [x] 문서 유형과 HTML 버전을 선언합니다
+- [ ] 새로운 HTML 요소를 생성합니다
+- [ ] 외부 스타일시트를 연결합니다
+- [ ] 페이지 제목을 설정합니다
+
+`<!DOCTYPE html>` 선언은 브라우저에 문서가 사용하는 HTML 버전을 알려줍니다. HTML5 의 경우, 이 간단한 선언만으로 충분하며 모든 HTML 문서의 첫 번째 줄에 있어야 합니다.
+:::
 
 ### Head 요소: `<head>`
 
-head 섹션에는 문서에 대한 메타데이터가 포함됩니다.
+<!-- quick: <meta charset="utf-8"> -->
 
-```html
-<!-- 문자 인코딩 -->
-<meta charset="UTF-8" />
-<!-- 반응형 디자인을 위한 뷰포트 -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- 페이지 설명 -->
-<meta name="description" content="Page description" />
-<!-- CSS 연결 -->
-<link rel="stylesheet" href="styles.css" />
-<!-- 즐겨찾기 아이콘 연결 -->
-<link rel="icon" href="favicon.ico" />
-```
+| 작업 | 구문 |
+| --- | --- |
+| 문자 인코딩 | `<meta charset="UTF-8" />` |
+| 반응형 디자인을 위한 뷰포트 | `<meta name="viewport" content="width=device-width, initial-scale=1.0" />` |
+| 페이지 설명 | `<meta name="description" content="Page description" />` |
+| CSS 연결 | `<link rel="stylesheet" href="styles.css" />` |
+| 즐겨찾기 아이콘 연결 | `<link rel="icon" href="favicon.ico" />` |
 
 ### HTML 주석: `<!-- -->`
 
-주석은 표시되지 않지만 코드를 문서화하는 데 도움이 됩니다.
+| 작업 | 구문 |
+| --- | --- |
+| 주석은 표시되지 않지만 코드를 문서화하는 데 도움이 됩니다. | `<!-- Note -->` |
 
 ```html
 <!-- 이것은 주석입니다 -->
@@ -85,7 +72,9 @@ head 섹션에는 문서에 대한 메타데이터가 포함됩니다.
 
 ### HTML 요소 해부학
 
-HTML 요소는 시작 태그, 콘텐츠 및 닫는 태그로 구성됩니다.
+| 작업 | 구문 |
+| --- | --- |
+| HTML 요소는 시작 태그, 콘텐츠 및 닫는 태그로 구성됩니다. | `<a href="/docs">Docs</a>` |
 
 ```html
 <!-- 콘텐츠가 있는 요소 -->
@@ -106,7 +95,9 @@ HTML 요소는 시작 태그, 콘텐츠 및 닫는 태그로 구성됩니다.
 
 ### 제목: `h1` ~ `h6`
 
-콘텐츠 섹션의 계층 구조와 중요도를 정의합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 콘텐츠 섹션의 계층 구조와 중요도를 정의합니다. | `<h1>Page title</h1>` |
 
 ```html
 <h1>주요 제목</h1>
@@ -117,24 +108,22 @@ HTML 요소는 시작 태그, 콘텐츠 및 닫는 태그로 구성됩니다.
 <h6>가장 작은 제목</h6>
 ```
 
-<BaseQuiz id="html-headings-1" correct="B">
-  <template #question>
-    올바른 제목 계층 구조는 무엇입니까?
-  </template>
-  
-  <BaseQuizOption value="A">h1 은 페이지에서 여러 번 사용되어야 합니다</BaseQuizOption>
-  <BaseQuizOption value="B" correct>h1 은 주요 제목으로 한 번 사용되어야 하며, 그 다음으로 h2, h3 등이 사용되어야 합니다</BaseQuizOption>
-  <BaseQuizOption value="C">모든 제목은 동일한 중요도를 가집니다</BaseQuizOption>
-  <BaseQuizOption value="D">h6 이 가장 중요한 제목입니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    HTML 제목은 논리적인 계층 구조를 따라야 합니다. 주요 페이지 제목에는 <code>h1</code> 을 한 번 사용하고, 주요 섹션에는 <code>h2</code> 를, 하위 섹션에는 <code>h3</code> 을 사용하는 식으로 진행해야 합니다. 이는 접근성과 SEO 에 도움이 됩니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-headings-1
+올바른 제목 계층 구조는 무엇입니까?
+
+- [ ] h1 은 페이지에서 여러 번 사용되어야 합니다
+- [x] h1 은 주요 제목으로 한 번 사용되어야 하며, 그 다음으로 h2, h3 등이 사용되어야 합니다
+- [ ] 모든 제목은 동일한 중요도를 가집니다
+- [ ] h6 이 가장 중요한 제목입니다
+
+HTML 제목은 논리적인 계층 구조를 따라야 합니다. 주요 페이지 제목에는 `h1` 을 한 번 사용하고, 주요 섹션에는 `h2` 를, 하위 섹션에는 `h3` 을 사용하는 식으로 진행해야 합니다. 이는 접근성과 SEO 에 도움이 됩니다.
+:::
 
 ### 단락: `p`
 
-텍스트 콘텐츠 블록에 가장 일반적으로 사용되는 요소입니다.
+| 작업 | 구문 |
+| --- | --- |
+| 텍스트 콘텐츠 블록에 가장 일반적으로 사용되는 요소입니다. | `<p>Text</p>` |
 
 ```html
 <p>
@@ -145,7 +134,9 @@ HTML 요소는 시작 태그, 콘텐츠 및 닫는 태그로 구성됩니다.
 
 ### 텍스트 서식: `<strong>`, `<em>`, `<b>`, `<i>`
 
-인라인 텍스트 강조 및 스타일링을 위한 요소입니다.
+| 작업 | 구문 |
+| --- | --- |
+| 인라인 텍스트 강조 및 스타일링을 위한 요소입니다. | `<strong>Important</strong> <em>Emphasis</em>` |
 
 ```html
 <strong>강한 중요도 (굵게)</strong>
@@ -161,7 +152,9 @@ HTML 요소는 시작 태그, 콘텐츠 및 닫는 태그로 구성됩니다.
 
 ### 줄 바꿈 및 공백: `<br>`, `<hr>`, `<pre>`
 
-콘텐츠 내에서 텍스트 흐름 및 간격을 제어합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 콘텐츠 내에서 텍스트 흐름 및 간격을 제어합니다. | `<pre>Line 1<br>Line 2</pre>` |
 
 ```html
 <!-- 줄 바꿈 -->
@@ -183,7 +176,9 @@ HTML 요소는 시작 태그, 콘텐츠 및 닫는 태그로 구성됩니다.
 
 ### 비순서 목록: `<ul>`
 
-순서가 없는 항목에 대해 글머리 기호 목록을 만듭니다.
+| 작업 | 구문 |
+| --- | --- |
+| 순서가 없는 항목에 대해 글머리 기호 목록을 만듭니다. | `<ul><li>Item</li></ul>` |
 
 ```html
 <ul>
@@ -205,7 +200,9 @@ HTML 요소는 시작 태그, 콘텐츠 및 닫는 태그로 구성됩니다.
 
 ### 순서 목록: `<ol>`
 
-순서가 있는 항목에 대해 번호가 매겨진 목록을 만듭니다.
+| 작업 | 구문 |
+| --- | --- |
+| 순서가 있는 항목에 대해 번호가 매겨진 목록을 만듭니다. | `<ol><li>First</li></ol>` |
 
 ```html
 <ol>
@@ -227,7 +224,9 @@ HTML 요소는 시작 태그, 콘텐츠 및 닫는 태그로 구성됩니다.
 
 ### 설명 목록: `<dl>`
 
-용어와 해당 설명을 나열하는 목록을 만듭니다.
+| 작업 | 구문 |
+| --- | --- |
+| 용어와 해당 설명을 나열하는 목록을 만듭니다. | `<dl><dt>Term</dt><dd>Definition</dd></dl>` |
 
 ```html
 <dl>
@@ -244,7 +243,11 @@ HTML 요소는 시작 태그, 콘텐츠 및 닫는 태그로 구성됩니다.
 
 ### 링크 및 탐색: `<a>`
 
-하이퍼링크 및 탐색 구조를 만듭니다.
+<!-- quick: <a href="/docs">Docs</a> -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 하이퍼링크 및 탐색 구조를 만듭니다. | `<a href="#intro">Introduction</a>` |
 
 ```html
 <!-- 기본 링크 -->
@@ -260,26 +263,24 @@ HTML 요소는 시작 태그, 콘텐츠 및 닫는 태그로 구성됩니다.
 <h2 id="section1">섹션 1</h2>
 ```
 
-<BaseQuiz id="html-links-1" correct="B">
-  <template #question>
-    앵커 태그에서 <code>target="_blank"</code> 는 무엇을 합니까?
-  </template>
-  
-  <BaseQuizOption value="A">현재 창에서 링크를 엽니다</BaseQuizOption>
-  <BaseQuizOption value="B" correct>새 탭이나 창에서 링크를 엽니다</BaseQuizOption>
-  <BaseQuizOption value="C">현재 창을 닫습니다</BaseQuizOption>
-  <BaseQuizOption value="D">링크를 다운로드합니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>target="_blank"</code> 속성은 연결된 페이지를 새 브라우저 탭이나 창에서 열어 사용자가 원래 페이지를 열어 둘 수 있도록 합니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-links-1
+앵커 태그에서 `target="_blank"` 는 무엇을 합니까?
+
+- [ ] 현재 창에서 링크를 엽니다
+- [x] 새 탭이나 창에서 링크를 엽니다
+- [ ] 현재 창을 닫습니다
+- [ ] 링크를 다운로드합니다
+
+`target="_blank"` 속성은 연결된 페이지를 새 브라우저 탭이나 창에서 열어 사용자가 원래 페이지를 열어 둘 수 있도록 합니다.
+:::
 
 ## 폼 및 입력 요소
 
 ### 기본 폼 구조: `<form>`
 
-사용자 입력 수집의 기반입니다.
+| 작업 | 구문 |
+| --- | --- |
+| 사용자 입력 수집의 기반입니다. | `<form method="post"><button>Submit</button></form>` |
 
 ```html
 <form action="/submit" method="POST">
@@ -295,7 +296,11 @@ HTML 요소는 시작 태그, 콘텐츠 및 닫는 태그로 구성됩니다.
 
 ### 입력 유형: `<input>`
 
-다양한 데이터 수집 요구 사항을 위한 다양한 입력 유형입니다.
+<!-- quick: <input type="email" name="email"> -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 다양한 데이터 수집 요구 사항을 위한 다양한 입력 유형입니다. | `<input type="email" name="email">` |
 
 ```html
 <!-- 텍스트 입력 -->
@@ -315,7 +320,9 @@ HTML 요소는 시작 태그, 콘텐츠 및 닫는 태그로 구성됩니다.
 
 ### 폼 컨트롤: `<checkbox>`, `<radio>`, `<select>`, `<textarea>`
 
-사용자 상호 작용을 위한 추가 폼 요소입니다.
+| 작업 | 구문 |
+| --- | --- |
+| 사용자 상호 작용을 위한 추가 폼 요소입니다. | `<label><input type="checkbox" name="news"> News</label>` |
 
 ```html
 <!-- 체크박스 -->
@@ -343,7 +350,9 @@ HTML 요소는 시작 태그, 콘텐츠 및 닫는 태그로 구성됩니다.
 
 ### 폼 유효성 검사: `required`, `min`, `max`, `pattern`
 
-내장된 HTML 폼 유효성 검사 속성입니다.
+| 작업 | 구문 |
+| --- | --- |
+| 내장된 HTML 폼 유효성 검사 속성입니다. | `<input type="number" min="1" max="10" required>` |
 
 ```html
 <input type="text" required />
@@ -353,26 +362,26 @@ HTML 요소는 시작 태그, 콘텐츠 및 닫는 태그로 구성됩니다.
 <input type="text" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" />
 ```
 
-<BaseQuiz id="html-validation-1" correct="A">
-  <template #question>
-    HTML 입력에서 <code>required</code> 속성은 무엇을 합니까?
-  </template>
-  
-  <BaseQuizOption value="A" correct>필드가 비어 있으면 폼 제출을 방지합니다</BaseQuizOption>
-  <BaseQuizOption value="B">필드를 읽기 전용으로 만듭니다</BaseQuizOption>
-  <BaseQuizOption value="C">필드를 숨깁니다</BaseQuizOption>
-  <BaseQuizOption value="D">기본값을 설정합니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>required</code> 속성은 입력 필드를 필수 항목으로 만듭니다. 폼 제출 시 필드가 비어 있으면 브라우저는 제출을 방지하고 유효성 검사 메시지를 표시합니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-validation-1
+HTML 입력에서 `required` 속성은 무엇을 합니까?
+
+- [x] 필드가 비어 있으면 폼 제출을 방지합니다
+- [ ] 필드를 읽기 전용으로 만듭니다
+- [ ] 필드를 숨깁니다
+- [ ] 기본값을 설정합니다
+
+`required` 속성은 입력 필드를 필수 항목으로 만듭니다. 폼 제출 시 필드가 비어 있으면 브라우저는 제출을 방지하고 유효성 검사 메시지를 표시합니다.
+:::
 
 ## 미디어 요소
 
 ### 이미지: `<img>`, `<picture>`
 
-다양한 속성과 옵션으로 이미지를 표시합니다.
+<!-- quick: <img src="map.png" alt="Site map"> -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 다양한 속성과 옵션으로 이미지를 표시합니다. | `<img src="cat.jpg" alt="A sleeping cat">` |
 
 ```html
 <!-- 기본 이미지 -->
@@ -391,7 +400,9 @@ HTML 요소는 시작 태그, 콘텐츠 및 닫는 태그로 구성됩니다.
 
 ### 오디오: `<audio>`
 
-재생 제어 기능을 갖춘 오디오 콘텐츠를 삽입합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 재생 제어 기능을 갖춘 오디오 콘텐츠를 삽입합니다. | `<audio src="clip.ogg" controls></audio>` |
 
 ```html
 <!-- 기본 오디오 -->
@@ -408,7 +419,9 @@ HTML 요소는 시작 태그, 콘텐츠 및 닫는 태그로 구성됩니다.
 
 ### 비디오: `<video>`
 
-포괄적인 옵션을 갖춘 비디오 콘텐츠를 삽입합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 포괄적인 옵션을 갖춘 비디오 콘텐츠를 삽입합니다. | `<video src="clip.mp4" controls></video>` |
 
 ```html
 <!-- 기본 비디오 -->
@@ -426,7 +439,9 @@ HTML 요소는 시작 태그, 콘텐츠 및 닫는 태그로 구성됩니다.
 
 ### 임베드된 콘텐츠: `<iframe>`
 
-외부 콘텐츠 및 애플리케이션을 삽입합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 외부 콘텐츠 및 애플리케이션을 삽입합니다. | `<iframe src="/map" title="Map"></iframe>` |
 
 ```html
 <!-- 외부 콘텐츠를 위한 iFrame -->
@@ -445,7 +460,9 @@ HTML 요소는 시작 태그, 콘텐츠 및 닫는 태그로 구성됩니다.
 
 ### 기본 테이블 구조: `<table>`
 
-테이블을 사용하여 구조화된 데이터 표시를 만듭니다.
+| 작업 | 구문 |
+| --- | --- |
+| 테이블을 사용하여 구조화된 데이터 표시를 만듭니다. | `<table><tr><th>Name</th><td>Sam</td></tr></table>` |
 
 ```html
 <table>
@@ -473,7 +490,9 @@ HTML 요소는 시작 태그, 콘텐츠 및 닫는 태그로 구성됩니다.
 
 ### 고급 테이블 기능: `rowspan`, `colspan`, `<caption>`
 
-스패닝 및 그룹화를 통한 향상된 테이블 기능입니다.
+| 작업 | 구문 |
+| --- | --- |
+| 스패닝 및 그룹화를 통한 향상된 테이블 기능입니다. | `<th colspan="2">Total</th>` |
 
 ```html
 <table>
@@ -509,7 +528,9 @@ HTML 요소는 시작 태그, 콘텐츠 및 닫는 태그로 구성됩니다.
 
 ### 페이지 구조 요소: `<header>`, `<nav>`, `<main>`, `<footer>`
 
-페이지 레이아웃의 주요 섹션을 정의합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 페이지 레이아웃의 주요 섹션을 정의합니다. | `<main><h1>Overview</h1></main>` |
 
 ```html
 <!-- 페이지 헤더 -->
@@ -543,7 +564,9 @@ HTML 요소는 시작 태그, 콘텐츠 및 닫는 태그로 구성됩니다.
 
 ### 콘텐츠 그룹화 요소: `<section>`, `<article>`, `<div>`, `<figure>`
 
-관련 콘텐츠 섹션을 구성하고 그룹화합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 관련 콘텐츠 섹션을 구성하고 그룹화합니다. | `<article><h2>Title</h2><p>Text</p></article>` |
 
 ```html
 <!-- 일반 섹션 -->
@@ -574,28 +597,23 @@ HTML 요소는 시작 태그, 콘텐츠 및 닫는 태그로 구성됩니다.
 
 ### 전역 속성: `id`, `class`, `title`, `data-*`
 
-모든 HTML 요소에 사용할 수 있는 속성입니다.
-
-```html
-<!-- 고유 식별자를 위한 ID -->
-<div id="unique-element">콘텐츠</div>
-<!-- 스타일링 및 선택을 위한 클래스 -->
-<p class="highlight important">텍스트</p>
-<!-- 도구 설명 (툴팁) 을 위한 제목 -->
-<span title="이것은 도구 설명입니다">나에게 마우스를 올려보세요</span>
-<!-- 데이터 속성 -->
-<div data-user-id="123" data-role="admin">사용자</div>
-<!-- 언어 -->
-<p lang="es">Hola mundo</p>
-<!-- 콘텐츠 방향 -->
-<p dir="rtl">오른쪽에서 왼쪽 텍스트</p>
-<!-- 숨겨진 요소 -->
-<div hidden>이것은 표시되지 않습니다</div>
-```
+| 작업 | 구문 |
+| --- | --- |
+| 고유 식별자를 위한 ID | `<div id="unique-element">콘텐츠</div>` |
+| 스타일링 및 선택을 위한 클래스 | `<p class="highlight important">텍스트</p>` |
+| 도구 설명 (툴팁) 을 위한 제목 | `<span title="이것은 도구 설명입니다">나에게 마우스를 올려보세요</span>` |
+| 데이터 속성 | `<div data-user-id="123" data-role="admin">사용자</div>` |
+| 언어 | `<p lang="es">Hola mundo</p>` |
+| 콘텐츠 방향 | `<p dir="rtl">오른쪽에서 왼쪽 텍스트</p>` |
+| 숨겨진 요소 | `<div hidden>이것은 표시되지 않습니다</div>` |
 
 ### 접근성 속성: `alt`, `aria-*`, `tabindex`, `role`
 
-접근성 및 사용자 경험을 개선하는 속성입니다.
+<!-- quick: <button aria-label="Close">×</button> -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 접근성 및 사용자 경험을 개선하는 속성입니다. | `<button aria-label="Close">×</button>` |
 
 ```html
 <!-- 이미지에 대한 대체 텍스트 -->
@@ -618,7 +636,9 @@ HTML 요소는 시작 태그, 콘텐츠 및 닫는 태그로 구성됩니다.
 
 ### 새로운 입력 기능: `color`, `search`, `file`, `datalist`
 
-HTML5 는 새로운 입력 유형과 속성을 도입했습니다.
+| 작업 | 구문 |
+| --- | --- |
+| HTML5 는 새로운 입력 유형과 속성을 도입했습니다. | `<input type="color" name="accent">` |
 
 ```html
 <!-- 새로운 입력 유형 -->
@@ -639,7 +659,9 @@ HTML5 는 새로운 입력 유형과 속성을 도입했습니다.
 
 ### 캔버스 및 SVG: `<canvas>`, `<svg>`
 
-HTML5 의 그래픽 및 그리기 기능입니다.
+| 작업 | 구문 |
+| --- | --- |
+| HTML5 의 그래픽 및 그리기 기능입니다. | `<canvas id="chart" width="300" height="150"></canvas>` |
 
 ```html
 <!-- 동적 그래픽을 위한 캔버스 -->
@@ -654,7 +676,11 @@ HTML5 의 그래픽 및 그리기 기능입니다.
 
 ### 세부 정보 및 요약: `<details>`, `<summary>`
 
-JavaScript 없이 접을 수 있는 콘텐츠 섹션을 만듭니다.
+<!-- quick: <details><summary>Info</summary>…</details> -->
+
+| 작업 | 구문 |
+| --- | --- |
+| JavaScript 없이 접을 수 있는 콘텐츠 섹션을 만듭니다. | `<details><summary>More</summary>Text</details>` |
 
 ```html
 <details>
@@ -673,7 +699,9 @@ JavaScript 없이 접을 수 있는 콘텐츠 섹션을 만듭니다.
 
 ### 대화 상자 요소: `<dialog>`
 
-기본 대화 상자 및 모달 기능을 제공합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 기본 대화 상자 및 모달 기능을 제공합니다. | `<dialog id="info">Details</dialog>` |
 
 ```html
 <!-- 대화 상자 요소 -->
@@ -694,7 +722,9 @@ JavaScript 없이 접을 수 있는 콘텐츠 섹션을 만듭니다.
 
 ### HTML 모범 사례
 
-깔끔하고 유지 관리하기 쉬우며 접근 가능한 HTML 을 작성합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 깔끔하고 유지 관리하기 쉬우며 접근 가능한 HTML 을 작성합니다. | `<html lang="en">` |
 
 ```html
 <!-- 항상 doctype 을 선언하세요 -->
@@ -717,7 +747,9 @@ JavaScript 없이 접을 수 있는 콘텐츠 섹션을 만듭니다.
 
 ### HTML 유효성 검사 및 디버깅
 
-HTML 이 유효하고 접근 가능한지 확인합니다.
+| 작업 | 구문 |
+| --- | --- |
+| HTML 이 유효하고 접근 가능한지 확인합니다. | `<!doctype html>` |
 
 ```html
 <!-- W3C HTML 검사기 사용 -->
@@ -744,7 +776,9 @@ HTML 이 유효하고 접근 가능한지 확인합니다.
 
 ### 템플릿 엔진: Handlebars, Mustache
 
-템플릿 언어를 사용한 동적 HTML 생성.
+| 작업 | 구문 |
+| --- | --- |
+| 템플릿 언어를 사용한 동적 HTML 생성. | `<p>{{name}}</p>` |
 
 ```html
 <!-- Handlebars 템플릿 -->
@@ -765,7 +799,9 @@ HTML 이 유효하고 접근 가능한지 확인합니다.
 
 ### 웹 컴포넌트: `<template>`, 사용자 지정 요소
 
-재사용 가능한 사용자 지정 HTML 요소.
+| 작업 | 구문 |
+| --- | --- |
+| 재사용 가능한 사용자 지정 HTML 요소. | `<template id="row"><li></li></template>` |
 
 ```html
 <!-- 사용자 지정 요소 정의 -->
@@ -789,7 +825,9 @@ HTML 이 유효하고 접근 가능한지 확인합니다.
 
 ### 프레임워크 통합: React JSX, Vue 템플릿
 
-최신 JavaScript 프레임워크 내의 HTML.
+| 작업 | 구문 |
+| --- | --- |
+| 최신 JavaScript 프레임워크 내의 HTML. | `<div className="item">{name}</div>` |
 
 ```html
 <!-- React JSX -->
@@ -810,11 +848,11 @@ function Component() { return (
 
 ## 관련 링크
 
-- <router-link to="/css">CSS 치트 시트</router-link>
-- <router-link to="/javascript">JavaScript 치트 시트</router-link>
-- <router-link to="/web-development">웹 개발 치트 시트</router-link>
-- <router-link to="/react">React 치트 시트</router-link>
-- <router-link to="/git">Git 치트 시트</router-link>
-- <router-link to="/linux">Linux 치트 시트</router-link>
-- <router-link to="/shell">Shell 치트 시트</router-link>
-- <router-link to="/docker">Docker 치트 시트</router-link>
+- [CSS 치트 시트](./css.md)
+- [JavaScript 치트 시트](./javascript.md)
+- [웹 개발 치트 시트](./web-development.md)
+- [React 치트 시트](./react.md)
+- [Git 치트 시트](./git.md)
+- [Linux 치트 시트](./linux.md)
+- [Shell 치트 시트](./shell.md)
+- [Docker 치트 시트](./docker.md)

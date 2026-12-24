@@ -1,29 +1,25 @@
 ---
+reference: syntax
 title: 'Matplotlib Spickzettel | LabEx'
 description: 'Lernen Sie Matplotlib-Datenvisualisierung mit diesem umfassenden Spickzettel. Schnelle Referenz für Diagramme, Grafiken, Unterplots, Anpassung und Python-Datenvisualisierung.'
 pdfUrl: '/cheatsheets/pdf/matplotlib-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Matplotlib Spickzettel
-</base-title>
+# Matplotlib Spickzettel
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/de/learn/matplotlib">Lernen Sie Matplotlib mit praktischen Übungen</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Lernen Sie die Matplotlib-Datenvisualisierung durch praktische Übungen und reale Szenarien. LabEx bietet umfassende Matplotlib-Kurse, die wesentliche Plot-Funktionen, Anpassungstechniken, Subplot-Layouts und erweiterte Visualisierungstypen abdecken. Meistern Sie die Erstellung effektiver Datenvisualisierungen für Python-Data-Science-Workflows.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Lernen Sie Matplotlib mit praktischen Übungen](https://labex.io/de/learn/matplotlib)
+>
+> Lernen Sie die Matplotlib-Datenvisualisierung durch praktische Übungen und reale Szenarien. LabEx bietet umfassende Matplotlib-Kurse, die wesentliche Plot-Funktionen, Anpassungstechniken, Subplot-Layouts und erweiterte Visualisierungstypen abdecken. Meistern Sie die Erstellung effektiver Datenvisualisierungen für Python-Data-Science-Workflows.
 
 ## Grundlegendes Plotten & Diagrammtypen
 
 ### Liniendiagramm: `plt.plot()`
 
-Erstellt Liniendiagramme zur Visualisierung kontinuierlicher Daten.
+<!-- quick: plt.plot(x, y) -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Erstellt Liniendiagramme zur Visualisierung kontinuierlicher Daten. | `plt.plot(x, y)` |
 
 ```python
 import matplotlib.pyplot as plt
@@ -44,24 +40,24 @@ plt.legend()
 plt.plot(x, y, 'r--', linewidth=2, marker='o')
 ```
 
-<BaseQuiz id="matplotlib-plot-1" correct="C">
-  <template #question>
-    Was bewirkt <code>plt.show()</code> in Matplotlib?
-  </template>
-  
-  <BaseQuizOption value="A">Speichert das Diagramm in einer Datei</BaseQuizOption>
-  <BaseQuizOption value="B">Schließt das Diagrammfenster</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Zeigt das Diagramm in einem Fenster an</BaseQuizOption>
-  <BaseQuizOption value="D">Löscht das Diagramm</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>plt.show()</code> zeigt das Diagramm in einem interaktiven Fenster an. Diese Funktion muss aufgerufen werden, um die Visualisierung zu sehen. Ohne sie wird das Diagramm nicht angezeigt.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz matplotlib-plot-1
+Was bewirkt `plt.show()` in Matplotlib?
+
+- [ ] Speichert das Diagramm in einer Datei
+- [ ] Schließt das Diagrammfenster
+- [x] Zeigt das Diagramm in einem Fenster an
+- [ ] Löscht das Diagramm
+
+`plt.show()` zeigt das Diagramm in einem interaktiven Fenster an. Diese Funktion muss aufgerufen werden, um die Visualisierung zu sehen. Ohne sie wird das Diagramm nicht angezeigt.
+:::
 
 ### Streudiagramm: `plt.scatter()`
 
-Zeigt Beziehungen zwischen zwei Variablen an.
+<!-- quick: plt.scatter(x, y) -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Zeigt Beziehungen zwischen zwei Variablen an. | `plt.scatter(x, y)` |
 
 ```python
 # Einfaches Streudiagramm
@@ -74,24 +70,24 @@ plt.scatter(x, y, c=colors, s=sizes, alpha=0.6)
 plt.colorbar()  # Farbleiste hinzufügen
 ```
 
-<BaseQuiz id="matplotlib-scatter-1" correct="D">
-  <template #question>
-    Was steuert der Parameter <code>alpha</code> in Matplotlib-Diagrammen?
-  </template>
-  
-  <BaseQuizOption value="A">Die Farbe des Diagramms</BaseQuizOption>
-  <BaseQuizOption value="B">Die Größe des Diagramms</BaseQuizOption>
-  <BaseQuizOption value="C">Die Position des Diagramms</BaseQuizOption>
-  <BaseQuizOption value="D" correct>Die Transparenz/Opazität der Diagrammelemente</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Der Parameter <code>alpha</code> steuert die Transparenz mit Werten von 0 (vollständig transparent) bis 1 (vollständig opak). Er ist nützlich für die Erstellung überlappender Visualisierungen, bei denen man durch Elemente hindurchsehen möchte.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz matplotlib-scatter-1
+Was steuert der Parameter `alpha` in Matplotlib-Diagrammen?
+
+- [ ] Die Farbe des Diagramms
+- [ ] Die Größe des Diagramms
+- [ ] Die Position des Diagramms
+- [x] Die Transparenz/Opazität der Diagrammelemente
+
+Der Parameter `alpha` steuert die Transparenz mit Werten von 0 (vollständig transparent) bis 1 (vollständig opak). Er ist nützlich für die Erstellung überlappender Visualisierungen, bei denen man durch Elemente hindurchsehen möchte.
+:::
 
 ### Balkendiagramm: `plt.bar()` / `plt.barh()`
 
-Erstellt vertikale oder horizontale Balkendiagramme.
+<!-- quick: plt.bar(labels, values) -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Erstellt vertikale oder horizontale Balkendiagramme. | `plt.bar(labels, values)` |
 
 ```python
 # Vertikale Balken
@@ -110,7 +106,12 @@ plt.bar(x + 0.2, [15, 25, 35, 20], 0.4, label='Gruppe 2')
 
 ### Histogramm: `plt.hist()`
 
-Zeigt die Verteilung kontinuierlicher Daten.
+<!-- quick: plt.hist(values, bins=20) -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Angepasstes Histogramm | `plt.hist(data, bins=50, alpha=0.7, color='skyblue', edgecolor='black')` |
+| Mehrere Histogramme | `plt.hist([data1, data2], bins=30, alpha=0.7, label=['Daten 1', 'Daten 2'])` |
 
 ```python
 # Einfaches Histogramm
@@ -126,7 +127,9 @@ plt.hist([data1, data2], bins=30, alpha=0.7, label=['Daten 1', 'Daten 2'])
 
 ### Tortendiagramm: `plt.pie()`
 
-Zeigt proportionale Daten als kreisförmiges Diagramm an.
+| Aufgabe | Syntax |
+| --- | --- |
+| Zeigt proportionale Daten als kreisförmiges Diagramm an. | `plt.pie(values, labels=labels, autopct="%1.1f%%")` |
 
 ```python
 # Einfaches Tortendiagramm
@@ -142,7 +145,9 @@ plt.pie(sizes, labels=labels, autopct='%1.1f%%',
 
 ### Boxplot: `plt.boxplot()`
 
-Visualisiert die Datenverteilung und Ausreißer.
+| Aufgabe | Syntax |
+| --- | --- |
+| Visualisiert die Datenverteilung und Ausreißer. | `plt.boxplot(data)` |
 
 ```python
 # Einzelner Boxplot
@@ -158,7 +163,11 @@ plt.boxplot(data, labels=['Gruppe 1', 'Gruppe 2', 'Gruppe 3', 'Gruppe 4'],
 
 ### Beschriftungen & Titel: `plt.xlabel()` / `plt.title()`
 
-Fügt beschreibenden Text zur besseren Übersicht und Kontext hinzu.
+<!-- quick: plt.title('Results') -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Fügt beschreibenden Text zur besseren Übersicht und Kontext hinzu. | `plt.title('Results')` |
 
 ```python
 # Einfache Beschriftungen und Titel
@@ -177,7 +186,9 @@ plt.grid(True, alpha=0.3)
 
 ### Farben & Stile: `color` / `linestyle` / `marker`
 
-Passen Sie das visuelle Erscheinungsbild von Diagrammelementen an.
+| Aufgabe | Syntax |
+| --- | --- |
+| Passen Sie das visuelle Erscheinungsbild von Diagrammelementen an. | `plt.plot(x, y, color="teal", linestyle="--")` |
 
 ```python
 # Farboptionen
@@ -196,7 +207,9 @@ plt.plot(x, y, marker='o', markersize=8, markerfacecolor='red')
 
 ### Legenden & Anmerkungen: `plt.legend()` / `plt.annotate()`
 
-Fügen Sie Legenden und Anmerkungen hinzu, um Diagrammelemente zu erklären.
+| Aufgabe | Syntax |
+| --- | --- |
+| Fügen Sie Legenden und Anmerkungen hinzu, um Diagrammelemente zu erklären. | `plt.legend(loc="best")` |
 
 ```python
 # Einfache Legende
@@ -212,26 +225,25 @@ plt.annotate('Wichtiger Punkt', xy=(2, 4), xytext=(3, 6),
             arrowprops=dict(arrowstyle='->', color='red'))
 ```
 
-<BaseQuiz id="matplotlib-legend-1" correct="B">
-  <template #question>
-    Was ist für <code>plt.legend()</code> erforderlich, um Beschriftungen anzuzeigen?
-  </template>
-  
-  <BaseQuizOption value="A">Nichts, es funktioniert automatisch</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Jedes Diagramm muss einen <code>label</code>-Parameter gesetzt haben</BaseQuizOption>
-  <BaseQuizOption value="C">Die Legende muss vor dem Plotten erstellt werden</BaseQuizOption>
-  <BaseQuizOption value="D">Beschriftungen müssen manuell in der Legende festgelegt werden</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Um eine Legende anzuzeigen, müssen Sie den Parameter <code>label</code> beim Erstellen jedes Diagramms festlegen (z. B. <code>plt.plot(x, y, label='Datensatz 1')</code>). Dann zeigt ein Aufruf von <code>plt.legend()</code> alle Beschriftungen an.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz matplotlib-legend-1
+Was ist für `plt.legend()` erforderlich, um Beschriftungen anzuzeigen?
+
+- [ ] Nichts, es funktioniert automatisch
+- [x] Jedes Diagramm muss einen `label`-Parameter gesetzt haben
+- [ ] Die Legende muss vor dem Plotten erstellt werden
+- [ ] Beschriftungen müssen manuell in der Legende festgelegt werden
+
+Um eine Legende anzuzeigen, müssen Sie den Parameter `label` beim Erstellen jedes Diagramms festlegen (z. B. `plt.plot(x, y, label='Datensatz 1')`). Dann zeigt ein Aufruf von `plt.legend()` alle Beschriftungen an.
+:::
 
 ## Achsen- & Layout-Steuerung
 
 ### Achsenbegrenzungen: `plt.xlim()` / `plt.ylim()`
 
-Steuern Sie den Wertebereich, der auf jeder Achse angezeigt wird.
+| Aufgabe | Syntax |
+| --- | --- |
+| Automatische Anpassung der Begrenzungen mit Rand | `plt.margins(x=0.1, y=0.1)` |
+| Achse umkehren | `plt.gca().invert_yaxis()  # Y-Achse umkehren` |
 
 ```python
 # Achsenbegrenzungen festlegen
@@ -247,7 +259,10 @@ plt.gca().invert_yaxis()  # Y-Achse umkehren
 
 ### Ticks & Beschriftungen: `plt.xticks()` / `plt.yticks()`
 
-Passen Sie Achsenmarkierungen und deren Beschriftungen an.
+| Aufgabe | Syntax |
+| --- | --- |
+| Benutzerdefinierte Tick-Beschriftungen | `plt.xticks([0, 1, 2, 3], ['Jan', 'Feb', 'Mär', 'Apr'])` |
+| Tick-Beschriftungen drehen | `plt.xticks(rotation=45)` |
 
 ```python
 # Benutzerdefinierte Tick-Positionen
@@ -267,22 +282,19 @@ plt.yticks([])
 
 ### Seitenverhältnis: `plt.axis()`
 
-Steuert das Seitenverhältnis und das Erscheinungsbild der Achsen.
-
-```python
-# Gleiches Seitenverhältnis
-plt.axis('equal')
-# Quadratisches Diagramm
-plt.axis('square')
-# Achse ausschalten
-plt.axis('off')
-# Benutzerdefiniertes Seitenverhältnis
-plt.gca().set_aspect('equal', adjustable='box')
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Gleiches Seitenverhältnis | `plt.axis('equal')` |
+| Quadratisches Diagramm | `plt.axis('square')` |
+| Achse ausschalten | `plt.axis('off')` |
+| Benutzerdefiniertes Seitenverhältnis | `plt.gca().set_aspect('equal', adjustable='box')` |
 
 ### Figurengröße: `plt.figure()`
 
-Steuert die Gesamtgröße und Auflösung Ihrer Diagramme.
+| Aufgabe | Syntax |
+| --- | --- |
+| Figurengröße festlegen (Breite, Höhe in Zoll) | `plt.figure(figsize=(10, 6))` |
+| Hohe DPI für bessere Qualität | `plt.figure(figsize=(8, 6), dpi=300)` |
 
 ```python
 # Figurengröße festlegen (Breite, Höhe in Zoll)
@@ -300,22 +312,18 @@ plt.plot(x, y2)
 
 ### Layout anpassen: `plt.tight_layout()`
 
-Passt automatisch den Abstand der Subplots für ein besseres Erscheinungsbild an.
-
-```python
-# Überlappende Elemente verhindern
-plt.tight_layout()
-
-# Manuelle Abstandsanpassung
-plt.subplots_adjust(left=0.1, right=0.9, top=0.9, bottom=0.1)
-
-# Abstand um Subplots
-plt.tight_layout(pad=3.0)
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Überlappende Elemente verhindern | `plt.tight_layout()` |
+| Manuelle Abstandsanpassung | `plt.subplots_adjust(left=0.1, right=0.9, top=0.9, bottom=0.1)` |
+| Abstand um Subplots | `plt.tight_layout(pad=3.0)` |
 
 ### Style Sheets: `plt.style.use()`
 
-Wendet vordefinierte Stile für ein konsistentes Diagrammerscheinungsbild an.
+| Aufgabe | Syntax |
+| --- | --- |
+| Verfügbare Stile | `print(plt.style.available)` |
+| Auf Standard zurücksetzen | `plt.style.use('default')` |
 
 ```python
 # Verfügbare Stile
@@ -334,7 +342,11 @@ plt.style.use('default')
 
 ### Einfache Subplots: `plt.subplot()` / `plt.subplots()`
 
-Erstellt mehrere Diagramme in einer einzigen Figure.
+<!-- quick: fig, ax = plt.subplots() -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Erstellt mehrere Diagramme in einer einzigen Figure. | `fig, ax = plt.subplots()` |
 
 ```python
 # 2x2 Subplot-Raster erstellen
@@ -355,7 +367,9 @@ plt.scatter(x, y)
 
 ### Gemeinsame Achsen: `sharex` / `sharey`
 
-Verknüpft Achsen über Subplots hinweg für eine konsistente Skalierung.
+| Aufgabe | Syntax |
+| --- | --- |
+| Verknüpft Achsen über Subplots hinweg für eine konsistente Skalierung. | `fig, axes = plt.subplots(2, 1, sharex=True)` |
 
 ```python
 # X-Achse über Subplots teilen
@@ -369,7 +383,9 @@ fig, axes = plt.subplots(2, 2, sharex=True, sharey=True)
 
 ### GridSpec: Erweiterte Layouts
 
-Erstellt komplexe Subplot-Anordnungen mit unterschiedlichen Größen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Erstellt komplexe Subplot-Anordnungen mit unterschiedlichen Größen. | `gs = gridspec.GridSpec(3, 3)` |
 
 ```python
 import matplotlib.gridspec as gridspec
@@ -388,7 +404,9 @@ ax5 = fig.add_subplot(gs[-1, 1])   # Unten Mitte
 
 ### Subplot-Abstand: `hspace` / `wspace`
 
-Steuert den Abstand zwischen Subplots.
+| Aufgabe | Syntax |
+| --- | --- |
+| Steuert den Abstand zwischen Subplots. | `fig.subplots_adjust(wspace=0.3, hspace=0.3)` |
 
 ```python
 # Abstand beim Erstellen von Subplots anpassen
@@ -403,7 +421,9 @@ plt.tight_layout()
 
 ### Heatmaps: `plt.imshow()` / `plt.pcolormesh()`
 
-Visualisiert 2D-Daten als farbkodierte Matrizen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Visualisiert 2D-Daten als farbkodierte Matrizen. | `plt.imshow(data, cmap="viridis")` |
 
 ```python
 # Einfache Heatmap
@@ -422,7 +442,9 @@ plt.colorbar()
 
 ### Konturdiagramme: `plt.contour()` / `plt.contourf()`
 
-Zeigt Höhenlinien und gefüllte Konturbereiche an.
+| Aufgabe | Syntax |
+| --- | --- |
+| Zeigt Höhenlinien und gefüllte Konturbereiche an. | `plt.contourf(X, Y, Z, levels=10)` |
 
 ```python
 # Konturlinien
@@ -440,7 +462,11 @@ plt.colorbar()
 
 ### 3D-Diagramme: `mplot3d`
 
-Erstellt dreidimensionale Visualisierungen.
+| Aufgabe | Syntax |
+| --- | --- |
+| 3D-Streudiagramm | `ax.scatter(x, y, z)` |
+| 3D-Oberflächendiagramm | `ax.plot_surface(X, Y, Z, cmap='viridis')` |
+| 3D-Liniendiagramm | `ax.plot(x, y, z)` |
 
 ```python
 from mpl_toolkits.mplot3d import Axes3D
@@ -460,7 +486,9 @@ ax.plot(x, y, z)
 
 ### Fehlerbalken: `plt.errorbar()`
 
-Zeigt Daten mit Unsicherheitsmessungen an.
+| Aufgabe | Syntax |
+| --- | --- |
+| Zeigt Daten mit Unsicherheitsmessungen an. | `plt.errorbar(x, y, yerr=errors, fmt="o")` |
 
 ```python
 # Einfache Fehlerbalken
@@ -477,7 +505,9 @@ plt.errorbar(x, y, yerr=[yerr_lower, yerr_upper], fmt='s-')
 
 ### Zwischen zwei füllen: `plt.fill_between()`
 
-Schattiert Bereiche zwischen Kurven oder um Linien herum.
+| Aufgabe | Syntax |
+| --- | --- |
+| Schattiert Bereiche zwischen Kurven oder um Linien herum. | `plt.fill_between(x, lower, upper, alpha=0.3)` |
 
 ```python
 # Füllen zwischen zwei Kurven
@@ -492,7 +522,9 @@ plt.fill_between(x, y-yerr, y+yerr, alpha=0.2, color='gray')
 
 ### Violin-Diagramme: Alternative zu Boxplots
 
-Zeigt die Verteilungsform zusammen mit Quartilen an.
+| Aufgabe | Syntax |
+| --- | --- |
+| Zeigt die Verteilungsform zusammen mit Quartilen an. | `plt.violinplot(data)` |
 
 ```python
 # Verwendung von pyplot
@@ -508,7 +540,9 @@ for pc in parts['bodies']:
 
 ### Interaktives Backend: `%matplotlib widget`
 
-Aktiviert interaktive Diagramme in Jupyter Notebooks.
+| Aufgabe | Syntax |
+| --- | --- |
+| Aktiviert interaktive Diagramme in Jupyter Notebooks. | `%matplotlib widget` |
 
 ```python
 # In Jupyter Notebook
@@ -520,7 +554,9 @@ Aktiviert interaktive Diagramme in Jupyter Notebooks.
 
 ### Ereignisbehandlung: Maus & Tastatur
 
-Reagiert auf Benutzerinteraktionen mit Diagrammen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Reagiert auf Benutzerinteraktionen mit Diagrammen. | `fig.canvas.mpl_connect("button_press_event", on_click)` |
 
 ```python
 # Interaktives Zoomen, Verschieben und Schweben
@@ -536,7 +572,9 @@ plt.show()
 
 ### Animationen: `matplotlib.animation`
 
-Erstellt animierte Diagramme für Zeitreihen oder sich ändernde Daten.
+| Aufgabe | Syntax |
+| --- | --- |
+| Erstellt animierte Diagramme für Zeitreihen oder sich ändernde Daten. | `ani = FuncAnimation(fig, update, frames=100)` |
 
 ```python
 from matplotlib.animation import FuncAnimation
@@ -563,7 +601,11 @@ plt.show()
 
 ### Figur speichern: `plt.savefig()`
 
-Exportiert Diagramme in Bilddateien mit verschiedenen Optionen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Einfaches Speichern | `plt.savefig('mein_diagramm.png')` |
+| Hochauflösendes Speichern | `plt.savefig('diagramm.png', dpi=300, bbox_inches='tight')` |
+| Transparenter Hintergrund | `plt.savefig('diagramm.png', transparent=True)` |
 
 ```python
 # Einfaches Speichern
@@ -583,7 +625,10 @@ plt.savefig('diagramm.png', transparent=True)
 
 ### Figurengröße: DPI & Größe
 
-Steuert die Auflösung und Abmessungen gespeicherter Diagramme.
+| Aufgabe | Syntax |
+| --- | --- |
+| Hohe DPI für Publikationen | `plt.savefig('diagramm.png', dpi=600)` |
+| Leerraum abschneiden | `plt.savefig('diagramm.png', bbox_inches='tight', pad_inches=0.1)` |
 
 ```python
 # Hohe DPI für Publikationen
@@ -599,7 +644,9 @@ plt.savefig('diagramm.png', bbox_inches='tight', pad_inches=0.1)
 
 ### Stapel-Export & Speicherverwaltung
 
-Behandelt mehrere Diagramme und verwaltet den Speicher effizient.
+| Aufgabe | Syntax |
+| --- | --- |
+| Behandelt mehrere Diagramme und verwaltet den Speicher effizient. | `plt.close(fig)` |
 
 ```python
 # Figuren schließen, um Speicher freizugeben
@@ -623,7 +670,9 @@ for i, data in enumerate(datasets):
 
 ### RC-Parameter: `plt.rcParams`
 
-Legt Standardstile und Verhalten für alle Diagramme fest.
+| Aufgabe | Syntax |
+| --- | --- |
+| Legt Standardstile und Verhalten für alle Diagramme fest. | `plt.rcParams["font.size"] = 12` |
 
 ```python
 # Häufige rc-Parameter
@@ -640,7 +689,9 @@ plt.rcParams.update(original_params)  # Wiederherstellen
 
 ### Farbverwaltung: Colormaps & Paletten
 
-Effektiver Umgang mit Farben und Colormaps.
+| Aufgabe | Syntax |
+| --- | --- |
+| Effektiver Umgang mit Farben und Colormaps. | `plt.get_cmap("viridis")` |
 
 ```python
 # Verfügbare Colormaps auflisten
@@ -658,7 +709,10 @@ custom_cmap = LinearSegmentedColormap.from_list('custom', ['red', 'yellow', 'blu
 
 ### Leistungsoptimierung
 
-Verbessert die Plot-Leistung für große Datensätze.
+| Aufgabe | Syntax |
+| --- | --- |
+| Blitting für Animationen verwenden | `ani = FuncAnimation(fig, animate, blit=True)` |
+| Komplexe Diagramme rasterisieren | `plt.plot(x, y, rasterized=True)` |
 
 ```python
 # Blitting für Animationen verwenden
@@ -675,7 +729,9 @@ plt.plot(large_data[indices])
 
 ### Speichernutzung: Effizientes Plotten
 
-Verwaltet den Speicher beim Erstellen vieler Diagramme oder großer Visualisierungen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Verwaltet den Speicher beim Erstellen vieler Diagramme oder großer Visualisierungen. | `plt.close("all")` |
 
 ```python
 # Achsen löschen anstatt neue Figuren zu erstellen
@@ -699,7 +755,9 @@ for i, data in enumerate(data_generator()):
 
 ### Pandas-Integration: Direktes Plotten
 
-Verwendet Matplotlib über Pandas DataFrame-Methoden.
+| Aufgabe | Syntax |
+| --- | --- |
+| Verwendet Matplotlib über Pandas DataFrame-Methoden. | `df.plot(x="date", y="sales")` |
 
 ```python
 import pandas as pd
@@ -718,7 +776,9 @@ plt.show()
 
 ### NumPy-Integration: Array-Visualisierung
 
-Effizientes Plotten von NumPy-Arrays und mathematischen Funktionen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Effizientes Plotten von NumPy-Arrays und mathematischen Funktionen. | `plt.plot(x, np.sin(x))` |
 
 ```python
 # 2D-Array-Visualisierung
@@ -737,7 +797,9 @@ plt.hist(data, bins=50, density=True, alpha=0.7)
 
 ### Seaborn-Integration: Verbesserte Stile
 
-Kombiniert Matplotlib mit Seaborn für bessere Standard-Ästhetik.
+| Aufgabe | Syntax |
+| --- | --- |
+| Kombiniert Matplotlib mit Seaborn für bessere Standard-Ästhetik. | `sns.set_theme()` |
 
 ```python
 import seaborn as sns
@@ -755,7 +817,9 @@ plt.plot(x, y, ax=axes[0,1])  # Reines Matplotlib
 
 ### Jupyter-Integration: Inline-Plotten
 
-Optimiert Matplotlib für Jupyter Notebook-Umgebungen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Optimiert Matplotlib für Jupyter Notebook-Umgebungen. | `%matplotlib inline` |
 
 ```python
 # Magic Commands für Jupyter
@@ -774,43 +838,28 @@ plt.rcParams['figure.dpi'] = 100
 
 ### Pip: `pip install matplotlib`
 
-Standard Python Paket-Installer für Matplotlib.
-
-```bash
-# Matplotlib installieren
-pip install matplotlib
-
-# Auf die neueste Version aktualisieren
-pip install matplotlib --upgrade
-
-# Mit zusätzlichen Backends installieren
-pip install matplotlib[qt5]
-
-# Paketinformationen anzeigen
-pip show matplotlib
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Matplotlib installieren | `pip install matplotlib` |
+| Auf die neueste Version aktualisieren | `pip install matplotlib --upgrade` |
+| Mit zusätzlichen Backends installieren | `pip install matplotlib[qt5]` |
+| Paketinformationen anzeigen | `pip show matplotlib` |
 
 ### Conda: `conda install matplotlib`
 
-Paketmanager für Anaconda/Miniconda-Umgebungen.
-
-```bash
-# In der aktuellen Umgebung installieren
-conda install matplotlib
-
-# Matplotlib aktualisieren
-conda update matplotlib
-
-# Umgebung mit Matplotlib erstellen
-conda create -n dataviz matplotlib numpy pandas
-
-# Matplotlib-Informationen auflisten
-conda list matplotlib
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| In der aktuellen Umgebung installieren | `conda install matplotlib` |
+| Matplotlib aktualisieren | `conda update matplotlib` |
+| Umgebung mit Matplotlib erstellen | `conda create -n dataviz matplotlib numpy pandas` |
+| Matplotlib-Informationen auflisten | `conda list matplotlib` |
 
 ### Backend-Konfiguration
 
-Einrichtung von Anzeigebackends für verschiedene Umgebungen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Für Headless-Server | `matplotlib.use('Agg')` |
+| Nach dem Festlegen des Backends importieren | `import matplotlib.pyplot as plt` |
 
 ```python
 # Verfügbare Backends prüfen
@@ -830,8 +879,8 @@ import matplotlib.pyplot as plt
 
 ## Relevante Links
 
-- <router-link to="/python">Python Spickzettel</router-link>
-- <router-link to="/numpy">NumPy Spickzettel</router-link>
-- <router-link to="/pandas">Pandas Spickzettel</router-link>
-- <router-link to="/sklearn">scikit-learn Spickzettel</router-link>
-- <router-link to="/datascience">Data Science Spickzettel</router-link>
+- [Python Spickzettel](./python.md)
+- [NumPy Spickzettel](./numpy.md)
+- [Pandas Spickzettel](./pandas.md)
+- [scikit-learn Spickzettel](./sklearn.md)
+- [Data Science Spickzettel](./datascience.md)

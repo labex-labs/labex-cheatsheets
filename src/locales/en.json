@@ -1,11 +1,17 @@
 {
   "sidebar": {
-    "introduction": "Introduction",
-    "cheatsheet": "Cheat Sheet",
-    "gettingStarted": "Getting Started"
+    "all": "All cheat sheets",
+    "categories": {
+      "linux": "Linux & Shell",
+      "devops": "DevOps & Git",
+      "programming": "Programming",
+      "databases": "Databases",
+      "web": "Web Development",
+      "data": "Data Science",
+      "cybersecurity": "Cybersecurity"
+    }
   },
   "navbar": {
-    "repositoryLink": "python cheat sheet repository",
     "cheatsheets": "Cheat Sheets",
     "login": "Login"
   },
@@ -16,7 +22,6 @@
   },
   "common": {
     "language": "Language",
-    "practiceInLabexVm": "Practice in LabEx VM",
     "downloadPdf": "Download PDF",
     "previousPage": "Previous page",
     "nextPage": "Next page",
@@ -30,7 +35,11 @@
       "ru": "Русский",
       "ko": "한국어",
       "pt": "Português"
-    }
+    },
+    "contents": "On this page",
+    "practice": "Practice on LabEx",
+    "share": "Share",
+    "breadcrumb": "Breadcrumb"
   },
   "error404": {
     "title": "404 Not Found",
@@ -41,51 +50,13 @@
   },
   "home": {
     "title": "LabEx Cheat Sheets",
-    "description": "LabEx Cheat Sheets provides comprehensive technical reference guides covering Linux, DevOps, Cybersecurity, Database, Data Science, Docker, Kubernetes, Python, Git, Java, Go, C++, and many more technologies. Download PDF versions for offline access.",
-    "cardLinks": {
-      "linux": "Linux",
-      "linuxDesc": "Comprehensive Linux command reference and system administration guide.",
-      "devops": "DevOps",
-      "devopsDesc": "Essential DevOps tools, practices, and automation techniques.",
-      "cybersecurity": "Cybersecurity",
-      "cybersecurityDesc": "Security tools, techniques, and best practices for protecting systems.",
-      "viewOnGithub": "View on GitHub",
-      "viewOnGithubDesc": "Drop a star on GitHub if you find this project useful."
-    }
-  },
-  "navigation": {
-    "cheatsheet": {
-      "basics": "Basics",
-      "built-in-functions": "Built-in Functions",
-      "control-flow": "Control Flow",
-      "functions": "Functions",
-      "lists-and-tuples": "Lists and Tuples",
-      "dictionaries": "Dictionaries",
-      "sets": "Sets",
-      "comprehensions": "Comprehensions",
-      "manipulating-strings": "Manipulating Strings",
-      "string-formatting": "String Formatting",
-      "regular-expressions": "Regular Expressions",
-      "file-directory-path": "Files and Directory Paths",
-      "reading-and-writing-files": "Reading and Writing Files",
-      "json-yaml": "JSON and YAML",
-      "exception-handling": "Exception Handling",
-      "debugging": "Debugging",
-      "args-and-kwargs": "Args and kwargs",
-      "decorators": "Decorators",
-      "context-manager": "Context Manager",
-      "oop-basics": "OOP",
-      "dataclasses": "Dataclasses",
-      "setup-py": "setup.py",
-      "main": "Main: Top-Level Script",
-      "virtual-environments": "Virtual Environments"
-    }
+    "description": "Search LabEx cheat sheets by topic or command. Copy examples for Linux, Git, Docker, SQL and more, or download a PDF for offline use.",
+    "intro": "Find a command, copy an example or download a PDF for later.",
+    "viewOnGithub": "View on GitHub"
   },
   "codeBlock": {
     "copy": "Copy",
-    "copied": "Copied",
-    "expand": "Expand",
-    "collapse": "Collapse"
+    "copied": "Copied"
   },
   "quiz": {
     "label": "Quiz",
@@ -101,9 +72,54 @@
     "loginRefreshDesc": "Please refresh this page after signing in to continue",
     "refresh": "Refresh"
   },
-  "meta": {
-    "title": "LabEx Cheat Sheets",
-    "description": "Technical reference guides for Linux, DevOps, Cybersecurity, Database, Data Science, Docker, Kubernetes, Python, Git, Java, Go, C++. Download PDF for offline access.",
-    "keywords": "labex cheat sheets, technical cheat sheets, linux cheat sheet, devops cheat sheet, cybersecurity cheat sheet, database cheat sheet, docker cheat sheet, kubernetes cheat sheet, python cheat sheet, git cheat sheet, programming reference"
+  "footer": {
+    "learn": "Learn",
+    "playgrounds": "Playgrounds",
+    "paths": "Learning Paths",
+    "resources": "Resources",
+    "challenges": "Challenges",
+    "pythonLab": "Online Python",
+    "gitLab": "Online Git",
+    "blog": "Blog",
+    "teams": "Teams",
+    "pricing": "Pricing",
+    "terminal": "Online Linux Terminal",
+    "kali": "Online Kali Linux",
+    "dockerLab": "Online Docker",
+    "kubernetesLab": "Online Kubernetes",
+    "security": "Cybersecurity",
+    "allPaths": "All learning paths",
+    "labs": "Free Labs",
+    "tutorials": "Tutorials",
+    "exercises": "Exercises",
+    "flashcards": "Flashcards",
+    "forum": "Forum",
+    "support": "Help Center",
+    "heading": "Learn Linux, DevOps & Cybersecurity with",
+    "accent": "Hands-on Labs",
+    "suffix": "",
+    "explore": "Explore LabEx"
+  },
+  "tools": {
+    "quick": "Quick reference",
+    "search": "Search",
+    "find": "Find a topic or command",
+    "nothing": "No matches. Try another term.",
+    "error": "Could not load search. Reopen to retry.",
+    "close": "Close",
+    "theme": "Dark mode",
+    "reader": "Reader mode",
+    "exit": "Exit reader mode",
+    "smaller": "Smaller text",
+    "larger": "Larger text",
+    "top": "Back to top",
+    "link": "Link copied",
+    "failed": "Copy failed",
+    "section": "Jump to section",
+    "skip": "Skip to content",
+    "task": "Task",
+    "example": "Example",
+    "copyLink": "Copy link",
+    "print": "Print"
   }
 }

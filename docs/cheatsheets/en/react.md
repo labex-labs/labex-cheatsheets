@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'React Cheat Sheet | LabEx'
-description: 'Learn React development with this comprehensive cheat sheet. Quick reference for React hooks, components, JSX, state management, props, and modern frontend development patterns.'
+description: 'Write JSX, manage state with hooks and render lists or conditional content. The toggle example uses the open state and its setter.'
 pdfUrl: '/cheatsheets/pdf/react-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-React Cheat Sheet
-</base-title>
+# React Cheat Sheet
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/learn/react">Learn React with Hands-On Labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Learn React frontend development through hands-on labs and real-world scenarios. LabEx provides comprehensive React courses covering essential component creation, state management, hooks, event handling, and performance optimization. Master building efficient and maintainable user interfaces for modern web applications.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Learn React with Hands-On Labs](https://labex.io/learn/react)
+>
+> Learn React frontend development through hands-on labs and real-world scenarios. LabEx provides comprehensive React courses covering essential component creation, state management, hooks, event handling, and performance optimization. Master building efficient and maintainable user interfaces for modern web applications.
 
 ## Component Creation & JSX
 
 ### Functional Components: `function` / `=>`
 
-Create components using function syntax.
+| Task | Syntax |
+| --- | --- |
+| Create components using function syntax. | `const Welcome = ({ name }) => <h1>Hello, {name}!</h1>` |
 
 ```javascript
 import React from 'react'
@@ -44,7 +38,9 @@ const Greeting = ({ name }) => <h1>Hello, {name}!</h1>
 
 ### Class Components: `class extends React.Component`
 
-Create components using ES6 class syntax.
+| Task | Syntax |
+| --- | --- |
+| Create components using ES6 class syntax. | `class App extends React.Component { render() { return <Home /> } }` |
 
 ```javascript
 import React, { Component } from 'react'
@@ -69,7 +65,11 @@ class Counter extends Component {
 
 ### JSX Elements: `<element>`
 
-Write HTML-like syntax within JavaScript.
+<!-- quick: <h1>{title}</h1> -->
+
+| Task | Syntax |
+| --- | --- |
+| Write HTML-like syntax within JavaScript. | `const title = <h1>{message}</h1>` |
 
 ```javascript
 // JSX element
@@ -90,7 +90,9 @@ const element = (
 
 ### Component Export: `export default` / `export`
 
-Export components for use in other files.
+| Task | Syntax |
+| --- | --- |
+| Export components for use in other files. | `export default App` |
 
 ```javascript
 // Default export
@@ -104,25 +106,18 @@ export const Button = () => <button>Click me</button>
 
 ### Component Import: `import`
 
-Import components from other files.
-
-```javascript
-// Import default component
-import App from './App'
-
-// Import named component
-import { Button } from './Button'
-
-// Import multiple components
-import React, { useState, useEffect } from 'react'
-
-// Import with alias
-import { Button as MyButton } from './Button'
-```
+| Task | Syntax |
+| --- | --- |
+| Import default component | `import App from './App'` |
+| Import named component | `import { Button } from './Button'` |
+| Import multiple components | `import React, { useState, useEffect } from 'react'` |
+| Import with alias | `import { Button as MyButton } from './Button'` |
 
 ### Fragment: `<React.Fragment>` / `<>`
 
-Group elements without adding extra DOM nodes.
+| Task | Syntax |
+| --- | --- |
+| Group elements without adding extra DOM nodes. | `<><Header /><Main /></>` |
 
 ```javascript
 // Using React.Fragment
@@ -146,7 +141,9 @@ return (
 
 ### Props: `props.name`
 
-Pass data from parent to child components.
+| Task | Syntax |
+| --- | --- |
+| Pass data from parent to child components. | `function User({ name }) { return <span>{name}</span> }` |
 
 ```javascript
 // Receiving props
@@ -169,24 +166,22 @@ function Welcome({ name = 'Guest' }) {
 }
 ```
 
-<BaseQuiz id="react-props-1" correct="B">
-  <template #question>
-    How do you pass data from a parent component to a child component in React?
-  </template>
-  
-  <BaseQuizOption value="A">Using state variables</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Using props</BaseQuizOption>
-  <BaseQuizOption value="C">Using refs</BaseQuizOption>
-  <BaseQuizOption value="D">Using context API</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Props (short for properties) are the primary way to pass data from parent to child components in React. You pass props as attributes when rendering the child component.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz react-props-1
+How do you pass data from a parent component to a child component in React?
+
+- [ ] Using state variables
+- [x] Using props
+- [ ] Using refs
+- [ ] Using context API
+
+Props (short for properties) are the primary way to pass data from parent to child components in React. You pass props as attributes when rendering the child component.
+:::
 
 ### PropTypes: `Component.propTypes`
 
-Validate props passed to components (requires prop-types package).
+| Task | Syntax |
+| --- | --- |
+| Validate props passed to components (requires prop-types package). | `User.propTypes = { name: PropTypes.string.isRequired }` |
 
 ```javascript
 import PropTypes from 'prop-types'
@@ -211,7 +206,9 @@ Welcome.defaultProps = {
 
 ### Children: `props.children`
 
-Access content passed between component opening/closing tags.
+| Task | Syntax |
+| --- | --- |
+| Access content passed between component opening/closing tags. | `const Box = ({ children }) => <div>{children}</div>` |
 
 ```javascript
 // Component that uses children
@@ -230,7 +227,11 @@ function Card({ children }) {
 
 ### useState Hook: `useState()`
 
-Add state to functional components.
+<!-- quick: const [open, setOpen] = useState(false) -->
+
+| Task | Syntax |
+| --- | --- |
+| Add state to functional components. | `const [count, setCount] = useState(0)` |
 
 ```javascript
 import React, { useState } from 'react'
@@ -252,24 +253,22 @@ function Form() {
 }
 ```
 
-<BaseQuiz id="react-usestate-1" correct="A">
-  <template #question>
-    What does <code>useState(0)</code> return?
-  </template>
-  
-  <BaseQuizOption value="A" correct>An array with the state value and a function to update it</BaseQuizOption>
-  <BaseQuizOption value="B">Just the state value</BaseQuizOption>
-  <BaseQuizOption value="C">A function to update the state</BaseQuizOption>
-  <BaseQuizOption value="D">Nothing, it just sets the state</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>useState</code> returns an array with two elements: the current state value and a function to update it. The initial value (0) is passed as an argument.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz react-usestate-1
+What does `useState(0)` return?
+
+- [x] An array with the state value and a function to update it
+- [ ] Just the state value
+- [ ] A function to update the state
+- [ ] Nothing, it just sets the state
+
+`useState` returns an array with two elements: the current state value and a function to update it. The initial value (0) is passed as an argument.
+:::
 
 ### useEffect Hook: `useEffect()`
 
-Perform side effects in functional components.
+| Task | Syntax |
+| --- | --- |
+| Perform side effects in functional components. | `useEffect(() => { document.title = title }, [title])` |
 
 ```javascript
 import React, { useState, useEffect } from 'react'
@@ -290,24 +289,22 @@ function Timer() {
 }
 ```
 
-<BaseQuiz id="react-useeffect-1" correct="D">
-  <template #question>
-    What does the empty dependency array <code>[]</code> in <code>useEffect(() => {...}, [])</code> mean?
-  </template>
-  
-  <BaseQuizOption value="A">The effect runs on every render</BaseQuizOption>
-  <BaseQuizOption value="B">The effect never runs</BaseQuizOption>
-  <BaseQuizOption value="C">The effect runs twice</BaseQuizOption>
-  <BaseQuizOption value="D" correct>The effect runs only once after the initial render</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    An empty dependency array means the effect has no dependencies, so it will only run once after the component mounts. This is useful for setup code that should only run once.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz react-useeffect-1
+What does the empty dependency array `[]` in `useEffect(() => {...}, [])` mean?
+
+- [ ] The effect runs on every render
+- [ ] The effect never runs
+- [ ] The effect runs twice
+- [x] The effect runs only once after the initial render
+
+An empty dependency array means the effect has no dependencies, so it will only run once after the component mounts. This is useful for setup code that should only run once.
+:::
 
 ### Class State: `this.state` / `setState()`
 
-Manage state in class components.
+| Task | Syntax |
+| --- | --- |
+| Manage state in class components. | `this.setState(({ count }) => ({ count: count + 1 }))` |
 
 ```javascript
 class Counter extends React.Component {
@@ -331,7 +328,9 @@ class Counter extends React.Component {
 
 ### Custom Hooks: `use...`
 
-Create reusable stateful logic.
+| Task | Syntax |
+| --- | --- |
+| Create reusable stateful logic. | `function useToggle() { return useState(false) }` |
 
 ```javascript
 // Custom hook
@@ -359,24 +358,24 @@ function Counter() {
 
 ## Event Handling
 
-<BaseQuiz id="react-props-2" correct="A">
-  <template #question>
-    What is the purpose of PropTypes in React?
-  </template>
-  
-  <BaseQuizOption value="A" correct>To validate the types of props passed to components</BaseQuizOption>
-  <BaseQuizOption value="B">To improve component performance</BaseQuizOption>
-  <BaseQuizOption value="C">To automatically style components</BaseQuizOption>
-  <BaseQuizOption value="D">To make components faster</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    PropTypes help catch bugs by validating that components receive props of the correct type. They provide runtime type checking and are especially useful during development.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz react-props-2
+What is the purpose of PropTypes in React?
+
+- [x] To validate the types of props passed to components
+- [ ] To improve component performance
+- [ ] To automatically style components
+- [ ] To make components faster
+
+PropTypes help catch bugs by validating that components receive props of the correct type. They provide runtime type checking and are especially useful during development.
+:::
 
 ### Click Events: `onClick`
 
-Handle button clicks and element interactions.
+<!-- quick: onClick={() => setOpen(true)} -->
+
+| Task | Syntax |
+| --- | --- |
+| Handle button clicks and element interactions. | `<button onClick={handleClick}>Save</button>` |
 
 ```javascript
 function Button() {
@@ -402,7 +401,9 @@ function Button() {
 
 ### Form Events: `onChange` / `onSubmit`
 
-Handle form inputs and submissions.
+| Task | Syntax |
+| --- | --- |
+| Handle form inputs and submissions. | `<input value={name} onChange={e => setName(e.target.value)} />` |
 
 ```javascript
 function Form() {
@@ -430,7 +431,9 @@ function Form() {
 
 ### Event Object: `event.target` / `event.preventDefault()`
 
-Access event properties and control default behavior.
+| Task | Syntax |
+| --- | --- |
+| Access event properties and control default behavior. | `const handleSubmit = e => e.preventDefault()` |
 
 ```javascript
 function handleInput(event) {
@@ -461,7 +464,9 @@ function List() {
 
 ### Keyboard Events: `onKeyDown` / `onKeyUp`
 
-Respond to keyboard interactions.
+| Task | Syntax |
+| --- | --- |
+| Respond to keyboard interactions. | `<input onKeyDown={e => e.key === 'Enter' && save()} />` |
 
 ```javascript
 function KeyboardHandler() {
@@ -482,7 +487,11 @@ function KeyboardHandler() {
 
 ### Conditional Operators: `&&` / `?:`
 
-Show/hide elements based on conditions.
+<!-- quick: {open ? <Panel /> : null} -->
+
+| Task | Syntax |
+| --- | --- |
+| Show/hide elements based on conditions. | `{isReady ? <Content /> : <Spinner />}` |
 
 ```javascript
 function Greeting({ user }) {
@@ -502,7 +511,9 @@ function Status({ isOnline }) {
 
 ### If/Else Logic: `if` statements
 
-Use traditional JavaScript logic for complex conditions.
+| Task | Syntax |
+| --- | --- |
+| Use traditional JavaScript logic for complex conditions. | `if (!user) return <Login />` |
 
 ```javascript
 function UserProfile({ user, isAdmin }) {
@@ -525,7 +536,9 @@ function Component({ data }) {
 
 ### Switch Statements: `switch`
 
-Handle multiple conditions efficiently.
+| Task | Syntax |
+| --- | --- |
+| Handle multiple conditions efficiently. | `switch (status) { case 'loading': return <Spinner /> }` |
 
 ```javascript
 function StatusIcon({ status }) {
@@ -544,7 +557,9 @@ function StatusIcon({ status }) {
 
 ### Dynamic Styles: Conditional CSS
 
-Apply styles based on component state or props.
+| Task | Syntax |
+| --- | --- |
+| Apply styles based on component state or props. | `<p className={active ? 'active' : ''}>{name}</p>` |
 
 ```javascript
 function Button({ variant, disabled }) {
@@ -568,7 +583,11 @@ function Button({ variant, disabled }) {
 
 ### Map Function: `array.map()`
 
-Render lists of components from array data.
+<!-- quick: {ids.map(id => <li key={id}>{id}</li>)} -->
+
+| Task | Syntax |
+| --- | --- |
+| Render lists of components from array data. | `{items.map(item => <li key={item.id}>{item.name}</li>)}` |
 
 ```javascript
 function TodoList({ todos }) {
@@ -595,7 +614,9 @@ function ItemList({ items }) {
 
 ### Keys: `key` prop
 
-Provide unique identifiers for list items to optimize rendering.
+| Task | Syntax |
+| --- | --- |
+| Provide unique identifiers for list items to optimize rendering. | `<Row key={item.id} item={item} />` |
 
 ```javascript
 // Good: using unique ID
@@ -625,7 +646,9 @@ function CommentList({ comments }) {
 
 ### Filter & Map: Array methods
 
-Process arrays before rendering them.
+| Task | Syntax |
+| --- | --- |
+| Process arrays before rendering them. | `{items.filter(x => x.active).map(x => <Row key={x.id} item={x} />)}` |
 
 ```javascript
 function TaskList({ tasks, showCompleted }) {
@@ -646,7 +669,9 @@ function TaskList({ tasks, showCompleted }) {
 
 ### Empty States: Handling empty arrays
 
-Display appropriate content when lists are empty.
+| Task | Syntax |
+| --- | --- |
+| Display appropriate content when lists are empty. | `if (!items.length) return <p>No items</p>` |
 
 ```javascript
 function ProductList({ products }) {
@@ -667,7 +692,9 @@ function ProductList({ products }) {
 
 ### React.memo: `React.memo()`
 
-Prevent unnecessary re-renders of functional components.
+| Task | Syntax |
+| --- | --- |
+| Prevent unnecessary re-renders of functional components. | `const Row = React.memo(ItemRow)` |
 
 ```javascript
 const ExpensiveComponent = React.memo(function ExpensiveComponent({ data }) {
@@ -687,7 +714,9 @@ const MyComponent = React.memo(
 
 ### useMemo Hook: `useMemo()`
 
-Memoize expensive calculations.
+| Task | Syntax |
+| --- | --- |
+| Memoize expensive calculations. | `const total = useMemo(() => sum(items), [items])` |
 
 ```javascript
 function ExpensiveList({ items, searchTerm }) {
@@ -708,7 +737,9 @@ function ExpensiveList({ items, searchTerm }) {
 
 ### useCallback Hook: `useCallback()`
 
-Memoize function references to prevent unnecessary re-renders.
+| Task | Syntax |
+| --- | --- |
+| Memoize function references to prevent unnecessary re-renders. | `const onSave = useCallback(() => save(id), [id])` |
 
 ```javascript
 function Parent({ items }) {
@@ -727,7 +758,9 @@ function Parent({ items }) {
 
 ### Lazy Loading: `React.lazy()` / `Suspense`
 
-Load components only when needed to reduce bundle size.
+| Task | Syntax |
+| --- | --- |
+| Load components only when needed to reduce bundle size. | `const Panel = React.lazy(() => import('./Panel'))` |
 
 ```javascript
 const LazyComponent = React.lazy(() => import('./LazyComponent'))
@@ -747,7 +780,9 @@ function App() {
 
 ### Props Down: Parent to Child
 
-Pass data from parent components to child components.
+| Task | Syntax |
+| --- | --- |
+| Pass data from parent components to child components. | `<Profile user={user} />` |
 
 ```javascript
 function Parent() {
@@ -767,7 +802,9 @@ function ChildComponent({ user }) {
 
 ### Callbacks Up: Child to Parent
 
-Send data from child components back to parent components.
+| Task | Syntax |
+| --- | --- |
+| Send data from child components back to parent components. | `<Editor onSave={setDocument} />` |
 
 ```javascript
 function Parent() {
@@ -792,7 +829,9 @@ function Child({ onMessage }) {
 
 ### Context API: `createContext` / `useContext`
 
-Share state across multiple components without prop drilling.
+| Task | Syntax |
+| --- | --- |
+| Share state across multiple components without prop drilling. | `const theme = useContext(ThemeContext)` |
 
 ```javascript
 const UserContext = React.createContext()
@@ -815,7 +854,11 @@ function Header() {
 
 ### Refs: `useRef` / `forwardRef`
 
-Access DOM elements or store mutable values.
+<!-- quick: const input = useRef(null) -->
+
+| Task | Syntax |
+| --- | --- |
+| Access DOM elements or store mutable values. | `const inputRef = useRef(null)` |
 
 ```javascript
 function TextInput() {
@@ -841,7 +884,9 @@ const FancyInput = forwardRef((props, ref) => (
 
 ### React DevTools: Browser Extension
 
-Debug React components and inspect component tree.
+| Task | Syntax |
+| --- | --- |
+| Debug React components and inspect component tree. | `Components / Profiler` |
 
 ```javascript
 // Install React DevTools browser extension
@@ -858,7 +903,9 @@ function MyComponent(props) {
 
 ### Error Boundaries: `componentDidCatch`
 
-Catch JavaScript errors in component tree and display fallback UI.
+| Task | Syntax |
+| --- | --- |
+| Catch JavaScript errors in component tree and display fallback UI. | `componentDidCatch(error, info) { logError(error, info) }` |
 
 ```javascript
 class ErrorBoundary extends React.Component {
@@ -883,7 +930,9 @@ class ErrorBoundary extends React.Component {
 
 ### Strict Mode: `React.StrictMode`
 
-Enable additional checks and warnings for development.
+| Task | Syntax |
+| --- | --- |
+| Enable additional checks and warnings for development. | `<React.StrictMode><App /></React.StrictMode>` |
 
 ```javascript
 import React from 'react'
@@ -899,7 +948,9 @@ ReactDOM.render(
 
 ### Profiling: Performance measurement
 
-Measure component performance and identify bottlenecks.
+| Task | Syntax |
+| --- | --- |
+| Measure component performance and identify bottlenecks. | `<Profiler id="App" onRender={onRender}><App /></Profiler>` |
 
 ```javascript
 // Using React DevTools Profiler
@@ -919,7 +970,9 @@ function onRenderCallback(id, phase, actualDuration) {
 
 ### Create React App: `npx create-react-app`
 
-Quickly bootstrap a new React project.
+| Task | Syntax |
+| --- | --- |
+| Quickly bootstrap a new React project. | `npx create-react-app my-app` |
 
 ```bash
 # Create new React app
@@ -938,7 +991,9 @@ npm test
 
 ### Vite: `npm create vite@latest`
 
-Fast build tool and dev server for React projects.
+| Task | Syntax |
+| --- | --- |
+| Fast build tool and dev server for React projects. | `npm create vite@latest my-app -- --template react` |
 
 ```bash
 # Create new Vite React app
@@ -955,7 +1010,10 @@ npm run build
 
 ### Manual Setup / Import
 
-Add React to existing project or use CDN.
+| Task | Syntax |
+| --- | --- |
+| Install React and ReactDOM | `npm install react react-dom` |
+| For development | `npm install --save-dev @vitejs/plugin-react` |
 
 ```bash
 # Install React and ReactDOM
@@ -979,7 +1037,9 @@ root.render(<App />)
 
 ### Higher-Order Components (HOC)
 
-Reuse component logic by wrapping components.
+| Task | Syntax |
+| --- | --- |
+| Reuse component logic by wrapping components. | `const Enhanced = withAuth(Profile)` |
 
 ```javascript
 function withLoading(WrappedComponent) {
@@ -998,7 +1058,9 @@ const UserListWithLoading = withLoading(UserList)
 
 ### Render Props Pattern
 
-Share code between components using a prop whose value is a function.
+| Task | Syntax |
+| --- | --- |
+| Share code between components using a prop whose value is a function. | `<Data render={data => <List items={data} />} />` |
 
 ```javascript
 function DataFetcher({ render, url }) {
@@ -1026,7 +1088,9 @@ function DataFetcher({ render, url }) {
 
 ### Compound Components
 
-Create components that work together as a cohesive unit.
+| Task | Syntax |
+| --- | --- |
+| Create components that work together as a cohesive unit. | `<Tabs><Tabs.Panel>Overview</Tabs.Panel></Tabs>` |
 
 ```javascript
 function Tabs({ children, activeTab }) {
@@ -1052,7 +1116,9 @@ function Tab({ children, isActive }) {
 
 ### Portal: `ReactDOM.createPortal()`
 
-Render children into a DOM node outside the parent component's hierarchy.
+| Task | Syntax |
+| --- | --- |
+| Render children into a DOM node outside the parent component's hierarchy. | `createPortal(<Dialog />, document.body)` |
 
 ```javascript
 import ReactDOM from 'react-dom'
@@ -1070,7 +1136,9 @@ function Modal({ children, isOpen }) {
 
 ### Composition over Inheritance
 
-Use composition patterns instead of extending classes.
+| Task | Syntax |
+| --- | --- |
+| Use composition patterns instead of extending classes. | `<Card><Profile /></Card>` |
 
 ```javascript
 // Good: Composition
@@ -1094,7 +1162,9 @@ function IconButton({ icon, children, ...props }) {
 
 ### Component Patterns: Flexible APIs
 
-Design component APIs that are flexible and easy to use.
+| Task | Syntax |
+| --- | --- |
+| Design component APIs that are flexible and easy to use. | `<Button variant="primary" onClick={save}>Save</Button>` |
 
 ```javascript
 // Flexible Card component
@@ -1116,7 +1186,7 @@ function Card({ header, children, footer, variant = 'default' }) {
 
 ## Relevant Links
 
-- <router-link to="/javascript">JavaScript Cheat Sheet</router-link>
-- <router-link to="/html">HTML Cheat Sheet</router-link>
-- <router-link to="/css">CSS Cheat Sheet</router-link>
-- <router-link to="/web-development">Web Development Cheat Sheet</router-link>
+- [JavaScript Cheat Sheet](./javascript.md)
+- [HTML Cheat Sheet](./html.md)
+- [CSS Cheat Sheet](./css.md)
+- [Web Development Cheat Sheet](./web-development.md)

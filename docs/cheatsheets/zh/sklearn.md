@@ -1,42 +1,31 @@
 ---
+reference: syntax
 title: 'scikit-learn 速查表 | LabEx'
-description: '使用这份全面的速查表学习 scikit-learn 机器学习。快速参考 ML 算法、模型训练、预处理、评估和 Python 机器学习工作流程。'
-pdfUrl: '/cheatsheets/pdf/sklearn-cheatsheet.pdf'
+description: '用 scikit-learn 划分数据集、训练分类器并评估预测结果。只用训练集拟合预处理器，避免数据泄漏。'
+pdfUrl: '/cheatsheets/pdf/scikit-learn-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-scikit-learn 速查表
-</base-title>
+# scikit-learn 速查表
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/zh/learn/sklearn">通过实践实验室学习 scikit-learn</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-通过实践实验室和真实场景学习 scikit-learn 机器学习。LabEx 提供全面的 scikit-learn 课程，涵盖基本的数据预处理、模型选择、训练、评估和特征工程。使用 Python 掌握机器学习算法并构建预测模型。
-</base-disclaimer-content>
-</base-disclaimer>
+> [通过实践实验室学习 scikit-learn](https://labex.io/zh/learn/sklearn)
+>
+> 通过实践实验室和真实场景学习 scikit-learn 机器学习。LabEx 提供全面的 scikit-learn 课程，涵盖基本的数据预处理、模型选择、训练、评估和特征工程。使用 Python 掌握机器学习算法并构建预测模型。
 
 ## 安装与导入
 
 ### 安装：`pip install scikit-learn`
 
-安装 scikit-learn 和常用依赖项。
-
-```bash
-# 安装 scikit-learn
-pip install scikit-learn
-# 安装附加包
-pip install scikit-learn pandas numpy matplotlib
-# 升级到最新版本
-pip install scikit-learn --upgrade
-```
+| 操作 | 语法 |
+| --- | --- |
+| 安装 scikit-learn | `pip install scikit-learn` |
+| 安装附加包 | `pip install scikit-learn pandas numpy matplotlib` |
+| 升级到最新版本 | `pip install scikit-learn --upgrade` |
 
 ### 核心导入
 
-scikit-learn 工作流程的标准导入。
+| 操作 | 语法 |
+| --- | --- |
+| scikit-learn 工作流程的标准导入。 | `from sklearn.model_selection import train_test_split` |
 
 ```python
 # 核心导入
@@ -57,7 +46,9 @@ from sklearn.tree import DecisionTreeClassifier
 
 ### 检查版本
 
-验证您的 scikit-learn 安装。
+| 操作 | 语法 |
+| --- | --- |
+| 验证您的 scikit-learn 安装。 | `import sklearn; print(sklearn.__version__)` |
 
 ```python
 import sklearn
@@ -68,7 +59,11 @@ sklearn.show_versions()
 
 ### 数据集加载
 
-加载内置数据集以供练习。
+<!-- quick: X, y = load_iris(return_X_y=True) -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 加载内置数据集以供练习。 | `X, y = load_iris(return_X_y=True)` |
 
 ```python
 from sklearn.datasets import load_iris, load_boston,
@@ -85,7 +80,12 @@ n_features=20, n_informative=10, random_state=42)
 
 ### 训练 - 测试集划分：`train_test_split()`
 
-将数据划分为训练集和测试集。
+<!-- quick: train_test_split(X, y, random_state=42) -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 基本划分 (80% 训练，20% 测试) | `X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)` |
+| 分类分层划分 | `X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)` |
 
 ```python
 # 基本划分 (80% 训练，20% 测试)
@@ -105,24 +105,24 @@ train_test_split(X_temp, y_temp,
 test_size=0.5, random_state=42)
 ```
 
-<BaseQuiz id="sklearn-split-1" correct="B">
-  <template #question>
-    为什么将数据划分为训练集和测试集很重要？
-  </template>
-  
-  <BaseQuizOption value="A">为了减小数据集大小</BaseQuizOption>
-  <BaseQuizOption value="B" correct>为了在未见过的数据上评估模型性能并防止过拟合</BaseQuizOption>
-  <BaseQuizOption value="C">为了加快模型训练速度</BaseQuizOption>
-  <BaseQuizOption value="D">为了平衡数据集</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    数据划分允许您在一部分数据上训练模型，在另一部分数据上进行测试。这有助于评估模型泛化到新、未见过数据的能力，并防止模型过拟合训练数据。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz sklearn-split-1
+为什么将数据划分为训练集和测试集很重要？
+
+- [ ] 为了减小数据集大小
+- [x] 为了在未见过的数据上评估模型性能并防止过拟合
+- [ ] 为了加快模型训练速度
+- [ ] 为了平衡数据集
+
+数据划分允许您在一部分数据上训练模型，在另一部分数据上进行测试。这有助于评估模型泛化到新、未见过数据的能力，并防止模型过拟合训练数据。
+:::
 
 ### 特征缩放：`StandardScaler()` / `MinMaxScaler()`
 
-将特征归一化到相似的尺度。
+<!-- quick: StandardScaler().fit_transform(X_train) -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 将特征归一化到相似的尺度。 | `StandardScaler().fit_transform(X_train)` |
 
 ```python
 # 标准化 (均值=0, 标准差=1)
@@ -141,24 +141,22 @@ X_test_minmax =
 minmax_scaler.transform(X_test)
 ```
 
-<BaseQuiz id="sklearn-scaling-1" correct="A">
-  <template #question>
-    为什么特征缩放在机器学习中很重要？
-  </template>
-  
-  <BaseQuizOption value="A" correct>它确保所有特征处于相似的尺度，防止某些特征占据主导地位</BaseQuizOption>
-  <BaseQuizOption value="B">它会移除缺失值</BaseQuizOption>
-  <BaseQuizOption value="C">它会增加特征的数量</BaseQuizOption>
-  <BaseQuizOption value="D">它会移除重复的行</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    特征缩放很重要，因为像 SVM、KNN 和神经网络这样的算法对特征尺度很敏感。如果没有缩放，范围较大的特征可能会主导模型的学习过程。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz sklearn-scaling-1
+为什么特征缩放在机器学习中很重要？
+
+- [x] 它确保所有特征处于相似的尺度，防止某些特征占据主导地位
+- [ ] 它会移除缺失值
+- [ ] 它会增加特征的数量
+- [ ] 它会移除重复的行
+
+特征缩放很重要，因为像 SVM、KNN 和神经网络这样的算法对特征尺度很敏感。如果没有缩放，范围较大的特征可能会主导模型的学习过程。
+:::
 
 ### 编码：`LabelEncoder()` / `OneHotEncoder()`
 
-将分类变量转换为数值格式。
+| 操作 | 语法 |
+| --- | --- |
+| 将分类变量转换为数值格式。 | `OneHotEncoder(handle_unknown="ignore").fit_transform(X_train)` |
 
 ```python
 # 目标变量的标签编码
@@ -184,7 +182,11 @@ encoder.get_feature_names_out()
 
 ### 逻辑回归：`LogisticRegression()`
 
-用于二元和多类别分类的线性模型。
+<!-- quick: LogisticRegression().fit(X_train, y_train) -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 用于二元和多类别分类的线性模型。 | `LogisticRegression(max_iter=1000).fit(X_train, y_train)` |
 
 ```python
 # 基本逻辑回归
@@ -201,7 +203,9 @@ solver='liblinear')
 
 ### 决策树：`DecisionTreeClassifier()`
 
-用于分类任务的基于树的模型。
+| 操作 | 语法 |
+| --- | --- |
+| 用于分类任务的基于树的模型。 | `DecisionTreeClassifier(max_depth=5, random_state=42)` |
 
 ```python
 # 决策树分类器
@@ -219,7 +223,9 @@ plot_tree(tree_clf, max_depth=3, filled=True)
 
 ### 随机森林：`RandomForestClassifier()`
 
-结合多个决策树的集成方法。
+| 操作 | 语法 |
+| --- | --- |
+| 结合多个决策树的集成方法。 | `RandomForestClassifier(n_estimators=100, random_state=42)` |
 
 ```python
 # 随机森林分类器
@@ -238,24 +244,22 @@ rf_clf = RandomForestClassifier(
 )
 ```
 
-<BaseQuiz id="sklearn-randomforest-1" correct="A">
-  <template #question>
-    <code>RandomForestClassifier</code> 中的 <code>n_estimators</code> 控制什么？
-  </template>
-  
-  <BaseQuizOption value="A" correct>森林中决策树的数量</BaseQuizOption>
-  <BaseQuizOption value="B">每棵树的最大深度</BaseQuizOption>
-  <BaseQuizOption value="C">要考虑的特征数量</BaseQuizOption>
-  <BaseQuizOption value="D">随机种子</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>n_estimators</code> 指定随机森林中包含多少棵决策树。更多的树通常会提高性能，但会增加计算时间。默认值通常是 100。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz sklearn-randomforest-1
+`RandomForestClassifier` 中的 `n_estimators` 控制什么？
+
+- [x] 森林中决策树的数量
+- [ ] 每棵树的最大深度
+- [ ] 要考虑的特征数量
+- [ ] 随机种子
+
+`n_estimators` 指定随机森林中包含多少棵决策树。更多的树通常会提高性能，但会增加计算时间。默认值通常是 100。
+:::
 
 ### 支持向量机：`SVC()`
 
-使用核方法的强大分类器。
+| 操作 | 语法 |
+| --- | --- |
+| 使用核方法的强大分类器。 | `SVC(kernel="rbf", C=1.0)` |
 
 ```python
 # SVM 分类器
@@ -274,7 +278,9 @@ svm_rbf = SVC(kernel='rbf', gamma=0.1)
 
 ### 线性回归：`LinearRegression()`
 
-用于连续目标变量的基本线性模型。
+| 操作 | 语法 |
+| --- | --- |
+| 用于连续目标变量的基本线性模型。 | `LinearRegression().fit(X_train, y_train)` |
 
 ```python
 # 简单线性回归
@@ -290,7 +296,9 @@ print(f"R² 分数：{lin_reg.score(X_test, y_test)}")
 
 ### 岭回归：`Ridge()`
 
-带有 L2 正则化的线性回归。
+| 操作 | 语法 |
+| --- | --- |
+| 带有 L2 正则化的线性回归。 | `Ridge(alpha=1.0)` |
 
 ```python
 # 岭回归 (L2 正则化)
@@ -306,7 +314,9 @@ ridge_cv.fit(X_train, y_train)
 
 ### Lasso 回归：`Lasso()`
 
-带有 L1 正则化的线性回归，用于特征选择。
+| 操作 | 语法 |
+| --- | --- |
+| 带有 L1 正则化的线性回归，用于特征选择。 | `Lasso(alpha=0.1)` |
 
 ```python
 # Lasso 回归 (L1 正则化)
@@ -321,7 +331,9 @@ print(f"选择的特征数量：{len(selected_features)}")
 
 ### 随机森林回归：`RandomForestRegressor()`
 
-用于回归任务的集成方法。
+| 操作 | 语法 |
+| --- | --- |
+| 用于回归任务的集成方法。 | `RandomForestRegressor(n_estimators=100, random_state=42)` |
 
 ```python
 # 随机森林回归器
@@ -338,7 +350,11 @@ feature_importance = rf_reg.feature_importances_
 
 ### 分类指标
 
-评估分类模型的性能。
+<!-- quick: accuracy_score(y_test, predictions) -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 评估分类模型的性能。 | `classification_report(y_test, y_pred)` |
 
 ```python
 # 基本准确率
@@ -359,7 +375,9 @@ cm = confusion_matrix(y_test, y_pred)
 
 ### ROC 曲线与 AUC
 
-绘制 ROC 曲线并计算曲线下面积。
+| 操作 | 语法 |
+| --- | --- |
+| 绘制 ROC 曲线并计算曲线下面积。 | `roc_auc_score(y_test, y_score)` |
 
 ```python
 # 二分类的 ROC 曲线
@@ -378,7 +396,9 @@ plt.legend()
 
 ### 回归指标
 
-评估回归模型的性能。
+| 操作 | 语法 |
+| --- | --- |
+| 评估回归模型的性能。 | `mean_squared_error(y_test, y_pred)` |
 
 ```python
 # 回归指标
@@ -396,7 +416,11 @@ print(f"R²: {r2:.4f}")
 
 ### 交叉验证
 
-使用交叉验证进行稳健的模型评估。
+<!-- quick: cross_val_score(model, X, y, cv=5) -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 使用交叉验证进行稳健的模型评估。 | `cross_val_score(model, X, y, cv=5)` |
 
 ```python
 # K 折交叉验证
@@ -417,7 +441,9 @@ scoring='f1_weighted')
 
 ### K-均值聚类：`KMeans()`
 
-将数据划分为 k 个簇。
+| 操作 | 语法 |
+| --- | --- |
+| 将数据划分为 k 个簇。 | `KMeans(n_clusters=3, random_state=42).fit_predict(X)` |
 
 ```python
 # K-均值聚类
@@ -436,7 +462,9 @@ for k in K_range:
 
 ### 主成分分析：`PCA()`
 
-降维技术。
+| 操作 | 语法 |
+| --- | --- |
+| 降维技术。 | `PCA(n_components=2).fit_transform(X)` |
 
 ```python
 # PCA 用于降维
@@ -455,7 +483,9 @@ n_components = np.argmax(cumsum >= 0.95) + 1
 
 ### DBSCAN 聚类：`DBSCAN()`
 
-基于密度的聚类算法。
+| 操作 | 语法 |
+| --- | --- |
+| 基于密度的聚类算法。 | `DBSCAN(eps=0.5, min_samples=5).fit_predict(X)` |
 
 ```python
 # DBSCAN 聚类
@@ -471,7 +501,9 @@ print(f"噪声点的数量：{n_noise}")
 
 ### 层次聚类：`AgglomerativeClustering()`
 
-构建簇的层次结构。
+| 操作 | 语法 |
+| --- | --- |
+| 构建簇的层次结构。 | `AgglomerativeClustering(n_clusters=3).fit_predict(X)` |
 
 ```python
 # 层次聚类
@@ -490,7 +522,9 @@ dendrogram(linked)
 
 ### 网格搜索：`GridSearchCV()`
 
-对参数网格进行穷举搜索。
+| 操作 | 语法 |
+| --- | --- |
+| 对参数网格进行穷举搜索。 | `GridSearchCV(model, param_grid, cv=5)` |
 
 ```python
 # 用于超参数调优的网格搜索
@@ -511,7 +545,9 @@ best_params = grid_search.best_params_
 
 ### 随机搜索：`RandomizedSearchCV()`
 
-从参数分布中随机采样。
+| 操作 | 语法 |
+| --- | --- |
+| 从参数分布中随机采样。 | `RandomizedSearchCV(model, params, n_iter=10, random_state=42)` |
 
 ```python
 # 随机搜索 (对于大型参数空间更快)
@@ -533,7 +569,9 @@ random_search.fit(X_train, y_train)
 
 ### 管道：`Pipeline()`
 
-将预处理和建模步骤链接起来。
+| 操作 | 语法 |
+| --- | --- |
+| 将预处理和建模步骤链接起来。 | `make_pipeline(StandardScaler(), LogisticRegression())` |
 
 ```python
 # 创建预处理和建模管道
@@ -555,7 +593,9 @@ grid_search.fit(X_train, y_train)
 
 ### 特征选择：`SelectKBest()` / `RFE()`
 
-选择信息量最大的特征。
+| 操作 | 语法 |
+| --- | --- |
+| 选择信息量最大的特征。 | `SelectKBest(k=5).fit_transform(X_train, y_train)` |
 
 ```python
 # 单变量特征选择
@@ -575,7 +615,9 @@ X_rfe = rfe.fit_transform(X_train, y_train)
 
 ### 集成方法：`VotingClassifier()` / `BaggingClassifier()`
 
-组合多个模型以获得更好的性能。
+| 操作 | 语法 |
+| --- | --- |
+| 组合多个模型以获得更好的性能。 | `VotingClassifier(estimators=models, voting="soft")` |
 
 ```python
 # 投票分类器 (不同算法的集成)
@@ -598,7 +640,9 @@ bagging_clf.fit(X_train, y_train)
 
 ### 梯度提升：`GradientBoostingClassifier()`
 
-带有误差修正的顺序集成方法。
+| 操作 | 语法 |
+| --- | --- |
+| 带有误差修正的顺序集成方法。 | `GradientBoostingClassifier(random_state=42)` |
 
 ```python
 # 梯度提升分类器
@@ -618,7 +662,9 @@ learning_curve(gb_clf, X, y, cv=5)
 
 ### 处理不平衡数据：`SMOTE()` / 类权重
 
-解决数据集中类别不平衡问题。
+| 操作 | 语法 |
+| --- | --- |
+| 解决数据集中类别不平衡问题。 | `LogisticRegression(class_weight="balanced")` |
 
 ```python
 # 安装 imbalanced-learn: pip install imbalanced-learn
@@ -641,7 +687,9 @@ weight_dict = dict(zip(np.unique(y_train), class_weights))
 
 ### 模型持久化：`joblib`
 
-保存和加载训练好的模型。
+| 操作 | 语法 |
+| --- | --- |
+| 保存和加载训练好的模型。 | `joblib.dump(model, "model.joblib")` |
 
 ```python
 # 保存模型
@@ -666,7 +714,9 @@ with open('model.pkl', 'rb') as f:
 
 ### 学习曲线：`learning_curve()`
 
-诊断过拟合和欠拟合。
+| 操作 | 语法 |
+| --- | --- |
+| 诊断过拟合和欠拟合。 | `learning_curve(model, X, y, cv=5)` |
 
 ```python
 # 绘制学习曲线
@@ -686,7 +736,9 @@ plt.legend()
 
 ### 验证曲线：`validation_curve()`
 
-分析超参数对模型性能的影响。
+| 操作 | 语法 |
+| --- | --- |
+| 分析超参数对模型性能的影响。 | `validation_curve(model, X, y, param_name="C", param_range=values)` |
 
 ```python
 # 单个超参数的验证曲线
@@ -708,7 +760,9 @@ plt.ylabel('分数')
 
 ### 特征重要性可视化
 
-了解哪些特征驱动了模型预测。
+| 操作 | 语法 |
+| --- | --- |
+| 了解哪些特征驱动了模型预测。 | `model.feature_importances_` |
 
 ```python
 # 绘制特征重要性
@@ -729,7 +783,9 @@ shap.summary_plot(shap_values, X_test)
 
 ### 模型比较
 
-系统地比较多种算法。
+| 操作 | 语法 |
+| --- | --- |
+| 系统地比较多种算法。 | `cross_val_score(model, X, y, scoring="accuracy")` |
 
 ```python
 # 比较多个模型
@@ -756,7 +812,9 @@ scoring='accuracy')
 
 ### 随机状态与可复现性
 
-确保跨运行结果一致。
+| 操作 | 语法 |
+| --- | --- |
+| 确保跨运行结果一致。 | `train_test_split(X, y, random_state=42)` |
 
 ```python
 # 设置随机状态以保证可复现性
@@ -775,7 +833,9 @@ shuffle=True, random_state=42)
 
 ### 内存与性能
 
-针对大型数据集和计算效率进行优化。
+| 操作 | 语法 |
+| --- | --- |
+| 针对大型数据集和计算效率进行优化。 | `X.astype("float32")` |
 
 ```python
 # 使用 n_jobs=-1 进行并行处理
@@ -798,7 +858,9 @@ chunk_y)
 
 ### 警告与调试
 
-处理常见问题并调试模型。
+| 操作 | 语法 |
+| --- | --- |
+| 处理常见问题并调试模型。 | `sklearn.show_versions()` |
 
 ```python
 # 抑制警告 (谨慎使用)
@@ -816,9 +878,9 @@ import cross_val_score
 
 ## 相关链接
 
-- <router-link to="/python">Python 速查表</router-link>
-- <router-link to="/pandas">Pandas 速查表</router-link>
-- <router-link to="/numpy">NumPy 速查表</router-link>
-- <router-link to="/matplotlib">Matplotlib 速查表</router-link>
-- <router-link to="/datascience">数据科学速查表</router-link>
-- <router-link to="/database">数据库速查表</router-link>
+- [Python 速查表](./python.md)
+- [Pandas 速查表](./pandas.md)
+- [NumPy 速查表](./numpy.md)
+- [Matplotlib 速查表](./matplotlib.md)
+- [数据科学速查表](./datascience.md)
+- [数据库速查表](./database.md)

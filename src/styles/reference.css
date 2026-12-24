@@ -1,0 +1,160 @@
+/* Keep the opening shortcuts compact on wide screens. */
+@media screen and (min-width: 760px) {
+  article:has(.references) .quick table { display: block; }
+  article:has(.references) .quick tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  article:has(.references) .quick tr {
+    display: grid; align-content: center; padding: 9px 44px 10px 15px; position: relative;
+    border-top: 1px solid var(--line);
+  }
+  article:has(.references) .quick tr:nth-child(even) { border-left: 1px solid var(--line); }
+  article:has(.references) .quick :is(th, td) { width: auto; padding: 0; }
+  article:has(.references) .quick th { font-size: .94em; color: var(--muted); }
+  article:has(.references) .quick button { position: absolute; top: 50%; right: 4px; transform: translateY(-50%); }
+}
+/* A short pair shares a line only when the article itself has room. */
+.references {
+  container: sheet / inline-size;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  align-items: start;
+}
+.references > * { grid-column: 1 / -1; min-width: 0; }
+@container sheet (min-width: 42em) {
+  .references > [data-pair] { grid-column: span 1; }
+  /* Keep both cards in document order when an example needs the full line. */
+  .references > [data-pair]:has(.example[open]),
+  .references > [data-pair="start"]:has(+ [data-pair="end"] .example[open]),
+  .references > [data-pair="start"]:has(.example[open]) + [data-pair="end"] { grid-column: 1 / -1; }
+}
+.prose.references > h2 { margin: 22px 0 16px; padding-top: 16px; font-size: 1.65em; }
+.prose.references > h2:first-child { border: 0; padding: 0; margin-top: 4px; }
+.references > .quiz { margin-block: 0 18px; }
+.references > p { margin: 0 0 12px; }
+.references > h3 { margin: 6px 0 12px; }
+.reference {
+  container: group / inline-size;
+  background: var(--surface);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  overflow: clip;
+  margin-bottom: 16px;
+}
+.reference > h3 {
+  background: var(--sage);
+  color: var(--accent);
+  padding: 10px 15px;
+  font-size: 1em;
+  font-weight: 650;
+  line-height: 1.4;
+  margin: 0;
+}
+.reference table { width: 100%; margin: 0; table-layout: fixed; font-size: .92em; line-height: 1.45; }
+.reference tr { position: relative; border-color: var(--line); }
+.reference tbody tr:is(:hover,:focus-within) { background: color-mix(in srgb, var(--sage) 50%, transparent); }
+.reference tbody :is(td, th) {
+  text-align: left;
+  padding: 9px 14px;
+  vertical-align: middle;
+  color: var(--body);
+  font-weight: 400;
+}
+.reference tbody :is(td, th):last-child { padding-right: 44px; }
+/* Fixed tables take column widths from the colgroup, before the hidden header. */
+.commands col:first-child { width: 55%; }
+.shortcuts col:first-child { width: 37%; }
+.keys table:not(.shortcuts) col:first-child { width: 44%; }
+.syntax col:first-child { width: 36%; }
+.reference .snippet code {
+  background: transparent;
+  color: var(--ink);
+  font-size: .945em;
+  padding: 0;
+  white-space: break-spaces;
+  overflow-wrap: anywhere;
+}
+.reference .snippet kbd {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  font: 500 1em/1.45 ui-monospace, monospace;
+  color: var(--muted);
+  padding: 0;
+  box-shadow: none;
+}
+.reference .snippet kbd kbd {
+  min-width: 1.75em;
+  justify-content: center;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: .06em .35em;
+  color: var(--ink);
+  font-size: .95em;
+}
+.keys .snippet kbd[aria-label^="Ctrl-"] { gap: 2px; }
+.reference [data-copy].icon-button {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  min-height: 34px;
+  color: var(--muted);
+}
+.reference [data-copy].copied { color: var(--accent); }
+.reference > p { margin: 10px 14px; font-size: .9em; }
+.reference .sample { margin: 0; border-radius: 0; }
+.example summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-top: 1px solid var(--line);
+  color: var(--accent);
+  font-size: .88em;
+  font-weight: 600;
+  cursor: pointer;
+}
+.example[open] summary svg { transform: rotate(180deg); }
+@container group (max-width: 30em) {
+  .reference table:not(.shortcuts), .reference table:not(.shortcuts) tbody { display: block; }
+  .reference .sample pre { font-size: .83em; padding-inline: 12px; }
+  .reference table:not(.shortcuts) colgroup { display: none; }
+  .reference table:not(.shortcuts) tbody tr { display: grid; gap: 2px; padding: 9px 43px 9px 12px; }
+  .reference table:not(.shortcuts) tbody :is(th, td) { width: auto; padding: 0; }
+  .reference table:not(.shortcuts) th { color: var(--muted); font-size: .94em; }
+  .shortcuts tbody :is(th, td) { padding-inline: 10px; }
+  .shortcuts col:first-child { width: 39%; }
+}
+/* Put the action above both labeled keys when larger text crowds a comparison. */
+@container sheet (max-width: 19em) {
+  .comparison, .comparison tbody { display: block; }
+  .comparison thead { @apply sr-only; }
+  .comparison tr { display: grid; grid-template-columns: 3fr 2fr; gap: 4px 10px; padding-block: 10px; }
+  .comparison td { padding: 0; }
+  .comparison td:first-child { grid-column: 1 / -1; font-weight: 600; }
+  .comparison [data-column]::before {
+    content: attr(data-column);
+    display: block;
+    color: var(--muted);
+    font-size: .87em;
+  }
+}
+@media print {
+  .prose.references { display: block; }
+  .reference { container-type: normal; overflow: visible; break-inside: avoid; }
+  .reference tbody :is(th, td):last-child { padding-right: 12px; }
+  .example summary { display: none; }
+  .example::details-content { content-visibility: visible; display: block; }
+}
+.reference .note-group { padding: 10px 15px; font-size: .93em; }
+.reference .note-group + .note-group { border-top: 1px solid var(--line); }
+.reference .note-group :is(h4,ul,ol,li) { margin: 0; }
+.reference .note-group h4 { color: var(--ink); }
+.reference .note-group li { padding-block: 2px; }
+.reference .note-group li::marker { color: var(--accent); }
+.reference .note-group :is(ol,ul) { padding-left: 1.4em; }
+.reference > h3 code { font-size: .88em; }

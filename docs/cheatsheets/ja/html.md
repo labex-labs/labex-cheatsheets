@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'HTML チートシート | LabEx'
 description: 'この包括的なチートシートで HTML5 を学習しましょう。フロントエンド開発者向けに、HTML タグ、セマンティック要素、フォーム、アクセシビリティ、最新の Web 開発標準のクイックリファレンス。'
 pdfUrl: '/cheatsheets/pdf/html-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-HTML チートシート
-</base-title>
+# HTML チートシート
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ja/learn/html">ハンズオンラボで HTML を学ぶ</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-ハンズオンラボと実世界のシナリオを通じて HTML のウェブ構造を学びます。LabEx は、必須要素、セマンティックマークアップ、フォーム、メディア統合、最新の HTML5 機能までを網羅した包括的な HTML コースを提供します。最新の Web 開発ワークフローのために、効率的なウェブページ構造とコンテンツ編成を習得しましょう。
-</base-disclaimer-content>
-</base-disclaimer>
+> [ハンズオンラボで HTML を学ぶ](https://labex.io/ja/learn/html)
+>
+> ハンズオンラボと実世界のシナリオを通じて HTML のウェブ構造を学びます。LabEx は、必須要素、セマンティックマークアップ、フォーム、メディア統合、最新の HTML5 機能までを網羅した包括的な HTML コースを提供します。最新の Web 開発ワークフローのために、効率的なウェブページ構造とコンテンツ編成を習得しましょう。
 
 ## HTML ドキュメント構造
 
 ### 基本的な HTML ドキュメント：`<!DOCTYPE html>`
 
-すべての HTML ドキュメントは、ドキュメントタイプ宣言から始まり、標準的な構造に従います。
+| 操作 | 構文 |
+| --- | --- |
+| すべての HTML ドキュメントは、ドキュメントタイプ宣言から始まり、標準的な構造に従います。 | `<!doctype html>` |
 
 ```html
 <!DOCTYPE html>
@@ -39,41 +33,34 @@ HTML チートシート
 </html>
 ```
 
-<BaseQuiz id="html-doctype-1" correct="A">
-  <template #question>
-    <code><!DOCTYPE html></code>の目的は何ですか？
-  </template>
-  
-  <BaseQuizOption value="A" correct>ドキュメントタイプと HTML バージョンを宣言する</BaseQuizOption>
-  <BaseQuizOption value="B">新しい HTML 要素を作成する</BaseQuizOption>
-  <BaseQuizOption value="C">外部スタイルシートにリンクする</BaseQuizOption>
-  <BaseQuizOption value="D">ページのタイトルを設定する</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code><!DOCTYPE html></code>宣言は、ブラウザにドキュメントが使用している HTML のバージョンを伝えます。HTML5 の場合、この単純な宣言で十分であり、すべての HTML ドキュメントの最初の行である必要があります。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-doctype-1
+`<!DOCTYPE html>`の目的は何ですか？
+
+- [x] ドキュメントタイプと HTML バージョンを宣言する
+- [ ] 新しい HTML 要素を作成する
+- [ ] 外部スタイルシートにリンクする
+- [ ] ページのタイトルを設定する
+
+`<!DOCTYPE html>`宣言は、ブラウザにドキュメントが使用している HTML のバージョンを伝えます。HTML5 の場合、この単純な宣言で十分であり、すべての HTML ドキュメントの最初の行である必要があります。
+:::
 
 ### Head 要素：`<head>`
 
-head セクションには、ドキュメントに関するメタデータが含まれます。
+<!-- quick: <meta charset="utf-8"> -->
 
-```html
-<!-- 文字エンコーディング -->
-<meta charset="UTF-8" />
-<!-- レスポンシブデザインのためのビューポート -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- ページの説明 -->
-<meta name="description" content="Page description" />
-<!-- CSS へのリンク -->
-<link rel="stylesheet" href="styles.css" />
-<!-- ファビコンへのリンク -->
-<link rel="icon" href="favicon.ico" />
-```
+| 操作 | 構文 |
+| --- | --- |
+| 文字エンコーディング | `<meta charset="UTF-8" />` |
+| レスポンシブデザインのためのビューポート | `<meta name="viewport" content="width=device-width, initial-scale=1.0" />` |
+| ページの説明 | `<meta name="description" content="Page description" />` |
+| CSS へのリンク | `<link rel="stylesheet" href="styles.css" />` |
+| ファビコンへのリンク | `<link rel="icon" href="favicon.ico" />` |
 
 ### HTML コメント：`<!-- -->`
 
-コメントは表示されませんが、コードの文書化に役立ちます。
+| 操作 | 構文 |
+| --- | --- |
+| コメントは表示されませんが、コードの文書化に役立ちます。 | `<!-- Note -->` |
 
 ```html
 <!-- これはコメントです -->
@@ -85,7 +72,9 @@ head セクションには、ドキュメントに関するメタデータが含
 
 ### HTML 要素の構造
 
-HTML 要素は、開始タグ、コンテンツ、終了タグで構成されます。
+| 操作 | 構文 |
+| --- | --- |
+| HTML 要素は、開始タグ、コンテンツ、終了タグで構成されます。 | `<a href="/docs">Docs</a>` |
 
 ```html
 <!-- コンテンツを持つ要素 -->
@@ -106,7 +95,9 @@ HTML 要素は、開始タグ、コンテンツ、終了タグで構成されま
 
 ### 見出し：`h1`から`h6`
 
-コンテンツセクションの階層と重要度を定義します。
+| 操作 | 構文 |
+| --- | --- |
+| コンテンツセクションの階層と重要度を定義します。 | `<h1>Page title</h1>` |
 
 ```html
 <h1>メインタイトル</h1>
@@ -117,24 +108,22 @@ HTML 要素は、開始タグ、コンテンツ、終了タグで構成されま
 <h6>最小の見出し</h6>
 ```
 
-<BaseQuiz id="html-headings-1" correct="B">
-  <template #question>
-    正しい見出しの階層構造は何ですか？
-  </template>
-  
-  <BaseQuizOption value="A">h1 はページ上で複数回使用されるべきである</BaseQuizOption>
-  <BaseQuizOption value="B" correct>h1 はメインタイトルとして一度だけ使用され、その後 h2、h3 と続くべきである</BaseQuizOption>
-  <BaseQuizOption value="C">すべて見出しは同じ重要度を持つ</BaseQuizOption>
-  <BaseQuizOption value="D">h6 が最も重要な見出しである</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    HTML の見出しは論理的な階層に従うべきです。メインページタイトルには <code>h1</code>を一度使用し、主要セクションには<code>h2</code>、サブセクションには<code>h3</code> を使用するなど、順序立てて使用します。これはアクセシビリティと SEO に役立ちます。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-headings-1
+正しい見出しの階層構造は何ですか？
+
+- [ ] h1 はページ上で複数回使用されるべきである
+- [x] h1 はメインタイトルとして一度だけ使用され、その後 h2、h3 と続くべきである
+- [ ] すべて見出しは同じ重要度を持つ
+- [ ] h6 が最も重要な見出しである
+
+HTML の見出しは論理的な階層に従うべきです。メインページタイトルには `h1`を一度使用し、主要セクションには`h2`、サブセクションには`h3` を使用するなど、順序立てて使用します。これはアクセシビリティと SEO に役立ちます。
+:::
 
 ### 段落：`p`
 
-テキストコンテンツブロックの最も一般的な要素です。
+| 操作 | 構文 |
+| --- | --- |
+| テキストコンテンツブロックの最も一般的な要素です。 | `<p>Text</p>` |
 
 ```html
 <p>
@@ -145,7 +134,9 @@ HTML 要素は、開始タグ、コンテンツ、終了タグで構成されま
 
 ### テキストの書式設定：`<strong>`, `<em>`, `<b>`, `<i>`
 
-インラインテキストの強調表示とスタイリングのための要素。
+| 操作 | 構文 |
+| --- | --- |
+| インラインテキストの強調表示とスタイリングのための要素。 | `<strong>Important</strong> <em>Emphasis</em>` |
 
 ```html
 <strong>強い重要性（太字）</strong>
@@ -161,7 +152,9 @@ HTML 要素は、開始タグ、コンテンツ、終了タグで構成されま
 
 ### 改行とスペース：`<br>`, `<hr>`, `<pre>`
 
-コンテンツ内のテキストの流れと間隔を制御します。
+| 操作 | 構文 |
+| --- | --- |
+| コンテンツ内のテキストの流れと間隔を制御します。 | `<pre>Line 1<br>Line 2</pre>` |
 
 ```html
 <!-- 改行 -->
@@ -183,7 +176,9 @@ Line 2
 
 ### 順序なしリスト：`<ul>`
 
-順序のない項目（箇条書き）のリストを作成します。
+| 操作 | 構文 |
+| --- | --- |
+| 順序のない項目（箇条書き）のリストを作成します。 | `<ul><li>Item</li></ul>` |
 
 ```html
 <ul>
@@ -205,7 +200,9 @@ Line 2
 
 ### 順序付きリスト：`<ol>`
 
-順序のある項目（番号付き）のリストを作成します。
+| 操作 | 構文 |
+| --- | --- |
+| 順序のある項目（番号付き）のリストを作成します。 | `<ol><li>First</li></ol>` |
 
 ```html
 <ol>
@@ -227,7 +224,9 @@ Line 2
 
 ### 説明リスト：`<dl>`
 
-用語とその説明のリストを作成します。
+| 操作 | 構文 |
+| --- | --- |
+| 用語とその説明のリストを作成します。 | `<dl><dt>Term</dt><dd>Definition</dd></dl>` |
 
 ```html
 <dl>
@@ -244,7 +243,11 @@ Line 2
 
 ### リンクとナビゲーション：`<a>`
 
-ハイパーリンクとナビゲーション構造を作成します。
+<!-- quick: <a href="/docs">Docs</a> -->
+
+| 操作 | 構文 |
+| --- | --- |
+| ハイパーリンクとナビゲーション構造を作成します。 | `<a href="#intro">Introduction</a>` |
 
 ```html
 <!-- 基本的なリンク -->
@@ -260,26 +263,24 @@ Line 2
 <h2 id="section1">セクション 1</h2>
 ```
 
-<BaseQuiz id="html-links-1" correct="B">
-  <template #question>
-    アンカータグの <code>target="_blank"</code> は何をしますか？
-  </template>
-  
-  <BaseQuizOption value="A">同じウィンドウでリンクを開く</BaseQuizOption>
-  <BaseQuizOption value="B" correct>新しいタブまたはウィンドウでリンクを開く</BaseQuizOption>
-  <BaseQuizOption value="C">現在のウィンドウを閉じる</BaseQuizOption>
-  <BaseQuizOption value="D">リンクをダウンロードする</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>target="_blank"</code> 属性は、リンクされたページを新しいブラウザタブまたはウィンドウで開きます。これにより、ユーザーは元のページを開いたままにできます。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-links-1
+アンカータグの `target="_blank"` は何をしますか？
+
+- [ ] 同じウィンドウでリンクを開く
+- [x] 新しいタブまたはウィンドウでリンクを開く
+- [ ] 現在のウィンドウを閉じる
+- [ ] リンクをダウンロードする
+
+`target="_blank"` 属性は、リンクされたページを新しいブラウザタブまたはウィンドウで開きます。これにより、ユーザーは元のページを開いたままにできます。
+:::
 
 ## フォームと入力要素
 
 ### 基本的なフォーム構造：`<form>`
 
-ユーザー入力収集の基盤です。
+| 操作 | 構文 |
+| --- | --- |
+| ユーザー入力収集の基盤です。 | `<form method="post"><button>Submit</button></form>` |
 
 ```html
 <form action="/submit" method="POST">
@@ -295,7 +296,11 @@ Line 2
 
 ### 入力タイプ：`<input>`
 
-さまざまなデータ収集ニーズに対応する多様な入力タイプ。
+<!-- quick: <input type="email" name="email"> -->
+
+| 操作 | 構文 |
+| --- | --- |
+| さまざまなデータ収集ニーズに対応する多様な入力タイプ。 | `<input type="email" name="email">` |
 
 ```html
 <!-- テキスト入力 -->
@@ -315,7 +320,9 @@ Line 2
 
 ### フォームコントロール：`<checkbox>`, `<radio>`, `<select>`, `<textarea>`
 
-ユーザーインタラクションのための追加のフォーム要素。
+| 操作 | 構文 |
+| --- | --- |
+| ユーザーインタラクションのための追加のフォーム要素。 | `<label><input type="checkbox" name="news"> News</label>` |
 
 ```html
 <!-- チェックボックス -->
@@ -343,7 +350,9 @@ Line 2
 
 ### フォームの検証：`required`, `min`, `max`, `pattern`
 
-組み込みの HTML フォーム検証属性。
+| 操作 | 構文 |
+| --- | --- |
+| 組み込みの HTML フォーム検証属性。 | `<input type="number" min="1" max="10" required>` |
 
 ```html
 <input type="text" required />
@@ -353,26 +362,26 @@ Line 2
 <input type="text" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" />
 ```
 
-<BaseQuiz id="html-validation-1" correct="A">
-  <template #question>
-    HTML 入力の <code>required</code> 属性は何をしますか？
-  </template>
-  
-  <BaseQuizOption value="A" correct>フィールドが空の場合、フォームの送信を防ぐ</BaseQuizOption>
-  <BaseQuizOption value="B">フィールドを読み取り専用にする</BaseQuizOption>
-  <BaseQuizOption value="C">フィールドを非表示にする</BaseQuizOption>
-  <BaseQuizOption value="D">デフォルト値を設定する</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>required</code> 属性は入力フィールドを必須にします。フォーム送信時にフィールドが空の場合、ブラウザは送信を防止し、検証メッセージを表示します。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-validation-1
+HTML 入力の `required` 属性は何をしますか？
+
+- [x] フィールドが空の場合、フォームの送信を防ぐ
+- [ ] フィールドを読み取り専用にする
+- [ ] フィールドを非表示にする
+- [ ] デフォルト値を設定する
+
+`required` 属性は入力フィールドを必須にします。フォーム送信時にフィールドが空の場合、ブラウザは送信を防止し、検証メッセージを表示します。
+:::
 
 ## メディア要素
 
 ### 画像：`<img>`, `<picture>`
 
-さまざまな属性とオプションで画像を表示します。
+<!-- quick: <img src="map.png" alt="Site map"> -->
+
+| 操作 | 構文 |
+| --- | --- |
+| さまざまな属性とオプションで画像を表示します。 | `<img src="cat.jpg" alt="A sleeping cat">` |
 
 ```html
 <!-- 基本的な画像 -->
@@ -391,7 +400,9 @@ Line 2
 
 ### オーディオ：`<audio>`
 
-再生コントロール付きでオーディオコンテンツを埋め込みます。
+| 操作 | 構文 |
+| --- | --- |
+| 再生コントロール付きでオーディオコンテンツを埋め込みます。 | `<audio src="clip.ogg" controls></audio>` |
 
 ```html
 <!-- 基本的なオーディオ -->
@@ -408,7 +419,9 @@ Line 2
 
 ### ビデオ：`<video>`
 
-包括的なオプションでビデオコンテンツを埋め込みます。
+| 操作 | 構文 |
+| --- | --- |
+| 包括的なオプションでビデオコンテンツを埋め込みます。 | `<video src="clip.mp4" controls></video>` |
 
 ```html
 <!-- 基本的なビデオ -->
@@ -426,7 +439,9 @@ Line 2
 
 ### 埋め込みコンテンツ：`<iframe>`
 
-外部コンテンツやアプリケーションを埋め込みます。
+| 操作 | 構文 |
+| --- | --- |
+| 外部コンテンツやアプリケーションを埋め込みます。 | `<iframe src="/map" title="Map"></iframe>` |
 
 ```html
 <!-- 外部コンテンツのための iFrame -->
@@ -445,7 +460,9 @@ Line 2
 
 ### 基本的なテーブル構造：`<table>`
 
-テーブルを使用して構造化されたデータ表示を作成します。
+| 操作 | 構文 |
+| --- | --- |
+| テーブルを使用して構造化されたデータ表示を作成します。 | `<table><tr><th>Name</th><td>Sam</td></tr></table>` |
 
 ```html
 <table>
@@ -473,7 +490,9 @@ Line 2
 
 ### 高度なテーブル機能：`rowspan`, `colspan`, `<caption>`
 
-セル結合とグループ化によるテーブル機能の強化。
+| 操作 | 構文 |
+| --- | --- |
+| セル結合とグループ化によるテーブル機能の強化。 | `<th colspan="2">Total</th>` |
 
 ```html
 <table>
@@ -509,7 +528,9 @@ Line 2
 
 ### ページ構造要素：`<header>`, `<nav>`, `<main>`, `<footer>`
 
-ページの主要なレイアウトセクションを定義します。
+| 操作 | 構文 |
+| --- | --- |
+| ページの主要なレイアウトセクションを定義します。 | `<main><h1>Overview</h1></main>` |
 
 ```html
 <!-- ページヘッダー -->
@@ -543,7 +564,9 @@ Line 2
 
 ### コンテンツグループ化要素：`<section>`, `<article>`, `<div>`, `<figure>`
 
-関連するコンテンツセクションを整理およびグループ化します。
+| 操作 | 構文 |
+| --- | --- |
+| 関連するコンテンツセクションを整理およびグループ化します。 | `<article><h2>Title</h2><p>Text</p></article>` |
 
 ```html
 <!-- 一般的なセクション -->
@@ -574,28 +597,23 @@ Line 2
 
 ### グローバル属性：`id`, `class`, `title`, `data-*`
 
-任意の HTML 要素に使用できる属性。
-
-```html
-<!-- 一意の識別子としての ID -->
-<div id="unique-element">コンテンツ</div>
-<!-- スタイリングと選択のためのクラス -->
-<p class="highlight important">テキスト</p>
-<!-- ツールチップのためのタイトル -->
-<span title="これはツールチップです">ホバーしてください</span>
-<!-- データ属性 -->
-<div data-user-id="123" data-role="admin">ユーザー</div>
-<!-- 言語 -->
-<p lang="es">Hola mundo</p>
-<!-- コンテンツの方向 -->
-<p dir="rtl">右から左へのテキスト</p>
-<!-- 非表示の要素 -->
-<div hidden>これは表示されません</div>
-```
+| 操作 | 構文 |
+| --- | --- |
+| 一意の識別子としての ID | `<div id="unique-element">コンテンツ</div>` |
+| スタイリングと選択のためのクラス | `<p class="highlight important">テキスト</p>` |
+| ツールチップのためのタイトル | `<span title="これはツールチップです">ホバーしてください</span>` |
+| データ属性 | `<div data-user-id="123" data-role="admin">ユーザー</div>` |
+| 言語 | `<p lang="es">Hola mundo</p>` |
+| コンテンツの方向 | `<p dir="rtl">右から左へのテキスト</p>` |
+| 非表示の要素 | `<div hidden>これは表示されません</div>` |
 
 ### アクセシビリティ属性：`alt`, `aria-*`, `tabindex`, `role`
 
-アクセシビリティとユーザーエクスペリエンスを向上させる属性。
+<!-- quick: <button aria-label="Close">×</button> -->
+
+| 操作 | 構文 |
+| --- | --- |
+| アクセシビリティとユーザーエクスペリエンスを向上させる属性。 | `<button aria-label="Close">×</button>` |
 
 ```html
 <!-- 画像の代替テキスト -->
@@ -618,7 +636,9 @@ Line 2
 
 ### 新しい入力機能：`color`, `search`, `file`, `datalist`
 
-HTML5 で導入された新しい入力タイプと属性。
+| 操作 | 構文 |
+| --- | --- |
+| HTML5 で導入された新しい入力タイプと属性。 | `<input type="color" name="accent">` |
 
 ```html
 <!-- 新しい入力タイプ -->
@@ -639,7 +659,9 @@ HTML5 で導入された新しい入力タイプと属性。
 
 ### Canvas と SVG: `<canvas>`, `<svg>`
 
-HTML5 におけるグラフィックスと描画機能。
+| 操作 | 構文 |
+| --- | --- |
+| HTML5 におけるグラフィックスと描画機能。 | `<canvas id="chart" width="300" height="150"></canvas>` |
 
 ```html
 <!-- 動的グラフィックスのための Canvas -->
@@ -654,7 +676,11 @@ HTML5 におけるグラフィックスと描画機能。
 
 ### 詳細と要約：`<details>`, `<summary>`
 
-JavaScript なしで折りたたみ可能なコンテンツセクションを作成します。
+<!-- quick: <details><summary>Info</summary>…</details> -->
+
+| 操作 | 構文 |
+| --- | --- |
+| JavaScript なしで折りたたみ可能なコンテンツセクションを作成します。 | `<details><summary>More</summary>Text</details>` |
 
 ```html
 <details>
@@ -676,7 +702,9 @@ JavaScript なしで折りたたみ可能なコンテンツセクションを作
 
 ### ダイアログ要素：`<dialog>`
 
-ネイティブのダイアログおよびモーダル機能。
+| 操作 | 構文 |
+| --- | --- |
+| ネイティブのダイアログおよびモーダル機能。 | `<dialog id="info">Details</dialog>` |
 
 ```html
 <!-- ダイアログ要素 -->
@@ -697,7 +725,9 @@ JavaScript なしで折りたたみ可能なコンテンツセクションを作
 
 ### HTML のベストプラクティス
 
-クリーンで保守しやすく、アクセシブルな HTML を作成します。
+| 操作 | 構文 |
+| --- | --- |
+| クリーンで保守しやすく、アクセシブルな HTML を作成します。 | `<html lang="en">` |
 
 ```html
 <!-- 常に doctype を宣言する -->
@@ -720,7 +750,9 @@ JavaScript なしで折りたたみ可能なコンテンツセクションを作
 
 ### HTML の検証とデバッグ
 
-HTML が有効であり、アクセシブルであることを確認します。
+| 操作 | 構文 |
+| --- | --- |
+| HTML が有効であり、アクセシブルであることを確認します。 | `<!doctype html>` |
 
 ```html
 <!-- W3C HTML バリデーターを使用 -->
@@ -747,7 +779,9 @@ HTML が有効であり、アクセシブルであることを確認します。
 
 ### テンプレートエンジン：Handlebars, Mustache
 
-テンプレート言語を使用した動的な HTML 生成。
+| 操作 | 構文 |
+| --- | --- |
+| テンプレート言語を使用した動的な HTML 生成。 | `<p>{{name}}</p>` |
 
 ```html
 <!-- Handlebars テンプレート -->
@@ -768,7 +802,9 @@ HTML が有効であり、アクセシブルであることを確認します。
 
 ### Web Components: `<template>`, カスタム要素
 
-再利用可能なカスタム HTML 要素。
+| 操作 | 構文 |
+| --- | --- |
+| 再利用可能なカスタム HTML 要素。 | `<template id="row"><li></li></template>` |
 
 ```html
 <!-- カスタム要素の定義 -->
@@ -792,7 +828,9 @@ HTML が有効であり、アクセシブルであることを確認します。
 
 ### フレームワークの統合：React JSX, Vue テンプレート
 
-モダンな JavaScript フレームワーク内の HTML。
+| 操作 | 構文 |
+| --- | --- |
+| モダンな JavaScript フレームワーク内の HTML。 | `<div className="item">{name}</div>` |
 
 ```html
 <!-- React JSX -->
@@ -813,11 +851,11 @@ function Component() { return (
 
 ## 関連リンク
 
-- <router-link to="/css">CSS チートシート</router-link>
-- <router-link to="/javascript">JavaScript チートシート</router-link>
-- <router-link to="/web-development">Web 開発チートシート</router-link>
-- <router-link to="/react">React チートシート</router-link>
-- <router-link to="/git">Git チートシート</router-link>
-- <router-link to="/linux">Linux チートシート</router-link>
-- <router-link to="/shell">Shell チートシート</router-link>
-- <router-link to="/docker">Docker チートシート</router-link>
+- [CSS チートシート](./css.md)
+- [JavaScript チートシート](./javascript.md)
+- [Web 開発チートシート](./web-development.md)
+- [React チートシート](./react.md)
+- [Git チートシート](./git.md)
+- [Linux チートシート](./linux.md)
+- [Shell チートシート](./shell.md)
+- [Docker チートシート](./docker.md)

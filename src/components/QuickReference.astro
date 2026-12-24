@@ -1,0 +1,31 @@
+---
+import type { Messages } from '../lib/site'
+import Icon from './Icon.astro'
+interface Props {
+  items: { id: string; title: string; code: string }[]
+  t: Messages
+}
+const { items, t } = Astro.props
+---
+<section class="quick" aria-labelledby="quick-reference">
+  <h2 id="quick-reference">{t.tools.quick}</h2>
+  <table>
+    <colgroup><col /><col /></colgroup>
+    <thead class="sr-only"><tr><th>{t.tools.task}</th><th>{t.tools.example}</th></tr></thead>
+    <tbody>
+      {items.map(({ id, title, code }) => (
+        <tr>
+          <th scope="row"><a href={'#' + id} title={t.tools.section}>{title}</a></th>
+          <td>
+            <div>
+              <code>{code}</code>
+              <button class="icon-button" data-copy aria-label={t.codeBlock.copy + ' · ' + title} title={t.codeBlock.copy}>
+                <Icon name="copy" size={16}/><Icon name="check" size={17}/>
+              </button>
+            </div>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</section>

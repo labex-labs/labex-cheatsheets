@@ -1,42 +1,31 @@
 ---
+reference: syntax
 title: 'Scikit-learn 치트 시트 | LabEx'
 description: '이 포괄적인 치트 시트로 scikit-learn 머신러닝을 학습하세요. ML 알고리즘, 모델 훈련, 전처리, 평가 및 Python 머신러닝 워크플로우에 대한 빠른 참조 자료입니다.'
-pdfUrl: '/cheatsheets/pdf/sklearn-cheatsheet.pdf'
+pdfUrl: '/cheatsheets/pdf/scikit-learn-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-scikit-learn 치트 시트
-</base-title>
+# scikit-learn 치트 시트
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ko/learn/sklearn">Hands-On Labs 로 scikit-learn 학습하기</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-실습 기반 랩과 실제 시나리오를 통해 scikit-learn 머신러닝을 학습하세요. LabEx 는 필수적인 데이터 전처리, 모델 선택, 훈련, 평가 및 특성 공학을 다루는 포괄적인 scikit-learn 과정을 제공합니다. Python 을 사용하여 머신러닝 알고리즘을 마스터하고 예측 모델을 구축하세요.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Hands-On Labs 로 scikit-learn 학습하기](https://labex.io/ko/learn/sklearn)
+>
+> 실습 기반 랩과 실제 시나리오를 통해 scikit-learn 머신러닝을 학습하세요. LabEx 는 필수적인 데이터 전처리, 모델 선택, 훈련, 평가 및 특성 공학을 다루는 포괄적인 scikit-learn 과정을 제공합니다. Python 을 사용하여 머신러닝 알고리즘을 마스터하고 예측 모델을 구축하세요.
 
 ## 설치 및 가져오기 (Installation & Imports)
 
 ### 설치: `pip install scikit-learn`
 
-scikit-learn 및 일반적인 종속성 설치.
-
-```bash
-# scikit-learn 설치
-pip install scikit-learn
-# 추가 패키지와 함께 설치
-pip install scikit-learn pandas numpy matplotlib
-# 최신 버전으로 업그레이드
-pip install scikit-learn --upgrade
-```
+| 작업 | 구문 |
+| --- | --- |
+| scikit-learn 설치 | `pip install scikit-learn` |
+| 추가 패키지와 함께 설치 | `pip install scikit-learn pandas numpy matplotlib` |
+| 최신 버전으로 업그레이드 | `pip install scikit-learn --upgrade` |
 
 ### 필수 가져오기 (Essential Imports)
 
-scikit-learn 워크플로우를 위한 표준 가져오기.
+| 작업 | 구문 |
+| --- | --- |
+| scikit-learn 워크플로우를 위한 표준 가져오기. | `from sklearn.model_selection import train_test_split` |
 
 ```python
 # 핵심 가져오기
@@ -57,7 +46,9 @@ from sklearn.tree import DecisionTreeClassifier
 
 ### 버전 확인 (Check Version)
 
-scikit-learn 설치 확인.
+| 작업 | 구문 |
+| --- | --- |
+| scikit-learn 설치 확인. | `import sklearn; print(sklearn.__version__)` |
 
 ```python
 import sklearn
@@ -68,7 +59,11 @@ sklearn.show_versions()
 
 ### 데이터셋 로드 (Dataset Loading)
 
-연습을 위해 내장 데이터셋 로드.
+<!-- quick: X, y = load_iris(return_X_y=True) -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 연습을 위해 내장 데이터셋 로드. | `X, y = load_iris(return_X_y=True)` |
 
 ```python
 from sklearn.datasets import load_iris, load_boston,
@@ -85,7 +80,12 @@ n_features=20, n_informative=10, random_state=42)
 
 ### 훈련 - 테스트 분할: `train_test_split()`
 
-데이터를 훈련 및 테스트 세트로 분할.
+<!-- quick: train_test_split(X, y, random_state=42) -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 기본 분할 (훈련 80%, 테스트 20%) | `X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)` |
+| 분류를 위한 계층적 분할 (Stratified split) | `X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)` |
 
 ```python
 # 기본 분할 (훈련 80%, 테스트 20%)
@@ -105,24 +105,24 @@ train_test_split(X_temp, y_temp,
 test_size=0.5, random_state=42)
 ```
 
-<BaseQuiz id="sklearn-split-1" correct="B">
-  <template #question>
-    데이터를 훈련 및 테스트 세트로 분할하는 것이 중요한 이유는 무엇입니까?
-  </template>
-  
-  <BaseQuizOption value="A">데이터셋 크기를 줄이기 위해</BaseQuizOption>
-  <BaseQuizOption value="B" correct>보지 못한 데이터에 대한 모델 성능을 평가하고 과적합을 방지하기 위해</BaseQuizOption>
-  <BaseQuizOption value="C">모델 훈련 속도를 높이기 위해</BaseQuizOption>
-  <BaseQuizOption value="D">데이터셋 균형을 맞추기 위해</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    데이터 분할을 통해 한 부분으로 모델을 훈련하고 다른 부분으로 테스트할 수 있습니다. 이는 모델이 새로운, 보지 못한 데이터에 얼마나 잘 일반화되는지 평가하고 훈련 데이터에 과적합되는 것을 방지하는 데 도움이 됩니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz sklearn-split-1
+데이터를 훈련 및 테스트 세트로 분할하는 것이 중요한 이유는 무엇입니까?
+
+- [ ] 데이터셋 크기를 줄이기 위해
+- [x] 보지 못한 데이터에 대한 모델 성능을 평가하고 과적합을 방지하기 위해
+- [ ] 모델 훈련 속도를 높이기 위해
+- [ ] 데이터셋 균형을 맞추기 위해
+
+데이터 분할을 통해 한 부분으로 모델을 훈련하고 다른 부분으로 테스트할 수 있습니다. 이는 모델이 새로운, 보지 못한 데이터에 얼마나 잘 일반화되는지 평가하고 훈련 데이터에 과적합되는 것을 방지하는 데 도움이 됩니다.
+:::
 
 ### 특성 스케일링: `StandardScaler()` / `MinMaxScaler()`
 
-특성을 유사한 규모로 정규화.
+<!-- quick: StandardScaler().fit_transform(X_train) -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 특성을 유사한 규모로 정규화. | `StandardScaler().fit_transform(X_train)` |
 
 ```python
 # 표준화 (평균=0, 표준편차=1)
@@ -141,24 +141,22 @@ X_test_minmax =
 minmax_scaler.transform(X_test)
 ```
 
-<BaseQuiz id="sklearn-scaling-1" correct="A">
-  <template #question>
-    머신러닝에서 특성 스케일링이 중요한 이유는 무엇입니까?
-  </template>
-  
-  <BaseQuizOption value="A" correct>모든 특성이 유사한 규모를 갖도록 하여 일부 특성이 지배하는 것을 방지합니다</BaseQuizOption>
-  <BaseQuizOption value="B">누락된 값을 제거합니다</BaseQuizOption>
-  <BaseQuizOption value="C">특성의 수를 늘립니다</BaseQuizOption>
-  <BaseQuizOption value="D">중복된 행을 제거합니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    특성 스케일링은 SVM, KNN 및 신경망과 같은 알고리즘이 특성 규모에 민감하기 때문에 중요합니다. 스케일링 없이는 범위가 더 큰 특성이 모델 학습 과정에서 지배하게 될 수 있습니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz sklearn-scaling-1
+머신러닝에서 특성 스케일링이 중요한 이유는 무엇입니까?
+
+- [x] 모든 특성이 유사한 규모를 갖도록 하여 일부 특성이 지배하는 것을 방지합니다
+- [ ] 누락된 값을 제거합니다
+- [ ] 특성의 수를 늘립니다
+- [ ] 중복된 행을 제거합니다
+
+특성 스케일링은 SVM, KNN 및 신경망과 같은 알고리즘이 특성 규모에 민감하기 때문에 중요합니다. 스케일링 없이는 범위가 더 큰 특성이 모델 학습 과정에서 지배하게 될 수 있습니다.
+:::
 
 ### 인코딩: `LabelEncoder()` / `OneHotEncoder()`
 
-범주형 변수를 수치형 형식으로 변환.
+| 작업 | 구문 |
+| --- | --- |
+| 범주형 변수를 수치형 형식으로 변환. | `OneHotEncoder(handle_unknown="ignore").fit_transform(X_train)` |
 
 ```python
 # 타겟 변수에 대한 레이블 인코딩
@@ -184,7 +182,11 @@ encoder.get_feature_names_out()
 
 ### 로지스틱 회귀: `LogisticRegression()`
 
-이진 및 다중 클래스 분류를 위한 선형 모델.
+<!-- quick: LogisticRegression().fit(X_train, y_train) -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 이진 및 다중 클래스 분류를 위한 선형 모델. | `LogisticRegression(max_iter=1000).fit(X_train, y_train)` |
 
 ```python
 # 기본 로지스틱 회귀
@@ -201,7 +203,9 @@ solver='liblinear')
 
 ### 결정 트리: `DecisionTreeClassifier()`
 
-분류 작업을 위한 트리 기반 모델.
+| 작업 | 구문 |
+| --- | --- |
+| 분류 작업을 위한 트리 기반 모델. | `DecisionTreeClassifier(max_depth=5, random_state=42)` |
 
 ```python
 # 결정 트리 분류기
@@ -219,7 +223,9 @@ plot_tree(tree_clf, max_depth=3, filled=True)
 
 ### 랜덤 포레스트: `RandomForestClassifier()`
 
-여러 결정 트리를 결합하는 앙상블 방법.
+| 작업 | 구문 |
+| --- | --- |
+| 여러 결정 트리를 결합하는 앙상블 방법. | `RandomForestClassifier(n_estimators=100, random_state=42)` |
 
 ```python
 # 랜덤 포레스트 분류기
@@ -238,24 +244,22 @@ rf_clf = RandomForestClassifier(
 )
 ```
 
-<BaseQuiz id="sklearn-randomforest-1" correct="A">
-  <template #question>
-    RandomForestClassifier 에서 <code>n_estimators</code> 는 무엇을 제어합니까?
-  </template>
-  
-  <BaseQuizOption value="A" correct>포레스트 내의 결정 트리 개수</BaseQuizOption>
-  <BaseQuizOption value="B">각 트리의 최대 깊이</BaseQuizOption>
-  <BaseQuizOption value="C">고려할 특성의 개수</BaseQuizOption>
-  <BaseQuizOption value="D">랜덤 시드</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>n_estimators</code> 는 랜덤 포레스트에 포함할 결정 트리의 수를 지정합니다. 트리가 많을수록 일반적으로 성능은 향상되지만 계산 시간은 증가합니다. 기본값은 보통 100 입니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz sklearn-randomforest-1
+RandomForestClassifier 에서 `n_estimators` 는 무엇을 제어합니까?
+
+- [x] 포레스트 내의 결정 트리 개수
+- [ ] 각 트리의 최대 깊이
+- [ ] 고려할 특성의 개수
+- [ ] 랜덤 시드
+
+`n_estimators` 는 랜덤 포레스트에 포함할 결정 트리의 수를 지정합니다. 트리가 많을수록 일반적으로 성능은 향상되지만 계산 시간은 증가합니다. 기본값은 보통 100 입니다.
+:::
 
 ### 서포트 벡터 머신: `SVC()`
 
-커널 방법을 사용하는 강력한 분류기.
+| 작업 | 구문 |
+| --- | --- |
+| 커널 방법을 사용하는 강력한 분류기. | `SVC(kernel="rbf", C=1.0)` |
 
 ```python
 # SVM 분류기
@@ -274,7 +278,9 @@ svm_rbf = SVC(kernel='rbf', gamma=0.1)
 
 ### 선형 회귀: `LinearRegression()`
 
-연속적인 타겟 변수를 위한 기본 선형 모델.
+| 작업 | 구문 |
+| --- | --- |
+| 연속적인 타겟 변수를 위한 기본 선형 모델. | `LinearRegression().fit(X_train, y_train)` |
 
 ```python
 # 단순 선형 회귀
@@ -290,7 +296,9 @@ print(f"R² 점수: {lin_reg.score(X_test, y_test)}")
 
 ### 릿지 회귀: `Ridge()`
 
-L2 정규화를 사용한 선형 회귀.
+| 작업 | 구문 |
+| --- | --- |
+| L2 정규화를 사용한 선형 회귀. | `Ridge(alpha=1.0)` |
 
 ```python
 # 릿지 회귀 (L2 정규화)
@@ -306,7 +314,9 @@ ridge_cv.fit(X_train, y_train)
 
 ### 라쏘 회귀: `Lasso()`
 
-특성 선택을 위한 L1 정규화를 사용한 선형 회귀.
+| 작업 | 구문 |
+| --- | --- |
+| 특성 선택을 위한 L1 정규화를 사용한 선형 회귀. | `Lasso(alpha=0.1)` |
 
 ```python
 # 라쏘 회귀 (L1 정규화)
@@ -321,7 +331,9 @@ print(f"선택된 특성: {len(selected_features)}")
 
 ### 랜덤 포레스트 회귀: `RandomForestRegressor()`
 
-회귀 작업을 위한 앙상블 방법.
+| 작업 | 구문 |
+| --- | --- |
+| 회귀 작업을 위한 앙상블 방법. | `RandomForestRegressor(n_estimators=100, random_state=42)` |
 
 ```python
 # 랜덤 포레스트 회귀자
@@ -338,7 +350,11 @@ feature_importance = rf_reg.feature_importances_
 
 ### 분류 지표 (Classification Metrics)
 
-분류 모델 성능 평가.
+<!-- quick: accuracy_score(y_test, predictions) -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 분류 모델 성능 평가. | `classification_report(y_test, y_pred)` |
 
 ```python
 # 기본 정확도
@@ -359,7 +375,9 @@ cm = confusion_matrix(y_test, y_pred)
 
 ### ROC 곡선 및 AUC
 
-ROC 곡선을 그리고 곡선 아래 면적을 계산.
+| 작업 | 구문 |
+| --- | --- |
+| ROC 곡선을 그리고 곡선 아래 면적을 계산. | `roc_auc_score(y_test, y_score)` |
 
 ```python
 # 이진 분류를 위한 ROC 곡선
@@ -378,7 +396,9 @@ plt.legend()
 
 ### 회귀 지표 (Regression Metrics)
 
-회귀 모델 성능 평가.
+| 작업 | 구문 |
+| --- | --- |
+| 회귀 모델 성능 평가. | `mean_squared_error(y_test, y_pred)` |
 
 ```python
 # 회귀 지표
@@ -396,7 +416,11 @@ print(f"R²: {r2:.4f}")
 
 ### 교차 검증 (Cross-Validation)
 
-교차 검증을 사용하여 강력한 모델 평가.
+<!-- quick: cross_val_score(model, X, y, cv=5) -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 교차 검증을 사용하여 강력한 모델 평가. | `cross_val_score(model, X, y, cv=5)` |
 
 ```python
 # K-겹 교차 검증
@@ -417,7 +441,9 @@ scoring='f1_weighted')
 
 ### K-평균 군집화: `KMeans()`
 
-데이터를 k 개의 군집으로 분할.
+| 작업 | 구문 |
+| --- | --- |
+| 데이터를 k 개의 군집으로 분할. | `KMeans(n_clusters=3, random_state=42).fit_predict(X)` |
 
 ```python
 # K-평균 군집화
@@ -436,7 +462,9 @@ for k in K_range:
 
 ### 주성분 분석: `PCA()`
 
-차원 축소 기법.
+| 작업 | 구문 |
+| --- | --- |
+| 차원 축소 기법. | `PCA(n_components=2).fit_transform(X)` |
 
 ```python
 # 차원 축소를 위한 PCA
@@ -455,7 +483,9 @@ n_components = np.argmax(cumsum >= 0.95) + 1
 
 ### DBSCAN 군집화: `DBSCAN()`
 
-밀도 기반 군집화 알고리즘.
+| 작업 | 구문 |
+| --- | --- |
+| 밀도 기반 군집화 알고리즘. | `DBSCAN(eps=0.5, min_samples=5).fit_predict(X)` |
 
 ```python
 # DBSCAN 군집화
@@ -471,7 +501,9 @@ print(f"노이즈 포인트 수: {n_noise}")
 
 ### 계층적 군집화: `AgglomerativeClustering()`
 
-군집의 계층 구조 구축.
+| 작업 | 구문 |
+| --- | --- |
+| 군집의 계층 구조 구축. | `AgglomerativeClustering(n_clusters=3).fit_predict(X)` |
 
 ```python
 # 계층적 군집화
@@ -490,7 +522,9 @@ dendrogram(linked)
 
 ### 그리드 검색: `GridSearchCV()`
 
-파라미터 그리드에 대한 철저한 검색.
+| 작업 | 구문 |
+| --- | --- |
+| 파라미터 그리드에 대한 철저한 검색. | `GridSearchCV(model, param_grid, cv=5)` |
 
 ```python
 # 하이퍼파라미터 튜닝을 위한 그리드 검색
@@ -511,7 +545,9 @@ best_params = grid_search.best_params_
 
 ### 랜덤 검색: `RandomizedSearchCV()`
 
-파라미터 분포에서 무작위 샘플링.
+| 작업 | 구문 |
+| --- | --- |
+| 파라미터 분포에서 무작위 샘플링. | `RandomizedSearchCV(model, params, n_iter=10, random_state=42)` |
 
 ```python
 # 랜덤 검색 (더 큰 파라미터 공간에 대해 더 빠름)
@@ -533,7 +569,9 @@ random_search.fit(X_train, y_train)
 
 ### 파이프라인: `Pipeline()`
 
-전처리 및 모델링 단계를 연결.
+| 작업 | 구문 |
+| --- | --- |
+| 전처리 및 모델링 단계를 연결. | `make_pipeline(StandardScaler(), LogisticRegression())` |
 
 ```python
 # 전처리 및 모델링 파이프라인 생성
@@ -555,7 +593,9 @@ grid_search.fit(X_train, y_train)
 
 ### 특성 선택: `SelectKBest()` / `RFE()`
 
-가장 유익한 특성 선택.
+| 작업 | 구문 |
+| --- | --- |
+| 가장 유익한 특성 선택. | `SelectKBest(k=5).fit_transform(X_train, y_train)` |
 
 ```python
 # 단변수 특성 선택
@@ -575,7 +615,9 @@ X_rfe = rfe.fit_transform(X_train, y_train)
 
 ### 앙상블 방법: `VotingClassifier()` / `BaggingClassifier()`
 
-더 나은 성능을 위해 여러 모델 결합.
+| 작업 | 구문 |
+| --- | --- |
+| 더 나은 성능을 위해 여러 모델 결합. | `VotingClassifier(estimators=models, voting="soft")` |
 
 ```python
 # 투표 분류기 (다양한 알고리즘의 앙상블)
@@ -598,7 +640,9 @@ bagging_clf.fit(X_train, y_train)
 
 ### 그래디언트 부스팅: `GradientBoostingClassifier()`
 
-오류 수정을 통한 순차적 앙상블 방법.
+| 작업 | 구문 |
+| --- | --- |
+| 오류 수정을 통한 순차적 앙상블 방법. | `GradientBoostingClassifier(random_state=42)` |
 
 ```python
 # 그래디언트 부스팅 분류기
@@ -618,7 +662,9 @@ learning_curve(gb_clf, X, y, cv=5)
 
 ### 불균형 데이터 처리: `SMOTE()` / 클래스 가중치
 
-데이터셋의 클래스 불균형 처리.
+| 작업 | 구문 |
+| --- | --- |
+| 데이터셋의 클래스 불균형 처리. | `LogisticRegression(class_weight="balanced")` |
 
 ```python
 # imbalanced-learn 설치: pip install imbalanced-learn
@@ -641,7 +687,9 @@ weight_dict = dict(zip(np.unique(y_train), class_weights))
 
 ### 모델 지속성: `joblib`
 
-훈련된 모델 저장 및 로드.
+| 작업 | 구문 |
+| --- | --- |
+| 훈련된 모델 저장 및 로드. | `joblib.dump(model, "model.joblib")` |
 
 ```python
 # 모델 저장
@@ -666,7 +714,9 @@ with open('model.pkl', 'rb') as f:
 
 ### 학습 곡선: `learning_curve()`
 
-과적합 및 과소적합 진단.
+| 작업 | 구문 |
+| --- | --- |
+| 과적합 및 과소적합 진단. | `learning_curve(model, X, y, cv=5)` |
 
 ```python
 # 학습 곡선 그리기
@@ -686,7 +736,9 @@ plt.legend()
 
 ### 검증 곡선: `validation_curve()`
 
-하이퍼파라미터 효과 분석.
+| 작업 | 구문 |
+| --- | --- |
+| 하이퍼파라미터 효과 분석. | `validation_curve(model, X, y, param_name="C", param_range=values)` |
 
 ```python
 # 단일 하이퍼파라미터에 대한 검증 곡선
@@ -708,7 +760,9 @@ plt.ylabel('Score')
 
 ### 특성 중요도 시각화
 
-모델 예측을 주도하는 특성 이해.
+| 작업 | 구문 |
+| --- | --- |
+| 모델 예측을 주도하는 특성 이해. | `model.feature_importances_` |
 
 ```python
 # 특성 중요도 그리기
@@ -729,7 +783,9 @@ shap.summary_plot(shap_values, X_test)
 
 ### 모델 비교 (Model Comparison)
 
-여러 알고리즘을 체계적으로 비교.
+| 작업 | 구문 |
+| --- | --- |
+| 여러 알고리즘을 체계적으로 비교. | `cross_val_score(model, X, y, scoring="accuracy")` |
 
 ```python
 # 여러 모델 비교
@@ -756,7 +812,9 @@ scoring='accuracy')
 
 ### 랜덤 상태 및 재현성 (Random State & Reproducibility)
 
-실행 간 일관된 결과 보장.
+| 작업 | 구문 |
+| --- | --- |
+| 실행 간 일관된 결과 보장. | `train_test_split(X, y, random_state=42)` |
 
 ```python
 # 재현성을 위한 랜덤 상태 설정
@@ -775,7 +833,9 @@ shuffle=True, random_state=42)
 
 ### 메모리 및 성능 (Memory & Performance)
 
-대규모 데이터셋 및 계산 효율성을 위한 최적화.
+| 작업 | 구문 |
+| --- | --- |
+| 대규모 데이터셋 및 계산 효율성을 위한 최적화. | `X.astype("float32")` |
 
 ```python
 # 병렬 처리를 위해 n_jobs=-1 사용
@@ -797,7 +857,9 @@ chunk_y)
 
 ### 경고 및 디버깅 (Warnings & Debugging)
 
-일반적인 문제 처리 및 모델 디버깅.
+| 작업 | 구문 |
+| --- | --- |
+| 일반적인 문제 처리 및 모델 디버깅. | `sklearn.show_versions()` |
 
 ```python
 # 경고 억제 (주의해서 사용)
@@ -815,9 +877,9 @@ import cross_val_score
 
 ## 관련 링크 (Relevant Links)
 
-- <router-link to="/python">Python 치트 시트</router-link>
-- <router-link to="/pandas">Pandas 치트 시트</router-link>
-- <router-link to="/numpy">NumPy 치트 시트</router-link>
-- <router-link to="/matplotlib">Matplotlib 치트 시트</router-link>
-- <router-link to="/datascience">데이터 과학 치트 시트</router-link>
-- <router-link to="/database">데이터베이스 치트 시트</router-link>
+- [Python 치트 시트](./python.md)
+- [Pandas 치트 시트](./pandas.md)
+- [NumPy 치트 시트](./numpy.md)
+- [Matplotlib 치트 시트](./matplotlib.md)
+- [데이터 과학 치트 시트](./datascience.md)
+- [데이터베이스 치트 시트](./database.md)

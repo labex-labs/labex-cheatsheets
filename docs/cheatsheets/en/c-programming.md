@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'C Programming Cheat Sheet | LabEx'
-description: 'Learn C programming with this comprehensive cheat sheet. Quick reference for C syntax, pointers, memory management, data structures, and system programming essentials for developers.'
+description: 'Look up pointer, array and loop syntax, then compile main.c with GCC warnings enabled. Include stdio.h for printf and string.h for strlen.'
 pdfUrl: '/cheatsheets/pdf/c-programming-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-C Programming Cheat Sheet
-</base-title>
+# C Programming Cheat Sheet
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/learn/c">Learn C Programming with Hands-On Labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Learn C programming through hands-on labs and real-world scenarios. LabEx provides comprehensive C courses covering essential syntax, memory management, pointers, data structures, and advanced techniques. Master C's powerful features to build efficient system-level applications and understand low-level programming concepts.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Learn C Programming with Hands-On Labs](https://labex.io/learn/c)
+>
+> Learn C programming through hands-on labs and real-world scenarios. LabEx provides comprehensive C courses covering essential syntax, memory management, pointers, data structures, and advanced techniques. Master C's powerful features to build efficient system-level applications and understand low-level programming concepts.
 
 ## Basic Syntax & Structure
 
 ### Hello World Program
 
-Basic structure of a C program.
+| Task | Syntax |
+| --- | --- |
+| Basic structure of a C program. | `printf("Hello, World!\n");` |
 
 ```c
 #include <stdio.h>
@@ -35,7 +29,9 @@ int main() {
 
 ### Headers & Preprocessor
 
-Include libraries and use preprocessor directives.
+| Task | Syntax |
+| --- | --- |
+| Include libraries and use preprocessor directives. | `#include <stdio.h>` |
 
 ```c
 #include <stdio.h>    // Standard input/output
@@ -48,7 +44,9 @@ Include libraries and use preprocessor directives.
 
 ### Comments
 
-Single-line and multi-line comments.
+| Task | Syntax |
+| --- | --- |
+| Single-line and multi-line comments. | `/* Comment */` |
 
 ```c
 // Single-line comment
@@ -62,7 +60,9 @@ spans multiple lines
 
 ### Main Function
 
-Program entry point with return values.
+| Task | Syntax |
+| --- | --- |
+| Program entry point with return values. | `int main(void) { return 0; }` |
 
 ```c
 int main() {
@@ -76,24 +76,24 @@ int main(int argc, char *argv[]) {
 }
 ```
 
-<BaseQuiz id="c-main-1" correct="C">
-  <template #question>
-    What does <code>return 0</code> in the main function indicate?
-  </template>
-  
-  <BaseQuizOption value="A">The program failed</BaseQuizOption>
-  <BaseQuizOption value="B">The program is still running</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Program executed successfully</BaseQuizOption>
-  <BaseQuizOption value="D">The program returned no value</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    In C, <code>return 0</code> from the main function indicates successful program execution. Non-zero return values typically indicate errors or abnormal termination.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz c-main-1
+What does `return 0` in the main function indicate?
+
+- [ ] The program failed
+- [ ] The program is still running
+- [x] Program executed successfully
+- [ ] The program returned no value
+
+In C, `return 0` from the main function indicates successful program execution. Non-zero return values typically indicate errors or abnormal termination.
+:::
 
 ### Basic Output
 
-Display text and variables to console.
+<!-- quick: printf("%d\n", count); -->
+
+| Task | Syntax |
+| --- | --- |
+| Display text and variables to console. | `printf("%d\n", n);` |
 
 ```c
 printf("Hello\n");
@@ -104,7 +104,9 @@ printf("Name: %s, Age: %d\n", name, age);
 
 ### Basic Input
 
-Read user input from console.
+| Task | Syntax |
+| --- | --- |
+| Read user input from console. | `if (scanf("%d", &n) == 1) { printf("%d\n", n); }` |
 
 ```c
 int age;
@@ -119,7 +121,9 @@ fgets(name, sizeof(name), stdin);
 
 ### Primitive Types
 
-Basic data types for storing different kinds of values.
+| Task | Syntax |
+| --- | --- |
+| Basic data types for storing different kinds of values. | `double price = 9.5;` |
 
 ```c
 // Integer types
@@ -137,7 +141,11 @@ int is_valid = 1;  // 1 for true, 0 for false
 
 ### Arrays & Strings
 
-Arrays and string handling in C.
+<!-- quick: int ids[] = {1, 2, 3}; -->
+
+| Task | Syntax |
+| --- | --- |
+| Arrays and string handling in C. | `char name[] = "Alice";` |
 
 ```c
 // Arrays
@@ -152,24 +160,22 @@ int len = strlen(name);
 int size = sizeof(buffer);
 ```
 
-<BaseQuiz id="c-arrays-1" correct="C">
-  <template #question>
-    How are strings represented in C?
-  </template>
-  
-  <BaseQuizOption value="A">As a special string type</BaseQuizOption>
-  <BaseQuizOption value="B">As integers</BaseQuizOption>
-  <BaseQuizOption value="C" correct>As arrays of characters</BaseQuizOption>
-  <BaseQuizOption value="D">As pointers only</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    In C, strings are represented as arrays of characters (<code>char</code>). The string is terminated by a null character (<code>\0</code>), which marks the end of the string.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz c-arrays-1
+How are strings represented in C?
+
+- [ ] As a special string type
+- [ ] As integers
+- [x] As arrays of characters
+- [ ] As pointers only
+
+In C, strings are represented as arrays of characters (`char`). The string is terminated by a null character (`\0`), which marks the end of the string.
+:::
 
 ### Constants & Modifiers
 
-Immutable values and storage modifiers.
+| Task | Syntax |
+| --- | --- |
+| Immutable values and storage modifiers. | `const int limit = 10;` |
 
 ```c
 // Constants
@@ -189,7 +195,9 @@ register int fast_var;    // Register hint
 
 ### Conditional Statements
 
-Make decisions based on conditions.
+| Task | Syntax |
+| --- | --- |
+| Make decisions based on conditions. | `if (n > 0) { puts("positive"); }` |
 
 ```c
 // If-else statement
@@ -217,7 +225,11 @@ switch (grade) {
 
 ### For Loops
 
-Iterate with counter-based loops.
+<!-- quick: for (int i = 0; i < 5; ++i) {} -->
+
+| Task | Syntax |
+| --- | --- |
+| Iterate with counter-based loops. | `for (int i = 0; i < 5; ++i) { printf("%d\n", i); }` |
 
 ```c
 // Traditional for loop
@@ -238,24 +250,22 @@ for (int i = 0; i < 3; i++) {
 }
 ```
 
-<BaseQuiz id="c-for-loop-1" correct="A">
-  <template #question>
-    What does <code>sizeof(numbers) / sizeof(numbers[0])</code> calculate?
-  </template>
-  
-  <BaseQuizOption value="A" correct>The number of elements in the array</BaseQuizOption>
-  <BaseQuizOption value="B">The total memory size of the array</BaseQuizOption>
-  <BaseQuizOption value="C">The index of the last element</BaseQuizOption>
-  <BaseQuizOption value="D">The size of one element</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    This expression calculates the array length by dividing the total size of the array by the size of one element. This is a common C idiom since arrays don't store their length.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz c-for-loop-1
+What does `sizeof(numbers) / sizeof(numbers[0])` calculate?
+
+- [x] The number of elements in the array
+- [ ] The total memory size of the array
+- [ ] The index of the last element
+- [ ] The size of one element
+
+This expression calculates the array length by dividing the total size of the array by the size of one element. This is a common C idiom since arrays don't store their length.
+:::
 
 ### While Loops
 
-Condition-based iteration.
+| Task | Syntax |
+| --- | --- |
+| Condition-based iteration. | `while (n > 0) { --n; }` |
 
 ```c
 // While loop
@@ -274,7 +284,9 @@ do {
 
 ### Loop Control
 
-Break and continue statements.
+| Task | Syntax |
+| --- | --- |
+| Break and continue statements. | `if (done) break;` |
 
 ```c
 for (int i = 0; i < 10; i++) {
@@ -299,7 +311,9 @@ for (int i = 0; i < 3; i++) {
 
 ### Function Declaration & Definition
 
-Create reusable code blocks.
+| Task | Syntax |
+| --- | --- |
+| Create reusable code blocks. | `int add(int a, int b) { return a + b; }` |
 
 ```c
 // Function declaration (prototype)
@@ -319,7 +333,9 @@ printMessage("Hello, functions!");
 
 ### Passing Arrays to Functions
 
-Functions that work with arrays.
+| Task | Syntax |
+| --- | --- |
+| Functions that work with arrays. | `void print_array(const int a[], size_t n);` |
 
 ```c
 // Array as parameter (pointer)
@@ -339,7 +355,9 @@ void doubleValues(int arr[], int size) {
 
 ### Recursive Functions
 
-Functions that call themselves.
+| Task | Syntax |
+| --- | --- |
+| Functions that call themselves. | `int fact(int n) { return n < 2 ? 1 : n * fact(n - 1); }` |
 
 ```c
 // Factorial calculation
@@ -360,7 +378,9 @@ int fibonacci(int n) {
 
 ### Function Pointers
 
-Pointers to functions for dynamic behavior.
+| Task | Syntax |
+| --- | --- |
+| Pointers to functions for dynamic behavior. | `int (*op)(int, int) = add;` |
 
 ```c
 // Function pointer declaration
@@ -377,7 +397,11 @@ result = operations[0](10, 5);
 
 ### Pointer Basics
 
-Declare and use pointers to access memory addresses.
+<!-- quick: int *ptr = &count; -->
+
+| Task | Syntax |
+| --- | --- |
+| Declare and use pointers to access memory addresses. | `int *p = &n;` |
 
 ```c
 int x = 10;
@@ -395,7 +419,9 @@ int *null_ptr = NULL;
 
 ### Arrays and Pointers
 
-Relationship between arrays and pointers.
+| Task | Syntax |
+| --- | --- |
+| Relationship between arrays and pointers. | `int *first = &values[0];` |
 
 ```c
 int arr[5] = {1, 2, 3, 4, 5};
@@ -412,7 +438,9 @@ for (int i = 0; i < 5; i++) {
 
 ### Dynamic Memory Allocation
 
-Allocate and deallocate memory at runtime.
+| Task | Syntax |
+| --- | --- |
+| Allocate and deallocate memory at runtime. | `int *p = malloc(n * sizeof *p);` |
 
 ```c
 #include <stdlib.h>
@@ -435,7 +463,9 @@ if (arr != NULL) {
 
 ### String Pointers
 
-Working with strings and character pointers.
+| Task | Syntax |
+| --- | --- |
+| Working with strings and character pointers. | `const char *s = "Hello";` |
 
 ```c
 // String literals and pointers
@@ -455,7 +485,9 @@ free(str3);
 
 ### Structure Definition
 
-Define custom data types with multiple fields.
+| Task | Syntax |
+| --- | --- |
+| Define custom data types with multiple fields. | `struct Point { int x, y; };` |
 
 ```c
 // Structure definition
@@ -479,7 +511,9 @@ printf("Student: %s, Age: %d\n", student1.name, student1.age);
 
 ### Nested Structures
 
-Structures containing other structures.
+| Task | Syntax |
+| --- | --- |
+| Structures containing other structures. | `struct Line { struct Point start, end; };` |
 
 ```c
 typedef struct {
@@ -503,7 +537,9 @@ printf("Born: %d/%d/%d\n",
 
 ### Pointers to Structures
 
-Use pointers to access and modify structures.
+| Task | Syntax |
+| --- | --- |
+| Use pointers to access and modify structures. | `point->x = 10;` |
 
 ```c
 Student *student_ptr = &student1;
@@ -525,7 +561,9 @@ if (new_student != NULL) {
 
 ### Unions and Enums
 
-Alternative data organization methods.
+| Task | Syntax |
+| --- | --- |
+| Alternative data organization methods. | `enum Color { RED, GREEN, BLUE };` |
 
 ```c
 // Union - shared memory space
@@ -550,7 +588,9 @@ printf("Today is day %d\n", today);
 
 ### File Reading
 
-Read data from text files.
+| Task | Syntax |
+| --- | --- |
+| Read data from text files. | `FILE *file = fopen("data.txt", "r");` |
 
 ```c
 #include <stdio.h>
@@ -581,7 +621,9 @@ fclose(numbers);
 
 ### Error Checking
 
-Handle file operations safely.
+| Task | Syntax |
+| --- | --- |
+| Handle file operations safely. | `if (!file) { perror("fopen"); return 1; }` |
 
 ```c
 FILE *file = fopen("data.txt", "r");
@@ -603,7 +645,9 @@ fclose(file);
 
 ### File Writing
 
-Write data to text files.
+| Task | Syntax |
+| --- | --- |
+| Write data to text files. | `fprintf(file, "%s\n", text);` |
 
 ```c
 // Write to file
@@ -630,7 +674,9 @@ fclose(numfile);
 
 ### Binary File Operations
 
-Read and write binary data efficiently.
+| Task | Syntax |
+| --- | --- |
+| Read and write binary data efficiently. | `fread(buffer, 1, sizeof buffer, file);` |
 
 ```c
 // Write binary data
@@ -653,7 +699,11 @@ fclose(readbin);
 
 ### String Functions
 
-Common string operations from string.h library.
+<!-- quick: size_t n = strlen(text); -->
+
+| Task | Syntax |
+| --- | --- |
+| Common string operations from string.h library. | `size_t len = strlen(text);` |
 
 ```c
 #include <string.h>
@@ -679,7 +729,9 @@ if (result == 0) {
 
 ### String Searching
 
-Find substrings and characters within strings.
+| Task | Syntax |
+| --- | --- |
+| Find substrings and characters within strings. | `const char *hit = strstr(text, "abc");` |
 
 ```c
 char text[] = "The quick brown fox";
@@ -701,7 +753,9 @@ if (ptr != NULL) {
 
 ### String Conversion
 
-Convert strings to numbers and vice versa.
+| Task | Syntax |
+| --- | --- |
+| Convert strings to numbers and vice versa. | `long value = strtol(text, &end, 10);` |
 
 ```c
 #include <stdlib.h>
@@ -723,7 +777,9 @@ printf("String: %s\n", buffer);
 
 ### Custom String Processing
 
-Manual string manipulation techniques.
+| Task | Syntax |
+| --- | --- |
+| Manual string manipulation techniques. | `for (char *p = text; *p; ++p) { putchar(*p); }` |
 
 ```c
 // Count characters in string
@@ -750,43 +806,32 @@ void reverseString(char *str) {
 
 ### GCC Compilation
 
-GNU Compiler Collection for C.
+<!-- quick: gcc -Wall -Wextra main.c -o app -->
 
-```bash
-# Basic compilation
-gcc -o program main.c
-# With debugging information
-gcc -g -o program main.c
-# Optimization levels
-gcc -O2 -o program main.c
-# Multiple source files
-gcc -o program main.c utils.c math.c
-# Include additional directories
-gcc -I/usr/local/include -o program main.c
-# Link libraries
-gcc -o program main.c -lm -lpthread
-```
+| Task | Syntax |
+| --- | --- |
+| Basic compilation | `gcc -o program main.c` |
+| With debugging information | `gcc -g -o program main.c` |
+| Optimization levels | `gcc -O2 -o program main.c` |
+| Multiple source files | `gcc -o program main.c utils.c math.c` |
+| Include additional directories | `gcc -I/usr/local/include -o program main.c` |
+| Link libraries | `gcc -o program main.c -lm -lpthread` |
 
 ### C Standards
 
-Compile with specific C standard versions.
-
-```bash
-# C90/C89 standard (ANSI C)
-gcc -std=c89 -o program main.c
-# C99 standard
-gcc -std=c99 -o program main.c
-# C11 standard (recommended)
-gcc -std=c11 -o program main.c
-# C18 standard (latest)
-gcc -std=c18 -o program main.c
-# Enable all warnings
-gcc -Wall -Wextra -std=c11 -o program main.c
-```
+| Task | Syntax |
+| --- | --- |
+| C90/C89 standard (ANSI C) | `gcc -std=c89 -o program main.c` |
+| C99 standard | `gcc -std=c99 -o program main.c` |
+| C11 standard (recommended) | `gcc -std=c11 -o program main.c` |
+| C18 standard (latest) | `gcc -std=c18 -o program main.c` |
+| Enable all warnings | `gcc -Wall -Wextra -std=c11 -o program main.c` |
 
 ### Makefile Basics
 
-Automate compilation with make utility.
+| Task | Syntax |
+| --- | --- |
+| Automate compilation with make utility. | `make` |
 
 ```makefile
 # Simple Makefile
@@ -805,7 +850,9 @@ rm -f $(TARGET)
 
 ### Naming Conventions
 
-Consistent naming makes code more readable.
+| Task | Syntax |
+| --- | --- |
+| Consistent naming makes code more readable. | `const int MAX_SIZE = 100;` |
 
 ```c
 // Variables and functions: snake_case
@@ -827,7 +874,9 @@ void process_data(int *input_array, int array_size);
 
 ### Memory Safety
 
-Prevent common memory-related bugs.
+| Task | Syntax |
+| --- | --- |
+| Prevent common memory-related bugs. | `free(p);` |
 
 ```c
 // Always initialize variables
@@ -851,7 +900,9 @@ for (int i = 0; i < array_size; i++) {
 
 ### Performance Tips
 
-Write efficient C code.
+| Task | Syntax |
+| --- | --- |
+| Write efficient C code. | `gcc -O2 main.c -o app` |
 
 ```c
 // Use appropriate data types
@@ -872,7 +923,9 @@ int *dynamic_array = malloc(100 * sizeof(int));
 
 ### Code Organization
 
-Structure code for maintainability.
+| Task | Syntax |
+| --- | --- |
+| Structure code for maintainability. | `#include "utils.h"` |
 
 ```c
 // Header file (utils.h)
@@ -896,11 +949,11 @@ double calculate_area(double radius) {
 
 ## Relevant Links
 
-- <router-link to="/cpp">C++ Cheat Sheet</router-link>
-- <router-link to="/java">Java Cheat Sheet</router-link>
-- <router-link to="/python">Python Cheat Sheet</router-link>
-- <router-link to="/javascript">JavaScript Cheat Sheet</router-link>
-- <router-link to="/golang">Golang Cheat Sheet</router-link>
-- <router-link to="/linux">Linux Cheat Sheet</router-link>
-- <router-link to="/shell">Shell Cheat Sheet</router-link>
-- <router-link to="/devops">DevOps Cheat Sheet</router-link>
+- [C++ Cheat Sheet](./cpp.md)
+- [Java Cheat Sheet](./java.md)
+- [Python Cheat Sheet](./python.md)
+- [JavaScript Cheat Sheet](./javascript.md)
+- [Golang Cheat Sheet](./golang.md)
+- [Linux Cheat Sheet](./linux.md)
+- [Shell Cheat Sheet](./shell.md)
+- [DevOps Cheat Sheet](./devops.md)

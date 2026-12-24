@@ -1,159 +1,116 @@
 ---
+reference: commands
 title: 'DevOps 速查表 | LabEx'
-description: '使用此综合速查表学习 DevOps 实践。CI/CD、自动化、基础设施即代码、监控、容器化和现代软件交付工作流程的快速参考。'
+description: '部署前检查 Terraform 配置、列出 Docker Compose 服务，确认 Kubernetes 上下文和 Helm 发布记录。'
 pdfUrl: '/cheatsheets/pdf/devops-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-DevOps 速查表
-</base-title>
+# DevOps 速查表
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/zh/learn/devops">通过实战实验学习 DevOps</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-通过实战实验和真实场景学习 DevOps 实践。LabEx 提供全面的 DevOps 课程，涵盖基本操作、基础设施管理、CI/CD 流水线、容器化、监控和自动化。学习部署应用程序、管理基础设施即代码、自动化工作流程以及实施现代 DevOps 实践以实现高效的软件交付。
-</base-disclaimer-content>
-</base-disclaimer>
+> [通过实战实验学习 DevOps](https://labex.io/zh/learn/devops)
+>
+> 通过实战实验和真实场景学习 DevOps 实践。LabEx 提供全面的 DevOps 课程，涵盖基本操作、基础设施管理、CI/CD 流水线、容器化、监控和自动化。学习部署应用程序、管理基础设施即代码、自动化工作流程以及实施现代 DevOps 实践以实现高效的软件交付。
 
 ## 基础设施即代码 (IaC)
 
 ### Terraform: 基础设施配置
 
-使用声明性配置文件定义和配置基础设施。
+<!-- quick: terraform validate -->
 
-```bash
-# 初始化 Terraform
-terraform init
-# 规划基础设施变更
-terraform plan
-# 应用基础设施变更
-terraform apply
-# 销毁基础设施
-terraform destroy
-# 格式化配置文件
-terraform fmt
-# 验证配置
-terraform validate
-```
+| 命令 | 操作 |
+| --- | --- |
+| `terraform init` | 初始化 Terraform |
+| `terraform plan` | 规划基础设施变更 |
+| `terraform apply` | 应用基础设施变更 |
+| `terraform destroy` | 销毁基础设施 |
+| `terraform fmt` | 格式化配置文件 |
+| `terraform validate` | 验证配置 |
 
-<BaseQuiz id="devops-terraform-1" correct="B">
-  <template #question>
-    <code>terraform plan</code> 的作用是什么？
-  </template>
-  
-  <BaseQuizOption value="A">立即应用基础设施变更</BaseQuizOption>
-  <BaseQuizOption value="B" correct>显示将要进行的变更，但不应用它们</BaseQuizOption>
-  <BaseQuizOption value="C">销毁所有基础设施</BaseQuizOption>
-  <BaseQuizOption value="D">初始化 Terraform</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>terraform plan</code> 创建一个执行计划，显示运行 <code>terraform apply</code> 时 Terraform 将要执行的操作。这是一个预演，可帮助您在应用之前审查变更。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz devops-terraform-1
+`terraform plan` 的作用是什么？
+
+- [ ] 立即应用基础设施变更
+- [x] 显示将要进行的变更，但不应用它们
+- [ ] 销毁所有基础设施
+- [ ] 初始化 Terraform
+
+`terraform plan` 创建一个执行计划，显示运行 `terraform apply` 时 Terraform 将要执行的操作。这是一个预演，可帮助您在应用之前审查变更。
+:::
 
 ### Ansible: 配置管理
 
-自动化应用程序部署和配置管理。
+<!-- quick: ansible --version -->
 
-```bash
-# 运行 playbook
-ansible-playbook site.yml
-# 在特定主机上运行 playbook
-ansible-playbook -i inventory site.yml
-# 检查语法
-ansible-playbook --syntax-check site.yml
-# 使用特定用户运行
-ansible-playbook -u ubuntu site.yml
-```
+| 命令 | 操作 |
+| --- | --- |
+| `ansible-playbook site.yml` | 运行 playbook |
+| `ansible-playbook -i inventory site.yml` | 在特定主机上运行 playbook |
+| `ansible-playbook --syntax-check site.yml` | 检查语法 |
+| `ansible-playbook -u ubuntu site.yml` | 使用特定用户运行 |
 
 ### CloudFormation: AWS 原生 IaC
 
-使用 JSON/YAML 模板配置 AWS 资源。
-
-```bash
-# 创建堆栈
-aws cloudformation create-stack --stack-name mystack --template-body file://template.yml
-# 更新堆栈
-aws cloudformation update-stack --stack-name mystack --template-body file://template.yml
-# 删除堆栈
-aws cloudformation delete-stack --stack-name mystack
-```
+| 命令 | 操作 |
+| --- | --- |
+| `aws cloudformation create-stack --stack-name mystack --template-body file://template.yml` | 创建堆栈 |
+| `aws cloudformation update-stack --stack-name mystack --template-body file://template.yml` | 更新堆栈 |
+| `aws cloudformation delete-stack --stack-name mystack` | 删除堆栈 |
 
 ## 容器管理
 
 ### Docker: 容器化
 
-构建、分发和运行容器中的应用程序。
+<!-- quick: docker compose config --services -->
 
-```bash
-# 构建镜像
-docker build -t myapp:latest .
-# 运行容器
-docker run -d -p 8080:80 myapp:latest
-# 列出正在运行的容器
-docker ps
-# 停止容器
-docker stop container_id
-# 删除容器
-docker rm container_id
-```
+| 命令 | 操作 |
+| --- | --- |
+| `docker build -t myapp:latest .` | 构建镜像 |
+| `docker run -d -p 8080:80 myapp:latest` | 运行容器 |
+| `docker ps` | 列出正在运行的容器 |
+| `docker stop container_id` | 停止容器 |
+| `docker rm container_id` | 删除容器 |
 
 ### Kubernetes: 容器编排
 
-大规模部署和管理容器化应用程序。
+<!-- quick: kubectl config get-contexts -->
 
-```bash
-# 应用配置
-kubectl apply -f deployment.yml
-# 获取 Pod
-kubectl get pods
-# 扩展部署
-kubectl scale deployment myapp --replicas=5
-# 查看日志
-kubectl logs pod_name
-# 删除资源
-kubectl delete -f deployment.yml
-```
+| 命令 | 操作 |
+| --- | --- |
+| `kubectl apply -f deployment.yml` | 应用配置 |
+| `kubectl get pods` | 获取 Pod |
+| `kubectl scale deployment myapp --replicas=5` | 扩展部署 |
+| `kubectl logs pod_name` | 查看日志 |
+| `kubectl delete -f deployment.yml` | 删除资源 |
 
-<BaseQuiz id="devops-k8s-1" correct="A">
-  <template #question>
-    <code>kubectl apply -f deployment.yml</code> 的作用是什么？
-  </template>
-  
-  <BaseQuizOption value="A" correct>创建或更新 YAML 文件中定义的资源</BaseQuizOption>
-  <BaseQuizOption value="B">删除集群中的所有资源</BaseQuizOption>
-  <BaseQuizOption value="C">只创建新资源</BaseQuizOption>
-  <BaseQuizOption value="D">显示将要创建的内容，但不应用</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>kubectl apply</code> 是一个声明式命令，如果资源不存在则创建它们，如果存在则更新它们。它是幂等的，意味着可以安全地多次运行。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz devops-k8s-1
+`kubectl apply -f deployment.yml` 的作用是什么？
+
+- [x] 创建或更新 YAML 文件中定义的资源
+- [ ] 删除集群中的所有资源
+- [ ] 只创建新资源
+- [ ] 显示将要创建的内容，但不应用
+
+`kubectl apply` 是一个声明式命令，如果资源不存在则创建它们，如果存在则更新它们。它是幂等的，意味着可以安全地多次运行。
+:::
 
 ### Helm: Kubernetes 包管理器
 
-使用 Chart 管理 Kubernetes 应用程序。
+<!-- quick: helm list -->
 
-```bash
-# 安装 Chart
-helm install myrelease stable/nginx
-# 升级发布
-helm upgrade myrelease stable/nginx
-# 列出发布
-helm list
-# 卸载发布
-helm uninstall myrelease
-```
+| 命令 | 操作 |
+| --- | --- |
+| `helm install myrelease stable/nginx` | 安装 Chart |
+| `helm upgrade myrelease stable/nginx` | 升级发布 |
+| `helm list` | 列出发布 |
+| `helm uninstall myrelease` | 卸载发布 |
 
 ## CI/CD 流水线管理
 
 ### Jenkins: 构建自动化
 
-设置和管理持续集成流水线。
+| 命令 | 操作 |
+| --- | --- |
+| `pipeline { agent any; stages { stage("Build") { steps { echo "Build" } } } }` | 设置和管理持续集成流水线。 |
 
 ```groovy
 // Jenkinsfile 示例
@@ -181,7 +138,9 @@ pipeline {
 
 ### GitHub Actions: 云 CI/CD
 
-直接从 GitHub 仓库自动化工作流程。
+| 命令 | 操作 |
+| --- | --- |
+| `runs-on: ubuntu-latest` | 直接从 GitHub 仓库自动化工作流程。 |
 
 ```yaml
 # .github/workflows/ci.yml
@@ -202,7 +161,9 @@ jobs:
 
 ### GitLab CI: 集成 DevOps
 
-使用 GitLab 内置的 CI/CD 功能实现完整的 DevOps 工作流程。
+| 命令 | 操作 |
+| --- | --- |
+| `stages: [build, test, deploy]` | 使用 GitLab 内置的 CI/CD 功能实现完整的 DevOps 工作流程。 |
 
 ```yaml
 # .gitlab-ci.yml
@@ -224,62 +185,45 @@ test_job:
 
 ### Git: 版本控制系统
 
-跟踪变更并在代码开发中进行协作。
+<!-- quick: git status -sb -->
 
-```bash
-# 克隆仓库
-git clone https://github.com/user/repo.git
-# 检查状态
-git status
-# 添加变更
-git add .
-# 提交变更
-git commit -m "Add feature"
-# 推送到远程
-git push origin main
-# 拉取最新变更
-git pull origin main
-```
+| 命令 | 操作 |
+| --- | --- |
+| `git clone https://github.com/user/repo.git` | 克隆仓库 |
+| `git status` | 检查状态 |
+| `git add .` | 添加变更 |
+| `git commit -m "Add feature"` | 提交变更 |
+| `git push origin main` | 推送到远程 |
+| `git pull origin main` | 拉取最新变更 |
 
-<BaseQuiz id="devops-git-1" correct="D">
-  <template #question>
-    <code>git pull</code> 和 <code>git fetch</code> 有什么区别？
-  </template>
-  
-  <BaseQuizOption value="A">没有区别</BaseQuizOption>
-  <BaseQuizOption value="B">git pull 推送变更，git fetch 拉取变更</BaseQuizOption>
-  <BaseQuizOption value="C">git pull 在本地工作，git fetch 在远程工作</BaseQuizOption>
-  <BaseQuizOption value="D" correct>git fetch 下载变更但不合并，git pull 下载并合并变更</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>git fetch</code> 从远程仓库下载变更，但不会将它们合并到您当前的分支中。<code>git pull</code> 执行这两个操作：它会获取并随后合并变更。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz devops-git-1
+`git pull` 和 `git fetch` 有什么区别？
+
+- [ ] 没有区别
+- [ ] git pull 推送变更，git fetch 拉取变更
+- [ ] git pull 在本地工作，git fetch 在远程工作
+- [x] git fetch 下载变更但不合并，git pull 下载并合并变更
+
+`git fetch` 从远程仓库下载变更，但不会将它们合并到您当前的分支中。`git pull` 执行这两个操作：它会获取并随后合并变更。
+:::
 
 ### 分支管理
 
-管理不同的开发流和发布版本。
-
-```bash
-# 创建分支
-git checkout -b feature-branch
-# 合并分支
-git merge feature-branch
-# 列出分支
-git branch -a
-# 切换分支
-git checkout main
-# 删除分支
-git branch -d feature-branch
-# 重置到上一个提交
-git reset --hard HEAD~1
-# 查看提交历史
-git log --oneline
-```
+| 命令 | 操作 |
+| --- | --- |
+| `git checkout -b feature-branch` | 创建分支 |
+| `git merge feature-branch` | 合并分支 |
+| `git branch -a` | 列出分支 |
+| `git checkout main` | 切换分支 |
+| `git branch -d feature-branch` | 删除分支 |
+| `git reset --hard HEAD~1` | 重置到上一个提交 |
+| `git log --oneline` | 查看提交历史 |
 
 ### GitHub: 代码托管与协作
 
-托管仓库并管理协作开发。
+| 命令 | 操作 |
+| --- | --- |
+| `gh pr list` | 托管仓库并管理协作开发。 |
 
 ```bash
 # GitHub CLI 命令
@@ -297,7 +241,9 @@ git push -u origin feature-branch
 
 ### 代码审查与质量
 
-通过同行评审和自动化检查确保代码质量。
+| 命令 | 操作 |
+| --- | --- |
+| `gh pr diff` | 通过同行评审和自动化检查确保代码质量。 |
 
 ```bash
 # Pre-commit hooks 示例
@@ -314,7 +260,9 @@ fi
 
 ### Prometheus: 指标收集
 
-使用时间序列数据监控系统和应用程序指标。
+| 命令 | 操作 |
+| --- | --- |
+| `rate(http_requests_total[5m])` | 使用时间序列数据监控系统和应用程序指标。 |
 
 ```promql
 # CPU 使用率
@@ -331,7 +279,9 @@ ALERT HighCPUUsage
 
 ### Grafana: 可视化仪表板
 
-为监控数据创建仪表板和可视化。
+| 命令 | 操作 |
+| --- | --- |
+| `grafana-server -v` | 为监控数据创建仪表板和可视化。 |
 
 ```bash
 # 创建仪表板
@@ -344,7 +294,9 @@ curl http://admin:admin@localhost:3000/api/dashboards/uid/dashboard-uid
 
 ### ELK Stack: 日志管理
 
-收集、搜索和分析跨基础设施的日志数据。
+| 命令 | 操作 |
+| --- | --- |
+| `GET /_cluster/health` | 收集、搜索和分析跨基础设施的日志数据。 |
 
 ```json
 # Elasticsearch 查询
@@ -400,7 +352,12 @@ statsd.histogram('web.response_time', 0.75)
 
 ### AWS CLI: 亚马逊网络服务
 
-从命令行与 AWS 服务进行交互。
+| 命令 | 操作 |
+| --- | --- |
+| `aws configure` | 配置 AWS CLI |
+| `aws ec2 describe-instances` | 列出 EC2 实例 |
+| `aws s3 mb s3://my-bucket-name` | 创建 S3 存储桶 |
+| `aws ecs list-services --cluster my-cluster` | 列出正在运行的服务 |
 
 ```bash
 # 配置 AWS CLI
@@ -417,7 +374,11 @@ aws ecs list-services --cluster my-cluster
 
 ### Azure CLI: 微软 Azure
 
-管理 Azure 资源和服务。
+| 命令 | 操作 |
+| --- | --- |
+| `az login` | 登录 Azure |
+| `az group create --name myResourceGroup --location eastus` | 创建资源组 |
+| `az webapp list` | 列出 Web 应用 |
 
 ```bash
 # 登录 Azure
@@ -432,24 +393,20 @@ az webapp list
 
 ### Google Cloud: GCP
 
-在谷歌云平台上部署和管理应用程序。
-
-```bash
-# 使用 GCP 进行身份验证
-gcloud auth login
-# 设置项目
-gcloud config set project my-project-id
-# 部署 App Engine 应用程序
-gcloud app deploy
-# 创建 Compute Engine 实例
-gcloud compute instances create my-instance --zone=us-central1-a
-# 管理 Kubernetes 集群
-gcloud container clusters create my-cluster --num-nodes=3
-```
+| 命令 | 操作 |
+| --- | --- |
+| `gcloud auth login` | 使用 GCP 进行身份验证 |
+| `gcloud config set project my-project-id` | 设置项目 |
+| `gcloud app deploy` | 部署 App Engine 应用程序 |
+| `gcloud compute instances create my-instance --zone=us-central1-a` | 创建 Compute Engine 实例 |
+| `gcloud container clusters create my-cluster --num-nodes=3` | 管理 Kubernetes 集群 |
 
 ### 多云管理
 
-用于跨多个云提供商管理资源的工具。
+| 命令 | 操作 |
+| --- | --- |
+| `bucket = aws.s3.Bucket("my-bucket")` | 创建 AWS S3 存储桶 |
+| `gcp_bucket = gcp.storage.Bucket("my-gcp-bucket")` | 创建 GCP 存储桶 |
 
 ```python
 # Pulumi (多云 IaC)
@@ -465,52 +422,37 @@ gcp_bucket = gcp.storage.Bucket("my-gcp-bucket")
 
 ### HashiCorp Vault: 密钥管理
 
-HashiCorp Vault 是一种用于安全访问密钥的工具。密钥是指您希望严格控制访问的任何内容，例如 API 密钥、密码或证书。
-
-```bash
-# 写入密钥
-vault kv put secret/myapp/config username=myuser password=mypassword
-# 读取密钥
-vault kv get secret/myapp/config
-# 删除密钥
-vault kv delete secret/myapp/config
-# 启用认证方法
-vault auth enable kubernetes
-# 创建策略
-vault policy write myapp-policy myapp-policy.hcl
-```
+| 命令 | 操作 |
+| --- | --- |
+| `vault kv put secret/myapp/config username=myuser password=mypassword` | 写入密钥 |
+| `vault kv get secret/myapp/config` | 读取密钥 |
+| `vault kv delete secret/myapp/config` | 删除密钥 |
+| `vault auth enable kubernetes` | 启用认证方法 |
+| `vault policy write myapp-policy myapp-policy.hcl` | 创建策略 |
 
 ### 安全扫描：Trivy & SonarQube
 
-扫描容器和代码中的安全漏洞。
-
-```bash
-# Trivy 容器扫描
-trivy image nginx:latest
-# 扫描文件系统
-trivy fs /path/to/project
-# SonarQube 分析
-sonar-scanner -Dsonar.projectKey=myproject -Dsonar.sources=. -Dsonar.host.url=http://localhost:9000
-```
+| 命令 | 操作 |
+| --- | --- |
+| `trivy image nginx:latest` | Trivy 容器扫描 |
+| `trivy fs /path/to/project` | 扫描文件系统 |
+| `sonar-scanner -Dsonar.projectKey=myproject -Dsonar.sources=. -Dsonar.host.url=http://localhost:9000` | SonarQube 分析 |
 
 ### SSL/TLS 证书管理
 
-管理 SSL 证书以实现安全通信。
-
-```bash
-# 使用 Certbot 的 Let's Encrypt
-certbot --nginx -d example.com
-# 续订证书
-certbot renew
-# 检查证书有效期
-openssl x509 -in cert.pem -text -noout | grep "Not After"
-# 生成自签名证书
-openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365
-```
+| 命令 | 操作 |
+| --- | --- |
+| `certbot --nginx -d example.com` | 使用 Certbot 的 Let's Encrypt |
+| `certbot renew` | 续订证书 |
+| `openssl x509 -in cert.pem -text -noout \| grep "Not After"` | 检查证书有效期 |
+| `openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365` | 生成自签名证书 |
 
 ### 容器安全
 
-保护容器化应用程序和运行时环境。
+| 命令 | 操作 |
+| --- | --- |
+| `docker run --user 1000:1000 myapp` | 以非 root 用户运行容器 |
+| `docker scan myapp:latest` | 扫描镜像中的漏洞 |
 
 ```bash
 # 以非 root 用户运行容器
@@ -530,56 +472,38 @@ ENTRYPOINT ["java", "-jar", "/app.jar"]
 
 ### 系统性能监控
 
-无论您是管理服务器、设置部署，还是修复生产中刚刚出现的问题，这些命令都能帮助您更快地行动，更智能地工作。
-
-```bash
-# CPU 和内存使用情况
-htop
-# 磁盘使用情况
-df -h
-# 网络连接
-netstat -tulpn
-# 进程监控
-ps aux | grep process_name
-# 系统负载
-uptime
-# 内存详情
-free -h
-```
+| 命令 | 操作 |
+| --- | --- |
+| `htop` | CPU 和内存使用情况 |
+| `df -h` | 磁盘使用情况 |
+| `netstat -tulpn` | 网络连接 |
+| `ps aux \| grep process_name` | 进程监控 |
+| `uptime` | 系统负载 |
+| `free -h` | 内存详情 |
 
 ### 应用程序性能调优
 
-优化应用程序性能和资源利用率。
-
-```bash
-# JVM 性能监控
-jstat -gc -t PID 1s
-# Node.js 性能
-node --inspect app.js
-# 数据库查询优化
-EXPLAIN ANALYZE SELECT * FROM table WHERE condition;
-# Nginx 性能调优
-nginx -t && nginx -s reload
-```
+| 命令 | 操作 |
+| --- | --- |
+| `jstat -gc -t PID 1s` | JVM 性能监控 |
+| `node --inspect app.js` | Node.js 性能 |
+| `EXPLAIN ANALYZE SELECT * FROM table WHERE condition;` | 数据库查询优化 |
+| `nginx -t && nginx -s reload` | Nginx 性能调优 |
 
 ### 负载测试与基准测试
 
-在各种负载条件下测试应用程序性能。
-
-```bash
-# Apache Bench
-ab -n 1000 -c 10 http://example.com/
-# wrk HTTP 基准测试
-wrk -t12 -c400 -d30s http://example.com/
-# Artillery 负载测试
-artillery run load-test.yml
-# Kubernetes 水平 Pod 自动伸缩器
-kubectl autoscale deployment myapp --cpu-percent=70 --min=1 --max=10
-```
+| 命令 | 操作 |
+| --- | --- |
+| `ab -n 1000 -c 10 http://example.com/` | Apache Bench |
+| `wrk -t12 -c400 -d30s http://example.com/` | wrk HTTP 基准测试 |
+| `artillery run load-test.yml` | Artillery 负载测试 |
+| `kubectl autoscale deployment myapp --cpu-percent=70 --min=1 --max=10` | Kubernetes 水平 Pod 自动伸缩器 |
 
 ### 数据库性能
 
-监控和优化数据库性能和查询。
+| 命令 | 操作 |
+| --- | --- |
+| `EXPLAIN SELECT * FROM users WHERE id = 1;` | 监控和优化数据库性能和查询。 |
 
 ```sql
 # MySQL 性能
@@ -602,20 +526,17 @@ redis-cli info memory
 
 ### 包管理器
 
-使用系统包管理器安装工具。
-
-```bash
-# Ubuntu/Debian
-apt update && apt install -y docker.io kubectl terraform
-# CentOS/RHEL
-yum install -y docker kubernetes-client terraform
-# macOS Homebrew
-brew install docker kubectl terraform ansible
-```
+| 命令 | 操作 |
+| --- | --- |
+| `apt update && apt install -y docker.io kubectl terraform` | Ubuntu/Debian |
+| `yum install -y docker kubernetes-client terraform` | CentOS/RHEL |
+| `brew install docker kubectl terraform ansible` | macOS Homebrew |
 
 ### 容器运行时安装
 
-设置 Docker 和容器编排工具。
+| 命令 | 操作 |
+| --- | --- |
+| `docker info` | 设置 Docker 和容器编排工具。 |
 
 ```bash
 # 安装 Docker
@@ -629,7 +550,10 @@ chmod +x /usr/local/bin/docker-compose
 
 ### 云 CLI 工具
 
-安装主要云提供商的命令行界面。
+| 命令 | 操作 |
+| --- | --- |
+| `curl -sL https://aka.ms/InstallAzureCLIDeb \| bash` | Azure CLI |
+| `curl https://sdk.cloud.google.com \| bash` | Google Cloud SDK |
 
 ```bash
 # AWS CLI
@@ -645,7 +569,11 @@ curl https://sdk.cloud.google.com | bash
 
 ### 环境变量管理
 
-安全地管理不同环境的配置。
+| 命令 | 操作 |
+| --- | --- |
+| `export $(cat .env \| xargs)` | 加载环境变量 |
+| `docker run -e NODE_ENV=production -e API_KEY=secret myapp` | Docker 环境变量 |
+| `kubectl create configmap app-config --from-env-file=.env` | Kubernetes ConfigMap |
 
 ```bash
 # .env 文件示例
@@ -662,7 +590,10 @@ kubectl create configmap app-config --from-env-file=.env
 
 ### 服务发现与配置
 
-管理服务发现和动态配置。
+| 命令 | 操作 |
+| --- | --- |
+| `consul services register myservice.json` | Consul 服务注册 |
+| `consul health service web` | 获取服务健康状态 |
 
 ```bash
 # Consul 服务注册
@@ -676,7 +607,9 @@ etcdctl get /config/database/host
 
 ### 开发环境设置
 
-使用容器设置一致的开发环境。
+| 命令 | 操作 |
+| --- | --- |
+| `docker compose up -d` | 使用容器设置一致的开发环境。 |
 
 ```dockerfile
 # 开发 Dockerfile
@@ -708,7 +641,9 @@ services:
 
 ### 生产环境加固
 
-保护和优化生产环境。
+| 命令 | 操作 |
+| --- | --- |
+| `After=network.target` | 保护和优化生产环境。 |
 
 ```ini
 # Systemd 服务配置
@@ -730,7 +665,9 @@ WantedBy=multi-user.target
 
 ### 使用 Ansible 进行基础设施自动化
 
-自动化基础设施配置和配置管理。
+| 命令 | 操作 |
+| --- | --- |
+| `terraform plan` | 自动化基础设施配置和配置管理。 |
 
 ```yaml
 # Ansible playbook 示例
@@ -755,7 +692,9 @@ WantedBy=multi-user.target
 
 ### 工作流编排
 
-编排复杂的工作流程和数据管道。
+| 命令 | 操作 |
+| --- | --- |
+| `airflow dags list` | 编排复杂的工作流程和数据管道。 |
 
 ```python
 # Apache Airflow DAG 示例
@@ -778,7 +717,9 @@ extract >> transform
 
 ### 事件驱动自动化
 
-根据系统事件和 Webhook 触发自动化。
+| 命令 | 操作 |
+| --- | --- |
+| `if [ "$1" = "push" ]; then echo "Push received"; fi` | 根据系统事件和 Webhook 触发自动化。 |
 
 ```bash
 # GitHub webhook 处理程序
@@ -796,7 +737,9 @@ curl -X POST http://webhook-handler/deploy \
 
 ### ChatOps 集成
 
-将 DevOps 操作与聊天平台集成以实现协作自动化。
+| 命令 | 操作 |
+| --- | --- |
+| `/status` | 将 DevOps 操作与聊天平台集成以实现协作自动化。 |
 
 ```bash
 # Slack 机器人命令示例
@@ -812,11 +755,11 @@ curl -H "Content-Type: application/json" \
 
 ## 相关链接
 
-- <router-link to="/linux">Linux 速查表</router-link>
-- <router-link to="/shell">Shell 速查表</router-link>
-- <router-link to="/git">Git 速查表</router-link>
-- <router-link to="/docker">Docker 速查表</router-link>
-- <router-link to="/kubernetes">Kubernetes 速查表</router-link>
-- <router-link to="/ansible">Ansible 速查表</router-link>
-- <router-link to="/jenkins">Jenkins 速查表</router-link>
-- <router-link to="/python">Python 速查表</router-link>
+- [Linux 速查表](./linux.md)
+- [Shell 速查表](./shell.md)
+- [Git 速查表](./git.md)
+- [Docker 速查表](./docker.md)
+- [Kubernetes 速查表](./kubernetes.md)
+- [Ansible 速查表](./ansible.md)
+- [Jenkins 速查表](./jenkins.md)
+- [Python 速查表](./python.md)

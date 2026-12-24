@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'HTML Cheat Sheet | LabEx'
-description: 'Learn HTML5 with this comprehensive cheat sheet. Quick reference for HTML tags, semantic elements, forms, accessibility, and modern web development standards for frontend developers.'
+description: 'Choose elements for page structure, links, forms and images. Give icon buttons accessible names and images meaningful alternative text.'
 pdfUrl: '/cheatsheets/pdf/html-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-HTML Cheat Sheet
-</base-title>
+# HTML Cheat Sheet
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/learn/html">Learn HTML with Hands-On Labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Learn HTML web structure through hands-on labs and real-world scenarios. LabEx provides comprehensive HTML courses covering essential elements, semantic markup, forms, media integration, and modern HTML5 features. Master efficient web page structure and content organization for modern web development workflows.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Learn HTML with Hands-On Labs](https://labex.io/learn/html)
+>
+> Learn HTML web structure through hands-on labs and real-world scenarios. LabEx provides comprehensive HTML courses covering essential elements, semantic markup, forms, media integration, and modern HTML5 features. Master efficient web page structure and content organization for modern web development workflows.
 
 ## HTML Document Structure
 
 ### Basic HTML Document: `<!DOCTYPE html>`
 
-Every HTML document starts with a document type declaration and follows a standard structure.
+| Task | Syntax |
+| --- | --- |
+| Every HTML document starts with a document type declaration and follows a standard structure. | `<!doctype html>` |
 
 ```html
 <!DOCTYPE html>
@@ -39,41 +33,34 @@ Every HTML document starts with a document type declaration and follows a standa
 </html>
 ```
 
-<BaseQuiz id="html-doctype-1" correct="A">
-  <template #question>
-    What is the purpose of <code><!DOCTYPE html></code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>It declares the document type and HTML version</BaseQuizOption>
-  <BaseQuizOption value="B">It creates a new HTML element</BaseQuizOption>
-  <BaseQuizOption value="C">It links to an external stylesheet</BaseQuizOption>
-  <BaseQuizOption value="D">It sets the page title</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code><!DOCTYPE html></code> declaration tells the browser which version of HTML the document is using. For HTML5, this simple declaration is sufficient and should be the first line of every HTML document.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-doctype-1
+What is the purpose of `<!DOCTYPE html>`?
+
+- [x] It declares the document type and HTML version
+- [ ] It creates a new HTML element
+- [ ] It links to an external stylesheet
+- [ ] It sets the page title
+
+The `<!DOCTYPE html>` declaration tells the browser which version of HTML the document is using. For HTML5, this simple declaration is sufficient and should be the first line of every HTML document.
+:::
 
 ### Head Elements: `<head>`
 
-The head section contains metadata about the document.
+<!-- quick: <meta charset="utf-8"> -->
 
-```html
-<!-- Character encoding -->
-<meta charset="UTF-8" />
-<!-- Viewport for responsive design -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- Page description -->
-<meta name="description" content="Page description" />
-<!-- Link to CSS -->
-<link rel="stylesheet" href="styles.css" />
-<!-- Link to favicon -->
-<link rel="icon" href="favicon.ico" />
-```
+| Task | Syntax |
+| --- | --- |
+| Character encoding | `<meta charset="UTF-8" />` |
+| Viewport for responsive design | `<meta name="viewport" content="width=device-width, initial-scale=1.0" />` |
+| Page description | `<meta name="description" content="Page description" />` |
+| Link to CSS | `<link rel="stylesheet" href="styles.css" />` |
+| Link to favicon | `<link rel="icon" href="favicon.ico" />` |
 
 ### HTML Comments: `<!-- -->`
 
-Comments are not displayed but help document your code.
+| Task | Syntax |
+| --- | --- |
+| Comments are not displayed but help document your code. | `<!-- Note -->` |
 
 ```html
 <!-- This is a comment -->
@@ -85,7 +72,9 @@ Comments are not displayed but help document your code.
 
 ### HTML Elements Anatomy
 
-HTML elements consist of opening tags, content, and closing tags.
+| Task | Syntax |
+| --- | --- |
+| HTML elements consist of opening tags, content, and closing tags. | `<a href="/docs">Docs</a>` |
 
 ```html
 <!-- Element with content -->
@@ -106,7 +95,9 @@ HTML elements consist of opening tags, content, and closing tags.
 
 ### Headings: `h1` to `h6`
 
-Define the hierarchy and importance of content sections.
+| Task | Syntax |
+| --- | --- |
+| Define the hierarchy and importance of content sections. | `<h1>Page title</h1>` |
 
 ```html
 <h1>Main Title</h1>
@@ -117,24 +108,22 @@ Define the hierarchy and importance of content sections.
 <h6>Smallest Heading</h6>
 ```
 
-<BaseQuiz id="html-headings-1" correct="B">
-  <template #question>
-    What is the correct heading hierarchy?
-  </template>
-  
-  <BaseQuizOption value="A">h1 should be used multiple times on a page</BaseQuizOption>
-  <BaseQuizOption value="B" correct>h1 should be used once as the main title, followed by h2, h3, etc.</BaseQuizOption>
-  <BaseQuizOption value="C">All headings have the same importance</BaseQuizOption>
-  <BaseQuizOption value="D">h6 is the most important heading</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    HTML headings should follow a logical hierarchy: use one <code>h1</code> for the main page title, then <code>h2</code> for major sections, <code>h3</code> for subsections, and so on. This helps with accessibility and SEO.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-headings-1
+What is the correct heading hierarchy?
+
+- [ ] h1 should be used multiple times on a page
+- [x] h1 should be used once as the main title, followed by h2, h3, etc.
+- [ ] All headings have the same importance
+- [ ] h6 is the most important heading
+
+HTML headings should follow a logical hierarchy: use one `h1` for the main page title, then `h2` for major sections, `h3` for subsections, and so on. This helps with accessibility and SEO.
+:::
 
 ### Paragraphs: `p`
 
-The most common element for text content blocks.
+| Task | Syntax |
+| --- | --- |
+| The most common element for text content blocks. | `<p>Text</p>` |
 
 ```html
 <p>
@@ -146,7 +135,9 @@ The most common element for text content blocks.
 
 ### Text Formatting: `<strong>`, `<em>`, `<b>`, `<i>`
 
-Elements for emphasizing and styling text inline.
+| Task | Syntax |
+| --- | --- |
+| Elements for emphasizing and styling text inline. | `<strong>Important</strong> <em>Emphasis</em>` |
 
 ```html
 <strong>Strong importance (bold)</strong>
@@ -162,7 +153,9 @@ Elements for emphasizing and styling text inline.
 
 ### Line Breaks & Spacing: `<br>`, `<hr>`, `<pre>`
 
-Control text flow and spacing within content.
+| Task | Syntax |
+| --- | --- |
+| Control text flow and spacing within content. | `<pre>Line 1<br>Line 2</pre>` |
 
 ```html
 <!-- Line break -->
@@ -184,7 +177,9 @@ Line 2
 
 ### Unordered Lists: `<ul>`
 
-Create bullet point lists for non-sequential items.
+| Task | Syntax |
+| --- | --- |
+| Create bullet point lists for non-sequential items. | `<ul><li>Item</li></ul>` |
 
 ```html
 <ul>
@@ -206,7 +201,9 @@ Create bullet point lists for non-sequential items.
 
 ### Ordered Lists: `<ol>`
 
-Create numbered lists for sequential items.
+| Task | Syntax |
+| --- | --- |
+| Create numbered lists for sequential items. | `<ol><li>First</li></ol>` |
 
 ```html
 <ol>
@@ -228,7 +225,9 @@ Create numbered lists for sequential items.
 
 ### Description Lists: `<dl>`
 
-Create lists of terms and their descriptions.
+| Task | Syntax |
+| --- | --- |
+| Create lists of terms and their descriptions. | `<dl><dt>Term</dt><dd>Definition</dd></dl>` |
 
 ```html
 <dl>
@@ -245,7 +244,11 @@ Create lists of terms and their descriptions.
 
 ### Links & Navigation: `<a>`
 
-Create hyperlinks and navigation structures.
+<!-- quick: <a href="/docs">Docs</a> -->
+
+| Task | Syntax |
+| --- | --- |
+| Create hyperlinks and navigation structures. | `<a href="#intro">Introduction</a>` |
 
 ```html
 <!-- Basic link -->
@@ -261,26 +264,24 @@ Create hyperlinks and navigation structures.
 <h2 id="section1">Section 1</h2>
 ```
 
-<BaseQuiz id="html-links-1" correct="B">
-  <template #question>
-    What does <code>target="_blank"</code> do in an anchor tag?
-  </template>
-  
-  <BaseQuizOption value="A">Opens the link in the same window</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Opens the link in a new tab or window</BaseQuizOption>
-  <BaseQuizOption value="C">Closes the current window</BaseQuizOption>
-  <BaseQuizOption value="D">Downloads the link</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>target="_blank"</code> attribute opens the linked page in a new browser tab or window, allowing users to keep the original page open.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-links-1
+What does `target="_blank"` do in an anchor tag?
+
+- [ ] Opens the link in the same window
+- [x] Opens the link in a new tab or window
+- [ ] Closes the current window
+- [ ] Downloads the link
+
+The `target="_blank"` attribute opens the linked page in a new browser tab or window, allowing users to keep the original page open.
+:::
 
 ## Forms & Input Elements
 
 ### Basic Form Structure: `<form>`
 
-The foundation of user input collection.
+| Task | Syntax |
+| --- | --- |
+| The foundation of user input collection. | `<form method="post"><button>Submit</button></form>` |
 
 ```html
 <form action="/submit" method="POST">
@@ -296,7 +297,11 @@ The foundation of user input collection.
 
 ### Input Types: `<input>`
 
-Various input types for different data collection needs.
+<!-- quick: <input type="email" name="email"> -->
+
+| Task | Syntax |
+| --- | --- |
+| Various input types for different data collection needs. | `<input type="email" name="email">` |
 
 ```html
 <!-- Text inputs -->
@@ -316,7 +321,9 @@ Various input types for different data collection needs.
 
 ### Form Controls: `<checkbox>`, `<radio>`, `<select>`, `<textarea>`
 
-Additional form elements for user interaction.
+| Task | Syntax |
+| --- | --- |
+| Additional form elements for user interaction. | `<label><input type="checkbox" name="news"> News</label>` |
 
 ```html
 <!-- Checkboxes -->
@@ -344,7 +351,9 @@ Additional form elements for user interaction.
 
 ### Form Validation: `required`, `min`, `max`, `pattern`
 
-Built-in HTML form validation attributes.
+| Task | Syntax |
+| --- | --- |
+| Built-in HTML form validation attributes. | `<input type="number" min="1" max="10" required>` |
 
 ```html
 <input type="text" required />
@@ -354,26 +363,26 @@ Built-in HTML form validation attributes.
 <input type="text" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" />
 ```
 
-<BaseQuiz id="html-validation-1" correct="A">
-  <template #question>
-    What does the <code>required</code> attribute do in an HTML input?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Prevents form submission if the field is empty</BaseQuizOption>
-  <BaseQuizOption value="B">Makes the field read-only</BaseQuizOption>
-  <BaseQuizOption value="C">Hides the field</BaseQuizOption>
-  <BaseQuizOption value="D">Sets a default value</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>required</code> attribute makes an input field mandatory. If the field is empty when the form is submitted, the browser will prevent submission and show a validation message.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-validation-1
+What does the `required` attribute do in an HTML input?
+
+- [x] Prevents form submission if the field is empty
+- [ ] Makes the field read-only
+- [ ] Hides the field
+- [ ] Sets a default value
+
+The `required` attribute makes an input field mandatory. If the field is empty when the form is submitted, the browser will prevent submission and show a validation message.
+:::
 
 ## Media Elements
 
 ### Images: `<img>`, `<picture>`
 
-Display images with various attributes and options.
+<!-- quick: <img src="map.png" alt="Site map"> -->
+
+| Task | Syntax |
+| --- | --- |
+| Display images with various attributes and options. | `<img src="cat.jpg" alt="A sleeping cat">` |
 
 ```html
 <!-- Basic image -->
@@ -392,7 +401,9 @@ Display images with various attributes and options.
 
 ### Audio: `<audio>`
 
-Embed audio content with playback controls.
+| Task | Syntax |
+| --- | --- |
+| Embed audio content with playback controls. | `<audio src="clip.ogg" controls></audio>` |
 
 ```html
 <!-- Basic audio -->
@@ -409,7 +420,9 @@ Embed audio content with playback controls.
 
 ### Video: `<video>`
 
-Embed video content with comprehensive options.
+| Task | Syntax |
+| --- | --- |
+| Embed video content with comprehensive options. | `<video src="clip.mp4" controls></video>` |
 
 ```html
 <!-- Basic video -->
@@ -427,7 +440,9 @@ Embed video content with comprehensive options.
 
 ### Embedded Content: `<iframe>`
 
-Embed external content and applications.
+| Task | Syntax |
+| --- | --- |
+| Embed external content and applications. | `<iframe src="/map" title="Map"></iframe>` |
 
 ```html
 <!-- iFrame for external content -->
@@ -446,7 +461,9 @@ Embed external content and applications.
 
 ### Basic Table Structure: `<table>`
 
-Create structured data displays with tables.
+| Task | Syntax |
+| --- | --- |
+| Create structured data displays with tables. | `<table><tr><th>Name</th><td>Sam</td></tr></table>` |
 
 ```html
 <table>
@@ -474,7 +491,9 @@ Create structured data displays with tables.
 
 ### Advanced Table Features: `rowspan`, `colspan`, `<caption>`
 
-Enhanced table functionality with spanning and grouping.
+| Task | Syntax |
+| --- | --- |
+| Enhanced table functionality with spanning and grouping. | `<th colspan="2">Total</th>` |
 
 ```html
 <table>
@@ -510,7 +529,9 @@ Enhanced table functionality with spanning and grouping.
 
 ### Page Structure Elements: `<header>`, `<nav>`, `<main>`, `<footer>`
 
-Define the main sections of your page layout.
+| Task | Syntax |
+| --- | --- |
+| Define the main sections of your page layout. | `<main><h1>Overview</h1></main>` |
 
 ```html
 <!-- Page header -->
@@ -544,7 +565,9 @@ Define the main sections of your page layout.
 
 ### Content Grouping Elements: `<section>`, `<article>`, `<div>`, `<figure>`
 
-Organize and group related content sections.
+| Task | Syntax |
+| --- | --- |
+| Organize and group related content sections. | `<article><h2>Title</h2><p>Text</p></article>` |
 
 ```html
 <!-- Generic section -->
@@ -575,28 +598,23 @@ Organize and group related content sections.
 
 ### Global Attributes: `id`, `class`, `title`, `data-*`
 
-Attributes that can be used on any HTML element.
-
-```html
-<!-- ID for unique identification -->
-<div id="unique-element">Content</div>
-<!-- Class for styling and selection -->
-<p class="highlight important">Text</p>
-<!-- Title for tooltips -->
-<span title="This is a tooltip">Hover me</span>
-<!-- Data attributes -->
-<div data-user-id="123" data-role="admin">User</div>
-<!-- Language -->
-<p lang="es">Hola mundo</p>
-<!-- Content direction -->
-<p dir="rtl">Right to left text</p>
-<!-- Hidden elements -->
-<div hidden>This won't be displayed</div>
-```
+| Task | Syntax |
+| --- | --- |
+| ID for unique identification | `<div id="unique-element">Content</div>` |
+| Class for styling and selection | `<p class="highlight important">Text</p>` |
+| Title for tooltips | `<span title="This is a tooltip">Hover me</span>` |
+| Data attributes | `<div data-user-id="123" data-role="admin">User</div>` |
+| Language | `<p lang="es">Hola mundo</p>` |
+| Content direction | `<p dir="rtl">Right to left text</p>` |
+| Hidden elements | `<div hidden>This won't be displayed</div>` |
 
 ### Accessibility Attributes: `alt`, `aria-*`, `tabindex`, `role`
 
-Attributes that improve accessibility and user experience.
+<!-- quick: <button aria-label="Close">×</button> -->
+
+| Task | Syntax |
+| --- | --- |
+| Attributes that improve accessibility and user experience. | `<button aria-label="Close">×</button>` |
 
 ```html
 <!-- Alternative text for images -->
@@ -619,7 +637,9 @@ Attributes that improve accessibility and user experience.
 
 ### New Input Features: `color`, `search`, `file`, `datalist`
 
-HTML5 introduced new input types and attributes.
+| Task | Syntax |
+| --- | --- |
+| HTML5 introduced new input types and attributes. | `<input type="color" name="accent">` |
 
 ```html
 <!-- New input types -->
@@ -640,7 +660,9 @@ HTML5 introduced new input types and attributes.
 
 ### Canvas & SVG: `<canvas>`, `<svg>`
 
-Graphics and drawing capabilities in HTML5.
+| Task | Syntax |
+| --- | --- |
+| Graphics and drawing capabilities in HTML5. | `<canvas id="chart" width="300" height="150"></canvas>` |
 
 ```html
 <!-- Canvas for dynamic graphics -->
@@ -655,7 +677,11 @@ Graphics and drawing capabilities in HTML5.
 
 ### Details & Summary: `<details>`, `<summary>`
 
-Create collapsible content sections without JavaScript.
+<!-- quick: <details><summary>Info</summary>…</details> -->
+
+| Task | Syntax |
+| --- | --- |
+| Create collapsible content sections without JavaScript. | `<details><summary>More</summary>Text</details>` |
 
 ```html
 <details>
@@ -676,7 +702,9 @@ Create collapsible content sections without JavaScript.
 
 ### Dialog Element: `<dialog>`
 
-Native dialog and modal functionality.
+| Task | Syntax |
+| --- | --- |
+| Native dialog and modal functionality. | `<dialog id="info">Details</dialog>` |
 
 ```html
 <!-- Dialog element -->
@@ -697,7 +725,9 @@ Native dialog and modal functionality.
 
 ### HTML Best Practices
 
-Write clean, maintainable, and accessible HTML.
+| Task | Syntax |
+| --- | --- |
+| Write clean, maintainable, and accessible HTML. | `<html lang="en">` |
 
 ```html
 <!-- Always declare doctype -->
@@ -720,7 +750,9 @@ Write clean, maintainable, and accessible HTML.
 
 ### HTML Validation & Debugging
 
-Ensure your HTML is valid and accessible.
+| Task | Syntax |
+| --- | --- |
+| Ensure your HTML is valid and accessible. | `<!doctype html>` |
 
 ```html
 <!-- Use W3C HTML Validator -->
@@ -747,7 +779,9 @@ Ensure your HTML is valid and accessible.
 
 ### Template Engines: Handlebars, Mustache
 
-Dynamic HTML generation with template languages.
+| Task | Syntax |
+| --- | --- |
+| Dynamic HTML generation with template languages. | `<p>{{name}}</p>` |
 
 ```html
 <!-- Handlebars template -->
@@ -768,7 +802,9 @@ Dynamic HTML generation with template languages.
 
 ### Web Components: `<template>`, Custom Elements
 
-Reusable custom HTML elements.
+| Task | Syntax |
+| --- | --- |
+| Reusable custom HTML elements. | `<template id="row"><li></li></template>` |
 
 ```html
 <!-- Custom element definition -->
@@ -792,7 +828,9 @@ Reusable custom HTML elements.
 
 ### Framework Integration: React JSX, Vue Templates
 
-HTML within modern JavaScript frameworks.
+| Task | Syntax |
+| --- | --- |
+| HTML within modern JavaScript frameworks. | `<div className="item">{name}</div>` |
 
 ```html
 <!-- React JSX -->
@@ -813,11 +851,11 @@ function Component() { return (
 
 ## Relevant Links
 
-- <router-link to="/css">CSS Cheat Sheet</router-link>
-- <router-link to="/javascript">JavaScript Cheat Sheet</router-link>
-- <router-link to="/web-development">Web Development Cheat Sheet</router-link>
-- <router-link to="/react">React Cheat Sheet</router-link>
-- <router-link to="/git">Git Cheat Sheet</router-link>
-- <router-link to="/linux">Linux Cheat Sheet</router-link>
-- <router-link to="/shell">Shell Cheat Sheet</router-link>
-- <router-link to="/docker">Docker Cheat Sheet</router-link>
+- [CSS Cheat Sheet](./css.md)
+- [JavaScript Cheat Sheet](./javascript.md)
+- [Web Development Cheat Sheet](./web-development.md)
+- [React Cheat Sheet](./react.md)
+- [Git Cheat Sheet](./git.md)
+- [Linux Cheat Sheet](./linux.md)
+- [Shell Cheat Sheet](./shell.md)
+- [Docker Cheat Sheet](./docker.md)

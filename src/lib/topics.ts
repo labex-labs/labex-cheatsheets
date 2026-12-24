@@ -1,0 +1,77 @@
+export const groups = [
+  {
+    id: 'linux',
+    items: [
+      { slug: 'linux', name: 'Linux' },
+      { slug: 'shell', name: 'Shell' },
+      { slug: 'tmux', name: 'tmux' },
+      { slug: 'vim', name: 'Vim' },
+      { slug: 'rhel', name: 'Red Hat Enterprise Linux' },
+    ],
+  },
+  {
+    id: 'devops',
+    items: [
+      { slug: 'devops', name: 'DevOps' },
+      { slug: 'git', name: 'Git' },
+      { slug: 'docker', name: 'Docker' },
+      { slug: 'kubernetes', name: 'Kubernetes' },
+      { slug: 'ansible', name: 'Ansible' },
+      { slug: 'jenkins', name: 'Jenkins' },
+    ],
+  },
+  {
+    id: 'programming',
+    items: [
+      { slug: 'python', name: 'Python' },
+      { slug: 'javascript', name: 'JavaScript' },
+      { slug: 'java', name: 'Java' },
+      { slug: 'golang', name: 'Golang' },
+      { slug: 'c-programming', name: 'C' },
+      { slug: 'cpp', name: 'C++' },
+    ],
+  },
+  {
+    id: 'databases',
+    items: [
+      { slug: 'database', name: 'Database' },
+      { slug: 'mysql', name: 'MySQL' },
+      { slug: 'postgresql', name: 'PostgreSQL' },
+      { slug: 'sqlite', name: 'SQLite' },
+      { slug: 'mongodb', name: 'MongoDB' },
+      { slug: 'redis', name: 'Redis' },
+    ],
+  },
+  {
+    id: 'web',
+    items: [
+      { slug: 'web-development', name: 'Web Development' },
+      { slug: 'html', name: 'HTML' },
+      { slug: 'css', name: 'CSS' },
+      { slug: 'react', name: 'React' },
+    ],
+  },
+  {
+    id: 'data',
+    items: [
+      { slug: 'datascience', name: 'Data Science' },
+      { slug: 'numpy', name: 'NumPy' },
+      { slug: 'pandas', name: 'Pandas' },
+      { slug: 'matplotlib', name: 'Matplotlib' },
+      { slug: 'sklearn', name: 'scikit-learn' },
+    ],
+  },
+  {
+    id: 'cybersecurity',
+    items: [
+      { slug: 'cybersecurity', name: 'Cybersecurity' },
+      { slug: 'kali', name: 'Kali Linux' },
+      { slug: 'nmap', name: 'Nmap' },
+      { slug: 'wireshark', name: 'Wireshark' },
+      { slug: 'hydra', name: 'Hydra' },
+      { slug: 'comptia', name: 'CompTIA' },
+    ],
+  },
+] as const
+
+export const topics = groups.flatMap<{ slug: string; name: string }>(group => group.items)

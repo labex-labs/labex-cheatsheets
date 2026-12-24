@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'Golang 速查表 | LabEx'
-description: '使用本综合速查表学习 Go 编程。Go 语法、goroutine、通道、接口、错误处理和后端开发并发编程的快速参考。'
+description: '查阅切片、映射和 range 遍历的写法。运行 go 命令前，请先切换到模块所在目录。'
 pdfUrl: '/cheatsheets/pdf/golang-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Golang 速查表
-</base-title>
+# Golang 速查表
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/zh/learn/golang">使用实践实验室学习 Golang</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-通过实践实验室和真实场景学习 Go 编程。LabEx 提供全面的 Go 课程，涵盖基本语法、并发模式、错误处理和高级技术。掌握 Go 的独特特性，如 goroutines、channels 和 interfaces，以构建高效的并发应用程序。
-</base-disclaimer-content>
-</base-disclaimer>
+> [使用实践实验室学习 Golang](https://labex.io/zh/learn/golang)
+>
+> 通过实践实验室和真实场景学习 Go 编程。LabEx 提供全面的 Go 课程，涵盖基本语法、并发模式、错误处理和高级技术。掌握 Go 的独特特性，如 goroutines、channels 和 interfaces，以构建高效的并发应用程序。
 
 ## 安装与设置
 
 ### 安装 Go: 下载与解压
 
-从官方网站下载并安装 Go。
+| 操作 | 语法 |
+| --- | --- |
+| 从官方网站下载并安装 Go。 | `go version` |
 
 ```bash
 # 从 https://golang.org/dl/ 下载
@@ -37,7 +31,9 @@ go version
 
 ### 包管理器：使用 Homebrew (macOS)
 
-在 macOS 上使用 Homebrew 安装 Go。
+| 操作 | 语法 |
+| --- | --- |
+| 在 macOS 上使用 Homebrew 安装 Go。 | `brew install go` |
 
 ```bash
 # 使用 Homebrew 安装 Go
@@ -49,7 +45,9 @@ go env GOPATH
 
 ### Windows 安装
 
-在 Windows 系统上安装 Go。
+| 操作 | 语法 |
+| --- | --- |
+| 在 Windows 系统上安装 Go。 | `go version` |
 
 ```bash
 # 从 https://golang.org/dl/ 下载 .msi 安装程序
@@ -61,7 +59,9 @@ echo %GOPATH%
 
 ### 工作区设置：`go mod init`
 
-初始化一个新的 Go 模块和工作区。
+| 操作 | 语法 |
+| --- | --- |
+| 初始化一个新的 Go 模块和工作区。 | `go mod init example.com/app` |
 
 ```bash
 # 创建新目录并初始化模块
@@ -80,7 +80,9 @@ go run main.go
 
 ### 环境变量
 
-重要的 Go 环境变量。
+| 操作 | 语法 |
+| --- | --- |
+| 重要的 Go 环境变量。 | `go env GOPATH` |
 
 ```bash
 # 查看所有 Go 环境变量
@@ -94,7 +96,9 @@ go env GOARCH    # 架构
 
 ### IDE 设置：VS Code
 
-为 Go 开发配置 VS Code。
+| 操作 | 语法 |
+| --- | --- |
+| 为 Go 开发配置 VS Code。 | `code --install-extension golang.go` |
 
 ```bash
 # 在 VS Code 中安装 Go 扩展
@@ -110,7 +114,9 @@ go env GOARCH    # 架构
 
 ### 包与导入
 
-每个 Go 文件都以包声明和导入开始。
+| 操作 | 语法 |
+| --- | --- |
+| 每个 Go 文件都以包声明和导入开始。 | `import "fmt"` |
 
 ```go
 package main
@@ -125,7 +131,11 @@ import "os"
 
 ### 变量与常量
 
-声明和初始化变量和常量。
+<!-- quick: count := 0 -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 声明和初始化变量和常量。 | `count := 42` |
 
 ```go
 // 变量声明
@@ -140,24 +150,22 @@ const Pi = 3.14159
 const Message = "Hello, Go!"
 ```
 
-<BaseQuiz id="golang-variables-1" correct="B">
-  <template #question>
-    <code>var name string = "Go"</code> 和 <code>name := "Go"</code> 有什么区别？
-  </template>
-  
-  <BaseQuizOption value="A">没有区别</BaseQuizOption>
-  <BaseQuizOption value="B" correct><code>:=</code> 是推断类型的简短声明，<code>var</code> 显式声明类型</BaseQuizOption>
-  <BaseQuizOption value="C"><code>:=</code> 只能用于常量</BaseQuizOption>
-  <BaseQuizOption value="D"><code>var</code> 只能在函数内部使用</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>:=</code> 运算符是变量声明和初始化的简写形式，Go 会自动推断类型。<code>var</code> 显式声明变量类型，可用于包级别或函数级别。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz golang-variables-1
+`var name string = "Go"` 和 `name := "Go"` 有什么区别？
+
+- [ ] 没有区别
+- [x] `:=` 是推断类型的简短声明，`var` 显式声明类型
+- [ ] `:=` 只能用于常量
+- [ ] `var` 只能在函数内部使用
+
+`:=` 运算符是变量声明和初始化的简写形式，Go 会自动推断类型。`var` 显式声明变量类型，可用于包级别或函数级别。
+:::
 
 ### 基本数据类型
 
-Go 中可用的基本类型。
+| 操作 | 语法 |
+| --- | --- |
+| Go 中可用的基本类型。 | `var name string` |
 
 ```go
 // 数值类型
@@ -175,7 +183,9 @@ var b bool = true
 
 ### 条件语句：`if` / `else` / `switch`
 
-使用条件语句控制程序流程。
+| 操作 | 语法 |
+| --- | --- |
+| 使用条件语句控制程序流程。 | `if n > 0 { fmt.Println(n) }` |
 
 ```go
 // If 语句
@@ -199,7 +209,9 @@ default:
 
 ### 循环：`for` / `range`
 
-使用各种循环结构进行迭代。
+| 操作 | 语法 |
+| --- | --- |
+| 使用各种循环结构进行迭代。 | `for i := 0; i < 5; i++ { fmt.Println(i) }` |
 
 ```go
 // 传统 for 循环
@@ -218,7 +230,11 @@ for {
 
 ### 范围迭代
 
-迭代切片、数组、映射和字符串。
+<!-- quick: for i, v := range items { fmt.Println(i, v) } -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 迭代切片、数组、映射和字符串。 | `for i, v := range items { fmt.Println(i, v) }` |
 
 ```go
 // 迭代切片
@@ -237,24 +253,22 @@ for i, char := range "Hello" {
 }
 ```
 
-<BaseQuiz id="golang-range-1" correct="B">
-  <template #question>
-    在 Go 中迭代切片时，<code>range</code> 返回什么？
-  </template>
-  
-  <BaseQuizOption value="A">仅值</BaseQuizOption>
-  <BaseQuizOption value="B" correct>索引和值</BaseQuizOption>
-  <BaseQuizOption value="C">仅索引</BaseQuizOption>
-  <BaseQuizOption value="D">切片的长度</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    当使用 <code>range</code> 遍历切片时，它返回两个值：索引（位置）和该索引处的值。如果不需要其中一个值，可以使用 <code>_</code> 忽略它。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz golang-range-1
+在 Go 中迭代切片时，`range` 返回什么？
+
+- [ ] 仅值
+- [x] 索引和值
+- [ ] 仅索引
+- [ ] 切片的长度
+
+当使用 `range` 遍历切片时，它返回两个值：索引（位置）和该索引处的值。如果不需要其中一个值，可以使用 `_` 忽略它。
+:::
 
 ### 控制语句：`break` / `continue`
 
-控制循环的执行流程。
+| 操作 | 语法 |
+| --- | --- |
+| 控制循环的执行流程。 | `if done { break }` |
 
 ```go
 // 跳出循环
@@ -273,26 +287,24 @@ for i := 0; i < 5; i++ {
 }
 ```
 
-<BaseQuiz id="golang-control-1" correct="C">
-  <template #question>
-    Go 循环中的 <code>break</code> 和 <code>continue</code> 有什么区别？
-  </template>
-  
-  <BaseQuizOption value="A">没有区别</BaseQuizOption>
-  <BaseQuizOption value="B">break 跳过当前迭代，continue 退出循环</BaseQuizOption>
-  <BaseQuizOption value="C" correct>break 完全退出循环，continue 跳到下一次迭代</BaseQuizOption>
-  <BaseQuizOption value="D">两者都退出循环</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>break</code> 立即退出循环，并在循环后继续执行。<code>continue</code> 跳过当前迭代的其余部分，进入循环的下一次迭代。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz golang-control-1
+Go 循环中的 `break` 和 `continue` 有什么区别？
+
+- [ ] 没有区别
+- [ ] break 跳过当前迭代，continue 退出循环
+- [x] break 完全退出循环，continue 跳到下一次迭代
+- [ ] 两者都退出循环
+
+`break` 立即退出循环，并在循环后继续执行。`continue` 跳过当前迭代的其余部分，进入循环的下一次迭代。
+:::
 
 ## 函数
 
 ### 函数声明：`func`
 
-定义带有参数和返回值的函数。
+| 操作 | 语法 |
+| --- | --- |
+| 定义带有参数和返回值的函数。 | `func add(a, b int) int { return a + b }` |
 
 ```go
 // 基本函数
@@ -314,7 +326,9 @@ func divide(a, b float64) (float64, error) {
 
 ### 命名返回和可变参数函数
 
-高级函数特性和模式。
+| 操作 | 语法 |
+| --- | --- |
+| 高级函数特性和模式。 | `func sum(nums ...int) (total int) { for _, n := range nums { total += n }; return }` |
 
 ```go
 // 命名返回
@@ -337,7 +351,9 @@ result := sum(1, 2, 3, 4, 5)
 
 ### 函数类型与闭包
 
-函数作为 Go 中的一等公民。
+| 操作 | 语法 |
+| --- | --- |
+| 函数作为 Go 中的一等公民。 | `square := func(x int) int { return x * x }` |
 
 ```go
 // 函数作为变量
@@ -365,7 +381,9 @@ fmt.Println(c()) // 2
 
 ### Defer 语句
 
-延迟函数执行直到其包围的函数返回。
+| 操作 | 语法 |
+| --- | --- |
+| 延迟函数执行直到其包围的函数返回。 | `defer file.Close()` |
 
 ```go
 func processFile(filename string) {
@@ -384,7 +402,11 @@ func processFile(filename string) {
 
 ### 数组与切片
 
-固定和动态的元素序列。
+<!-- quick: ids := []int{1, 2, 3} -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 固定和动态的元素序列。 | `ids := []int{1, 2, 3}` |
 
 ```go
 // 数组（固定大小）
@@ -402,7 +424,11 @@ copy(slice2, slice)   // 复制元素
 
 ### 映射 (Maps)
 
-用于高效查找的键值对。
+<!-- quick: counts := map[string]int{} -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 用于高效查找的键值对。 | `scores := map[string]int{"Ada": 10}` |
 
 ```go
 // 映射声明和初始化
@@ -422,7 +448,9 @@ age, exists := ages["Alice"] // 检查存在性
 
 ### 结构体 (Structs)
 
-使用自定义类型将相关数据组合在一起。
+| 操作 | 语法 |
+| --- | --- |
+| 使用自定义类型将相关数据组合在一起。 | `type Point struct { X, Y int }` |
 
 ```go
 // 结构体定义
@@ -445,7 +473,9 @@ p1.Age = 31
 
 ### 指针 (Pointers)
 
-引用变量的内存地址。
+| 操作 | 语法 |
+| --- | --- |
+| 引用变量的内存地址。 | `p := &value` |
 
 ```go
 // 指针声明
@@ -464,7 +494,9 @@ person.Age = 31  // 自动解引用
 
 ### 方法 (Methods)
 
-将功能附加到自定义类型上。
+| 操作 | 语法 |
+| --- | --- |
+| 将功能附加到自定义类型上。 | `func (p Point) Sum() int { return p.X + p.Y }` |
 
 ```go
 type Rectangle struct {
@@ -487,7 +519,9 @@ rect.Scale(2)            // 修改 rect
 
 ### 接口 (Interfaces)
 
-定义类型必须满足的契约。
+| 操作 | 语法 |
+| --- | --- |
+| 定义类型必须满足的契约。 | `type Stringer interface { String() string }` |
 
 ```go
 // 接口定义
@@ -508,7 +542,9 @@ func printShapeInfo(s Shape) {
 
 ### 空接口与类型断言
 
-处理未知类型的数值。
+| 操作 | 语法 |
+| --- | --- |
+| 处理未知类型的数值。 | `s, ok := value.(string)` |
 
 ```go
 // 空接口可以容纳任何值
@@ -534,7 +570,9 @@ default:
 
 ### 嵌入 (Embedding)
 
-通过嵌入其他类型来组合类型。
+| 操作 | 语法 |
+| --- | --- |
+| 通过嵌入其他类型来组合类型。 | `type Admin struct { User }` |
 
 ```go
 type Person struct {
@@ -560,7 +598,9 @@ fmt.Println(emp.Name) // "Alice"
 
 ### 基本错误处理
 
-使用内置的 error 接口进行错误处理。
+| 操作 | 语法 |
+| --- | --- |
+| 使用内置的 error 接口进行错误处理。 | `if err != nil { return err }` |
 
 ```go
 import "errors"
@@ -581,7 +621,9 @@ fmt.Printf("Result: %.2f\n", result)
 
 ### 自定义错误
 
-为特定错误情况创建自定义错误类型。
+| 操作 | 语法 |
+| --- | --- |
+| 为特定错误情况创建自定义错误类型。 | `var ErrNotFound = errors.New("not found")` |
 
 ```go
 // 自定义错误类型
@@ -607,7 +649,9 @@ func validateAge(age int) error {
 
 ### 错误包装 (Error Wrapping)
 
-在保留原始错误的同时为错误添加额外上下文。
+| 操作 | 语法 |
+| --- | --- |
+| 在保留原始错误的同时为错误添加额外上下文。 | `return fmt.Errorf("read: %w", err)` |
 
 ```go
 import "fmt"
@@ -635,7 +679,9 @@ if err != nil {
 
 ### Panic 与恢复 (Recovery)
 
-使用 panic 和 recover 处理异常情况。
+| 操作 | 语法 |
+| --- | --- |
+| 使用 panic 和 recover 处理异常情况。 | `defer func() { if r := recover(); r != nil { log.Print(r) } }()` |
 
 ```go
 // 可能导致 panic 的函数
@@ -657,7 +703,9 @@ riskyOperation() // panic 后程序继续执行
 
 ### Goroutines
 
-由 Go 运行时管理的轻量级线程。
+| 操作 | 语法 |
+| --- | --- |
+| 由 Go 运行时管理的轻量级线程。 | `go process(item)` |
 
 ```go
 import "time"
@@ -681,7 +729,9 @@ func main() {
 
 ### 通道 (Channels)
 
-使用通道在 goroutines 之间进行通信。
+| 操作 | 语法 |
+| --- | --- |
+| 使用通道在 goroutines 之间进行通信。 | `ch := make(chan int)` |
 
 ```go
 // 创建通道
@@ -699,7 +749,9 @@ close(ch)
 
 ### 通道模式
 
-通道通信的常见模式。
+| 操作 | 语法 |
+| --- | --- |
+| 通道通信的常见模式。 | `for v := range ch { fmt.Println(v) }` |
 
 ```go
 // 工作者模式
@@ -725,7 +777,9 @@ close(jobs)
 
 ### Select 语句
 
-同时处理多个通道操作。
+| 操作 | 语法 |
+| --- | --- |
+| 同时处理多个通道操作。 | `select { case v := <-ch: fmt.Println(v); default: }` |
 
 ```go
 func main() {
@@ -758,7 +812,9 @@ func main() {
 
 ### 文件操作
 
-使用各种方法读取和写入文件。
+| 操作 | 语法 |
+| --- | --- |
+| 使用各种方法读取和写入文件。 | `data, err := os.ReadFile("data.txt")` |
 
 ```go
 import (
@@ -784,7 +840,9 @@ defer file.Close()
 
 ### CSV 处理
 
-读写 CSV 文件。
+| 操作 | 语法 |
+| --- | --- |
+| 读写 CSV 文件。 | `records, err := csv.NewReader(file).ReadAll()` |
 
 ```go
 import (
@@ -807,7 +865,9 @@ writer.Write([]string{"Alice", "30", "NYC"})
 
 ### JSON 处理
 
-编码和解码 JSON 数据。
+| 操作 | 语法 |
+| --- | --- |
+| 编码和解码 JSON 数据。 | `data, err := json.Marshal(user)` |
 
 ```go
 import "encoding/json"
@@ -830,7 +890,9 @@ err = json.Unmarshal(jsonData, &p)
 
 ### HTTP 请求
 
-发起 HTTP 请求并处理响应。
+| 操作 | 语法 |
+| --- | --- |
+| 发起 HTTP 请求并处理响应。 | `resp, err := http.Get(url)` |
 
 ```go
 import "net/http"
@@ -852,7 +914,11 @@ resp, err = http.Post("https://api.example.com/users",
 
 ### 单元测试：`go test`
 
-使用 Go 的测试框架编写和运行测试。
+<!-- quick: go test ./... -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 使用 Go 的测试框架编写和运行测试。 | `go test ./...` |
 
 ```go
 // math.go
@@ -878,7 +944,9 @@ func TestAdd(t *testing.T) {
 
 ### 表驱动测试 (Table-Driven Tests)
 
-高效地测试多个用例。
+| 操作 | 语法 |
+| --- | --- |
+| 高效地测试多个用例。 | `for _, tc := range tests { t.Run(tc.name, tc.run) }` |
 
 ```go
 func TestAddMultiple(t *testing.T) {
@@ -905,7 +973,9 @@ func TestAddMultiple(t *testing.T) {
 
 ### 基准测试 (Benchmarking)
 
-衡量函数性能。
+| 操作 | 语法 |
+| --- | --- |
+| 衡量函数性能。 | `go test -bench=. ./...` |
 
 ```go
 func BenchmarkAdd(b *testing.B) {
@@ -920,7 +990,9 @@ func BenchmarkAdd(b *testing.B) {
 
 ### 示例测试 (Example Tests)
 
-创建作为文档的可执行示例。
+| 操作 | 语法 |
+| --- | --- |
+| 创建作为文档的可执行示例。 | `func ExampleAdd() { fmt.Println(add(2, 3)) }` |
 
 ```go
 import "fmt"
@@ -942,7 +1014,9 @@ func ExampleAdd_negative() {
 
 ### 模块管理
 
-初始化和管理 Go 模块以进行依赖项管理。
+| 操作 | 语法 |
+| --- | --- |
+| 初始化和管理 Go 模块以进行依赖项管理。 | `go mod tidy` |
 
 ```bash
 # 初始化新模块
@@ -960,7 +1034,9 @@ go mod vendor
 
 ### go.mod 文件
 
-理解模块定义文件。
+| 操作 | 语法 |
+| --- | --- |
+| 理解模块定义文件。 | `go mod edit -json` |
 
 ```go
 module github.com/username/myproject
@@ -977,7 +1053,9 @@ require (
 
 ### 创建包
 
-将代码结构化为可重用的包。
+| 操作 | 语法 |
+| --- | --- |
+| 将代码结构化为可重用的包。 | `package utils` |
 
 ```go
 // 包结构
@@ -1011,7 +1089,11 @@ func main() {
 
 ### 常用 Go 命令
 
-Go 开发的基本命令。
+<!-- quick: go run . -->
+
+| 操作 | 语法 |
+| --- | --- |
+| Go 开发的基本命令。 | `go fmt ./...` |
 
 ```bash
 # 运行 Go 程序
@@ -1031,11 +1113,11 @@ go clean -cache
 
 ## 相关链接
 
-- <router-link to="/linux">Linux 速查表</router-link>
-- <router-link to="/shell">Shell 速查表</router-link>
-- <router-link to="/devops">DevOps 速查表</router-link>
-- <router-link to="/docker">Docker 速查表</router-link>
-- <router-link to="/kubernetes">Kubernetes 速查表</router-link>
-- <router-link to="/python">Python 速查表</router-link>
-- <router-link to="/javascript">JavaScript 速查表</router-link>
-- <router-link to="/java">Java 速查表</router-link>
+- [Linux 速查表](./linux.md)
+- [Shell 速查表](./shell.md)
+- [DevOps 速查表](./devops.md)
+- [Docker 速查表](./docker.md)
+- [Kubernetes 速查表](./kubernetes.md)
+- [Python 速查表](./python.md)
+- [JavaScript 速查表](./javascript.md)
+- [Java 速查表](./java.md)

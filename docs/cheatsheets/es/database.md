@@ -1,84 +1,57 @@
 ---
+reference: syntax
 title: 'Hoja de trucos de comandos SQL | LabEx'
 description: 'Hoja de trucos de comandos SQL para trabajo con bases de datos. Referencia rápida para CREATE, SELECT, INSERT, UPDATE, DELETE, JOIN, GROUP BY, índices, transacciones, usuarios, copias de seguridad y buenas prácticas SQL.'
 pdfUrl: '/cheatsheets/pdf/database-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Hoja de trucos de comandos SQL
-</base-title>
+# Hoja de trucos de comandos SQL
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/es/learn/database">Practica comandos SQL con laboratorios prácticos</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Use esta hoja de trucos de comandos SQL como referencia práctica para creación de bases de datos, diseño de tablas, consultas, joins, agregaciones, índices, transacciones, permisos de usuario, copias de seguridad y optimización de consultas en sistemas relacionales.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Practica comandos SQL con laboratorios prácticos](https://labex.io/es/learn/database)
+>
+> Use esta hoja de trucos de comandos SQL como referencia práctica para creación de bases de datos, diseño de tablas, consultas, joins, agregaciones, índices, transacciones, permisos de usuario, copias de seguridad y optimización de consultas en sistemas relacionales.
 
 ## Creación y Gestión de Bases de Datos
 
 ### Crear Base de Datos: `CREATE DATABASE`
 
-Cree una nueva base de datos para almacenar sus datos.
+| Acción | Sintaxis |
+| --- | --- |
+| Crear una nueva base de datos | `CREATE DATABASE company_db;` |
+| Crear base de datos con conjunto de caracteres | `CREATE DATABASE company_db CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;` |
+| Usar la base de datos | `USE company_db;` |
 
-```sql
--- Crear una nueva base de datos
-CREATE DATABASE company_db;
--- Crear base de datos con conjunto de caracteres
-CREATE DATABASE company_db
-CHARACTER SET utf8mb4
-COLLATE utf8mb4_general_ci;
--- Usar la base de datos
-USE company_db;
-```
+:::quiz database-create-1
+¿Qué hace `CREATE DATABASE company_db`?
 
-<BaseQuiz id="database-create-1" correct="A">
-  <template #question>
-    ¿Qué hace <code>CREATE DATABASE company_db</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Crea una nueva base de datos vacía llamada company_db</BaseQuizOption>
-  <BaseQuizOption value="B">Crea una tabla en la base de datos</BaseQuizOption>
-  <BaseQuizOption value="C">Elimina la base de datos</BaseQuizOption>
-  <BaseQuizOption value="D">Realiza una copia de seguridad de la base de datos</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>CREATE DATABASE</code> crea una nueva base de datos vacía. Después de la creación, debe usar <code>USE</code> para seleccionarla y luego crear tablas dentro de ella.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [x] Crea una nueva base de datos vacía llamada company_db
+- [ ] Crea una tabla en la base de datos
+- [ ] Elimina la base de datos
+- [ ] Realiza una copia de seguridad de la base de datos
+
+`CREATE DATABASE` crea una nueva base de datos vacía. Después de la creación, debe usar `USE` para seleccionarla y luego crear tablas dentro de ella.
+:::
 
 ### Mostrar Bases de Datos: `SHOW DATABASES`
 
-Liste todas las bases de datos disponibles en el servidor.
-
-```sql
--- Listar todas las bases de datos
-SHOW DATABASES;
--- Mostrar información de la base de datos
-SELECT SCHEMA_NAME FROM
-INFORMATION_SCHEMA.SCHEMATA;
--- Mostrar base de datos actual
-SELECT DATABASE();
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Listar todas las bases de datos | `SHOW DATABASES;` |
+| Mostrar información de la base de datos | `SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA;` |
+| Mostrar base de datos actual | `SELECT DATABASE();` |
 
 ### Eliminar Base de Datos: `DROP DATABASE`
 
-Elimine una base de datos completa permanentemente.
-
-```sql
--- Eliminar base de datos (¡tenga cuidado!)
-DROP DATABASE old_company_db;
--- Eliminar base de datos si existe
-DROP DATABASE IF EXISTS old_company_db;
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Eliminar base de datos (¡tenga cuidado!) | `DROP DATABASE old_company_db;` |
+| Eliminar base de datos si existe | `DROP DATABASE IF EXISTS old_company_db;` |
 
 ### Copia de Seguridad de Base de Datos: `mysqldump`
 
-Cree copias de seguridad de su base de datos.
+| Acción | Sintaxis |
+| --- | --- |
+| Cree copias de seguridad de su base de datos. | `mysqldump -u root -p mydb > backup.sql` |
 
 ```sql
 -- Copia de seguridad desde la línea de comandos
@@ -89,37 +62,26 @@ mysql -u username -p database_name < backup.sql
 
 ### Usuarios de Base de Datos: `CREATE USER`
 
-Administre cuentas de usuario y permisos de la base de datos.
-
-```sql
--- Crear nuevo usuario
-CREATE USER 'newuser'@'localhost' IDENTIFIED BY
-'password';
--- Otorgar privilegios
-GRANT SELECT, INSERT ON company_db.* TO
-'newuser'@'localhost';
--- Mostrar privilegios del usuario
-SHOW GRANTS FOR 'newuser'@'localhost';
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Crear nuevo usuario | `CREATE USER 'newuser'@'localhost' IDENTIFIED BY 'password';` |
+| Otorgar privilegios | `GRANT SELECT, INSERT ON company_db.* TO 'newuser'@'localhost';` |
+| Mostrar privilegios del usuario | `SHOW GRANTS FOR 'newuser'@'localhost';` |
 
 ### Información de Base de Datos: `INFORMATION_SCHEMA`
 
-Consulte metadatos y estructura de la base de datos.
-
-```sql
--- Mostrar todas las tablas
-SELECT TABLE_NAME FROM
-INFORMATION_SCHEMA.TABLES
-WHERE TABLE_SCHEMA = 'company_db';
--- Mostrar columnas de la tabla
-DESCRIBE employees;
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Mostrar todas las tablas | `SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = 'company_db';` |
+| Mostrar columnas de la tabla | `DESCRIBE employees;` |
 
 ## Estructura e Información de Tablas
 
 ### Crear Tabla: `CREATE TABLE`
 
-Defina nuevas tablas con columnas y tipos de datos.
+| Acción | Sintaxis |
+| --- | --- |
+| Defina nuevas tablas con columnas y tipos de datos. | `CREATE TABLE users (id INT PRIMARY KEY, name VARCHAR(80));` |
 
 ```sql
 -- Creación básica de tabla
@@ -139,58 +101,40 @@ SHOW COLUMNS FROM employees;
 
 ### Alterar Tabla: `ALTER TABLE`
 
-Modifique la estructura y las columnas de la tabla existente.
+| Acción | Sintaxis |
+| --- | --- |
+| Añadir nueva columna | `ALTER TABLE employees ADD COLUMN phone VARCHAR(15);` |
+| Modificar tipo de columna | `ALTER TABLE employees MODIFY COLUMN salary DECIMAL(12,2);` |
+| Eliminar columna | `ALTER TABLE employees DROP COLUMN phone;` |
+| Renombrar tabla | `RENAME TABLE employees TO staff;` |
 
-```sql
--- Añadir nueva columna
-ALTER TABLE employees ADD
-COLUMN phone VARCHAR(15);
--- Modificar tipo de columna
-ALTER TABLE employees MODIFY
-COLUMN salary DECIMAL(12,2);
--- Eliminar columna
-ALTER TABLE employees DROP
-COLUMN phone;
--- Renombrar tabla
-RENAME TABLE employees TO staff;
-```
+:::quiz database-alter-1
+¿Qué hace `ALTER TABLE employees ADD COLUMN phone VARCHAR(15)`?
 
-<BaseQuiz id="database-alter-1" correct="C">
-  <template #question>
-    ¿Qué hace <code>ALTER TABLE employees ADD COLUMN phone VARCHAR(15)</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Elimina la columna phone</BaseQuizOption>
-  <BaseQuizOption value="B">Modifica la columna phone</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Añade una nueva columna llamada phone a la tabla employees</BaseQuizOption>
-  <BaseQuizOption value="D">Renombra la tabla</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>ALTER TABLE ... ADD COLUMN</code> añade una nueva columna a una tabla existente. La nueva columna se añadirá con el tipo de dato especificado y será NULL para las filas existentes a menos que especifique un valor predeterminado.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Elimina la columna phone
+- [ ] Modifica la columna phone
+- [x] Añade una nueva columna llamada phone a la tabla employees
+- [ ] Renombra la tabla
+
+`ALTER TABLE ... ADD COLUMN` añade una nueva columna a una tabla existente. La nueva columna se añadirá con el tipo de dato especificado y será NULL para las filas existentes a menos que especifique un valor predeterminado.
+:::
 
 ### Información de Tabla: `SHOW`
 
-Obtenga información detallada sobre las tablas y sus propiedades.
-
-```sql
--- Mostrar todas las tablas
-SHOW TABLES;
--- Mostrar estructura de la tabla
-SHOW CREATE TABLE employees;
--- Mostrar estado de la tabla
-SHOW TABLE STATUS LIKE
-'employees';
--- Contar filas en la tabla
-SELECT COUNT(*) FROM employees;
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Mostrar todas las tablas | `SHOW TABLES;` |
+| Mostrar estructura de la tabla | `SHOW CREATE TABLE employees;` |
+| Mostrar estado de la tabla | `SHOW TABLE STATUS LIKE 'employees';` |
+| Contar filas en la tabla | `SELECT COUNT(*) FROM employees;` |
 
 ## Manipulación de Datos y Operaciones CRUD
 
 ### Insertar Datos: `INSERT INTO`
 
-Añada nuevos registros a sus tablas.
+| Acción | Sintaxis |
+| --- | --- |
+| Añada nuevos registros a sus tablas. | `INSERT INTO users (id, name) VALUES (1, 'Ada');` |
 
 ```sql
 -- Insertar registro único
@@ -212,7 +156,10 @@ SELECT * FROM employees WHERE department =
 
 ### Actualizar Datos: `UPDATE`
 
-Modifique registros existentes en las tablas.
+| Acción | Sintaxis |
+| --- | --- |
+| Actualizar registro único | `UPDATE employees SET salary = 85000.00, department = 'Senior Engineering' WHERE id = 1;` |
+| Actualizar con JOIN | `UPDATE employees e JOIN departments d ON e.department = d.name SET e.salary = e.salary + d.bonus;` |
 
 ```sql
 -- Actualizar registro único
@@ -231,7 +178,10 @@ SET e.salary = e.salary + d.bonus;
 
 ### Eliminar Datos: `DELETE FROM`
 
-Elimine registros de las tablas.
+| Acción | Sintaxis |
+| --- | --- |
+| Eliminar registros específicos | `DELETE FROM employees WHERE department = 'Temporary';` |
+| Truncar tabla (más rápido para todos los registros) | `TRUNCATE TABLE temp_employees;` |
 
 ```sql
 -- Eliminar registros específicos
@@ -246,7 +196,9 @@ TRUNCATE TABLE temp_employees;
 
 ### Reemplazar Datos: `REPLACE INTO`
 
-Insertar o actualizar registros basándose en la clave primaria.
+| Acción | Sintaxis |
+| --- | --- |
+| Insertar o actualizar registros basándose en la clave primaria. | `REPLACE INTO users (id, name) VALUES (1, 'Ada');` |
 
 ```sql
 -- Reemplazar registro (insertar o actualizar)
@@ -263,114 +215,76 @@ ON DUPLICATE KEY UPDATE salary = VALUES(salary);
 
 ### SELECT Básico: `SELECT`
 
-Recupere datos de las tablas de la base de datos.
+<!-- quick: SELECT id, name FROM users; -->
 
-```sql
--- Seleccionar todas las columnas
-SELECT * FROM employees;
--- Seleccionar columnas específicas
-SELECT name, email, salary FROM employees;
--- Seleccionar con alias
-SELECT name AS employee_name, salary AS
-annual_salary
-FROM employees;
--- Seleccionar valores distintos
-SELECT DISTINCT department FROM employees;
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Seleccionar todas las columnas | `SELECT * FROM employees;` |
+| Seleccionar columnas específicas | `SELECT name, email, salary FROM employees;` |
+| Seleccionar con alias | `SELECT name AS employee_name, salary AS annual_salary FROM employees;` |
+| Seleccionar valores distintos | `SELECT DISTINCT department FROM employees;` |
 
 ### Filtrado de Datos: `WHERE`
 
-Aplique condiciones para filtrar los resultados de la consulta.
+<!-- quick: SELECT * FROM users WHERE id = 1; -->
 
-```sql
--- Condiciones básicas
-SELECT * FROM employees WHERE salary > 70000;
--- Múltiples condiciones
-SELECT * FROM employees
-WHERE department = 'Engineering' AND salary > 75000;
--- Coincidencia de patrones
-SELECT * FROM employees WHERE name LIKE 'John%';
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Condiciones básicas | `SELECT * FROM employees WHERE salary > 70000;` |
+| Múltiples condiciones | `SELECT * FROM employees WHERE department = 'Engineering' AND salary > 75000;` |
+| Coincidencia de patrones | `SELECT * FROM employees WHERE name LIKE 'John%';` |
+| Consultas de rango | `SELECT * FROM employees WHERE hire_date BETWEEN '2023-01-01' AND '2023-12-31';` |
 
-<BaseQuiz id="database-where-1" correct="C">
-  <template #question>
-    ¿Qué coincide <code>LIKE 'John%'</code> en una cláusula WHERE?
-  </template>
-  
-  <BaseQuizOption value="A">Solo coincidencias exactas con "John"</BaseQuizOption>
-  <BaseQuizOption value="B">Valores que terminan en "John"</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Valores que comienzan con "John"</BaseQuizOption>
-  <BaseQuizOption value="D">Valores que contienen "John" en cualquier lugar</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    El comodín <code>%</code> en SQL coincide con cualquier secuencia de caracteres. <code>LIKE 'John%'</code> coincide con cualquier valor que comience con "John", como "John", "Johnny", "Johnson", etc.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz database-where-1
+¿Qué coincide `LIKE 'John%'` en una cláusula WHERE?
 
-```sql
--- Consultas de rango
-SELECT * FROM employees
-WHERE hire_date BETWEEN '2023-01-01' AND '2023-12-
-31';
-```
+- [ ] Solo coincidencias exactas con "John"
+- [ ] Valores que terminan en "John"
+- [x] Valores que comienzan con "John"
+- [ ] Valores que contienen "John" en cualquier lugar
+
+El comodín `%` en SQL coincide con cualquier secuencia de caracteres. `LIKE 'John%'` coincide con cualquier valor que comience con "John", como "John", "Johnny", "Johnson", etc.
+:::
 
 ### Ordenación de Datos: `ORDER BY`
 
-Ordene los resultados de la consulta en orden ascendente o descendente.
+<!-- quick: SELECT * FROM users ORDER BY name; -->
 
-```sql
--- Ordenar por columna única
-SELECT * FROM employees ORDER BY salary DESC;
--- Ordenar por múltiples columnas
-SELECT * FROM employees
-ORDER BY department ASC, salary DESC;
--- Ordenar con LIMIT
-SELECT * FROM employees
-ORDER BY hire_date DESC LIMIT 10;
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Ordenar por columna única | `SELECT * FROM employees ORDER BY salary DESC;` |
+| Ordenar por múltiples columnas | `SELECT * FROM employees ORDER BY department ASC, salary DESC;` |
+| Ordenar con LIMIT | `SELECT * FROM employees ORDER BY hire_date DESC LIMIT 10;` |
 
 ### Limitación de Resultados: `LIMIT`
 
-Controle el número de registros devueltos.
+<!-- quick: SELECT * FROM users LIMIT 10; -->
 
-```sql
--- Limitar número de resultados
-SELECT * FROM employees LIMIT 5;
--- Paginación con OFFSET
-SELECT * FROM employees
-ORDER BY id LIMIT 10 OFFSET 20;
--- Resultados Top N
-SELECT * FROM employees
-ORDER BY salary DESC LIMIT 5;
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Limitar número de resultados | `SELECT * FROM employees LIMIT 5;` |
+| Paginación con OFFSET | `SELECT * FROM employees ORDER BY id LIMIT 10 OFFSET 20;` |
+| Resultados Top N | `SELECT * FROM employees ORDER BY salary DESC LIMIT 5;` |
 
 ## Consultas Avanzadas
 
 ### Funciones de Agregación: `COUNT`, `SUM`, `AVG`
 
-Realice cálculos en grupos de datos.
+<!-- quick: SELECT COUNT(*) FROM users; -->
 
-```sql
--- Contar registros
-SELECT COUNT(*) FROM employees;
--- Suma y promedio
-SELECT SUM(salary) as total_payroll, AVG(salary) as
-avg_salary
-FROM employees;
--- Estadísticas de grupo
-SELECT department, COUNT(*) as employee_count,
-AVG(salary) as avg_salary
-FROM employees GROUP BY department;
--- Cláusula HAVING para filtrado de grupo
-SELECT department, COUNT(*) as count
-FROM employees
-GROUP BY department
-HAVING COUNT(*) > 5;
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Contar registros | `SELECT COUNT(*) FROM employees;` |
+| Suma y promedio | `SELECT SUM(salary) as total_payroll, AVG(salary) as avg_salary FROM employees;` |
+| Estadísticas de grupo | `SELECT department, COUNT(*) as employee_count, AVG(salary) as avg_salary FROM employees GROUP BY department;` |
+| Cláusula HAVING para filtrado de grupo | `SELECT department, COUNT(*) as count FROM employees GROUP BY department HAVING COUNT(*) > 5;` |
 
 ### Subconsultas: Consultas Anidadas
 
-Utilice consultas dentro de otras consultas para operaciones complejas.
+| Acción | Sintaxis |
+| --- | --- |
+| Subconsulta en cláusula WHERE | `SELECT * FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);` |
+| Subconsulta con IN | `SELECT * FROM employees WHERE department IN ( SELECT name FROM departments WHERE budget > 100000 );` |
 
 ```sql
 -- Subconsulta en cláusula WHERE
@@ -392,7 +306,12 @@ WHERE salary > (
 
 ### Uniones de Tablas: `JOIN`
 
-Combine datos de múltiples tablas.
+<!-- quick: SELECT u.name FROM users u JOIN orders o ON u.id = o.user_id; -->
+
+| Acción | Sintaxis |
+| --- | --- |
+| Inner join | `SELECT e.name, e.salary, d.department_name FROM employees e INNER JOIN departments d ON e.department = d.id;` |
+| Left join | `SELECT e.name, d.department_name FROM employees e LEFT JOIN departments d ON e.department = d.id;` |
 
 ```sql
 -- Inner join
@@ -412,49 +331,26 @@ LEFT JOIN projects p ON e.id = p.employee_id;
 
 ### Funciones de Ventana: Analítica Avanzada
 
-Realice cálculos en filas relacionadas.
-
-```sql
--- Numeración de filas
-SELECT name, salary,
-    ROW_NUMBER() OVER (ORDER BY salary DESC) as rank
-FROM employees;
--- Totales acumulados
-SELECT name, salary,
-    SUM(salary) OVER (ORDER BY hire_date) as
-running_total
-FROM employees;
--- Particionar por grupos
-SELECT name, department, salary,
-    AVG(salary) OVER (PARTITION BY department) as
-dept_avg
-FROM employees;
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Numeración de filas | `SELECT name, salary, ROW_NUMBER() OVER (ORDER BY salary DESC) as rank FROM employees;` |
+| Totales acumulados | `SELECT name, salary, SUM(salary) OVER (ORDER BY hire_date) as running_total FROM employees;` |
+| Particionar por grupos | `SELECT name, department, salary, AVG(salary) OVER (PARTITION BY department) as dept_avg FROM employees;` |
 
 ## Restricciones e Integridad de Bases de Datos
 
 ### Claves Primarias: `PRIMARY KEY`
 
-Asegure la identificación única para cada registro.
-
-```sql
--- Clave primaria de columna única
-CREATE TABLE employees (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100)
-);
--- Clave primaria compuesta
-CREATE TABLE order_items (
-    order_id INT,
-    product_id INT,
-    quantity INT,
-    PRIMARY KEY (order_id, product_id)
-);
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Clave primaria de columna única | `CREATE TABLE employees ( id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) );` |
+| Clave primaria compuesta | `CREATE TABLE order_items ( order_id INT, product_id INT, quantity INT, PRIMARY KEY (order_id, product_id) );` |
 
 ### Claves Foráneas: `FOREIGN KEY`
 
-Mantenga la integridad referencial entre tablas.
+| Acción | Sintaxis |
+| --- | --- |
+| Mantenga la integridad referencial entre tablas. | `FOREIGN KEY (user_id) REFERENCES users(id)` |
 
 ```sql
 -- Añadir restricción de clave foránea
@@ -472,99 +368,60 @@ departments(id);
 
 ### Restricciones Únicas: `UNIQUE`
 
-Evite valores duplicados en las columnas.
-
-```sql
--- Restricción única en columna única
-ALTER TABLE employees
-ADD CONSTRAINT unique_email UNIQUE (email);
--- Restricción única compuesta
-ALTER TABLE employees
-ADD CONSTRAINT unique_name_dept UNIQUE (name,
-department);
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Restricción única en columna única | `ALTER TABLE employees ADD CONSTRAINT unique_email UNIQUE (email);` |
+| Restricción única compuesta | `ALTER TABLE employees ADD CONSTRAINT unique_name_dept UNIQUE (name, department);` |
 
 ### Restricciones CHECK: `CHECK`
 
-Aplique reglas de negocio y validación de datos.
-
-```sql
--- Restricción check simple
-ALTER TABLE employees
-ADD CONSTRAINT check_salary CHECK (salary > 0);
--- Restricción check compleja
-ALTER TABLE employees
-ADD CONSTRAINT check_age
-CHECK (YEAR(CURDATE()) - YEAR(birth_date) >= 18);
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Restricción check simple | `ALTER TABLE employees ADD CONSTRAINT check_salary CHECK (salary > 0);` |
+| Restricción check compleja | `ALTER TABLE employees ADD CONSTRAINT check_age CHECK (YEAR(CURDATE()) - YEAR(birth_date) >= 18);` |
 
 ## Rendimiento y Optimización de Bases de Datos
 
 ### Índices: `CREATE INDEX`
 
-Acelere la recuperación de datos con índices de base de datos.
-
-```sql
--- Crear índice en columna única
-CREATE INDEX idx_employee_name ON
-employees(name);
--- Índice compuesto
-CREATE INDEX idx_dept_salary ON
-employees(department, salary);
--- Índice único
-CREATE UNIQUE INDEX idx_employee_email ON
-employees(email);
--- Mostrar índices de la tabla
-SHOW INDEX FROM employees;
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Crear índice en columna única | `CREATE INDEX idx_employee_name ON employees(name);` |
+| Índice compuesto | `CREATE INDEX idx_dept_salary ON employees(department, salary);` |
+| Índice único | `CREATE UNIQUE INDEX idx_employee_email ON employees(email);` |
+| Mostrar índices de la tabla | `SHOW INDEX FROM employees;` |
 
 ### Optimización de Consultas: `EXPLAIN`
 
-Analice y optimice el rendimiento de las consultas.
-
-```sql
--- Analizar plan de ejecución de consulta
-EXPLAIN SELECT * FROM employees WHERE salary >
-75000;
--- Análisis detallado
-EXPLAIN ANALYZE SELECT e.name, d.department_name
-FROM employees e
-JOIN departments d ON e.department = d.id;
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Analizar plan de ejecución de consulta | `EXPLAIN SELECT * FROM employees WHERE salary > 75000;` |
+| Análisis detallado | `EXPLAIN ANALYZE SELECT e.name, d.department_name FROM employees e JOIN departments d ON e.department = d.id;` |
 
 ### Monitoreo de Rendimiento
 
-Monitoree la actividad y el rendimiento de la base de datos.
-
-```sql
--- Mostrar procesos en ejecución
-SHOW PROCESSLIST;
--- Mostrar estado de la base de datos
-SHOW STATUS LIKE 'Slow_queries';
--- Información de la caché de consultas
-SHOW STATUS LIKE 'Qcache%';
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Mostrar procesos en ejecución | `SHOW PROCESSLIST;` |
+| Mostrar estado de la base de datos | `SHOW STATUS LIKE 'Slow_queries';` |
+| Información de la caché de consultas | `SHOW STATUS LIKE 'Qcache%';` |
 
 ### Mantenimiento de Bases de Datos
 
-Tareas de mantenimiento regulares para un rendimiento óptimo.
-
-```sql
--- Optimización de tabla
-OPTIMIZE TABLE employees;
--- Analizar estadísticas de tabla
-ANALYZE TABLE employees;
--- Comprobar integridad de la tabla
-CHECK TABLE employees;
--- Reparar tabla si es necesario
-REPAIR TABLE employees;
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Optimización de tabla | `OPTIMIZE TABLE employees;` |
+| Analizar estadísticas de tabla | `ANALYZE TABLE employees;` |
+| Comprobar integridad de la tabla | `CHECK TABLE employees;` |
+| Reparar tabla si es necesario | `REPAIR TABLE employees;` |
 
 ## Importación/Exportación de Datos
 
 ### Importar Datos: `LOAD DATA`
 
-Importe datos de archivos externos a las tablas de la base de datos.
+| Acción | Sintaxis |
+| --- | --- |
+| Importe datos de archivos externos a las tablas de la base de datos. | `LOAD DATA LOCAL INFILE 'data.csv' INTO TABLE users FIELDS TERMINATED BY ',';` |
 
 ```sql
 -- Importar desde archivo CSV
@@ -580,7 +437,9 @@ INTO TABLE employees (name, email, salary);
 
 ### Exportar Datos: `SELECT INTO`
 
-Exporte los resultados de la consulta a archivos externos.
+| Acción | Sintaxis |
+| --- | --- |
+| Exporte los resultados de la consulta a archivos externos. | `SELECT * FROM users INTO OUTFILE '/tmp/users.csv' FIELDS TERMINATED BY ',';` |
 
 ```sql
 -- Exportar a archivo CSV
@@ -596,22 +455,17 @@ database_name table_name
 
 ### Migración de Datos: Entre Bases de Datos
 
-Mueva datos entre diferentes sistemas de bases de datos.
-
-```sql
--- Crear tabla a partir de estructura existente
-CREATE TABLE employees_backup LIKE employees;
--- Copiar datos entre tablas
-INSERT INTO employees_backup SELECT * FROM
-employees;
--- Migrar con condiciones
-INSERT INTO new_employees
-SELECT * FROM old_employees WHERE active = 1;
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Crear tabla a partir de estructura existente | `CREATE TABLE employees_backup LIKE employees;` |
+| Copiar datos entre tablas | `INSERT INTO employees_backup SELECT * FROM employees;` |
+| Migrar con condiciones | `INSERT INTO new_employees SELECT * FROM old_employees WHERE active = 1;` |
 
 ### Operaciones Masivas
 
-Maneje operaciones de datos a gran escala de manera eficiente.
+| Acción | Sintaxis |
+| --- | --- |
+| Maneje operaciones de datos a gran escala de manera eficiente. | `INSERT INTO users (id, name) VALUES (1, 'Ada'), (2, 'Sam');` |
 
 ```sql
 -- Inserción masiva con INSERT IGNORE
@@ -627,40 +481,27 @@ department = 'Sales';
 
 ### Gestión de Usuarios: `CREATE USER`
 
-Cree y administre cuentas de usuario de bases de datos.
-
-```sql
--- Crear usuario con contraseña
-CREATE USER 'app_user'@'localhost' IDENTIFIED BY
-'secure_password';
--- Crear usuario para host específico
-CREATE USER 'remote_user'@'192.168.1.%' IDENTIFIED
-BY 'password';
--- Eliminar usuario
-DROP USER 'old_user'@'localhost';
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Crear usuario con contraseña | `CREATE USER 'app_user'@'localhost' IDENTIFIED BY 'secure_password';` |
+| Crear usuario para host específico | `CREATE USER 'remote_user'@'192.168.1.%' IDENTIFIED BY 'password';` |
+| Eliminar usuario | `DROP USER 'old_user'@'localhost';` |
 
 ### Permisos: `GRANT` & `REVOKE`
 
-Controle el acceso a objetos y operaciones de la base de datos.
-
-```sql
--- Otorgar privilegios específicos
-GRANT SELECT, INSERT ON company_db.employees TO
-'app_user'@'localhost';
--- Otorgar todos los privilegios
-GRANT ALL PRIVILEGES ON company_db.* TO
-'admin_user'@'localhost';
--- Revocar privilegios
-REVOKE INSERT ON company_db.employees FROM
-'app_user'@'localhost';
--- Mostrar concesiones de usuario
-SHOW GRANTS FOR 'app_user'@'localhost';
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Otorgar privilegios específicos | `GRANT SELECT, INSERT ON company_db.employees TO 'app_user'@'localhost';` |
+| Otorgar todos los privilegios | `GRANT ALL PRIVILEGES ON company_db.* TO 'admin_user'@'localhost';` |
+| Revocar privilegios | `REVOKE INSERT ON company_db.employees FROM 'app_user'@'localhost';` |
+| Mostrar concesiones de usuario | `SHOW GRANTS FOR 'app_user'@'localhost';` |
 
 ### Roles de Base de Datos
 
-Organice los permisos utilizando roles de base de datos.
+| Acción | Sintaxis |
+| --- | --- |
+| Crear rol (MySQL 8.0+) | `CREATE ROLE 'app_read_role', 'app_write_role';` |
+| Asignar rol a usuario | `GRANT 'app_read_role' TO 'readonly_user'@'localhost';` |
 
 ```sql
 -- Crear rol (MySQL 8.0+)
@@ -675,7 +516,9 @@ GRANT 'app_read_role' TO 'readonly_user'@'localhost';
 
 ### Prevención de Inyección SQL
 
-Proteja contra vulnerabilidades de seguridad comunes.
+| Acción | Sintaxis |
+| --- | --- |
+| Proteja contra vulnerabilidades de seguridad comunes. | `SELECT * FROM users WHERE id = ?;` |
 
 ```sql
 -- Usar sentencias preparadas (nivel de aplicación)
@@ -690,7 +533,9 @@ Proteja contra vulnerabilidades de seguridad comunes.
 
 ### Instalación de MySQL
 
-Base de datos relacional de código abierto popular.
+| Acción | Sintaxis |
+| --- | --- |
+| Base de datos relacional de código abierto popular. | `sudo apt install mysql-server` |
 
 ```bash
 # Ubuntu/Debian
@@ -705,7 +550,9 @@ sudo mysql_secure_installation
 
 ### Instalación de PostgreSQL
 
-Base de datos relacional de código abierto avanzada.
+| Acción | Sintaxis |
+| --- | --- |
+| Base de datos relacional de código abierto avanzada. | `sudo apt install postgresql` |
 
 ```bash
 # Ubuntu/Debian
@@ -722,7 +569,10 @@ PASSWORD 'mypassword';
 
 ### Configuración de SQLite
 
-Base de datos ligera basada en archivos.
+| Acción | Sintaxis |
+| --- | --- |
+| Instalar SQLite | `sudo apt install sqlite3` |
+| Crear archivo de base de datos | `sqlite3 mydatabase.db` |
 
 ```bash
 # Instalar SQLite
@@ -740,7 +590,9 @@ sqlite3 mydatabase.db
 
 ### Configuración de MySQL
 
-Parámetros clave de configuración de MySQL.
+| Acción | Sintaxis |
+| --- | --- |
+| Parámetros clave de configuración de MySQL. | `SHOW VARIABLES LIKE 'max_connections';` |
 
 ```sql
 -- Archivo de configuración my.cnf
@@ -757,7 +609,10 @@ SHOW STATUS LIKE 'Connections';
 
 ### Gestión de Conexiones
 
-Administre las conexiones y el pooling de la base de datos.
+| Acción | Sintaxis |
+| --- | --- |
+| Mostrar conexiones actuales | `SHOW PROCESSLIST;` |
+| Matar conexión específica | `KILL CONNECTION 123;` |
 
 ```sql
 -- Mostrar conexiones actuales
@@ -771,7 +626,9 @@ SET SESSION interactive_timeout = 600;
 
 ### Configuración de Copias de Seguridad
 
-Configure copias de seguridad automatizadas de la base de datos.
+| Acción | Sintaxis |
+| --- | --- |
+| Configure copias de seguridad automatizadas de la base de datos. | `mysqldump --single-transaction -u root -p mydb > backup.sql` |
 
 ```bash
 # Script de copia de seguridad automatizado
@@ -785,7 +642,9 @@ backup_$DATE.sql
 
 ### Monitoreo y Registro (Logging)
 
-Monitoree la actividad y el rendimiento de la base de datos.
+| Acción | Sintaxis |
+| --- | --- |
+| Monitoree la actividad y el rendimiento de la base de datos. | `SHOW PROCESSLIST;` |
 
 ```sql
 -- Configuración de recuperación punto en el tiempo
@@ -806,7 +665,10 @@ GROUP BY table_schema;
 
 ### Mejores Prácticas de Escritura de Consultas
 
-Escriba SQL limpio, eficiente y legible.
+| Acción | Sintaxis |
+| --- | --- |
+| Usar alias de tabla significativos | `SELECT e.name, d.department_name FROM employees e JOIN departments d ON e.dept_id = d.id;` |
+| Especificar nombres de columna en lugar de SELECT * | `SELECT name, email, salary FROM employees;` |
 
 ```sql
 -- Usar alias de tabla significativos
@@ -826,28 +688,19 @@ CURRENT_TIMESTAMP
 
 ### Consejos de Optimización de Rendimiento
 
-Optimice las consultas para un mejor rendimiento de la base de datos.
-
-```sql
--- Usar índices en columnas consultadas frecuentemente
-CREATE INDEX idx_employee_dept ON
-employees(department);
--- Limitar conjuntos de resultados cuando sea posible
-SELECT name FROM employees WHERE active = 1 LIMIT
-100;
--- Usar EXISTS en lugar de IN para subconsultas
-SELECT * FROM customers c
-WHERE EXISTS (SELECT 1 FROM orders o WHERE
-o.customer_id = c.id);
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Usar índices en columnas consultadas frecuentemente | `CREATE INDEX idx_employee_dept ON employees(department);` |
+| Limitar conjuntos de resultados cuando sea posible | `SELECT name FROM employees WHERE active = 1 LIMIT 100;` |
+| Usar EXISTS en lugar de IN para subconsultas | `SELECT * FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id);` |
 
 ## Enlaces Relevantes
 
-- <router-link to="/mysql">Hoja de Trucos de MySQL</router-link>
-- <router-link to="/postgresql">Hoja de Trucos de PostgreSQL</router-link>
-- <router-link to="/sqlite">Hoja de Trucos de SQLite</router-link>
-- <router-link to="/mongodb">Hoja de Trucos de MongoDB</router-link>
-- <router-link to="/redis">Hoja de Trucos de Redis</router-link>
-- <router-link to="/python">Hoja de Trucos de Python</router-link>
-- <router-link to="/javascript">Hoja de Trucos de JavaScript</router-link>
-- <router-link to="/devops">Hoja de Trucos de DevOps</router-link>
+- [Hoja de Trucos de MySQL](./mysql.md)
+- [Hoja de Trucos de PostgreSQL](./postgresql.md)
+- [Hoja de Trucos de SQLite](./sqlite.md)
+- [Hoja de Trucos de MongoDB](./mongodb.md)
+- [Hoja de Trucos de Redis](./redis.md)
+- [Hoja de Trucos de Python](./python.md)
+- [Hoja de Trucos de JavaScript](./javascript.md)
+- [Hoja de Trucos de DevOps](./devops.md)

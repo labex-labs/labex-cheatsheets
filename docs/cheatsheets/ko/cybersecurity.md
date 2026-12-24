@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: '사이버 보안 치트 시트 | LabEx'
 description: '이 종합 치트 시트로 사이버 보안을 학습하세요. 보안 개념, 위협 탐지, 취약점 평가, 침투 테스트 및 정보 보안 모범 사례에 대한 빠른 참조 자료입니다.'
 pdfUrl: '/cheatsheets/pdf/cybersecurity-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-사이버 보안 치트 시트
-</base-title>
+# 사이버 보안 치트 시트
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ko/learn/cybersecurity">Hands-On Labs 로 사이버 보안 학습하기</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-실습 기반의 랩과 실제 시나리오를 통해 사이버 보안을 학습하세요. LabEx 는 위협 식별, 보안 평가, 시스템 강화, 사고 대응 및 모니터링 기술을 다루는 포괄적인 사이버 보안 과정을 제공합니다. 업계 표준 도구와 모범 사례를 사용하여 시스템과 데이터를 사이버 위협으로부터 보호하는 방법을 배우십시오.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Hands-On Labs 로 사이버 보안 학습하기](https://labex.io/ko/learn/cybersecurity)
+>
+> 실습 기반의 랩과 실제 시나리오를 통해 사이버 보안을 학습하세요. LabEx 는 위협 식별, 보안 평가, 시스템 강화, 사고 대응 및 모니터링 기술을 다루는 포괄적인 사이버 보안 과정을 제공합니다. 업계 표준 도구와 모범 사례를 사용하여 시스템과 데이터를 사이버 위협으로부터 보호하는 방법을 배우십시오.
 
 ## 시스템 보안 기초
 
@@ -53,20 +45,16 @@ chmod -R 755 directory/
 ls -la
 ```
 
-<BaseQuiz id="cybersecurity-chmod-1" correct="C">
-  <template #question>
-    <code>chmod 644 file.txt</code>는 파일 권한을 어떻게 설정합니까?
-  </template>
-  
-  <BaseQuizOption value="A">모든 사용자에게 읽기, 쓰기, 실행</BaseQuizOption>
-  <BaseQuizOption value="B">소유자에게 읽기, 쓰기, 실행; 다른 사용자에게 읽기</BaseQuizOption>
-  <BaseQuizOption value="C" correct>소유자에게 읽기, 쓰기; 그룹 및 다른 사용자에게 읽기</BaseQuizOption>
-  <BaseQuizOption value="D">모든 사용자에게 읽기 전용</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>chmod 644</code>는 다음과 같이 설정합니다: 소유자 = 6 (rw-), 그룹 = 4 (r--), 다른 사용자 = 4 (r--). 이는 모든 사람이 읽을 수 있지만 소유자만 쓸 수 있는 일반적인 파일 권한 설정입니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-chmod-1
+`chmod 644 file.txt`는 파일 권한을 어떻게 설정합니까?
+
+- [ ] 모든 사용자에게 읽기, 쓰기, 실행
+- [ ] 소유자에게 읽기, 쓰기, 실행; 다른 사용자에게 읽기
+- [x] 소유자에게 읽기, 쓰기; 그룹 및 다른 사용자에게 읽기
+- [ ] 모든 사용자에게 읽기 전용
+
+`chmod 644`는 다음과 같이 설정합니다: 소유자 = 6 (rw-), 그룹 = 4 (r--), 다른 사용자 = 4 (r--). 이는 모든 사람이 읽을 수 있지만 소유자만 쓸 수 있는 일반적인 파일 권한 설정입니다.
+:::
 
 ### 네트워크 보안 구성
 
@@ -82,20 +70,16 @@ netstat -tuln
 sudo ss -tuln
 ```
 
-<BaseQuiz id="cybersecurity-firewall-1" correct="B">
-  <template #question>
-    <code>sudo ufw allow 22/tcp</code>는 무엇을 합니까?
-  </template>
-  
-  <BaseQuizOption value="A">포트 22 를 차단합니다</BaseQuizOption>
-  <BaseQuizOption value="B" correct>포트 22 (SSH) 의 TCP 트래픽을 허용합니다</BaseQuizOption>
-  <BaseQuizOption value="C">포트 22 에서 UDP 를 활성화합니다</BaseQuizOption>
-  <BaseQuizOption value="D">방화벽 상태를 표시합니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>ufw allow 22/tcp</code>는 포트 22(기본 SSH 포트) 로 들어오는 TCP 연결을 허용하는 방화벽 규칙을 생성합니다. 이는 원격 서버 접근에 필수적입니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-firewall-1
+`sudo ufw allow 22/tcp`는 무엇을 합니까?
+
+- [ ] 포트 22 를 차단합니다
+- [x] 포트 22 (SSH) 의 TCP 트래픽을 허용합니다
+- [ ] 포트 22 에서 UDP 를 활성화합니다
+- [ ] 방화벽 상태를 표시합니다
+
+`ufw allow 22/tcp`는 포트 22(기본 SSH 포트) 로 들어오는 TCP 연결을 허용하는 방화벽 규칙을 생성합니다. 이는 원격 서버 접근에 필수적입니다.
+:::
 
 ### 시스템 업데이트 및 패치
 
@@ -137,20 +121,16 @@ sudo journalctl -f
 grep "Failed password" /var/log/auth.log
 ```
 
-<BaseQuiz id="cybersecurity-logs-1" correct="A">
-  <template #question>
-    <code>tail -f /var/log/auth.log</code>는 무엇을 합니까?
-  </template>
-  
-  <BaseQuizOption value="A" correct>인증 로그 파일을 실시간으로 추적합니다</BaseQuizOption>
-  <BaseQuizOption value="B">실패한 로그인 시도만 표시합니다</BaseQuizOption>
-  <BaseQuizOption value="C">오래된 로그 항목을 삭제합니다</BaseQuizOption>
-  <BaseQuizOption value="D">로그 파일을 아카이브합니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-f</code> 플래그는 <code>tail</code> 이 파일을 추적하여 새로운 로그 항목이 기록될 때 실시간으로 표시하도록 합니다. 이는 인증 이벤트 및 보안 사고의 실시간 모니터링에 유용합니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-logs-1
+`tail -f /var/log/auth.log`는 무엇을 합니까?
+
+- [x] 인증 로그 파일을 실시간으로 추적합니다
+- [ ] 실패한 로그인 시도만 표시합니다
+- [ ] 오래된 로그 항목을 삭제합니다
+- [ ] 로그 파일을 아카이브합니다
+
+`-f` 플래그는 `tail` 이 파일을 추적하여 새로운 로그 항목이 기록될 때 실시간으로 표시하도록 합니다. 이는 인증 이벤트 및 보안 사고의 실시간 모니터링에 유용합니다.
+:::
 
 ## 암호 보안 및 인증
 
@@ -809,11 +789,11 @@ sudo apt update && sudo apt install elasticsearch
 
 ## 관련 링크
 
-- <router-link to="/linux">Linux 치트 시트</router-link>
-- <router-link to="/shell">Shell 치트 시트</router-link>
-- <router-link to="/kali">Kali Linux 치트 시트</router-link>
-- <router-link to="/nmap">Nmap 치트 시트</router-link>
-- <router-link to="/wireshark">Wireshark 치트 시트</router-link>
-- <router-link to="/hydra">Hydra 치트 시트</router-link>
-- <router-link to="/devops">DevOps 치트 시트</router-link>
-- <router-link to="/git">Git 치트 시트</router-link>
+- [Linux 치트 시트](./linux.md)
+- [Shell 치트 시트](./shell.md)
+- [Kali Linux 치트 시트](./kali.md)
+- [Nmap 치트 시트](./nmap.md)
+- [Wireshark 치트 시트](./wireshark.md)
+- [Hydra 치트 시트](./hydra.md)
+- [DevOps 치트 시트](./devops.md)
+- [Git 치트 시트](./git.md)

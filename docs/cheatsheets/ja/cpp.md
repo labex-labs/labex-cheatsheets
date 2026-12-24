@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'C++ チートシート | LabEx'
 description: 'この包括的なチートシートで C++ プログラミングを習得しましょう。C++ 構文、OOP、STL、テンプレート、メモリ管理、およびソフトウェア開発者向けのモダン C++ 機能のクイックリファレンス。'
 pdfUrl: '/cheatsheets/pdf/cpp-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-C++ チートシート
-</base-title>
+# C++ チートシート
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ja/learn/cpp">ハンズオンラボで C++ を学ぶ</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-ハンズオンラボと実世界のシナリオを通じて C++ プログラミングを学びましょう。LabEx は、必須の構文、オブジェクト指向プログラミング、STL コンテナ、メモリ管理、高度なテクニックを網羅した包括的な C++ コースを提供します。C++ の強力な機能を習得し、高性能なアプリケーションとシステムソフトウェアを構築しましょう。
-</base-disclaimer-content>
-</base-disclaimer>
+> [ハンズオンラボで C++ を学ぶ](https://labex.io/ja/learn/cpp)
+>
+> ハンズオンラボと実世界のシナリオを通じて C++ プログラミングを学びましょう。LabEx は、必須の構文、オブジェクト指向プログラミング、STL コンテナ、メモリ管理、高度なテクニックを網羅した包括的な C++ コースを提供します。C++ の強力な機能を習得し、高性能なアプリケーションとシステムソフトウェアを構築しましょう。
 
 ## 基本構文と構造
 
 ### Hello World プログラム
 
-C++ プログラムの基本構造。
+| 操作 | 構文 |
+| --- | --- |
+| C++ プログラムの基本構造。 | `std::cout << "Hello, World!\n";` |
 
 ```cpp
 #include <iostream>
@@ -36,7 +30,9 @@ int main() {
 
 ### ヘッダーと名前空間
 
-ライブラリのインクルードと名前空間の管理。
+| 操作 | 構文 |
+| --- | --- |
+| ライブラリのインクルードと名前空間の管理。 | `#include <iostream>` |
 
 ```cpp
 #include <iostream>  // 入出力ストリーム
@@ -51,7 +47,9 @@ using namespace std;
 
 ### コメント
 
-一行コメントと複数行コメント。
+| 操作 | 構文 |
+| --- | --- |
+| 一行コメントと複数行コメント。 | `// Comment` |
 
 ```cpp
 // 一行コメント
@@ -65,7 +63,9 @@ using namespace std;
 
 ### main 関数
 
-戻り値を持つプログラムのエントリーポイント。
+| 操作 | 構文 |
+| --- | --- |
+| 戻り値を持つプログラムのエントリーポイント。 | `int main() { return 0; }` |
 
 ```cpp
 int main() {
@@ -79,24 +79,24 @@ int main(int argc, char* argv[]) {
 }
 ```
 
-<BaseQuiz id="cpp-main-1" correct="B">
-  <template #question>
-    C と C++ の出力ステートメントの違いは何ですか？
-  </template>
-  
-  <BaseQuizOption value="A">違いはありません</BaseQuizOption>
-  <BaseQuizOption value="B" correct>C は printf() を使用し、C++ は<<演算子を持つ cout を使用します</BaseQuizOption>
-  <BaseQuizOption value="C">C++ は出力をサポートしていません</BaseQuizOption>
-  <BaseQuizOption value="D">C は cout を使用し、C++ は printf を使用します</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    C は stdio.h から<code>printf()</code>を使用するのに対し、C++ は iostream から<code>cout</code>とストリーム挿入演算子<code><<</code>を使用します。C++ は互換性のために printf もサポートしています。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cpp-main-1
+C と C++ の出力ステートメントの違いは何ですか？
+
+- [ ] 違いはありません
+- [x] C は printf() を使用し、C++ は<<演算子を持つ cout を使用します
+- [ ] C++ は出力をサポートしていません
+- [ ] C は cout を使用し、C++ は printf を使用します
+
+C は stdio.h から`printf()`を使用するのに対し、C++ は iostream から`cout`とストリーム挿入演算子`<<`を使用します。C++ は互換性のために printf もサポートしています。
+:::
 
 ### 基本的な出力
 
-コンソールへのテキストと変数の表示。
+<!-- quick: std::cout << "Hello\n"; -->
+
+| 操作 | 構文 |
+| --- | --- |
+| コンソールへのテキストと変数の表示。 | `std::cout << value << '\n';` |
 
 ```cpp
 cout << "Hello" << endl;
@@ -107,7 +107,9 @@ cout << "Name: " << name << ", Age: " << age << endl;
 
 ### 基本的な入力
 
-コンソールからのユーザー入力の読み取り。
+| 操作 | 構文 |
+| --- | --- |
+| コンソールからのユーザー入力の読み取り。 | `std::getline(std::cin, name);` |
 
 ```cpp
 int age;
@@ -122,7 +124,9 @@ getline(cin, name);
 
 ### プリミティブ型
 
-さまざまな種類の値を格納するための基本的なデータ型。
+| 操作 | 構文 |
+| --- | --- |
+| さまざまな種類の値を格納するための基本的なデータ型。 | `bool active = true;` |
 
 ```cpp
 // 整数型
@@ -140,7 +144,9 @@ bool is_valid = true;
 
 ### 文字列と配列
 
-テキストとコレクションのデータ型。
+| 操作 | 構文 |
+| --- | --- |
+| テキストとコレクションのデータ型。 | `std::string name = "Alice";` |
 
 ```cpp
 // 文字列
@@ -154,24 +160,24 @@ vector<int> dynamic_array = {10, 20, 30};
 vector<string> names(5); // サイズ 5、空の文字列
 ```
 
-<BaseQuiz id="cpp-vector-1" correct="B">
-  <template #question>
-    通常の配列と比較した場合、<code>vector</code> の主な利点は何ですか？
-  </template>
-  
-  <BaseQuizOption value="A">ベクターの方が高速</BaseQuizOption>
-  <BaseQuizOption value="B" correct>ベクターは動的にサイズ変更できますが、配列はサイズが固定されています</BaseQuizOption>
-  <BaseQuizOption value="C">ベクターはメモリを少なく使用します</BaseQuizOption>
-  <BaseQuizOption value="D">利点はありません</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>vector</code> は実行時に増減できる動的配列であり、コンパイル時にサイズが決定される通常の配列とは異なります。これにより、多くのユースケースでベクターはより柔軟になります。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cpp-vector-1
+通常の配列と比較した場合、`vector` の主な利点は何ですか？
+
+- [ ] ベクターの方が高速
+- [x] ベクターは動的にサイズ変更できますが、配列はサイズが固定されています
+- [ ] ベクターはメモリを少なく使用します
+- [ ] 利点はありません
+
+`vector` は実行時に増減できる動的配列であり、コンパイル時にサイズが決定される通常の配列とは異なります。これにより、多くのユースケースでベクターはより柔軟になります。
+:::
 
 ### 定数と Auto
 
-不変の値と自動的な型推論。
+<!-- quick: const auto count = 3; -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 不変の値と自動的な型推論。 | `constexpr auto limit = 10;` |
 
 ```cpp
 // 定数
@@ -190,7 +196,9 @@ using real = double;
 
 ### 条件分岐文
 
-条件に基づいた意思決定。
+| 操作 | 構文 |
+| --- | --- |
+| 条件に基づいた意思決定。 | `if (n > 0) { std::cout << n; }` |
 
 ```cpp
 // If-else 文
@@ -218,7 +226,11 @@ switch (grade) {
 
 ### For ループ
 
-カウンターベースのループによる反復処理。
+<!-- quick: for (auto id : ids) {} -->
+
+| 操作 | 構文 |
+| --- | --- |
+| カウンターベースのループによる反復処理。 | `for (const auto& item : items) { std::cout << item; }` |
 
 ```cpp
 // 従来の for ループ
@@ -236,24 +248,22 @@ for (auto& item : container) {
 }
 ```
 
-<BaseQuiz id="cpp-range-for-1" correct="B">
-  <template #question>
-    C++ における範囲ベース for ループとは何ですか？
-  </template>
-  
-  <BaseQuizOption value="A">配列でのみ機能するループ</BaseQuizOption>
-  <BaseQuizOption value="B" correct>コンテナ内のすべての要素を自動的に反復処理するループ</BaseQuizOption>
-  <BaseQuizOption value="C">無限に実行されるループ</BaseQuizOption>
-  <BaseQuizOption value="D">手動でのインデックス管理が必要なループ</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    範囲ベース for ループ（C++11 で導入）は、コンテナ（vector、配列、文字列など）内のすべての要素を、インデックスを手動で管理することなく自動的に反復処理します。構文は<code>for (auto item : container)</code>です。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cpp-range-for-1
+C++ における範囲ベース for ループとは何ですか？
+
+- [ ] 配列でのみ機能するループ
+- [x] コンテナ内のすべての要素を自動的に反復処理するループ
+- [ ] 無限に実行されるループ
+- [ ] 手動でのインデックス管理が必要なループ
+
+範囲ベース for ループ（C++11 で導入）は、コンテナ（vector、配列、文字列など）内のすべての要素を、インデックスを手動で管理することなく自動的に反復処理します。構文は`for (auto item : container)`です。
+:::
 
 ### While ループ
 
-条件ベースの反復処理。
+| 操作 | 構文 |
+| --- | --- |
+| 条件ベースの反復処理。 | `while (n > 0) { --n; }` |
 
 ```cpp
 // While ループ
@@ -272,7 +282,9 @@ do {
 
 ### ループ制御
 
-Break と continue ステートメント。
+| 操作 | 構文 |
+| --- | --- |
+| Break と continue ステートメント。 | `if (done) break;` |
 
 ```cpp
 for (int i = 0; i < 10; i++) {
@@ -297,7 +309,9 @@ for (int i = 0; i < 3; i++) {
 
 ### 関数宣言と定義
 
-再利用可能なコードブロックの作成。
+| 操作 | 構文 |
+| --- | --- |
+| 再利用可能なコードブロックの作成。 | `int add(int a, int b) { return a + b; }` |
 
 ```cpp
 // 関数宣言 (プロトタイプ)
@@ -317,7 +331,9 @@ printMessage("Hello, functions!");
 
 ### 関数オーバーロード
 
-同じ名前を持つ複数の関数。
+| 操作 | 構文 |
+| --- | --- |
+| 同じ名前を持つ複数の関数。 | `double add(double a, double b) { return a + b; }` |
 
 ```cpp
 // パラメータの型が異なる
@@ -335,7 +351,9 @@ int multiply(int a, int b, int c) {
 
 ### デフォルトパラメータ
 
-関数パラメータにデフォルト値を指定する。
+| 操作 | 構文 |
+| --- | --- |
+| 関数パラメータにデフォルト値を指定する。 | `void greet(std::string name = "World");` |
 
 ```cpp
 void greet(string name, string greeting = "Hello") {
@@ -348,7 +366,9 @@ greet("Bob", "Good morning"); // カスタムの挨拶を使用
 
 ### 参照渡し
 
-関数パラメータを介した変数の変更。
+| 操作 | 構文 |
+| --- | --- |
+| 関数パラメータを介した変数の変更。 | `void increment(int& n) { ++n; }` |
 
 ```cpp
 // 値渡し (コピー)
@@ -369,7 +389,9 @@ void processLargeData(const vector<int>& data) {
 
 ### クラス定義
 
-属性とメソッドを持つカスタムデータ型の定義。
+| 操作 | 構文 |
+| --- | --- |
+| 属性とメソッドを持つカスタムデータ型の定義。 | `class Point { public: int x, y; };` |
 
 ```cpp
 class Rectangle {
@@ -400,7 +422,9 @@ public:
 
 ### オブジェクトの作成と使用
 
-クラスオブジェクトのインスタンス化と使用。
+| 操作 | 構文 |
+| --- | --- |
+| クラスオブジェクトのインスタンス化と使用。 | `Point point{1, 2};` |
 
 ```cpp
 // オブジェクトの作成
@@ -417,7 +441,9 @@ delete rect3; // メモリの解放
 
 ### 継承
 
-基底クラスから派生クラスを作成する。
+| 操作 | 構文 |
+| --- | --- |
+| 基底クラスから派生クラスを作成する。 | `class Dog : public Animal {};` |
 
 ```cpp
 class Shape {
@@ -444,7 +470,9 @@ public:
 
 ### ポリモーフィズム
 
-派生オブジェクトにアクセスするために基底クラスのポインタを使用する。
+| 操作 | 構文 |
+| --- | --- |
+| 派生オブジェクトにアクセスするために基底クラスのポインタを使用する。 | `virtual void draw() const = 0;` |
 
 ```cpp
 // 仮想関数とポリモーフィズム
@@ -461,7 +489,9 @@ for (Shape* shape : shapes) {
 
 ### 動的メモリ割り当て
 
-実行時におけるメモリの割り当てと解放。
+| 操作 | 構文 |
+| --- | --- |
+| 実行時におけるメモリの割り当てと解放。 | `auto data = std::make_unique<int[]>(n);` |
 
 ```cpp
 // 単一オブジェクト
@@ -484,7 +514,9 @@ if (large_array == nullptr) {
 
 ### スマートポインタ (C++11 以降)
 
-RAII による自動メモリ管理。
+| 操作 | 構文 |
+| --- | --- |
+| RAII による自動メモリ管理。 | `auto ptr = std::make_shared<int>(42);` |
 
 ```cpp
 #include <memory>
@@ -499,7 +531,9 @@ cout << sptr1.use_count() << endl; // 参照カウント
 
 ### 参照とポインタ
 
-オブジェクトに間接的にアクセスする 2 つの方法。
+| 操作 | 構文 |
+| --- | --- |
+| オブジェクトに間接的にアクセスする 2 つの方法。 | `int& ref = value;` |
 
 ```cpp
 int x = 10;
@@ -518,7 +552,9 @@ const int* const ptr3 = &x; // 両方変更不可
 
 ### スタックとヒープ
 
-メモリ割り当て戦略。
+| 操作 | 構文 |
+| --- | --- |
+| メモリ割り当て戦略。 | `auto heap = std::make_unique<int>(42);` |
 
 ```cpp
 // スタック割り当て (自動)
@@ -537,7 +573,11 @@ delete[] heap_array;
 
 ### コンテナ：Vector と String
 
-動的配列と文字列操作。
+<!-- quick: std::vector<int> ids{3, 1, 2}; -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 動的配列と文字列操作。 | `std::vector<int> ids{1, 2, 3};` |
 
 ```cpp
 #include <vector>
@@ -558,7 +598,9 @@ text.replace(6, 5, "C++"); // "World"を"C++"に置換
 
 ### コンテナ：Map と Set
 
-キーと値のペア、および一意の要素のための連想コンテナ。
+| 操作 | 構文 |
+| --- | --- |
+| キーと値のペア、および一意の要素のための連想コンテナ。 | `std::map<std::string, int> scores;` |
 
 ```cpp
 #include <map>
@@ -577,7 +619,11 @@ unique_nums.erase(1);
 
 ### アルゴリズム
 
-一般的な操作のための STL アルゴリズム。
+<!-- quick: std::sort(ids.begin(), ids.end()); -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 一般的な操作のための STL アルゴリズム。 | `std::sort(ids.begin(), ids.end());` |
 
 ```cpp
 #include <algorithm>
@@ -599,7 +645,9 @@ int count = count_if(nums.begin(), nums.end(),
 
 ### イテレータ
 
-コンテナ内を効率的に移動するためのナビゲーション。
+| 操作 | 構文 |
+| --- | --- |
+| コンテナ内を効率的に移動するためのナビゲーション。 | `auto it = ids.begin();` |
 
 ```cpp
 vector<string> words = {"hello", "world", "cpp"};
@@ -620,7 +668,9 @@ for (const auto& word : words) {
 
 ### ファイル入力：ファイルの読み取り
 
-テキストファイルからのデータ読み取り。
+| 操作 | 構文 |
+| --- | --- |
+| テキストファイルからのデータ読み取り。 | `std::ifstream in("data.txt");` |
 
 ```cpp
 #include <fstream>
@@ -648,7 +698,9 @@ if (!file.good()) {
 
 ### 文字列ストリーム処理
 
-文字列をストリームとして解析および操作する。
+| 操作 | 構文 |
+| --- | --- |
+| 文字列をストリームとして解析および操作する。 | `std::istringstream in(text);` |
 
 ```cpp
 #include <sstream>
@@ -669,7 +721,9 @@ string back_to_str = to_string(num);
 
 ### ファイル出力：ファイルへの書き込み
 
-テキストファイルへのデータ書き込み。
+| 操作 | 構文 |
+| --- | --- |
+| テキストファイルへのデータ書き込み。 | `std::ofstream out("data.txt");` |
 
 ```cpp
 // ファイルへの書き込み
@@ -692,7 +746,9 @@ for (int num : numbers) {
 
 ### ストリームの書式設定
 
-出力形式と精度を制御する。
+| 操作 | 構文 |
+| --- | --- |
+| 出力形式と精度を制御する。 | `std::cout << std::fixed << std::setprecision(2) << price;` |
 
 ```cpp
 #include <iomanip>
@@ -707,7 +763,9 @@ cout << hex << 255 << endl;                    // 16 進数：ff
 
 ### Try-Catch ブロック
 
-実行中に発生する可能性のある例外を処理する。
+| 操作 | 構文 |
+| --- | --- |
+| 実行中に発生する可能性のある例外を処理する。 | `try { run(); } catch (const std::exception& e) { log(e.what()); }` |
 
 ```cpp
 try {
@@ -733,7 +791,9 @@ try {
 
 ### カスタム例外のスロー
 
-独自の例外を作成してスローする。
+| 操作 | 構文 |
+| --- | --- |
+| 独自の例外を作成してスローする。 | `throw std::invalid_argument("Invalid input");` |
 
 ```cpp
 // カスタム例外クラス
@@ -761,7 +821,9 @@ try {
 
 ### RAII パターン
 
-安全なリソース管理のためのリソース取得は初期化。
+| 操作 | 構文 |
+| --- | --- |
+| 安全なリソース管理のためのリソース取得は初期化。 | `std::lock_guard<std::mutex> lock(mutex);` |
 
 ```cpp
 // スマートポインタによる RAII
@@ -793,7 +855,9 @@ public:
 
 ### アサーションとデバッグ
 
-プログラムの前提条件の検証とデバッグ。
+| 操作 | 構文 |
+| --- | --- |
+| プログラムの前提条件の検証とデバッグ。 | `assert(n > 0);` |
 
 ```cpp
 #include <cassert>
@@ -818,43 +882,32 @@ DBG_PRINT("Starting function");
 
 ### GCC/G++ コンパイル
 
-C++ 用の GNU コンパイラコレクション。
+<!-- quick: g++ -std=c++17 main.cpp -o app -->
 
-```bash
-# 基本的なコンパイル
-g++ -o program main.cpp
-# デバッグ情報付き
-g++ -g -o program main.cpp
-# 最適化レベル
-g++ -O2 -o program main.cpp
-# 複数のソースファイル
-g++ -o program main.cpp utils.cpp math.cpp
-# 追加のディレクトリを含める
-g++ -I/usr/local/include -o program main.cpp
-# ライブラリのリンク
-g++ -o program main.cpp -lm -lpthread
-```
+| 操作 | 構文 |
+| --- | --- |
+| 基本的なコンパイル | `g++ -o program main.cpp` |
+| デバッグ情報付き | `g++ -g -o program main.cpp` |
+| 最適化レベル | `g++ -O2 -o program main.cpp` |
+| 複数のソースファイル | `g++ -o program main.cpp utils.cpp math.cpp` |
+| 追加のディレクトリを含める | `g++ -I/usr/local/include -o program main.cpp` |
+| ライブラリのリンク | `g++ -o program main.cpp -lm -lpthread` |
 
 ### モダン C++ 標準
 
-特定の C++ 標準バージョンでのコンパイル。
-
-```bash
-# C++11標準
-g++ -std=c++11 -o program main.cpp
-# C++14標準
-g++ -std=c++14 -o program main.cpp
-# C++17標準 (推奨)
-g++ -std=c++17 -o program main.cpp
-# C++20標準 (最新)
-g++ -std=c++20 -o program main.cpp
-# すべての警告を有効にする
-g++ -Wall -Wextra -std=c++17 -o program main.cpp
-```
+| 操作 | 構文 |
+| --- | --- |
+| C++11標準 | `g++ -std=c++11 -o program main.cpp` |
+| C++14標準 | `g++ -std=c++14 -o program main.cpp` |
+| C++17標準 (推奨) | `g++ -std=c++17 -o program main.cpp` |
+| C++20標準 (最新) | `g++ -std=c++20 -o program main.cpp` |
+| すべての警告を有効にする | `g++ -Wall -Wextra -std=c++17 -o program main.cpp` |
 
 ### Makefile の基本
 
-make ユーティリティによるコンパイルの自動化。
+| 操作 | 構文 |
+| --- | --- |
+| make ユーティリティによるコンパイルの自動化。 | `make` |
 
 ```makefile
 # シンプルなMakefile
@@ -873,7 +926,9 @@ rm -f $(TARGET)
 
 ### 名前付け規則
 
-一貫した名前付けはコードの可読性を高めます。
+| 操作 | 構文 |
+| --- | --- |
+| 一貫した名前付けはコードの可読性を高めます。 | `constexpr int MaxSize = 100;` |
 
 ```cpp
 // 変数と関数：snake_case または camelCase
@@ -898,7 +953,9 @@ public:
 
 ### メモリ安全性
 
-一般的なメモリ関連のバグを防ぐ。
+| 操作 | 構文 |
+| --- | --- |
+| 一般的なメモリ関連のバグを防ぐ。 | `auto ptr = std::make_unique<int>(0);` |
 
 ```cpp
 // 生ポインタの代わりにスマートポインタを使用
@@ -919,7 +976,9 @@ if (ptr != nullptr) {
 
 ### パフォーマンスのヒント
 
-効率的な C++ コードの記述。
+| 操作 | 構文 |
+| --- | --- |
+| 効率的な C++ コードの記述。 | `items.reserve(100);` |
 
 ```cpp
 // 大きなオブジェクトは const 参照で渡す
@@ -941,7 +1000,9 @@ words.push_back(string("World")); // 構築してからコピー
 
 ### コードの整理
 
-保守性のためのコード構造。
+| 操作 | 構文 |
+| --- | --- |
+| 保守性のためのコード構造。 | `#include "utils.hpp"` |
 
 ```cpp
 // ヘッダーファイル (utils.h)
@@ -965,11 +1026,11 @@ double getRadius() const { return radius; }
 
 ## 関連リンク
 
-- <router-link to="/c-programming">C 言語 チートシート</router-link>
-- <router-link to="/java">Java チートシート</router-link>
-- <router-link to="/python">Python チートシート</router-link>
-- <router-link to="/javascript">JavaScript チートシート</router-link>
-- <router-link to="/golang">Golang チートシート</router-link>
-- <router-link to="/linux">Linux チートシート</router-link>
-- <router-link to="/shell">Shell チートシート</router-link>
-- <router-link to="/devops">DevOps チートシート</router-link>
+- [C 言語 チートシート](./c-programming.md)
+- [Java チートシート](./java.md)
+- [Python チートシート](./python.md)
+- [JavaScript チートシート](./javascript.md)
+- [Golang チートシート](./golang.md)
+- [Linux チートシート](./linux.md)
+- [Shell チートシート](./shell.md)
+- [DevOps チートシート](./devops.md)

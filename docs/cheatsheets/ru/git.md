@@ -1,605 +1,401 @@
 ---
+reference: commands
 title: 'Шпаргалка по командам Git | LabEx'
-description: 'Шпаргалка по командам Git для контроля версий. Быстрый справочник по git init, clone, add, commit, branch, merge, rebase, remote, stash, log, reset и рабочим процессам GitHub.'
+description: 'Проверьте изменения перед коммитом, сравните ветки и просмотрите историю. Уберите файл из индекса, сохранив правки в рабочем каталоге.'
 pdfUrl: '/cheatsheets/pdf/git-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Шпаргалка по командам Git
-</base-title>
+# Шпаргалка по командам Git
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ru/learn/git">Практикуйте команды Git в лабораториях</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Используйте эту шпаргалку по командам Git как быстрый справочник для ежедневного контроля версий. Она охватывает настройку репозитория, staging, коммиты, ветки, слияния, rebase, remotes, stash, просмотр истории, команды отмены и совместную работу в GitHub.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Практикуйте команды Git в лабораториях](https://labex.io/ru/learn/git)
+>
+> Используйте эту шпаргалку по командам Git как быстрый справочник для ежедневного контроля версий. Она охватывает настройку репозитория, staging, коммиты, ветки, слияния, rebase, remotes, stash, просмотр истории, команды отмены и совместную работу в GitHub.
 
 ## Настройка и Конфигурация Репозитория
 
 ### Инициализация Репозитория: `git init`
 
-Создает новый репозиторий Git в текущем каталоге.
-
-```bash
-# Инициализировать новый репозиторий
-git init
-# Инициализировать в новом каталоге
-git init project-name
-# Инициализировать "голый" репозиторий (без рабочей директории)
-git init --bare
-# Использовать пользовательский каталог шаблонов
-git init --template=path
-```
+| Команда | Действие |
+| --- | --- |
+| `git init` | Инициализировать новый репозиторий |
+| `git init project-name` | Инициализировать в новом каталоге |
+| `git init --bare` | Инициализировать "голый" репозиторий (без рабочей директории) |
+| `git init --template=path` | Использовать пользовательский каталог шаблонов |
 
 ### Клонирование Репозитория: `git clone`
 
-Создает локальную копию удаленного репозитория.
-
-```bash
-# Клонировать через HTTPS
-git clone https://github.com/user/repo.git
-# Клонировать через SSH
-git clone git@github.com:user/repo.git
-# Клонировать с пользовательским именем
-git clone repo.git local-name
-# Неполное клонирование (только последний коммит)
-git clone --depth 1 repo.git
-```
+| Команда | Действие |
+| --- | --- |
+| `git clone https://github.com/user/repo.git` | Клонировать через HTTPS |
+| `git clone git@github.com:user/repo.git` | Клонировать через SSH |
+| `git clone repo.git local-name` | Клонировать с пользовательским именем |
+| `git clone --depth 1 repo.git` | Неполное клонирование (только последний коммит) |
 
 ### Глобальная Конфигурация: `git config`
 
-Настройка информации о пользователе и предпочтений глобально.
-
-```bash
-git config --global user.name "Your Name"
-git config --global user.email "your.email@example.com"
-git config --global init.defaultBranch main
-# Просмотреть все настройки конфигурации
-git config --list
-```
+| Команда | Действие |
+| --- | --- |
+| `git config --global user.name "Your Name"` | Имя автора |
+| `git config --global user.email "your.email@example.com"` | Почта автора |
+| `git config --global init.defaultBranch main` | Основная ветка |
+| `git config --list` | Просмотреть все настройки конфигурации |
 
 ### Локальная Конфигурация: `git config --local`
 
-Установка конфигурации, специфичной для репозитория.
-
-```bash
-# Установить только для текущего репозитория
-git config user.name "Project Name"
-# Электронная почта для проекта
-git config user.email "project@example.com"
-```
+| Команда | Действие |
+| --- | --- |
+| `git config user.name "Project Name"` | Установить только для текущего репозитория |
+| `git config user.email "project@example.com"` | Электронная почта для проекта |
 
 ### Управление Удаленными Репозиториями: `git remote`
 
-Управление подключениями к удаленным репозиториям.
-
-```bash
-# Добавить удаленный репозиторий
-git remote add origin https://github.com/user/repo.git
-# Вывести список всех удаленных репозиториев с URL
-git remote -v
-# Показать подробную информацию об удаленном репозитории
-git remote show origin
-# Переименовать удаленный репозиторий
-git remote rename origin upstream
-# Удалить удаленный репозиторий
-git remote remove upstream
-```
+| Команда | Действие |
+| --- | --- |
+| `git remote add origin https://github.com/user/repo.git` | Добавить удаленный репозиторий |
+| `git remote -v` | Вывести список всех удаленных репозиториев с URL |
+| `git remote show origin` | Показать подробную информацию об удаленном репозитории |
+| `git remote rename origin upstream` | Переименовать удаленный репозиторий |
+| `git remote remove upstream` | Удалить удаленный репозиторий |
 
 ### Хранение Учетных Данных: `git config credential`
 
-Сохранение учетных данных аутентификации для избежания повторного входа.
-
-```bash
-# Кэшировать на 15 минут
-git config --global credential.helper cache
-# Сохранить на постоянной основе
-git config --global credential.helper store
-# Кэшировать на 1 час
-git config --global credential.helper 'cache --timeout=3600'
-```
+| Команда | Действие |
+| --- | --- |
+| `git config --global credential.helper cache` | Кэшировать на 15 минут |
+| `git config --global credential.helper store` | Хранить открытым текстом |
+| `git config --global credential.helper 'cache --timeout=3600'` | Кэшировать на 1 час |
 
 ## Информация о Репозитории и Статус
 
 ### Проверка Статуса: `git status`
 
-Отображает текущее состояние рабочей директории и области проиндексированных изменений (staging area).
+<!-- quick: git status -sb -->
 
-```bash
-# Полная информация о статусе
-git status
-# Короткий формат статуса
-git status -s
-# Формат, пригодный для машинной обработки
-git status --porcelain
-# Также показывать игнорируемые файлы
-git status --ignored
-```
+| Команда | Действие |
+| --- | --- |
+| `git status` | Полная информация о статусе |
+| `git status -s` | Короткий формат статуса |
+| `git status --porcelain` | Формат, пригодный для машинной обработки |
+| `git status --ignored` | Также показывать игнорируемые файлы |
 
 ### Просмотр Различий: `git diff`
 
-Показывает изменения между различными состояниями вашего репозитория.
+<!-- quick: git diff -->
 
-```bash
-# Изменения в рабочей директории по сравнению с областью проиндексированных изменений
-git diff
-# Изменения в области проиндексированных изменений по сравнению с последним коммитом
-git diff --staged
-# Все незафиксированные изменения
-git diff HEAD
-# Изменения в конкретном файле
-git diff file.txt
-```
+| Команда | Действие |
+| --- | --- |
+| `git diff` | Изменения в рабочей директории по сравнению с областью проиндексированных изменений |
+| `git diff --staged` | Изменения в области проиндексированных изменений по сравнению с последним коммитом |
+| `git diff HEAD` | Все незафиксированные изменения |
+| `git diff file.txt` | Изменения в конкретном файле |
 
 ### Просмотр Истории: `git log`
 
-Отображает историю коммитов и временную шкалу репозитория.
+<!-- quick: git log --oneline -10 -->
 
-```bash
-# Полная история коммитов
-git log
-# Сжатый однострочный формат
-git log --oneline
-# Показать последние 5 коммитов
-git log -5
-# Визуальный граф ветвей
-git log --graph --all
-```
+| Команда | Действие |
+| --- | --- |
+| `git log` | Полная история коммитов |
+| `git log --oneline` | Сжатый однострочный формат |
+| `git log -5` | Показать последние 5 коммитов |
+| `git log --graph --all` | Визуальный граф ветвей |
 
 ## Индексация и Фиксация Изменений
 
 ### Индексация Файлов: `git add`
 
-Добавляет изменения в область проиндексированных изменений для следующего коммита.
-
-```bash
-# Индексировать конкретный файл
-git add file.txt
-# Индексировать все изменения в текущем каталоге
-git add .
-# Индексировать все изменения (включая удаления)
-git add -A
-# Индексировать все JavaScript файлы
-git add *.js
-# Интерактивная индексация (режим патча)
-git add -p
-```
+| Команда | Действие |
+| --- | --- |
+| `git add file.txt` | Индексировать конкретный файл |
+| `git add .` | Индексировать все изменения в текущем каталоге |
+| `git add -A` | Индексировать все изменения (включая удаления) |
+| `git add *.js` | Индексировать все JavaScript файлы |
+| `git add -p` | Интерактивная индексация (режим патча) |
 
 ### Фиксация Изменений: `git commit`
 
-Сохраняет проиндексированные изменения в репозитории с описательным сообщением.
+| Команда | Действие |
+| --- | --- |
+| `git commit -m "Add user authentication"` | Коммит с сообщением |
+| `git commit -a -m "Update docs"` | Индексировать и зафиксировать измененные файлы |
+| `git commit --amend` | Изменить последний коммит |
+| `git commit --no-edit --amend` | Изменить без изменения сообщения |
 
-```bash
-# Коммит с сообщением
-git commit -m "Add user authentication"
-# Индексировать и зафиксировать измененные файлы
-git commit -a -m "Update docs"
-# Изменить последний коммит
-git commit --amend
-# Изменить без изменения сообщения
-git commit --no-edit --amend
-```
+:::quiz git-commit-1
+Что делает `git commit -m "message"`?
 
-<BaseQuiz id="git-commit-1" correct="A">
-  <template #question>
-    Что делает <code>git commit -m "message"</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Создает новый коммит с указанным сообщением</BaseQuizOption>
-  <BaseQuizOption value="B">Индексирует все изменения в рабочей директории</BaseQuizOption>
-  <BaseQuizOption value="C">Отправляет изменения в удаленный репозиторий</BaseQuizOption>
-  <BaseQuizOption value="D">Создает новую ветку</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Команда <code>git commit -m</code> создает новый коммит с проиндексированными изменениями и сохраняет их в истории репозитория с предоставленным сообщением. Она не отправляет изменения в удаленный репозиторий и не создает ветки.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [x] Создает новый коммит с указанным сообщением
+- [ ] Индексирует все изменения в рабочей директории
+- [ ] Отправляет изменения в удаленный репозиторий
+- [ ] Создает новую ветку
+
+Команда `git commit -m` создает новый коммит с проиндексированными изменениями и сохраняет их в истории репозитория с предоставленным сообщением. Она не отправляет изменения в удаленный репозиторий и не создает ветки.
+:::
 
 ### Отмена Индексации Файлов: `git reset`
 
-Удаляет файлы из области проиндексированных изменений или отменяет коммиты.
+<!-- quick: git restore --staged README.md -->
 
-```bash
-# Отменить индексацию конкретного файла
-git reset file.txt
-# Отменить индексацию всех файлов
-git reset
-# Отменить последний коммит, сохранив изменения проиндексированными
-git reset --soft HEAD~1
-# Отменить последний коммит, отбросив изменения
-git reset --hard HEAD~1
-```
+| Команда | Действие |
+| --- | --- |
+| `git reset file.txt` | Отменить индексацию конкретного файла |
+| `git reset` | Отменить индексацию всех файлов |
+| `git reset --soft HEAD~1` | Отменить последний коммит, сохранив изменения проиндексированными |
+| `git reset --hard HEAD~1` | Отменить последний коммит, отбросив изменения |
 
 ### Отбрасывание Изменений: `git checkout` / `git restore`
 
-Возвращает изменения в рабочей директории к состоянию последнего коммита.
-
-```bash
-# Отбросить изменения в файле (старый синтаксис)
-git checkout -- file.txt
-# Отбросить изменения в файле (новый синтаксис)
-git restore file.txt
-# Отменить индексацию файла (новый синтаксис)
-git restore --staged file.txt
-# Отбросить все незафиксированные изменения
-git checkout .
-```
+| Команда | Действие |
+| --- | --- |
+| `git checkout -- file.txt` | Отбросить изменения в файле (старый синтаксис) |
+| `git restore file.txt` | Отбросить изменения в файле (новый синтаксис) |
+| `git restore --staged file.txt` | Отменить индексацию файла (новый синтаксис) |
+| `git checkout .` | Отбросить все незафиксированные изменения |
 
 ## Операции с Ветками
 
 ### Список Ветвей: `git branch`
 
-Просмотр и управление ветвями репозитория.
+<!-- quick: git branch -a -->
 
-```bash
-# Вывести список локальных веток
-git branch
-# Вывести список всех веток (локальных и удаленных)
-git branch -a
-# Вывести список только удаленных веток
-git branch -r
-# Показать последний коммит в каждой ветке
-git branch -v
-```
+| Команда | Действие |
+| --- | --- |
+| `git branch` | Вывести список локальных веток |
+| `git branch -a` | Вывести список всех веток (локальных и удаленных) |
+| `git branch -r` | Вывести список только удаленных веток |
+| `git branch -v` | Показать последний коммит в каждой ветке |
 
 ### Создание и Переключение: `git checkout` / `git switch`
 
-Создание новых веток и переключение между ними.
+<!-- quick: git switch -c feature/login -->
 
-```bash
-# Создать новую ветку и переключиться на нее
-git checkout -b feature-branch
-# Создать и переключиться (новый синтаксис)
-git switch -c feature-branch
-# Переключиться на существующую ветку
-git checkout main
-# Переключиться на существующую ветку (новый синтаксис)
-git switch main
-```
+| Команда | Действие |
+| --- | --- |
+| `git checkout -b feature-branch` | Создать новую ветку и переключиться на нее |
+| `git switch -c feature-branch` | Создать и переключиться (новый синтаксис) |
+| `git checkout main` | Переключиться на существующую ветку |
+| `git switch main` | Переключиться на существующую ветку (новый синтаксис) |
 
-<BaseQuiz id="git-branch-1" correct="B">
-  <template #question>
-    Что делает <code>git checkout -b feature-branch</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Удаляет ветку feature-branch</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Создает новую ветку с именем feature-branch и переключается на нее</BaseQuizOption>
-  <BaseQuizOption value="C">Объединяет feature-branch с текущей веткой</BaseQuizOption>
-  <BaseQuizOption value="D">Показывает историю коммитов feature-branch</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Флаг <code>-b</code> создает новую ветку, а <code>checkout</code> переключается на нее. Эта команда объединяет обе операции: создание ветки и немедленное переключение на нее.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz git-branch-1
+Что делает `git checkout -b feature-branch`?
+
+- [ ] Удаляет ветку feature-branch
+- [x] Создает новую ветку с именем feature-branch и переключается на нее
+- [ ] Объединяет feature-branch с текущей веткой
+- [ ] Показывает историю коммитов feature-branch
+
+Флаг `-b` создает новую ветку, а `checkout` переключается на нее. Эта команда объединяет обе операции: создание ветки и немедленное переключение на нее.
+:::
 
 ### Слияние Ветвей: `git merge`
 
-Объединение изменений из разных веток.
-
-```bash
-# Объединить feature-branch с текущей веткой
-git merge feature-branch
-# Принудительное слияние с созданием коммита
-git merge --no-ff feature-branch
-# Сжать коммиты перед слиянием
-git merge --squash feature-branch
-```
+| Команда | Действие |
+| --- | --- |
+| `git merge feature-branch` | Объединить feature-branch с текущей веткой |
+| `git merge --no-ff feature-branch` | Принудительное слияние с созданием коммита |
+| `git merge --squash feature-branch` | Сжать коммиты перед слиянием |
 
 ### Удаление Ветвей: `git branch -d`
 
-Удаление веток, которые больше не нужны.
-
-```bash
-# Удалить объединенную ветку
-git branch -d feature-branch
-# Принудительное удаление необъединенной ветки
-git branch -D feature-branch
-# Удалить удаленную ветку
-git push origin --delete feature-branch
-```
+| Команда | Действие |
+| --- | --- |
+| `git branch -d feature-branch` | Удалить объединенную ветку |
+| `git branch -D feature-branch` | Принудительное удаление необъединенной ветки |
+| `git push origin --delete feature-branch` | Удалить удаленную ветку |
 
 ## Операции с Удаленным Репозиторием
 
 ### Получение Обновлений: `git fetch`
 
-Загружает изменения из удаленного репозитория без слияния.
+<!-- quick: git fetch origin -->
 
-```bash
-# Получить изменения из удаленного репозитория по умолчанию
-git fetch
-# Получить изменения из конкретного удаленного репозитория
-git fetch origin
-# Получить изменения из всех удаленных репозиториев
-git fetch --all
-# Получить конкретную ветку
-git fetch origin main
-```
+| Команда | Действие |
+| --- | --- |
+| `git fetch` | Получить изменения из удаленного репозитория по умолчанию |
+| `git fetch origin` | Получить изменения из конкретного удаленного репозитория |
+| `git fetch --all` | Получить изменения из всех удаленных репозиториев |
+| `git fetch origin main` | Получить конкретную ветку |
 
 ### Загрузка Изменений: `git pull`
 
-Загружает и объединяет изменения из удаленного репозитория.
+| Команда | Действие |
+| --- | --- |
+| `git pull` | Загрузить из отслеживаемой ветки |
+| `git pull origin main` | Загрузить из конкретной удаленной ветки |
+| `git pull --rebase` | Загрузить с использованием rebase вместо merge |
+| `git pull --ff-only` | Только fast-forward, без коммитов слияния |
 
-```bash
-# Загрузить из отслеживаемой ветки
-git pull
-# Загрузить из конкретной удаленной ветки
-git pull origin main
-# Загрузить с использованием rebase вместо merge
-git pull --rebase
-# Только fast-forward, без коммитов слияния
-git pull --ff-only
-```
+:::quiz git-pull-1
+В чем разница между `git fetch` и `git pull`?
 
-<BaseQuiz id="git-pull-1" correct="C">
-  <template #question>
-    В чем разница между <code>git fetch</code> и <code>git pull</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Разницы нет; они делают одно и то же</BaseQuizOption>
-  <BaseQuizOption value="B">git fetch отправляет изменения, git pull загружает изменения</BaseQuizOption>
-  <BaseQuizOption value="C" correct>git fetch загружает изменения без слияния, git pull загружает и объединяет изменения</BaseQuizOption>
-  <BaseQuizOption value="D">git fetch работает с локальными репозиториями, git pull работает с удаленными</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>git fetch</code> загружает изменения из удаленного репозитория, но не объединяет их с вашей текущей веткой. <code>git pull</code> выполняет обе операции: он получает изменения, а затем объединяет их с вашей текущей веткой.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Разницы нет; они делают одно и то же
+- [ ] git fetch отправляет изменения, git pull загружает изменения
+- [x] git fetch загружает изменения без слияния, git pull загружает и объединяет изменения
+- [ ] git fetch работает с локальными репозиториями, git pull работает с удаленными
+
+`git fetch` загружает изменения из удаленного репозитория, но не объединяет их с вашей текущей веткой. `git pull` выполняет обе операции: он получает изменения, а затем объединяет их с вашей текущей веткой.
+:::
 
 ### Отправка Изменений: `git push`
 
-Загружает локальные коммиты в удаленный репозиторий.
+| Команда | Действие |
+| --- | --- |
+| `git push` | Отправить в отслеживаемую ветку |
+| `git push origin main` | Отправить в конкретную удаленную ветку |
+| `git push -u origin feature` | Отправить и установить отслеживание (upstream) |
+| `git push --force-with-lease` | Принудительная отправка с безопасной проверкой |
 
-```bash
-# Отправить в отслеживаемую ветку
-git push
-# Отправить в конкретную удаленную ветку
-git push origin main
-# Отправить и установить отслеживание (upstream)
-git push -u origin feature
-# Принудительная отправка с безопасной проверкой
-git push --force-with-lease
-```
+:::quiz git-push-1
+Что делает `git push -u origin feature`?
 
-<BaseQuiz id="git-push-1" correct="D">
-  <template #question>
-    Что делает <code>git push -u origin feature</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Удаляет ветку feature из удаленного репозитория</BaseQuizOption>
-  <BaseQuizOption value="B">Загружает изменения из ветки feature</BaseQuizOption>
-  <BaseQuizOption value="C">Объединяет ветку feature с main</BaseQuizOption>
-  <BaseQuizOption value="D" correct>Отправляет ветку feature в origin и настраивает отслеживание</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Флаг <code>-u</code> (или <code>--set-upstream</code>) отправляет ветку в удаленный репозиторий и настраивает отслеживание, чтобы будущие команды <code>git push</code> и <code>git pull</code> знали, какую удаленную ветку использовать.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Удаляет ветку feature из удаленного репозитория
+- [ ] Загружает изменения из ветки feature
+- [ ] Объединяет ветку feature с main
+- [x] Отправляет ветку feature в origin и настраивает отслеживание
+
+Флаг `-u` (или `--set-upstream`) отправляет ветку в удаленный репозиторий и настраивает отслеживание, чтобы будущие команды `git push` и `git pull` знали, какую удаленную ветку использовать.
+:::
 
 ### Отслеживание Удаленных Ветвей: `git branch --track`
 
-Настройка отслеживания между локальными и удаленными ветвями.
-
-```bash
-# Установить отслеживание
-git branch --set-upstream-to=origin/main main
-# Отслеживать удаленную ветку
-git checkout -b local-branch origin/remote-branch
-```
+| Команда | Действие |
+| --- | --- |
+| `git branch --set-upstream-to=origin/main main` | Установить отслеживание |
+| `git checkout -b local-branch origin/remote-branch` | Отслеживать удаленную ветку |
 
 ## Стейшинг и Временное Хранение
 
 ### Стейшинг Изменений: `git stash`
 
-Временно сохраняет незафиксированные изменения для последующего использования.
-
-```bash
-# Стейшинг текущих изменений
-git stash
-# Стейшинг с сообщением
-git stash save "Work in progress on feature X"
-# Включая неотслеживаемые файлы
-git stash -u
-# Стейшинг только не проиндексированных изменений
-git stash --keep-index
-```
+| Команда | Действие |
+| --- | --- |
+| `git stash` | Стейшинг текущих изменений |
+| `git stash save "Work in progress on feature X"` | Стейшинг с сообщением |
+| `git stash -u` | Включая неотслеживаемые файлы |
+| `git stash --keep-index` | Стейшинг только не проиндексированных изменений |
 
 ### Список Стейшей: `git stash list`
 
-Просмотр всех сохраненных стейшей.
+<!-- quick: git stash list -->
 
-```bash
-# Показать все стейши
-git stash list
-# Показать изменения в последнем стейше
-git stash show
-# Показать изменения в конкретном стейше
-git stash show stash@{1}
-```
+| Команда | Действие |
+| --- | --- |
+| `git stash list` | Показать все стейши |
+| `git stash show` | Показать изменения в последнем стейше |
+| `git stash show stash@{1}` | Показать изменения в конкретном стейше |
 
 ### Применение Стейшей: `git stash apply`
 
-Восстановление ранее сохраненных изменений.
+| Команда | Действие |
+| --- | --- |
+| `git stash apply` | Применить последний стейш |
+| `git stash apply stash@{1}` | Применить конкретный стейш |
+| `git stash pop` | Применить и удалить последний стейш |
+| `git stash drop` | Удалить последний стейш |
+| `git stash branch new-branch stash@{1}` | Создать ветку из стейша |
+| `git stash clear` | Удалить все стейши |
 
-```bash
-# Применить последний стейш
-git stash apply
-# Применить конкретный стейш
-git stash apply stash@{1}
-# Применить и удалить последний стейш
-git stash pop
-# Удалить последний стейш
-git stash drop
-# Создать ветку из стейша
-git stash branch new-branch stash@{1}
-# Удалить все стейши
-git stash clear
-```
+:::quiz git-stash-1
+В чем разница между `git stash apply` и `git stash pop`?
 
-<BaseQuiz id="git-stash-1" correct="B">
-  <template #question>
-    В чем разница между <code>git stash apply</code> и <code>git stash pop</code>?
-  </template>
-  
-  <BaseQuizOption value="A">git stash apply удаляет стейш, git stash pop оставляет его</BaseQuizOption>
-  <BaseQuizOption value="B" correct>git stash apply оставляет стейш, git stash pop удаляет его после применения</BaseQuizOption>
-  <BaseQuizOption value="C">git stash apply работает с удаленными репозиториями, git stash pop работает локально</BaseQuizOption>
-  <BaseQuizOption value="D">Разницы нет; они делают одно и то же</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>git stash apply</code> восстанавливает стейшированные изменения, но оставляет стейш в списке. <code>git stash pop</code> применяет стейш, а затем удаляет его из списка стейшей, что полезно, когда стейш больше не нужен.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] git stash apply удаляет стейш, git stash pop оставляет его
+- [x] git stash apply оставляет стейш, git stash pop удаляет его после применения
+- [ ] git stash apply работает с удаленными репозиториями, git stash pop работает локально
+- [ ] Разницы нет; они делают одно и то же
+
+`git stash apply` восстанавливает стейшированные изменения, но оставляет стейш в списке. `git stash pop` применяет стейш, а затем удаляет его из списка стейшей, что полезно, когда стейш больше не нужен.
+:::
 
 ## Анализ Истории и Лога
 
 ### Просмотр Истории Коммитов: `git log`
 
-Исследование истории репозитория с различными опциями форматирования.
-
-```bash
-# Визуальная история ветвей
-git log --oneline --graph --all
-# Коммиты от конкретного автора
-git log --author="John Doe"
-# Недавние коммиты
-git log --since="2 weeks ago"
-# Поиск по сообщениям коммитов
-git log --grep="bug fix"
-```
+| Команда | Действие |
+| --- | --- |
+| `git log --oneline --graph --all` | Визуальная история ветвей |
+| `git log --author="John Doe"` | Коммиты от конкретного автора |
+| `git log --since="2 weeks ago"` | Недавние коммиты |
+| `git log --grep="bug fix"` | Поиск по сообщениям коммитов |
 
 ### Аннотация и Авторство: `git blame`
 
-Показывает, кто и когда изменил каждую строку файла.
-
-```bash
-# Показать авторство построчно
-git blame file.txt
-# Аннотация конкретных строк
-git blame -L 10,20 file.txt
-# Альтернатива blame
-git annotate file.txt
-```
+| Команда | Действие |
+| --- | --- |
+| `git blame file.txt` | Показать авторство построчно |
+| `git blame -L 10,20 file.txt` | Аннотация конкретных строк |
+| `git annotate file.txt` | Альтернатива blame |
 
 ### Поиск по Репозиторию: `git grep`
 
-Поиск текстовых шаблонов по истории репозитория.
-
-```bash
-# Поиск текста в отслеживаемых файлах
-git grep "function"
-# Поиск с номерами строк
-git grep -n "TODO"
-# Поиск в проиндексированных файлах
-git grep --cached "bug"
-```
+| Команда | Действие |
+| --- | --- |
+| `git grep "function"` | Поиск текста в отслеживаемых файлах |
+| `git grep -n "TODO"` | Поиск с номерами строк |
+| `git grep --cached "bug"` | Поиск в проиндексированных файлах |
 
 ### Детали Коммита: `git show`
 
-Отображение подробной информации о конкретных коммитах.
-
-```bash
-# Показать детали последнего коммита
-git show
-# Показать предыдущий коммит
-git show HEAD~1
-# Показать конкретный коммит по хешу
-git show abc123
-# Показать коммит со статистикой по файлам
-git show --stat
-```
+| Команда | Действие |
+| --- | --- |
+| `git show` | Показать детали последнего коммита |
+| `git show HEAD~1` | Показать предыдущий коммит |
+| `git show abc123` | Показать конкретный коммит по хешу |
+| `git show --stat` | Показать коммит со статистикой по файлам |
 
 ## Отмена Изменений и Редактирование Истории
 
 ### Отмена Коммитов: `git revert`
 
-Создает новые коммиты, которые безопасно отменяют предыдущие изменения.
-
-```bash
-# Отменить последний коммит
-git revert HEAD
-# Отменить конкретный коммит
-git revert abc123
-# Отменить диапазон коммитов
-git revert HEAD~3..HEAD
-# Отменить без автоматического создания коммита
-git revert --no-commit abc123
-```
+| Команда | Действие |
+| --- | --- |
+| `git revert HEAD` | Отменить последний коммит |
+| `git revert abc123` | Отменить конкретный коммит |
+| `git revert HEAD~3..HEAD` | Отменить диапазон коммитов |
+| `git revert --no-commit abc123` | Отменить без автоматического создания коммита |
 
 ### Сброс Истории: `git reset`
 
-Перемещает указатель ветки и, при необходимости, изменяет рабочую директорию.
-
-```bash
-# Отменить коммит, сохранив изменения проиндексированными
-git reset --soft HEAD~1
-# Отменить коммит и индексацию
-git reset --mixed HEAD~1
-# Отменить коммит, индексацию и рабочую директорию
-git reset --hard HEAD~1
-```
+| Команда | Действие |
+| --- | --- |
+| `git reset --soft HEAD~1` | Отменить коммит, сохранив изменения проиндексированными |
+| `git reset --mixed HEAD~1` | Отменить коммит и индексацию |
+| `git reset --hard HEAD~1` | Отменить коммит, индексацию и рабочую директорию |
 
 ### Интерактивный Rebase: `git rebase -i`
 
-Интерактивное редактирование, переупорядочивание или сжатие коммитов.
-
-```bash
-# Интерактивный rebase последних 3 коммитов
-git rebase -i HEAD~3
-# Rebase текущей ветки на main
-git rebase -i main
-# Продолжить после разрешения конфликтов
-git rebase --continue
-# Отменить операцию rebase
-git rebase --abort
-```
+| Команда | Действие |
+| --- | --- |
+| `git rebase -i HEAD~3` | Интерактивный rebase последних 3 коммитов |
+| `git rebase -i main` | Rebase текущей ветки на main |
+| `git rebase --continue` | Продолжить после разрешения конфликтов |
+| `git rebase --abort` | Отменить операцию rebase |
 
 ### Cherry-pick: `git cherry-pick`
 
-Применение конкретных коммитов из других веток.
-
-```bash
-# Применить конкретный коммит к текущей ветке
-git cherry-pick abc123
-# Применить диапазон коммитов
-git cherry-pick abc123..def456
-# Cherry-pick без создания коммита
-git cherry-pick -n abc123
-```
+| Команда | Действие |
+| --- | --- |
+| `git cherry-pick abc123` | Применить конкретный коммит к текущей ветке |
+| `git cherry-pick abc123..def456` | Применить диапазон коммитов |
+| `git cherry-pick -n abc123` | Cherry-pick без создания коммита |
 
 ## Разрешение Конфликтов
 
 ### Конфликты Слияния: Процесс Разрешения
 
-Шаги для разрешения конфликтов во время операций слияния.
-
-```bash
-# Проверить конфликтные файлы
-git status
-# Отметить конфликт как разрешенный
-git add resolved-file.txt
-# Завершить слияние
-git commit
-# Отменить слияние и вернуться к предыдущему состоянию
-git merge --abort
-```
+| Команда | Действие |
+| --- | --- |
+| `git status` | Проверить конфликтные файлы |
+| `git add resolved-file.txt` | Отметить конфликт как разрешенный |
+| `git commit` | Завершить слияние |
+| `git merge --abort` | Отменить слияние и вернуться к предыдущему состоянию |
 
 ### Инструменты Слияния: `git mergetool`
 
-Запуск внешних инструментов для визуального разрешения конфликтов.
-
-```bash
-# Запустить инструмент слияния по умолчанию
-git mergetool
-# Установить инструмент слияния по умолчанию
-git config --global merge.tool vimdiff
-# Использовать конкретный инструмент для этого слияния
-git mergetool --tool=meld
-```
+| Команда | Действие |
+| --- | --- |
+| `git mergetool` | Запустить инструмент слияния по умолчанию |
+| `git config --global merge.tool vimdiff` | Установить инструмент слияния по умолчанию |
+| `git mergetool --tool=meld` | Использовать конкретный инструмент для этого слияния |
 
 ### Маркеры Конфликтов: Понимание Формата
 
@@ -622,171 +418,110 @@ git commit
 
 ### Инструменты Diff: `git difftool`
 
-Использование внешних инструментов diff для лучшей визуализации конфликтов.
-
-```bash
-# Запустить инструмент diff для изменений
-git difftool
-# Установить инструмент diff по умолчанию
-git config --global diff.tool vimdiff
-```
+| Команда | Действие |
+| --- | --- |
+| `git difftool` | Запустить инструмент diff для изменений |
+| `git config --global diff.tool vimdiff` | Установить инструмент diff по умолчанию |
 
 ## Тегирование и Релизы
 
 ### Создание Тегов: `git tag`
 
-Пометка конкретных коммитов метками версий.
-
-```bash
-# Создать легковесный тег
-git tag v1.0
-# Создать аннотированный тег
-git tag -a v1.0 -m "Version 1.0 release"
-# Тегировать конкретный коммит
-git tag -a v1.0 abc123
-# Создать подписанный тег
-git tag -s v1.0
-```
+| Команда | Действие |
+| --- | --- |
+| `git tag v1.0` | Создать легковесный тег |
+| `git tag -a v1.0 -m "Version 1.0 release"` | Создать аннотированный тег |
+| `git tag -a v1.0 abc123` | Тегировать конкретный коммит |
+| `git tag -s v1.0` | Создать подписанный тег |
 
 ### Список и Просмотр Тегов: `git tag -l`
 
-Просмотр существующих тегов и их информации.
-
-```bash
-# Вывести список всех тегов
-git tag
-# Вывести список тегов, соответствующих шаблону
-git tag -l "v1.*"
-# Показать детали тега
-git show v1.0
-```
+| Команда | Действие |
+| --- | --- |
+| `git tag` | Вывести список всех тегов |
+| `git tag -l "v1.*"` | Вывести список тегов, соответствующих шаблону |
+| `git show v1.0` | Показать детали тега |
 
 ### Отправка Тегов: `git push --tags`
 
-Отправка тегов в удаленные репозитории.
-
-```bash
-# Отправить конкретный тег
-git push origin v1.0
-# Отправить все теги
-git push --tags
-# Отправить все теги в конкретный удаленный репозиторий
-git push origin --tags
-```
+| Команда | Действие |
+| --- | --- |
+| `git push origin v1.0` | Отправить конкретный тег |
+| `git push --tags` | Отправить все теги |
+| `git push origin --tags` | Отправить все теги в конкретный удаленный репозиторий |
 
 ### Удаление Тегов: `git tag -d`
 
-Удаление тегов из локальных и удаленных репозиториев.
-
-```bash
-# Удалить локальный тег
-git tag -d v1.0
-# Удалить удаленный тег
-git push origin --delete tag v1.0
-# Альтернативный синтаксис удаления
-git push origin :refs/tags/v1.0
-```
+| Команда | Действие |
+| --- | --- |
+| `git tag -d v1.0` | Удалить локальный тег |
+| `git push origin --delete tag v1.0` | Удалить удаленный тег |
+| `git push origin :refs/tags/v1.0` | Альтернативный синтаксис удаления |
 
 ## Конфигурация и Псевдонимы Git
 
 ### Просмотр Конфигурации: `git config --list`
 
-Отображение текущих настроек конфигурации Git.
-
-```bash
-# Показать все настройки конфигурации
-git config --list
-# Показать только глобальные настройки
-git config --global --list
-# Показать настройки, специфичные для репозитория
-git config --local --list
-# Показать конкретную настройку
-git config user.name
-```
+| Команда | Действие |
+| --- | --- |
+| `git config --list` | Показать все настройки конфигурации |
+| `git config --global --list` | Показать только глобальные настройки |
+| `git config --local --list` | Показать настройки, специфичные для репозитория |
+| `git config user.name` | Показать конкретную настройку |
 
 ### Создание Псевдонимов: `git config alias`
 
-Настройка ярлыков для часто используемых команд.
-
-```bash
-# git st = git status
-git config --global alias.st status
-# git co = git checkout
-git config --global alias.co checkout
-# git br = git branch
-git config --global alias.br branch
-# git ci = git commit
-git config --global alias.ci commit
-```
+| Команда | Действие |
+| --- | --- |
+| `git config --global alias.st status` | git st = git status |
+| `git config --global alias.co checkout` | git co = git checkout |
+| `git config --global alias.br branch` | git br = git branch |
+| `git config --global alias.ci commit` | git ci = git commit |
 
 ### Сложные Псевдонимы: Комплексные Команды
 
-Создание псевдонимов для сложных комбинаций команд.
-
-```bash
-git config --global alias.lg "log --oneline --graph --all"
-git config --global alias.unstage "reset HEAD --"
-git config --global alias.last "log -1 HEAD"
-git config --global alias.visual "!gitk"
-```
+| Команда | Действие |
+| --- | --- |
+| `git config --global alias.lg "log --oneline --graph --all"` | git lg |
+| `git config --global alias.unstage "reset HEAD --"` | git unstage |
+| `git config --global alias.last "log -1 HEAD"` | git last |
+| `git config --global alias.visual "!gitk"` | git visual |
 
 ### Конфигурация Редактора: `git config core.editor`
 
-Установка предпочтительного текстового редактора для сообщений коммитов и конфликтов.
-
-```bash
-# VS Code
-git config --global core.editor "code --wait"
-# Vim
-git config --global core.editor "vim"
-# Nano
-git config --global core.editor "nano"
-```
+| Команда | Действие |
+| --- | --- |
+| `git config --global core.editor "code --wait"` | VS Code |
+| `git config --global core.editor "vim"` | Vim |
+| `git config --global core.editor "nano"` | Nano |
 
 ## Производительность и Оптимизация
 
 ### Обслуживание Репозитория: `git gc`
 
-Оптимизация производительности и хранения репозитория.
-
-```bash
-# Стандартная сборка мусора
-git gc
-# Более тщательная оптимизация
-git gc --aggressive
-# Запускать только при необходимости
-git gc --auto
-# Проверить целостность репозитория
-git fsck
-```
+| Команда | Действие |
+| --- | --- |
+| `git gc` | Стандартная сборка мусора |
+| `git gc --aggressive` | Более тщательная оптимизация |
+| `git gc --auto` | Запускать только при необходимости |
+| `git fsck` | Проверить целостность репозитория |
 
 ### Обработка Больших Файлов: `git lfs`
 
-Эффективное управление большими бинарными файлами с помощью Git LFS.
-
-```bash
-# Установить LFS в репозитории
-git lfs install
-# Отслеживать PDF-файлы с помощью LFS
-git lfs track "*.pdf"
-# Показать файлы, отслеживаемые LFS
-git lfs ls-files
-# Миграция существующих файлов
-git lfs migrate import --include="*.zip"
-```
+| Команда | Действие |
+| --- | --- |
+| `git lfs install` | Установить LFS в репозитории |
+| `git lfs track "*.pdf"` | Отслеживать PDF-файлы с помощью LFS |
+| `git lfs ls-files` | Показать файлы, отслеживаемые LFS |
+| `git lfs migrate import --include="*.zip"` | Миграция существующих файлов |
 
 ### Неполные Клоны: Уменьшение Размера Репозитория
 
-Клонирование репозиториев с ограниченной историей для более быстрых операций.
-
-```bash
-# Только последний коммит
-git clone --depth 1 https://github.com/user/repo.git
-# Последние 10 коммитов
-git clone --depth 10 repo.git
-# Преобразовать неполный клон в полный
-git fetch --unshallow
-```
+| Команда | Действие |
+| --- | --- |
+| `git clone --depth 1 https://github.com/user/repo.git` | Только последний коммит |
+| `git clone --depth 10 repo.git` | Последние 10 коммитов |
+| `git fetch --unshallow` | Преобразовать неполный клон в полный |
 
 ### Разреженное Извлечение: Работа с Подкаталогами
 
@@ -803,98 +538,70 @@ git read-tree -m -u HEAD
 
 ### Менеджеры Пакетов: `apt`, `yum`, `brew`
 
-Установка Git с использованием системных менеджеров пакетов.
-
-```bash
-# Ubuntu/Debian
-sudo apt install git
-# CentOS/RHEL
-sudo yum install git
-# macOS с Homebrew
-brew install git
-# Windows с winget
-winget install Git.Git
-```
+| Команда | Действие |
+| --- | --- |
+| `sudo apt install git` | Ubuntu/Debian |
+| `sudo yum install git` | CentOS/RHEL |
+| `brew install git` | macOS с Homebrew |
+| `winget install Git.Git` | Windows с winget |
 
 ### Загрузка и Установка: Официальные Установщики
 
-Использование официальных установщиков Git для вашей платформы.
+| Команда | Действие |
+| --- | --- |
+| `git --version` | Проверить установку |
+| `which git` | Показать путь к исполняемому файлу git |
 
-```bash
-# Загрузить с https://git-scm.com/downloads
-# Проверить установку
-git --version
-# Показать путь к исполняемому файлу git
-which git
-```
+Загрузить с [git-scm.com](https://git-scm.com/downloads)
 
 ### Настройка При Первом Запуске: Конфигурация Пользователя
 
-Настройка Git с вашей личностью для коммитов.
-
-```bash
-git config --global user.name "Your Full Name"
-git config --global user.email "your.email@example.com"
-git config --global init.defaultBranch main
-# Установить поведение слияния
-git config --global pull.rebase false
-```
+| Команда | Действие |
+| --- | --- |
+| `git config --global user.name "Your Full Name"` | Имя автора |
+| `git config --global user.email "your.email@example.com"` | Почта автора |
+| `git config --global init.defaultBranch main` | Основная ветка |
+| `git config --global pull.rebase false` | Установить поведение слияния |
 
 ## Рабочие Процессы и Лучшие Практики Git
 
 ### Рабочий Процесс Ветвей Функций (Feature Branch Workflow)
 
-Стандартный рабочий процесс для разработки функций с изолированными ветвями.
-
-```bash
-# Начать с ветки main
-git checkout main
-# Получить последние изменения
-git pull origin main
-# Создать ветку функции
-git checkout -b feature/user-auth
-# ... внести изменения и коммиты ...
-# Отправить ветку функции
-git push -u origin feature/user-auth
-# ... создать pull request ...
-```
+| Команда | Действие |
+| --- | --- |
+| `git checkout main` | Начать с ветки main |
+| `git pull origin main` | Получить последние изменения |
+| `git checkout -b feature/user-auth` | Создать ветку функции |
+| `git push -u origin feature/user-auth` | Отправить ветку функции |
 
 ### Git Flow: Структурированная Модель Ветвления
 
-Систематический подход с выделенными ветвями для разных целей.
-
-```bash
-# Инициализировать Git Flow
-git flow init
-# Начать работу над функцией
-git flow feature start new-feature
-# Завершить работу над функцией
-git flow feature finish new-feature
-# Начать ветку релиза
-git flow release start 1.0.0
-```
+| Команда | Действие |
+| --- | --- |
+| `git flow init` | Инициализировать Git Flow |
+| `git flow feature start new-feature` | Начать работу над функцией |
+| `git flow feature finish new-feature` | Завершить работу над функцией |
+| `git flow release start 1.0.0` | Начать ветку релиза |
 
 ### Соглашения о Сообщениях Коммитов
 
-Следование формату "Conventional Commits" для ясной истории проекта.
+| Команда | Действие |
+| --- | --- |
+| `git commit -m "feat(auth): add user login functionality"` | feat |
+| `git commit -m "fix(api): resolve null pointer exception"` | fix |
+| `git commit -m "docs(readme): update installation instructions"` | docs |
+| `git commit -m "refactor(utils): simplify date formatting"` | refactor |
 
-```bash
-# Формат: <тип>(<область>): <тема>
-git commit -m "feat(auth): add user login functionality"
-git commit -m "fix(api): resolve null pointer exception"
-git commit -m "docs(readme): update installation instructions"
-git commit -m "refactor(utils): simplify date formatting"
-```
+`<type>(<scope>): <subject>`
 
 ### Атомарные Коммиты: Лучшие Практики
 
-Создание сфокусированных, одноцелевых коммитов для лучшей истории.
+| Команда | Действие |
+| --- | --- |
+| `git add -p` | Интерактивно индексировать изменения |
+| `git commit -m "Add validation to email field"` | Конкретное изменение |
 
 ```bash
-# Интерактивно индексировать изменения
-git add -p
-# Конкретное изменение
-git commit -m "Add validation to email field"
 # Избегать: git commit -m "Fix stuff" # Слишком расплывчато
 # Хорошо:  git commit -m "Fix email validation regex pattern"
 ```
@@ -903,65 +610,44 @@ git commit -m "Add validation to email field"
 
 ### Reflog: Инструмент Восстановления
 
-Использование журнала ссылок Git для восстановления потерянных коммитов.
-
-```bash
-# Показать журнал ссылок
-git reflog
-# Показать перемещения HEAD
-git reflog show HEAD
-# Восстановить потерянный коммит
-git checkout abc123
-# Создать ветку из потерянного коммита
-git branch recovery-branch abc123
-```
+| Команда | Действие |
+| --- | --- |
+| `git reflog` | Показать журнал ссылок |
+| `git reflog show HEAD` | Показать перемещения HEAD |
+| `git checkout abc123` | Восстановить потерянный коммит |
+| `git branch recovery-branch abc123` | Создать ветку из потерянного коммита |
 
 ### Поврежденный Репозиторий: Ремонт
 
-Исправление проблем с целостностью репозитория.
-
-```bash
-# Проверить целостность репозитория
-git fsck --full
-# Агрессивная очистка
-git gc --aggressive --prune=now
-# Перестроить индекс при повреждении
-rm .git/index; git reset
-```
+| Команда | Действие |
+| --- | --- |
+| `git fsck --full` | Проверить целостность репозитория |
+| `git fsck --unreachable` | Поиск недостижимых объектов |
+| `git ls-files --stage` | Проверить индекс |
 
 ### Проблемы с Аутентификацией
 
-Решение общих проблем с аутентификацией и разрешениями.
-
-```bash
-# Использовать токен
-git remote set-url origin https://token@github.com/user/repo.git
-# Добавить SSH ключ в агент
-ssh-add ~/.ssh/id_rsa
-# Менеджер учетных данных Windows
-git config --global credential.helper manager-core
-```
+| Команда | Действие |
+| --- | --- |
+| `git remote set-url origin https://github.com/user/repo.git` | Задать HTTPS-адрес репозитория |
+| `ssh-add ~/.ssh/id_rsa` | Добавить SSH ключ в агент |
+| `git config --global credential.helper manager-core` | Менеджер учетных данных Windows |
 
 ### Проблемы с Производительностью: Отладка
 
-Определение и устранение проблем с производительностью репозитория.
-
-```bash
-# Показать размер репозитория
-git count-objects -vH
-# Посчитать общее количество коммитов
-git log --oneline | wc -l
-# Посчитать количество веток
-git for-each-ref --format='%(refname:short)' | wc -l
-```
+| Команда | Действие |
+| --- | --- |
+| `git count-objects -vH` | Показать размер репозитория |
+| `git log --oneline \| wc -l` | Посчитать общее количество коммитов |
+| `git for-each-ref --format='%(refname:short)' \| wc -l` | Посчитать количество веток |
 
 ## Соответствующие Ссылки
 
-- <router-link to="/linux">Справочник Linux</router-link>
-- <router-link to="/shell">Справочник Shell</router-link>
-- <router-link to="/devops">Справочник DevOps</router-link>
-- <router-link to="/docker">Справочник Docker</router-link>
-- <router-link to="/kubernetes">Справочник Kubernetes</router-link>
-- <router-link to="/ansible">Справочник Ansible</router-link>
-- <router-link to="/python">Справочник Python</router-link>
-- <router-link to="/javascript">Справочник JavaScript</router-link>
+- [Справочник Linux](./linux.md)
+- [Справочник Shell](./shell.md)
+- [Справочник DevOps](./devops.md)
+- [Справочник Docker](./docker.md)
+- [Справочник Kubernetes](./kubernetes.md)
+- [Справочник Ansible](./ansible.md)
+- [Справочник Python](./python.md)
+- [Справочник JavaScript](./javascript.md)

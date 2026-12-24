@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Fiche de Référence Wireshark | LabEx'
 description: "Apprenez l'analyse réseau avec Wireshark grâce à cette fiche de référence complète. Guide rapide pour la capture de paquets, l'analyse de protocoles réseau, l'inspection du trafic, le dépannage et la surveillance de la sécurité réseau."
 pdfUrl: '/cheatsheets/pdf/wireshark-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Feuille de triche Wireshark
-</base-title>
+# Feuille de triche Wireshark
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/fr/learn/wireshark">Apprenez Wireshark avec des Labs Pratiques</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Apprenez l'analyse de paquets réseau avec Wireshark grâce à des laboratoires pratiques et des scénarios réels. LabEx propose des cours complets sur Wireshark couvrant la capture de paquets essentielle, les filtres d'affichage, l'analyse de protocoles, le dépannage réseau et la surveillance de la sécurité. Maîtrisez l'analyse du trafic réseau et les techniques d'inspection des paquets.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Apprenez Wireshark avec des Labs Pratiques](https://labex.io/fr/learn/wireshark)
+>
+> Apprenez l'analyse de paquets réseau avec Wireshark grâce à des laboratoires pratiques et des scénarios réels. LabEx propose des cours complets sur Wireshark couvrant la capture de paquets essentielle, les filtres d'affichage, l'analyse de protocoles, le dépannage réseau et la surveillance de la sécurité. Maîtrisez l'analyse du trafic réseau et les techniques d'inspection des paquets.
 
 ## Filtres de Capture et Capture de Trafic
 
@@ -36,20 +28,16 @@ dst host 192.168.1.100
 net 192.168.1.0/24
 ```
 
-<BaseQuiz id="wireshark-filter-1" correct="A">
-  <template #question>
-    Que filtre <code>host 192.168.1.100</code> dans Wireshark ?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Tout le trafic vers ou depuis 192.168.1.100</BaseQuizOption>
-  <BaseQuizOption value="B">Seulement le trafic provenant de 192.168.1.100</BaseQuizOption>
-  <BaseQuizOption value="C">Seulement le trafic destiné à 192.168.1.100</BaseQuizOption>
-  <BaseQuizOption value="D">Trafic sur le port 192.168.1.100</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Le filtre <code>host</code> capture tout le trafic où l'adresse IP spécifiée est soit la source, soit la destination. Utilisez <code>src host</code> pour la source uniquement ou <code>dst host</code> pour la destination uniquement.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz wireshark-filter-1
+Que filtre `host 192.168.1.100` dans Wireshark ?
+
+- [x] Tout le trafic vers ou depuis 192.168.1.100
+- [ ] Seulement le trafic provenant de 192.168.1.100
+- [ ] Seulement le trafic destiné à 192.168.1.100
+- [ ] Trafic sur le port 192.168.1.100
+
+Le filtre `host` capture tout le trafic où l'adresse IP spécifiée est soit la source, soit la destination. Utilisez `src host` pour la source uniquement ou `dst host` pour la destination uniquement.
+:::
 
 ### Filtrage par Port
 
@@ -68,20 +56,16 @@ port 53
 portrange 1000-2000
 ```
 
-<BaseQuiz id="wireshark-port-1" correct="D">
-  <template #question>
-    Que filtre <code>port 80</code> dans Wireshark ?
-  </template>
-  
-  <BaseQuizOption value="A">Seulement les requêtes HTTP</BaseQuizOption>
-  <BaseQuizOption value="B">Seulement les réponses HTTP</BaseQuizOption>
-  <BaseQuizOption value="C">Seulement les paquets TCP</BaseQuizOption>
-  <BaseQuizOption value="D" correct>Tout le trafic sur le port 80 (source et destination)</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Le filtre <code>port</code> capture tout le trafic où le port 80 est soit le port source, soit le port de destination. Cela inclut les requêtes et les réponses HTTP, ainsi que tout autre trafic utilisant le port 80.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz wireshark-port-1
+Que filtre `port 80` dans Wireshark ?
+
+- [ ] Seulement les requêtes HTTP
+- [ ] Seulement les réponses HTTP
+- [ ] Seulement les paquets TCP
+- [x] Tout le trafic sur le port 80 (source et destination)
+
+Le filtre `port` capture tout le trafic où le port 80 est soit le port source, soit le port de destination. Cela inclut les requêtes et les réponses HTTP, ainsi que tout autre trafic utilisant le port 80.
+:::
 
 ### Filtrage par Protocole
 
@@ -113,20 +97,16 @@ host 192.168.1.100 and host 192.168.1.200
 port 80 or port 443
 ```
 
-<BaseQuiz id="wireshark-advanced-1" correct="B">
-  <template #question>
-    Que capture le filtre <code>tcp and not port 22</code> ?
-  </template>
-  
-  <BaseQuizOption value="A">Seulement le trafic SSH</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Tout le trafic TCP sauf SSH (port 22)</BaseQuizOption>
-  <BaseQuizOption value="C">Trafic UDP sur le port 22</BaseQuizOption>
-  <BaseQuizOption value="D">Tout le trafic réseau</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Ce filtre capture tout le trafic TCP mais exclut les paquets sur le port 22 (SSH). L'opérateur <code>and not</code> exclut le port spécifié tout en conservant tout autre trafic TCP.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz wireshark-advanced-1
+Que capture le filtre `tcp and not port 22` ?
+
+- [ ] Seulement le trafic SSH
+- [x] Tout le trafic TCP sauf SSH (port 22)
+- [ ] Trafic UDP sur le port 22
+- [ ] Tout le trafic réseau
+
+Ce filtre capture tout le trafic TCP mais exclut les paquets sur le port 22 (SSH). L'opérateur `and not` exclut le port spécifié tout en conservant tout autre trafic TCP.
+:::
 
 ### Sélection d'Interface
 
@@ -768,11 +748,11 @@ bootp.option.dhcp == 1 or bootp.option.dhcp == 2
 
 ## Liens Pertinents
 
-- <router-link to="/nmap">Feuille de triche Nmap</router-link>
-- <router-link to="/cybersecurity">Feuille de triche Cybersécurité</router-link>
-- <router-link to="/kali">Feuille de triche Kali Linux</router-link>
-- <router-link to="/linux">Feuille de triche Linux</router-link>
-- <router-link to="/shell">Feuille de triche Shell</router-link>
-- <router-link to="/network">Feuille de triche Réseau</router-link>
-- <router-link to="/devops">Feuille de triche DevOps</router-link>
-- <router-link to="/docker">Feuille de triche Docker</router-link>
+- [Feuille de triche Nmap](./nmap.md)
+- [Feuille de triche Cybersécurité](./cybersecurity.md)
+- [Feuille de triche Kali Linux](./kali.md)
+- [Feuille de triche Linux](./linux.md)
+- [Feuille de triche Shell](./shell.md)
+- [Feuille de triche Réseau](./linux.md#operations-reseau)
+- [Feuille de triche DevOps](./devops.md)
+- [Feuille de triche Docker](./docker.md)

@@ -1,117 +1,80 @@
 ---
+reference: syntax
 title: 'PostgreSQL Spickzettel | LabEx'
 description: 'Lernen Sie PostgreSQL-Datenbankverwaltung mit diesem umfassenden Spickzettel. Schnelle Referenz für SQL-Abfragen, erweiterte Funktionen, JSON-Unterstützung, Volltextsuche und Enterprise-Datenbankadministration.'
 pdfUrl: '/cheatsheets/pdf/postgresql-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-PostgreSQL Spickzettel
-</base-title>
+# PostgreSQL Spickzettel
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/de/learn/postgresql">Lernen Sie PostgreSQL mit praktischen Übungen</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Lernen Sie das PostgreSQL-Datenbankmanagement durch praktische Übungen und reale Szenarien. LabEx bietet umfassende PostgreSQL-Kurse, die wesentliche SQL-Operationen, erweiterte Abfragen, Leistungsoptimierung, Datenbankadministration und Sicherheit abdecken. Meistern Sie die Entwicklung und Administration von relationalen Datenbanken auf Unternehmensniveau.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Lernen Sie PostgreSQL mit praktischen Übungen](https://labex.io/de/learn/postgresql)
+>
+> Lernen Sie das PostgreSQL-Datenbankmanagement durch praktische Übungen und reale Szenarien. LabEx bietet umfassende PostgreSQL-Kurse, die wesentliche SQL-Operationen, erweiterte Abfragen, Leistungsoptimierung, Datenbankadministration und Sicherheit abdecken. Meistern Sie die Entwicklung und Administration von relationalen Datenbanken auf Unternehmensniveau.
 
 ## Verbindung & Datenbank-Setup
 
 ### Mit PostgreSQL verbinden: `psql`
 
-Stellen Sie eine Verbindung zu einer lokalen oder entfernten PostgreSQL-Datenbank mit dem psql-Kommandozeilenwerkzeug her.
-
-```bash
-# Verbindung zur lokalen Datenbank herstellen
-psql -U benutzername -d datenbankname
-# Verbindung zur entfernten Datenbank herstellen
-psql -h hostname -p 5432 -U benutzername -d datenbankname
-# Verbindung mit Passwortabfrage
-psql -U postgres -W
-# Verbindung über Verbindungszeichenfolge
-psql "host=localhost port=5432 dbname=mydb user=myuser"
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Verbindung zur lokalen Datenbank herstellen | `psql -U benutzername -d datenbankname` |
+| Verbindung zur entfernten Datenbank herstellen | `psql -h hostname -p 5432 -U benutzername -d datenbankname` |
+| Verbindung mit Passwortabfrage | `psql -U postgres -W` |
+| Verbindung über Verbindungszeichenfolge | `psql "host=localhost port=5432 dbname=mydb user=myuser"` |
 
 ### Datenbank erstellen: `CREATE DATABASE`
 
-Erstellen Sie eine neue Datenbank in PostgreSQL mit dem CREATE DATABASE Befehl.
-
-```sql
-# Eine neue Datenbank erstellen
-CREATE DATABASE mydatabase;
-# Datenbank mit Besitzer erstellen
-CREATE DATABASE mydatabase OWNER myuser;
-# Datenbank mit Kodierung erstellen
-CREATE DATABASE mydatabase
-  WITH ENCODING 'UTF8'
-  LC_COLLATE='en_US.UTF-8'
-  LC_CTYPE='en_US.UTF-8';
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Eine neue Datenbank erstellen | `CREATE DATABASE mydatabase;` |
+| Datenbank mit Besitzer erstellen | `CREATE DATABASE mydatabase OWNER myuser;` |
+| Datenbank mit Kodierung erstellen | `CREATE DATABASE mydatabase WITH ENCODING 'UTF8' LC_COLLATE='en_US.UTF-8' LC_CTYPE='en_US.UTF-8';` |
 
 ### Datenbanken auflisten: `\l`
 
-Listen Sie alle Datenbanken auf dem PostgreSQL-Server auf.
+<!-- quick: \l -->
 
-```bash
-# Alle Datenbanken auflisten
-\l
-# Datenbanken mit detaillierten Informationen auflisten
-\l+
-# Zu einer anderen Datenbank wechseln
-\c datenbankname
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Alle Datenbanken auflisten | `\l` |
+| Datenbanken mit detaillierten Informationen auflisten | `\l+` |
+| Zu einer anderen Datenbank wechseln | `\c datenbankname` |
 
 ### Grundlegende psql-Befehle
 
-Wesentliche psql-Terminalbefehle zur Navigation und Informationsabfrage.
+<!-- quick: \dt -->
 
-```bash
-# psql beenden
-\q
-# Hilfe für SQL-Befehle erhalten
-\help CREATE TABLE
-# Hilfe für psql-Befehle erhalten
-\?
-# Aktuelle Datenbank und Benutzer anzeigen
-\conninfo
-# Systembefehle ausführen
-\! ls
-# Alle Tabellen auflisten
-\dt
-# Alle Tabellen mit Details auflisten
-\dt+
-# Spezifische Tabelle beschreiben
-\d tabellenname
-# Alle Schemata auflisten
-\dn
-# Alle Benutzer/Rollen auflisten
-\du
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| psql beenden | `\q` |
+| Hilfe für SQL-Befehle erhalten | `\help CREATE TABLE` |
+| Hilfe für psql-Befehle erhalten | `\?` |
+| Aktuelle Datenbank und Benutzer anzeigen | `\conninfo` |
+| Systembefehle ausführen | `\! ls` |
+| Alle Tabellen auflisten | `\dt` |
+| Alle Tabellen mit Details auflisten | `\dt+` |
+| Spezifische Tabelle beschreiben | `\d tabellenname` |
+| Alle Schemata auflisten | `\dn` |
+| Alle Benutzer/Rollen auflisten | `\du` |
 
 ### Version & Einstellungen
 
-Überprüfen Sie die PostgreSQL-Version und die Konfigurationseinstellungen.
+<!-- quick: SELECT version(); -->
 
-```sql
-# PostgreSQL-Version prüfen
-SELECT version();
-# Alle Einstellungen anzeigen
-SHOW ALL;
-# Spezifische Einstellung anzeigen
-SHOW max_connections;
-# Konfigurationsparameter setzen
-SET work_mem = '256MB';
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| PostgreSQL-Version prüfen | `SELECT version();` |
+| Alle Einstellungen anzeigen | `SHOW ALL;` |
+| Spezifische Einstellung anzeigen | `SHOW max_connections;` |
+| Konfigurationsparameter setzen | `SET work_mem = '256MB';` |
 
 ## Tabellenerstellung & -verwaltung
 
 ### Tabelle erstellen: `CREATE TABLE`
 
-Definieren Sie neue Tabellen mit Spalten, Datentypen und Einschränkungen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Definieren Sie neue Tabellen mit Spalten, Datentypen und Einschränkungen. | `CREATE TABLE users (id SERIAL PRIMARY KEY, name TEXT);` |
 
 ```sql
 # Grundlegende Tabellenerstellung
@@ -131,53 +94,43 @@ CREATE TABLE orders (
 );
 ```
 
-<BaseQuiz id="postgresql-create-table-1" correct="A">
-  <template #question>
-    Was bewirkt <code>SERIAL PRIMARY KEY</code> in PostgreSQL?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Erstellt eine automatisch inkrementierende Ganzzahlspalte, die als Primärschlüssel dient</BaseQuizOption>
-  <BaseQuizOption value="B">Erstellt eine Textspalte</BaseQuizOption>
-  <BaseQuizOption value="C">Erstellt eine Fremdschlüsseleinschränkung</BaseQuizOption>
-  <BaseQuizOption value="D">Erstellt einen eindeutigen Index</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>SERIAL</code> ist ein PostgreSQL-spezifischer Datentyp, der eine automatisch inkrementierende Ganzzahl erzeugt. In Kombination mit <code>PRIMARY KEY</code> wird ein eindeutiger Bezeichner für jede Zeile erstellt, der automatisch hochgezählt wird.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz postgresql-create-table-1
+Was bewirkt `SERIAL PRIMARY KEY` in PostgreSQL?
+
+- [x] Erstellt eine automatisch inkrementierende Ganzzahlspalte, die als Primärschlüssel dient
+- [ ] Erstellt eine Textspalte
+- [ ] Erstellt eine Fremdschlüsseleinschränkung
+- [ ] Erstellt einen eindeutigen Index
+
+`SERIAL` ist ein PostgreSQL-spezifischer Datentyp, der eine automatisch inkrementierende Ganzzahl erzeugt. In Kombination mit `PRIMARY KEY` wird ein eindeutiger Bezeichner für jede Zeile erstellt, der automatisch hochgezählt wird.
+:::
 
 ### Tabellen ändern: `ALTER TABLE`
 
-Fügen Sie Spalten und Einschränkungen zu bestehenden Tabellen hinzu, ändern oder entfernen Sie diese.
-
-```sql
-# Neue Spalte hinzufügen
-ALTER TABLE users ADD COLUMN phone VARCHAR(15);
-# Spaltentyp ändern
-ALTER TABLE users ALTER COLUMN phone TYPE VARCHAR(20);
-# Spalte löschen
-ALTER TABLE users DROP COLUMN phone;
-# Einschränkung hinzufügen
-ALTER TABLE users ADD CONSTRAINT unique_email
-    UNIQUE (email);
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Neue Spalte hinzufügen | `ALTER TABLE users ADD COLUMN phone VARCHAR(15);` |
+| Spaltentyp ändern | `ALTER TABLE users ALTER COLUMN phone TYPE VARCHAR(20);` |
+| Spalte löschen | `ALTER TABLE users DROP COLUMN phone;` |
+| Einschränkung hinzufügen | `ALTER TABLE users ADD CONSTRAINT unique_email UNIQUE (email);` |
 
 ### Löschen & Leeren: `DROP/TRUNCATE`
 
-Tabellen entfernen oder alle Daten aus Tabellen löschen.
-
-```sql
-# Tabelle vollständig löschen
-DROP TABLE IF EXISTS old_table;
-# Alle Daten löschen, aber Struktur beibehalten
-TRUNCATE TABLE users;
-# Leeren mit Neustart der Identität
-TRUNCATE TABLE users RESTART IDENTITY;
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Tabelle vollständig löschen | `DROP TABLE IF EXISTS old_table;` |
+| Alle Daten löschen, aber Struktur beibehalten | `TRUNCATE TABLE users;` |
+| Leeren mit Neustart der Identität | `TRUNCATE TABLE users RESTART IDENTITY;` |
 
 ### Datentypen & Einschränkungen
 
-Wesentliche PostgreSQL-Datentypen für verschiedene Arten von Daten.
+| Aufgabe | Syntax |
+| --- | --- |
+| Zeichentypen | `CHAR(n), VARCHAR(n), TEXT` |
+| Primärschlüssel | `id SERIAL PRIMARY KEY` |
+| Fremdschlüssel | `user_id INTEGER REFERENCES users(id)` |
+| Eindeutige Einschränkung | `email VARCHAR(100) UNIQUE` |
+| Prüfeinschränkung | `age INTEGER CHECK (age >= 0)` |
 
 ```sql
 # Numerische Typen
@@ -216,157 +169,91 @@ name VARCHAR(50) NOT NULL
 
 ### Indizes: `CREATE INDEX`
 
-Verbessern Sie die Abfrageleistung mit Datenbankindizes.
+| Aufgabe | Syntax |
+| --- | --- |
+| Grundlegender Index | `CREATE INDEX idx_username ON users(username);` |
+| Eindeutiger Index | `CREATE UNIQUE INDEX idx_unique_email ON users(email);` |
+| Zusammengesetzter Index | `CREATE INDEX idx_user_date ON orders(user_id, created_at);` |
+| Partieller Index | `CREATE INDEX idx_active_users ON users(username) WHERE active = true;` |
+| Index löschen | `DROP INDEX IF EXISTS idx_username;` |
 
-```sql
-# Grundlegender Index
-CREATE INDEX idx_username ON users(username);
-# Eindeutiger Index
-CREATE UNIQUE INDEX idx_unique_email
-    ON users(email);
-# Zusammengesetzter Index
-CREATE INDEX idx_user_date
-    ON orders(user_id, created_at);
-# Partieller Index
-CREATE INDEX idx_active_users
-    ON users(username) WHERE active = true;
-# Index löschen
-DROP INDEX IF EXISTS idx_username;
-```
+:::quiz postgresql-index-1
+Was ist der Hauptzweck der Erstellung eines Index in PostgreSQL?
 
-<BaseQuiz id="postgresql-index-1" correct="A">
-  <template #question>
-    Was ist der Hauptzweck der Erstellung eines Index in PostgreSQL?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Zur Verbesserung der Abfrageleistung durch Beschleunigung der Datenabfrage</BaseQuizOption>
-  <BaseQuizOption value="B">Zur Reduzierung der Datenbankgröße</BaseQuizOption>
-  <BaseQuizOption value="C">Zur Verschlüsselung von Daten</BaseQuizOption>
-  <BaseQuizOption value="D">Zur Verhinderung doppelter Einträge</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Indizes erstellen eine Datenstruktur, die es der Datenbank ermöglicht, Zeilen schnell zu finden, ohne die gesamte Tabelle durchsuchen zu müssen. Dies beschleunigt SELECT-Abfragen erheblich, insbesondere bei großen Tabellen.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [x] Zur Verbesserung der Abfrageleistung durch Beschleunigung der Datenabfrage
+- [ ] Zur Reduzierung der Datenbankgröße
+- [ ] Zur Verschlüsselung von Daten
+- [ ] Zur Verhinderung doppelter Einträge
+
+Indizes erstellen eine Datenstruktur, die es der Datenbank ermöglicht, Zeilen schnell zu finden, ohne die gesamte Tabelle durchsuchen zu müssen. Dies beschleunigt SELECT-Abfragen erheblich, insbesondere bei großen Tabellen.
+:::
 
 ### Sequenzen: `CREATE SEQUENCE`
 
-Generieren Sie automatisch eindeutige numerische Werte.
-
-```sql
-# Sequenz erstellen
-CREATE SEQUENCE user_id_seq;
-# Sequenz in Tabelle verwenden
-CREATE TABLE users (
-    id INTEGER DEFAULT nextval('user_id_seq'),
-    username VARCHAR(50)
-);
-# Sequenz zurücksetzen
-ALTER SEQUENCE user_id_seq RESTART WITH 1000;
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Sequenz erstellen | `CREATE SEQUENCE user_id_seq;` |
+| Sequenz in Tabelle verwenden | `CREATE TABLE users ( id INTEGER DEFAULT nextval('user_id_seq'), username VARCHAR(50) );` |
+| Sequenz zurücksetzen | `ALTER SEQUENCE user_id_seq RESTART WITH 1000;` |
 
 ## CRUD-Operationen
 
 ### Daten einfügen: `INSERT`
 
-Fügen Sie neue Datensätze in Datenbanktabellen ein.
+| Aufgabe | Syntax |
+| --- | --- |
+| Einzelnen Datensatz einfügen | `INSERT INTO users (username, email) VALUES ('john_doe', 'john@example.com');` |
+| Mehrere Datensätze einfügen | `INSERT INTO users (username, email) VALUES ('alice', 'alice@example.com'), ('bob', 'bob@example.com');` |
+| Einfügen mit Rückgabe | `INSERT INTO users (username, email) VALUES ('jane', 'jane@example.com') RETURNING id, created_at;` |
+| Einfügen aus Auswahl | `INSERT INTO archive_users SELECT * FROM users WHERE active = false;` |
 
-```sql
-# Einzelnen Datensatz einfügen
-INSERT INTO users (username, email)
-VALUES ('john_doe', 'john@example.com');
-# Mehrere Datensätze einfügen
-INSERT INTO users (username, email) VALUES
-    ('alice', 'alice@example.com'),
-    ('bob', 'bob@example.com');
-# Einfügen mit Rückgabe
-INSERT INTO users (username, email)
-VALUES ('jane', 'jane@example.com')
-RETURNING id, created_at;
-# Einfügen aus Auswahl
-INSERT INTO archive_users
-SELECT * FROM users WHERE active = false;
-```
+:::quiz postgresql-insert-1
+Was bewirkt `RETURNING` in einer PostgreSQL INSERT-Anweisung?
 
-<BaseQuiz id="postgresql-insert-1" correct="C">
-  <template #question>
-    Was bewirkt <code>RETURNING</code> in einer PostgreSQL INSERT-Anweisung?
-  </template>
-  
-  <BaseQuizOption value="A">Es macht den Einfügevorgang rückgängig</BaseQuizOption>
-  <BaseQuizOption value="B">Es verhindert das Einfügen</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Es gibt die eingefügten Zeilendaten zurück</BaseQuizOption>
-  <BaseQuizOption value="D">Es aktualisiert vorhandene Zeilen</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Die Klausel <code>RETURNING</code> in PostgreSQL ermöglicht es Ihnen, die eingefügten Zeilendaten (oder bestimmte Spalten) unmittelbar nach dem Einfügen abzurufen, was nützlich ist, um automatisch generierte IDs oder Zeitstempel zu erhalten.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Es macht den Einfügevorgang rückgängig
+- [ ] Es verhindert das Einfügen
+- [x] Es gibt die eingefügten Zeilendaten zurück
+- [ ] Es aktualisiert vorhandene Zeilen
+
+Die Klausel `RETURNING` in PostgreSQL ermöglicht es Ihnen, die eingefügten Zeilendaten (oder bestimmte Spalten) unmittelbar nach dem Einfügen abzurufen, was nützlich ist, um automatisch generierte IDs oder Zeitstempel zu erhalten.
+:::
 
 ### Daten aktualisieren: `UPDATE`
 
-Ändern Sie vorhandene Datensätze in Datenbanktabellen.
-
-```sql
-# Spezifische Datensätze aktualisieren
-UPDATE users
-SET email = 'newemail@example.com'
-WHERE username = 'john_doe';
-# Mehrere Spalten aktualisieren
-UPDATE users
-SET email = 'new@example.com',
-    updated_at = NOW()
-WHERE id = 1;
-# Aktualisieren mit Unterabfrage
-UPDATE orders
-SET total = (SELECT SUM(price) FROM order_items
-            WHERE order_id = orders.id);
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Spezifische Datensätze aktualisieren | `UPDATE users SET email = 'newemail@example.com' WHERE username = 'john_doe';` |
+| Mehrere Spalten aktualisieren | `UPDATE users SET email = 'new@example.com', updated_at = NOW() WHERE id = 1;` |
+| Aktualisieren mit Unterabfrage | `UPDATE orders SET total = (SELECT SUM(price) FROM order_items WHERE order_id = orders.id);` |
 
 ### Daten auswählen: `SELECT`
 
-Daten aus Datenbanktabellen abfragen und abrufen.
+<!-- quick: SELECT * FROM users LIMIT 10; -->
 
-```sql
-# Grundlegende Auswahl
-SELECT * FROM users;
-# Spezifische Spalten auswählen
-SELECT id, username, email FROM users;
-# Auswahl mit Bedingungen
-SELECT * FROM users
-WHERE active = true AND created_at > '2024-01-01';
-# Auswahl mit Sortierung und Begrenzung
-SELECT * FROM users
-ORDER BY created_at DESC
-LIMIT 10 OFFSET 20;
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Grundlegende Auswahl | `SELECT * FROM users;` |
+| Spezifische Spalten auswählen | `SELECT id, username, email FROM users;` |
+| Auswahl mit Bedingungen | `SELECT * FROM users WHERE active = true AND created_at > '2024-01-01';` |
+| Auswahl mit Sortierung und Begrenzung | `SELECT * FROM users ORDER BY created_at DESC LIMIT 10 OFFSET 20;` |
 
 ### Daten löschen: `DELETE`
 
-Datensätze aus Datenbanktabellen entfernen.
-
-```sql
-# Spezifische Datensätze löschen
-DELETE FROM users
-WHERE active = false;
-# Löschen mit Unterabfrage
-DELETE FROM orders
-WHERE user_id IN (
-    SELECT id FROM users WHERE active = false
-);
-# Alle Datensätze löschen
-DELETE FROM temp_table;
-# Löschen mit Rückgabe
-DELETE FROM users
-WHERE id = 5
-RETURNING *;
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Spezifische Datensätze löschen | `DELETE FROM users WHERE active = false;` |
+| Löschen mit Unterabfrage | `DELETE FROM orders WHERE user_id IN ( SELECT id FROM users WHERE active = false );` |
+| Alle Datensätze löschen | `DELETE FROM temp_table;` |
+| Löschen mit Rückgabe | `DELETE FROM users WHERE id = 5 RETURNING *;` |
 
 ## Erweiterte Abfragen
 
 ### Joins: `INNER/LEFT/RIGHT JOIN`
 
-Kombinieren Sie Daten aus mehreren Tabellen mithilfe verschiedener Join-Typen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Inner Join | `SELECT u.username, o.total FROM users u INNER JOIN orders o ON u.id = o.user_id;` |
+| Left Join | `SELECT u.username, o.total FROM users u LEFT JOIN orders o ON u.id = o.user_id;` |
 
 ```sql
 # Inner Join
@@ -386,7 +273,9 @@ JOIN products p ON o.product_id = p.id;
 
 ### Subqueries & CTEs
 
-Verwenden Sie verschachtelte Abfragen und Common Table Expressions für komplexe Operationen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Verwenden Sie verschachtelte Abfragen und Common Table Expressions für komplexe Operationen. | `WITH recent AS (SELECT * FROM logs LIMIT 10) SELECT * FROM recent;` |
 
 ```sql
 # Unterabfrage in WHERE
@@ -404,7 +293,11 @@ GROUP BY au.username;
 
 ### Aggregation: `GROUP BY`
 
-Gruppieren Sie Daten und wenden Sie Aggregatfunktionen für die Analyse an.
+<!-- quick: SELECT COUNT(*) FROM users; -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Gruppieren Sie Daten und wenden Sie Aggregatfunktionen für die Analyse an. | `SELECT COUNT(*) FROM users;` |
 
 ```sql
 # Grundlegende Gruppierung
@@ -423,28 +316,20 @@ HAVING COUNT(*) > 5;
 
 ### Fensterfunktionen
 
-Führen Sie Berechnungen über zusammengehörige Zeilen durch, ohne zu gruppieren.
-
-```sql
-# Zeilennummerierung
-SELECT username, email,
-       ROW_NUMBER() OVER (ORDER BY created_at) as row_num
-FROM users;
-# Laufende Summen
-SELECT date, amount,
-       SUM(amount) OVER (ORDER BY date) as running_total
-FROM sales;
-# Rangfolge
-SELECT username, score,
-       RANK() OVER (ORDER BY score DESC) as rank
-FROM user_scores;
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Zeilennummerierung | `SELECT username, email, ROW_NUMBER() OVER (ORDER BY created_at) as row_num FROM users;` |
+| Laufende Summen | `SELECT date, amount, SUM(amount) OVER (ORDER BY date) as running_total FROM sales;` |
+| Rangfolge | `SELECT username, score, RANK() OVER (ORDER BY score DESC) as rank FROM user_scores;` |
 
 ## Datenimport & -export
 
 ### CSV-Import: `COPY`
 
-Importieren Sie Daten aus CSV-Dateien in PostgreSQL-Tabellen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Import aus CSV-Datei | `COPY users(username, email, age) FROM '/path/to/users.csv' DELIMITER ',' CSV HEADER;` |
+| Import von stdin | `\copy users(username, email) FROM STDIN WITH CSV;` |
 
 ```sql
 # Import aus CSV-Datei
@@ -461,22 +346,20 @@ WITH (FORMAT csv, HEADER true, DELIMITER ';');
 
 ### CSV-Export: `COPY TO`
 
-Exportieren Sie PostgreSQL-Daten in CSV-Dateien.
-
-```sql
-# Export in CSV-Datei
-COPY users TO '/path/to/users_export.csv'
-WITH (FORMAT csv, HEADER true);
-# Abfrageergebnisse exportieren
-COPY (SELECT username, email FROM users WHERE active = true)
-TO '/path/to/active_users.csv' CSV HEADER;
-# Export nach stdout
-\copy (SELECT * FROM orders) TO STDOUT WITH CSV HEADER;
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Export in CSV-Datei | `COPY users TO '/path/to/users_export.csv' WITH (FORMAT csv, HEADER true);` |
+| Abfrageergebnisse exportieren | `COPY (SELECT username, email FROM users WHERE active = true) TO '/path/to/active_users.csv' CSV HEADER;` |
+| Export nach stdout | `\copy (SELECT * FROM orders) TO STDOUT WITH CSV HEADER;` |
 
 ### Backup & Wiederherstellung: `pg_dump`
 
-Erstellen Sie Datenbank-Backups und stellen Sie diese aus Backup-Dateien wieder her.
+| Aufgabe | Syntax |
+| --- | --- |
+| Gesamte Datenbank sichern | `pg_dump -U benutzername -h hostname datenbankname > backup.sql` |
+| Spezifische Tabelle sichern | `pg_dump -U benutzername -t tabellenname datenbankname > table_backup.sql` |
+| Komprimiertes Backup | `pg_dump -U benutzername -Fc datenbankname > backup.dump` |
+| Komprimiertes Backup wiederherstellen | `pg_restore -U benutzername -d datenbankname backup.dump` |
 
 ```bash
 # Gesamte Datenbank sichern
@@ -493,57 +376,38 @@ pg_restore -U benutzername -d datenbankname backup.dump
 
 ### JSON-Datenoperationen
 
-Arbeiten Sie mit JSON- und JSONB-Datentypen für semi-strukturierte Daten.
-
-```sql
-# JSON-Daten einfügen
-INSERT INTO products (name, metadata)
-VALUES ('Laptop', '{"brand": "Dell", "price": 999.99}');
-# JSON-Felder abfragen
-SELECT name, metadata->>'brand' as brand
-FROM products
-WHERE metadata->>'price'::numeric > 500;
-# JSON-Array-Operationen
-SELECT name FROM products
-WHERE metadata->'features' ? 'wireless';
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| JSON-Daten einfügen | `INSERT INTO products (name, metadata) VALUES ('Laptop', '{"brand": "Dell", "price": 999.99}');` |
+| JSON-Felder abfragen | `SELECT name, metadata->>'brand' as brand FROM products WHERE metadata->>'price'::numeric > 500;` |
+| JSON-Array-Operationen | `SELECT name FROM products WHERE metadata->'features' ? 'wireless';` |
 
 ## Benutzerverwaltung & Sicherheit
 
 ### Benutzer & Rollen erstellen
 
-Verwalten Sie den Datenbankzugriff mit Benutzern und Rollen.
-
-```sql
-# Benutzer erstellen
-CREATE USER myuser WITH PASSWORD 'secretpassword';
-# Rolle erstellen
-CREATE ROLE readonly_user;
-# Benutzer mit spezifischen Berechtigungen erstellen
-CREATE USER admin_user WITH
-    CREATEDB CREATEROLE PASSWORD 'adminpass';
-# Rolle einem Benutzer zuweisen
-GRANT readonly_user TO myuser;
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Benutzer erstellen | `CREATE USER myuser WITH PASSWORD 'secretpassword';` |
+| Rolle erstellen | `CREATE ROLE readonly_user;` |
+| Benutzer mit spezifischen Berechtigungen erstellen | `CREATE USER admin_user WITH CREATEDB CREATEROLE PASSWORD 'adminpass';` |
+| Rolle einem Benutzer zuweisen | `GRANT readonly_user TO myuser;` |
 
 ### Berechtigungen: `GRANT/REVOKE`
 
-Steuern Sie den Zugriff auf Datenbankobjekte über Berechtigungen.
-
-```sql
-# Tabellenberechtigungen erteilen
-GRANT SELECT, INSERT ON users TO myuser;
-# Alle Berechtigungen für Tabelle erteilen
-GRANT ALL ON orders TO admin_user;
-# Datenbankberechtigungen erteilen
-GRANT CONNECT ON DATABASE mydb TO myuser;
-# Berechtigungen entziehen
-REVOKE INSERT ON users FROM myuser;
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Tabellenberechtigungen erteilen | `GRANT SELECT, INSERT ON users TO myuser;` |
+| Alle Berechtigungen für Tabelle erteilen | `GRANT ALL ON orders TO admin_user;` |
+| Datenbankberechtigungen erteilen | `GRANT CONNECT ON DATABASE mydb TO myuser;` |
+| Berechtigungen entziehen | `REVOKE INSERT ON users FROM myuser;` |
 
 ### Benutzerinformationen anzeigen
 
-Überprüfen Sie vorhandene Benutzer und deren Berechtigungen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Alle Benutzer auflisten | `\du` |
+| Aktuellen Benutzer anzeigen | `SELECT current_user;` |
 
 ```bash
 # Alle Benutzer auflisten
@@ -561,7 +425,11 @@ FROM pg_roles r;
 
 ### Passwort & Sicherheit
 
-Verwalten Sie Benutzerpasswörter und Sicherheitseinstellungen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Benutzerpasswort ändern | `ALTER USER myuser PASSWORD 'newpassword';` |
+| Passwortablauf festlegen | `ALTER USER myuser VALID UNTIL '2025-12-31';` |
+| Benutzer ohne Login erstellen | `CREATE ROLE reporting_role NOLOGIN;` |
 
 ```sql
 # Benutzerpasswort ändern
@@ -579,7 +447,12 @@ ALTER USER myuser WITH LOGIN;
 
 ### Abfrageanalyse: `EXPLAIN`
 
-Analysieren Sie Abfrageausführungspläne und optimieren Sie die Leistung.
+<!-- quick: EXPLAIN SELECT * FROM users WHERE id = 1; -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Abfrageausführungsplan anzeigen | `EXPLAIN SELECT * FROM users WHERE active = true;` |
+| Detaillierte Ausführungsinformationen | `EXPLAIN (ANALYZE, BUFFERS, VERBOSE) SELECT * FROM large_table WHERE indexed_col = 'value';` |
 
 ```sql
 # Abfrageausführungsplan anzeigen
@@ -597,23 +470,19 @@ SELECT * FROM large_table WHERE indexed_col = 'value';
 
 ### Datenbankwartung: `VACUUM`
 
-Wartung der Datenbankleistung durch regelmäßige Bereinigungsoperationen.
-
-```sql
-# Grundlegendes Vacuum
-VACUUM users;
-# Full Vacuum mit Analyse
-VACUUM FULL ANALYZE users;
-# Auto-Vacuum-Status
-SELECT schemaname, tablename, last_vacuum, last_autovacuum
-FROM pg_stat_user_tables;
-# Tabelle neu indizieren
-REINDEX TABLE users;
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Grundlegendes Vacuum | `VACUUM users;` |
+| Full Vacuum mit Analyse | `VACUUM FULL ANALYZE users;` |
+| Auto-Vacuum-Status | `SELECT schemaname, tablename, last_vacuum, last_autovacuum FROM pg_stat_user_tables;` |
+| Tabelle neu indizieren | `REINDEX TABLE users;` |
 
 ### Abfragen überwachen
 
-Verfolgen Sie Datenbankaktivitäten und identifizieren Sie Leistungsprobleme.
+| Aufgabe | Syntax |
+| --- | --- |
+| Aktuelle Aktivität | `SELECT pid, usename, query, state FROM pg_stat_activity WHERE state != 'idle';` |
+| Spezifische Abfrage beenden | `SELECT pg_terminate_backend(pid) WHERE pid = 12345;` |
 
 ```sql
 # Aktuelle Aktivität
@@ -631,24 +500,20 @@ SELECT pg_terminate_backend(pid) WHERE pid = 12345;
 
 ### Datenbankstatistiken
 
-Erhalten Sie Einblicke in die Datenbanknutzung und Leistungsmetriken.
-
-```sql
-# Tabellenstatistiken
-SELECT schemaname, tablename, n_tup_ins, n_tup_upd, n_tup_del
-FROM pg_stat_user_tables;
-# Indexnutzungsstatistiken
-SELECT schemaname, tablename, indexname, idx_tup_read, idx_tup_fetch
-FROM pg_stat_user_indexes;
-# Datenbankgröße
-SELECT pg_size_pretty(pg_database_size('mydatabase'));
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Tabellenstatistiken | `SELECT schemaname, tablename, n_tup_ins, n_tup_upd, n_tup_del FROM pg_stat_user_tables;` |
+| Indexnutzungsstatistiken | `SELECT schemaname, tablename, indexname, idx_tup_read, idx_tup_fetch FROM pg_stat_user_indexes;` |
+| Datenbankgröße | `SELECT pg_size_pretty(pg_database_size('mydatabase'));` |
 
 ## Erweiterte Funktionen
 
 ### Views: `CREATE VIEW`
 
-Erstellen Sie virtuelle Tabellen, um komplexe Abfragen zu vereinfachen und Datenabstraktion bereitzustellen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Einfache View erstellen | `CREATE VIEW active_users AS SELECT id, username, email FROM users WHERE active = true;` |
+| View löschen | `DROP VIEW IF EXISTS order_summary;` |
 
 ```sql
 # Einfache View erstellen
@@ -668,7 +533,9 @@ DROP VIEW IF EXISTS order_summary;
 
 ### Trigger & Funktionen
 
-Automatisieren Sie Datenbankoperationen mit gespeicherten Prozeduren und Triggern.
+| Aufgabe | Syntax |
+| --- | --- |
+| Automatisieren Sie Datenbankoperationen mit gespeicherten Prozeduren und Triggern. | `SELECT trigger_name FROM information_schema.triggers;` |
 
 ```sql
 # Funktion erstellen
@@ -688,7 +555,10 @@ CREATE TRIGGER update_user_timestamp
 
 ### Transaktionen
 
-Stellen Sie die Datenkonsistenz mit Transaktionskontrolle sicher.
+| Aufgabe | Syntax |
+| --- | --- |
+| Transaktion bestätigen | `COMMIT;` |
+| Bei Bedarf zurückrollen | `ROLLBACK;` |
 
 ```sql
 # Transaktion beginnen
@@ -708,7 +578,10 @@ ROLLBACK TO my_savepoint;
 
 ### Konfiguration & Tuning
 
-Optimieren Sie die PostgreSQL-Servereinstellungen für eine bessere Leistung.
+| Aufgabe | Syntax |
+| --- | --- |
+| Konfiguration neu laden | `SELECT pg_reload_conf();` |
+| Speicherort der Konfigurationsdatei anzeigen | `SHOW config_file;` |
 
 ```sql
 # Aktuelle Konfiguration anzeigen
@@ -727,7 +600,10 @@ SHOW config_file;
 
 ### Verbindungsdateien: `.pgpass`
 
-Speichern Sie Datenbankanmeldeinformationen sicher für die automatische Authentifizierung.
+| Aufgabe | Syntax |
+| --- | --- |
+| .pgpass Datei erstellen (Format: hostname:port:datenbank:benutzername:passwort) | `echo "localhost:5432:mydatabase:myuser:mypassword" >> ~/.pgpass` |
+| Korrekte Berechtigungen festlegen | `chmod 600 ~/.pgpass` |
 
 ```bash
 # .pgpass Datei erstellen (Format: hostname:port:datenbank:benutzername:passwort)
@@ -745,7 +621,9 @@ user=myuser
 
 ### psql Konfiguration: `.psqlrc`
 
-Passen Sie die psql-Starteinstellungen und das Verhalten an.
+| Aufgabe | Syntax |
+| --- | --- |
+| Passen Sie die psql-Starteinstellungen und das Verhalten an. | `\pset null '(null)'` |
 
 ```bash
 # Erstellen Sie die ~/.psqlrc Datei mit benutzerdefinierten Einstellungen
@@ -762,7 +640,10 @@ Passen Sie die psql-Starteinstellungen und das Verhalten an.
 
 ### Umgebungsvariablen
 
-Legen Sie PostgreSQL-Umgebungsvariablen für einfachere Verbindungen fest.
+| Aufgabe | Syntax |
+| --- | --- |
+| Dann einfach mit psql verbinden | `psql` |
+| Oder spezifische Umgebung verwenden | `PGDATABASE=testdb psql` |
 
 ```bash
 # In Ihrem Shell-Profil festlegen
@@ -778,7 +659,13 @@ PGDATABASE=testdb psql
 
 ### Datenbankinformationen
 
-Erhalten Sie Informationen über Datenbankobjekte und -struktur.
+| Aufgabe | Syntax |
+| --- | --- |
+| Datenbanken auflisten | `\l, \l+` |
+| Tabellen in der aktuellen Datenbank auflisten | `\dt, \dt+` |
+| Views auflisten | `\dv, \dv+` |
+| Indizes auflisten | `\di, \di+` |
+| Funktionen auflisten | `\df, \df+` |
 
 ```bash
 # Datenbanken auflisten
@@ -808,7 +695,11 @@ WHERE constraint_type = 'FOREIGN KEY';
 
 ### Ausgabe & Formatierung
 
-Steuern Sie, wie psql Abfrageergebnisse und Ausgaben anzeigt.
+| Aufgabe | Syntax |
+| --- | --- |
+| Erweiterten Modus umschalten | `\x` |
+| SQL aus Datei ausführen | `\i script.sql` |
+| Abfrage im externen Editor bearbeiten | `\e` |
 
 ```bash
 # Erweiterten Modus umschalten
@@ -828,7 +719,12 @@ SELECT * FROM users;
 
 ### Timing & Verlauf
 
-Verfolgen Sie die Abfrageleistung und verwalten Sie den Befehlsverlauf.
+| Aufgabe | Syntax |
+| --- | --- |
+| Zeitanzeige umschalten | `\timing` |
+| Befehlsverlauf anzeigen | `\s` |
+| Verlauf in Datei speichern | `\s dateiname.txt` |
+| Letzten Fehler anzeigen | `\errverbose` |
 
 ```bash
 # Zeitanzeige umschalten
@@ -846,11 +742,11 @@ Verfolgen Sie die Abfrageleistung und verwalten Sie den Befehlsverlauf.
 
 ## Relevante Links
 
-- <router-link to="/database">Datenbank Spickzettel</router-link>
-- <router-link to="/mysql">MySQL Spickzettel</router-link>
-- <router-link to="/sqlite">SQLite Spickzettel</router-link>
-- <router-link to="/mongodb">MongoDB Spickzettel</router-link>
-- <router-link to="/redis">Redis Spickzettel</router-link>
-- <router-link to="/python">Python Spickzettel</router-link>
-- <router-link to="/javascript">JavaScript Spickzettel</router-link>
-- <router-link to="/devops">DevOps Spickzettel</router-link>
+- [Datenbank Spickzettel](./database.md)
+- [MySQL Spickzettel](./mysql.md)
+- [SQLite Spickzettel](./sqlite.md)
+- [MongoDB Spickzettel](./mongodb.md)
+- [Redis Spickzettel](./redis.md)
+- [Python Spickzettel](./python.md)
+- [JavaScript Spickzettel](./javascript.md)
+- [DevOps Spickzettel](./devops.md)

@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'React 치트 시트 | LabEx'
 description: '포괄적인 치트 시트로 React 개발을 학습하세요. React 훅, 컴포넌트, JSX, 상태 관리, props 및 최신 프론트엔드 개발 패턴에 대한 빠른 참조 가이드입니다.'
 pdfUrl: '/cheatsheets/pdf/react-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-React 치트 시트
-</base-title>
+# React 치트 시트
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ko/learn/react">실습 랩을 통해 React 학습하기</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-실습 랩과 실제 시나리오를 통해 React 프론트엔드 개발을 학습하세요. LabEx 는 필수적인 컴포넌트 생성, 상태 관리, 훅, 이벤트 처리 및 성능 최적화를 다루는 포괄적인 React 강좌를 제공합니다. 현대적인 웹 애플리케이션을 위한 효율적이고 유지보수 가능한 사용자 인터페이스 구축을 마스터하세요.
-</base-disclaimer-content>
-</base-disclaimer>
+> [실습 랩을 통해 React 학습하기](https://labex.io/ko/learn/react)
+>
+> 실습 랩과 실제 시나리오를 통해 React 프론트엔드 개발을 학습하세요. LabEx 는 필수적인 컴포넌트 생성, 상태 관리, 훅, 이벤트 처리 및 성능 최적화를 다루는 포괄적인 React 강좌를 제공합니다. 현대적인 웹 애플리케이션을 위한 효율적이고 유지보수 가능한 사용자 인터페이스 구축을 마스터하세요.
 
 ## 컴포넌트 생성 및 JSX
 
 ### 함수형 컴포넌트: `function` / `=>`
 
-함수 구문을 사용하여 컴포넌트를 생성합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 함수 구문을 사용하여 컴포넌트를 생성합니다. | `const Welcome = ({ name }) => <h1>Hello, {name}!</h1>` |
 
 ```javascript
 import React from 'react'
@@ -44,7 +38,9 @@ const Greeting = ({ name }) => <h1>Hello, {name}!</h1>
 
 ### 클래스 컴포넌트: `class extends React.Component`
 
-ES6 클래스 구문을 사용하여 컴포넌트를 생성합니다.
+| 작업 | 구문 |
+| --- | --- |
+| ES6 클래스 구문을 사용하여 컴포넌트를 생성합니다. | `class App extends React.Component { render() { return <Home /> } }` |
 
 ```javascript
 import React, { Component } from 'react'
@@ -69,7 +65,11 @@ class Counter extends Component {
 
 ### JSX 요소: `<element>`
 
-JavaScript 내에서 HTML 과 유사한 구문을 작성합니다.
+<!-- quick: <h1>{title}</h1> -->
+
+| 작업 | 구문 |
+| --- | --- |
+| JavaScript 내에서 HTML 과 유사한 구문을 작성합니다. | `const title = <h1>{message}</h1>` |
 
 ```javascript
 // JSX 요소
@@ -90,7 +90,9 @@ const element = (
 
 ### 컴포넌트 내보내기: `export default` / `export`
 
-다른 파일에서 사용하기 위해 컴포넌트를 내보냅니다.
+| 작업 | 구문 |
+| --- | --- |
+| 다른 파일에서 사용하기 위해 컴포넌트를 내보냅니다. | `export default App` |
 
 ```javascript
 // 기본 내보내기
@@ -104,25 +106,18 @@ export const Button = () => <button>Click me</button>
 
 ### 컴포넌트 가져오기: `import`
 
-다른 파일에서 컴포넌트를 가져옵니다.
-
-```javascript
-// 기본 컴포넌트 가져오기
-import App from './App'
-
-// 이름 있는 컴포넌트 가져오기
-import { Button } from './Button'
-
-// 여러 컴포넌트 가져오기
-import React, { useState, useEffect } from 'react'
-
-// 별칭을 사용한 가져오기
-import { Button as MyButton } from './Button'
-```
+| 작업 | 구문 |
+| --- | --- |
+| 기본 컴포넌트 가져오기 | `import App from './App'` |
+| 이름 있는 컴포넌트 가져오기 | `import { Button } from './Button'` |
+| 여러 컴포넌트 가져오기 | `import React, { useState, useEffect } from 'react'` |
+| 별칭을 사용한 가져오기 | `import { Button as MyButton } from './Button'` |
 
 ### 프래그먼트: `<React.Fragment>` / `<>`
 
-추가적인 DOM 노드 없이 요소를 그룹화합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 추가적인 DOM 노드 없이 요소를 그룹화합니다. | `<><Header /><Main /></>` |
 
 ```javascript
 // React.Fragment 사용
@@ -146,7 +141,9 @@ return (
 
 ### Props: `props.name`
 
-데이터를 부모에서 자식 컴포넌트로 전달합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 데이터를 부모에서 자식 컴포넌트로 전달합니다. | `function User({ name }) { return <span>{name}</span> }` |
 
 ```javascript
 // props 수신
@@ -169,24 +166,22 @@ function Welcome({ name = 'Guest' }) {
 }
 ```
 
-<BaseQuiz id="react-props-1" correct="B">
-  <template #question>
-    React 에서 부모 컴포넌트에서 자식 컴포넌트로 데이터를 전달하는 방법은 무엇입니까?
-  </template>
-  
-  <BaseQuizOption value="A">상태 변수 사용</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Props 사용</BaseQuizOption>
-  <BaseQuizOption value="C">Refs 사용</BaseQuizOption>
-  <BaseQuizOption value="D">Context API 사용</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Props(속성의 약어) 는 React 에서 부모에서 자식 컴포넌트로 데이터를 전달하는 주요 방법입니다. 자식 컴포넌트를 렌더링할 때 속성으로 props 를 전달합니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz react-props-1
+React 에서 부모 컴포넌트에서 자식 컴포넌트로 데이터를 전달하는 방법은 무엇입니까?
+
+- [ ] 상태 변수 사용
+- [x] Props 사용
+- [ ] Refs 사용
+- [ ] Context API 사용
+
+Props(속성의 약어) 는 React 에서 부모에서 자식 컴포넌트로 데이터를 전달하는 주요 방법입니다. 자식 컴포넌트를 렌더링할 때 속성으로 props 를 전달합니다.
+:::
 
 ### PropTypes: `Component.propTypes`
 
-컴포넌트에 전달된 props 를 검증합니다 (prop-types 패키지 필요).
+| 작업 | 구문 |
+| --- | --- |
+| 컴포넌트에 전달된 props 를 검증합니다 (prop-types 패키지 필요). | `User.propTypes = { name: PropTypes.string.isRequired }` |
 
 ```javascript
 import PropTypes from 'prop-types'
@@ -211,7 +206,9 @@ Welcome.defaultProps = {
 
 ### Children: `props.children`
 
-컴포넌트 열림/닫힘 태그 사이에 전달된 콘텐츠에 접근합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 컴포넌트 열림/닫힘 태그 사이에 전달된 콘텐츠에 접근합니다. | `const Box = ({ children }) => <div>{children}</div>` |
 
 ```javascript
 // children 을 사용하는 컴포넌트
@@ -230,7 +227,11 @@ function Card({ children }) {
 
 ### useState 훅: `useState()`
 
-함수형 컴포넌트에 상태를 추가합니다.
+<!-- quick: const [open, setOpen] = useState(false) -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 함수형 컴포넌트에 상태를 추가합니다. | `const [count, setCount] = useState(0)` |
 
 ```javascript
 import React, { useState } from 'react'
@@ -252,24 +253,22 @@ function Form() {
 }
 ```
 
-<BaseQuiz id="react-usestate-1" correct="A">
-  <template #question>
-    <code>useState(0)</code> 은 무엇을 반환합니까?
-  </template>
-  
-  <BaseQuizOption value="A" correct>상태 값과 이를 업데이트하는 함수가 포함된 배열</BaseQuizOption>
-  <BaseQuizOption value="B">상태 값만</BaseQuizOption>
-  <BaseQuizOption value="C">상태를 업데이트하는 함수</BaseQuizOption>
-  <BaseQuizOption value="D">상태를 설정하기만 하고 아무것도 반환하지 않음</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>useState</code> 는 두 가지 요소 (현재 상태 값과 이를 업데이트하는 함수) 를 포함하는 배열을 반환합니다. 초기값 (0) 은 인수로 전달됩니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz react-usestate-1
+`useState(0)` 은 무엇을 반환합니까?
+
+- [x] 상태 값과 이를 업데이트하는 함수가 포함된 배열
+- [ ] 상태 값만
+- [ ] 상태를 업데이트하는 함수
+- [ ] 상태를 설정하기만 하고 아무것도 반환하지 않음
+
+`useState` 는 두 가지 요소 (현재 상태 값과 이를 업데이트하는 함수) 를 포함하는 배열을 반환합니다. 초기값 (0) 은 인수로 전달됩니다.
+:::
 
 ### useEffect 훅: `useEffect()`
 
-함수형 컴포넌트에서 부수 효과 (side effects) 를 수행합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 함수형 컴포넌트에서 부수 효과 (side effects) 를 수행합니다. | `useEffect(() => { document.title = title }, [title])` |
 
 ```javascript
 import React, { useState, useEffect } from 'react'
@@ -290,24 +289,22 @@ function Timer() {
 }
 ```
 
-<BaseQuiz id="react-useeffect-1" correct="D">
-  <template #question>
-    <code>useEffect(() => {...}, [])</code>에서 빈 의존성 배열 <code>[]</code>은 무엇을 의미합니까?
-  </template>
-  
-  <BaseQuizOption value="A">효과가 렌더링될 때마다 실행됨</BaseQuizOption>
-  <BaseQuizOption value="B">효과가 실행되지 않음</BaseQuizOption>
-  <BaseQuizOption value="C">효과가 두 번 실행됨</BaseQuizOption>
-  <BaseQuizOption value="D" correct>효과가 초기 렌더링 후에 한 번만 실행됨</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    빈 의존성 배열은 효과에 의존성이 없음을 의미하므로 컴포넌트가 마운트될 때 한 번만 실행됩니다. 이는 한 번만 실행되어야 하는 설정 코드에 유용합니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz react-useeffect-1
+`useEffect(() => {...}, [])`에서 빈 의존성 배열 `[]`은 무엇을 의미합니까?
+
+- [ ] 효과가 렌더링될 때마다 실행됨
+- [ ] 효과가 실행되지 않음
+- [ ] 효과가 두 번 실행됨
+- [x] 효과가 초기 렌더링 후에 한 번만 실행됨
+
+빈 의존성 배열은 효과에 의존성이 없음을 의미하므로 컴포넌트가 마운트될 때 한 번만 실행됩니다. 이는 한 번만 실행되어야 하는 설정 코드에 유용합니다.
+:::
 
 ### 클래스 상태: `this.state` / `setState()`
 
-클래스 컴포넌트에서 상태를 관리합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 클래스 컴포넌트에서 상태를 관리합니다. | `this.setState(({ count }) => ({ count: count + 1 }))` |
 
 ```javascript
 class Counter extends React.Component {
@@ -331,7 +328,9 @@ class Counter extends React.Component {
 
 ### 사용자 정의 훅: `use...`
 
-재사용 가능한 상태 기반 로직을 생성합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 재사용 가능한 상태 기반 로직을 생성합니다. | `function useToggle() { return useState(false) }` |
 
 ```javascript
 // 사용자 정의 훅
@@ -359,24 +358,24 @@ function Counter() {
 
 ## 이벤트 처리
 
-<BaseQuiz id="react-props-2" correct="A">
-  <template #question>
-    React 에서 PropTypes 의 목적은 무엇입니까?
-  </template>
-  
-  <BaseQuizOption value="A" correct>컴포넌트에 전달되는 props 의 유형을 검증하기 위함</BaseQuizOption>
-  <BaseQuizOption value="B">컴포넌트 성능을 향상시키기 위함</BaseQuizOption>
-  <BaseQuizOption value="C">컴포넌트를 자동으로 스타일링하기 위함</BaseQuizOption>
-  <BaseQuizOption value="D">컴포넌트를 더 빠르게 만들기 위함</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    PropTypes 는 올바른 유형의 props 를 컴포넌트가 받는지 검증하여 버그를 잡는 데 도움이 되며, 특히 개발 중에 유용합니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz react-props-2
+React 에서 PropTypes 의 목적은 무엇입니까?
+
+- [x] 컴포넌트에 전달되는 props 의 유형을 검증하기 위함
+- [ ] 컴포넌트 성능을 향상시키기 위함
+- [ ] 컴포넌트를 자동으로 스타일링하기 위함
+- [ ] 컴포넌트를 더 빠르게 만들기 위함
+
+PropTypes 는 올바른 유형의 props 를 컴포넌트가 받는지 검증하여 버그를 잡는 데 도움이 되며, 특히 개발 중에 유용합니다.
+:::
 
 ### 클릭 이벤트: `onClick`
 
-버튼 클릭 및 요소 상호 작용을 처리합니다.
+<!-- quick: onClick={() => setOpen(true)} -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 버튼 클릭 및 요소 상호 작용을 처리합니다. | `<button onClick={handleClick}>Save</button>` |
 
 ```javascript
 function Button() {
@@ -402,7 +401,9 @@ function Button() {
 
 ### 폼 이벤트: `onChange` / `onSubmit`
 
-폼 입력 및 제출을 처리합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 폼 입력 및 제출을 처리합니다. | `<input value={name} onChange={e => setName(e.target.value)} />` |
 
 ```javascript
 function Form() {
@@ -430,7 +431,9 @@ function Form() {
 
 ### 이벤트 객체: `event.target` / `event.preventDefault()`
 
-이벤트 속성에 접근하고 기본 동작을 제어합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 이벤트 속성에 접근하고 기본 동작을 제어합니다. | `const handleSubmit = e => e.preventDefault()` |
 
 ```javascript
 function handleInput(event) {
@@ -461,7 +464,9 @@ function List() {
 
 ### 키보드 이벤트: `onKeyDown` / `onKeyUp`
 
-키보드 상호 작용에 응답합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 키보드 상호 작용에 응답합니다. | `<input onKeyDown={e => e.key === 'Enter' && save()} />` |
 
 ```javascript
 function KeyboardHandler() {
@@ -482,7 +487,11 @@ function KeyboardHandler() {
 
 ### 조건부 연산자: `&&` / `?:`
 
-조건에 따라 요소를 표시/숨깁니다.
+<!-- quick: {open ? <Panel /> : null} -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 조건에 따라 요소를 표시/숨깁니다. | `{isReady ? <Content /> : <Spinner />}` |
 
 ```javascript
 function Greeting({ user }) {
@@ -502,7 +511,9 @@ function Status({ isOnline }) {
 
 ### If/Else 로직: `if` 문
 
-복잡한 조건에 대해 기존 JavaScript 로직을 사용합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 복잡한 조건에 대해 기존 JavaScript 로직을 사용합니다. | `if (!user) return <Login />` |
 
 ```javascript
 function UserProfile({ user, isAdmin }) {
@@ -525,7 +536,9 @@ function Component({ data }) {
 
 ### Switch 문: `switch`
 
-여러 조건을 효율적으로 처리합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 여러 조건을 효율적으로 처리합니다. | `switch (status) { case 'loading': return <Spinner /> }` |
 
 ```javascript
 function StatusIcon({ status }) {
@@ -544,7 +557,9 @@ function StatusIcon({ status }) {
 
 ### 동적 스타일: 조건부 CSS
 
-컴포넌트 상태 또는 props 에 따라 스타일을 적용합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 컴포넌트 상태 또는 props 에 따라 스타일을 적용합니다. | `<p className={active ? 'active' : ''}>{name}</p>` |
 
 ```javascript
 function Button({ variant, disabled }) {
@@ -568,7 +583,11 @@ function Button({ variant, disabled }) {
 
 ### Map 함수: `array.map()`
 
-배열 데이터에서 컴포넌트 목록을 렌더링합니다.
+<!-- quick: {ids.map(id => <li key={id}>{id}</li>)} -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 배열 데이터에서 컴포넌트 목록을 렌더링합니다. | `{items.map(item => <li key={item.id}>{item.name}</li>)}` |
 
 ```javascript
 function TodoList({ todos }) {
@@ -595,7 +614,9 @@ function ItemList({ items }) {
 
 ### 키: `key` prop
 
-렌더링 최적화를 위해 목록 항목에 고유 식별자를 제공합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 렌더링 최적화를 위해 목록 항목에 고유 식별자를 제공합니다. | `<Row key={item.id} item={item} />` |
 
 ```javascript
 // 좋음: 고유 ID 사용
@@ -625,7 +646,9 @@ function CommentList({ comments }) {
 
 ### 필터 및 Map: 배열 메서드
 
-배열을 처리한 후 렌더링합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 배열을 처리한 후 렌더링합니다. | `{items.filter(x => x.active).map(x => <Row key={x.id} item={x} />)}` |
 
 ```javascript
 function TaskList({ tasks, showCompleted }) {
@@ -646,7 +669,9 @@ function TaskList({ tasks, showCompleted }) {
 
 ### 빈 상태: 빈 배열 처리
 
-목록이 비어 있을 때 적절한 콘텐츠를 표시합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 목록이 비어 있을 때 적절한 콘텐츠를 표시합니다. | `if (!items.length) return <p>No items</p>` |
 
 ```javascript
 function ProductList({ products }) {
@@ -667,7 +692,9 @@ function ProductList({ products }) {
 
 ### React.memo: `React.memo()`
 
-함수형 컴포넌트의 불필요한 리렌더링을 방지합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 함수형 컴포넌트의 불필요한 리렌더링을 방지합니다. | `const Row = React.memo(ItemRow)` |
 
 ```javascript
 const ExpensiveComponent = React.memo(function ExpensiveComponent({ data }) {
@@ -687,7 +714,9 @@ const MyComponent = React.memo(
 
 ### useMemo 훅: `useMemo()`
 
-비용이 많이 드는 계산을 메모이제이션합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 비용이 많이 드는 계산을 메모이제이션합니다. | `const total = useMemo(() => sum(items), [items])` |
 
 ```javascript
 function ExpensiveList({ items, searchTerm }) {
@@ -708,7 +737,9 @@ function ExpensiveList({ items, searchTerm }) {
 
 ### useCallback 훅: `useCallback()`
 
-불필요한 리렌더링을 방지하기 위해 함수 참조를 메모이제이션합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 불필요한 리렌더링을 방지하기 위해 함수 참조를 메모이제이션합니다. | `const onSave = useCallback(() => save(id), [id])` |
 
 ```javascript
 function Parent({ items }) {
@@ -727,7 +758,9 @@ function Parent({ items }) {
 
 ### 지연 로딩: `React.lazy()` / `Suspense`
 
-번들 크기를 줄이기 위해 필요할 때만 컴포넌트를 로드합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 번들 크기를 줄이기 위해 필요할 때만 컴포넌트를 로드합니다. | `const Panel = React.lazy(() => import('./Panel'))` |
 
 ```javascript
 const LazyComponent = React.lazy(() => import('./LazyComponent'))
@@ -747,7 +780,9 @@ function App() {
 
 ### Props Down: 부모에서 자식으로
 
-데이터를 부모 컴포넌트에서 자식 컴포넌트로 전달합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 데이터를 부모 컴포넌트에서 자식 컴포넌트로 전달합니다. | `<Profile user={user} />` |
 
 ```javascript
 function Parent() {
@@ -767,7 +802,9 @@ function ChildComponent({ user }) {
 
 ### Callbacks Up: 자식에서 부모로
 
-자식 컴포넌트에서 부모 컴포넌트로 데이터를 다시 보냅니다.
+| 작업 | 구문 |
+| --- | --- |
+| 자식 컴포넌트에서 부모 컴포넌트로 데이터를 다시 보냅니다. | `<Editor onSave={setDocument} />` |
 
 ```javascript
 function Parent() {
@@ -792,7 +829,9 @@ function Child({ onMessage }) {
 
 ### Context API: `createContext` / `useContext`
 
-Prop 드릴링 없이 여러 컴포넌트에 걸쳐 상태를 공유합니다.
+| 작업 | 구문 |
+| --- | --- |
+| Prop 드릴링 없이 여러 컴포넌트에 걸쳐 상태를 공유합니다. | `const theme = useContext(ThemeContext)` |
 
 ```javascript
 const UserContext = React.createContext()
@@ -815,7 +854,11 @@ function Header() {
 
 ### Refs: `useRef` / `forwardRef`
 
-DOM 요소에 접근하거나 가변 값을 저장합니다.
+<!-- quick: const input = useRef(null) -->
+
+| 작업 | 구문 |
+| --- | --- |
+| DOM 요소에 접근하거나 가변 값을 저장합니다. | `const inputRef = useRef(null)` |
 
 ```javascript
 function TextInput() {
@@ -841,7 +884,9 @@ const FancyInput = forwardRef((props, ref) => (
 
 ### React DevTools: 브라우저 확장 프로그램
 
-React 컴포넌트를 디버깅하고 컴포넌트 트리를 검사합니다.
+| 작업 | 구문 |
+| --- | --- |
+| React 컴포넌트를 디버깅하고 컴포넌트 트리를 검사합니다. | `Components / Profiler` |
 
 ```javascript
 // React DevTools 브라우저 확장 프로그램 설치
@@ -858,7 +903,9 @@ function MyComponent(props) {
 
 ### 에러 경계: `componentDidCatch`
 
-컴포넌트 트리에서 JavaScript 오류를 잡아 대체 UI 를 표시합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 컴포넌트 트리에서 JavaScript 오류를 잡아 대체 UI 를 표시합니다. | `componentDidCatch(error, info) { logError(error, info) }` |
 
 ```javascript
 class ErrorBoundary extends React.Component {
@@ -883,7 +930,9 @@ class ErrorBoundary extends React.Component {
 
 ### Strict Mode: `React.StrictMode`
 
-개발을 위해 추가적인 검사 및 경고를 활성화합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 개발을 위해 추가적인 검사 및 경고를 활성화합니다. | `<React.StrictMode><App /></React.StrictMode>` |
 
 ```javascript
 import React from 'react'
@@ -899,7 +948,9 @@ ReactDOM.render(
 
 ### 프로파일링: 성능 측정
 
-컴포넌트 성능을 측정하고 병목 현상을 식별합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 컴포넌트 성능을 측정하고 병목 현상을 식별합니다. | `<Profiler id="App" onRender={onRender}><App /></Profiler>` |
 
 ```javascript
 // React DevTools Profiler 사용
@@ -919,7 +970,9 @@ function onRenderCallback(id, phase, actualDuration) {
 
 ### Create React App: `npx create-react-app`
 
-새 React 프로젝트를 빠르게 부트스트랩합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 새 React 프로젝트를 빠르게 부트스트랩합니다. | `npx create-react-app my-app` |
 
 ```bash
 # 새 React 앱 생성
@@ -938,7 +991,9 @@ npm test
 
 ### Vite: `npm create vite@latest`
 
-React 프로젝트를 위한 빠른 빌드 도구 및 개발 서버.
+| 작업 | 구문 |
+| --- | --- |
+| React 프로젝트를 위한 빠른 빌드 도구 및 개발 서버. | `npm create vite@latest my-app -- --template react` |
 
 ```bash
 # 새 Vite React 앱 생성
@@ -955,7 +1010,10 @@ npm run build
 
 ### 수동 설정 / 가져오기
 
-기존 프로젝트에 React 를 추가하거나 CDN 을 사용합니다.
+| 작업 | 구문 |
+| --- | --- |
+| React 및 ReactDOM 설치 | `npm install react react-dom` |
+| 개발용 | `npm install --save-dev @vitejs/plugin-react` |
 
 ```bash
 # React 및 ReactDOM 설치
@@ -979,7 +1037,9 @@ root.render(<App />)
 
 ### 고차 컴포넌트 (HOC)
 
-컴포넌트를 래핑하여 컴포넌트 로직을 재사용합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 컴포넌트를 래핑하여 컴포넌트 로직을 재사용합니다. | `const Enhanced = withAuth(Profile)` |
 
 ```javascript
 function withLoading(WrappedComponent) {
@@ -998,7 +1058,9 @@ const UserListWithLoading = withLoading(UserList)
 
 ### 렌더 프롭 패턴
 
-값을 함수로 전달하여 컴포넌트 간에 코드를 공유합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 값을 함수로 전달하여 컴포넌트 간에 코드를 공유합니다. | `<Data render={data => <List items={data} />} />` |
 
 ```javascript
 function DataFetcher({ render, url }) {
@@ -1026,7 +1088,9 @@ function DataFetcher({ render, url }) {
 
 ### 복합 컴포넌트
 
-응집력 있는 단위로 함께 작동하는 컴포넌트를 생성합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 응집력 있는 단위로 함께 작동하는 컴포넌트를 생성합니다. | `<Tabs><Tabs.Panel>Overview</Tabs.Panel></Tabs>` |
 
 ```javascript
 function Tabs({ children, activeTab }) {
@@ -1052,7 +1116,9 @@ function Tab({ children, isActive }) {
 
 ### 포털: `ReactDOM.createPortal()`
 
-자식 요소를 부모 컴포넌트 계층 구조 외부의 DOM 노드에 렌더링합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 자식 요소를 부모 컴포넌트 계층 구조 외부의 DOM 노드에 렌더링합니다. | `createPortal(<Dialog />, document.body)` |
 
 ```javascript
 import ReactDOM from 'react-dom'
@@ -1070,7 +1136,9 @@ function Modal({ children, isOpen }) {
 
 ### 상속보다 구성
 
-클래스 상속 대신 구성 패턴을 사용합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 클래스 상속 대신 구성 패턴을 사용합니다. | `<Card><Profile /></Card>` |
 
 ```javascript
 // 좋음: 구성
@@ -1094,7 +1162,9 @@ function IconButton({ icon, children, ...props }) {
 
 ### 컴포넌트 패턴: 유연한 API
 
-유연하고 사용하기 쉬운 컴포넌트 API 를 설계합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 유연하고 사용하기 쉬운 컴포넌트 API 를 설계합니다. | `<Button variant="primary" onClick={save}>Save</Button>` |
 
 ```javascript
 // 유연한 Card 컴포넌트
@@ -1116,7 +1186,7 @@ function Card({ header, children, footer, variant = 'default' }) {
 
 ## 관련 링크
 
-- <router-link to="/javascript">JavaScript 치트 시트</router-link>
-- <router-link to="/html">HTML 치트 시트</router-link>
-- <router-link to="/css">CSS 치트 시트</router-link>
-- <router-link to="/web-development">웹 개발 치트 시트</router-link>
+- [JavaScript 치트 시트](./javascript.md)
+- [HTML 치트 시트](./html.md)
+- [CSS 치트 시트](./css.md)
+- [웹 개발 치트 시트](./web-development.md)

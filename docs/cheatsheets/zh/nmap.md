@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Nmap 命令速查表 | LabEx'
 description: 'Nmap 命令速查表，面向网络扫描。快速参考主机发现、端口扫描、服务检测、操作系统检测、NSE 脚本、输出格式和安全审计。'
 pdfUrl: '/cheatsheets/pdf/nmap-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Nmap 命令速查表
-</base-title>
+# Nmap 命令速查表
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/zh/learn/nmap">通过动手实验练习 Nmap 命令</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-将此 Nmap 命令速查表作为网络发现、TCP 和 UDP 端口扫描、服务/版本检测、操作系统指纹识别、时间控制、NSE 脚本、漏洞检查、输出格式和实用安全审计流程的快速参考。
-</base-disclaimer-content>
-</base-disclaimer>
+> [通过动手实验练习 Nmap 命令](https://labex.io/zh/learn/nmap)
+>
+> 将此 Nmap 命令速查表作为网络发现、TCP 和 UDP 端口扫描、服务/版本检测、操作系统指纹识别、时间控制、NSE 脚本、漏洞检查、输出格式和实用安全审计流程的快速参考。
 
 ## 安装与设置
 
@@ -85,20 +77,16 @@ nmap 192.168.1.1 192.168.1.5
 192.168.1.10
 ```
 
-<BaseQuiz id="nmap-scan-1" correct="A">
-  <template #question>
-    默认情况下，<code>nmap 192.168.1.1</code> 扫描执行什么操作？
-  </template>
-  
-  <BaseQuizOption value="A" correct>扫描最常见的 1000 个 TCP 端口</BaseQuizOption>
-  <BaseQuizOption value="B">扫描所有 65535 个端口</BaseQuizOption>
-  <BaseQuizOption value="C">仅执行主机发现</BaseQuizOption>
-  <BaseQuizOption value="D">仅扫描端口 80</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    默认情况下，Nmap 扫描最常见的 1000 个 TCP 端口。要扫描所有端口，请使用 <code>-p-</code>，或使用 <code>-p 80,443,22</code> 指定特定端口。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-scan-1
+默认情况下，`nmap 192.168.1.1` 扫描执行什么操作？
+
+- [x] 扫描最常见的 1000 个 TCP 端口
+- [ ] 扫描所有 65535 个端口
+- [ ] 仅执行主机发现
+- [ ] 仅扫描端口 80
+
+默认情况下，Nmap 扫描最常见的 1000 个 TCP 端口。要扫描所有端口，请使用 `-p-`，或使用 `-p 80,443,22` 指定特定端口。
+:::
 
 ### 网络范围扫描
 
@@ -143,20 +131,16 @@ nmap -Pn 192.168.1.1
 nmap -PE 192.168.1.0/24
 ```
 
-<BaseQuiz id="nmap-ping-1" correct="A">
-  <template #question>
-    <code>nmap -sn</code> 执行什么操作？
-  </template>
-  
-  <BaseQuizOption value="A" correct>仅执行主机发现，不进行端口扫描</BaseQuizOption>
-  <BaseQuizOption value="B">扫描目标上的所有端口</BaseQuizOption>
-  <BaseQuizOption value="C">执行隐蔽扫描</BaseQuizOption>
-  <BaseQuizOption value="D">仅扫描 UDP 端口</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-sn</code> 标志告诉 Nmap 只执行主机发现（Ping 扫描），而不扫描端口。这对于快速识别网络上有哪些主机在线很有用。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-ping-1
+`nmap -sn` 执行什么操作？
+
+- [x] 仅执行主机发现，不进行端口扫描
+- [ ] 扫描目标上的所有端口
+- [ ] 执行隐蔽扫描
+- [ ] 仅扫描 UDP 端口
+
+`-sn` 标志告诉 Nmap 只执行主机发现（Ping 扫描），而不扫描端口。这对于快速识别网络上有哪些主机在线很有用。
+:::
 
 ### TCP Ping 技术
 
@@ -180,20 +164,18 @@ nmap -PS22,80,443 192.168.1.0/24
 nmap -PU53,67,68,137 192.168.1.0/24
 ```
 
-<BaseQuiz id="nmap-udp-1" correct="B">
-  <template #question>
-    为什么可能使用 UDP ping 而不是 ICMP ping？
-  </template>
-  
-  <BaseQuizOption value="A">UDP ping 总是更快</BaseQuizOption>
-  <BaseQuizOption value="B" correct>某些网络会阻止 ICMP 但允许 UDP 数据包</BaseQuizOption>
-  <BaseQuizOption value="C">UDP ping 会自动扫描端口</BaseQuizOption>
-  <BaseQuizOption value="D">UDP ping 仅在本地网络上有效</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    当防火墙阻止 ICMP 时，UDP ping 可能很有用。许多网络即使在 ICMP 被过滤的情况下也允许向常见端口（如 DNS 端口 53）发送 UDP 数据包，这使得 UDP ping 对主机发现有效。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-udp-1
+为什么可能使用 UDP ping 而不是 ICMP ping？
+
+- [ ] UDP ping 总是更快
+- [x] 某些网络会阻止 ICMP 但允许 UDP 数据包
+- [ ] UDP ping 会自动扫描端口
+- [ ] UDP ping 仅在本地网络上有效
+
+当防火墙阻止 ICMP 时，UDP ping 可能很有用。许多网络即使在 ICMP 被过滤的情况下也允许向常见端口（如 DNS 端口 53）发送 UDP 数据包，这使得 UDP ping 对主机发现有效。
+:::
+
+```bash
 # 对默认端口进行 UDP ping
 nmap -PU 192.168.1.0/24
 ```
@@ -699,11 +681,11 @@ nmap --host-timeout 10m 192.168.1.0/24
 
 ## 相关链接
 
-- <router-link to="/wireshark">Wireshark 速查表</router-link>
-- <router-link to="/kali">Kali Linux 速查表</router-link>
-- <router-link to="/cybersecurity">网络安全速查表</router-link>
-- <router-link to="/linux">Linux 速查表</router-link>
-- <router-link to="/shell">Shell 速查表</router-link>
-- <router-link to="/network">网络速查表</router-link>
-- <router-link to="/devops">DevOps 速查表</router-link>
-- <router-link to="/docker">Docker 速查表</router-link>
+- [Wireshark 速查表](./wireshark.md)
+- [Kali Linux 速查表](./kali.md)
+- [网络安全速查表](./cybersecurity.md)
+- [Linux 速查表](./linux.md)
+- [Shell 速查表](./shell.md)
+- [网络速查表](./linux.md#网络操作)
+- [DevOps 速查表](./devops.md)
+- [Docker 速查表](./docker.md)

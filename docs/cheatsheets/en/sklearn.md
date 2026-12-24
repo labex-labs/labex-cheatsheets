@@ -1,42 +1,31 @@
 ---
+reference: syntax
 title: 'scikit-learn Cheat Sheet | LabEx'
-description: 'Learn scikit-learn machine learning with this comprehensive cheat sheet. Quick reference for ML algorithms, model training, preprocessing, evaluation, and Python machine learning workflows.'
-pdfUrl: '/cheatsheets/pdf/sklearn-cheatsheet.pdf'
+description: 'Split a dataset, train a classifier and evaluate predictions with scikit-learn. Fit preprocessing steps on the training data only.'
+pdfUrl: '/cheatsheets/pdf/scikit-learn-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-scikit-learn Cheat Sheet
-</base-title>
+# scikit-learn Cheat Sheet
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/learn/sklearn">Learn scikit-learn with Hands-On Labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Learn scikit-learn machine learning through hands-on labs and real-world scenarios. LabEx provides comprehensive scikit-learn courses covering essential data preprocessing, model selection, training, evaluation, and feature engineering. Master machine learning algorithms and build predictive models with Python.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Learn scikit-learn with Hands-On Labs](https://labex.io/learn/sklearn)
+>
+> Learn scikit-learn machine learning through hands-on labs and real-world scenarios. LabEx provides comprehensive scikit-learn courses covering essential data preprocessing, model selection, training, evaluation, and feature engineering. Master machine learning algorithms and build predictive models with Python.
 
 ## Installation & Imports
 
 ### Installation: `pip install scikit-learn`
 
-Install scikit-learn and common dependencies.
-
-```bash
-# Install scikit-learn
-pip install scikit-learn
-# Install with additional packages
-pip install scikit-learn pandas numpy matplotlib
-# Upgrade to latest version
-pip install scikit-learn --upgrade
-```
+| Task | Syntax |
+| --- | --- |
+| Install scikit-learn | `pip install scikit-learn` |
+| Install with additional packages | `pip install scikit-learn pandas numpy matplotlib` |
+| Upgrade to latest version | `pip install scikit-learn --upgrade` |
 
 ### Essential Imports
 
-Standard imports for scikit-learn workflows.
+| Task | Syntax |
+| --- | --- |
+| Standard imports for scikit-learn workflows. | `from sklearn.model_selection import train_test_split` |
 
 ```python
 # Core imports
@@ -57,7 +46,9 @@ from sklearn.tree import DecisionTreeClassifier
 
 ### Check Version
 
-Verify your scikit-learn installation.
+| Task | Syntax |
+| --- | --- |
+| Verify your scikit-learn installation. | `import sklearn; print(sklearn.__version__)` |
 
 ```python
 import sklearn
@@ -68,7 +59,11 @@ sklearn.show_versions()
 
 ### Dataset Loading
 
-Load built-in datasets for practice.
+<!-- quick: X, y = load_iris(return_X_y=True) -->
+
+| Task | Syntax |
+| --- | --- |
+| Load built-in datasets for practice. | `X, y = load_iris(return_X_y=True)` |
 
 ```python
 from sklearn.datasets import load_iris, load_boston,
@@ -85,7 +80,12 @@ n_features=20, n_informative=10, random_state=42)
 
 ### Train-Test Split: `train_test_split()`
 
-Divide data into training and testing sets.
+<!-- quick: train_test_split(X, y, random_state=42) -->
+
+| Task | Syntax |
+| --- | --- |
+| Basic split (80% train, 20% test) | `X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)` |
+| Stratified split for classification | `X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)` |
 
 ```python
 # Basic split (80% train, 20% test)
@@ -105,24 +105,24 @@ train_test_split(X_temp, y_temp,
 test_size=0.5, random_state=42)
 ```
 
-<BaseQuiz id="sklearn-split-1" correct="B">
-  <template #question>
-    Why is it important to split data into training and testing sets?
-  </template>
-  
-  <BaseQuizOption value="A">To reduce the dataset size</BaseQuizOption>
-  <BaseQuizOption value="B" correct>To evaluate model performance on unseen data and prevent overfitting</BaseQuizOption>
-  <BaseQuizOption value="C">To speed up model training</BaseQuizOption>
-  <BaseQuizOption value="D">To balance the dataset</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Splitting data allows you to train the model on one portion and test it on another. This helps evaluate how well the model generalizes to new, unseen data and prevents overfitting to the training data.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz sklearn-split-1
+Why is it important to split data into training and testing sets?
+
+- [ ] To reduce the dataset size
+- [x] To evaluate model performance on unseen data and prevent overfitting
+- [ ] To speed up model training
+- [ ] To balance the dataset
+
+Splitting data allows you to train the model on one portion and test it on another. This helps evaluate how well the model generalizes to new, unseen data and prevents overfitting to the training data.
+:::
 
 ### Feature Scaling: `StandardScaler()` / `MinMaxScaler()`
 
-Normalize features to similar scales.
+<!-- quick: StandardScaler().fit_transform(X_train) -->
+
+| Task | Syntax |
+| --- | --- |
+| Normalize features to similar scales. | `StandardScaler().fit_transform(X_train)` |
 
 ```python
 # Standardization (mean=0, std=1)
@@ -141,24 +141,22 @@ X_test_minmax =
 minmax_scaler.transform(X_test)
 ```
 
-<BaseQuiz id="sklearn-scaling-1" correct="A">
-  <template #question>
-    Why is feature scaling important in machine learning?
-  </template>
-  
-  <BaseQuizOption value="A" correct>It ensures all features are on a similar scale, preventing some features from dominating</BaseQuizOption>
-  <BaseQuizOption value="B">It removes missing values</BaseQuizOption>
-  <BaseQuizOption value="C">It increases the number of features</BaseQuizOption>
-  <BaseQuizOption value="D">It removes duplicate rows</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Feature scaling is important because algorithms like SVM, KNN, and neural networks are sensitive to feature scales. Without scaling, features with larger ranges can dominate the model's learning process.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz sklearn-scaling-1
+Why is feature scaling important in machine learning?
+
+- [x] It ensures all features are on a similar scale, preventing some features from dominating
+- [ ] It removes missing values
+- [ ] It increases the number of features
+- [ ] It removes duplicate rows
+
+Feature scaling is important because algorithms like SVM, KNN, and neural networks are sensitive to feature scales. Without scaling, features with larger ranges can dominate the model's learning process.
+:::
 
 ### Encoding: `LabelEncoder()` / `OneHotEncoder()`
 
-Convert categorical variables to numerical format.
+| Task | Syntax |
+| --- | --- |
+| Convert categorical variables to numerical format. | `OneHotEncoder(handle_unknown="ignore").fit_transform(X_train)` |
 
 ```python
 # Label encoding for target variable
@@ -185,7 +183,11 @@ encoder.get_feature_names_out()
 
 ### Logistic Regression: `LogisticRegression()`
 
-Linear model for binary and multiclass classification.
+<!-- quick: LogisticRegression().fit(X_train, y_train) -->
+
+| Task | Syntax |
+| --- | --- |
+| Linear model for binary and multiclass classification. | `LogisticRegression(max_iter=1000).fit(X_train, y_train)` |
 
 ```python
 # Basic logistic regression
@@ -202,7 +204,9 @@ solver='liblinear')
 
 ### Decision Tree: `DecisionTreeClassifier()`
 
-Tree-based model for classification tasks.
+| Task | Syntax |
+| --- | --- |
+| Tree-based model for classification tasks. | `DecisionTreeClassifier(max_depth=5, random_state=42)` |
 
 ```python
 # Decision tree classifier
@@ -220,7 +224,9 @@ plot_tree(tree_clf, max_depth=3, filled=True)
 
 ### Random Forest: `RandomForestClassifier()`
 
-Ensemble method combining multiple decision trees.
+| Task | Syntax |
+| --- | --- |
+| Ensemble method combining multiple decision trees. | `RandomForestClassifier(n_estimators=100, random_state=42)` |
 
 ```python
 # Random forest classifier
@@ -239,24 +245,22 @@ rf_clf = RandomForestClassifier(
 )
 ```
 
-<BaseQuiz id="sklearn-randomforest-1" correct="A">
-  <template #question>
-    What does <code>n_estimators</code> control in RandomForestClassifier?
-  </template>
-  
-  <BaseQuizOption value="A" correct>The number of decision trees in the forest</BaseQuizOption>
-  <BaseQuizOption value="B">The maximum depth of each tree</BaseQuizOption>
-  <BaseQuizOption value="C">The number of features to consider</BaseQuizOption>
-  <BaseQuizOption value="D">The random seed</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>n_estimators</code> specifies how many decision trees to include in the random forest. More trees generally improve performance but increase computation time. The default is usually 100.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz sklearn-randomforest-1
+What does `n_estimators` control in RandomForestClassifier?
+
+- [x] The number of decision trees in the forest
+- [ ] The maximum depth of each tree
+- [ ] The number of features to consider
+- [ ] The random seed
+
+`n_estimators` specifies how many decision trees to include in the random forest. More trees generally improve performance but increase computation time. The default is usually 100.
+:::
 
 ### Support Vector Machine: `SVC()`
 
-Powerful classifier using kernel methods.
+| Task | Syntax |
+| --- | --- |
+| Powerful classifier using kernel methods. | `SVC(kernel="rbf", C=1.0)` |
 
 ```python
 # SVM classifier
@@ -275,7 +279,9 @@ svm_rbf = SVC(kernel='rbf', gamma=0.1)
 
 ### Linear Regression: `LinearRegression()`
 
-Basic linear model for continuous target variables.
+| Task | Syntax |
+| --- | --- |
+| Basic linear model for continuous target variables. | `LinearRegression().fit(X_train, y_train)` |
 
 ```python
 # Simple linear regression
@@ -291,7 +297,9 @@ print(f"R² score: {lin_reg.score(X_test, y_test)}")
 
 ### Ridge Regression: `Ridge()`
 
-Linear regression with L2 regularization.
+| Task | Syntax |
+| --- | --- |
+| Linear regression with L2 regularization. | `Ridge(alpha=1.0)` |
 
 ```python
 # Ridge regression (L2 regularization)
@@ -307,7 +315,9 @@ ridge_cv.fit(X_train, y_train)
 
 ### Lasso Regression: `Lasso()`
 
-Linear regression with L1 regularization for feature selection.
+| Task | Syntax |
+| --- | --- |
+| Linear regression with L1 regularization for feature selection. | `Lasso(alpha=0.1)` |
 
 ```python
 # Lasso regression (L1 regularization)
@@ -322,7 +332,9 @@ print(f"Selected features: {len(selected_features)}")
 
 ### Random Forest Regression: `RandomForestRegressor()`
 
-Ensemble method for regression tasks.
+| Task | Syntax |
+| --- | --- |
+| Ensemble method for regression tasks. | `RandomForestRegressor(n_estimators=100, random_state=42)` |
 
 ```python
 # Random forest regressor
@@ -339,7 +351,11 @@ feature_importance = rf_reg.feature_importances_
 
 ### Classification Metrics
 
-Evaluate classification model performance.
+<!-- quick: accuracy_score(y_test, predictions) -->
+
+| Task | Syntax |
+| --- | --- |
+| Evaluate classification model performance. | `classification_report(y_test, y_pred)` |
 
 ```python
 # Basic accuracy
@@ -360,7 +376,9 @@ cm = confusion_matrix(y_test, y_pred)
 
 ### ROC Curve & AUC
 
-Plot ROC curve and calculate Area Under Curve.
+| Task | Syntax |
+| --- | --- |
+| Plot ROC curve and calculate Area Under Curve. | `roc_auc_score(y_test, y_score)` |
 
 ```python
 # ROC curve for binary classification
@@ -379,7 +397,9 @@ plt.legend()
 
 ### Regression Metrics
 
-Evaluate regression model performance.
+| Task | Syntax |
+| --- | --- |
+| Evaluate regression model performance. | `mean_squared_error(y_test, y_pred)` |
 
 ```python
 # Regression metrics
@@ -397,7 +417,11 @@ print(f"R²: {r2:.4f}")
 
 ### Cross-Validation
 
-Robust model evaluation using cross-validation.
+<!-- quick: cross_val_score(model, X, y, cv=5) -->
+
+| Task | Syntax |
+| --- | --- |
+| Robust model evaluation using cross-validation. | `cross_val_score(model, X, y, cv=5)` |
 
 ```python
 # K-fold cross-validation
@@ -418,7 +442,9 @@ scoring='f1_weighted')
 
 ### K-Means Clustering: `KMeans()`
 
-Partition data into k clusters.
+| Task | Syntax |
+| --- | --- |
+| Partition data into k clusters. | `KMeans(n_clusters=3, random_state=42).fit_predict(X)` |
 
 ```python
 # K-means clustering
@@ -437,7 +463,9 @@ for k in K_range:
 
 ### Principal Component Analysis: `PCA()`
 
-Dimensionality reduction technique.
+| Task | Syntax |
+| --- | --- |
+| Dimensionality reduction technique. | `PCA(n_components=2).fit_transform(X)` |
 
 ```python
 # PCA for dimensionality reduction
@@ -456,7 +484,9 @@ n_components = np.argmax(cumsum >= 0.95) + 1
 
 ### DBSCAN Clustering: `DBSCAN()`
 
-Density-based clustering algorithm.
+| Task | Syntax |
+| --- | --- |
+| Density-based clustering algorithm. | `DBSCAN(eps=0.5, min_samples=5).fit_predict(X)` |
 
 ```python
 # DBSCAN clustering
@@ -472,7 +502,9 @@ print(f"Number of noise points: {n_noise}")
 
 ### Hierarchical Clustering: `AgglomerativeClustering()`
 
-Build hierarchy of clusters.
+| Task | Syntax |
+| --- | --- |
+| Build hierarchy of clusters. | `AgglomerativeClustering(n_clusters=3).fit_predict(X)` |
 
 ```python
 # Agglomerative clustering
@@ -491,7 +523,9 @@ dendrogram(linked)
 
 ### Grid Search: `GridSearchCV()`
 
-Exhaustive search over parameter grid.
+| Task | Syntax |
+| --- | --- |
+| Exhaustive search over parameter grid. | `GridSearchCV(model, param_grid, cv=5)` |
 
 ```python
 # Grid search for hyperparameter tuning
@@ -512,7 +546,9 @@ best_params = grid_search.best_params_
 
 ### Random Search: `RandomizedSearchCV()`
 
-Random sampling from parameter distributions.
+| Task | Syntax |
+| --- | --- |
+| Random sampling from parameter distributions. | `RandomizedSearchCV(model, params, n_iter=10, random_state=42)` |
 
 ```python
 # Randomized search (faster for large parameter spaces)
@@ -534,7 +570,9 @@ random_search.fit(X_train, y_train)
 
 ### Pipeline: `Pipeline()`
 
-Chain preprocessing and modeling steps.
+| Task | Syntax |
+| --- | --- |
+| Chain preprocessing and modeling steps. | `make_pipeline(StandardScaler(), LogisticRegression())` |
 
 ```python
 # Create preprocessing and modeling pipeline
@@ -556,7 +594,9 @@ grid_search.fit(X_train, y_train)
 
 ### Feature Selection: `SelectKBest()` / `RFE()`
 
-Select the most informative features.
+| Task | Syntax |
+| --- | --- |
+| Select the most informative features. | `SelectKBest(k=5).fit_transform(X_train, y_train)` |
 
 ```python
 # Univariate feature selection
@@ -576,7 +616,9 @@ X_rfe = rfe.fit_transform(X_train, y_train)
 
 ### Ensemble Methods: `VotingClassifier()` / `BaggingClassifier()`
 
-Combine multiple models for better performance.
+| Task | Syntax |
+| --- | --- |
+| Combine multiple models for better performance. | `VotingClassifier(estimators=models, voting="soft")` |
 
 ```python
 # Voting classifier (ensemble of different algorithms)
@@ -599,7 +641,9 @@ bagging_clf.fit(X_train, y_train)
 
 ### Gradient Boosting: `GradientBoostingClassifier()`
 
-Sequential ensemble method with error correction.
+| Task | Syntax |
+| --- | --- |
+| Sequential ensemble method with error correction. | `GradientBoostingClassifier(random_state=42)` |
 
 ```python
 # Gradient boosting classifier
@@ -619,7 +663,9 @@ learning_curve(gb_clf, X, y, cv=5)
 
 ### Handling Imbalanced Data: `SMOTE()` / Class Weights
 
-Address class imbalance in datasets.
+| Task | Syntax |
+| --- | --- |
+| Address class imbalance in datasets. | `LogisticRegression(class_weight="balanced")` |
 
 ```python
 # Install imbalanced-learn: pip install imbalanced-learn
@@ -642,7 +688,9 @@ weight_dict = dict(zip(np.unique(y_train), class_weights))
 
 ### Model Persistence: `joblib`
 
-Save and load trained models.
+| Task | Syntax |
+| --- | --- |
+| Save and load trained models. | `joblib.dump(model, "model.joblib")` |
 
 ```python
 # Save model
@@ -667,7 +715,9 @@ with open('model.pkl', 'rb') as f:
 
 ### Learning Curves: `learning_curve()`
 
-Diagnose overfitting and underfitting.
+| Task | Syntax |
+| --- | --- |
+| Diagnose overfitting and underfitting. | `learning_curve(model, X, y, cv=5)` |
 
 ```python
 # Plot learning curves
@@ -687,7 +737,9 @@ plt.legend()
 
 ### Validation Curves: `validation_curve()`
 
-Analyze the effect of hyperparameters.
+| Task | Syntax |
+| --- | --- |
+| Analyze the effect of hyperparameters. | `validation_curve(model, X, y, param_name="C", param_range=values)` |
 
 ```python
 # Validation curve for single hyperparameter
@@ -709,7 +761,9 @@ plt.ylabel('Score')
 
 ### Feature Importance Visualization
 
-Understand which features drive model predictions.
+| Task | Syntax |
+| --- | --- |
+| Understand which features drive model predictions. | `model.feature_importances_` |
 
 ```python
 # Plot feature importance
@@ -730,7 +784,9 @@ shap.summary_plot(shap_values, X_test)
 
 ### Model Comparison
 
-Compare multiple algorithms systematically.
+| Task | Syntax |
+| --- | --- |
+| Compare multiple algorithms systematically. | `cross_val_score(model, X, y, scoring="accuracy")` |
 
 ```python
 # Compare multiple models
@@ -757,7 +813,9 @@ scoring='accuracy')
 
 ### Random State & Reproducibility
 
-Ensure consistent results across runs.
+| Task | Syntax |
+| --- | --- |
+| Ensure consistent results across runs. | `train_test_split(X, y, random_state=42)` |
 
 ```python
 # Set random state for
@@ -778,7 +836,9 @@ shuffle=True, random_state=42)
 
 ### Memory & Performance
 
-Optimize for large datasets and computational efficiency.
+| Task | Syntax |
+| --- | --- |
+| Optimize for large datasets and computational efficiency. | `X.astype("float32")` |
 
 ```python
 # Use n_jobs=-1 for parallel
@@ -802,7 +862,9 @@ chunk_y)
 
 ### Warnings & Debugging
 
-Handle common issues and debug models.
+| Task | Syntax |
+| --- | --- |
+| Handle common issues and debug models. | `sklearn.show_versions()` |
 
 ```python
 # Suppress warnings (use
@@ -823,9 +885,9 @@ inside CV loop
 
 ## Relevant Links
 
-- <router-link to="/python">Python Cheat Sheet</router-link>
-- <router-link to="/pandas">Pandas Cheat Sheet</router-link>
-- <router-link to="/numpy">NumPy Cheat Sheet</router-link>
-- <router-link to="/matplotlib">Matplotlib Cheat Sheet</router-link>
-- <router-link to="/datascience">Data Science Cheat Sheet</router-link>
-- <router-link to="/database">Database Cheat Sheet</router-link>
+- [Python Cheat Sheet](./python.md)
+- [Pandas Cheat Sheet](./pandas.md)
+- [NumPy Cheat Sheet](./numpy.md)
+- [Matplotlib Cheat Sheet](./matplotlib.md)
+- [Data Science Cheat Sheet](./datascience.md)
+- [Database Cheat Sheet](./database.md)

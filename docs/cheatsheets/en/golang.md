@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'Golang Cheat Sheet | LabEx'
-description: 'Learn Go programming with this comprehensive cheat sheet. Quick reference for Go syntax, goroutines, channels, interfaces, error handling, and concurrent programming for backend developers.'
+description: 'Declare slices and maps, iterate with range and run Go tests. Run the go commands in your module directory.'
 pdfUrl: '/cheatsheets/pdf/golang-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Golang Cheat Sheet
-</base-title>
+# Golang Cheat Sheet
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/learn/golang">Learn Golang with Hands-On Labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Learn Go programming through hands-on labs and real-world scenarios. LabEx provides comprehensive Go courses covering essential syntax, concurrency patterns, error handling, and advanced techniques. Master Go's unique features like goroutines, channels, and interfaces to build efficient, concurrent applications.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Learn Golang with Hands-On Labs](https://labex.io/learn/golang)
+>
+> Learn Go programming through hands-on labs and real-world scenarios. LabEx provides comprehensive Go courses covering essential syntax, concurrency patterns, error handling, and advanced techniques. Master Go's unique features like goroutines, channels, and interfaces to build efficient, concurrent applications.
 
 ## Installation & Setup
 
 ### Install Go: Download & Extract
 
-Download and install Go from the official website.
+| Task | Syntax |
+| --- | --- |
+| Download and install Go from the official website. | `go version` |
 
 ```bash
 # Download from https://golang.org/dl/
@@ -37,7 +31,9 @@ go version
 
 ### Package Manager: Using Homebrew (macOS)
 
-Install Go using Homebrew on macOS.
+| Task | Syntax |
+| --- | --- |
+| Install Go using Homebrew on macOS. | `brew install go` |
 
 ```bash
 # Install Go with Homebrew
@@ -49,7 +45,9 @@ go env GOPATH
 
 ### Windows Installation
 
-Install Go on Windows systems.
+| Task | Syntax |
+| --- | --- |
+| Install Go on Windows systems. | `go version` |
 
 ```bash
 # Download .msi installer from https://golang.org/dl/
@@ -61,7 +59,9 @@ echo %GOPATH%
 
 ### Workspace Setup: `go mod init`
 
-Initialize a new Go module and workspace.
+| Task | Syntax |
+| --- | --- |
+| Initialize a new Go module and workspace. | `go mod init example.com/app` |
 
 ```bash
 # Create new directory and initialize module
@@ -80,7 +80,9 @@ go run main.go
 
 ### Environment Variables
 
-Important Go environment variables.
+| Task | Syntax |
+| --- | --- |
+| Important Go environment variables. | `go env GOPATH` |
 
 ```bash
 # View all Go environment variables
@@ -94,7 +96,9 @@ go env GOARCH    # Architecture
 
 ### IDE Setup: VS Code
 
-Configure VS Code for Go development.
+| Task | Syntax |
+| --- | --- |
+| Configure VS Code for Go development. | `code --install-extension golang.go` |
 
 ```bash
 # Install Go extension in VS Code
@@ -110,7 +114,9 @@ Configure VS Code for Go development.
 
 ### Package & Imports
 
-Every Go file begins with a package declaration and imports.
+| Task | Syntax |
+| --- | --- |
+| Every Go file begins with a package declaration and imports. | `import "fmt"` |
 
 ```go
 package main
@@ -125,7 +131,11 @@ import "os"
 
 ### Variables & Constants
 
-Declare and initialize variables and constants.
+<!-- quick: count := 0 -->
+
+| Task | Syntax |
+| --- | --- |
+| Declare and initialize variables and constants. | `count := 42` |
 
 ```go
 // Variable declarations
@@ -140,24 +150,22 @@ const Pi = 3.14159
 const Message = "Hello, Go!"
 ```
 
-<BaseQuiz id="golang-variables-1" correct="B">
-  <template #question>
-    What is the difference between <code>var name string = "Go"</code> and <code>name := "Go"</code>?
-  </template>
-  
-  <BaseQuizOption value="A">There is no difference</BaseQuizOption>
-  <BaseQuizOption value="B" correct><code>:=</code> is short declaration that infers the type, <code>var</code> explicitly declares the type</BaseQuizOption>
-  <BaseQuizOption value="C"><code>:=</code> can only be used for constants</BaseQuizOption>
-  <BaseQuizOption value="D"><code>var</code> can only be used inside functions</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>:=</code> operator is shorthand for variable declaration and initialization, and Go infers the type automatically. <code>var</code> explicitly declares the variable type and can be used at package level or function level.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz golang-variables-1
+What is the difference between `var name string = "Go"` and `name := "Go"`?
+
+- [ ] There is no difference
+- [x] `:=` is short declaration that infers the type, `var` explicitly declares the type
+- [ ] `:=` can only be used for constants
+- [ ] `var` can only be used inside functions
+
+The `:=` operator is shorthand for variable declaration and initialization, and Go infers the type automatically. `var` explicitly declares the variable type and can be used at package level or function level.
+:::
 
 ### Basic Data Types
 
-Fundamental types available in Go.
+| Task | Syntax |
+| --- | --- |
+| Fundamental types available in Go. | `var name string` |
 
 ```go
 // Numeric types
@@ -175,7 +183,9 @@ var b bool = true
 
 ### Conditionals: `if` / `else` / `switch`
 
-Control program flow with conditional statements.
+| Task | Syntax |
+| --- | --- |
+| Control program flow with conditional statements. | `if n > 0 { fmt.Println(n) }` |
 
 ```go
 // If statements
@@ -199,7 +209,9 @@ default:
 
 ### Loops: `for` / `range`
 
-Iterate using various loop constructs.
+| Task | Syntax |
+| --- | --- |
+| Iterate using various loop constructs. | `for i := 0; i < 5; i++ { fmt.Println(i) }` |
 
 ```go
 // Traditional for loop
@@ -218,7 +230,11 @@ for {
 
 ### Range Iteration
 
-Iterate over slices, arrays, maps, and strings.
+<!-- quick: for i, v := range items { fmt.Println(i, v) } -->
+
+| Task | Syntax |
+| --- | --- |
+| Iterate over slices, arrays, maps, and strings. | `for i, v := range items { fmt.Println(i, v) }` |
 
 ```go
 // Iterate over slice
@@ -237,24 +253,22 @@ for i, char := range "Hello" {
 }
 ```
 
-<BaseQuiz id="golang-range-1" correct="B">
-  <template #question>
-    What does <code>range</code> return when iterating over a slice in Go?
-  </template>
-  
-  <BaseQuizOption value="A">Only the value</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Both the index and the value</BaseQuizOption>
-  <BaseQuizOption value="C">Only the index</BaseQuizOption>
-  <BaseQuizOption value="D">The length of the slice</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    When using <code>range</code> with a slice, it returns two values: the index (position) and the value at that index. You can use <code>_</code> to ignore either value if you don't need it.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz golang-range-1
+What does `range` return when iterating over a slice in Go?
+
+- [ ] Only the value
+- [x] Both the index and the value
+- [ ] Only the index
+- [ ] The length of the slice
+
+When using `range` with a slice, it returns two values: the index (position) and the value at that index. You can use `_` to ignore either value if you don't need it.
+:::
 
 ### Control Statements: `break` / `continue`
 
-Control loop execution flow.
+| Task | Syntax |
+| --- | --- |
+| Control loop execution flow. | `if done { break }` |
 
 ```go
 // Break out of loop
@@ -273,26 +287,24 @@ for i := 0; i < 5; i++ {
 }
 ```
 
-<BaseQuiz id="golang-control-1" correct="C">
-  <template #question>
-    What is the difference between <code>break</code> and <code>continue</code> in Go loops?
-  </template>
-  
-  <BaseQuizOption value="A">There is no difference</BaseQuizOption>
-  <BaseQuizOption value="B">break skips the current iteration, continue exits the loop</BaseQuizOption>
-  <BaseQuizOption value="C" correct>break exits the loop completely, continue skips to the next iteration</BaseQuizOption>
-  <BaseQuizOption value="D">Both exit the loop</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>break</code> immediately exits the loop and continues execution after the loop. <code>continue</code> skips the rest of the current iteration and moves to the next iteration of the loop.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz golang-control-1
+What is the difference between `break` and `continue` in Go loops?
+
+- [ ] There is no difference
+- [ ] break skips the current iteration, continue exits the loop
+- [x] break exits the loop completely, continue skips to the next iteration
+- [ ] Both exit the loop
+
+`break` immediately exits the loop and continues execution after the loop. `continue` skips the rest of the current iteration and moves to the next iteration of the loop.
+:::
 
 ## Functions
 
 ### Function Declaration: `func`
 
-Define functions with parameters and return values.
+| Task | Syntax |
+| --- | --- |
+| Define functions with parameters and return values. | `func add(a, b int) int { return a + b }` |
 
 ```go
 // Basic function
@@ -314,7 +326,9 @@ func divide(a, b float64) (float64, error) {
 
 ### Named Returns & Variadic Functions
 
-Advanced function features and patterns.
+| Task | Syntax |
+| --- | --- |
+| Advanced function features and patterns. | `func sum(nums ...int) (total int) { for _, n := range nums { total += n }; return }` |
 
 ```go
 // Named return values
@@ -337,7 +351,9 @@ result := sum(1, 2, 3, 4, 5)
 
 ### Function Types & Closures
 
-Functions as first-class citizens in Go.
+| Task | Syntax |
+| --- | --- |
+| Functions as first-class citizens in Go. | `square := func(x int) int { return x * x }` |
 
 ```go
 // Function as variable
@@ -365,7 +381,9 @@ fmt.Println(c()) // 2
 
 ### Defer Statement
 
-Defer execution of functions until surrounding function returns.
+| Task | Syntax |
+| --- | --- |
+| Defer execution of functions until surrounding function returns. | `defer file.Close()` |
 
 ```go
 func processFile(filename string) {
@@ -384,7 +402,11 @@ func processFile(filename string) {
 
 ### Arrays & Slices
 
-Fixed and dynamic sequences of elements.
+<!-- quick: ids := []int{1, 2, 3} -->
+
+| Task | Syntax |
+| --- | --- |
+| Fixed and dynamic sequences of elements. | `ids := []int{1, 2, 3}` |
 
 ```go
 // Arrays (fixed size)
@@ -402,7 +424,11 @@ copy(slice2, slice)   // Copy elements
 
 ### Maps
 
-Key-value pairs for efficient lookups.
+<!-- quick: counts := map[string]int{} -->
+
+| Task | Syntax |
+| --- | --- |
+| Key-value pairs for efficient lookups. | `scores := map[string]int{"Ada": 10}` |
 
 ```go
 // Map declaration and initialization
@@ -422,7 +448,9 @@ age, exists := ages["Alice"] // Check existence
 
 ### Structs
 
-Group related data together with custom types.
+| Task | Syntax |
+| --- | --- |
+| Group related data together with custom types. | `type Point struct { X, Y int }` |
 
 ```go
 // Struct definition
@@ -445,7 +473,9 @@ p1.Age = 31
 
 ### Pointers
 
-Reference memory addresses of variables.
+| Task | Syntax |
+| --- | --- |
+| Reference memory addresses of variables. | `p := &value` |
 
 ```go
 // Pointer declaration
@@ -464,7 +494,9 @@ person.Age = 31  // Automatic dereferencing
 
 ### Methods
 
-Attach functionality to custom types.
+| Task | Syntax |
+| --- | --- |
+| Attach functionality to custom types. | `func (p Point) Sum() int { return p.X + p.Y }` |
 
 ```go
 type Rectangle struct {
@@ -487,7 +519,9 @@ rect.Scale(2)            // Modifies rect
 
 ### Interfaces
 
-Define contracts that types must satisfy.
+| Task | Syntax |
+| --- | --- |
+| Define contracts that types must satisfy. | `type Stringer interface { String() string }` |
 
 ```go
 // Interface definition
@@ -508,7 +542,9 @@ func printShapeInfo(s Shape) {
 
 ### Empty Interface & Type Assertions
 
-Work with values of unknown types.
+| Task | Syntax |
+| --- | --- |
+| Work with values of unknown types. | `s, ok := value.(string)` |
 
 ```go
 // Empty interface can hold any value
@@ -534,7 +570,9 @@ default:
 
 ### Embedding
 
-Compose types by embedding other types.
+| Task | Syntax |
+| --- | --- |
+| Compose types by embedding other types. | `type Admin struct { User }` |
 
 ```go
 type Person struct {
@@ -560,7 +598,9 @@ fmt.Println(emp.Name) // "Alice"
 
 ### Basic Error Handling
 
-Use the built-in error interface for error handling.
+| Task | Syntax |
+| --- | --- |
+| Use the built-in error interface for error handling. | `if err != nil { return err }` |
 
 ```go
 import "errors"
@@ -581,7 +621,9 @@ fmt.Printf("Result: %.2f\n", result)
 
 ### Custom Errors
 
-Create custom error types for specific error conditions.
+| Task | Syntax |
+| --- | --- |
+| Create custom error types for specific error conditions. | `var ErrNotFound = errors.New("not found")` |
 
 ```go
 // Custom error type
@@ -607,7 +649,9 @@ func validateAge(age int) error {
 
 ### Error Wrapping
 
-Add context to errors while preserving the original error.
+| Task | Syntax |
+| --- | --- |
+| Add context to errors while preserving the original error. | `return fmt.Errorf("read: %w", err)` |
 
 ```go
 import "fmt"
@@ -635,7 +679,9 @@ if err != nil {
 
 ### Panic & Recovery
 
-Handle exceptional situations with panic and recover.
+| Task | Syntax |
+| --- | --- |
+| Handle exceptional situations with panic and recover. | `defer func() { if r := recover(); r != nil { log.Print(r) } }()` |
 
 ```go
 // Function that might panic
@@ -657,7 +703,9 @@ riskyOperation() // Program continues after panic
 
 ### Goroutines
 
-Lightweight threads managed by Go runtime.
+| Task | Syntax |
+| --- | --- |
+| Lightweight threads managed by Go runtime. | `go process(item)` |
 
 ```go
 import "time"
@@ -681,7 +729,9 @@ func main() {
 
 ### Channels
 
-Communication between goroutines using channels.
+| Task | Syntax |
+| --- | --- |
+| Communication between goroutines using channels. | `ch := make(chan int)` |
 
 ```go
 // Create channel
@@ -699,7 +749,9 @@ close(ch)
 
 ### Channel Patterns
 
-Common patterns for channel communication.
+| Task | Syntax |
+| --- | --- |
+| Common patterns for channel communication. | `for v := range ch { fmt.Println(v) }` |
 
 ```go
 // Worker pattern
@@ -725,7 +777,9 @@ close(jobs)
 
 ### Select Statement
 
-Handle multiple channel operations simultaneously.
+| Task | Syntax |
+| --- | --- |
+| Handle multiple channel operations simultaneously. | `select { case v := <-ch: fmt.Println(v); default: }` |
 
 ```go
 func main() {
@@ -758,7 +812,9 @@ func main() {
 
 ### File Operations
 
-Read and write files using various methods.
+| Task | Syntax |
+| --- | --- |
+| Read and write files using various methods. | `data, err := os.ReadFile("data.txt")` |
 
 ```go
 import (
@@ -784,7 +840,9 @@ defer file.Close()
 
 ### CSV Handling
 
-Read and write CSV files.
+| Task | Syntax |
+| --- | --- |
+| Read and write CSV files. | `records, err := csv.NewReader(file).ReadAll()` |
 
 ```go
 import (
@@ -807,7 +865,9 @@ writer.Write([]string{"Alice", "30", "NYC"})
 
 ### JSON Processing
 
-Encode and decode JSON data.
+| Task | Syntax |
+| --- | --- |
+| Encode and decode JSON data. | `data, err := json.Marshal(user)` |
 
 ```go
 import "encoding/json"
@@ -830,7 +890,9 @@ err = json.Unmarshal(jsonData, &p)
 
 ### HTTP Requests
 
-Make HTTP requests and handle responses.
+| Task | Syntax |
+| --- | --- |
+| Make HTTP requests and handle responses. | `resp, err := http.Get(url)` |
 
 ```go
 import "net/http"
@@ -852,7 +914,11 @@ resp, err = http.Post("https://api.example.com/users",
 
 ### Unit Testing: `go test`
 
-Write and run tests using Go's testing framework.
+<!-- quick: go test ./... -->
+
+| Task | Syntax |
+| --- | --- |
+| Write and run tests using Go's testing framework. | `go test ./...` |
 
 ```go
 // math.go
@@ -878,7 +944,9 @@ func TestAdd(t *testing.T) {
 
 ### Table-Driven Tests
 
-Test multiple cases efficiently.
+| Task | Syntax |
+| --- | --- |
+| Test multiple cases efficiently. | `for _, tc := range tests { t.Run(tc.name, tc.run) }` |
 
 ```go
 func TestAddMultiple(t *testing.T) {
@@ -905,7 +973,9 @@ func TestAddMultiple(t *testing.T) {
 
 ### Benchmarking
 
-Measure performance of functions.
+| Task | Syntax |
+| --- | --- |
+| Measure performance of functions. | `go test -bench=. ./...` |
 
 ```go
 func BenchmarkAdd(b *testing.B) {
@@ -920,7 +990,9 @@ func BenchmarkAdd(b *testing.B) {
 
 ### Example Tests
 
-Create executable examples that serve as documentation.
+| Task | Syntax |
+| --- | --- |
+| Create executable examples that serve as documentation. | `func ExampleAdd() { fmt.Println(add(2, 3)) }` |
 
 ```go
 import "fmt"
@@ -942,7 +1014,9 @@ func ExampleAdd_negative() {
 
 ### Module Management
 
-Initialize and manage Go modules for dependency management.
+| Task | Syntax |
+| --- | --- |
+| Initialize and manage Go modules for dependency management. | `go mod tidy` |
 
 ```bash
 # Initialize new module
@@ -960,7 +1034,9 @@ go mod vendor
 
 ### go.mod File
 
-Understanding the module definition file.
+| Task | Syntax |
+| --- | --- |
+| Understanding the module definition file. | `go mod edit -json` |
 
 ```go
 module github.com/username/myproject
@@ -977,7 +1053,9 @@ require (
 
 ### Creating Packages
 
-Structure code into reusable packages.
+| Task | Syntax |
+| --- | --- |
+| Structure code into reusable packages. | `package utils` |
 
 ```go
 // Package structure
@@ -1011,7 +1089,11 @@ func main() {
 
 ### Common Go Commands
 
-Essential commands for Go development.
+<!-- quick: go run . -->
+
+| Task | Syntax |
+| --- | --- |
+| Essential commands for Go development. | `go fmt ./...` |
 
 ```bash
 # Run Go program
@@ -1031,11 +1113,11 @@ go clean -cache
 
 ## Relevant Links
 
-- <router-link to="/linux">Linux Cheat Sheet</router-link>
-- <router-link to="/shell">Shell Cheat Sheet</router-link>
-- <router-link to="/devops">DevOps Cheat Sheet</router-link>
-- <router-link to="/docker">Docker Cheat Sheet</router-link>
-- <router-link to="/kubernetes">Kubernetes Cheat Sheet</router-link>
-- <router-link to="/python">Python Cheat Sheet</router-link>
-- <router-link to="/javascript">JavaScript Cheat Sheet</router-link>
-- <router-link to="/java">Java Cheat Sheet</router-link>
+- [Linux Cheat Sheet](./linux.md)
+- [Shell Cheat Sheet](./shell.md)
+- [DevOps Cheat Sheet](./devops.md)
+- [Docker Cheat Sheet](./docker.md)
+- [Kubernetes Cheat Sheet](./kubernetes.md)
+- [Python Cheat Sheet](./python.md)
+- [JavaScript Cheat Sheet](./javascript.md)
+- [Java Cheat Sheet](./java.md)

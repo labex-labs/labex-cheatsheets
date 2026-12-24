@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: '数据科学速查表 | LabEx'
-description: '使用本综合速查表学习数据科学。数据分析、机器学习、统计学、可视化、Python 库和数据科学工作流程的快速参考。'
+description: '预览数据、统计缺失值、描述数值列并绘图。示例中 df 表示 pandas 的 DataFrame，np 和 plt 分别代表 NumPy 和 Matplotlib 的 pyplot。'
 pdfUrl: '/cheatsheets/pdf/data-science-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-数据科学速查表
-</base-title>
+# 数据科学速查表
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/zh/learn/datascience">通过实践实验室学习数据科学</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-通过实践实验室和真实场景学习数据科学。LabEx 提供全面的数据科学课程，涵盖基本的 Python 库、数据操作、统计分析、机器学习和数据可视化。掌握数据收集、清洗、分析和模型部署技术。
-</base-disclaimer-content>
-</base-disclaimer>
+> [通过实践实验室学习数据科学](https://labex.io/zh/learn/datascience)
+>
+> 通过实践实验室和真实场景学习数据科学。LabEx 提供全面的数据科学课程，涵盖基本的 Python 库、数据操作、统计分析、机器学习和数据可视化。掌握数据收集、清洗、分析和模型部署技术。
 
 ## 核心 Python 库
 
 ### 核心数据科学栈
 
-NumPy、Pandas、Matplotlib、Seaborn 和 scikit-learn 等关键库构成了数据科学工作流程的基础。
+| 操作 | 语法 |
+| --- | --- |
+| 安装核心库 | `pip install numpy pandas matplotlib seaborn scikit-learn` |
 
 ```python
 # Essential imports for data science
@@ -39,7 +33,11 @@ classification_report
 
 ### NumPy: `import numpy as np`
 
-用于 Python 数值计算的基础包。
+<!-- quick: np.mean(values) -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 用于 Python 数值计算的基础包。 | `np.array([1, 2, 3])` |
 
 ```python
 # Create arrays
@@ -56,7 +54,12 @@ distribution
 
 ### Pandas: `import pandas as pd`
 
-数据操作和分析库。
+<!-- quick: df.head() -->
+
+| 操作 | 语法 |
+| --- | --- |
+| Create DataFrame | `df = pd.DataFrame({'A': [1, 2, 3], 'B': [4, 5, 6]})` |
+| Read data | `df = pd.read_csv('data.csv')` |
 
 ```python
 # Create DataFrame
@@ -72,24 +75,24 @@ df.groupby('column').mean()
 df.fillna(df.mean())  # 处理缺失值
 ```
 
-<BaseQuiz id="datascience-pandas-1" correct="C">
-  <template #question>
-    Pandas 中的 <code>df.head()</code> 返回什么？
-  </template>
-  
-  <BaseQuizOption value="A">DataFrame 的最后 5 行</BaseQuizOption>
-  <BaseQuizOption value="B">DataFrame 的摘要</BaseQuizOption>
-  <BaseQuizOption value="C" correct>DataFrame 的前 5 行</BaseQuizOption>
-  <BaseQuizOption value="D">DataFrame 的所有行</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>df.head()</code> 默认显示 DataFrame 的前 5 行。您可以指定不同的数字，例如 <code>df.head(10)</code> 查看前 10 行。它对于快速检查数据很有用。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz datascience-pandas-1
+Pandas 中的 `df.head()` 返回什么？
+
+- [ ] DataFrame 的最后 5 行
+- [ ] DataFrame 的摘要
+- [x] DataFrame 的前 5 行
+- [ ] DataFrame 的所有行
+
+`df.head()` 默认显示 DataFrame 的前 5 行。您可以指定不同的数字，例如 `df.head(10)` 查看前 10 行。它对于快速检查数据很有用。
+:::
 
 ### Matplotlib & Seaborn: 可视化
 
-创建统计可视化和图表。
+<!-- quick: plt.plot(x, y) -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 创建统计可视化和图表。 | `sns.scatterplot(data=df, x="x", y="y")` |
 
 ```python
 # Matplotlib basics
@@ -119,7 +122,9 @@ success?
 
 ### 2. 数据收集与导入
 
-从各种来源和格式收集数据。
+| 操作 | 语法 |
+| --- | --- |
+| 从各种来源和格式收集数据。 | `df = pd.read_csv("data.csv")` |
 
 ```python
 # Multiple data sources
@@ -136,7 +141,9 @@ m/data')
 
 ### 3. 数据探索 (EDA)
 
-了解数据结构、模式和质量。
+| 操作 | 语法 |
+| --- | --- |
+| 了解数据结构、模式和质量。 | `df.describe(include="all")` |
 
 ```python
 # Exploratory Data Analysis
@@ -158,7 +165,11 @@ sns.heatmap(df.corr(), annot=True)
 
 ### 处理缺失数据
 
-在分析数据之前，必须对其进行清洗和准备。这包括处理缺失数据、删除重复项和标准化变量。数据清洗通常是数据科学过程中最耗时但最关键的方面。
+<!-- quick: df.isna().sum() -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 统计缺失值 | `df.isna().sum()` |
 
 ```python
 # Identify missing values
@@ -175,24 +186,22 @@ imputer = SimpleImputer(strategy='median')
 df_filled = pd.DataFrame(imputer.fit_transform(df))
 ```
 
-<BaseQuiz id="datascience-missing-1" correct="B">
-  <template #question>
-    前向填充（<code>method='forward'</code>）用于什么？
-  </template>
-  
-  <BaseQuizOption value="A">用均值填充缺失值</BaseQuizOption>
-  <BaseQuizOption value="B" correct>用前一个非空值填充缺失值</BaseQuizOption>
-  <BaseQuizOption value="C">用随机值填充缺失值</BaseQuizOption>
-  <BaseQuizOption value="D">删除缺失值</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    前向填充将上一个有效观测值向前传播以填充缺失值。这对于时间序列数据很有用，因为您希望在有新数据可用之前保持前一个值。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz datascience-missing-1
+前向填充（`method='forward'`）用于什么？
+
+- [ ] 用均值填充缺失值
+- [x] 用前一个非空值填充缺失值
+- [ ] 用随机值填充缺失值
+- [ ] 删除缺失值
+
+前向填充将上一个有效观测值向前传播以填充缺失值。这对于时间序列数据很有用，因为您希望在有新数据可用之前保持前一个值。
+:::
 
 ### 数据转换
 
-数据归一化（将数据缩放到标准范围如 [0, 1]）有助于避免因特征幅度不同而导致的偏差。
+| 操作 | 语法 |
+| --- | --- |
+| 标准化特征 | `StandardScaler().fit_transform(X_train)` |
 
 ```python
 # Scaling and normalization
@@ -211,24 +220,22 @@ le = LabelEncoder()
 df['encoded'] = le.fit_transform(df['category'])
 ```
 
-<BaseQuiz id="datascience-scaling-1" correct="C">
-  <template #question>
-    StandardScaler 和 MinMaxScaler 有什么区别？
-  </template>
-  
-  <BaseQuizOption value="A">没有区别</BaseQuizOption>
-  <BaseQuizOption value="B">StandardScaler 缩放到 [0,1]，MinMaxScaler 缩放到均值为 0、标准差为 1</BaseQuizOption>
-  <BaseQuizOption value="C" correct>StandardScaler 归一化到均值为 0、标准差为 1，MinMaxScaler 缩放到 [0,1] 范围</BaseQuizOption>
-  <BaseQuizOption value="D">StandardScaler 更快</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    StandardScaler 将数据转换为均值为 0、标准差为 1（Z-分数归一化）。MinMaxScaler 将数据缩放到固定范围，通常是 [0, 1]。两者都很有用，但适用于不同的场景。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz datascience-scaling-1
+StandardScaler 和 MinMaxScaler 有什么区别？
+
+- [ ] 没有区别
+- [ ] StandardScaler 缩放到 [0,1]，MinMaxScaler 缩放到均值为 0、标准差为 1
+- [x] StandardScaler 归一化到均值为 0、标准差为 1，MinMaxScaler 缩放到 [0,1] 范围
+- [ ] StandardScaler 更快
+
+StandardScaler 将数据转换为均值为 0、标准差为 1（Z-分数归一化）。MinMaxScaler 将数据缩放到固定范围，通常是 [0, 1]。两者都很有用，但适用于不同的场景。
+:::
 
 ### 异常值检测与处理
 
-识别并处理可能影响分析的极端值。
+| 操作 | 语法 |
+| --- | --- |
+| 识别并处理可能影响分析的极端值。 | `df["value"].quantile([0.25, 0.75])` |
 
 ```python
 # Statistical outlier detection
@@ -248,7 +255,9 @@ df_no_outliers = df[z_scores < 3]
 
 ### 特征工程
 
-创建新变量以提高模型性能。
+| 操作 | 语法 |
+| --- | --- |
+| 创建新变量以提高模型性能。 | `pd.get_dummies(df, columns=["category"])` |
 
 ```python
 # Create new features
@@ -269,7 +278,11 @@ df['age_group'] = pd.cut(df['age'], bins=[0, 18, 35, 50, 100],
 
 ### 描述性统计
 
-这些集中趋势的度量总结了数据并提供了对其分布的洞察。它们是理解任何数据集的基础。均值是数据集中所有值的平均值。它对异常值非常敏感。
+<!-- quick: df.describe() -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 汇总数值列 | `df.describe()` |
 
 ```python
 # Central tendency
@@ -289,7 +302,10 @@ percentiles = df['column'].quantile([0.25, 0.5, 0.75, 0.95])
 
 ### 假设检验
 
-检验统计假设并验证前提。
+| 操作 | 语法 |
+| --- | --- |
+| T-test for comparing means | `from scipy.stats import ttest_ind, ttest_1samp` |
+| One-sample t-test | `t_stat, p_value = ttest_1samp(data, population_mean)` |
 
 ```python
 # T-test for comparing means
@@ -308,7 +324,11 @@ chi2_contingency(contingency_table)
 
 ### 相关性分析
 
-了解变量之间的关系。
+<!-- quick: df.corr(numeric_only=True) -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 了解变量之间的关系。 | `df.corr(numeric_only=True)` |
 
 ```python
 # Correlation matrix
@@ -327,7 +347,9 @@ correlation, p_value = pearsonr(df['var1'], df['var2'])
 
 ### 方差分析 (ANOVA) 和回归
 
-分析方差和变量之间的关系。
+| 操作 | 语法 |
+| --- | --- |
+| 分析方差和变量之间的关系。 | `stats.f_oneway(group_a, group_b, group_c)` |
 
 ```python
 # One-way ANOVA
@@ -349,7 +371,9 @@ r2 = r2_score(y, y_pred)
 
 ### 监督学习 - 分类
 
-决策树：一个关于决策及其可能后果的树状模型。每个节点代表对一个属性的测试，每个分支代表一个结果。它通常用于分类任务。
+| 操作 | 语法 |
+| --- | --- |
+| 训练随机森林 | `RandomForestClassifier(random_state=42).fit(X_train, y_train)` |
 
 ```python
 # Train-test split
@@ -373,7 +397,9 @@ rf.fit(X_train, y_train)
 
 ### 监督学习 - 回归
 
-预测连续的目标变量。
+| 操作 | 语法 |
+| --- | --- |
+| 预测连续的目标变量。 | `LinearRegression().fit(X_train, y_train)` |
 
 ```python
 # Linear Regression
@@ -395,7 +421,9 @@ lasso.fit(X_train, y_train)
 
 ### 无监督学习
 
-在没有标签结果的情况下发现数据中的模式。
+| 操作 | 语法 |
+| --- | --- |
+| 在没有标签结果的情况下发现数据中的模式。 | `KMeans(n_clusters=3, random_state=42).fit_predict(X)` |
 
 ```python
 # K-Means Clustering
@@ -415,7 +443,9 @@ dendrogram(linkage_matrix)
 
 ### 模型评估
 
-使用适当的指标评估模型性能。
+| 操作 | 语法 |
+| --- | --- |
+| 使用适当的指标评估模型性能。 | `classification_report(y_test, y_pred)` |
 
 ```python
 # Classification metrics
@@ -441,7 +471,9 @@ rmse = np.sqrt(mse)
 
 ### 探索性可视化
 
-了解数据分布和关系。
+| 操作 | 语法 |
+| --- | --- |
+| 了解数据分布和关系。 | `df.hist(figsize=(10, 6))` |
 
 ```python
 # Distribution plots
@@ -464,7 +496,9 @@ sns.barplot(data=df, x='category', y='value')
 
 ### 高级可视化
 
-创建全面的仪表板和报告。
+| 操作 | 语法 |
+| --- | --- |
+| 创建全面的仪表板和报告。 | `sns.heatmap(df.corr(numeric_only=True), annot=True)` |
 
 ```python
 # Subplots for multiple views
@@ -483,7 +517,9 @@ fig.show()
 
 ### 统计图表
 
-可视化统计关系和模型结果。
+| 操作 | 语法 |
+| --- | --- |
+| 可视化统计关系和模型结果。 | `sns.boxplot(data=df, x="group", y="value")` |
 
 ```python
 # Pair plots for correlation
@@ -507,7 +543,9 @@ plt.plot(fpr, tpr, label=f'ROC Curve (AUC = {roc_auc:.2f})')
 
 ### 自定义与样式
 
-专业的视觉格式化。
+| 操作 | 语法 |
+| --- | --- |
+| 专业的视觉格式化。 | `plt.tight_layout()` |
 
 ```python
 # Set style and colors
@@ -531,7 +569,9 @@ bbox_inches='tight')
 
 ### 模型持久化
 
-保存和加载训练好的模型以供生产使用。
+| 操作 | 语法 |
+| --- | --- |
+| 保存和加载训练好的模型以供生产使用。 | `joblib.dump(model, "model.joblib")` |
 
 ```python
 # Save models with pickle
@@ -554,7 +594,9 @@ model_name = f'model_{timestamp}.pkl'
 
 ### 交叉验证与超参数调优
 
-优化模型性能并防止过拟合。
+| 操作 | 语法 |
+| --- | --- |
+| 优化模型性能并防止过拟合。 | `cross_val_score(model, X, y, cv=5)` |
 
 ```python
 # Cross-validation
@@ -579,7 +621,9 @@ best_model = grid_search.best_estimator_
 
 ### 性能监控
 
-快速访问基本概念和命令可以在工作流程中起到关键作用。无论您是初学者还是经验丰富的从业者，都在寻找可靠的参考，速查表都是无价的伴侣。
+| 操作 | 语法 |
+| --- | --- |
+| 测量预测耗时 | `timeit.timeit(lambda: model.predict(X_test), number=1)` |
 
 ```python
 # Model performance tracking
@@ -591,8 +635,7 @@ print(f"Inference time: {inference_time:.4f} seconds")
 # Memory usage monitoring
 import psutil
 process = psutil.Process()
-memory_usage = process.memory_info().rss / 1024 /
-1024  # MB
+memory_usage = process.memory_info().rss / 1024 / 1024  # MB
 print(f"Memory usage: {memory_usage:.2f} MB")
 # Feature importance analysis
 feature_importance = model.feature_importances_
@@ -604,7 +647,9 @@ importance_df = pd.DataFrame({
 
 ### 模型文档
 
-记录模型的假设、性能和用法。
+| 操作 | 语法 |
+| --- | --- |
+| 记录模型的假设、性能和用法。 | `model.get_params()` |
 
 ```python
 # Create model report
@@ -632,7 +677,9 @@ with open('model_metadata.json', 'w') as f:
 
 ### 代码组织
 
-为可重现性和协作组织项目。
+| 操作 | 语法 |
+| --- | --- |
+| 为可重现性和协作组织项目。 | `def load_data(path): return pd.read_csv(path)` |
 
 ```python
 # Project structure
@@ -657,15 +704,15 @@ science project setup"
 
 ### 环境管理
 
-确保跨系统的环境可重现性。
+| 操作 | 语法 |
+| --- | --- |
+| 创建虚拟环境 | `python -m venv ds_env` |
 
 ```bash
 # Create virtual environment
 python -m venv ds_env
-source ds_env/bin/activate  #
-Linux/Mac
-# ds_env\Scripts\activate   #
-Windows
+source ds_env/bin/activate  # Linux/Mac
+# ds_env\Scripts\activate   # Windows
 # Requirements file
 pip freeze > requirements.txt
 # Conda environment
@@ -679,7 +726,9 @@ jupyter
 
 ### 数据质量检查
 
-在整个管道中验证数据完整性。
+| 操作 | 语法 |
+| --- | --- |
+| 在整个管道中验证数据完整性。 | `df.duplicated().sum()` |
 
 ```python
 # Data validation functions
@@ -708,11 +757,11 @@ def data_quality_report(df):
 
 ## 相关链接
 
-- <router-link to="/python">Python 速查表</router-link>
-- <router-link to="/pandas">Pandas 速查表</router-link>
-- <router-link to="/numpy">NumPy 速查表</router-link>
-- <router-link to="/matplotlib">Matplotlib 速查表</router-link>
-- <router-link to="/sklearn">Scikit-learn 速查表</router-link>
-- <router-link to="/database">数据库速查表</router-link>
-- <router-link to="/javascript">JavaScript 速查表</router-link>
-- <router-link to="/devops">DevOps 速查表</router-link>
+- [Python 速查表](./python.md)
+- [Pandas 速查表](./pandas.md)
+- [NumPy 速查表](./numpy.md)
+- [Matplotlib 速查表](./matplotlib.md)
+- [Scikit-learn 速查表](./sklearn.md)
+- [数据库速查表](./database.md)
+- [JavaScript 速查表](./javascript.md)
+- [DevOps 速查表](./devops.md)

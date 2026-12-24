@@ -1,117 +1,85 @@
 ---
+reference: commands
 title: 'Hoja de Trucos de Red Hat Enterprise Linux | LabEx'
 description: 'Aprenda administración de Red Hat Enterprise Linux (RHEL) con esta hoja de trucos completa. Referencia rápida para comandos RHEL, gestión de sistemas, SELinux, gestión de paquetes y administración de Linux empresarial.'
 pdfUrl: '/cheatsheets/pdf/red-hat-linux-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Hoja de Trucos de Red Hat Enterprise Linux
-</base-title>
+# Hoja de Trucos de Red Hat Enterprise Linux
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/es/learn/rhel">Aprenda Red Hat Enterprise Linux con Laboratorios Prácticos</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Aprenda Red Hat Enterprise Linux a través de laboratorios prácticos y escenarios del mundo real. LabEx proporciona cursos completos de RHEL que cubren administración esencial del sistema, gestión de paquetes, gestión de servicios, configuración de red, gestión de almacenamiento y seguridad. Domine las operaciones de Linux empresarial y las técnicas de administración de sistemas.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Aprenda Red Hat Enterprise Linux con Laboratorios Prácticos](https://labex.io/es/learn/rhel)
+>
+> Aprenda Red Hat Enterprise Linux a través de laboratorios prácticos y escenarios del mundo real. LabEx proporciona cursos completos de RHEL que cubren administración esencial del sistema, gestión de paquetes, gestión de servicios, configuración de red, gestión de almacenamiento y seguridad. Domine las operaciones de Linux empresarial y las técnicas de administración de sistemas.
 
 ## Información del Sistema y Monitoreo
 
 ### Versión del Sistema: `cat /etc/redhat-release`
 
-Muestra la información de versión y lanzamiento de RHEL.
+<!-- quick: cat /etc/redhat-release -->
 
-```bash
-# Mostrar versión de RHEL
-cat /etc/redhat-release
-# Método alternativo
-cat /etc/os-release
-# Mostrar versión del kernel
-uname -r
-# Mostrar arquitectura del sistema
-uname -m
-```
+| Comando | Acción |
+| --- | --- |
+| `cat /etc/redhat-release` | Mostrar versión de RHEL |
+| `cat /etc/os-release` | Método alternativo |
+| `uname -r` | Mostrar versión del kernel |
+| `uname -m` | Mostrar arquitectura del sistema |
 
 ### Rendimiento del Sistema: `top` / `htop`
 
-Muestra los procesos en ejecución y el uso de recursos del sistema.
-
-```bash
-# Monitor de procesos en tiempo real
-top
-# Visor de procesos mejorado (si está instalado)
-htop
-# Mostrar árbol de procesos
-pstree
-# Mostrar todos los procesos
-ps aux
-```
+| Comando | Acción |
+| --- | --- |
+| `top` | Monitor de procesos en tiempo real |
+| `htop` | Visor de procesos mejorado (si está instalado) |
+| `pstree` | Mostrar árbol de procesos |
+| `ps aux` | Mostrar todos los procesos |
 
 ### Información de Memoria: `free` / `cat /proc/meminfo`
 
-Muestra el uso y la disponibilidad de la memoria.
+<!-- quick: free -h -->
 
-```bash
-# Mostrar uso de memoria en formato legible por humanos
-free -h
-# Mostrar información detallada de la memoria
-cat /proc/meminfo
-# Mostrar uso de swap
-swapon --show
-```
+| Comando | Acción |
+| --- | --- |
+| `free -h` | Mostrar uso de memoria en formato legible por humanos |
+| `cat /proc/meminfo` | Mostrar información detallada de la memoria |
+| `swapon --show` | Mostrar uso de swap |
 
 ### Uso de Disco: `df` / `du`
 
-Monitorea el uso del sistema de archivos y directorios.
+<!-- quick: df -h -->
 
-```bash
-# Mostrar uso del sistema de archivos
-df -h
-# Mostrar tamaños de directorios
-du -sh /var/log/*
-# Mostrar directorios más grandes
-du -h --max-depth=1 / | sort -hr
-```
+| Comando | Acción |
+| --- | --- |
+| `df -h` | Mostrar uso del sistema de archivos |
+| `du -sh /var/log/*` | Mostrar tamaños de directorios |
+| `du -h --max-depth=1 / \| sort -hr` | Mostrar directorios más grandes |
 
 ### Tiempo de Actividad del Sistema: `uptime` / `who`
 
-Verifica el tiempo de actividad del sistema y los usuarios conectados.
-
-```bash
-# Mostrar tiempo de actividad y carga del sistema
-uptime
-# Mostrar usuarios conectados
-who
-# Mostrar usuario actual
-whoami
-# Mostrar últimos inicios de sesión
-last
-```
+| Comando | Acción |
+| --- | --- |
+| `uptime` | Mostrar tiempo de actividad y carga del sistema |
+| `who` | Mostrar usuarios conectados |
+| `whoami` | Mostrar usuario actual |
+| `last` | Mostrar últimos inicios de sesión |
 
 ### Información de Hardware: `lscpu` / `lsblk`
 
-Muestra componentes y configuración de hardware.
-
-```bash
-# Mostrar información de la CPU
-lscpu
-# Mostrar dispositivos de bloque
-lsblk
-# Mostrar dispositivos PCI
-lspci
-# Mostrar dispositivos USB
-lsusb
-```
+| Comando | Acción |
+| --- | --- |
+| `lscpu` | Mostrar información de la CPU |
+| `lsblk` | Mostrar dispositivos de bloque |
+| `lspci` | Mostrar dispositivos PCI |
+| `lsusb` | Mostrar dispositivos USB |
 
 ## Gestión de Paquetes
 
 ### Instalación de Paquetes: `dnf install` / `yum install`
 
-Instala paquetes de software y dependencias.
+| Comando | Acción |
+| --- | --- |
+| `sudo dnf install package-name` | Instalar un paquete (RHEL 8+) |
+| `sudo yum install package-name` | Instalar un paquete (RHEL 7) |
+| `sudo rpm -i package.rpm` | Instalar archivo RPM local |
 
 ```bash
 # Instalar un paquete (RHEL 8+)
@@ -125,252 +93,173 @@ sudo dnf install --enablerepo=repo-
 name package
 ```
 
-<BaseQuiz id="rhel-package-1" correct="A">
-  <template #question>
-    ¿Cuál es la diferencia entre <code>dnf</code> y <code>yum</code> en RHEL?
-  </template>
-  
-  <BaseQuizOption value="A" correct>dnf es el gestor de paquetes más nuevo para RHEL 8+, yum se usa en RHEL 7</BaseQuizOption>
-  <BaseQuizOption value="B">dnf es para paquetes de desarrollo, yum es para producción</BaseQuizOption>
-  <BaseQuizOption value="C">No hay diferencia, son lo mismo</BaseQuizOption>
-  <BaseQuizOption value="D">dnf está obsoleto, siempre se debe usar yum</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    DNF (Dandified YUM) es la versión de próxima generación de YUM y es el gestor de paquetes predeterminado en RHEL 8 y posteriores. YUM todavía se usa en RHEL 7. DNF proporciona mejor rendimiento y resolución de dependencias.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz rhel-package-1
+¿Cuál es la diferencia entre `dnf` y `yum` en RHEL?
+
+- [x] dnf es el gestor de paquetes más nuevo para RHEL 8+, yum se usa en RHEL 7
+- [ ] dnf es para paquetes de desarrollo, yum es para producción
+- [ ] No hay diferencia, son lo mismo
+- [ ] dnf está obsoleto, siempre se debe usar yum
+
+DNF (Dandified YUM) es la versión de próxima generación de YUM y es el gestor de paquetes predeterminado en RHEL 8 y posteriores. YUM todavía se usa en RHEL 7. DNF proporciona mejor rendimiento y resolución de dependencias.
+:::
 
 ### Actualización de Paquetes: `dnf update` / `yum update`
 
-Actualiza paquetes a las últimas versiones.
-
-```bash
-# Actualizar todos los paquetes
-sudo dnf update
-# Actualizar paquete específico
-sudo dnf update package-name
-# Verificar actualizaciones disponibles
-dnf check-update
-# Actualizar solo parches de seguridad
-sudo dnf update --security
-```
+| Comando | Acción |
+| --- | --- |
+| `sudo dnf update` | Actualizar todos los paquetes |
+| `sudo dnf update package-name` | Actualizar paquete específico |
+| `dnf check-update` | Verificar actualizaciones disponibles |
+| `sudo dnf update --security` | Actualizar solo parches de seguridad |
 
 ### Información de Paquetes: `dnf info` / `rpm -q`
 
-Consulta información de paquetes y dependencias.
+<!-- quick: dnf info bash -->
 
-```bash
-# Mostrar información del paquete
-dnf info package-name
-# Listar paquetes instalados
-rpm -qa
-# Buscar paquetes
-dnf search keyword
-# Mostrar dependencias del paquete
-dnf deplist package-name
-```
+| Comando | Acción |
+| --- | --- |
+| `dnf info package-name` | Mostrar información del paquete |
+| `rpm -qa` | Listar paquetes instalados |
+| `dnf search keyword` | Buscar paquetes |
+| `dnf deplist package-name` | Mostrar dependencias del paquete |
 
 ## Operaciones de Archivos y Directorios
 
 ### Navegación: `cd` / `pwd` / `ls`
 
-Navega por el sistema de archivos y lista el contenido.
-
-```bash
-# Cambiar directorio
-cd /path/to/directory
-# Mostrar directorio actual
-pwd
-# Listar archivos y directorios
-ls -la
-# Listar con tamaños de archivo
-ls -lh
-# Mostrar archivos ocultos
-ls -a
-```
+| Comando | Acción |
+| --- | --- |
+| `cd /path/to/directory` | Cambiar directorio |
+| `pwd` | Mostrar directorio actual |
+| `ls -la` | Listar archivos y directorios |
+| `ls -lh` | Listar con tamaños de archivo |
+| `ls -a` | Mostrar archivos ocultos |
 
 ### Operaciones de Archivos: `cp` / `mv` / `rm`
 
-Copia, mueve y elimina archivos y directorios.
+| Comando | Acción |
+| --- | --- |
+| `cp source.txt destination.txt` | Copiar archivo |
+| `cp -r /source/dir/ /dest/dir/` | Copiar directorio recursivamente |
+| `mv oldname.txt newname.txt` | Mover/renombrar archivo |
+| `rm filename.txt` | Eliminar archivo |
+| `rm -rf directory/` | Eliminar directorio recursivamente |
 
-```bash
-# Copiar archivo
-cp source.txt destination.txt
-# Copiar directorio recursivamente
-cp -r /source/dir/ /dest/dir/
-# Mover/renombrar archivo
-mv oldname.txt newname.txt
-# Eliminar archivo
-rm filename.txt
-# Eliminar directorio recursivamente
-rm -rf directory/
-```
+:::quiz rhel-file-ops-1
+¿Qué hace `cp -r`?
 
-<BaseQuiz id="rhel-file-ops-1" correct="B">
-  <template #question>
-    ¿Qué hace <code>cp -r</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Copia solo archivos</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Copia directorios recursivamente, incluyendo todos los subdirectorios y archivos</BaseQuizOption>
-  <BaseQuizOption value="C">Elimina archivos</BaseQuizOption>
-  <BaseQuizOption value="D">Renombra archivos</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    El indicador <code>-r</code> (recursivo) permite a <code>cp</code> copiar directorios y su contenido, incluyendo todos los subdirectorios y archivos dentro de ellos. Sin <code>-r</code>, <code>cp</code> no puede copiar directorios.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Copia solo archivos
+- [x] Copia directorios recursivamente, incluyendo todos los subdirectorios y archivos
+- [ ] Elimina archivos
+- [ ] Renombra archivos
+
+El indicador `-r` (recursivo) permite a `cp` copiar directorios y su contenido, incluyendo todos los subdirectorios y archivos dentro de ellos. Sin `-r`, `cp` no puede copiar directorios.
+:::
 
 ### Contenido de Archivos: `cat` / `less` / `head` / `tail`
 
-Visualiza y examina el contenido de los archivos.
+| Comando | Acción |
+| --- | --- |
+| `cat filename.txt` | Mostrar contenido del archivo |
+| `less filename.txt` | Ver archivo página por página |
+| `head filename.txt` | Mostrar las primeras 10 líneas |
+| `tail filename.txt` | Mostrar las últimas 10 líneas |
+| `tail -f /var/log/messages` | Seguir archivo de registro en tiempo real |
 
-```bash
-# Mostrar contenido del archivo
-cat filename.txt
-# Ver archivo página por página
-less filename.txt
-# Mostrar las primeras 10 líneas
-head filename.txt
-# Mostrar las últimas 10 líneas
-tail filename.txt
-# Seguir archivo de registro en tiempo real
-tail -f /var/log/messages
-```
+:::quiz rhel-tail-1
+¿Qué hace `tail -f /var/log/messages`?
 
-<BaseQuiz id="rhel-tail-1" correct="C">
-  <template #question>
-    ¿Qué hace <code>tail -f /var/log/messages</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Muestra solo las primeras 10 líneas</BaseQuizOption>
-  <BaseQuizOption value="B">Elimina el archivo de registro</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Muestra las últimas 10 líneas y sigue las nuevas entradas en tiempo real</BaseQuizOption>
-  <BaseQuizOption value="D">Archiva el archivo de registro</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    El indicador <code>-f</code> hace que <code>tail</code> siga el archivo, mostrando nuevas entradas de registro a medida que se escriben. Esto es esencial para el monitoreo de registros en tiempo real y la solución de problemas.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Muestra solo las primeras 10 líneas
+- [ ] Elimina el archivo de registro
+- [x] Muestra las últimas 10 líneas y sigue las nuevas entradas en tiempo real
+- [ ] Archiva el archivo de registro
+
+El indicador `-f` hace que `tail` siga el archivo, mostrando nuevas entradas de registro a medida que se escriben. Esto es esencial para el monitoreo de registros en tiempo real y la solución de problemas.
+:::
 
 ### Permisos de Archivos: `chmod` / `chown` / `chgrp`
 
-Administra permisos y propiedad de archivos.
-
-```bash
-# Cambiar permisos de archivo
-chmod 755 script.sh
-# Cambiar propiedad del archivo
-sudo chown user:group filename.txt
-# Cambiar propiedad del grupo
-sudo chgrp newgroup filename.txt
-# Cambio de permisos recursivo
-sudo chmod -R 644 /path/to/directory/
-```
+| Comando | Acción |
+| --- | --- |
+| `chmod 755 script.sh` | Cambiar permisos de archivo |
+| `sudo chown user:group filename.txt` | Cambiar propiedad del archivo |
+| `sudo chgrp newgroup filename.txt` | Cambiar propiedad del grupo |
+| `sudo chmod -R 644 /path/to/directory/` | Cambio de permisos recursivo |
 
 ### Búsqueda de Archivos: `find` / `locate` / `grep`
 
-Busca archivos y contenido dentro de archivos.
-
-```bash
-# Encontrar archivos por nombre
-find /path -name "*.txt"
-# Encontrar archivos por tamaño
-find /path -size +100M
-# Buscar texto en archivos
-grep "pattern" filename.txt
-# Búsqueda de texto recursiva
-grep -r "pattern" /path/to/directory/
-```
+| Comando | Acción |
+| --- | --- |
+| `find /path -name "*.txt"` | Encontrar archivos por nombre |
+| `find /path -size +100M` | Encontrar archivos por tamaño |
+| `grep "pattern" filename.txt` | Buscar texto en archivos |
+| `grep -r "pattern" /path/to/directory/` | Búsqueda de texto recursiva |
 
 ### Archivo y Compresión: `tar` / `gzip`
 
-Crea y extrae archivos comprimidos.
-
-```bash
-# Crear archivo tar
-tar -czf archive.tar.gz /path/to/directory/
-# Extraer archivo tar
-tar -xzf archive.tar.gz
-# Crear archivo zip
-zip -r archive.zip /path/to/directory/
-# Extraer archivo zip
-unzip archive.zip
-```
+| Comando | Acción |
+| --- | --- |
+| `tar -czf archive.tar.gz /path/to/directory/` | Crear archivo tar |
+| `tar -xzf archive.tar.gz` | Extraer archivo tar |
+| `zip -r archive.zip /path/to/directory/` | Crear archivo zip |
+| `unzip archive.zip` | Extraer archivo zip |
 
 ## Gestión de Servicios
 
 ### Control de Servicios: `systemctl`
 
-Administra servicios del sistema usando systemd.
-
-```bash
-# Iniciar un servicio
-sudo systemctl start service-name
-# Detener un servicio
-sudo systemctl stop service-name
-# Reiniciar un servicio
-sudo systemctl restart service-name
-# Verificar estado del servicio
-systemctl status service-name
-# Habilitar servicio al inicio
-sudo systemctl enable service-name
-# Deshabilitar servicio al inicio
-sudo systemctl disable service-name
-```
+| Comando | Acción |
+| --- | --- |
+| `sudo systemctl start service-name` | Iniciar un servicio |
+| `sudo systemctl stop service-name` | Detener un servicio |
+| `sudo systemctl restart service-name` | Reiniciar un servicio |
+| `systemctl status service-name` | Verificar estado del servicio |
+| `sudo systemctl enable service-name` | Habilitar servicio al inicio |
+| `sudo systemctl disable service-name` | Deshabilitar servicio al inicio |
 
 ### Información de Servicios: `systemctl list-units`
 
-Lista y consulta servicios del sistema.
+<!-- quick: systemctl status sshd -->
 
-```bash
-# Listar todos los servicios activos
-systemctl list-units --type=service
-# Listar todos los servicios habilitados
-systemctl list-unit-files --type=service --state=enabled
-# Mostrar dependencias del servicio
-systemctl list-dependencies service-name
-```
+| Comando | Acción |
+| --- | --- |
+| `systemctl list-units --type=service` | Listar todos los servicios activos |
+| `systemctl list-unit-files --type=service --state=enabled` | Listar todos los servicios habilitados |
+| `systemctl list-dependencies service-name` | Mostrar dependencias del servicio |
 
 ### Registros del Sistema: `journalctl`
 
-Visualiza y analiza registros del sistema usando journald.
+<!-- quick: journalctl -b -p err -->
 
-```bash
-# Ver todos los registros
-journalctl
-# Ver registros para un servicio específico
-journalctl -u service-name
-# Seguir registros en tiempo real
-journalctl -f
-# Ver registros del último arranque
-journalctl -b
-# Ver registros por rango de tiempo
-journalctl --since "2024-01-01" --until "2024-01-31"
-```
+| Comando | Acción |
+| --- | --- |
+| `journalctl` | Ver todos los registros |
+| `journalctl -u service-name` | Ver registros para un servicio específico |
+| `journalctl -f` | Seguir registros en tiempo real |
+| `journalctl -b` | Ver registros del último arranque |
+| `journalctl --since "2024-01-01" --until "2024-01-31"` | Ver registros por rango de tiempo |
 
 ### Gestión de Procesos: `ps` / `kill` / `killall`
 
-Monitorea y controla procesos en ejecución.
-
-```bash
-# Mostrar procesos en ejecución
-ps aux
-# Matar proceso por PID
-kill 1234
-# Matar proceso por nombre
-killall process-name
-# Matar proceso forzadamente
-kill -9 1234
-# Mostrar jerarquía de procesos
-pstree
-```
+| Comando | Acción |
+| --- | --- |
+| `ps aux` | Mostrar procesos en ejecución |
+| `kill 1234` | Matar proceso por PID |
+| `killall process-name` | Matar proceso por nombre |
+| `kill -9 1234` | Matar proceso forzadamente |
+| `pstree` | Mostrar jerarquía de procesos |
 
 ## Gestión de Usuarios y Grupos
 
 ### Gestión de Usuarios: `useradd` / `usermod` / `userdel`
 
-Crea, modifica y elimina cuentas de usuario.
+| Comando | Acción |
+| --- | --- |
+| `sudo useradd -m username` | Añadir nuevo usuario |
+| `sudo passwd username` | Establecer contraseña de usuario |
+| `sudo userdel -r username` | Eliminar cuenta de usuario |
+| `sudo usermod -L username` | Bloquear cuenta de usuario |
 
 ```bash
 # Añadir nuevo usuario
@@ -388,7 +277,11 @@ sudo usermod -L username
 
 ### Gestión de Grupos: `groupadd` / `groupmod` / `groupdel`
 
-Crea, modifica y elimina grupos.
+| Comando | Acción |
+| --- | --- |
+| `sudo groupadd groupname` | Añadir nuevo grupo |
+| `sudo groupdel groupname` | Eliminar grupo |
+| `groups username` | Listar grupos de usuario |
 
 ```bash
 # Añadir nuevo grupo
@@ -407,41 +300,31 @@ groups username
 
 ### Control de Acceso: `su` / `sudo`
 
-Cambia de usuario y ejecuta comandos con privilegios elevados.
-
-```bash
-# Cambiar a usuario root
-su -
-# Cambiar a usuario específico
-su - username
-# Ejecutar comando como root
-sudo command
-# Editar archivo sudoers
-sudo visudo
-# Verificar permisos de sudo
-sudo -l
-```
+| Comando | Acción |
+| --- | --- |
+| `su -` | Cambiar a usuario root |
+| `su - username` | Cambiar a usuario específico |
+| `sudo command` | Ejecutar comando como root |
+| `sudo visudo` | Editar archivo sudoers |
+| `sudo -l` | Verificar permisos de sudo |
 
 ## Configuración de Red
 
 ### Información de Red: `ip` / `nmcli`
 
-Muestra la interfaz de red y los detalles de configuración.
-
-```bash
-# Mostrar interfaces de red
-ip addr show
-# Mostrar tabla de enrutamiento
-ip route show
-# Mostrar conexiones del gestor de red
-nmcli connection show
-# Mostrar estado del dispositivo
-nmcli device status
-```
+| Comando | Acción |
+| --- | --- |
+| `ip addr show` | Mostrar interfaces de red |
+| `ip route show` | Mostrar tabla de enrutamiento |
+| `nmcli connection show` | Mostrar conexiones del gestor de red |
+| `nmcli device status` | Mostrar estado del dispositivo |
 
 ### Configuración de Red: `nmtui` / `nmcli`
 
-Configura ajustes de red usando NetworkManager.
+| Comando | Acción |
+| --- | --- |
+| `sudo nmtui` | Configuración de red basada en texto |
+| `sudo nmcli connection up "eth0"` | Activar conexión |
 
 ```bash
 # Configuración de red basada en texto
@@ -458,116 +341,77 @@ sudo nmcli connection up "eth0"
 
 ### Pruebas de Red: `ping` / `curl` / `wget`
 
-Prueba la conectividad de red y descarga archivos.
-
-```bash
-# Probar conectividad
-ping google.com
-# Probar puerto específico
-telnet hostname 80
-# Descargar archivo
-wget http://example.com/file.txt
-# Probar peticiones HTTP
-curl -I http://example.com
-```
+| Comando | Acción |
+| --- | --- |
+| `ping google.com` | Probar conectividad |
+| `telnet hostname 80` | Probar puerto específico |
+| `wget http://example.com/file.txt` | Descargar archivo |
+| `curl -I http://example.com` | Probar peticiones HTTP |
 
 ### Gestión de Firewall: `firewall-cmd`
 
-Configura reglas de firewall usando firewalld.
-
-```bash
-# Mostrar estado del firewall
-sudo firewall-cmd --state
-# Listar zonas activas
-sudo firewall-cmd --get-active-zones
-# Añadir servicio al firewall
-sudo firewall-cmd --permanent --add-service=http
-# Recargar reglas del firewall
-sudo firewall-cmd --reload
-```
+| Comando | Acción |
+| --- | --- |
+| `sudo firewall-cmd --state` | Mostrar estado del firewall |
+| `sudo firewall-cmd --get-active-zones` | Listar zonas activas |
+| `sudo firewall-cmd --permanent --add-service=http` | Añadir servicio al firewall |
+| `sudo firewall-cmd --reload` | Recargar reglas del firewall |
 
 ## Gestión de Almacenamiento
 
 ### Gestión de Discos: `fdisk` / `parted`
 
-Crea y administra particiones de disco.
-
-```bash
-# Listar particiones de disco
-sudo fdisk -l
-# Editor de particiones interactivo
-sudo fdisk /dev/sda
-# Crear tabla de particiones
-sudo parted /dev/sda mklabel gpt
-# Crear nueva partición
-sudo parted /dev/sda mkpart primary ext4 1MiB 100GiB
-```
+| Comando | Acción |
+| --- | --- |
+| `sudo fdisk -l` | Listar particiones de disco |
+| `sudo fdisk /dev/sda` | Editor de particiones interactivo |
+| `sudo parted /dev/sda mklabel gpt` | Crear tabla de particiones |
+| `sudo parted /dev/sda mkpart primary ext4 1MiB 100GiB` | Crear nueva partición |
 
 ### Gestión de Sistemas de Archivos: `mkfs` / `mount`
 
-Crea sistemas de archivos y monta dispositivos de almacenamiento.
-
-```bash
-# Crear sistema de archivos ext4
-sudo mkfs.ext4 /dev/sda1
-# Montar sistema de archivos
-sudo mount /dev/sda1 /mnt/data
-# Desmontar sistema de archivos
-sudo umount /mnt/data
-# Comprobar sistema de archivos
-sudo fsck /dev/sda1
-```
+| Comando | Acción |
+| --- | --- |
+| `sudo mkfs.ext4 /dev/sda1` | Crear sistema de archivos ext4 |
+| `sudo mount /dev/sda1 /mnt/data` | Montar sistema de archivos |
+| `sudo umount /mnt/data` | Desmontar sistema de archivos |
+| `sudo fsck /dev/sda1` | Comprobar sistema de archivos |
 
 ### Gestión de LVM: `pvcreate` / `vgcreate` / `lvcreate`
 
-Administra el Almacenamiento Lógico (LVM).
-
-```bash
-# Crear volumen físico
-sudo pvcreate /dev/sdb
-# Crear grupo de volúmenes
-sudo vgcreate vg_data /dev/sdb
-# Crear volumen lógico
-sudo lvcreate -L 10G -n lv_data vg_data
-# Extender volumen lógico
-sudo lvextend -L +5G /dev/vg_data/lv_data
-```
+| Comando | Acción |
+| --- | --- |
+| `sudo pvcreate /dev/sdb` | Crear volumen físico |
+| `sudo vgcreate vg_data /dev/sdb` | Crear grupo de volúmenes |
+| `sudo lvcreate -L 10G -n lv_data vg_data` | Crear volumen lógico |
+| `sudo lvextend -L +5G /dev/vg_data/lv_data` | Extender volumen lógico |
 
 ### Configuración de Montaje: `/etc/fstab`
 
-Configura puntos de montaje permanentes.
-
-```bash
-# Editar archivo fstab
-sudo vi /etc/fstab
-# Probar entradas de fstab
-sudo mount -a
-# Mostrar sistemas de archivos montados
-mount | column -t
-```
+| Comando | Acción |
+| --- | --- |
+| `sudo vi /etc/fstab` | Editar archivo fstab |
+| `sudo mount -a` | Probar entradas de fstab |
+| `mount \| column -t` | Mostrar sistemas de archivos montados |
 
 ## Seguridad y SELinux
 
 ### Gestión de SELinux: `getenforce` / `setenforce`
 
-Controla la aplicación y las políticas de SELinux.
-
-```bash
-# Verificar estado de SELinux
-getenforce
-# Establecer SELinux en permisivo
-sudo setenforce 0
-# Establecer SELinux en forzando
-sudo setenforce 1
-# Verificar contexto de SELinux
-ls -Z filename
-# Cambiar contexto de SELinux
-sudo chcon -t httpd_exec_t /path/to/file
-```
+| Comando | Acción |
+| --- | --- |
+| `getenforce` | Verificar estado de SELinux |
+| `sudo setenforce 0` | Establecer SELinux en permisivo |
+| `sudo setenforce 1` | Establecer SELinux en forzando |
+| `ls -Z filename` | Verificar contexto de SELinux |
+| `sudo chcon -t httpd_exec_t /path/to/file` | Cambiar contexto de SELinux |
 
 ### Herramientas SELinux: `sealert` / `ausearch`
 
-Analiza denegaciones de SELinux y registros de auditoría.
+| Comando | Acción |
+| --- | --- |
+| `sudo sealert -a /var/log/audit/audit.log` | Revisar alertas de SELinux |
+| `sudo ausearch -m avc -ts recent` | Buscar en registros de auditoría |
 
 ```bash
 # Revisar alertas de SELinux
@@ -580,101 +424,67 @@ sudo audit2allow -M mypolicy < /var/log/audit/audit.log
 
 ### Configuración SSH: `/etc/ssh/sshd_config`
 
-Configura el demonio SSH para acceso remoto seguro.
-
-```bash
-# Editar configuración de SSH
-sudo vi /etc/ssh/sshd_config
-# Reiniciar servicio SSH
-sudo systemctl restart sshd
-# Probar conexión SSH
-ssh user@hostname
-# Copiar clave SSH
-ssh-copy-id user@hostname
-```
+| Comando | Acción |
+| --- | --- |
+| `sudo vi /etc/ssh/sshd_config` | Editar configuración de SSH |
+| `sudo systemctl restart sshd` | Reiniciar servicio SSH |
+| `ssh user@hostname` | Probar conexión SSH |
+| `ssh-copy-id user@hostname` | Copiar clave SSH |
 
 ### Actualizaciones del Sistema: `dnf update`
 
-Mantén el sistema seguro con actualizaciones regulares.
-
-```bash
-# Actualizar todos los paquetes
-sudo dnf update
-# Actualizar solo parches de seguridad
-sudo dnf update --security
-# Verificar actualizaciones disponibles
-dnf check-update --security
-# Habilitar actualizaciones automáticas
-sudo systemctl enable dnf-automatic.timer
-```
+| Comando | Acción |
+| --- | --- |
+| `sudo dnf update` | Actualizar todos los paquetes |
+| `sudo dnf update --security` | Actualizar solo parches de seguridad |
+| `dnf check-update --security` | Verificar actualizaciones disponibles |
+| `sudo systemctl enable dnf-automatic.timer` | Habilitar actualizaciones automáticas |
 
 ## Monitoreo de Rendimiento
 
 ### Monitoreo del Sistema: `iostat` / `vmstat`
 
-Monitorea el rendimiento del sistema y el uso de recursos.
-
-```bash
-# Mostrar estadísticas de E/S
-iostat -x 1
-# Mostrar estadísticas de memoria virtual
-vmstat 1
-# Mostrar estadísticas de red
-ss -tuln
-# Mostrar E/S de disco
-iotop
-```
+| Comando | Acción |
+| --- | --- |
+| `iostat -x 1` | Mostrar estadísticas de E/S |
+| `vmstat 1` | Mostrar estadísticas de memoria virtual |
+| `ss -tuln` | Mostrar estadísticas de red |
+| `iotop` | Mostrar E/S de disco |
 
 ### Uso de Recursos: `sar` / `top`
 
-Analiza métricas del sistema históricas y en tiempo real.
-
-```bash
-# Informe de actividad del sistema
-sar -u 1 3
-# Informe de uso de memoria
-sar -r
-# Informe de actividad de red
-sar -n DEV
-# Monitoreo de promedio de carga
-uptime
-```
+| Comando | Acción |
+| --- | --- |
+| `sar -u 1 3` | Informe de actividad del sistema |
+| `sar -r` | Informe de uso de memoria |
+| `sar -n DEV` | Informe de actividad de red |
+| `uptime` | Monitoreo de promedio de carga |
 
 ### Análisis de Procesos: `strace` / `lsof`
 
-Depura procesos y acceso a archivos.
-
-```bash
-# Rastrear llamadas al sistema
-strace -p 1234
-# Listar archivos abiertos
-lsof
-# Mostrar archivos abiertos por proceso
-lsof -p 1234
-# Mostrar conexiones de red
-lsof -i
-```
+| Comando | Acción |
+| --- | --- |
+| `strace -p 1234` | Rastrear llamadas al sistema |
+| `lsof` | Listar archivos abiertos |
+| `lsof -p 1234` | Mostrar archivos abiertos por proceso |
+| `lsof -i` | Mostrar conexiones de red |
 
 ### Ajuste de Rendimiento: `tuned`
 
-Optimiza el rendimiento del sistema para cargas de trabajo específicas.
-
-```bash
-# Listar perfiles disponibles
-tuned-adm list
-# Mostrar perfil activo
-tuned-adm active
-# Establecer perfil de rendimiento
-sudo tuned-adm profile throughput-performance
-# Modo de perfil personalizado
-sudo tuned-adm profile_mode
-```
+| Comando | Acción |
+| --- | --- |
+| `tuned-adm list` | Listar perfiles disponibles |
+| `tuned-adm active` | Mostrar perfil activo |
+| `sudo tuned-adm profile throughput-performance` | Establecer perfil de rendimiento |
+| `sudo tuned-adm profile_mode` | Modo de perfil personalizado |
 
 ## Instalación y Configuración de RHEL
 
 ### Registro del Sistema: `subscription-manager`
 
-Registra el sistema con el Portal del Cliente de Red Hat.
+| Comando | Acción |
+| --- | --- |
+| `subscription-manager status` | Registra el sistema con el Portal del Cliente de Red Hat. |
 
 ```bash
 # Registrar sistema
@@ -693,7 +503,9 @@ subscription-manager status
 
 ### Gestión de Repositorios: `dnf config-manager`
 
-Administra repositorios de software.
+| Comando | Acción |
+| --- | --- |
+| `dnf repolist` | Administra repositorios de software. |
 
 ```bash
 # Listar repositorios habilitados
@@ -711,7 +523,10 @@ repo https://example.com/repo
 
 ### Configuración del Sistema: `hostnamectl` / `timedatectl`
 
-Configura ajustes básicos del sistema.
+| Comando | Acción |
+| --- | --- |
+| `hostnamectl` | Mostrar información del sistema |
+| `timedatectl` | Mostrar configuración de hora |
 
 ```bash
 # Establecer nombre de host
@@ -730,84 +545,56 @@ timedatectl
 
 ### Registros del Sistema: `/var/log/`
 
-Examina archivos de registro del sistema en busca de problemas.
-
-```bash
-# Ver mensajes del sistema
-sudo tail -f /var/log/messages
-# Ver registros de autenticación
-sudo tail -f /var/log/secure
-# Ver registros de arranque
-sudo journalctl -b
-# Ver mensajes del kernel
-dmesg | tail
-```
+| Comando | Acción |
+| --- | --- |
+| `sudo tail -f /var/log/messages` | Ver mensajes del sistema |
+| `sudo tail -f /var/log/secure` | Ver registros de autenticación |
+| `sudo journalctl -b` | Ver registros de arranque |
+| `dmesg \| tail` | Ver mensajes del kernel |
 
 ### Diagnóstico de Hardware: `dmidecode` / `lshw`
 
-Examina la información y el estado del hardware.
-
-```bash
-# Mostrar información de hardware
-sudo dmidecode -t system
-# Listar componentes de hardware
-sudo lshw -short
-# Verificar información de memoria
-sudo dmidecode -t memory
-# Mostrar información de la CPU
-lscpu
-```
+| Comando | Acción |
+| --- | --- |
+| `sudo dmidecode -t system` | Mostrar información de hardware |
+| `sudo lshw -short` | Listar componentes de hardware |
+| `sudo dmidecode -t memory` | Verificar información de memoria |
+| `lscpu` | Mostrar información de la CPU |
 
 ### Solución de Problemas de Red: `netstat` / `ss`
 
-Herramientas y utilidades de diagnóstico de red.
-
-```bash
-# Mostrar conexiones de red
-ss -tuln
-# Mostrar tabla de enrutamiento
-ip route show
-# Probar resolución DNS
-nslookup google.com
-# Rastrear ruta de red
-traceroute google.com
-```
+| Comando | Acción |
+| --- | --- |
+| `ss -tuln` | Mostrar conexiones de red |
+| `ip route show` | Mostrar tabla de enrutamiento |
+| `nslookup google.com` | Probar resolución DNS |
+| `traceroute google.com` | Rastrear ruta de red |
 
 ### Recuperación y Rescate: `systemctl rescue`
 
-Procedimientos de recuperación y emergencia del sistema.
-
-```bash
-# Entrar en modo rescate
-sudo systemctl rescue
-# Entrar en modo de emergencia
-sudo systemctl emergency
-# Restablecer servicios fallidos
-sudo systemctl reset-failed
-# Reconfigurar cargador de arranque
-sudo grub2-mkconfig -o /boot/grub2/grub.cfg
-```
+| Comando | Acción |
+| --- | --- |
+| `sudo systemctl rescue` | Entrar en modo rescate |
+| `sudo systemctl emergency` | Entrar en modo de emergencia |
+| `sudo systemctl reset-failed` | Restablecer servicios fallidos |
+| `sudo grub2-mkconfig -o /boot/grub2/grub.cfg` | Reconfigurar cargador de arranque |
 
 ## Automatización y Scripting
 
 ### Trabajos Cron: `crontab`
 
-Programa tareas automatizadas y de mantenimiento.
-
-```bash
-# Editar crontab del usuario
-crontab -e
-# Listar crontab del usuario
-crontab -l
-# Eliminar crontab del usuario
-crontab -r
-# Ejemplo: Ejecutar script diariamente a las 2 AM
-0 2 * * * /path/to/script.sh
-```
+| Comando | Acción |
+| --- | --- |
+| `crontab -e` | Editar crontab del usuario |
+| `crontab -l` | Listar crontab del usuario |
+| `crontab -r` | Eliminar crontab del usuario |
+| `0 2 * * * /path/to/script.sh` | Ejemplo: Ejecutar script diariamente a las 2 AM |
 
 ### Scripting de Shell: `bash`
 
-Crea y ejecuta scripts de shell para automatización.
+| Comando | Acción |
+| --- | --- |
+| `bash -n script.sh` | Crea y ejecuta scripts de shell para automatización. |
 
 ```bash
 #!/bin/bash
@@ -819,22 +606,19 @@ echo "Copia de seguridad completada: backup_$DATE.tar.gz"
 
 ### Variables de Entorno: `export` / `env`
 
-Administra variables de entorno y configuraciones de shell.
-
-```bash
-# Establecer variable de entorno
-export MY_VAR="value"
-# Mostrar todas las variables de entorno
-env
-# Mostrar variable específica
-echo $PATH
-# Añadir a PATH
-export PATH=$PATH:/new/directory
-```
+| Comando | Acción |
+| --- | --- |
+| `export MY_VAR="value"` | Establecer variable de entorno |
+| `env` | Mostrar todas las variables de entorno |
+| `echo $PATH` | Mostrar variable específica |
+| `export PATH=$PATH:/new/directory` | Añadir a PATH |
 
 ### Automatización del Sistema: `systemd timers`
 
-Crea tareas programadas basadas en systemd.
+| Comando | Acción |
+| --- | --- |
+| `sudo vi /etc/systemd/system/backup.timer` | Crear archivo de unidad timer |
+| `systemctl list-timers` | Listar temporizadores activos |
 
 ```bash
 # Crear archivo de unidad timer
@@ -848,11 +632,11 @@ systemctl list-timers
 
 ## Enlaces Relevantes
 
-- <router-link to="/linux">Hoja de Trucos de Linux</router-link>
-- <router-link to="/shell">Hoja de Trucos de Shell</router-link>
-- <router-link to="/git">Hoja de Trucos de Git</router-link>
-- <router-link to="/docker">Hoja de Trucos de Docker</router-link>
-- <router-link to="/kubernetes">Hoja de Trucos de Kubernetes</router-link>
-- <router-link to="/ansible">Hoja de Trucos de Ansible</router-link>
-- <router-link to="/devops">Hoja de Trucos de DevOps</router-link>
-- <router-link to="/cybersecurity">Hoja de Trucos de Ciberseguridad</router-link>
+- [Hoja de Trucos de Linux](./linux.md)
+- [Hoja de Trucos de Shell](./shell.md)
+- [Hoja de Trucos de Git](./git.md)
+- [Hoja de Trucos de Docker](./docker.md)
+- [Hoja de Trucos de Kubernetes](./kubernetes.md)
+- [Hoja de Trucos de Ansible](./ansible.md)
+- [Hoja de Trucos de DevOps](./devops.md)
+- [Hoja de Trucos de Ciberseguridad](./cybersecurity.md)

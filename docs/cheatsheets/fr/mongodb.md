@@ -1,44 +1,34 @@
 ---
+reference: syntax
 title: 'Mémento MongoDB | LabEx'
 description: "Apprenez la base de données NoSQL MongoDB avec ce mémento complet. Référence rapide pour les requêtes, l'agrégation, l'indexation, le sharding, la réplication et la gestion de bases de données documentaires MongoDB."
 pdfUrl: '/cheatsheets/pdf/mongodb-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Feuille de triche MongoDB
-</base-title>
+# Feuille de triche MongoDB
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/fr/learn/mongodb">Apprenez MongoDB avec des Labs Pratiques</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Apprenez la gestion de base de données NoSQL MongoDB grâce à des laboratoires pratiques et des scénarios réels. LabEx propose des cours complets sur MongoDB couvrant les opérations essentielles, les requêtes de documents, les pipelines d'agrégation, les stratégies d'indexation et les techniques avancées. Maîtrisez le modèle de données basé sur les documents de MongoDB pour construire des applications de base de données évolutives et flexibles.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Apprenez MongoDB avec des Labs Pratiques](https://labex.io/fr/learn/mongodb)
+>
+> Apprenez la gestion de base de données NoSQL MongoDB grâce à des laboratoires pratiques et des scénarios réels. LabEx propose des cours complets sur MongoDB couvrant les opérations essentielles, les requêtes de documents, les pipelines d'agrégation, les stratégies d'indexation et les techniques avancées. Maîtrisez le modèle de données basé sur les documents de MongoDB pour construire des applications de base de données évolutives et flexibles.
 
 ## Gestion des Bases de Données et des Collections
 
 ### Afficher les Bases de Données : `show dbs`
 
-Affiche toutes les bases de données sur le serveur MongoDB.
+<!-- quick: show dbs -->
 
-```javascript
-// Afficher toutes les bases de données
-show dbs
-// Afficher la base de données actuelle
-db
-// Obtenir les statistiques de la base de données
-db.stats()
-// Obtenir l'aide de la base de données
-db.help()
-```
+| Action | Syntaxe |
+| --- | --- |
+| Afficher toutes les bases de données | `show dbs` |
+| Afficher la base de données actuelle | `db` |
+| Obtenir les statistiques de la base de données | `db.stats()` |
+| Obtenir l'aide de la base de données | `db.help()` |
 
 ### Utiliser une Base de Données : `use database_name`
 
-Passe à une base de données spécifique (la crée si elle n'existe pas).
+| Action | Syntaxe |
+| --- | --- |
+| Passe à une base de données spécifique (la crée si elle n'existe pas). | `use mydb` |
 
 ```javascript
 // Passer à la base de données myapp
@@ -48,24 +38,22 @@ use newdb
 db.users.insertOne({name: "John"})
 ```
 
-<BaseQuiz id="mongodb-use-1" correct="B">
-  <template #question>
-    Que se passe-t-il lorsque vous exécutez <code>use newdb</code> dans MongoDB ?
-  </template>
-  
-  <BaseQuizOption value="A">Elle crée immédiatement la base de données</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Elle passe à la base de données (la crée lors de la première insertion de données)</BaseQuizOption>
-  <BaseQuizOption value="C">Elle supprime la base de données</BaseQuizOption>
-  <BaseQuizOption value="D">Elle affiche toutes les collections de la base de données</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    La commande <code>use</code> passe à une base de données, mais MongoDB ne la crée que lorsque vous insérez le premier document. C'est une approche de création paresseuse.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz mongodb-use-1
+Que se passe-t-il lorsque vous exécutez `use newdb` dans MongoDB ?
+
+- [ ] Elle crée immédiatement la base de données
+- [x] Elle passe à la base de données (la crée lors de la première insertion de données)
+- [ ] Elle supprime la base de données
+- [ ] Elle affiche toutes les collections de la base de données
+
+La commande `use` passe à une base de données, mais MongoDB ne la crée que lorsque vous insérez le premier document. C'est une approche de création paresseuse.
+:::
 
 ### Supprimer une Base de Données : `db.dropDatabase()`
 
-Supprime la base de données actuelle et toutes ses collections.
+| Action | Syntaxe |
+| --- | --- |
+| Supprime la base de données actuelle et toutes ses collections. | `db.dropDatabase()` |
 
 ```javascript
 // Supprimer la base de données actuelle
@@ -77,18 +65,18 @@ db.dropDatabase()
 
 ### Afficher les Collections : `show collections`
 
-Liste toutes les collections de la base de données actuelle.
+<!-- quick: show collections -->
 
-```javascript
-// Afficher toutes les collections
-show collections
-// Méthode alternative
-db.runCommand("listCollections")
-```
+| Action | Syntaxe |
+| --- | --- |
+| Afficher toutes les collections | `show collections` |
+| Méthode alternative | `db.runCommand("listCollections")` |
 
 ### Créer une Collection : `db.createCollection()`
 
-Crée une nouvelle collection avec une configuration optionnelle.
+| Action | Syntaxe |
+| --- | --- |
+| Crée une nouvelle collection avec une configuration optionnelle. | `db.createCollection("users")` |
 
 ```javascript
 // Créer une collection simple
@@ -103,63 +91,47 @@ db.createCollection('logs', {
 
 ### Supprimer une Collection : `db.collection.drop()`
 
-Supprime une collection et tous ses documents.
-
-```javascript
-// Supprimer la collection users
-db.users.drop()
-// Vérifier si la collection a été supprimée
-show collections
-```
+| Action | Syntaxe |
+| --- | --- |
+| Supprimer la collection users | `db.users.drop()` |
+| Vérifier si la collection a été supprimée | `show collections` |
 
 ## Structure et Informations sur les Documents
 
 ### Statistiques de Collection : `db.collection.stats()`
 
-Affiche des statistiques complètes sur une collection, y compris la taille, le nombre de documents et les informations sur les index.
+<!-- quick: db.users.stats() -->
 
-```javascript
-// Statistiques de la collection
-db.users.stats()
-// Compter les documents
-db.users.countDocuments()
-// Compte estimé (plus rapide)
-db.users.estimatedDocumentCount()
-// Vérifier les index de la collection
-db.users.getIndexes()
-```
+| Action | Syntaxe |
+| --- | --- |
+| Statistiques de la collection | `db.users.stats()` |
+| Compter les documents | `db.users.countDocuments()` |
+| Compte estimé (plus rapide) | `db.users.estimatedDocumentCount()` |
+| Vérifier les index de la collection | `db.users.getIndexes()` |
 
 ### Documents d'Exemple : `db.collection.findOne()`
 
-Récupère des documents d'exemple pour comprendre la structure et les types de données.
-
-```javascript
-// Obtenir un document
-db.users.findOne()
-// Obtenir un document spécifique
-db.users.findOne({ name: 'John' })
-// Obtenir un document avec tous les champs affichés
-db.users.findOne({}, { _id: 0 })
-```
+| Action | Syntaxe |
+| --- | --- |
+| Obtenir un document | `db.users.findOne()` |
+| Obtenir un document spécifique | `db.users.findOne({ name: 'John' })` |
+| Obtenir un document avec tous les champs affichés | `db.users.findOne({}, { _id: 0 })` |
 
 ### Explorer les Données : `db.collection.find().limit()`
 
-Parcourir les données de la collection avec pagination et formatage.
-
-```javascript
-// Les 5 premiers documents
-db.users.find().limit(5)
-// Sauter et limiter (pagination)
-db.users.find().skip(10).limit(5)
-// Format joli
-db.users.find().pretty()
-```
+| Action | Syntaxe |
+| --- | --- |
+| Les 5 premiers documents | `db.users.find().limit(5)` |
+| Sauter et limiter (pagination) | `db.users.find().skip(10).limit(5)` |
+| Format joli | `db.users.find().pretty()` |
 
 ## Insertion de Documents (Création)
 
 ### Insérer Un : `db.collection.insertOne()`
 
-Ajoute un seul document à une collection.
+| Action | Syntaxe |
+| --- | --- |
+| Ajoute un seul document à une collection. | `db.users.insertOne({ name: "Ada" })` |
 
 ```javascript
 // Insérer un seul document
@@ -176,24 +148,22 @@ db.users.insertOne({
 })
 ```
 
-<BaseQuiz id="mongodb-insert-1" correct="A">
-  <template #question>
-    Que retourne <code>db.users.insertOne()</code> ?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Un objet d'acquittement avec l'_id du document inséré</BaseQuizOption>
-  <BaseQuizOption value="B">Le document inséré</BaseQuizOption>
-  <BaseQuizOption value="C">Rien</BaseQuizOption>
-  <BaseQuizOption value="D">Le nombre de documents insérés</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>insertOne()</code> retourne un objet d'acquittement contenant <code>acknowledged: true</code> et <code>insertedId</code> avec l'<code>_id</code> du document inséré (ou l'<code>_id</code> personnalisé s'il est fourni).
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz mongodb-insert-1
+Que retourne `db.users.insertOne()` ?
+
+- [x] Un objet d'acquittement avec l'_id du document inséré
+- [ ] Le document inséré
+- [ ] Rien
+- [ ] Le nombre de documents insérés
+
+`insertOne()` retourne un objet d'acquittement contenant `acknowledged: true` et `insertedId` avec l'`_id` du document inséré (ou l'`_id` personnalisé s'il est fourni).
+:::
 
 ### Insérer Plusieurs : `db.collection.insertMany()`
 
-Ajoute plusieurs documents en une seule opération.
+| Action | Syntaxe |
+| --- | --- |
+| Ajoute plusieurs documents en une seule opération. | `db.users.insertMany([{ name: "Ada" }, { name: "Sam" }])` |
 
 ```javascript
 // Insérer plusieurs documents
@@ -214,7 +184,9 @@ db.users.insertMany(
 
 ### Insérer avec Date : `new Date()`
 
-Ajoute des documents avec des champs horodatés.
+| Action | Syntaxe |
+| --- | --- |
+| Ajoute des documents avec des champs horodatés. | `db.logs.insertOne({ createdAt: new Date() })` |
 
 ```javascript
 // Insérer avec la date actuelle
@@ -228,7 +200,9 @@ db.posts.insertOne({
 
 ### Insérer des Documents Imbriqués
 
-Ajoute des documents avec des objets et des tableaux intégrés.
+| Action | Syntaxe |
+| --- | --- |
+| Ajoute des documents avec des objets et des tableaux intégrés. | `db.users.insertOne({ address: { city: "Paris" } })` |
 
 ```javascript
 // Insérer avec des objets imbriqués
@@ -247,80 +221,60 @@ db.users.insertOne({
 
 ### Recherche de Base : `db.collection.find()`
 
-Récupère les documents en fonction des conditions de requête.
+<!-- quick: db.users.find().limit(10) -->
 
-```javascript
-// Trouver tous les documents
-db.users.find()
-// Trouver avec condition
-db.users.find({ age: 30 })
-// Trouver avec conditions multiples (ET)
-db.users.find({ age: 30, status: 'active' })
-// Trouver avec condition OU
-db.users.find({ $or: [{ age: 25 }, { age: 30 }] })
-```
+| Action | Syntaxe |
+| --- | --- |
+| Trouver tous les documents | `db.users.find()` |
+| Trouver avec condition | `db.users.find({ age: 30 })` |
+| Trouver avec conditions multiples (ET) | `db.users.find({ age: 30, status: 'active' })` |
+| Trouver avec condition OU | `db.users.find({ $or: [{ age: 25 }, { age: 30 }] })` |
 
 ### Projection : `db.collection.find({}, {})`
 
-Contrôle quels champs sont retournés dans les résultats.
+<!-- quick: db.users.find({}, {name: 1, _id: 0}) -->
 
-```javascript
-// Inclure des champs spécifiques
-db.users.find({}, { name: 1, age: 1 })
-// Exclure des champs spécifiques
-db.users.find({}, { password: 0, _id: 0 })
-// Projection de champ imbriqué
-db.users.find({}, { 'address.city': 1 })
-```
+| Action | Syntaxe |
+| --- | --- |
+| Inclure des champs spécifiques | `db.users.find({}, { name: 1, age: 1 })` |
+| Exclure des champs spécifiques | `db.users.find({}, { password: 0, _id: 0 })` |
+| Projection de champ imbriqué | `db.users.find({}, { 'address.city': 1 })` |
 
 ### Opérateurs de Requête : `$gt`, `$lt`, `$in`, etc.
 
-Utilise des opérateurs de comparaison et logiques pour des requêtes complexes.
+| Action | Syntaxe |
+| --- | --- |
+| Supérieur à, inférieur à | `db.users.find({ age: { $gt: 25, $lt: 40 } })` |
+| Dans un tableau | `db.users.find({ status: { $in: ['active', 'pending'] } })` |
+| Différent de | `db.users.find({ status: { $ne: 'inactive' } })` |
+| Existe | `db.users.find({ email: { $exists: true } })` |
 
-```javascript
-// Supérieur à, inférieur à
-db.users.find({ age: { $gt: 25, $lt: 40 } })
-// Dans un tableau
-db.users.find({ status: { $in: ['active', 'pending'] } })
-// Différent de
-db.users.find({ status: { $ne: 'inactive' } })
-// Existe
-db.users.find({ email: { $exists: true } })
-```
+:::quiz mongodb-query-1
+Que signifie `$gt` dans les requêtes MongoDB ?
 
-<BaseQuiz id="mongodb-query-1" correct="B">
-  <template #question>
-    Que signifie <code>$gt</code> dans les requêtes MongoDB ?
-  </template>
-  
-  <BaseQuizOption value="A">Supérieur ou égal à</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Strictement supérieur à</BaseQuizOption>
-  <BaseQuizOption value="C">Grouper par</BaseQuizOption>
-  <BaseQuizOption value="D">Obtenir le total</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>$gt</code> est un opérateur de comparaison qui signifie "strictement supérieur à" (Greater Than). Il est utilisé dans des requêtes comme <code>{ age: { $gt: 25 } }</code> pour trouver des documents où le champ âge est supérieur à 25.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Supérieur ou égal à
+- [x] Strictement supérieur à
+- [ ] Grouper par
+- [ ] Obtenir le total
+
+`$gt` est un opérateur de comparaison qui signifie "strictement supérieur à" (Greater Than). Il est utilisé dans des requêtes comme `{ age: { $gt: 25 } }` pour trouver des documents où le champ âge est supérieur à 25.
+:::
 
 ### Recherche de Texte : `$text`, `$regex`
 
-Recherche des documents en utilisant du texte et la correspondance de motifs.
-
-```javascript
-// Recherche de texte (nécessite un index textuel)
-db.posts.find({ $text: { $search: 'tutoriel mongodb' } })
-// Recherche Regex
-db.users.find({ name: { $regex: '^John', $options: 'i' } })
-// Recherche insensible à la casse
-db.users.find({ email: { $regex: '@gmail.com$' } })
-```
+| Action | Syntaxe |
+| --- | --- |
+| Recherche de texte (nécessite un index textuel) | `db.posts.find({ $text: { $search: 'tutoriel mongodb' } })` |
+| Recherche Regex | `db.users.find({ name: { $regex: '^John', $options: 'i' } })` |
+| Recherche insensible à la casse | `db.users.find({ email: { $regex: '@gmail.com$' } })` |
 
 ## Mises à Jour de Documents
 
 ### Mettre à Jour Un : `db.collection.updateOne()`
 
-Modifie le premier document qui correspond à la requête.
+| Action | Syntaxe |
+| --- | --- |
+| Modifie le premier document qui correspond à la requête. | `db.users.updateOne({ id: 1 }, { $set: { active: true } })` |
 
 ```javascript
 // Mettre à jour un champ unique
@@ -340,18 +294,17 @@ db.users.updateOne(
 
 ### Mettre à Jour Plusieurs : `db.collection.updateMany()`
 
-Modifie tous les documents qui correspondent à la condition de requête.
-
-```javascript
-// Mettre à jour plusieurs documents
-db.users.updateMany({ status: 'inactive' }, { $set: { status: 'archived' } })
-// Incrémenter les valeurs
-db.posts.updateMany({ category: 'tech' }, { $inc: { views: 1 } })
-```
+| Action | Syntaxe |
+| --- | --- |
+| Mettre à jour plusieurs documents | `db.users.updateMany({ status: 'inactive' }, { $set: { status: 'archived' } })` |
+| Incrémenter les valeurs | `db.posts.updateMany({ category: 'tech' }, { $inc: { views: 1 } })` |
 
 ### Opérateurs de Mise à Jour : `$set`, `$unset`, `$push`
 
-Utilise divers opérateurs pour modifier les champs de document.
+| Action | Syntaxe |
+| --- | --- |
+| Ajouter à un tableau | `db.users.updateOne({ name: 'John' }, { $push: { hobbies: 'gaming' } })` |
+| Retirer d'un tableau | `db.users.updateOne({ name: 'John' }, { $pull: { hobbies: 'reading' } })` |
 
 ```javascript
 // Définir et supprimer des champs
@@ -361,31 +314,26 @@ db.users.updateOne(
 )
 // Ajouter à un tableau
 db.users.updateOne({ name: 'John' }, { $push: { hobbies: 'gaming' } })
-```
-
-<BaseQuiz id="mongodb-update-1" correct="C">
-  <template #question>
-    Que fait <code>$set</code> dans les opérations de mise à jour MongoDB ?
-  </template>
-  
-  <BaseQuizOption value="A">Supprime un champ</BaseQuizOption>
-  <BaseQuizOption value="B">Ajoute un élément à un tableau</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Définit la valeur d'un champ</BaseQuizOption>
-  <BaseQuizOption value="D">Supprime un élément d'un tableau</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    L'opérateur <code>$set</code> définit la valeur d'un champ dans un document. Si le champ n'existe pas, il le crée. S'il existe, il met à jour la valeur.
-  </BaseQuizAnswer>
-</BaseQuiz>
-
-```javascript
 // Retirer d'un tableau
 db.users.updateOne({ name: 'John' }, { $pull: { hobbies: 'reading' } })
 ```
 
+:::quiz mongodb-update-1
+Que fait `$set` dans les opérations de mise à jour MongoDB ?
+
+- [ ] Supprime un champ
+- [ ] Ajoute un élément à un tableau
+- [x] Définit la valeur d'un champ
+- [ ] Supprime un élément d'un tableau
+
+L'opérateur `$set` définit la valeur d'un champ dans un document. Si le champ n'existe pas, il le crée. S'il existe, il met à jour la valeur.
+:::
+
 ### Remplacer le Document : `db.collection.replaceOne()`
 
-Remplace un document entier à l'exception du champ \_id.
+| Action | Syntaxe |
+| --- | --- |
+| Remplace un document entier à l'exception du champ \_id. | `db.users.replaceOne({ id: 1 }, { id: 1, name: "Ada" })` |
 
 ```javascript
 // Remplacer le document entier
@@ -403,7 +351,9 @@ db.users.replaceOne(
 
 ### Agrégation de Base : `db.collection.aggregate()`
 
-Traite les données via des étapes de pipeline d'agrégation.
+| Action | Syntaxe |
+| --- | --- |
+| Traite les données via des étapes de pipeline d'agrégation. | `db.users.aggregate([{ $match: { active: true } }])` |
 
 ```javascript
 // Grouper et compter
@@ -417,7 +367,9 @@ db.orders.aggregate([
 
 ### Étapes Courantes : `$match`, `$group`, `$sort`
 
-Utilise des étapes de pipeline pour transformer et analyser les données.
+| Action | Syntaxe |
+| --- | --- |
+| Utilise des étapes de pipeline pour transformer et analyser les données. | `db.users.aggregate([{ $sort: { age: 1 } }, { $limit: 10 }])` |
 
 ```javascript
 // Pipeline d'agrégation complexe
@@ -437,7 +389,9 @@ db.sales.aggregate([
 
 ### Opérateurs d'Agrégation : `$sum`, `$avg`, `$max`
 
-Calcule des valeurs statistiques et effectue des opérations mathématiques.
+| Action | Syntaxe |
+| --- | --- |
+| Calcule des valeurs statistiques et effectue des opérations mathématiques. | `db.users.aggregate([{ $group: { _id: "$city", n: { $sum: 1 } } }])` |
 
 ```javascript
 // Opérations statistiques
@@ -456,7 +410,9 @@ db.products.aggregate([
 
 ### Étape de Projection : `$project`
 
-Transforme la structure du document et crée des champs calculés.
+| Action | Syntaxe |
+| --- | --- |
+| Transforme la structure du document et crée des champs calculés. | `db.users.aggregate([{ $project: { name: 1, _id: 0 } }])` |
 
 ```javascript
 // Projeter et calculer des champs
@@ -476,20 +432,18 @@ db.users.aggregate([
 
 ### Supprimer Un : `db.collection.deleteOne()`
 
-Supprime le premier document qui correspond à la condition de requête.
-
-```javascript
-// Supprimer un seul document
-db.users.deleteOne({ name: 'John Doe' })
-// Supprimer par ID
-db.users.deleteOne({ _id: ObjectId('...') })
-// Supprimer avec condition
-db.posts.deleteOne({ status: 'draft', author: 'unknown' })
-```
+| Action | Syntaxe |
+| --- | --- |
+| Supprimer un seul document | `db.users.deleteOne({ name: 'John Doe' })` |
+| Supprimer par ID | `db.users.deleteOne({ _id: ObjectId('...') })` |
+| Supprimer avec condition | `db.posts.deleteOne({ status: 'draft', author: 'unknown' })` |
 
 ### Supprimer Plusieurs : `db.collection.deleteMany()`
 
-Supprime tous les documents qui correspondent à la condition de requête.
+| Action | Syntaxe |
+| --- | --- |
+| Supprimer plusieurs documents | `db.users.deleteMany({ status: 'inactive' })` |
+| Supprimer tous les documents (attention !) | `db.temp_collection.deleteMany({})` |
 
 ```javascript
 // Supprimer plusieurs documents
@@ -504,50 +458,39 @@ db.logs.deleteMany({
 
 ### Trouver et Supprimer : `db.collection.findOneAndDelete()`
 
-Trouve un document et le supprime en une seule opération atomique.
-
-```javascript
-// Trouver et supprimer
-const deletedDoc = db.users.findOneAndDelete({ status: 'pending' })
-// Trouver et supprimer avec options
-db.queue.findOneAndDelete({ processed: false }, { sort: { priority: -1 } })
-```
+| Action | Syntaxe |
+| --- | --- |
+| Trouver et supprimer | `const deletedDoc = db.users.findOneAndDelete({ status: 'pending' })` |
+| Trouver et supprimer avec options | `db.queue.findOneAndDelete({ processed: false }, { sort: { priority: -1 } })` |
 
 ## Indexation et Performance
 
 ### Créer un Index : `db.collection.createIndex()`
 
-Crée des index sur les champs pour accélérer les requêtes.
-
-```javascript
-// Index sur un seul champ
-db.users.createIndex({ email: 1 })
-// Index composé
-db.users.createIndex({ status: 1, createdAt: -1 })
-// Index textuel pour la recherche
-db.posts.createIndex({ title: 'text', content: 'text' })
-// Index unique
-db.users.createIndex({ email: 1 }, { unique: true })
-```
+| Action | Syntaxe |
+| --- | --- |
+| Index sur un seul champ | `db.users.createIndex({ email: 1 })` |
+| Index composé | `db.users.createIndex({ status: 1, createdAt: -1 })` |
+| Index textuel pour la recherche | `db.posts.createIndex({ title: 'text', content: 'text' })` |
+| Index unique | `db.users.createIndex({ email: 1 }, { unique: true })` |
 
 ### Gestion des Index : `getIndexes()`, `dropIndex()`
 
-Visualiser et gérer les index existants sur les collections.
+<!-- quick: db.users.getIndexes() -->
 
-```javascript
-// Lister tous les index
-db.users.getIndexes()
-// Supprimer un index spécifique
-db.users.dropIndex({ email: 1 })
-// Supprimer un index par son nom
-db.users.dropIndex('email_1')
-// Supprimer tous les index sauf _id
-db.users.dropIndexes()
-```
+| Action | Syntaxe |
+| --- | --- |
+| Lister tous les index | `db.users.getIndexes()` |
+| Supprimer un index spécifique | `db.users.dropIndex({ email: 1 })` |
+| Supprimer un index par son nom | `db.users.dropIndex('email_1')` |
+| Supprimer tous les index sauf _id | `db.users.dropIndexes()` |
 
 ### Performance des Requêtes : `explain()`
 
-Analyser l'exécution des requêtes et les statistiques de performance.
+| Action | Syntaxe |
+| --- | --- |
+| Expliquer l'exécution de la requête | `db.users.find({ age: { $gt: 25 } }).explain('executionStats')` |
+| Vérifier si un index est utilisé | `db.users.find({ email: 'john@example.com' }).explain()` |
 
 ```javascript
 // Expliquer l'exécution de la requête
@@ -565,52 +508,38 @@ db.users
 
 ### Conseils de Performance
 
-Meilleures pratiques pour optimiser les requêtes et les opérations MongoDB.
-
-```javascript
-// Utiliser la projection pour limiter le transfert de données
-db.users.find({ status: 'active' }, { name: 1, email: 1 })
-// Limiter les résultats pour de meilleures performances
-db.posts.find().sort({ createdAt: -1 }).limit(10)
-// Utiliser hint pour forcer un index spécifique
-db.users.find({ age: 25 }).hint({ age: 1 })
-```
+| Action | Syntaxe |
+| --- | --- |
+| Utiliser la projection pour limiter le transfert de données | `db.users.find({ status: 'active' }, { name: 1, email: 1 })` |
+| Limiter les résultats pour de meilleures performances | `db.posts.find().sort({ createdAt: -1 }).limit(10)` |
+| Utiliser hint pour forcer un index spécifique | `db.users.find({ age: 25 }).hint({ age: 1 })` |
 
 ## Shell et Connexion MongoDB
 
 ### Se Connecter à MongoDB : `mongosh`
 
-Démarrer le shell MongoDB et se connecter à différentes instances.
-
-```bash
-# Se connecter à MongoDB local
-mongosh
-# Se connecter à un hôte et un port spécifiques
-mongosh "mongodb://localhost:27017"
-# Se connecter à un serveur distant
-mongosh "mongodb://username:password@host:port/database"
-# Se connecter avec des options
-mongosh --host localhost --port 27017
-```
+| Action | Syntaxe |
+| --- | --- |
+| Se connecter à MongoDB local | `mongosh` |
+| Se connecter à un hôte et un port spécifiques | `mongosh "mongodb://localhost:27017"` |
+| Se connecter à un serveur distant | `mongosh "mongodb://username:password@host:port/database"` |
+| Se connecter avec des options | `mongosh --host localhost --port 27017` |
 
 ### Aides du Shell : `help`, `exit`
 
-Obtenir des informations d'aide et gérer les sessions du shell.
-
-```javascript
-// Aide générale
-help
-// Aide spécifique à la base de données
-db.help()
-// Aide spécifique à la collection
-db.users.help()
-// Quitter le shell
-exit
-```
+| Action | Syntaxe |
+| --- | --- |
+| Aide générale | `help` |
+| Aide spécifique à la base de données | `db.help()` |
+| Aide spécifique à la collection | `db.users.help()` |
+| Quitter le shell | `exit` |
 
 ### Variables et Paramètres du Shell
 
-Configurer le comportement du shell et utiliser des variables JavaScript.
+| Action | Syntaxe |
+| --- | --- |
+| Configurer les options d'affichage | `db.users.find().pretty()` |
+| Afficher le temps d'exécution | `db.users.find({ age: 25 }).explain('executionStats')` |
 
 ```javascript
 // Définir une variable
@@ -629,7 +558,9 @@ print("Âge de l'utilisateur : " + user.age)
 
 ### Importer des Données : `mongoimport`
 
-Charger des données à partir de fichiers JSON, CSV ou TSV dans MongoDB.
+| Action | Syntaxe |
+| --- | --- |
+| Charger des données à partir de fichiers JSON, CSV ou TSV dans MongoDB. | `mongoimport --db mydb --collection users --file users.json` |
 
 ```bash
 # Importer un fichier JSON
@@ -644,7 +575,9 @@ mongoimport --db myapp --collection users \
 
 ### Exporter des Données : `mongoexport`
 
-Exporter des données MongoDB au format JSON ou CSV.
+| Action | Syntaxe |
+| --- | --- |
+| Exporter des données MongoDB au format JSON ou CSV. | `mongoexport --db mydb --collection users --out users.json` |
 
 ```bash
 # Exporter en JSON
@@ -660,50 +593,37 @@ mongoexport --db myapp --collection users \
 
 ### Sauvegarde : `mongodump`
 
-Créer des sauvegardes binaires des bases de données MongoDB.
-
-```bash
-# Sauvegarder la base de données entière
-mongodump --db myapp --out /backup/
-# Sauvegarder une collection spécifique
-mongodump --db myapp --collection users --out /backup/
-# Sauvegarder avec compression
-mongodump --db myapp --gzip --out /backup/
-```
+| Action | Syntaxe |
+| --- | --- |
+| Sauvegarder la base de données entière | `mongodump --db myapp --out /backup/` |
+| Sauvegarder une collection spécifique | `mongodump --db myapp --collection users --out /backup/` |
+| Sauvegarder avec compression | `mongodump --db myapp --gzip --out /backup/` |
 
 ### Restauration : `mongorestore`
 
-Restaurer les données MongoDB à partir de sauvegardes binaires.
-
-```bash
-# Restaurer la base de données
-mongorestore --db myapp /backup/myapp/
-# Restaurer avec suppression
-mongorestore --db myapp --drop /backup/myapp/
-# Restaurer une sauvegarde compressée
-mongorestore --gzip --db myapp /backup/myapp/
-```
+| Action | Syntaxe |
+| --- | --- |
+| Restaurer la base de données | `mongorestore --db myapp /backup/myapp/` |
+| Restaurer avec suppression | `mongorestore --db myapp --drop /backup/myapp/` |
+| Restaurer une sauvegarde compressée | `mongorestore --gzip --db myapp /backup/myapp/` |
 
 ## Installation et Configuration de MongoDB
 
 ### Serveur Communautaire MongoDB
 
-Télécharger et installer l'édition Community de MongoDB.
-
-```bash
-# Ubuntu/Debian
-sudo apt-get install -y mongodb-org
-# Démarrer le service MongoDB
-sudo systemctl start mongod
-# Activer le démarrage automatique
-sudo systemctl enable mongod
-# Vérifier le statut
-sudo systemctl status mongod
-```
+| Action | Syntaxe |
+| --- | --- |
+| Ubuntu/Debian | `sudo apt-get install -y mongodb-org` |
+| Démarrer le service MongoDB | `sudo systemctl start mongod` |
+| Activer le démarrage automatique | `sudo systemctl enable mongod` |
+| Vérifier le statut | `sudo systemctl status mongod` |
 
 ### Installation Docker
 
-Exécuter MongoDB à l'aide de conteneurs Docker.
+| Action | Syntaxe |
+| --- | --- |
+| Tirer l'image MongoDB | `docker pull mongo` |
+| Se connecter au conteneur | `docker exec -it mongodb mongosh` |
 
 ```bash
 # Tirer l'image MongoDB
@@ -719,7 +639,9 @@ docker exec -it mongodb mongosh
 
 ### MongoDB Compass (GUI)
 
-Installer et utiliser l'outil GUI officiel de MongoDB.
+| Action | Syntaxe |
+| --- | --- |
+| Installer et utiliser l'outil GUI officiel de MongoDB. | `mongodb://localhost:27017` |
 
 ```bash
 # Télécharger depuis mongodb.com
@@ -736,7 +658,9 @@ mongodb://localhost:27017
 
 ### Authentification : Créer des Utilisateurs
 
-Configurer des utilisateurs de base de données avec les rôles et permissions appropriés.
+| Action | Syntaxe |
+| --- | --- |
+| Configurer des utilisateurs de base de données avec les rôles et permissions appropriés. | `mongosh --username user --authenticationDatabase admin` |
 
 ```javascript
 // Créer un utilisateur admin
@@ -757,7 +681,10 @@ db.createUser({
 
 ### Activer l'Authentification
 
-Configurer MongoDB pour exiger l'authentification.
+| Action | Syntaxe |
+| --- | --- |
+| Redémarrer MongoDB | `sudo systemctl restart mongod` |
+| Se connecter avec authentification | `mongosh -u admin -p --authenticationDatabase admin` |
 
 ```bash
 # Modifier /etc/mongod.conf
@@ -771,7 +698,9 @@ mongosh -u admin -p --authenticationDatabase admin
 
 ### Ensembles de Répliques : `rs.initiate()`
 
-Configurer des ensembles de répliques pour une haute disponibilité.
+| Action | Syntaxe |
+| --- | --- |
+| Configurer des ensembles de répliques pour une haute disponibilité. | `rs.status()` |
 
 ```javascript
 // Initialiser l'ensemble de répliques
@@ -789,7 +718,9 @@ rs.status()
 
 ### Options de Configuration
 
-Paramètres de configuration courants de MongoDB.
+| Action | Syntaxe |
+| --- | --- |
+| Paramètres de configuration courants de MongoDB. | `mongod --config /etc/mongod.conf` |
 
 ```yaml
 # Exemple mongod.conf
@@ -809,7 +740,10 @@ processManagement:
 
 ### Erreurs Courantes et Solutions
 
-Identifier et corriger les problèmes fréquemment rencontrés avec MongoDB.
+| Action | Syntaxe |
+| --- | --- |
+| Vérifier si MongoDB est en cours d'exécution | `sudo systemctl status mongod` |
+| Vérifier la disponibilité du port | `netstat -tuln \| grep 27017` |
 
 ```javascript
 // Erreurs de connexion
@@ -829,39 +763,29 @@ try {
 
 ### Surveillance : `db.currentOp()`, `db.serverStatus()`
 
-Surveiller les opérations de base de données et les performances du serveur.
-
-```javascript
-// Vérifier les opérations en cours
-db.currentOp()
-// Tuer une opération longue
-db.killOp(operationId)
-// Statut du serveur
-db.serverStatus()
-// Statistiques de connexion
-db.runCommand({ connPoolStats: 1 })
-```
+| Action | Syntaxe |
+| --- | --- |
+| Vérifier les opérations en cours | `db.currentOp()` |
+| Tuer une opération longue | `db.killOp(operationId)` |
+| Statut du serveur | `db.serverStatus()` |
+| Statistiques de connexion | `db.runCommand({ connPoolStats: 1 })` |
 
 ### Profilage : `db.setProfilingLevel()`
 
-Activer le profilage pour analyser les opérations lentes.
-
-```javascript
-// Activer le profilage pour les opérations lentes (>100ms)
-db.setProfilingLevel(1, { slowms: 100 })
-// Activer le profilage pour toutes les opérations
-db.setProfilingLevel(2)
-// Voir les données du profileur
-db.system.profile.find().sort({ ts: -1 }).limit(5)
-// Désactiver le profilage
-db.setProfilingLevel(0)
-```
+| Action | Syntaxe |
+| --- | --- |
+| Activer le profilage pour les opérations lentes (>100ms) | `db.setProfilingLevel(1, { slowms: 100 })` |
+| Activer le profilage pour toutes les opérations | `db.setProfilingLevel(2)` |
+| Voir les données du profileur | `db.system.profile.find().sort({ ts: -1 }).limit(5)` |
+| Désactiver le profilage | `db.setProfilingLevel(0)` |
 
 ## Opérations Avancées
 
 ### Transactions : `session.startTransaction()`
 
-Utiliser des transactions multi-documents pour la cohérence des données.
+| Action | Syntaxe |
+| --- | --- |
+| Utiliser des transactions multi-documents pour la cohérence des données. | `const session = db.getMongo().startSession()` |
 
 ```javascript
 // Démarrer la session et la transaction
@@ -884,7 +808,9 @@ try {
 
 ### Flux de Changement : `db.collection.watch()`
 
-Observer les changements en temps réel dans les collections.
+| Action | Syntaxe |
+| --- | --- |
+| Observer les changements en temps réel dans les collections. | `db.users.watch()` |
 
 ```javascript
 // Surveiller les changements de la collection
@@ -899,12 +825,12 @@ const changeStream = db.users.watch(pipeline)
 
 ## Liens Pertinents
 
-- <router-link to="/database">Feuille de triche Base de Données</router-link>
-- <router-link to="/mysql">Feuille de triche MySQL</router-link>
-- <router-link to="/postgresql">Feuille de triche PostgreSQL</router-link>
-- <router-link to="/redis">Feuille de triche Redis</router-link>
-- <router-link to="/sqlite">Feuille de triche SQLite</router-link>
-- <router-link to="/python">Feuille de triche Python</router-link>
-- <router-link to="/javascript">Feuille de triche JavaScript</router-link>
-- <router-link to="/docker">Feuille de triche Docker</router-link>
-- <router-link to="/devops">Feuille de triche DevOps</router-link>
+- [Feuille de triche Base de Données](./database.md)
+- [Feuille de triche MySQL](./mysql.md)
+- [Feuille de triche PostgreSQL](./postgresql.md)
+- [Feuille de triche Redis](./redis.md)
+- [Feuille de triche SQLite](./sqlite.md)
+- [Feuille de triche Python](./python.md)
+- [Feuille de triche JavaScript](./javascript.md)
+- [Feuille de triche Docker](./docker.md)
+- [Feuille de triche DevOps](./devops.md)

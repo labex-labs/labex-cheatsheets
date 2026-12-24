@@ -1,84 +1,57 @@
 ---
+reference: syntax
 title: 'SQL コマンドチートシート | LabEx'
 description: 'データベース作業向けの SQL コマンドチートシート。CREATE、SELECT、INSERT、UPDATE、DELETE、JOIN、GROUP BY、インデックス、トランザクション、ユーザー、バックアップ、SQL ベストプラクティスのクイックリファレンス。'
 pdfUrl: '/cheatsheets/pdf/database-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-SQL コマンドチートシート
-</base-title>
+# SQL コマンドチートシート
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ja/learn/database">ハンズオンラボで SQL コマンドを練習</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-この SQL コマンドチートシートを、データベース作成、テーブル設計、データクエリ、結合、集計、インデックス、トランザクション、ユーザー権限、バックアップ、リレーショナルデータベースのクエリ最適化の実用リファレンスとして使用してください。
-</base-disclaimer-content>
-</base-disclaimer>
+> [ハンズオンラボで SQL コマンドを練習](https://labex.io/ja/learn/database)
+>
+> この SQL コマンドチートシートを、データベース作成、テーブル設計、データクエリ、結合、集計、インデックス、トランザクション、ユーザー権限、バックアップ、リレーショナルデータベースのクエリ最適化の実用リファレンスとして使用してください。
 
 ## データベースの作成と管理
 
 ### データベースの作成：`CREATE DATABASE`
 
-データを格納するための新しいデータベースを作成します。
+| 操作 | 構文 |
+| --- | --- |
+| 新しいデータベースを作成 | `CREATE DATABASE company_db;` |
+| 文字セットを指定してデータベースを作成 | `CREATE DATABASE company_db CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;` |
+| データベースを使用 | `USE company_db;` |
 
-```sql
--- 新しいデータベースを作成
-CREATE DATABASE company_db;
--- 文字セットを指定してデータベースを作成
-CREATE DATABASE company_db
-CHARACTER SET utf8mb4
-COLLATE utf8mb4_general_ci;
--- データベースを使用
-USE company_db;
-```
+:::quiz database-create-1
+`CREATE DATABASE company_db`は何をしますか？
 
-<BaseQuiz id="database-create-1" correct="A">
-  <template #question>
-    <code>CREATE DATABASE company_db</code>は何をしますか？
-  </template>
-  
-  <BaseQuizOption value="A" correct>company_db という名前の新しい空のデータベースを作成する</BaseQuizOption>
-  <BaseQuizOption value="B">データベース内にテーブルを作成する</BaseQuizOption>
-  <BaseQuizOption value="C">データベースを削除する</BaseQuizOption>
-  <BaseQuizOption value="D">データベースをバックアップする</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>CREATE DATABASE</code>は新しい空のデータベースを作成します。作成後、<code>USE</code> を使用して選択し、その中にテーブルを作成する必要があります。
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [x] company_db という名前の新しい空のデータベースを作成する
+- [ ] データベース内にテーブルを作成する
+- [ ] データベースを削除する
+- [ ] データベースをバックアップする
+
+`CREATE DATABASE`は新しい空のデータベースを作成します。作成後、`USE` を使用して選択し、その中にテーブルを作成する必要があります。
+:::
 
 ### データベースの表示：`SHOW DATABASES`
 
-サーバー上の利用可能なすべてのデータベースを一覧表示します。
-
-```sql
--- すべてのデータベースを一覧表示
-SHOW DATABASES;
--- データベース情報を表示
-SELECT SCHEMA_NAME FROM
-INFORMATION_SCHEMA.SCHEMATA;
--- 現在のデータベースを表示
-SELECT DATABASE();
-```
+| 操作 | 構文 |
+| --- | --- |
+| すべてのデータベースを一覧表示 | `SHOW DATABASES;` |
+| データベース情報を表示 | `SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA;` |
+| 現在のデータベースを表示 | `SELECT DATABASE();` |
 
 ### データベースの削除：`DROP DATABASE`
 
-データベース全体を永続的に削除します。
-
-```sql
--- データベースを削除（注意！）
-DROP DATABASE old_company_db;
--- 存在する場合にのみデータベースを削除
-DROP DATABASE IF EXISTS old_company_db;
-```
+| 操作 | 構文 |
+| --- | --- |
+| データベースを削除（注意！） | `DROP DATABASE old_company_db;` |
+| 存在する場合にのみデータベースを削除 | `DROP DATABASE IF EXISTS old_company_db;` |
 
 ### データベースのバックアップ：`mysqldump`
 
-データベースのバックアップコピーを作成します。
+| 操作 | 構文 |
+| --- | --- |
+| データベースのバックアップコピーを作成します。 | `mysqldump -u root -p mydb > backup.sql` |
 
 ```sql
 -- コマンドラインからのバックアップ
@@ -89,37 +62,26 @@ mysql -u username -p database_name < backup.sql
 
 ### データベースユーザー: `CREATE USER`
 
-データベースユーザーアカウントと権限を管理します。
-
-```sql
--- 新しいユーザーを作成
-CREATE USER 'newuser'@'localhost' IDENTIFIED BY
-'password';
--- 権限を付与
-GRANT SELECT, INSERT ON company_db.* TO
-'newuser'@'localhost';
--- ユーザー権限を表示
-SHOW GRANTS FOR 'newuser'@'localhost';
-```
+| 操作 | 構文 |
+| --- | --- |
+| 新しいユーザーを作成 | `CREATE USER 'newuser'@'localhost' IDENTIFIED BY 'password';` |
+| 権限を付与 | `GRANT SELECT, INSERT ON company_db.* TO 'newuser'@'localhost';` |
+| ユーザー権限を表示 | `SHOW GRANTS FOR 'newuser'@'localhost';` |
 
 ### データベース情報：`INFORMATION_SCHEMA`
 
-データベースのメタデータと構造情報を照会します。
-
-```sql
--- すべてのテーブルを表示
-SELECT TABLE_NAME FROM
-INFORMATION_SCHEMA.TABLES
-WHERE TABLE_SCHEMA = 'company_db';
--- テーブルの列を表示
-DESCRIBE employees;
-```
+| 操作 | 構文 |
+| --- | --- |
+| すべてのテーブルを表示 | `SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = 'company_db';` |
+| テーブルの列を表示 | `DESCRIBE employees;` |
 
 ## テーブル構造と情報
 
 ### テーブルの作成：`CREATE TABLE`
 
-列とデータ型を指定して新しいテーブルを定義します。
+| 操作 | 構文 |
+| --- | --- |
+| 列とデータ型を指定して新しいテーブルを定義します。 | `CREATE TABLE users (id INT PRIMARY KEY, name VARCHAR(80));` |
 
 ```sql
 -- 基本的なテーブル作成
@@ -139,58 +101,40 @@ SHOW COLUMNS FROM employees;
 
 ### テーブルの変更：`ALTER TABLE`
 
-既存のテーブル構造と列を変更します。
+| 操作 | 構文 |
+| --- | --- |
+| 新しい列を追加 | `ALTER TABLE employees ADD COLUMN phone VARCHAR(15);` |
+| 列の型を変更 | `ALTER TABLE employees MODIFY COLUMN salary DECIMAL(12,2);` |
+| 列を削除 | `ALTER TABLE employees DROP COLUMN phone;` |
+| テーブル名を変更 | `RENAME TABLE employees TO staff;` |
 
-```sql
--- 新しい列を追加
-ALTER TABLE employees ADD
-COLUMN phone VARCHAR(15);
--- 列の型を変更
-ALTER TABLE employees MODIFY
-COLUMN salary DECIMAL(12,2);
--- 列を削除
-ALTER TABLE employees DROP
-COLUMN phone;
--- テーブル名を変更
-RENAME TABLE employees TO staff;
-```
+:::quiz database-alter-1
+`ALTER TABLE employees ADD COLUMN phone VARCHAR(15)`は何をしますか？
 
-<BaseQuiz id="database-alter-1" correct="C">
-  <template #question>
-    <code>ALTER TABLE employees ADD COLUMN phone VARCHAR(15)</code>は何をしますか？
-  </template>
-  
-  <BaseQuizOption value="A">phone 列を削除する</BaseQuizOption>
-  <BaseQuizOption value="B">phone 列を変更する</BaseQuizOption>
-  <BaseQuizOption value="C" correct>employees テーブルに phone という新しい列を追加する</BaseQuizOption>
-  <BaseQuizOption value="D">テーブルの名前を変更する</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>ALTER TABLE ... ADD COLUMN</code>は既存のテーブルに新しい列を追加します。デフォルト値を指定しない限り、既存の行に対して新しい列は NULL になります。
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] phone 列を削除する
+- [ ] phone 列を変更する
+- [x] employees テーブルに phone という新しい列を追加する
+- [ ] テーブルの名前を変更する
+
+`ALTER TABLE ... ADD COLUMN`は既存のテーブルに新しい列を追加します。デフォルト値を指定しない限り、既存の行に対して新しい列は NULL になります。
+:::
 
 ### テーブル情報：`SHOW`
 
-テーブルとそのプロパティに関する詳細情報を取得します。
-
-```sql
--- すべてのテーブルを表示
-SHOW TABLES;
--- テーブル構造を表示
-SHOW CREATE TABLE employees;
--- テーブルの状態を表示
-SHOW TABLE STATUS LIKE
-'employees';
--- テーブルの行数をカウント
-SELECT COUNT(*) FROM employees;
-```
+| 操作 | 構文 |
+| --- | --- |
+| すべてのテーブルを表示 | `SHOW TABLES;` |
+| テーブル構造を表示 | `SHOW CREATE TABLE employees;` |
+| テーブルの状態を表示 | `SHOW TABLE STATUS LIKE 'employees';` |
+| テーブルの行数をカウント | `SELECT COUNT(*) FROM employees;` |
 
 ## データ操作と CRUD 操作
 
 ### データの挿入：`INSERT INTO`
 
-テーブルに新しいレコードを追加します。
+| 操作 | 構文 |
+| --- | --- |
+| テーブルに新しいレコードを追加します。 | `INSERT INTO users (id, name) VALUES (1, 'Ada');` |
 
 ```sql
 -- 単一レコードの挿入
@@ -212,7 +156,10 @@ SELECT * FROM employees WHERE department =
 
 ### データの更新：`UPDATE`
 
-テーブル内の既存のレコードを変更します。
+| 操作 | 構文 |
+| --- | --- |
+| 単一レコードの更新 | `UPDATE employees SET salary = 85000.00, department = 'Senior Engineering' WHERE id = 1;` |
+| JOIN を使用した更新 | `UPDATE employees e JOIN departments d ON e.department = d.name SET e.salary = e.salary + d.bonus;` |
 
 ```sql
 -- 単一レコードの更新
@@ -231,7 +178,10 @@ SET e.salary = e.salary + d.bonus;
 
 ### データの削除：`DELETE FROM`
 
-テーブルからレコードを削除します。
+| 操作 | 構文 |
+| --- | --- |
+| 特定のレコードを削除 | `DELETE FROM employees WHERE department = 'Temporary';` |
+| テーブル全体を切り詰める（すべてを削除する場合に高速） | `TRUNCATE TABLE temp_employees;` |
 
 ```sql
 -- 特定のレコードを削除
@@ -246,7 +196,9 @@ TRUNCATE TABLE temp_employees;
 
 ### データの置換：`REPLACE INTO`
 
-主キーに基づいてレコードを挿入または更新します。
+| 操作 | 構文 |
+| --- | --- |
+| 主キーに基づいてレコードを挿入または更新します。 | `REPLACE INTO users (id, name) VALUES (1, 'Ada');` |
 
 ```sql
 -- レコードを置換（挿入または更新）
@@ -263,114 +215,76 @@ ON DUPLICATE KEY UPDATE salary = VALUES(salary);
 
 ### 基本的な SELECT: `SELECT`
 
-データベーステーブルからデータを取得します。
+<!-- quick: SELECT id, name FROM users; -->
 
-```sql
--- すべての列を選択
-SELECT * FROM employees;
--- 特定の列を選択
-SELECT name, email, salary FROM employees;
--- エイリアス付きの選択
-SELECT name AS employee_name, salary AS
-annual_salary
-FROM employees;
--- 重複しない値を選択
-SELECT DISTINCT department FROM employees;
-```
+| 操作 | 構文 |
+| --- | --- |
+| すべての列を選択 | `SELECT * FROM employees;` |
+| 特定の列を選択 | `SELECT name, email, salary FROM employees;` |
+| エイリアス付きの選択 | `SELECT name AS employee_name, salary AS annual_salary FROM employees;` |
+| 重複しない値を選択 | `SELECT DISTINCT department FROM employees;` |
 
 ### データのフィルタリング：`WHERE`
 
-条件を適用してクエリ結果をフィルタリングします。
+<!-- quick: SELECT * FROM users WHERE id = 1; -->
 
-```sql
--- 基本的な条件
-SELECT * FROM employees WHERE salary > 70000;
--- 複数の条件
-SELECT * FROM employees
-WHERE department = 'Engineering' AND salary > 75000;
--- パターンマッチング
-SELECT * FROM employees WHERE name LIKE 'John%';
-```
+| 操作 | 構文 |
+| --- | --- |
+| 基本的な条件 | `SELECT * FROM employees WHERE salary > 70000;` |
+| 複数の条件 | `SELECT * FROM employees WHERE department = 'Engineering' AND salary > 75000;` |
+| パターンマッチング | `SELECT * FROM employees WHERE name LIKE 'John%';` |
+| 範囲クエリ | `SELECT * FROM employees WHERE hire_date BETWEEN '2023-01-01' AND '2023-12-31';` |
 
-<BaseQuiz id="database-where-1" correct="C">
-  <template #question>
-    WHERE 句で<code>LIKE 'John%'</code>は何に一致しますか？
-  </template>
-  
-  <BaseQuizOption value="A">"John"との完全一致のみ</BaseQuizOption>
-  <BaseQuizOption value="B">"John"で終わる値</BaseQuizOption>
-  <BaseQuizOption value="C" correct>"John"で始まる値</BaseQuizOption>
-  <BaseQuizOption value="D">どこかに"John"を含む値</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    SQL の <code>%</code> ワイルドカードは任意の文字列に一致します。<code>LIKE 'John%'</code>は、「John」、「Johnny」、「Johnson」など、「John」で始まる任意の値に一致します。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz database-where-1
+WHERE 句で`LIKE 'John%'`は何に一致しますか？
 
-```sql
--- 範囲クエリ
-SELECT * FROM employees
-WHERE hire_date BETWEEN '2023-01-01' AND '2023-12-
-31';
-```
+- [ ] "John"との完全一致のみ
+- [ ] "John"で終わる値
+- [x] "John"で始まる値
+- [ ] どこかに"John"を含む値
+
+SQL の `%` ワイルドカードは任意の文字列に一致します。`LIKE 'John%'`は、「John」、「Johnny」、「Johnson」など、「John」で始まる任意の値に一致します。
+:::
 
 ### データのソート：`ORDER BY`
 
-クエリ結果を昇順または降順にソートします。
+<!-- quick: SELECT * FROM users ORDER BY name; -->
 
-```sql
--- 単一列でのソート
-SELECT * FROM employees ORDER BY salary DESC;
--- 複数列でのソート
-SELECT * FROM employees
-ORDER BY department ASC, salary DESC;
--- LIMIT 付きのソート
-SELECT * FROM employees
-ORDER BY hire_date DESC LIMIT 10;
-```
+| 操作 | 構文 |
+| --- | --- |
+| 単一列でのソート | `SELECT * FROM employees ORDER BY salary DESC;` |
+| 複数列でのソート | `SELECT * FROM employees ORDER BY department ASC, salary DESC;` |
+| LIMIT 付きのソート | `SELECT * FROM employees ORDER BY hire_date DESC LIMIT 10;` |
 
 ### 結果の制限：`LIMIT`
 
-返されるレコードの数を制御します。
+<!-- quick: SELECT * FROM users LIMIT 10; -->
 
-```sql
--- 結果の数を制限
-SELECT * FROM employees LIMIT 5;
--- OFFSET を使用したページネーション
-SELECT * FROM employees
-ORDER BY id LIMIT 10 OFFSET 20;
--- 上位 N 件の結果
-SELECT * FROM employees
-ORDER BY salary DESC LIMIT 5;
-```
+| 操作 | 構文 |
+| --- | --- |
+| 結果の数を制限 | `SELECT * FROM employees LIMIT 5;` |
+| OFFSET を使用したページネーション | `SELECT * FROM employees ORDER BY id LIMIT 10 OFFSET 20;` |
+| 上位 N 件の結果 | `SELECT * FROM employees ORDER BY salary DESC LIMIT 5;` |
 
 ## 高度なクエリ
 
 ### 集計関数：`COUNT`, `SUM`, `AVG`
 
-データのグループに対して計算を実行します。
+<!-- quick: SELECT COUNT(*) FROM users; -->
 
-```sql
--- レコードのカウント
-SELECT COUNT(*) FROM employees;
--- 合計と平均
-SELECT SUM(salary) as total_payroll, AVG(salary) as
-avg_salary
-FROM employees;
--- グループ統計
-SELECT department, COUNT(*) as employee_count,
-AVG(salary) as avg_salary
-FROM employees GROUP BY department;
--- グループフィルタリングのための Having 句
-SELECT department, COUNT(*) as count
-FROM employees
-GROUP BY department
-HAVING COUNT(*) > 5;
-```
+| 操作 | 構文 |
+| --- | --- |
+| レコードのカウント | `SELECT COUNT(*) FROM employees;` |
+| 合計と平均 | `SELECT SUM(salary) as total_payroll, AVG(salary) as avg_salary FROM employees;` |
+| グループ統計 | `SELECT department, COUNT(*) as employee_count, AVG(salary) as avg_salary FROM employees GROUP BY department;` |
+| グループフィルタリングのための Having 句 | `SELECT department, COUNT(*) as count FROM employees GROUP BY department HAVING COUNT(*) > 5;` |
 
 ### サブクエリ：ネストされたクエリ
 
-複雑な操作のために、他のクエリ内にクエリを使用します。
+| 操作 | 構文 |
+| --- | --- |
+| WHERE 句内のサブクエリ | `SELECT * FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);` |
+| IN 句内のサブクエリ | `SELECT * FROM employees WHERE department IN ( SELECT name FROM departments WHERE budget > 100000 );` |
 
 ```sql
 -- WHERE 句内のサブクエリ
@@ -392,7 +306,12 @@ WHERE salary > (
 
 ### テーブル結合：`JOIN`
 
-複数のテーブルからのデータを結合します。
+<!-- quick: SELECT u.name FROM users u JOIN orders o ON u.id = o.user_id; -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 内部結合 | `SELECT e.name, e.salary, d.department_name FROM employees e INNER JOIN departments d ON e.department = d.id;` |
+| 左結合 | `SELECT e.name, d.department_name FROM employees e LEFT JOIN departments d ON e.department = d.id;` |
 
 ```sql
 -- 内部結合
@@ -412,49 +331,26 @@ LEFT JOIN projects p ON e.id = p.employee_id;
 
 ### ウィンドウ関数：高度な分析
 
-関連する行全体で計算を実行します。
-
-```sql
--- 行番号付け
-SELECT name, salary,
-    ROW_NUMBER() OVER (ORDER BY salary DESC) as rank
-FROM employees;
--- 累積合計
-SELECT name, salary,
-    SUM(salary) OVER (ORDER BY hire_date) as
-running_total
-FROM employees;
--- グループごとのパーティション
-SELECT name, department, salary,
-    AVG(salary) OVER (PARTITION BY department) as
-dept_avg
-FROM employees;
-```
+| 操作 | 構文 |
+| --- | --- |
+| 行番号付け | `SELECT name, salary, ROW_NUMBER() OVER (ORDER BY salary DESC) as rank FROM employees;` |
+| 累積合計 | `SELECT name, salary, SUM(salary) OVER (ORDER BY hire_date) as running_total FROM employees;` |
+| グループごとのパーティション | `SELECT name, department, salary, AVG(salary) OVER (PARTITION BY department) as dept_avg FROM employees;` |
 
 ## データベースの制約と整合性
 
 ### 主キー: `PRIMARY KEY`
 
-各レコードの一意な識別を保証します。
-
-```sql
--- 単一列の主キー
-CREATE TABLE employees (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100)
-);
--- 複合主キー
-CREATE TABLE order_items (
-    order_id INT,
-    product_id INT,
-    quantity INT,
-    PRIMARY KEY (order_id, product_id)
-);
-```
+| 操作 | 構文 |
+| --- | --- |
+| 単一列の主キー | `CREATE TABLE employees ( id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) );` |
+| 複合主キー | `CREATE TABLE order_items ( order_id INT, product_id INT, quantity INT, PRIMARY KEY (order_id, product_id) );` |
 
 ### 外部キー: `FOREIGN KEY`
 
-テーブル間の参照整合性を維持します。
+| 操作 | 構文 |
+| --- | --- |
+| テーブル間の参照整合性を維持します。 | `FOREIGN KEY (user_id) REFERENCES users(id)` |
 
 ```sql
 -- 外部キー制約の追加
@@ -472,69 +368,43 @@ departments(id);
 
 ### UNIQUE 制約：`UNIQUE`
 
-列内の重複する値を防ぎます。
-
-```sql
--- 単一列の UNIQUE 制約
-ALTER TABLE employees
-ADD CONSTRAINT unique_email UNIQUE (email);
--- 複合 UNIQUE 制約
-ALTER TABLE employees
-ADD CONSTRAINT unique_name_dept UNIQUE (name,
-department);
-```
+| 操作 | 構文 |
+| --- | --- |
+| 単一列の UNIQUE 制約 | `ALTER TABLE employees ADD CONSTRAINT unique_email UNIQUE (email);` |
+| 複合 UNIQUE 制約 | `ALTER TABLE employees ADD CONSTRAINT unique_name_dept UNIQUE (name, department);` |
 
 ### CHECK 制約：`CHECK`
 
-ビジネスルールとデータ検証を強制します。
-
-```sql
--- シンプルな CHECK 制約
-ALTER TABLE employees
-ADD CONSTRAINT check_salary CHECK (salary > 0);
--- 複雑な CHECK 制約
-ALTER TABLE employees
-ADD CONSTRAINT check_age
-CHECK (YEAR(CURDATE()) - YEAR(birth_date) >= 18);
-```
+| 操作 | 構文 |
+| --- | --- |
+| シンプルな CHECK 制約 | `ALTER TABLE employees ADD CONSTRAINT check_salary CHECK (salary > 0);` |
+| 複雑な CHECK 制約 | `ALTER TABLE employees ADD CONSTRAINT check_age CHECK (YEAR(CURDATE()) - YEAR(birth_date) >= 18);` |
 
 ## データベースのパフォーマンスと最適化
 
 ### インデックス：`CREATE INDEX`
 
-データベースインデックスを使用してデータ検索を高速化します。
-
-```sql
--- 単一列へのインデックス作成
-CREATE INDEX idx_employee_name ON
-employees(name);
--- 複合インデックス
-CREATE INDEX idx_dept_salary ON
-employees(department, salary);
--- ユニークインデックス
-CREATE UNIQUE INDEX idx_employee_email ON
-employees(email);
--- テーブルインデックスの表示
-SHOW INDEX FROM employees;
-```
+| 操作 | 構文 |
+| --- | --- |
+| 単一列へのインデックス作成 | `CREATE INDEX idx_employee_name ON employees(name);` |
+| 複合インデックス | `CREATE INDEX idx_dept_salary ON employees(department, salary);` |
+| ユニークインデックス | `CREATE UNIQUE INDEX idx_employee_email ON employees(email);` |
+| テーブルインデックスの表示 | `SHOW INDEX FROM employees;` |
 
 ### クエリ最適化：`EXPLAIN`
 
-クエリのパフォーマンスを分析および最適化します。
-
-```sql
--- クエリ実行計画の分析
-EXPLAIN SELECT * FROM employees WHERE salary >
-75000;
--- 詳細な分析
-EXPLAIN ANALYZE SELECT e.name, d.department_name
-FROM employees e
-JOIN departments d ON e.department = d.id;
-```
+| 操作 | 構文 |
+| --- | --- |
+| クエリ実行計画の分析 | `EXPLAIN SELECT * FROM employees WHERE salary > 75000;` |
+| 詳細な分析 | `EXPLAIN ANALYZE SELECT e.name, d.department_name FROM employees e JOIN departments d ON e.department = d.id;` |
 
 ### パフォーマンス監視
 
-データベースのパフォーマンスを監視し、ボトルネックを特定します。
+| 操作 | 構文 |
+| --- | --- |
+| 実行中のプロセスを表示 | `SHOW PROCESSLIST;` |
+| データベースステータスを表示 | `SHOW STATUS LIKE 'Slow_queries';` |
+| クエリキャッシュ情報を表示 | `SHOW STATUS LIKE 'Qcache%';` |
 
 ```sql
 -- 実行中のプロセスを表示
@@ -554,24 +424,20 @@ GROUP BY table_schema;
 
 ### データベースメンテナンス
 
-最適なパフォーマンスのための定期的なメンテナンスタスク。
-
-```sql
--- テーブルの最適化
-OPTIMIZE TABLE employees;
--- テーブル統計の分析
-ANALYZE TABLE employees;
--- テーブルの整合性チェック
-CHECK TABLE employees;
--- 必要に応じてテーブルを修復
-REPAIR TABLE employees;
-```
+| 操作 | 構文 |
+| --- | --- |
+| テーブルの最適化 | `OPTIMIZE TABLE employees;` |
+| テーブル統計の分析 | `ANALYZE TABLE employees;` |
+| テーブルの整合性チェック | `CHECK TABLE employees;` |
+| 必要に応じてテーブルを修復 | `REPAIR TABLE employees;` |
 
 ## データのインポート/エクスポート
 
 ### データのインポート：`LOAD DATA`
 
-外部ファイルからデータベーステーブルへデータをインポートします。
+| 操作 | 構文 |
+| --- | --- |
+| 外部ファイルからデータベーステーブルへデータをインポートします。 | `LOAD DATA LOCAL INFILE 'data.csv' INTO TABLE users FIELDS TERMINATED BY ',';` |
 
 ```sql
 -- CSV ファイルからのインポート
@@ -587,7 +453,9 @@ INTO TABLE employees (name, email, salary);
 
 ### データの書き出し：`SELECT INTO`
 
-クエリ結果を外部ファイルに書き出します。
+| 操作 | 構文 |
+| --- | --- |
+| クエリ結果を外部ファイルに書き出します。 | `SELECT * FROM users INTO OUTFILE '/tmp/users.csv' FIELDS TERMINATED BY ',';` |
 
 ```sql
 -- CSV ファイルへのエクスポート
@@ -603,22 +471,17 @@ database_name table_name
 
 ### データ移行：データベース間
 
-異なるデータベースシステム間でデータを移動します。
-
-```sql
--- 既存の構造からテーブルを作成
-CREATE TABLE employees_backup LIKE employees;
--- テーブル間でデータをコピー
-INSERT INTO employees_backup SELECT * FROM
-employees;
--- 条件付きでの移行
-INSERT INTO new_employees
-SELECT * FROM old_employees WHERE active = 1;
-```
+| 操作 | 構文 |
+| --- | --- |
+| 既存の構造からテーブルを作成 | `CREATE TABLE employees_backup LIKE employees;` |
+| テーブル間でデータをコピー | `INSERT INTO employees_backup SELECT * FROM employees;` |
+| 条件付きでの移行 | `INSERT INTO new_employees SELECT * FROM old_employees WHERE active = 1;` |
 
 ### バルク操作
 
-大規模なデータ操作を効率的に処理します。
+| 操作 | 構文 |
+| --- | --- |
+| 大規模なデータ操作を効率的に処理します。 | `INSERT INTO users (id, name) VALUES (1, 'Ada'), (2, 'Sam');` |
 
 ```sql
 -- INSERT IGNORE を使用した一括挿入
@@ -634,40 +497,27 @@ department = 'Sales';
 
 ### ユーザー管理：`CREATE USER`
 
-データベースユーザーアカウントの作成と管理。
-
-```sql
--- パスワード付きでユーザーを作成
-CREATE USER 'app_user'@'localhost' IDENTIFIED BY
-'secure_password';
--- 特定のホスト用のユーザーを作成
-CREATE USER 'remote_user'@'192.168.1.%' IDENTIFIED
-BY 'password';
--- ユーザーを削除
-DROP USER 'old_user'@'localhost';
-```
+| 操作 | 構文 |
+| --- | --- |
+| パスワード付きでユーザーを作成 | `CREATE USER 'app_user'@'localhost' IDENTIFIED BY 'secure_password';` |
+| 特定のホスト用のユーザーを作成 | `CREATE USER 'remote_user'@'192.168.1.%' IDENTIFIED BY 'password';` |
+| ユーザーを削除 | `DROP USER 'old_user'@'localhost';` |
 
 ### 権限：`GRANT` & `REVOKE`
 
-データベースオブジェクトと操作へのアクセスを制御します。
-
-```sql
--- 特定の権限を付与
-GRANT SELECT, INSERT ON company_db.employees TO
-'app_user'@'localhost';
--- すべての権限を付与
-GRANT ALL PRIVILEGES ON company_db.* TO
-'admin_user'@'localhost';
--- 権限を取り消す
-REVOKE INSERT ON company_db.employees FROM
-'app_user'@'localhost';
--- ユーザー権限を表示
-SHOW GRANTS FOR 'app_user'@'localhost';
-```
+| 操作 | 構文 |
+| --- | --- |
+| 特定の権限を付与 | `GRANT SELECT, INSERT ON company_db.employees TO 'app_user'@'localhost';` |
+| すべての権限を付与 | `GRANT ALL PRIVILEGES ON company_db.* TO 'admin_user'@'localhost';` |
+| 権限を取り消す | `REVOKE INSERT ON company_db.employees FROM 'app_user'@'localhost';` |
+| ユーザー権限を表示 | `SHOW GRANTS FOR 'app_user'@'localhost';` |
 
 ### データベースロール
 
-データベースロールを使用して権限を整理します。
+| 操作 | 構文 |
+| --- | --- |
+| ロールの作成（MySQL 8.0+） | `CREATE ROLE 'app_read_role', 'app_write_role';` |
+| ユーザーにロールを割り当て | `GRANT 'app_read_role' TO 'readonly_user'@'localhost';` |
 
 ```sql
 -- ロールの作成（MySQL 8.0+）
@@ -682,7 +532,9 @@ GRANT 'app_read_role' TO 'readonly_user'@'localhost';
 
 ### SQL インジェクションの防止
 
-一般的なセキュリティ脆弱性から保護します。
+| 操作 | 構文 |
+| --- | --- |
+| 一般的なセキュリティ脆弱性から保護します。 | `SELECT * FROM users WHERE id = ?;` |
 
 ```sql
 -- プリペアドステートメントの使用（アプリケーションレベル）
@@ -696,7 +548,9 @@ GRANT 'app_read_role' TO 'readonly_user'@'localhost';
 
 ### MySQL のインストール
 
-人気の高いオープンソースのリレーショナルデータベース。
+| 操作 | 構文 |
+| --- | --- |
+| 人気の高いオープンソースのリレーショナルデータベース。 | `sudo apt install mysql-server` |
 
 ```bash
 # Ubuntu/Debian
@@ -711,7 +565,9 @@ sudo mysql_secure_installation
 
 ### PostgreSQL のインストール
 
-高度なオープンソースのリレーショナルデータベース。
+| 操作 | 構文 |
+| --- | --- |
+| 高度なオープンソースのリレーショナルデータベース。 | `sudo apt install postgresql` |
 
 ```bash
 # Ubuntu/Debian
@@ -728,7 +584,10 @@ PASSWORD 'mypassword';
 
 ### SQLite のセットアップ
 
-軽量なファイルベースのデータベース。
+| 操作 | 構文 |
+| --- | --- |
+| SQLiteのインストール | `sudo apt install sqlite3` |
+| データベースファイルの作成 | `sqlite3 mydatabase.db` |
 
 ```bash
 # SQLiteのインストール
@@ -746,7 +605,9 @@ sqlite3 mydatabase.db
 
 ### MySQL の設定
 
-主要な MySQL 設定パラメータ。
+| 操作 | 構文 |
+| --- | --- |
+| 主要な MySQL 設定パラメータ。 | `SHOW VARIABLES LIKE 'max_connections';` |
 
 ```sql
 -- my.cnf 設定ファイル
@@ -763,7 +624,10 @@ SHOW STATUS LIKE 'Connections';
 
 ### 接続管理
 
-データベース接続とプーリングを管理します。
+| 操作 | 構文 |
+| --- | --- |
+| 現在の接続を表示 | `SHOW PROCESSLIST;` |
+| 特定の接続をキル | `KILL CONNECTION 123;` |
 
 ```sql
 -- 現在の接続を表示
@@ -777,7 +641,9 @@ SET SESSION interactive_timeout = 600;
 
 ### バックアップ設定
 
-自動化されたデータベースバックアップを設定します。
+| 操作 | 構文 |
+| --- | --- |
+| 自動化されたデータベースバックアップを設定します。 | `mysqldump --single-transaction -u root -p mydb > backup.sql` |
 
 ```sql
 -- 自動バックアップスクリプト
@@ -791,7 +657,9 @@ backup_$DATE.sql
 
 ### 監視とロギング
 
-データベースの活動とパフォーマンスを監視します。
+| 操作 | 構文 |
+| --- | --- |
+| データベースの活動とパフォーマンスを監視します。 | `SHOW PROCESSLIST;` |
 
 ```sql
 -- ポイントインタイムリカバリの設定
@@ -812,7 +680,10 @@ GROUP BY table_schema;
 
 ### クエリ記述のベストプラクティス
 
-クリーンで効率的で読みやすい SQL クエリを作成します。
+| 操作 | 構文 |
+| --- | --- |
+| 意味のあるテーブルエイリアスを使用 | `SELECT e.name, d.department_name FROM employees e JOIN departments d ON e.dept_id = d.id;` |
+| SELECT * ではなく列名を指定する | `SELECT name, email, salary FROM employees;` |
 
 ```sql
 -- 意味のあるテーブルエイリアスを使用
@@ -832,28 +703,19 @@ CURRENT_TIMESTAMP
 
 ### パフォーマンス最適化のヒント
 
-より良いデータベースパフォーマンスのためにクエリを最適化します。
-
-```sql
--- 頻繁に照会される列にインデックスを使用する
-CREATE INDEX idx_employee_dept ON
-employees(department);
--- 可能な限り結果セットを制限する
-SELECT name FROM employees WHERE active = 1 LIMIT
-100;
--- サブクエリには IN の代わりに EXISTS を使用する
-SELECT * FROM customers c
-WHERE EXISTS (SELECT 1 FROM orders o WHERE
-o.customer_id = c.id);
-```
+| 操作 | 構文 |
+| --- | --- |
+| 頻繁に照会される列にインデックスを使用する | `CREATE INDEX idx_employee_dept ON employees(department);` |
+| 可能な限り結果セットを制限する | `SELECT name FROM employees WHERE active = 1 LIMIT 100;` |
+| サブクエリには IN の代わりに EXISTS を使用する | `SELECT * FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id);` |
 
 ## 関連リンク
 
-- <router-link to="/mysql">MySQL チートシート</router-link>
-- <router-link to="/postgresql">PostgreSQL チートシート</router-link>
-- <router-link to="/sqlite">SQLite チートシート</router-link>
-- <router-link to="/mongodb">MongoDB チートシート</router-link>
-- <router-link to="/redis">Redis チートシート</router-link>
-- <router-link to="/python">Python チートシート</router-link>
-- <router-link to="/javascript">JavaScript チートシート</router-link>
-- <router-link to="/devops">DevOps チートシート</router-link>
+- [MySQL チートシート](./mysql.md)
+- [PostgreSQL チートシート](./postgresql.md)
+- [SQLite チートシート](./sqlite.md)
+- [MongoDB チートシート](./mongodb.md)
+- [Redis チートシート](./redis.md)
+- [Python チートシート](./python.md)
+- [JavaScript チートシート](./javascript.md)
+- [DevOps チートシート](./devops.md)

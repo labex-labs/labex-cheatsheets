@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'C Programmierung Spickzettel | LabEx'
 description: 'C-Programmierung lernen mit diesem umfassenden Spickzettel. Schnelle Referenz für C-Syntax, Zeiger, Speicherverwaltung, Datenstrukturen und Systemprogrammierung für Entwickler.'
 pdfUrl: '/cheatsheets/pdf/c-programming-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-C Programmier-Spickzettel
-</base-title>
+# C Programmier-Spickzettel
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/de/learn/c">C-Programmierung mit praktischen Übungen lernen</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Lernen Sie C-Programmierung durch praktische Übungen und reale Szenarien. LabEx bietet umfassende C-Kurse, die wesentliche Syntax, Speicherverwaltung, Zeiger, Datenstrukturen und fortgeschrittene Techniken abdecken. Meistern Sie die leistungsstarken Funktionen von C, um effiziente Systemanwendungen zu erstellen und Konzepte der Low-Level-Programmierung zu verstehen.
-</base-disclaimer-content>
-</base-disclaimer>
+> [C-Programmierung mit praktischen Übungen lernen](https://labex.io/de/learn/c)
+>
+> Lernen Sie C-Programmierung durch praktische Übungen und reale Szenarien. LabEx bietet umfassende C-Kurse, die wesentliche Syntax, Speicherverwaltung, Zeiger, Datenstrukturen und fortgeschrittene Techniken abdecken. Meistern Sie die leistungsstarken Funktionen von C, um effiziente Systemanwendungen zu erstellen und Konzepte der Low-Level-Programmierung zu verstehen.
 
 ## Grundlegende Syntax & Struktur
 
 ### Hallo Welt Programm
 
-Grundstruktur eines C-Programms.
+| Aufgabe | Syntax |
+| --- | --- |
+| Grundstruktur eines C-Programms. | `printf("Hello, World!\n");` |
 
 ```c
 #include <stdio.h>
@@ -35,7 +29,9 @@ int main() {
 
 ### Header und Präprozessor
 
-Bibliotheken einbinden und Präprozessor-Direktiven verwenden.
+| Aufgabe | Syntax |
+| --- | --- |
+| Bibliotheken einbinden und Präprozessor-Direktiven verwenden. | `#include <stdio.h>` |
 
 ```c
 #include <stdio.h>    // Standard Ein-/Ausgabe
@@ -48,7 +44,9 @@ Bibliotheken einbinden und Präprozessor-Direktiven verwenden.
 
 ### Kommentare
 
-Einzeilige und mehrzeilige Kommentare.
+| Aufgabe | Syntax |
+| --- | --- |
+| Einzeilige und mehrzeilige Kommentare. | `/* Comment */` |
 
 ```c
 // Einzeiliger Kommentar
@@ -62,7 +60,9 @@ erstreckt sich über mehrere Zeilen
 
 ### Main Funktion
 
-Einstiegspunkt des Programms mit Rückgabewerten.
+| Aufgabe | Syntax |
+| --- | --- |
+| Einstiegspunkt des Programms mit Rückgabewerten. | `int main(void) { return 0; }` |
 
 ```c
 int main() {
@@ -76,24 +76,24 @@ int main(int argc, char *argv[]) {
 }
 ```
 
-<BaseQuiz id="c-main-1" correct="C">
-  <template #question>
-    Was signalisiert <code>return 0</code> in der main-Funktion?
-  </template>
-  
-  <BaseQuizOption value="A">Das Programm ist fehlgeschlagen</BaseQuizOption>
-  <BaseQuizOption value="B">Das Programm läuft noch</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Programm erfolgreich ausgeführt</BaseQuizOption>
-  <BaseQuizOption value="D">Das Programm gab keinen Wert zurück</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    In C signalisiert <code>return 0</code> von der main-Funktion eine erfolgreiche Programmausführung. Rückgabewerte ungleich Null deuten typischerweise auf Fehler oder eine abnormale Beendigung hin.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz c-main-1
+Was signalisiert `return 0` in der main-Funktion?
+
+- [ ] Das Programm ist fehlgeschlagen
+- [ ] Das Programm läuft noch
+- [x] Programm erfolgreich ausgeführt
+- [ ] Das Programm gab keinen Wert zurück
+
+In C signalisiert `return 0` von der main-Funktion eine erfolgreiche Programmausführung. Rückgabewerte ungleich Null deuten typischerweise auf Fehler oder eine abnormale Beendigung hin.
+:::
 
 ### Grundlegende Ausgabe
 
-Text und Variablen auf der Konsole anzeigen.
+<!-- quick: printf("%d\n", count); -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Text und Variablen auf der Konsole anzeigen. | `printf("%d\n", n);` |
 
 ```c
 printf("Hallo\n");
@@ -104,7 +104,9 @@ printf("Name: %s, Alter: %d\n", name, age);
 
 ### Grundlegende Eingabe
 
-Benutzereingaben von der Konsole lesen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Benutzereingaben von der Konsole lesen. | `if (scanf("%d", &n) == 1) { printf("%d\n", n); }` |
 
 ```c
 int age;
@@ -119,7 +121,9 @@ fgets(name, sizeof(name), stdin);
 
 ### Primitive Typen
 
-Grundlegende Datentypen zur Speicherung verschiedener Wertarten.
+| Aufgabe | Syntax |
+| --- | --- |
+| Grundlegende Datentypen zur Speicherung verschiedener Wertarten. | `double price = 9.5;` |
 
 ```c
 // Ganzzahltypen
@@ -137,7 +141,11 @@ int is_valid = 1;  // 1 für wahr, 0 für falsch
 
 ### Arrays & Strings
 
-Arrays und String-Verarbeitung in C.
+<!-- quick: int ids[] = {1, 2, 3}; -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Arrays und String-Verarbeitung in C. | `char name[] = "Alice";` |
 
 ```c
 // Arrays
@@ -152,24 +160,22 @@ int len = strlen(name);
 int size = sizeof(buffer);
 ```
 
-<BaseQuiz id="c-arrays-1" correct="C">
-  <template #question>
-    Wie werden Strings in C dargestellt?
-  </template>
-  
-  <BaseQuizOption value="A">Als spezieller String-Typ</BaseQuizOption>
-  <BaseQuizOption value="B">Als Ganzzahlen</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Als Zeichen-Arrays</BaseQuizOption>
-  <BaseQuizOption value="D">Nur als Zeiger</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    In C werden Strings als Zeichen-Arrays (<code>char</code>) dargestellt. Der String wird durch ein Nullzeichen (<code>\0</code>) terminiert, das das Ende des Strings markiert.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz c-arrays-1
+Wie werden Strings in C dargestellt?
+
+- [ ] Als spezieller String-Typ
+- [ ] Als Ganzzahlen
+- [x] Als Zeichen-Arrays
+- [ ] Nur als Zeiger
+
+In C werden Strings als Zeichen-Arrays (`char`) dargestellt. Der String wird durch ein Nullzeichen (`\0`) terminiert, das das Ende des Strings markiert.
+:::
 
 ### Konstanten & Modifikatoren
 
-Unveränderliche Werte und Speicher-Modifikatoren.
+| Aufgabe | Syntax |
+| --- | --- |
+| Unveränderliche Werte und Speicher-Modifikatoren. | `const int limit = 10;` |
 
 ```c
 // Konstanten
@@ -189,7 +195,9 @@ register int fast_var;    // Register-Hinweis
 
 ### Bedingte Anweisungen
 
-Entscheidungen basierend auf Bedingungen treffen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Entscheidungen basierend auf Bedingungen treffen. | `if (n > 0) { puts("positive"); }` |
 
 ```c
 // If-else Anweisung
@@ -217,7 +225,11 @@ switch (grade) {
 
 ### For Schleifen
 
-Iteration mit zählerbasierten Schleifen.
+<!-- quick: for (int i = 0; i < 5; ++i) {} -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Iteration mit zählerbasierten Schleifen. | `for (int i = 0; i < 5; ++i) { printf("%d\n", i); }` |
 
 ```c
 // Traditionelle for-Schleife
@@ -238,24 +250,22 @@ for (int i = 0; i < 3; i++) {
 }
 ```
 
-<BaseQuiz id="c-for-loop-1" correct="A">
-  <template #question>
-    Was berechnet <code>sizeof(numbers) / sizeof(numbers[0])</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Die Anzahl der Elemente im Array</BaseQuizOption>
-  <BaseQuizOption value="B">Die Gesamtgröße des Arrays im Speicher</BaseQuizOption>
-  <BaseQuizOption value="C">Der Index des letzten Elements</BaseQuizOption>
-  <BaseQuizOption value="D">Die Größe eines Elements</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Dieser Ausdruck berechnet die Array-Länge, indem die Gesamtgröße des Arrays durch die Größe eines Elements geteilt wird. Dies ist ein gängiges C-Idiom, da Arrays ihre Länge nicht speichern.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz c-for-loop-1
+Was berechnet `sizeof(numbers) / sizeof(numbers[0])`?
+
+- [x] Die Anzahl der Elemente im Array
+- [ ] Die Gesamtgröße des Arrays im Speicher
+- [ ] Der Index des letzten Elements
+- [ ] Die Größe eines Elements
+
+Dieser Ausdruck berechnet die Array-Länge, indem die Gesamtgröße des Arrays durch die Größe eines Elements geteilt wird. Dies ist ein gängiges C-Idiom, da Arrays ihre Länge nicht speichern.
+:::
 
 ### While Schleifen
 
-Zustandsbasierte Iteration.
+| Aufgabe | Syntax |
+| --- | --- |
+| Zustandsbasierte Iteration. | `while (n > 0) { --n; }` |
 
 ```c
 // While-Schleife
@@ -274,7 +284,9 @@ do {
 
 ### Schleifensteuerung
 
-`break` und `continue` Anweisungen.
+| Aufgabe | Syntax |
+| --- | --- |
+| break und continue Anweisungen. | `if (done) break;` |
 
 ```c
 for (int i = 0; i < 10; i++) {
@@ -299,7 +311,9 @@ for (int i = 0; i < 3; i++) {
 
 ### Funktionsdeklaration & Definition
 
-Wiederverwendbare Codeblöcke erstellen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Wiederverwendbare Codeblöcke erstellen. | `int add(int a, int b) { return a + b; }` |
 
 ```c
 // Funktionsdeklaration (Prototyp)
@@ -319,7 +333,9 @@ printMessage("Hallo, Funktionen!");
 
 ### Arrays an Funktionen übergeben
 
-Funktionen, die mit Arrays arbeiten.
+| Aufgabe | Syntax |
+| --- | --- |
+| Funktionen, die mit Arrays arbeiten. | `void print_array(const int a[], size_t n);` |
 
 ```c
 // Array als Parameter (Zeiger)
@@ -339,7 +355,9 @@ void doubleValues(int arr[], int size) {
 
 ### Rekursive Funktionen
 
-Funktionen, die sich selbst aufrufen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Funktionen, die sich selbst aufrufen. | `int fact(int n) { return n < 2 ? 1 : n * fact(n - 1); }` |
 
 ```c
 // Fakultätsberechnung
@@ -360,7 +378,9 @@ int fibonacci(int n) {
 
 ### Funktionszeiger
 
-Zeiger auf Funktionen für dynamisches Verhalten.
+| Aufgabe | Syntax |
+| --- | --- |
+| Zeiger auf Funktionen für dynamisches Verhalten. | `int (*op)(int, int) = add;` |
 
 ```c
 // Funktionszeiger-Deklaration
@@ -377,7 +397,11 @@ result = operations[0](10, 5);
 
 ### Zeiger-Grundlagen
 
-Zeiger deklarieren und verwenden, um auf Speicheradressen zuzugreifen.
+<!-- quick: int *ptr = &count; -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Zeiger deklarieren und verwenden, um auf Speicheradressen zuzugreifen. | `int *p = &n;` |
 
 ```c
 int x = 10;
@@ -395,7 +419,9 @@ int *null_ptr = NULL;
 
 ### Arrays und Zeiger
 
-Beziehung zwischen Arrays und Zeigern.
+| Aufgabe | Syntax |
+| --- | --- |
+| Beziehung zwischen Arrays und Zeigern. | `int *first = &values[0];` |
 
 ```c
 int arr[5] = {1, 2, 3, 4, 5};
@@ -412,7 +438,9 @@ for (int i = 0; i < 5; i++) {
 
 ### Dynamische Speicherzuweisung
 
-Speicher zur Laufzeit zuweisen und freigeben.
+| Aufgabe | Syntax |
+| --- | --- |
+| Speicher zur Laufzeit zuweisen und freigeben. | `int *p = malloc(n * sizeof *p);` |
 
 ```c
 #include <stdlib.h>
@@ -435,7 +463,9 @@ if (arr != NULL) {
 
 ### String-Zeiger
 
-Arbeiten mit Strings und Zeichenzeigern.
+| Aufgabe | Syntax |
+| --- | --- |
+| Arbeiten mit Strings und Zeichenzeigern. | `const char *s = "Hello";` |
 
 ```c
 // String-Literale und Zeiger
@@ -455,7 +485,9 @@ free(str3);
 
 ### Strukturdefinition
 
-Benutzerdefinierte Datentypen mit mehreren Feldern definieren.
+| Aufgabe | Syntax |
+| --- | --- |
+| Benutzerdefinierte Datentypen mit mehreren Feldern definieren. | `struct Point { int x, y; };` |
 
 ```c
 // Strukturdefinition
@@ -479,7 +511,9 @@ printf("Student: %s, Alter: %d\n", student1.name, student1.age);
 
 ### Geschachtelte Strukturen
 
-Strukturen, die andere Strukturen enthalten.
+| Aufgabe | Syntax |
+| --- | --- |
+| Strukturen, die andere Strukturen enthalten. | `struct Line { struct Point start, end; };` |
 
 ```c
 typedef struct {
@@ -503,7 +537,9 @@ printf("Geboren: %d/%d/%d\n",
 
 ### Zeiger auf Strukturen
 
-Zeiger verwenden, um auf Strukturen zuzugreifen und diese zu modifizieren.
+| Aufgabe | Syntax |
+| --- | --- |
+| Zeiger verwenden, um auf Strukturen zuzugreifen und diese zu modifizieren. | `point->x = 10;` |
 
 ```c
 Student *student_ptr = &student1;
@@ -525,7 +561,9 @@ if (new_student != NULL) {
 
 ### Unions und Enums
 
-Alternative Methoden zur Datenorganisation.
+| Aufgabe | Syntax |
+| --- | --- |
+| Alternative Methoden zur Datenorganisation. | `enum Color { RED, GREEN, BLUE };` |
 
 ```c
 // Union - gemeinsamer Speicherbereich
@@ -550,7 +588,9 @@ printf("Heute ist Tag %d\n", today);
 
 ### Datei Lesen
 
-Daten aus Textdateien lesen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Daten aus Textdateien lesen. | `FILE *file = fopen("data.txt", "r");` |
 
 ```c
 #include <stdio.h>
@@ -581,7 +621,9 @@ fclose(numbers);
 
 ### Fehlerprüfung
 
-Dateivorgänge sicher behandeln.
+| Aufgabe | Syntax |
+| --- | --- |
+| Dateivorgänge sicher behandeln. | `if (!file) { perror("fopen"); return 1; }` |
 
 ```c
 FILE *file = fopen("data.txt", "r");
@@ -603,7 +645,9 @@ fclose(file);
 
 ### Datei Schreiben
 
-Daten in Textdateien schreiben.
+| Aufgabe | Syntax |
+| --- | --- |
+| Daten in Textdateien schreiben. | `fprintf(file, "%s\n", text);` |
 
 ```c
 // In Datei schreiben
@@ -630,7 +674,9 @@ fclose(numfile);
 
 ### Binäre Dateioperationen
 
-Binärdaten effizient lesen und schreiben.
+| Aufgabe | Syntax |
+| --- | --- |
+| Binärdaten effizient lesen und schreiben. | `fread(buffer, 1, sizeof buffer, file);` |
 
 ```c
 // Binärdaten schreiben
@@ -653,7 +699,11 @@ fclose(readbin);
 
 ### String-Funktionen
 
-Häufige String-Operationen aus der string.h Bibliothek.
+<!-- quick: size_t n = strlen(text); -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Häufige String-Operationen aus der string.h Bibliothek. | `size_t len = strlen(text);` |
 
 ```c
 #include <string.h>
@@ -679,7 +729,9 @@ if (result == 0) {
 
 ### String-Suche
 
-Teilstrings und Zeichen in Strings finden.
+| Aufgabe | Syntax |
+| --- | --- |
+| Teilstrings und Zeichen in Strings finden. | `const char *hit = strstr(text, "abc");` |
 
 ```c
 char text[] = "The quick brown fox";
@@ -701,7 +753,9 @@ if (ptr != NULL) {
 
 ### String-Konvertierung
 
-Strings in Zahlen und umgekehrt konvertieren.
+| Aufgabe | Syntax |
+| --- | --- |
+| Strings in Zahlen und umgekehrt konvertieren. | `long value = strtol(text, &end, 10);` |
 
 ```c
 #include <stdlib.h>
@@ -723,7 +777,9 @@ printf("String: %s\n", buffer);
 
 ### Benutzerdefinierte String-Verarbeitung
 
-Manuelle Techniken zur String-Manipulation.
+| Aufgabe | Syntax |
+| --- | --- |
+| Manuelle Techniken zur String-Manipulation. | `for (char *p = text; *p; ++p) { putchar(*p); }` |
 
 ```c
 // Zeichen im String zählen
@@ -750,43 +806,32 @@ void reverseString(char *str) {
 
 ### GCC Kompilierung
 
-GNU Compiler Collection für C.
+<!-- quick: gcc -Wall -Wextra main.c -o app -->
 
-```bash
-# Grundlegende Kompilierung
-gcc -o program main.c
-# Mit Debugging-Informationen
-gcc -g -o program main.c
-# Optimierungsstufen
-gcc -O2 -o program main.c
-# Mehrere Quelldateien
-gcc -o program main.c utils.c math.c
-# Zusätzliche Verzeichnisse einbeziehen
-gcc -I/usr/local/include -o program main.c
-# Bibliotheken verlinken
-gcc -o program main.c -lm -lpthread
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Grundlegende Kompilierung | `gcc -o program main.c` |
+| Mit Debugging-Informationen | `gcc -g -o program main.c` |
+| Optimierungsstufen | `gcc -O2 -o program main.c` |
+| Mehrere Quelldateien | `gcc -o program main.c utils.c math.c` |
+| Zusätzliche Verzeichnisse einbeziehen | `gcc -I/usr/local/include -o program main.c` |
+| Bibliotheken verlinken | `gcc -o program main.c -lm -lpthread` |
 
 ### C-Standards
 
-Kompilieren mit spezifischen C-Standardversionen.
-
-```bash
-# C90/C89 Standard (ANSI C)
-gcc -std=c89 -o program main.c
-# C99 Standard
-gcc -std=c99 -o program main.c
-# C11 Standard (empfohlen)
-gcc -std=c11 -o program main.c
-# C18 Standard (neueste)
-gcc -std=c18 -o program main.c
-# Alle Warnungen aktivieren
-gcc -Wall -Wextra -std=c11 -o program main.c
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| C90/C89 Standard (ANSI C) | `gcc -std=c89 -o program main.c` |
+| C99 Standard | `gcc -std=c99 -o program main.c` |
+| C11 Standard (empfohlen) | `gcc -std=c11 -o program main.c` |
+| C18 Standard (neueste) | `gcc -std=c18 -o program main.c` |
+| Alle Warnungen aktivieren | `gcc -Wall -Wextra -std=c11 -o program main.c` |
 
 ### Makefile Grundlagen
 
-Kompilierung mit dem `make`-Dienstprogramm automatisieren.
+| Aufgabe | Syntax |
+| --- | --- |
+| Kompilierung mit dem make-Dienstprogramm automatisieren. | `make` |
 
 ```makefile
 # Einfaches Makefile
@@ -805,7 +850,9 @@ rm -f $(TARGET)
 
 ### Namenskonventionen
 
-Konsistente Benennung macht Code lesbarer.
+| Aufgabe | Syntax |
+| --- | --- |
+| Konsistente Benennung macht Code lesbarer. | `const int MAX_SIZE = 100;` |
 
 ```c
 // Variablen und Funktionen: snake_case
@@ -827,7 +874,9 @@ void process_data(int *input_array, int array_size);
 
 ### Speichersicherheit
 
-Häufige speicherbezogene Fehler vermeiden.
+| Aufgabe | Syntax |
+| --- | --- |
+| Häufige speicherbezogene Fehler vermeiden. | `free(p);` |
 
 ```c
 // Variablen immer initialisieren
@@ -851,7 +900,9 @@ for (int i = 0; i < array_size; i++) {
 
 ### Performance-Tipps
 
-Effizienten C-Code schreiben.
+| Aufgabe | Syntax |
+| --- | --- |
+| Effizienten C-Code schreiben. | `gcc -O2 main.c -o app` |
 
 ```c
 // Geeignete Datentypen verwenden
@@ -872,7 +923,9 @@ int *dynamic_array = malloc(100 * sizeof(int));
 
 ### Code-Organisation
 
-Code für Wartbarkeit strukturieren.
+| Aufgabe | Syntax |
+| --- | --- |
+| Code für Wartbarkeit strukturieren. | `#include "utils.h"` |
 
 ```c
 // Header-Datei (utils.h)
@@ -896,11 +949,11 @@ double calculate_area(double radius) {
 
 ## Relevante Links
 
-- <router-link to="/cpp">C++ Spickzettel</router-link>
-- <router-link to="/java">Java Spickzettel</router-link>
-- <router-link to="/python">Python Spickzettel</router-link>
-- <router-link to="/javascript">JavaScript Spickzettel</router-link>
-- <router-link to="/golang">Golang Spickzettel</router-link>
-- <router-link to="/linux">Linux Spickzettel</router-link>
-- <router-link to="/shell">Shell Spickzettel</router-link>
-- <router-link to="/devops">DevOps Spickzettel</router-link>
+- [C++ Spickzettel](./cpp.md)
+- [Java Spickzettel](./java.md)
+- [Python Spickzettel](./python.md)
+- [JavaScript Spickzettel](./javascript.md)
+- [Golang Spickzettel](./golang.md)
+- [Linux Spickzettel](./linux.md)
+- [Shell Spickzettel](./shell.md)
+- [DevOps Spickzettel](./devops.md)

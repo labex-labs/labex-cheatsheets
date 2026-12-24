@@ -1,65 +1,46 @@
 ---
+reference: syntax
 title: 'Hoja de Trucos de SQLite | LabEx'
 description: 'Aprenda la base de datos SQLite con esta hoja de trucos completa. Referencia rápida para la sintaxis SQL de SQLite, transacciones, disparadores, vistas y gestión ligera de bases de datos para aplicaciones.'
 pdfUrl: '/cheatsheets/pdf/sqlite-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Hoja de Trucos de SQLite
-</base-title>
+# Hoja de Trucos de SQLite
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/es/learn/sqlite">Aprende SQLite con Laboratorios Prácticos</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Aprenda la gestión de bases de datos SQLite a través de laboratorios prácticos y escenarios del mundo real. LabEx ofrece cursos completos de SQLite que cubren operaciones SQL esenciales, manipulación de datos, optimización de consultas, diseño de bases de datos y ajuste de rendimiento. Domine el desarrollo de bases de datos ligeras y la gestión eficiente de datos.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Aprende SQLite con Laboratorios Prácticos](https://labex.io/es/learn/sqlite)
+>
+> Aprenda la gestión de bases de datos SQLite a través de laboratorios prácticos y escenarios del mundo real. LabEx ofrece cursos completos de SQLite que cubren operaciones SQL esenciales, manipulación de datos, optimización de consultas, diseño de bases de datos y ajuste de rendimiento. Domine el desarrollo de bases de datos ligeras y la gestión eficiente de datos.
 
 ## Creación de Base de Datos y Conexión
 
 ### Crear Base de Datos: `sqlite3 database.db`
 
-Crea un nuevo archivo de base de datos SQLite.
-
-```bash
-# Crear o abrir una base de datos
-sqlite3 mydata.db
-# Crear base de datos en memoria (temporal)
-sqlite3 :memory:
-# Crear base de datos con comando
-.open mydata.db
-# Mostrar todas las bases de datos
-.databases
-# Mostrar esquema de todas las tablas
-.schema
-# Mostrar lista de tablas
-.tables
-# Salir de SQLite
-.exit
-# Comando de salida alternativo
-.quit
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Crear o abrir una base de datos | `sqlite3 mydata.db` |
+| Crear base de datos en memoria (temporal) | `sqlite3 :memory:` |
+| Crear base de datos con comando | `.open mydata.db` |
+| Mostrar todas las bases de datos | `.databases` |
+| Mostrar esquema de todas las tablas | `.schema` |
+| Mostrar lista de tablas | `.tables` |
+| Salir de SQLite | `.exit` |
+| Comando de salida alternativo | `.quit` |
 
 ### Información de Base de Datos: `.databases`
 
-Lista todas las bases de datos adjuntas y sus archivos.
+<!-- quick: .databases -->
 
-```sql
--- Adjuntar otra base de datos
-ATTACH DATABASE 'backup.db' AS backup;
--- Consultar desde la base de datos adjunta
-SELECT * FROM backup.users;
--- Desadjuntar base de datos
-DETACH DATABASE backup;
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Adjuntar otra base de datos | `ATTACH DATABASE 'backup.db' AS backup;` |
+| Consultar desde la base de datos adjunta | `SELECT * FROM backup.users;` |
+| Desadjuntar base de datos | `DETACH DATABASE backup;` |
 
 ### Salir de SQLite: `.exit` o `.quit`
 
-Cierra la interfaz de línea de comandos de SQLite.
+| Acción | Sintaxis |
+| --- | --- |
+| Cierra la interfaz de línea de comandos de SQLite. | `.quit` |
 
 ```bash
 .exit
@@ -68,7 +49,11 @@ Cierra la interfaz de línea de comandos de SQLite.
 
 ### Copia de Seguridad de Base de Datos: `.backup`
 
-Crea una copia de seguridad de la base de datos actual.
+| Acción | Sintaxis |
+| --- | --- |
+| Copia de seguridad a un archivo | `.backup backup.db` |
+| Restaurar desde copia de seguridad | `.restore backup.db` |
+| Importar script SQL | `.read backup.sql` |
 
 ```bash
 # Copia de seguridad a un archivo
@@ -86,7 +71,9 @@ Crea una copia de seguridad de la base de datos actual.
 
 ### Crear Tabla: `CREATE TABLE`
 
-Crea una nueva tabla en la base de datos con columnas y restricciones.
+| Acción | Sintaxis |
+| --- | --- |
+| Crea una nueva tabla en la base de datos con columnas y restricciones. | `CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT);` |
 
 ```sql
 -- Creación básica de tabla
@@ -107,24 +94,22 @@ CREATE TABLE orders (
 );
 ```
 
-<BaseQuiz id="sqlite-create-table-1" correct="A">
-  <template #question>
-    ¿Qué hace <code>INTEGER PRIMARY KEY AUTOINCREMENT</code> en SQLite?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Crea una clave primaria entera que se incrementa automáticamente</BaseQuizOption>
-  <BaseQuizOption value="B">Crea una clave primaria de texto</BaseQuizOption>
-  <BaseQuizOption value="C">Crea una restricción de clave foránea</BaseQuizOption>
-  <BaseQuizOption value="D">Crea un índice único</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>INTEGER PRIMARY KEY AUTOINCREMENT</code> crea una columna entera que se incrementa automáticamente para cada nueva fila y sirve como clave primaria. Esto asegura que cada fila tenga un identificador único.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz sqlite-create-table-1
+¿Qué hace `INTEGER PRIMARY KEY AUTOINCREMENT` en SQLite?
+
+- [x] Crea una clave primaria entera que se incrementa automáticamente
+- [ ] Crea una clave primaria de texto
+- [ ] Crea una restricción de clave foránea
+- [ ] Crea un índice único
+
+`INTEGER PRIMARY KEY AUTOINCREMENT` crea una columna entera que se incrementa automáticamente para cada nueva fila y sirve como clave primaria. Esto asegura que cada fila tenga un identificador único.
+:::
 
 ### Tipos de Datos: `INTEGER`, `TEXT`, `REAL`, `BLOB`
 
-SQLite utiliza tipado dinámico con clases de almacenamiento para un almacenamiento de datos flexible.
+| Acción | Sintaxis |
+| --- | --- |
+| SQLite utiliza tipado dinámico con clases de almacenamiento para un almacenamiento de datos flexible. | `SELECT typeof(42), typeof('text');` |
 
 ```sql
 -- Tipos de datos comunes
@@ -140,7 +125,9 @@ CREATE TABLE products (
 
 ### Restricciones: `PRIMARY KEY`, `NOT NULL`, `UNIQUE`
 
-Define restricciones para forzar la integridad de los datos y las relaciones de las tablas.
+| Acción | Sintaxis |
+| --- | --- |
+| Define restricciones para forzar la integridad de los datos y las relaciones de las tablas. | `CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT NOT NULL);` |
 
 ```sql
 CREATE TABLE employees (
@@ -156,7 +143,10 @@ CREATE TABLE employees (
 
 ### Insertar Datos: `INSERT INTO`
 
-Añade nuevos registros a las tablas con una o múltiples filas.
+| Acción | Sintaxis |
+| --- | --- |
+| Insertar un solo registro | `INSERT INTO users (name, email, age) VALUES ('John Doe', 'john@email.com', 30);` |
+| Insertar con todas las columnas | `INSERT INTO users VALUES (NULL, 'Alice Brown', 'alice@email.com', 28, datetime('now'));` |
 
 ```sql
 -- Insertar un solo registro
@@ -175,41 +165,29 @@ INSERT INTO users VALUES
 
 ### Actualizar Datos: `UPDATE SET`
 
-Modifica registros existentes basándose en condiciones.
+| Acción | Sintaxis |
+| --- | --- |
+| Actualizar una sola columna | `UPDATE users SET age = 31 WHERE name = 'John Doe';` |
+| Actualizar múltiples columnas | `UPDATE users SET email = 'newemail@example.com', age = age + 1 WHERE id = 1;` |
+| Actualizar con subconsulta | `UPDATE products SET price = price * 1.1 WHERE category = 'Electronics';` |
 
-```sql
--- Actualizar una sola columna
-UPDATE users SET age = 31 WHERE name = 'John Doe';
+:::quiz sqlite-update-1
+¿Qué sucede si olvidas la cláusula WHERE en una sentencia UPDATE?
 
--- Actualizar múltiples columnas
-UPDATE users SET
-    email = 'newemail@example.com',
-    age = age + 1
-WHERE id = 1;
+- [ ] La actualización falla
+- [ ] Solo se actualiza la primera fila
+- [ ] No sucede nada
+- [x] Se actualizan todas las filas de la tabla
 
--- Actualizar con subconsulta
-UPDATE products SET price = price * 1.1
-WHERE category = 'Electronics';
-```
-
-<BaseQuiz id="sqlite-update-1" correct="D">
-  <template #question>
-    ¿Qué sucede si olvidas la cláusula WHERE en una sentencia UPDATE?
-  </template>
-  
-  <BaseQuizOption value="A">La actualización falla</BaseQuizOption>
-  <BaseQuizOption value="B">Solo se actualiza la primera fila</BaseQuizOption>
-  <BaseQuizOption value="C">No sucede nada</BaseQuizOption>
-  <BaseQuizOption value="D" correct>Se actualizan todas las filas de la tabla</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Sin una cláusula WHERE, la sentencia UPDATE modificará todas las filas de la tabla. Utiliza siempre WHERE para especificar qué filas deben actualizarse y evitar modificar datos no deseados accidentalmente.
-  </BaseQuizAnswer>
-</BaseQuiz>
+Sin una cláusula WHERE, la sentencia UPDATE modificará todas las filas de la tabla. Utiliza siempre WHERE para especificar qué filas deben actualizarse y evitar modificar datos no deseados accidentalmente.
+:::
 
 ### Eliminar Datos: `DELETE FROM`
 
-Elimina registros de las tablas basándose en condiciones especificadas.
+| Acción | Sintaxis |
+| --- | --- |
+| Eliminar todos los registros (mantener la estructura de la tabla) | `DELETE FROM users;` |
+| Eliminar con subconsulta | `DELETE FROM orders WHERE user_id IN (SELECT id FROM users WHERE active = 0);` |
 
 ```sql
 -- Eliminar registros específicos
@@ -225,71 +203,51 @@ WHERE user_id IN (SELECT id FROM users WHERE active = 0);
 
 ### Upsert: `INSERT OR REPLACE`
 
-Inserta nuevos registros o actualiza los existentes basándose en conflictos.
+| Acción | Sintaxis |
+| --- | --- |
+| Insertar o reemplazar en caso de conflicto | `INSERT OR REPLACE INTO users (id, name, email) VALUES (1, 'Updated Name', 'updated@email.com');` |
+| Insertar o ignorar duplicados | `INSERT OR IGNORE INTO users (name, email) VALUES ('Duplicate', 'existing@email.com');` |
 
-```sql
--- Insertar o reemplazar en caso de conflicto
-INSERT OR REPLACE INTO users (id, name, email)
-VALUES (1, 'Updated Name', 'updated@email.com');
+:::quiz sqlite-upsert-1
+¿Cuál es la diferencia entre `INSERT OR REPLACE` e `INSERT OR IGNORE`?
 
--- Insertar o ignorar duplicados
-INSERT OR IGNORE INTO users (name, email)
-VALUES ('Duplicate', 'existing@email.com');
-```
+- [x] REPLACE actualiza filas existentes, IGNORE omite duplicados
+- [ ] No hay diferencia
+- [ ] REPLACE elimina la fila, IGNORE la actualiza
+- [ ] REPLACE funciona con tablas, IGNORE funciona con vistas
 
-<BaseQuiz id="sqlite-upsert-1" correct="A">
-  <template #question>
-    ¿Cuál es la diferencia entre <code>INSERT OR REPLACE</code> e <code>INSERT OR IGNORE</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>REPLACE actualiza filas existentes, IGNORE omite duplicados</BaseQuizOption>
-  <BaseQuizOption value="B">No hay diferencia</BaseQuizOption>
-  <BaseQuizOption value="C">REPLACE elimina la fila, IGNORE la actualiza</BaseQuizOption>
-  <BaseQuizOption value="D">REPLACE funciona con tablas, IGNORE funciona con vistas</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>INSERT OR REPLACE</code> reemplazará una fila existente si hay un conflicto (ej. clave primaria duplicada). <code>INSERT OR IGNORE</code> simplemente omitirá la inserción si hay un conflicto, dejando la fila existente sin cambios.
-  </BaseQuizAnswer>
-</BaseQuiz>
+`INSERT OR REPLACE` reemplazará una fila existente si hay un conflicto (ej. clave primaria duplicada). `INSERT OR IGNORE` simplemente omitirá la inserción si hay un conflicto, dejando la fila existente sin cambios.
+:::
 
 ## Consulta y Selección de Datos
 
 ### Consultas Básicas: `SELECT`
 
-Consulta datos de tablas usando la sentencia SELECT con varias opciones.
+<!-- quick: SELECT * FROM users LIMIT 10; -->
 
-```sql
--- Seleccionar todas las columnas
-SELECT * FROM users;
+| Acción | Sintaxis |
+| --- | --- |
+| Seleccionar todas las columnas | `SELECT * FROM users;` |
+| Seleccionar columnas específicas | `SELECT name, email FROM users;` |
+| Seleccionar con alias | `SELECT name AS full_name, age AS years_old FROM users;` |
+| Seleccionar valores únicos | `SELECT DISTINCT department FROM employees;` |
 
--- Seleccionar columnas específicas
-SELECT name, email FROM users;
+:::quiz sqlite-select-1
+¿Qué hace `SELECT DISTINCT`?
 
--- Seleccionar con alias
-SELECT name AS full_name, age AS years_old FROM users;
+- [ ] Selecciona todas las filas
+- [x] Devuelve solo valores únicos, eliminando duplicados
+- [ ] Selecciona solo la primera fila
+- [ ] Ordena los resultados
 
--- Seleccionar valores únicos
-SELECT DISTINCT department FROM employees;
-```
-
-<BaseQuiz id="sqlite-select-1" correct="B">
-  <template #question>
-    ¿Qué hace <code>SELECT DISTINCT</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Selecciona todas las filas</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Devuelve solo valores únicos, eliminando duplicados</BaseQuizOption>
-  <BaseQuizOption value="C">Selecciona solo la primera fila</BaseQuizOption>
-  <BaseQuizOption value="D">Ordena los resultados</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>SELECT DISTINCT</code> elimina filas duplicadas del conjunto de resultados, devolviendo solo valores únicos. Esto es útil cuando se desean ver todos los valores únicos en una columna.
-  </BaseQuizAnswer>
-</BaseQuiz>
+`SELECT DISTINCT` elimina filas duplicadas del conjunto de resultados, devolviendo solo valores únicos. Esto es útil cuando se desean ver todos los valores únicos en una columna.
+:::
 
 ### Filtrado: `WHERE`
 
-Filtra filas usando varias condiciones y operadores de comparación.
+| Acción | Sintaxis |
+| --- | --- |
+| Filtra filas usando varias condiciones y operadores de comparación. | `SELECT * FROM users WHERE age >= 18;` |
 
 ```sql
 -- Condiciones simples
@@ -307,28 +265,22 @@ SELECT * FROM users WHERE name GLOB 'J*';
 
 ### Ordenación y Limitación: `ORDER BY` / `LIMIT`
 
-Ordena los resultados y limita el número de filas devueltas para una mejor gestión de datos.
-
-```sql
--- Ordenar ascendente (por defecto)
-SELECT * FROM users ORDER BY age;
-
--- Ordenar descendente
-SELECT * FROM users ORDER BY age DESC;
-
--- Múltiples columnas de ordenación
-SELECT * FROM users ORDER BY department, salary DESC;
-
--- Limitar resultados
-SELECT * FROM users LIMIT 10;
-
--- Limitar con desplazamiento (paginación)
-SELECT * FROM users LIMIT 10 OFFSET 20;
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Ordenar ascendente (por defecto) | `SELECT * FROM users ORDER BY age;` |
+| Ordenar descendente | `SELECT * FROM users ORDER BY age DESC;` |
+| Múltiples columnas de ordenación | `SELECT * FROM users ORDER BY department, salary DESC;` |
+| Limitar resultados | `SELECT * FROM users LIMIT 10;` |
+| Limitar con desplazamiento (paginación) | `SELECT * FROM users LIMIT 10 OFFSET 20;` |
 
 ### Funciones de Agregación: `COUNT`, `SUM`, `AVG`
 
-Realiza cálculos sobre grupos de filas para análisis estadístico.
+<!-- quick: SELECT COUNT(*) FROM users; -->
+
+| Acción | Sintaxis |
+| --- | --- |
+| Suma y promedio | `SELECT SUM(salary), AVG(salary) FROM employees;` |
+| Valores Mínimo y Máximo | `SELECT MIN(age), MAX(age) FROM users;` |
 
 ```sql
 -- Contar registros
@@ -346,29 +298,18 @@ SELECT MIN(age), MAX(age) FROM users;
 
 ### Agrupación: `GROUP BY` / `HAVING`
 
-Agrupa filas por criterios especificados y filtra grupos para informes resumidos.
-
-```sql
--- Agrupar por una sola columna
-SELECT department, COUNT(*)
-FROM employees
-GROUP BY department;
-
--- Agrupar por múltiples columnas
-SELECT department, job_title, AVG(salary)
-FROM employees
-GROUP BY department, job_title;
-
--- Filtrar grupos con HAVING
-SELECT department, AVG(salary) as avg_salary
-FROM employees
-GROUP BY department
-HAVING avg_salary > 60000;
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Agrupar por una sola columna | `SELECT department, COUNT(*) FROM employees GROUP BY department;` |
+| Agrupar por múltiples columnas | `SELECT department, job_title, AVG(salary) FROM employees GROUP BY department, job_title;` |
+| Filtrar grupos con HAVING | `SELECT department, AVG(salary) as avg_salary FROM employees GROUP BY department HAVING avg_salary > 60000;` |
 
 ### Subconsultas
 
-Utiliza consultas anidadas para la recuperación compleja de datos y la lógica condicional.
+| Acción | Sintaxis |
+| --- | --- |
+| Subconsulta en la cláusula WHERE | `SELECT name FROM users WHERE age > (SELECT AVG(age) FROM users);` |
+| Subconsulta EXISTS | `SELECT * FROM users u WHERE EXISTS ( SELECT 1 FROM orders o WHERE o.user_id = u.id );` |
 
 ```sql
 -- Subconsulta en la cláusula WHERE
@@ -391,7 +332,9 @@ WHERE EXISTS (
 
 ### Joins: `INNER`, `LEFT`, `RIGHT`
 
-Combina datos de múltiples tablas utilizando varios tipos de join para consultas relacionales.
+| Acción | Sintaxis |
+| --- | --- |
+| Combina datos de múltiples tablas utilizando varios tipos de join para consultas relacionales. | `SELECT u.name, o.id FROM users u JOIN orders o ON o.user_id = u.id;` |
 
 ```sql
 -- Inner join
@@ -413,56 +356,29 @@ LEFT JOIN employees e2 ON e1.manager_id = e2.id;
 
 ### Operaciones de Conjunto: `UNION` / `INTERSECT`
 
-Combina resultados de múltiples consultas utilizando operaciones de conjunto.
-
-```sql
--- Union (combinar resultados)
-SELECT name FROM customers
-UNION
-SELECT name FROM suppliers;
-
--- Intersect (resultados comunes)
-SELECT email FROM users
-INTERSECT
-SELECT email FROM newsletter_subscribers;
-
--- Except (diferencia)
-SELECT email FROM users
-EXCEPT
-SELECT email FROM unsubscribed;
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Union (combinar resultados) | `SELECT name FROM customers UNION SELECT name FROM suppliers;` |
+| Intersect (resultados comunes) | `SELECT email FROM users INTERSECT SELECT email FROM newsletter_subscribers;` |
+| Except (diferencia) | `SELECT email FROM users EXCEPT SELECT email FROM unsubscribed;` |
 
 ## Índices y Rendimiento
 
 ### Crear Índices: `CREATE INDEX`
 
-Crea índices en columnas para acelerar las consultas y mejorar el rendimiento.
-
-```sql
--- Índice de columna única
-CREATE INDEX idx_user_email ON users(email);
-
--- Índice de múltiples columnas
-CREATE INDEX idx_order_user_date ON orders(user_id, order_date);
-
--- Índice único
-CREATE UNIQUE INDEX idx_product_sku ON products(sku);
-
--- Índice parcial (con condición)
-CREATE INDEX idx_active_users ON users(name) WHERE active = 1;
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Índice de columna única | `CREATE INDEX idx_user_email ON users(email);` |
+| Índice de múltiples columnas | `CREATE INDEX idx_order_user_date ON orders(user_id, order_date);` |
+| Índice único | `CREATE UNIQUE INDEX idx_product_sku ON products(sku);` |
+| Índice parcial (con condición) | `CREATE INDEX idx_active_users ON users(name) WHERE active = 1;` |
 
 ### Análisis de Consultas: `EXPLAIN QUERY PLAN`
 
-Analiza los planes de ejecución de consultas para identificar cuellos de botella de rendimiento.
-
-```sql
--- Analizar rendimiento de la consulta
-EXPLAIN QUERY PLAN SELECT * FROM users WHERE email = 'test@example.com';
-
--- Comprobar si se utiliza un índice
-EXPLAIN QUERY PLAN SELECT * FROM orders WHERE user_id = 123;
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Analizar rendimiento de la consulta | `EXPLAIN QUERY PLAN SELECT * FROM users WHERE email = 'test@example.com';` |
+| Comprobar si se utiliza un índice | `EXPLAIN QUERY PLAN SELECT * FROM orders WHERE user_id = 123;` |
 
 ### Optimización de Base de Datos: `VACUUM` / `ANALYZE`
 
@@ -481,27 +397,22 @@ PRAGMA integrity_check;
 
 ### Configuración de Rendimiento: `PRAGMA`
 
-Configura los ajustes de SQLite para un rendimiento y comportamiento óptimos.
-
-```sql
--- Modo journal para mejor rendimiento
-PRAGMA journal_mode = WAL;
-
--- Modo síncrono
-PRAGMA synchronous = NORMAL;
-
--- Habilitar restricciones de clave foránea
-PRAGMA foreign_keys = ON;
-
--- Establecer tamaño de caché (en páginas)
-PRAGMA cache_size = 10000;
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Modo journal para mejor rendimiento | `PRAGMA journal_mode = WAL;` |
+| Modo síncrono | `PRAGMA synchronous = NORMAL;` |
+| Habilitar restricciones de clave foránea | `PRAGMA foreign_keys = ON;` |
+| Establecer tamaño de caché (en páginas) | `PRAGMA cache_size = 10000;` |
 
 ## Vistas y Triggers
 
 ### Vistas: `CREATE VIEW`
 
-Crea tablas virtuales que representan consultas almacenadas para acceso a datos reutilizable.
+| Acción | Sintaxis |
+| --- | --- |
+| Crear una vista simple | `CREATE VIEW active_users AS SELECT id, name, email FROM users WHERE active = 1;` |
+| Consultar una vista | `SELECT * FROM active_users WHERE name LIKE 'J%';` |
+| Eliminar una vista | `DROP VIEW IF EXISTS order_summary;` |
 
 ```sql
 -- Crear una vista simple
@@ -529,7 +440,9 @@ DROP VIEW IF EXISTS order_summary;
 
 ### Uso de Vistas
 
-Consulta vistas como tablas regulares para simplificar el acceso a los datos.
+| Acción | Sintaxis |
+| --- | --- |
+| Consulta vistas como tablas regulares para simplificar el acceso a los datos. | `CREATE VIEW names AS SELECT name FROM users;` |
 
 ```sql
 SELECT * FROM active_users;
@@ -538,7 +451,9 @@ SELECT * FROM order_summary WHERE total_spent > 1000;
 
 ### Triggers: `CREATE TRIGGER`
 
-Ejecuta automáticamente código en respuesta a eventos de la base de datos.
+| Acción | Sintaxis |
+| --- | --- |
+| Ejecuta automáticamente código en respuesta a eventos de la base de datos. | `SELECT name FROM sqlite_schema WHERE type = 'trigger';` |
 
 ```sql
 -- Trigger en INSERT
@@ -564,7 +479,11 @@ DROP TRIGGER IF EXISTS update_user_count;
 
 ### Funciones de Fecha y Hora
 
-Maneja operaciones de fecha y hora con las funciones integradas de SQLite.
+<!-- quick: SELECT date('now'); -->
+
+| Acción | Sintaxis |
+| --- | --- |
+| Maneja operaciones de fecha y hora con las funciones integradas de SQLite. | `SELECT date('now');` |
 
 ```sql
 -- Fecha/hora actual
@@ -584,7 +503,9 @@ SELECT strftime('%w', 'now'); -- día de la semana
 
 ### Funciones de Cadena
 
-Manipula datos de texto con varias operaciones de cadena.
+| Acción | Sintaxis |
+| --- | --- |
+| Manipula datos de texto con varias operaciones de cadena. | `SELECT upper(name) FROM users;` |
 
 ```sql
 -- Manipulación de cadenas
@@ -603,7 +524,9 @@ SELECT replace(phone, '-', '') FROM users;
 
 ### Funciones Numéricas
 
-Realiza operaciones matemáticas y cálculos.
+| Acción | Sintaxis |
+| --- | --- |
+| Realiza operaciones matemáticas y cálculos. | `SELECT round(3.14159, 2);` |
 
 ```sql
 -- Funciones matemáticas
@@ -619,7 +542,9 @@ GROUP BY department;
 
 ### Lógica Condicional: `CASE`
 
-Implementa lógica condicional dentro de las consultas SQL.
+| Acción | Sintaxis |
+| --- | --- |
+| Implementa lógica condicional dentro de las consultas SQL. | `SELECT coalesce(name, 'Guest') FROM users;` |
 
 ```sql
 -- Sentencia CASE simple
@@ -641,7 +566,9 @@ WHERE CASE WHEN category = 'Electronics' THEN price < 1000
 
 ### Control de Transacciones
 
-Las transacciones de SQLite son totalmente compatibles con ACID para operaciones de datos fiables.
+| Acción | Sintaxis |
+| --- | --- |
+| Las transacciones de SQLite son totalmente compatibles con ACID para operaciones de datos fiables. | `BEGIN TRANSACTION;` |
 
 ```sql
 -- Transacción básica
@@ -666,27 +593,23 @@ COMMIT;
 
 ### Bloqueo y Concurrencia
 
-Gestiona bloqueos de bases de datos y acceso concurrente para la integridad de los datos.
-
-```sql
--- Comprobar estado de bloqueo
-PRAGMA locking_mode;
-
--- Establecer modo WAL para mejor concurrencia
-PRAGMA journal_mode = WAL;
-
--- Tiempo de espera ocupado para esperar bloqueos
-PRAGMA busy_timeout = 5000;
-
--- Comprobar conexiones actuales a la base de datos
-.databases
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Comprobar estado de bloqueo | `PRAGMA locking_mode;` |
+| Establecer modo WAL para mejor concurrencia | `PRAGMA journal_mode = WAL;` |
+| Tiempo de espera ocupado para esperar bloqueos | `PRAGMA busy_timeout = 5000;` |
+| Comprobar conexiones actuales a la base de datos | `.databases` |
 
 ## Herramientas de Línea de Comandos de SQLite
 
 ### Comandos de Base de Datos: `.help`
 
-Accede a la ayuda de la interfaz de línea de comandos de SQLite y a la documentación para los comandos de punto disponibles.
+<!-- quick: .tables -->
+
+| Acción | Sintaxis |
+| --- | --- |
+| Mostrar todos los comandos disponibles | `.help` |
+| Mostrar configuración actual | `.show` |
 
 ```bash
 # Mostrar todos los comandos disponibles
@@ -700,7 +623,9 @@ Accede a la ayuda de la interfaz de línea de comandos de SQLite y a la document
 
 ### Importar/Exportar: `.import` / `.export`
 
-Transfiere datos entre SQLite y archivos externos en varios formatos.
+| Acción | Sintaxis |
+| --- | --- |
+| Transfiere datos entre SQLite y archivos externos en varios formatos. | `.import --csv data.csv users` |
 
 ```bash
 # Importar archivo CSV
@@ -716,7 +641,13 @@ SELECT * FROM users;
 
 ### Gestión de Esquema: `.schema` / `.tables`
 
-Examina la estructura de la base de datos y las definiciones de tablas para desarrollo y depuración.
+<!-- quick: .schema users -->
+
+| Acción | Sintaxis |
+| --- | --- |
+| Mostrar todas las tablas | `.tables` |
+| Mostrar esquema para tabla específica | `.schema users` |
+| Mostrar todos los esquemas | `.schema` |
 
 ```bash
 # Mostrar todas las tablas
@@ -733,7 +664,11 @@ PRAGMA table_info(users);
 
 ### Formato de Salida: `.mode`
 
-Controla cómo se muestran los resultados de las consultas en la interfaz de línea de comandos.
+| Acción | Sintaxis |
+| --- | --- |
+| Establecer ancho de columna | `.width 10 15 20` |
+| Leer SQL desde archivo | `.read script.sql` |
+| Cambiar archivo de base de datos | `.open another_database.db` |
 
 ```bash
 # Diferentes modos de salida
@@ -763,7 +698,11 @@ SELECT * FROM users;
 
 ### Ajustes de Base de Datos: `PRAGMA`
 
-Controla el comportamiento de SQLite a través de sentencias pragma para optimización y configuración.
+| Acción | Sintaxis |
+| --- | --- |
+| Habilitar restricciones de clave foránea | `PRAGMA foreign_keys = ON;` |
+| Establecer modo de borrado seguro | `PRAGMA secure_delete = ON;` |
+| Comprobar restricciones | `PRAGMA foreign_key_check;` |
 
 ```sql
 -- Información de la base de datos
@@ -788,24 +727,21 @@ PRAGMA foreign_key_check;
 
 ### Ajustes de Seguridad
 
-Configura opciones y restricciones relacionadas con la seguridad de la base de datos.
-
-```sql
--- Habilitar restricciones de clave foránea
-PRAGMA foreign_keys = ON;
-
--- Modo de borrado seguro
-PRAGMA secure_delete = ON;
-
--- Comprobar integridad
-PRAGMA integrity_check;
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Habilitar restricciones de clave foránea | `PRAGMA foreign_keys = ON;` |
+| Modo de borrado seguro | `PRAGMA secure_delete = ON;` |
+| Comprobar integridad | `PRAGMA integrity_check;` |
 
 ## Instalación y Configuración
 
 ### Descarga e Instalación
 
-Descarga las herramientas de SQLite y configura la interfaz de línea de comandos para tu sistema operativo.
+| Acción | Sintaxis |
+| --- | --- |
+| Ubuntu/Debian | `sudo apt-get install sqlite3` |
+| macOS con Homebrew | `brew install sqlite` |
+| Verificar instalación | `sqlite3 --version` |
 
 ```bash
 # Descargar desde sqlite.org
@@ -824,7 +760,9 @@ sqlite3 --version
 
 ### Creación de Tu Primera Base de Datos
 
-Crea archivos de base de datos SQLite e inicia el trabajo con datos usando comandos simples.
+| Acción | Sintaxis |
+| --- | --- |
+| Crea archivos de base de datos SQLite e inicia el trabajo con datos usando comandos simples. | `sqlite3 myapp.db` |
 
 ```bash
 # Crear nueva base de datos
@@ -843,7 +781,9 @@ VALUES ('John Doe', 'john@example.com');
 
 ### Integración con Lenguajes de Programación
 
-Utiliza SQLite con varios lenguajes de programación a través de librerías integradas o de terceros.
+| Acción | Sintaxis |
+| --- | --- |
+| Utiliza SQLite con varios lenguajes de programación a través de librerías integradas o de terceros. | `sqlite3.connect("myapp.db")` |
 
 ```python
 # Python (módulo sqlite3 incorporado)
@@ -870,11 +810,11 @@ $stmt = $pdo->query('SELECT * FROM users');
 
 ## Enlaces Relevantes
 
-- <router-link to="/database">Hoja de Trucos de Base de Datos</router-link>
-- <router-link to="/mysql">Hoja de Trucos de MySQL</router-link>
-- <router-link to="/postgresql">Hoja de Trucos de PostgreSQL</router-link>
-- <router-link to="/mongodb">Hoja de Trucos de MongoDB</router-link>
-- <router-link to="/redis">Hoja de Trucos de Redis</router-link>
-- <router-link to="/python">Hoja de Trucos de Python</router-link>
-- <router-link to="/javascript">Hoja de Trucos de JavaScript</router-link>
-- <router-link to="/devops">Hoja de Trucos de DevOps</router-link>
+- [Hoja de Trucos de Base de Datos](./database.md)
+- [Hoja de Trucos de MySQL](./mysql.md)
+- [Hoja de Trucos de PostgreSQL](./postgresql.md)
+- [Hoja de Trucos de MongoDB](./mongodb.md)
+- [Hoja de Trucos de Redis](./redis.md)
+- [Hoja de Trucos de Python](./python.md)
+- [Hoja de Trucos de JavaScript](./javascript.md)
+- [Hoja de Trucos de DevOps](./devops.md)

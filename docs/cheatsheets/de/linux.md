@@ -1,829 +1,533 @@
 ---
+reference: commands
 title: 'Ubuntu Befehle Spickzettel | LabEx'
-description: 'Ubuntu Befehle Spickzettel für Linux-Administration. Schnelle Referenz für Systeminformationen, Dateien, Berechtigungen, apt, Dienste, Benutzer, Netzwerk, Datenträger, Prozesse, Logs und Sicherheitsupdates.'
+description: 'Finde Dateien unter Ubuntu, prüfe die Festplatten- und Speicherauslastung und sieh dir laufende Prozesse und Systemprotokolle an.'
 pdfUrl: '/cheatsheets/pdf/linux-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Ubuntu Befehle Spickzettel
-</base-title>
+# Ubuntu Befehle Spickzettel
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://linux-commands.labex.io/">Weitere Ubuntu- und Linux-Befehle erkunden</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Nutzen Sie diesen Ubuntu Befehle Spickzettel als praktische Referenz für Linux-Administration. Er behandelt Systeminformationen, Dateien, Berechtigungen, Benutzer, apt-Pakete, systemd-Dienste, Prozesse, Netzwerk, Speicher, Logs, Firewall-Grundlagen und Sicherheitsupdates.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Weitere Ubuntu- und Linux-Befehle erkunden](https://linux-commands.labex.io/)
+>
+> Nutzen Sie diesen Ubuntu Befehle Spickzettel als praktische Referenz für Linux-Administration. Er behandelt Systeminformationen, Dateien, Berechtigungen, Benutzer, apt-Pakete, systemd-Dienste, Prozesse, Netzwerk, Speicher, Logs, Firewall-Grundlagen und Sicherheitsupdates.
 
 ## Systeminformationen & Status
 
 ### Systeminformationen: `uname`
 
-Anzeige von Systeminformationen, einschließlich Kernel und Architektur.
+<!-- quick: uname -a -->
 
-```bash
-# Kernelnamen anzeigen
-uname
-# Alle Systeminformationen anzeigen
-uname -a
-# Kernelversion anzeigen
-uname -r
-# Architektur anzeigen
-uname -m
-# Betriebssystem anzeigen
-uname -o
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `uname` | Kernelnamen anzeigen |
+| `uname -a` | Alle Systeminformationen anzeigen |
+| `uname -r` | Kernelversion anzeigen |
+| `uname -m` | Architektur anzeigen |
+| `uname -o` | Betriebssystem anzeigen |
 
 ### Hardwareinformationen: `lscpu`, `lsblk`
 
-Anzeige detaillierter Hardwarespezifikationen und Blockgeräte.
-
-```bash
-# CPU-Informationen
-lscpu
-# Blockgeräte (Festplatten, Partitionen)
-lsblk
-# Speicherinformationen
-free -h
-# Festplattennutzung nach Dateisystem
-df -h
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `lscpu` | CPU-Informationen |
+| `lsblk` | Blockgeräte (Festplatten, Partitionen) |
+| `free -h` | Speicherinformationen |
+| `df -h` | Festplattennutzung nach Dateisystem |
 
 ### Systemlaufzeit: `uptime`
 
-Anzeige der Systemlaufzeit und der Lastdurchschnitte.
+<!-- quick: uptime -->
 
-```bash
-# Systemlaufzeit und Last
-uptime
-# Detailliertere Laufzeitanzeige
-uptime -p
-# Laufzeit seit einem bestimmten Datum anzeigen
-uptime -s
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `uptime` | Systemlaufzeit und Last |
+| `uptime -p` | Detailliertere Laufzeitanzeige |
+| `uptime -s` | Laufzeit seit einem bestimmten Datum anzeigen |
 
 ### Aktuelle Benutzer: `who`, `w`
 
-Anzeige der aktuell angemeldeten Benutzer und ihrer Aktivitäten.
-
-```bash
-# Angemeldete Benutzer anzeigen
-who
-# Detaillierte Benutzerinformationen mit Aktivitäten
-w
-# Aktuellen Benutzernamen anzeigen
-whoami
-# Anmeldehistorie anzeigen
-last
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `who` | Angemeldete Benutzer anzeigen |
+| `w` | Detaillierte Benutzerinformationen mit Aktivitäten |
+| `whoami` | Aktuellen Benutzernamen anzeigen |
+| `last` | Anmeldehistorie anzeigen |
 
 ### Umgebungsvariablen: `env`
 
-Anzeige und Verwaltung von Umgebungsvariablen.
-
-```bash
-# Alle Umgebungsvariablen anzeigen
-env
-# Spezifische Variable anzeigen
-echo $HOME
-# Umgebungsvariable setzen
-export PATH=$PATH:/new/path
-# PATH-Variable anzeigen
-echo $PATH
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `env` | Alle Umgebungsvariablen anzeigen |
+| `echo $HOME` | Spezifische Variable anzeigen |
+| `export PATH=$PATH:/new/path` | Umgebungsvariable setzen |
+| `echo $PATH` | PATH-Variable anzeigen |
 
 ### Datum & Uhrzeit: `date`, `timedatectl`
 
-Anzeige und Einstellung von Systemdatum und -uhrzeit.
-
-```bash
-# Aktuelles Datum und Uhrzeit
-date
-# Systemzeit einstellen (als root)
-date MMddhhmmyyyy
-# Zeitzoneninformationen
-timedatectl
-# Zeitzone einstellen
-timedatectl set-timezone America/New_York
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `date` | Aktuelles Datum und Uhrzeit |
+| `date MMddhhmmyyyy` | Systemzeit einstellen (als root) |
+| `timedatectl` | Zeitzoneninformationen |
+| `timedatectl set-timezone America/New_York` | Zeitzone einstellen |
 
 ## Datei- & Verzeichnisoperationen
 
 ### Dateien auflisten: `ls`
 
-Anzeige von Dateien und Verzeichnissen mit verschiedenen Formatierungsoptionen.
+<!-- quick: ls -lah -->
 
-```bash
-# Dateien im aktuellen Verzeichnis auflisten
-ls
-# Detaillierte Auflistung mit Berechtigungen
-ls -l
-# Versteckte Dateien anzeigen
-ls -la
-# Dateigrößen in menschenlesbarem Format
-ls -lh
-# Nach Änderungszeit sortieren
-ls -lt
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `ls` | Dateien im aktuellen Verzeichnis auflisten |
+| `ls -l` | Detaillierte Auflistung mit Berechtigungen |
+| `ls -la` | Versteckte Dateien anzeigen |
+| `ls -lh` | Dateigrößen in menschenlesbarem Format |
+| `ls -lt` | Nach Änderungszeit sortieren |
 
 ### Verzeichnisse navigieren: `cd`, `pwd`
 
-Verzeichnis wechseln und aktuellen Standort anzeigen.
+| Befehl | Aufgabe |
+| --- | --- |
+| `cd` | Zum Home-Verzeichnis wechseln |
+| `cd /path/to/directory` | Zu einem bestimmten Verzeichnis wechseln |
+| `cd ..` | Eine Ebene nach oben wechseln |
+| `pwd` | Aktuelles Verzeichnis anzeigen |
+| `cd -` | Zum vorherigen Verzeichnis wechseln |
 
-```bash
-# Zum Home-Verzeichnis wechseln
-cd
-# Zu einem bestimmten Verzeichnis wechseln
-cd /path/to/directory
-# Eine Ebene nach oben wechseln
-cd ..
-# Aktuelles Verzeichnis anzeigen
-pwd
-# Zum vorherigen Verzeichnis wechseln
-cd -
-```
+:::quiz linux-cd-pwd-1
+Welcher Befehl zeigt das aktuelle Arbeitsverzeichnis an?
 
-<BaseQuiz id="linux-cd-pwd-1" correct="B">
-  <template #question>
-    Welcher Befehl zeigt das aktuelle Arbeitsverzeichnis an?
-  </template>
-  
-  <BaseQuizOption value="A">cd</BaseQuizOption>
-  <BaseQuizOption value="B" correct>pwd</BaseQuizOption>
-  <BaseQuizOption value="C">ls</BaseQuizOption>
-  <BaseQuizOption value="D">whoami</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Der Befehl <code>pwd</code> (print working directory) zeigt den vollständigen Pfad des aktuellen Verzeichnisses an, in dem Sie sich befinden.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] cd
+- [x] pwd
+- [ ] ls
+- [ ] whoami
+
+Der Befehl `pwd` (print working directory) zeigt den vollständigen Pfad des aktuellen Verzeichnisses an, in dem Sie sich befinden.
+:::
 
 ### Erstellen & Entfernen: `mkdir`, `rmdir`, `rm`
 
-Dateien und Verzeichnisse erstellen und löschen.
-
-```bash
-# Verzeichnis erstellen
-mkdir newdir
-# Verschachtelte Verzeichnisse erstellen
-mkdir -p path/to/nested/dir
-# Leeres Verzeichnis entfernen
-rmdir dirname
-# Datei entfernen
-rm filename
-# Verzeichnis rekursiv entfernen
-rm -rf dirname
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `mkdir newdir` | Verzeichnis erstellen |
+| `mkdir -p path/to/nested/dir` | Verschachtelte Verzeichnisse erstellen |
+| `rmdir dirname` | Leeres Verzeichnis entfernen |
+| `rm filename` | Datei entfernen |
+| `rm -rf dirname` | Verzeichnis rekursiv entfernen |
 
 ### Dateiinhalt anzeigen: `cat`, `less`, `head`, `tail`
 
-Anzeige von Dateiinhalt mit verschiedenen Methoden und Paginierung.
-
-```bash
-# Gesamte Datei anzeigen
-cat filename
-# Datei mit Paginierung anzeigen
-less filename
-# Erste 10 Zeilen anzeigen
-head filename
-# Letzte 10 Zeilen anzeigen
-tail filename
-# Dateiänderungen in Echtzeit verfolgen
-tail -f logfile
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `cat filename` | Gesamte Datei anzeigen |
+| `less filename` | Datei mit Paginierung anzeigen |
+| `head filename` | Erste 10 Zeilen anzeigen |
+| `tail filename` | Letzte 10 Zeilen anzeigen |
+| `tail -f logfile` | Dateiänderungen in Echtzeit verfolgen |
 
 ### Kopieren & Verschieben: `cp`, `mv`
 
-Dateien und Verzeichnisse kopieren und verschieben.
-
-```bash
-# Datei kopieren
-cp source.txt destination.txt
-# Verzeichnis rekursiv kopieren
-cp -r sourcedir/ destdir/
-# Datei verschieben/umbenennen
-mv oldname.txt newname.txt
-# In ein anderes Verzeichnis verschieben
-mv file.txt /path/to/destination/
-# Kopieren mit Beibehaltung von Attributen
-cp -p file.txt backup.txt
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `cp source.txt destination.txt` | Datei kopieren |
+| `cp -r sourcedir/ destdir/` | Verzeichnis rekursiv kopieren |
+| `mv oldname.txt newname.txt` | Datei verschieben/umbenennen |
+| `mv file.txt /path/to/destination/` | In ein anderes Verzeichnis verschieben |
+| `cp -p file.txt backup.txt` | Kopieren mit Beibehaltung von Attributen |
 
 ### Dateien finden: `find`, `locate`
 
-Nach Dateien und Verzeichnissen nach Name, Typ oder Eigenschaften suchen.
+<!-- quick: find . -name '*.log' -->
 
-```bash
-# Nach Namen suchen
-find /path -name "filename"
-# Dateien finden, die in den letzten 7 Tagen geändert wurden
-find /path -mtime -7
-# Nach Dateityp suchen
-find /path -type f -name "*.txt"
-# Dateien schnell lokalisieren (erfordert aktualisierte Datenbank)
-locate filename
-# Finden und Befehl ausführen
-find /path -name "*.log" -exec rm {} \;
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `find /path -name "filename"` | Nach Namen suchen |
+| `find /path -mtime -7` | Dateien finden, die in den letzten 7 Tagen geändert wurden |
+| `find /path -type f -name "*.txt"` | Nach Dateityp suchen |
+| `locate filename` | Dateien schnell lokalisieren (erfordert aktualisierte Datenbank) |
+| `find /path -name "*.log" -exec rm {} \;` | Finden und Befehl ausführen |
 
 ### Dateiberechtigungen: `chmod`, `chown`
 
-Dateiberechtigungen und Besitzverhältnisse ändern.
+| Befehl | Aufgabe |
+| --- | --- |
+| `chmod 755 filename` | Berechtigungen ändern (numerisch) |
+| `chmod +x script.sh` | Ausführungsberechtigung hinzufügen |
+| `chown user:group filename` | Besitzverhältnis ändern |
+| `chown -R user:group directory/` | Besitzverhältnis rekursiv ändern |
+| `ls -l filename` | Dateiberechtigungen anzeigen |
 
-```bash
-# Berechtigungen ändern (numerisch)
-chmod 755 filename
-# Ausführungsberechtigung hinzufügen
-chmod +x script.sh
-# Besitzverhältnis ändern
-chown user:group filename
-# Besitzverhältnis rekursiv ändern
-chown -R user:group directory/
-# Dateiberechtigungen anzeigen
-ls -l filename
-```
+:::quiz linux-chmod-1
+Was bewirkt `chmod 755 filename` für Berechtigungen?
 
-<BaseQuiz id="linux-chmod-1" correct="C">
-  <template #question>
-    Was bewirkt <code>chmod 755 filename</code> für Berechtigungen?
-  </template>
-  
-  <BaseQuizOption value="A">Lesen, Schreiben, Ausführen für den Besitzer; Lesen für Gruppe und andere</BaseQuizOption>
-  <BaseQuizOption value="B">Lesen, Schreiben für den Besitzer; Lesen, Ausführen für Gruppe und andere</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Lesen, Schreiben, Ausführen für den Besitzer; Lesen, Ausführen für Gruppe und andere</BaseQuizOption>
-  <BaseQuizOption value="D">Lesen, Schreiben für den Besitzer; Lesen für Gruppe und andere</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>chmod 755</code> setzt: Besitzer = 7 (rwx), Gruppe = 5 (r-x), andere = 5 (r-x). Dies ist eine übliche Berechtigungseinstellung für ausführbare Dateien und Verzeichnisse.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Lesen, Schreiben, Ausführen für den Besitzer; Lesen für Gruppe und andere
+- [ ] Lesen, Schreiben für den Besitzer; Lesen, Ausführen für Gruppe und andere
+- [x] Lesen, Schreiben, Ausführen für den Besitzer; Lesen, Ausführen für Gruppe und andere
+- [ ] Lesen, Schreiben für den Besitzer; Lesen für Gruppe und andere
+
+`chmod 755` setzt: Besitzer = 7 (rwx), Gruppe = 5 (r-x), andere = 5 (r-x). Dies ist eine übliche Berechtigungseinstellung für ausführbare Dateien und Verzeichnisse.
+:::
 
 ## Prozessverwaltung
 
 ### Prozessauflistung: `ps`
 
-Anzeige laufender Prozesse und ihrer Details.
+<!-- quick: ps aux -->
 
-```bash
-# Benutzerprozesse anzeigen
-ps
-# Alle Prozesse mit Details anzeigen
-ps aux
-# Prozessbaum anzeigen
-ps -ef --forest
-# Prozesse nach Benutzer anzeigen
-ps -u username
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `ps` | Benutzerprozesse anzeigen |
+| `ps aux` | Alle Prozesse mit Details anzeigen |
+| `ps -ef --forest` | Prozessbaum anzeigen |
+| `ps -u username` | Prozesse nach Benutzer anzeigen |
 
 ### Prozesse beenden: `kill`, `killall`
 
-Prozesse nach PID oder Namen beenden.
+| Befehl | Aufgabe |
+| --- | --- |
+| `top` | Prozessüberwachung in Echtzeit |
+| `kill 1234` | Prozess nach PID beenden |
+| `kill -9 1234` | Prozess erzwingen |
+| `killall processname` | Nach Prozessnamen beenden |
+| `kill -l` | Alle Signale auflisten |
+| `kill -HUP 1234` | Spezifisches Signal senden |
 
-```bash
-# Prozessüberwachung in Echtzeit
-top
-# Prozess nach PID beenden
-kill 1234
-# Prozess erzwingen
-kill -9 1234
-# Nach Prozessnamen beenden
-killall processname
-# Alle Signale auflisten
-kill -l
-# Spezifisches Signal senden
-kill -HUP 1234
-```
+:::quiz linux-kill-1
+Welches Signal sendet `kill -9` an einen Prozess?
 
-<BaseQuiz id="linux-kill-1" correct="D">
-  <template #question>
-    Welches Signal sendet <code>kill -9</code> an einen Prozess?
-  </template>
-  
-  <BaseQuizOption value="A">SIGTERM (sanftes Beenden)</BaseQuizOption>
-  <BaseQuizOption value="B">SIGHUP (Auflegen)</BaseQuizOption>
-  <BaseQuizOption value="C">SIGINT (Unterbrechung)</BaseQuizOption>
-  <BaseQuizOption value="D" correct>SIGKILL (erzwungenes Beenden, kann nicht ignoriert werden)</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>kill -9</code> sendet SIGKILL, das einen Prozess sofort und zwangsweise beendet. Dieses Signal kann vom Prozess nicht abgefangen oder ignoriert werden, was es nützlich für das Beenden nicht reagierender Prozesse macht.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] SIGTERM (sanftes Beenden)
+- [ ] SIGHUP (Auflegen)
+- [ ] SIGINT (Unterbrechung)
+- [x] SIGKILL (erzwungenes Beenden, kann nicht ignoriert werden)
+
+`kill -9` sendet SIGKILL, das einen Prozess sofort und zwangsweise beendet. Dieses Signal kann vom Prozess nicht abgefangen oder ignoriert werden, was es nützlich für das Beenden nicht reagierender Prozesse macht.
+:::
 
 ### Hintergrundjobs: `jobs`, `bg`, `fg`
 
-Hintergrund- und Vordergrundprozesse verwalten.
-
-```bash
-# Aktive Jobs auflisten
-jobs
-# Job in den Hintergrund senden
-bg %1
-# Job in den Vordergrund bringen
-fg %1
-# Befehl im Hintergrund ausführen
-command &
-# Vom Terminal trennen
-nohup command &
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `jobs` | Aktive Jobs auflisten |
+| `bg %1` | Job in den Hintergrund senden |
+| `fg %1` | Job in den Vordergrund bringen |
+| `command &` | Befehl im Hintergrund ausführen |
+| `nohup command &` | Vom Terminal trennen |
 
 ### Systemmonitor: `htop`, `systemctl`
 
-Systemressourcen überwachen und Dienste verwalten.
-
-```bash
-# Verbesserte Prozessanzeige (falls installiert)
-htop
-# Dienststatus prüfen
-systemctl status servicename
-# Dienst starten
-systemctl start servicename
-# Dienst beim Booten aktivieren
-systemctl enable servicename
-# Systemprotokolle anzeigen
-journalctl -f
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `htop` | Verbesserte Prozessanzeige (falls installiert) |
+| `systemctl status servicename` | Dienststatus prüfen |
+| `systemctl start servicename` | Dienst starten |
+| `systemctl enable servicename` | Dienst beim Booten aktivieren |
+| `journalctl -f` | Systemprotokolle anzeigen |
 
 ## Netzwerkoperationen
 
 ### Netzwerkkonfiguration: `ip`, `ifconfig`
 
-Netzwerkschnittstellen anzeigen und konfigurieren.
-
-```bash
-# Netzwerkschnittstellen anzeigen
-ip addr show
-# Routing-Tabelle anzeigen
-ip route show
-# Schnittstelle konfigurieren (temporär)
-ip addr add 192.168.1.10/24 dev eth0
-# Schnittstelle aktivieren/deaktivieren
-ip link set eth0 up
-# Veraltete Schnittstellenkonfiguration
-ifconfig
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `ip addr show` | Netzwerkschnittstellen anzeigen |
+| `ip route show` | Routing-Tabelle anzeigen |
+| `ip addr add 192.168.1.10/24 dev eth0` | Schnittstelle konfigurieren (temporär) |
+| `ip link set eth0 up` | Schnittstelle aktivieren/deaktivieren |
+| `ifconfig` | Veraltete Schnittstellenkonfiguration |
 
 ### Netzwerktests: `ping`, `traceroute`
 
-Netzwerkverbindungen testen und Paketrouten verfolgen.
+| Befehl | Aufgabe |
+| --- | --- |
+| `ping google.com` | Konnektivität testen |
+| `ping -c 4 192.168.1.1` | Ping mit begrenzter Anzahl |
+| `traceroute google.com` | Route zum Ziel verfolgen |
+| `mtr google.com` | MTR - Netzwerkdiagnosewerkzeug |
 
-```bash
-# Konnektivität testen
-ping google.com
-# Ping mit begrenzter Anzahl
-ping -c 4 192.168.1.1
-# Route zum Ziel verfolgen
-traceroute google.com
-# MTR - Netzwerkdiagnosewerkzeug
-mtr google.com
-```
+:::quiz linux-ping-1
+Was bewirkt der Befehl `ping -c 4`?
 
-<BaseQuiz id="linux-ping-1" correct="B">
-  <template #question>
-    Was bewirkt der Befehl <code>ping -c 4</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Ping mit 4 Sekunden Timeout</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Sendet 4 Ping-Pakete und stoppt</BaseQuizOption>
-  <BaseQuizOption value="C">Pingt 4 verschiedene Hosts</BaseQuizOption>
-  <BaseQuizOption value="D">Wartet 4 Sekunden zwischen den Pings</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Die Option <code>-c</code> gibt die Anzahl der zu sendenden Pakete an. <code>ping -c 4</code> sendet genau 4 ICMP-Echo-Anforderungspakete und stoppt dann, um die Ergebnisse anzuzeigen.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Ping mit 4 Sekunden Timeout
+- [x] Sendet 4 Ping-Pakete und stoppt
+- [ ] Pingt 4 verschiedene Hosts
+- [ ] Wartet 4 Sekunden zwischen den Pings
+
+Die Option `-c` gibt die Anzahl der zu sendenden Pakete an. `ping -c 4` sendet genau 4 ICMP-Echo-Anforderungspakete und stoppt dann, um die Ergebnisse anzuzeigen.
+:::
 
 ### Port- & Verbindungsanalyse: `netstat`, `ss`
 
-Netzwerkverbindungen und lauschende Ports anzeigen.
-
-```bash
-# Alle Verbindungen anzeigen
-netstat -tuln
-# Lauschende Ports anzeigen
-netstat -tuln | grep LISTEN
-# Moderner Ersatz für netstat
-ss -tuln
-# Prozesse anzeigen, die Ports verwenden
-netstat -tulnp
-# Spezifischen Port prüfen
-netstat -tuln | grep :80
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `netstat -tuln` | Alle Verbindungen anzeigen |
+| `netstat -tuln \| grep LISTEN` | Lauschende Ports anzeigen |
+| `ss -tuln` | Moderner Ersatz für netstat |
+| `netstat -tulnp` | Prozesse anzeigen, die Ports verwenden |
+| `netstat -tuln \| grep :80` | Spezifischen Port prüfen |
 
 ### Dateiübertragung: `scp`, `rsync`
 
-Dateien sicher zwischen Systemen übertragen.
-
-```bash
-# Datei auf einen Remote-Host kopieren
-scp file.txt user@host:/path/
-# Von einem Remote-Host kopieren
-scp user@host:/path/file.txt ./
-# Verzeichnisse synchronisieren
-rsync -avz localdir/ user@host:/remotedir/
-# Rsync mit Fortschrittsanzeige
-rsync -avz --progress src/ dest/
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `scp file.txt user@host:/path/` | Datei auf einen Remote-Host kopieren |
+| `scp user@host:/path/file.txt ./` | Von einem Remote-Host kopieren |
+| `rsync -avz localdir/ user@host:/remotedir/` | Verzeichnisse synchronisieren |
+| `rsync -avz --progress src/ dest/` | Rsync mit Fortschrittsanzeige |
 
 ## Textverarbeitung & Suche
 
 ### Textsuche: `grep`
 
-Muster in Dateiinhalten und Befehlsausgaben suchen.
+| Befehl | Aufgabe |
+| --- | --- |
+| `grep "pattern" filename` | Nach Muster in Datei suchen |
+| `grep -i "pattern" filename` | Suche ohne Berücksichtigung der Groß-/Kleinschreibung |
+| `grep -r "pattern" /path/` | Rekursive Suche in Verzeichnissen |
+| `grep -n "pattern" filename` | Zeilennummern anzeigen |
+| `grep -c "pattern" filename` | Übereinstimmende Zeilen zählen |
 
-```bash
-# Nach Muster in Datei suchen
-grep "pattern" filename
-# Suche ohne Berücksichtigung der Groß-/Kleinschreibung
-grep -i "pattern" filename
-# Rekursive Suche in Verzeichnissen
-grep -r "pattern" /path/
-# Zeilennummern anzeigen
-grep -n "pattern" filename
-# Übereinstimmende Zeilen zählen
-grep -c "pattern" filename
-```
+:::quiz linux-grep-1
+Welche `grep`-Option führt eine Suche durch, die die Groß-/Kleinschreibung ignoriert?
 
-<BaseQuiz id="linux-grep-1" correct="A">
-  <template #question>
-    Welche <code>grep</code>-Option führt eine Suche durch, die die Groß-/Kleinschreibung ignoriert?
-  </template>
-  
-  <BaseQuizOption value="A" correct>-i</BaseQuizOption>
-  <BaseQuizOption value="B">-c</BaseQuizOption>
-  <BaseQuizOption value="C">-n</BaseQuizOption>
-  <BaseQuizOption value="D">-r</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Die Option <code>-i</code> macht grep unabhängig von Groß- und Kleinschreibung, sodass sowohl Groß- als auch Kleinbuchstaben gefunden werden. Zum Beispiel findet <code>grep -i "error" file.txt</code> sowohl "Error", "ERROR" als auch "error".
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [x] -i
+- [ ] -c
+- [ ] -n
+- [ ] -r
+
+Die Option `-i` macht grep unabhängig von Groß- und Kleinschreibung, sodass sowohl Groß- als auch Kleinbuchstaben gefunden werden. Zum Beispiel findet `grep -i "error" file.txt` sowohl "Error", "ERROR" als auch "error".
+:::
 
 ### Textmanipulation: `sed`, `awk`
 
-Text mit Stream-Editoren und Muster-Scannern bearbeiten und verarbeiten.
-
-```bash
-# Text in Datei ersetzen
-sed 's/old/new/g' filename
-# Zeilen löschen, die Muster enthalten
-sed '/pattern/d' filename
-# Spezifische Felder ausgeben
-awk '{print $1, $3}' filename
-# Werte in Spalte summieren
-awk '{sum += $1} END {print sum}' filename
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `sed 's/old/new/g' filename` | Text in Datei ersetzen |
+| `sed '/pattern/d' filename` | Zeilen löschen, die Muster enthalten |
+| `awk '{print $1, $3}' filename` | Spezifische Felder ausgeben |
+| `awk '{sum += $1} END {print sum}' filename` | Werte in Spalte summieren |
 
 ### Sortieren & Zählen: `sort`, `uniq`, `wc`
 
-Daten sortieren, Duplikate entfernen und Zeilen, Wörter oder Zeichen zählen.
-
-```bash
-# Dateiinhalt sortieren
-sort filename
-# Numerisch sortieren
-sort -n numbers.txt
-# Duplizierte Zeilen entfernen
-uniq filename
-# Sortieren und Duplikate entfernen
-sort filename | uniq
-# Zeilen, Wörter, Zeichen zählen
-wc filename
-# Nur Zeilen zählen
-wc -l filename
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `sort filename` | Dateiinhalt sortieren |
+| `sort -n numbers.txt` | Numerisch sortieren |
+| `uniq filename` | Duplizierte Zeilen entfernen |
+| `sort filename \| uniq` | Sortieren und Duplikate entfernen |
+| `wc filename` | Zeilen, Wörter, Zeichen zählen |
+| `wc -l filename` | Nur Zeilen zählen |
 
 ### Ausschneiden & Einfügen: `cut`, `paste`
 
-Spezifische Spalten extrahieren und Dateien kombinieren.
-
-```bash
-# Erste Spalte extrahieren
-cut -d',' -f1 file.csv
-# Zeichenbereich extrahieren
-cut -c1-10 filename
-# Dateien nebeneinander zusammenfügen
-paste file1.txt file2.txt
-# Benutzerdefinierten Trennzeichen verwenden
-cut -d':' -f1,3 /etc/passwd
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `cut -d',' -f1 file.csv` | Erste Spalte extrahieren |
+| `cut -c1-10 filename` | Zeichenbereich extrahieren |
+| `paste file1.txt file2.txt` | Dateien nebeneinander zusammenfügen |
+| `cut -d':' -f1,3 /etc/passwd` | Benutzerdefinierten Trennzeichen verwenden |
 
 ## Archivierung & Komprimierung
 
 ### Archive erstellen: `tar`
 
-Komprimierte Archive erstellen und extrahieren.
-
-```bash
-# Tar-Archiv erstellen
-tar -cf archive.tar files/
-# Komprimiertes Archiv erstellen
-tar -czf archive.tar.gz files/
-# Archiv extrahieren
-tar -xf archive.tar
-# Komprimiertes Archiv extrahieren
-tar -xzf archive.tar.gz
-# Archivinhalt auflisten
-tar -tf archive.tar
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `tar -cf archive.tar files/` | Tar-Archiv erstellen |
+| `tar -czf archive.tar.gz files/` | Komprimiertes Archiv erstellen |
+| `tar -xf archive.tar` | Archiv extrahieren |
+| `tar -xzf archive.tar.gz` | Komprimiertes Archiv extrahieren |
+| `tar -tf archive.tar` | Archivinhalt auflisten |
 
 ### Komprimierung: `gzip`, `zip`
 
-Dateien mit verschiedenen Algorithmen komprimieren und dekomprimieren.
-
-```bash
-# Datei mit gzip komprimieren
-gzip filename
-# Gzip-Datei dekomprimieren
-gunzip filename.gz
-# Zip-Archiv erstellen
-zip archive.zip file1 file2
-# Zip-Archiv extrahieren
-unzip archive.zip
-# Zip-Inhalt auflisten
-unzip -l archive.zip
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `gzip filename` | Datei mit gzip komprimieren |
+| `gunzip filename.gz` | Gzip-Datei dekomprimieren |
+| `zip archive.zip file1 file2` | Zip-Archiv erstellen |
+| `unzip archive.zip` | Zip-Archiv extrahieren |
+| `unzip -l archive.zip` | Zip-Inhalt auflisten |
 
 ### Erweiterte Archive: `tar` Optionen
 
-Erweiterte Tar-Operationen für Backup und Wiederherstellung.
-
-```bash
-# Archiv mit Komprimierung erstellen
-tar -czvf backup.tar.gz /home/user/
-# In ein bestimmtes Verzeichnis extrahieren
-tar -xzf archive.tar.gz -C /destination/
-# Dateien zu bestehendem Archiv hinzufügen
-tar -rf archive.tar newfile.txt
-# Archiv mit neueren Dateien aktualisieren
-tar -uf archive.tar files/
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `tar -czvf backup.tar.gz /home/user/` | Archiv mit Komprimierung erstellen |
+| `tar -xzf archive.tar.gz -C /destination/` | In ein bestimmtes Verzeichnis extrahieren |
+| `tar -rf archive.tar newfile.txt` | Dateien zu bestehendem Archiv hinzufügen |
+| `tar -uf archive.tar files/` | Archiv mit neueren Dateien aktualisieren |
 
 ### Speicherplatz: `du`
 
-Festplattennutzung analysieren und Verzeichnisgrößen anzeigen.
+<!-- quick: df -h -->
 
-```bash
-# Verzeichnisgrößen anzeigen
-du -h /path/
-# Zusammenfassung der Gesamtgröße
-du -sh /path/
-# Größen aller Unterverzeichnisse anzeigen
-du -h --max-depth=1 /path/
-# Größte Verzeichnisse zuerst
-du -h | sort -hr | head -10
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `du -h /path/` | Verzeichnisgrößen anzeigen |
+| `du -sh /path/` | Zusammenfassung der Gesamtgröße |
+| `du -h --max-depth=1 /path/` | Größen aller Unterverzeichnisse anzeigen |
+| `du -h \| sort -hr \| head -10` | Größte Verzeichnisse zuerst |
 
 ## Systemüberwachung & Leistung
 
 ### Speichernutzung: `free`, `vmstat`
 
-Speichernutzung und virtuelle Speicherstatistiken überwachen.
+<!-- quick: free -h -->
 
-```bash
-# Zusammenfassung der Speichernutzung
-free -h
-# Detaillierte Speicherstatistiken
-cat /proc/meminfo
-# Virtuelle Speicherstatistiken
-vmstat
-# Speichernutzung alle 2 Sekunden
-vmstat 2
-# Swap-Nutzung anzeigen
-swapon --show
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `free -h` | Zusammenfassung der Speichernutzung |
+| `cat /proc/meminfo` | Detaillierte Speicherstatistiken |
+| `vmstat` | Virtuelle Speicherstatistiken |
+| `vmstat 2` | Speichernutzung alle 2 Sekunden |
+| `swapon --show` | Swap-Nutzung anzeigen |
 
 ### Festplatten-I/O: `iostat`, `iotop`
 
-Festplatten-E/A-Leistung überwachen und Engpässe identifizieren.
-
-```bash
-# E/A-Statistiken (erfordert sysstat)
-iostat
-# E/A-Statistiken alle 2 Sekunden
-iostat 2
-# Festplatten-E/A nach Prozess überwachen
-iotop
-# E/A-Nutzung für bestimmtes Gerät anzeigen
-iostat -x /dev/sda
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `iostat` | E/A-Statistiken (erfordert sysstat) |
+| `iostat 2` | E/A-Statistiken alle 2 Sekunden |
+| `iotop` | Festplatten-E/A nach Prozess überwachen |
+| `iostat -x /dev/sda` | E/A-Nutzung für bestimmtes Gerät anzeigen |
 
 ### Systemlast: `top`, `htop`
 
-Systemlast, CPU-Auslastung und laufende Prozesse überwachen.
-
-```bash
-# Prozessüberwachung in Echtzeit
-top
-# Verbesserte Prozessanzeige
-htop
-# Lastdurchschnitte anzeigen
-uptime
-# CPU-Informationen anzeigen
-lscpu
-# Prozess überwachen
-top -p PID
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `top` | Prozessüberwachung in Echtzeit |
+| `htop` | Verbesserte Prozessanzeige |
+| `uptime` | Lastdurchschnitte anzeigen |
+| `lscpu` | CPU-Informationen anzeigen |
+| `top -p PID` | Prozess überwachen |
 
 ### Protokolldateien: `journalctl`, `dmesg`
 
-Systemprotokolle zur Fehlerbehebung anzeigen und analysieren.
+<!-- quick: journalctl -n 50 -->
 
-```bash
-# Systemprotokolle anzeigen
-journalctl
-# Protokolle in Echtzeit verfolgen
-journalctl -f
-# Protokolle für einen bestimmten Dienst anzeigen
-journalctl -u servicename
-# Kernelmeldungen
-dmesg
-# Meldungen des letzten Bootvorgangs
-dmesg | tail
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `journalctl` | Systemprotokolle anzeigen |
+| `journalctl -f` | Protokolle in Echtzeit verfolgen |
+| `journalctl -u servicename` | Protokolle für einen bestimmten Dienst anzeigen |
+| `dmesg` | Kernelmeldungen |
+| `dmesg \| tail` | Meldungen des letzten Bootvorgangs |
 
 ## Benutzer- & Berechtigungsverwaltung
 
 ### Benutzeroperationen: `useradd`, `usermod`, `userdel`
 
-Benutzerkonten erstellen, ändern und löschen.
-
-```bash
-# Neuen Benutzer hinzufügen
-useradd username
-# Benutzer mit Home-Verzeichnis hinzufügen
-useradd -m username
-# Benutzerkonto ändern
-usermod -aG groupname username
-# Benutzerkonto löschen
-userdel username
-# Benutzerkonto mit Home-Verzeichnis löschen
-userdel -r username
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `useradd username` | Neuen Benutzer hinzufügen |
+| `useradd -m username` | Benutzer mit Home-Verzeichnis hinzufügen |
+| `usermod -aG groupname username` | Benutzerkonto ändern |
+| `userdel username` | Benutzerkonto löschen |
+| `userdel -r username` | Benutzerkonto mit Home-Verzeichnis löschen |
 
 ### Gruppenverwaltung: `groupadd`, `groups`
 
-Benutzergruppen erstellen und verwalten.
-
-```bash
-# Neue Gruppe erstellen
-groupadd groupname
-# Gruppen des Benutzers anzeigen
-groups username
-# Alle Gruppen anzeigen
-cat /etc/group
-# Benutzer zur Gruppe hinzufügen
-usermod -aG groupname username
-# Primäre Gruppe des Benutzers ändern
-usermod -g groupname username
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `groupadd groupname` | Neue Gruppe erstellen |
+| `groups username` | Gruppen des Benutzers anzeigen |
+| `cat /etc/group` | Alle Gruppen anzeigen |
+| `usermod -aG groupname username` | Benutzer zur Gruppe hinzufügen |
+| `usermod -g groupname username` | Primäre Gruppe des Benutzers ändern |
 
 ### Benutzer wechseln: `su`, `sudo`
 
-Benutzer wechseln und Befehle mit erhöhten Rechten ausführen.
-
-```bash
-# Zu Root-Benutzer wechseln
-su -
-# Zu einem bestimmten Benutzer wechseln
-su - username
-# Befehl als Root ausführen
-sudo command
-# Befehl als bestimmter Benutzer ausführen
-sudo -u username command
-# Sudoers-Datei bearbeiten
-visudo
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `su -` | Zu Root-Benutzer wechseln |
+| `su - username` | Zu einem bestimmten Benutzer wechseln |
+| `sudo command` | Befehl als Root ausführen |
+| `sudo -u username command` | Befehl als bestimmter Benutzer ausführen |
+| `visudo` | Sudoers-Datei bearbeiten |
 
 ### Passwortverwaltung: `passwd`, `chage`
 
-Benutzerpasswörter und Kontenrichtlinien verwalten.
-
-```bash
-# Passwort ändern
-passwd
-# Passwort eines anderen Benutzers ändern (als root)
-passwd username
-# Passwortalterungsinformationen anzeigen
-chage -l username
-# Passwortablauf auf 90 Tage festlegen
-chage -M 90 username
-# Passwortwechsel beim nächsten Login erzwingen
-passwd -e username
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `passwd` | Passwort ändern |
+| `passwd username` | Passwort eines anderen Benutzers ändern (als root) |
+| `chage -l username` | Passwortalterungsinformationen anzeigen |
+| `chage -M 90 username` | Passwortablauf auf 90 Tage festlegen |
+| `passwd -e username` | Passwortwechsel beim nächsten Login erzwingen |
 
 ## Paketverwaltung
 
 ### APT (Debian/Ubuntu): `apt`, `apt-get`
 
-Pakete auf Debian-basierten Systemen verwalten.
-
-```bash
-# Paketliste aktualisieren
-apt update
-# Alle Pakete aktualisieren
-apt upgrade
-# Paket installieren
-apt install packagename
-# Paket entfernen
-apt remove packagename
-# Nach Paketen suchen
-apt search packagename
-# Paketinformationen anzeigen
-apt show packagename
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `apt update` | Paketliste aktualisieren |
+| `apt upgrade` | Alle Pakete aktualisieren |
+| `apt install packagename` | Paket installieren |
+| `apt remove packagename` | Paket entfernen |
+| `apt search packagename` | Nach Paketen suchen |
+| `apt show packagename` | Paketinformationen anzeigen |
 
 ### YUM/DNF (RHEL/Fedora): `yum`, `dnf`
 
-Pakete auf Red Hat-basierten Systemen verwalten.
-
-```bash
-# Paket installieren
-yum install packagename
-# Alle Pakete aktualisieren
-yum update
-# Paket entfernen
-yum remove packagename
-# Nach Paketen suchen
-yum search packagename
-# Installierte Pakete auflisten
-yum list installed
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `yum install packagename` | Paket installieren |
+| `yum update` | Alle Pakete aktualisieren |
+| `yum remove packagename` | Paket entfernen |
+| `yum search packagename` | Nach Paketen suchen |
+| `yum list installed` | Installierte Pakete auflisten |
 
 ### Snap-Pakete: `snap`
 
-Snap-Pakete über verschiedene Distributionen hinweg installieren und verwalten.
-
-```bash
-# Snap-Paket installieren
-snap install packagename
-# Installierte Snaps auflisten
-snap list
-# Snap-Pakete aktualisieren
-snap refresh
-# Snap-Paket entfernen
-snap remove packagename
-# Nach Snap-Paketen suchen
-snap find packagename
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `snap install packagename` | Snap-Paket installieren |
+| `snap list` | Installierte Snaps auflisten |
+| `snap refresh` | Snap-Pakete aktualisieren |
+| `snap remove packagename` | Snap-Paket entfernen |
+| `snap find packagename` | Nach Snap-Paketen suchen |
 
 ### Flatpak-Pakete: `flatpak`
 
-Flatpak-Anwendungen für sandboxed Software verwalten.
-
-```bash
-# Flatpak installieren
-flatpak install packagename
-# Installierte Flatpaks auflisten
-flatpak list
-# Flatpak-Pakete aktualisieren
-flatpak update
-# Flatpak deinstallieren
-flatpak uninstall packagename
-# Nach Flatpak-Paketen suchen
-flatpak search packagename
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `flatpak install packagename` | Flatpak installieren |
+| `flatpak list` | Installierte Flatpaks auflisten |
+| `flatpak update` | Flatpak-Pakete aktualisieren |
+| `flatpak uninstall packagename` | Flatpak deinstallieren |
+| `flatpak search packagename` | Nach Flatpak-Paketen suchen |
 
 ## Shell & Scripting
 
 ### Befehlshistorie: `history`
 
-Auf die Befehlszeilenhistorie zugreifen und diese verwalten.
-
-```bash
-# Befehlshistorie anzeigen
-history
-# Letzte 10 Befehle anzeigen
-history 10
-# Vorherigen Befehl ausführen
-!!
-# Befehl nach Nummer ausführen
-!123
-# Interaktiv in der Historie suchen
-Ctrl+R
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `history` | Befehlshistorie anzeigen |
+| `history 10` | Letzte 10 Befehle anzeigen |
+| `!!` | Vorherigen Befehl ausführen |
+| `!123` | Befehl nach Nummer ausführen |
+| `Ctrl+R` | Interaktiv in der Historie suchen |
 
 ### Aliase & Funktionen: `alias`
 
-Verknüpfungen für häufig verwendete Befehle erstellen.
-
-```bash
-# Alias erstellen
-alias ll='ls -la'
-# Alle Aliase anzeigen
-alias
-# Alias entfernen
-unalias ll
-# Alias permanent machen (zu .bashrc hinzufügen)
-echo "alias ll='ls -la'" >> ~/.bashrc
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `alias ll='ls -la'` | Alias erstellen |
+| `alias` | Alle Aliase anzeigen |
+| `unalias ll` | Alias entfernen |
+| `echo "alias ll='ls -la'" >> ~/.bashrc` | Alias permanent machen (zu .bashrc hinzufügen) |
 
 ### Eingabe-/Ausgabe-Umleitung
 
-Befehlseingabe und -ausgabe auf Dateien oder andere Befehle umleiten.
+| Befehl | Aufgabe |
+| --- | --- |
+| `command > output.txt` | Ausgabe in Datei umleiten |
+| `command >> output.txt` | Ausgabe an Datei anhängen |
+| `command &> output.txt` | Sowohl stdout als auch stderr umleiten |
+| `command1 \| command2` | Ausgabe an einen anderen Befehl weiterleiten (Pipe) |
 
 ```bash
 # Ausgabe in Datei umleiten
@@ -840,41 +544,30 @@ command1 | command2
 
 ### Umgebungseinrichtung: `.bashrc`, `.profile`
 
-Shell-Umgebung und Startskripte konfigurieren.
-
-```bash
-# Bash-Konfiguration bearbeiten
-nano ~/.bashrc
-# Konfiguration neu laden
-source ~/.bashrc
-# Umgebungsvariable setzen
-export VARIABLE=value
-# Zu PATH hinzufügen
-export PATH=$PATH:/new/path
-# Umgebungsvariablen anzeigen
-printenv
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `nano ~/.bashrc` | Bash-Konfiguration bearbeiten |
+| `source ~/.bashrc` | Konfiguration neu laden |
+| `export VARIABLE=value` | Umgebungsvariable setzen |
+| `export PATH=$PATH:/new/path` | Zu PATH hinzufügen |
+| `printenv` | Umgebungsvariablen anzeigen |
 
 ## Systeminstallation & Einrichtung
 
 ### Distributionsoptionen: Ubuntu, CentOS, Debian
 
-Linux-Distributionen für unterschiedliche Anwendungsfälle auswählen und installieren.
-
-```bash
-# Ubuntu Server
-wget ubuntu-server.iso
-# CentOS Stream
-wget centos-stream.iso
-# Debian Stable
-wget debian.iso
-# ISO-Integrität überprüfen
-sha256sum linux.iso
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `wget ubuntu-server.iso` | Ubuntu Server |
+| `wget centos-stream.iso` | CentOS Stream |
+| `wget debian.iso` | Debian Stable |
+| `sha256sum linux.iso` | ISO-Integrität überprüfen |
 
 ### Boot & Installation: USB, Netzwerk
 
-Bootfähige Medien erstellen und Systeminstallation durchführen.
+| Befehl | Aufgabe |
+| --- | --- |
+| `dd if=linux.iso of=/dev/sdX bs=4M` | Bootfähiges USB erstellen (Linux) |
 
 ```bash
 # Bootfähiges USB erstellen (Linux)
@@ -887,7 +580,9 @@ dd if=linux.iso of=/dev/sdX bs=4M
 
 ### Erste Konfiguration: Benutzer, Netzwerk, SSH
 
-Grundlegende Systemkonfiguration nach der Installation einrichten.
+| Befehl | Aufgabe |
+| --- | --- |
+| `hostnamectl set-hostname newname` | Hostnamen festlegen |
 
 ```bash
 # Hostnamen festlegen
@@ -906,75 +601,53 @@ ufw allow ssh
 
 ### Firewall-Konfiguration: `ufw`, `iptables`
 
-Firewall-Regeln konfigurieren, um das System vor Netzwerkbedrohungen zu schützen.
-
-```bash
-# UFW-Firewall aktivieren
-ufw enable
-# Bestimmten Port zulassen
-ufw allow 22/tcp
-# Dienst nach Namen zulassen
-ufw allow ssh
-# Zugriff verweigern
-ufw deny 23
-# Firewall-Status anzeigen
-ufw status verbose
-# Erweiterte Regeln mit iptables
-iptables -L
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `ufw enable` | UFW-Firewall aktivieren |
+| `ufw allow 22/tcp` | Bestimmten Port zulassen |
+| `ufw allow ssh` | Dienst nach Namen zulassen |
+| `ufw deny 23` | Zugriff verweigern |
+| `ufw status verbose` | Firewall-Status anzeigen |
+| `iptables -L` | Erweiterte Regeln mit iptables |
 
 ### Dateiintegrität: `checksums`
 
-Dateiintegrität überprüfen und unbefugte Änderungen erkennen.
-
-```bash
-# MD5-Prüfsumme generieren
-md5sum filename
-# SHA256-Prüfsumme generieren
-sha256sum filename
-# Prüfsumme verifizieren
-sha256sum -c checksums.txt
-# Prüfsummen-Datei erstellen
-sha256sum *.txt > checksums.txt
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `md5sum filename` | MD5-Prüfsumme generieren |
+| `sha256sum filename` | SHA256-Prüfsumme generieren |
+| `sha256sum -c checksums.txt` | Prüfsumme verifizieren |
+| `sha256sum *.txt > checksums.txt` | Prüfsummen-Datei erstellen |
 
 ### System-Updates: Sicherheitspatches
 
-Das System durch regelmäßige Updates und Sicherheitspatches aktuell halten.
-
-```bash
-# Ubuntu Sicherheitsupdates
-apt update && apt upgrade
-# Automatische Sicherheitsupdates
-unattended-upgrades
-# CentOS/RHEL Updates
-yum update --security
-# Verfügbare Updates auflisten
-apt list --upgradable
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `apt update && apt upgrade` | Ubuntu Sicherheitsupdates |
+| `unattended-upgrades` | Automatische Sicherheitsupdates |
+| `yum update --security` | CentOS/RHEL Updates |
+| `apt list --upgradable` | Verfügbare Updates auflisten |
 
 ### Protokollüberwachung: Sicherheitsereignisse
 
-Systemprotokolle auf Sicherheitsereignisse und Anomalien überwachen.
-
-```bash
-# Authentifizierungs-Protokolle überwachen
-tail -f /var/log/auth.log
-# Fehlgeschlagene Anmeldeversuche prüfen
-grep "Failed password" /var/log/auth.log
-# Systemprotokolle überwachen
-tail -f /var/log/syslog
-# Anmeldehistorie prüfen
-last
-# Nach verdächtigen Aktivitäten suchen
-journalctl -p err
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `tail -f /var/log/auth.log` | Authentifizierungs-Protokolle überwachen |
+| `grep "Failed password" /var/log/auth.log` | Fehlgeschlagene Anmeldeversuche prüfen |
+| `tail -f /var/log/syslog` | Systemprotokolle überwachen |
+| `last` | Anmeldehistorie prüfen |
+| `journalctl -p err` | Nach verdächtigen Aktivitäten suchen |
 
 ## Fehlerbehebung & Wiederherstellung
 
 ### Boot-Probleme: GRUB-Wiederherstellung
 
-Probleme mit dem Bootloader und dem Kernel beheben.
+| Befehl | Aufgabe |
+| --- | --- |
+| `mount /dev/sda1 /mnt` | Root-Dateisystem einbinden |
+| `chroot /mnt` | In das System wechseln (chroot) |
+| `grub-install /dev/sda` | GRUB neu installieren |
+| `update-grub` | GRUB-Konfiguration aktualisieren |
 
 ```bash
 # Im Rettungsmodus booten
@@ -991,60 +664,41 @@ update-grub
 
 ### Dateisystemreparatur: `fsck`
 
-Dateisystemfehler überprüfen und reparieren.
-
-```bash
-# Dateisystem prüfen
-fsck /dev/sda1
-# Dateisystemprüfung erzwingen
-fsck -f /dev/sda1
-# Automatische Reparatur
-fsck -y /dev/sda1
-# Alle gemounteten Dateisysteme prüfen
-fsck -A
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `fsck /dev/sda1` | Dateisystem prüfen |
+| `fsck -f /dev/sda1` | Dateisystemprüfung erzwingen |
+| `fsck -y /dev/sda1` | Automatische Reparatur |
+| `fsck -A` | Alle gemounteten Dateisysteme prüfen |
 
 ### Dienstprobleme: `systemctl`
 
-Dienstbezogene Probleme diagnostizieren und beheben.
-
-```bash
-# Dienststatus prüfen
-systemctl status servicename
-# Dienstprotokolle anzeigen
-journalctl -u servicename
-# Fehlgeschlagenen Dienst neu starten
-systemctl restart servicename
-# Dienst beim Booten aktivieren
-systemctl enable servicename
-# Fehlgeschlagene Dienste auflisten
-systemctl --failed
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `systemctl status servicename` | Dienststatus prüfen |
+| `journalctl -u servicename` | Dienstprotokolle anzeigen |
+| `systemctl restart servicename` | Fehlgeschlagenen Dienst neu starten |
+| `systemctl enable servicename` | Dienst beim Booten aktivieren |
+| `systemctl --failed` | Fehlgeschlagene Dienste auflisten |
 
 ### Leistungsprobleme: Ressourcenanalyse
 
-Systemleistungsengpässe identifizieren und beheben.
-
-```bash
-# Speicherplatz prüfen
-df -h
-# E/A-Nutzung überwachen
-iotop
-# Speichernutzung prüfen
-free -h
-# CPU-Auslastung identifizieren
-top
-# Geöffnete Dateien auflisten
-lsof
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `df -h` | Speicherplatz prüfen |
+| `iotop` | E/A-Nutzung überwachen |
+| `free -h` | Speichernutzung prüfen |
+| `top` | CPU-Auslastung identifizieren |
+| `lsof` | Geöffnete Dateien auflisten |
 
 ## Relevante Links
 
-- <router-link to="/shell">Shell Spickzettel</router-link>
-- <router-link to="/rhel">Red Hat Enterprise Linux Spickzettel</router-link>
-- <router-link to="/docker">Docker Spickzettel</router-link>
-- <router-link to="/kubernetes">Kubernetes Spickzettel</router-link>
-- <router-link to="/git">Git Spickzettel</router-link>
-- <router-link to="/ansible">Ansible Spickzettel</router-link>
-- <router-link to="/devops">DevOps Spickzettel</router-link>
-- <router-link to="/cybersecurity">Cybersicherheit Spickzettel</router-link>
+- [Shell Spickzettel](./shell.md)
+- [tmux Cheat Sheet](./tmux.md)
+- [Red Hat Enterprise Linux Spickzettel](./rhel.md)
+- [Docker Spickzettel](./docker.md)
+- [Kubernetes Spickzettel](./kubernetes.md)
+- [Git Spickzettel](./git.md)
+- [Ansible Spickzettel](./ansible.md)
+- [DevOps Spickzettel](./devops.md)
+- [Cybersicherheit Spickzettel](./cybersecurity.md)

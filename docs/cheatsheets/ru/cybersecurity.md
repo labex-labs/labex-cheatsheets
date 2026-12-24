@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Шпаргалка по кибербезопасности | LabEx'
 description: 'Изучите кибербезопасность с помощью этой комплексной шпаргалки. Краткий справочник по концепциям безопасности, обнаружению угроз, оценке уязвимостей, тестированию на проникновение и лучшим практикам информационной безопасности.'
 pdfUrl: '/cheatsheets/pdf/cybersecurity-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Шпаргалка по кибербезопасности
-</base-title>
+# Шпаргалка по кибербезопасности
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ru/learn/cybersecurity">Изучайте кибербезопасность с практическими лабораториями</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Изучайте кибербезопасность с помощью практических лабораторий и сценариев из реального мира. LabEx предлагает комплексные курсы по кибербезопасности, охватывающие выявление угроз, оценку безопасности, укрепление систем, реагирование на инциденты и методы мониторинга. Научитесь защищать системы и данные от киберугроз, используя отраслевые инструменты и лучшие практики.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Изучайте кибербезопасность с практическими лабораториями](https://labex.io/ru/learn/cybersecurity)
+>
+> Изучайте кибербезопасность с помощью практических лабораторий и сценариев из реального мира. LabEx предлагает комплексные курсы по кибербезопасности, охватывающие выявление угроз, оценку безопасности, укрепление систем, реагирование на инциденты и методы мониторинга. Научитесь защищать системы и данные от киберугроз, используя отраслевые инструменты и лучшие практики.
 
 ## Основы безопасности систем
 
@@ -53,20 +45,16 @@ chmod -R 755 directory/
 ls -la
 ```
 
-<BaseQuiz id="cybersecurity-chmod-1" correct="C">
-  <template #question>
-    Что устанавливает команда <code>chmod 644 file.txt</code> для разрешений файла?
-  </template>
-  
-  <BaseQuizOption value="A">Чтение, запись, выполнение для всех пользователей</BaseQuizOption>
-  <BaseQuizOption value="B">Чтение, запись, выполнение для владельца; чтение для остальных</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Чтение, запись для владельца; чтение для группы и остальных</BaseQuizOption>
-  <BaseQuizOption value="D">Только чтение для всех пользователей</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>chmod 644</code> устанавливает: владелец = 6 (rw-), группа = 4 (r--), остальные = 4 (r--). Это распространенный набор разрешений для файлов, которые должны быть доступны для чтения всем, но доступны для записи только владельцу.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-chmod-1
+Что устанавливает команда `chmod 644 file.txt` для разрешений файла?
+
+- [ ] Чтение, запись, выполнение для всех пользователей
+- [ ] Чтение, запись, выполнение для владельца; чтение для остальных
+- [x] Чтение, запись для владельца; чтение для группы и остальных
+- [ ] Только чтение для всех пользователей
+
+`chmod 644` устанавливает: владелец = 6 (rw-), группа = 4 (r--), остальные = 4 (r--). Это распространенный набор разрешений для файлов, которые должны быть доступны для чтения всем, но доступны для записи только владельцу.
+:::
 
 ### Настройка сетевой безопасности
 
@@ -82,20 +70,16 @@ netstat -tuln
 sudo ss -tuln
 ```
 
-<BaseQuiz id="cybersecurity-firewall-1" correct="B">
-  <template #question>
-    Что делает команда <code>sudo ufw allow 22/tcp</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Блокирует порт 22</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Разрешает TCP-трафик на порту 22 (SSH)</BaseQuizOption>
-  <BaseQuizOption value="C">Включает UDP на порту 22</BaseQuizOption>
-  <BaseQuizOption value="D">Показывает статус брандмауэра</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>ufw allow 22/tcp</code> создает правило брандмауэра, которое разрешает входящие TCP-соединения на порт 22, являющийся портом по умолчанию для SSH. Это важно для удаленного доступа к серверу.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-firewall-1
+Что делает команда `sudo ufw allow 22/tcp`?
+
+- [ ] Блокирует порт 22
+- [x] Разрешает TCP-трафик на порту 22 (SSH)
+- [ ] Включает UDP на порту 22
+- [ ] Показывает статус брандмауэра
+
+`ufw allow 22/tcp` создает правило брандмауэра, которое разрешает входящие TCP-соединения на порт 22, являющийся портом по умолчанию для SSH. Это важно для удаленного доступа к серверу.
+:::
 
 ### Обновления системы и исправления
 
@@ -137,20 +121,16 @@ sudo journalctl -f
 grep "Failed password" /var/log/auth.log
 ```
 
-<BaseQuiz id="cybersecurity-logs-1" correct="A">
-  <template #question>
-    Что делает команда <code>tail -f /var/log/auth.log</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Отслеживает файл журнала аутентификации в реальном времени</BaseQuizOption>
-  <BaseQuizOption value="B">Показывает только неудачные попытки входа</BaseQuizOption>
-  <BaseQuizOption value="C">Удаляет старые записи журнала</BaseQuizOption>
-  <BaseQuizOption value="D">Архивирует файл журнала</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Флаг <code>-f</code> заставляет <code>tail</code> следить за файлом, отображая новые записи журнала по мере их записи. Это полезно для мониторинга событий аутентификации и инцидентов безопасности в реальном времени.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-logs-1
+Что делает команда `tail -f /var/log/auth.log`?
+
+- [x] Отслеживает файл журнала аутентификации в реальном времени
+- [ ] Показывает только неудачные попытки входа
+- [ ] Удаляет старые записи журнала
+- [ ] Архивирует файл журнала
+
+Флаг `-f` заставляет `tail` следить за файлом, отображая новые записи журнала по мере их записи. Это полезно для мониторинга событий аутентификации и инцидентов безопасности в реальном времени.
+:::
 
 ## Безопасность паролей и аутентификация
 
@@ -805,11 +785,11 @@ sudo apt update && sudo apt install elasticsearch
 
 ## Соответствующие ссылки
 
-- <router-link to="/linux">Шпаргалка по Linux</router-link>
-- <router-link to="/shell">Шпаргалка по Shell</router-link>
-- <router-link to="/kali">Шпаргалка по Kali Linux</router-link>
-- <router-link to="/nmap">Шпаргалка по Nmap</router-link>
-- <router-link to="/wireshark">Шпаргалка по Wireshark</router-link>
-- <router-link to="/hydra">Шпаргалка по Hydra</router-link>
-- <router-link to="/devops">Шпаргалка по DevOps</router-link>
-- <router-link to="/git">Шпаргалка по Git</router-link>
+- [Шпаргалка по Linux](./linux.md)
+- [Шпаргалка по Shell](./shell.md)
+- [Шпаргалка по Kali Linux](./kali.md)
+- [Шпаргалка по Nmap](./nmap.md)
+- [Шпаргалка по Wireshark](./wireshark.md)
+- [Шпаргалка по Hydra](./hydra.md)
+- [Шпаргалка по DevOps](./devops.md)
+- [Шпаргалка по Git](./git.md)

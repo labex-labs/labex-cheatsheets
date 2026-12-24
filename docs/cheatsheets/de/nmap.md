@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Nmap Befehle Spickzettel | LabEx'
 description: 'Nmap Befehle Spickzettel für Netzwerk-Scanning. Schnelle Referenz für Host-Erkennung, Port-Scans, Service-Erkennung, OS-Erkennung, NSE-Skripte, Ausgabeformate und Sicherheitsaudits.'
 pdfUrl: '/cheatsheets/pdf/nmap-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Nmap Befehle Spickzettel
-</base-title>
+# Nmap Befehle Spickzettel
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/de/learn/nmap">Nmap-Befehle mit praktischen Labs üben</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Nutzen Sie diesen Nmap Befehle Spickzettel als schnelle Referenz für Netzwerkerkennung, TCP- und UDP-Port-Scans, Service-/Versionserkennung, OS-Fingerprinting, Timing-Steuerung, NSE-Skripte, Schwachstellenprüfungen, Ausgabeformate und praktische Sicherheitsaudits.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Nmap-Befehle mit praktischen Labs üben](https://labex.io/de/learn/nmap)
+>
+> Nutzen Sie diesen Nmap Befehle Spickzettel als schnelle Referenz für Netzwerkerkennung, TCP- und UDP-Port-Scans, Service-/Versionserkennung, OS-Fingerprinting, Timing-Steuerung, NSE-Skripte, Schwachstellenprüfungen, Ausgabeformate und praktische Sicherheitsaudits.
 
 ## Installation & Einrichtung
 
@@ -85,20 +77,16 @@ nmap 192.168.1.1 192.168.1.5
 192.168.1.10
 ```
 
-<BaseQuiz id="nmap-scan-1" correct="A">
-  <template #question>
-    Was bewirkt ein einfacher <code>nmap 192.168.1.1</code> Scan standardmäßig?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Scannt die 1000 häufigsten TCP-Ports</BaseQuizOption>
-  <BaseQuizOption value="B">Scannt alle 65535 Ports</BaseQuizOption>
-  <BaseQuizOption value="C">Führt nur Host-Discovery durch</BaseQuizOption>
-  <BaseQuizOption value="D">Scannt nur Port 80</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Standardmäßig scannt Nmap die 1000 häufigsten TCP-Ports. Um alle Ports zu scannen, verwenden Sie <code>-p-</code> oder geben Sie spezifische Ports mit <code>-p 80,443,22</code> an.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-scan-1
+Was bewirkt ein einfacher `nmap 192.168.1.1` Scan standardmäßig?
+
+- [x] Scannt die 1000 häufigsten TCP-Ports
+- [ ] Scannt alle 65535 Ports
+- [ ] Führt nur Host-Discovery durch
+- [ ] Scannt nur Port 80
+
+Standardmäßig scannt Nmap die 1000 häufigsten TCP-Ports. Um alle Ports zu scannen, verwenden Sie `-p-` oder geben Sie spezifische Ports mit `-p 80,443,22` an.
+:::
 
 ### Netzwerkbereichs-Scan
 
@@ -143,20 +131,16 @@ nmap -Pn 192.168.1.1
 nmap -PE 192.168.1.0/24
 ```
 
-<BaseQuiz id="nmap-ping-1" correct="A">
-  <template #question>
-    Was bewirkt <code>nmap -sn</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Führt nur Host-Discovery ohne Port-Scanning durch</BaseQuizOption>
-  <BaseQuizOption value="B">Scannt alle Ports auf dem Ziel</BaseQuizOption>
-  <BaseQuizOption value="C">Führt einen Stealth-Scan durch</BaseQuizOption>
-  <BaseQuizOption value="D">Scannt nur UDP-Ports</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Das Flag <code>-sn</code> weist Nmap an, nur die Host-Discovery (Ping-Scan) durchzuführen, ohne Ports zu scannen. Dies ist nützlich, um schnell zu identifizieren, welche Hosts in einem Netzwerk online sind.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-ping-1
+Was bewirkt `nmap -sn`?
+
+- [x] Führt nur Host-Discovery ohne Port-Scanning durch
+- [ ] Scannt alle Ports auf dem Ziel
+- [ ] Führt einen Stealth-Scan durch
+- [ ] Scannt nur UDP-Ports
+
+Das Flag `-sn` weist Nmap an, nur die Host-Discovery (Ping-Scan) durchzuführen, ohne Ports zu scannen. Dies ist nützlich, um schnell zu identifizieren, welche Hosts in einem Netzwerk online sind.
+:::
 
 ### TCP Ping-Techniken
 
@@ -180,20 +164,18 @@ Verwenden Sie UDP-Pakete für die Host-Discovery.
 nmap -PU53,67,68,137 192.168.1.0/24
 ```
 
-<BaseQuiz id="nmap-udp-1" correct="B">
-  <template #question>
-    Warum sollte man UDP Ping anstelle von ICMP Ping verwenden?
-  </template>
-  
-  <BaseQuizOption value="A">UDP Ping ist immer schneller</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Einige Netzwerke blockieren ICMP, erlauben aber UDP-Pakete</BaseQuizOption>
-  <BaseQuizOption value="C">UDP Ping scannt Ports automatisch</BaseQuizOption>
-  <BaseQuizOption value="D">UDP Ping funktioniert nur in lokalen Netzwerken</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    UDP Ping kann nützlich sein, wenn ICMP durch Firewalls blockiert wird. Viele Netzwerke erlauben UDP-Pakete an gängige Ports (wie DNS Port 53), selbst wenn ICMP gefiltert wird, was UDP Ping für die Host-Discovery effektiv macht.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-udp-1
+Warum sollte man UDP Ping anstelle von ICMP Ping verwenden?
+
+- [ ] UDP Ping ist immer schneller
+- [x] Einige Netzwerke blockieren ICMP, erlauben aber UDP-Pakete
+- [ ] UDP Ping scannt Ports automatisch
+- [ ] UDP Ping funktioniert nur in lokalen Netzwerken
+
+UDP Ping kann nützlich sein, wenn ICMP durch Firewalls blockiert wird. Viele Netzwerke erlauben UDP-Pakete an gängige Ports (wie DNS Port 53), selbst wenn ICMP gefiltert wird, was UDP Ping für die Host-Discovery effektiv macht.
+:::
+
+```bash
 # UDP Ping an Standard-Ports
 nmap -PU 192.168.1.0/24
 ```
@@ -699,11 +681,11 @@ nmap --host-timeout 10m 192.168.1.0/24
 
 ## Relevante Links
 
-- <router-link to="/wireshark">Wireshark Spickzettel</router-link>
-- <router-link to="/kali">Kali Linux Spickzettel</router-link>
-- <router-link to="/cybersecurity">Cybersicherheit Spickzettel</router-link>
-- <router-link to="/linux">Linux Spickzettel</router-link>
-- <router-link to="/shell">Shell Spickzettel</router-link>
-- <router-link to="/network">Netzwerk Spickzettel</router-link>
-- <router-link to="/devops">DevOps Spickzettel</router-link>
-- <router-link to="/docker">Docker Spickzettel</router-link>
+- [Wireshark Spickzettel](./wireshark.md)
+- [Kali Linux Spickzettel](./kali.md)
+- [Cybersicherheit Spickzettel](./cybersecurity.md)
+- [Linux Spickzettel](./linux.md)
+- [Shell Spickzettel](./shell.md)
+- [Netzwerk Spickzettel](./linux.md#netzwerkoperationen)
+- [DevOps Spickzettel](./devops.md)
+- [Docker Spickzettel](./docker.md)

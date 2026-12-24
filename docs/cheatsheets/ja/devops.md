@@ -1,159 +1,116 @@
 ---
+reference: commands
 title: 'DevOps チートシート | LabEx'
 description: 'この包括的なチートシートで DevOps プラクティスを習得。CI/CD、自動化、IaC、監視、コンテナ化、最新のソフトウェアデリバリーワークフローのクイックリファレンス。'
 pdfUrl: '/cheatsheets/pdf/devops-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-DevOps チートシート
-</base-title>
+# DevOps チートシート
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ja/learn/devops">ハンズオンラボで DevOps を学ぶ</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-ハンズオンラボと現実世界のシナリオを通じて DevOps プラクティスを学びましょう。LabEx は、必須のオペレーション、インフラストラクチャ管理、CI/CD パイプライン、コンテナ化、モニタリング、自動化を網羅した包括的な DevOps コースを提供します。アプリケーションのデプロイ、コードとしてのインフラストラクチャ管理、ワークフローの自動化、効率的なソフトウェア配信のための最新の DevOps プラクティスの実装を学びます。
-</base-disclaimer-content>
-</base-disclaimer>
+> [ハンズオンラボで DevOps を学ぶ](https://labex.io/ja/learn/devops)
+>
+> ハンズオンラボと現実世界のシナリオを通じて DevOps プラクティスを学びましょう。LabEx は、必須のオペレーション、インフラストラクチャ管理、CI/CD パイプライン、コンテナ化、モニタリング、自動化を網羅した包括的な DevOps コースを提供します。アプリケーションのデプロイ、コードとしてのインフラストラクチャ管理、ワークフローの自動化、効率的なソフトウェア配信のための最新の DevOps プラクティスの実装を学びます。
 
 ## Infrastructure as Code (IaC)
 
 ### Terraform: インフラストラクチャプロビジョニング
 
-宣言的な設定言語を使用してインフラストラクチャを定義し、プロビジョニングします。
+<!-- quick: terraform validate -->
 
-```bash
-# Terraformの初期化
-terraform init
-# インフラストラクチャ変更の計画
-terraform plan
-# インフラストラクチャ変更の適用
-terraform apply
-# インフラストラクチャの破棄
-terraform destroy
-# 設定ファイルのフォーマット
-terraform fmt
-# 設定の検証
-terraform validate
-```
+| コマンド | 操作 |
+| --- | --- |
+| `terraform init` | Terraformの初期化 |
+| `terraform plan` | インフラストラクチャ変更の計画 |
+| `terraform apply` | インフラストラクチャ変更の適用 |
+| `terraform destroy` | インフラストラクチャの破棄 |
+| `terraform fmt` | 設定ファイルのフォーマット |
+| `terraform validate` | 設定の検証 |
 
-<BaseQuiz id="devops-terraform-1" correct="B">
-  <template #question>
-    <code>terraform plan</code>は何をしますか？
-  </template>
-  
-  <BaseQuizOption value="A">インフラストラクチャの変更を即座に適用する</BaseQuizOption>
-  <BaseQuizOption value="B" correct>適用せずに、何が変更されるかを表示する</BaseQuizOption>
-  <BaseQuizOption value="C">すべてのインフラストラクチャを破棄する</BaseQuizOption>
-  <BaseQuizOption value="D">Terraform を初期化する</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>terraform plan</code>は、<code>terraform apply</code>を実行したときに Terraform が何を行うかを示す実行計画を作成します。これは、適用前に変更を確認するのに役立つドライランです。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz devops-terraform-1
+`terraform plan`は何をしますか？
+
+- [ ] インフラストラクチャの変更を即座に適用する
+- [x] 適用せずに、何が変更されるかを表示する
+- [ ] すべてのインフラストラクチャを破棄する
+- [ ] Terraform を初期化する
+
+`terraform plan`は、`terraform apply`を実行したときに Terraform が何を行うかを示す実行計画を作成します。これは、適用前に変更を確認するのに役立つドライランです。
+:::
 
 ### Ansible: 構成管理
 
-アプリケーションのデプロイと構成管理を自動化します。
+<!-- quick: ansible --version -->
 
-```bash
-# プレイブックの実行
-ansible-playbook site.yml
-# 特定のホストでプレイブックを実行
-ansible-playbook -i inventory site.yml
-# 構文チェック
-ansible-playbook --syntax-check site.yml
-# 特定のユーザーで実行
-ansible-playbook -u ubuntu site.yml
-```
+| コマンド | 操作 |
+| --- | --- |
+| `ansible-playbook site.yml` | プレイブックの実行 |
+| `ansible-playbook -i inventory site.yml` | 特定のホストでプレイブックを実行 |
+| `ansible-playbook --syntax-check site.yml` | 構文チェック |
+| `ansible-playbook -u ubuntu site.yml` | 特定のユーザーで実行 |
 
 ### CloudFormation: AWS ネイティブ IaC
 
-JSON/YAMLテンプレートを使用してAWSリソースをプロビジョニングします。
-
-```bash
-# スタックの作成
-aws cloudformation create-stack --stack-name mystack --template-body file://template.yml
-# スタックの更新
-aws cloudformation update-stack --stack-name mystack --template-body file://template.yml
-# スタックの削除
-aws cloudformation delete-stack --stack-name mystack
-```
+| コマンド | 操作 |
+| --- | --- |
+| `aws cloudformation create-stack --stack-name mystack --template-body file://template.yml` | スタックの作成 |
+| `aws cloudformation update-stack --stack-name mystack --template-body file://template.yml` | スタックの更新 |
+| `aws cloudformation delete-stack --stack-name mystack` | スタックの削除 |
 
 ## コンテナ管理
 
 ### Docker: コンテナ化
 
-アプリケーションをコンテナでビルド、出荷、実行します。
+<!-- quick: docker compose config --services -->
 
-```bash
-# イメージのビルド
-docker build -t myapp:latest .
-# コンテナの実行
-docker run -d -p 8080:80 myapp:latest
-# 実行中のコンテナの一覧表示
-docker ps
-# コンテナの停止
-docker stop container_id
-# コンテナの削除
-docker rm container_id
-```
+| コマンド | 操作 |
+| --- | --- |
+| `docker build -t myapp:latest .` | イメージのビルド |
+| `docker run -d -p 8080:80 myapp:latest` | コンテナの実行 |
+| `docker ps` | 実行中のコンテナの一覧表示 |
+| `docker stop container_id` | コンテナの停止 |
+| `docker rm container_id` | コンテナの削除 |
 
 ### Kubernetes: コンテナオーケストレーション
 
-コンテナ化されたアプリケーションを大規模にデプロイおよび管理します。
+<!-- quick: kubectl config get-contexts -->
 
-```bash
-# 設定の適用
-kubectl apply -f deployment.yml
-# Podの取得
-kubectl get pods
-# デプロイメントのスケール
-kubectl scale deployment myapp --replicas=5
-# ログの表示
-kubectl logs pod_name
-# リソースの削除
-kubectl delete -f deployment.yml
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kubectl apply -f deployment.yml` | 設定の適用 |
+| `kubectl get pods` | Podの取得 |
+| `kubectl scale deployment myapp --replicas=5` | デプロイメントのスケール |
+| `kubectl logs pod_name` | ログの表示 |
+| `kubectl delete -f deployment.yml` | リソースの削除 |
 
-<BaseQuiz id="devops-k8s-1" correct="A">
-  <template #question>
-    <code>kubectl apply -f deployment.yml</code>は何をしますか？
-  </template>
-  
-  <BaseQuizOption value="A" correct>YAML ファイルで定義されたリソースを作成または更新する</BaseQuizOption>
-  <BaseQuizOption value="B">クラスタ内のすべてリソースを削除する</BaseQuizOption>
-  <BaseQuizOption value="C">新しいリソースのみを作成する</BaseQuizOption>
-  <BaseQuizOption value="D">適用せずに作成されるものを表示する</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>kubectl apply</code>は、存在しない場合はリソースを作成し、存在する場合は更新する宣言的なコマンドです。べき等性があるため、安全に複数回実行できます。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz devops-k8s-1
+`kubectl apply -f deployment.yml`は何をしますか？
+
+- [x] YAML ファイルで定義されたリソースを作成または更新する
+- [ ] クラスタ内のすべてリソースを削除する
+- [ ] 新しいリソースのみを作成する
+- [ ] 適用せずに作成されるものを表示する
+
+`kubectl apply`は、存在しない場合はリソースを作成し、存在する場合は更新する宣言的なコマンドです。べき等性があるため、安全に複数回実行できます。
+:::
 
 ### Helm: Kubernetes パッケージマネージャー
 
-チャートを使用して Kubernetes アプリケーションを管理します。
+<!-- quick: helm list -->
 
-```bash
-# チャートのインストール
-helm install myrelease stable/nginx
-# リリースのアップグレード
-helm upgrade myrelease stable/nginx
-# リリースの一覧表示
-helm list
-# リリースのアンインストール
-helm uninstall myrelease
-```
+| コマンド | 操作 |
+| --- | --- |
+| `helm install myrelease stable/nginx` | チャートのインストール |
+| `helm upgrade myrelease stable/nginx` | リリースのアップグレード |
+| `helm list` | リリースの一覧表示 |
+| `helm uninstall myrelease` | リリースのアンインストール |
 
 ## CI/CDパイプライン管理
 
 ### Jenkins: ビルド自動化
 
-継続的インテグレーションパイプラインを設定および管理します。
+| コマンド | 操作 |
+| --- | --- |
+| `pipeline { agent any; stages { stage("Build") { steps { echo "Build" } } } }` | 継続的インテグレーションパイプラインを設定および管理します。 |
 
 ```groovy
 // Jenkinsfileの例
@@ -181,7 +138,9 @@ pipeline {
 
 ### GitHub Actions: クラウド CI/CD
 
-GitHub リポジトリから直接ワークフローを自動化します。
+| コマンド | 操作 |
+| --- | --- |
+| `runs-on: ubuntu-latest` | GitHub リポジトリから直接ワークフローを自動化します。 |
 
 ```yaml
 # .github/workflows/ci.yml
@@ -202,7 +161,9 @@ jobs:
 
 ### GitLab CI: 統合された DevOps
 
-GitLab の組み込み CI/CD 機能を使用して、完全な DevOps ワークフローを実現します。
+| コマンド | 操作 |
+| --- | --- |
+| `stages: [build, test, deploy]` | GitLab の組み込み CI/CD 機能を使用して、完全な DevOps ワークフローを実現します。 |
 
 ```yaml
 # .gitlab-ci.yml
@@ -224,62 +185,45 @@ test_job:
 
 ### Git: バージョン管理システム
 
-変更を追跡し、コード開発でのコラボレーションを行います。
+<!-- quick: git status -sb -->
 
-```bash
-# リポジトリのクローン
-git clone https://github.com/user/repo.git
-# ステータスの確認
-git status
-# 変更の追加
-git add .
-# 変更のコミット
-git commit -m "Add feature"
-# リモートへのプッシュ
-git push origin main
-# 最新の変更のプル
-git pull origin main
-```
+| コマンド | 操作 |
+| --- | --- |
+| `git clone https://github.com/user/repo.git` | リポジトリのクローン |
+| `git status` | ステータスの確認 |
+| `git add .` | 変更の追加 |
+| `git commit -m "Add feature"` | 変更のコミット |
+| `git push origin main` | リモートへのプッシュ |
+| `git pull origin main` | 最新の変更のプル |
 
-<BaseQuiz id="devops-git-1" correct="D">
-  <template #question>
-    <code>git pull</code>と<code>git fetch</code>の違いは何ですか？
-  </template>
-  
-  <BaseQuizOption value="A">違いはない</BaseQuizOption>
-  <BaseQuizOption value="B">git pull は変更をプッシュし、git fetch は変更をプルする</BaseQuizOption>
-  <BaseQuizOption value="C">git pull はローカルで機能し、git fetch はリモートで機能する</BaseQuizOption>
-  <BaseQuizOption value="D" correct>git fetch はマージせずに変更をダウンロードし、git pull は変更をダウンロードしてマージする</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>git fetch</code>はリモートリポジトリから変更をダウンロードしますが、現在のブランチにはマージしません。<code>git pull</code>は両方の操作を実行します：フェッチしてから変更をマージします。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz devops-git-1
+`git pull`と`git fetch`の違いは何ですか？
+
+- [ ] 違いはない
+- [ ] git pull は変更をプッシュし、git fetch は変更をプルする
+- [ ] git pull はローカルで機能し、git fetch はリモートで機能する
+- [x] git fetch はマージせずに変更をダウンロードし、git pull は変更をダウンロードしてマージする
+
+`git fetch`はリモートリポジトリから変更をダウンロードしますが、現在のブランチにはマージしません。`git pull`は両方の操作を実行します：フェッチしてから変更をマージします。
+:::
 
 ### ブランチ管理
 
-異なる開発ストリームとリリースを管理します。
-
-```bash
-# ブランチの作成
-git checkout -b feature-branch
-# ブランチのマージ
-git merge feature-branch
-# ブランチの一覧表示
-git branch -a
-# ブランチの切り替え
-git checkout main
-# ブランチの削除
-git branch -d feature-branch
-# 以前のコミットにリセット
-git reset --hard HEAD~1
-# コミット履歴の表示
-git log --oneline
-```
+| コマンド | 操作 |
+| --- | --- |
+| `git checkout -b feature-branch` | ブランチの作成 |
+| `git merge feature-branch` | ブランチのマージ |
+| `git branch -a` | ブランチの一覧表示 |
+| `git checkout main` | ブランチの切り替え |
+| `git branch -d feature-branch` | ブランチの削除 |
+| `git reset --hard HEAD~1` | 以前のコミットにリセット |
+| `git log --oneline` | コミット履歴の表示 |
 
 ### GitHub: コードホスティングとコラボレーション
 
-リポジトリをホストし、共同開発を管理します。
+| コマンド | 操作 |
+| --- | --- |
+| `gh pr list` | リポジトリをホストし、共同開発を管理します。 |
 
 ```bash
 # GitHub CLI コマンド
@@ -297,7 +241,9 @@ git push -u origin feature-branch
 
 ### コードレビューと品質
 
-ピアレビューと自動チェックを通じてコード品質を保証します。
+| コマンド | 操作 |
+| --- | --- |
+| `gh pr diff` | ピアレビューと自動チェックを通じてコード品質を保証します。 |
 
 ```bash
 # プリコミットフックの例
@@ -314,7 +260,9 @@ fi
 
 ### Prometheus: メトリクス収集
 
-時系列データを使用してシステムおよびアプリケーションのメトリクスを監視します。
+| コマンド | 操作 |
+| --- | --- |
+| `rate(http_requests_total[5m])` | 時系列データを使用してシステムおよびアプリケーションのメトリクスを監視します。 |
 
 ```promql
 # CPU使用率
@@ -331,7 +279,9 @@ ALERT HighCPUUsage
 
 ### Grafana: 視覚化ダッシュボード
 
-監視データのためのダッシュボードと視覚化を作成します。
+| コマンド | 操作 |
+| --- | --- |
+| `grafana-server -v` | 監視データのためのダッシュボードと視覚化を作成します。 |
 
 ```bash
 # ダッシュボードの作成
@@ -344,7 +294,9 @@ curl http://admin:admin@localhost:3000/api/dashboards/uid/dashboard-uid
 
 ### ELK Stack: ログ管理
 
-インフラストラクチャ全体でログデータを収集、検索、分析します。
+| コマンド | 操作 |
+| --- | --- |
+| `GET /_cluster/health` | インフラストラクチャ全体でログデータを収集、検索、分析します。 |
 
 ```json
 # Elasticsearchクエリ
@@ -400,7 +352,12 @@ statsd.histogram('web.response_time', 0.75)
 
 ### AWS CLI: Amazon Web Services
 
-コマンドラインから AWS サービスと対話します。
+| コマンド | 操作 |
+| --- | --- |
+| `aws configure` | AWS CLIの設定 |
+| `aws ec2 describe-instances` | EC2インスタンスの一覧表示 |
+| `aws s3 mb s3://my-bucket-name` | S3バケットの作成 |
+| `aws ecs list-services --cluster my-cluster` | 実行中のサービスの一覧表示 |
 
 ```bash
 # AWS CLIの設定
@@ -417,7 +374,11 @@ aws ecs list-services --cluster my-cluster
 
 ### Azure CLI: Microsoft Azure
 
-Azure リソースとサービスを管理します。
+| コマンド | 操作 |
+| --- | --- |
+| `az login` | Azureへのログイン |
+| `az group create --name myResourceGroup --location eastus` | リソースグループの作成 |
+| `az webapp list` | Webアプリの一覧表示 |
 
 ```bash
 # Azureへのログイン
@@ -432,24 +393,20 @@ az webapp list
 
 ### Google Cloud: GCP
 
-Google Cloud Platform でアプリケーションをデプロイおよび管理します。
-
-```bash
-# GCP認証
-gcloud auth login
-# プロジェクトの設定
-gcloud config set project my-project-id
-# App Engineアプリケーションのデプロイ
-gcloud app deploy
-# Compute Engineインスタンスの作成
-gcloud compute instances create my-instance --zone=us-central1-a
-# Kubernetesクラスタの管理
-gcloud container clusters create my-cluster --num-nodes=3
-```
+| コマンド | 操作 |
+| --- | --- |
+| `gcloud auth login` | GCP認証 |
+| `gcloud config set project my-project-id` | プロジェクトの設定 |
+| `gcloud app deploy` | App Engineアプリケーションのデプロイ |
+| `gcloud compute instances create my-instance --zone=us-central1-a` | Compute Engineインスタンスの作成 |
+| `gcloud container clusters create my-cluster --num-nodes=3` | Kubernetesクラスタの管理 |
 
 ### マルチクラウド管理
 
-複数のクラウドプロバイダーにわたるリソースを管理するためのツール。
+| コマンド | 操作 |
+| --- | --- |
+| `bucket = aws.s3.Bucket("my-bucket")` | AWS S3 バケットの作成 |
+| `gcp_bucket = gcp.storage.Bucket("my-gcp-bucket")` | GCP ストレージバケットの作成 |
 
 ```python
 # Pulumi (マルチクラウド IaC)
@@ -465,52 +422,37 @@ gcp_bucket = gcp.storage.Bucket("my-gcp-bucket")
 
 ### HashiCorp Vault: シークレット管理
 
-HashiCorp Vault は、シークレットに安全にアクセスするためのツールです。シークレットとは、API キー、パスワード、証明書など、アクセスを厳密に制御したいすべてのものを指します。
-
-```bash
-# シークレットの書き込み
-vault kv put secret/myapp/config username=myuser password=mypassword
-# シークレットの読み取り
-vault kv get secret/myapp/config
-# シークレットの削除
-vault kv delete secret/myapp/config
-# 認証メソッドの有効化
-vault auth enable kubernetes
-# ポリシーの作成
-vault policy write myapp-policy myapp-policy.hcl
-```
+| コマンド | 操作 |
+| --- | --- |
+| `vault kv put secret/myapp/config username=myuser password=mypassword` | シークレットの書き込み |
+| `vault kv get secret/myapp/config` | シークレットの読み取り |
+| `vault kv delete secret/myapp/config` | シークレットの削除 |
+| `vault auth enable kubernetes` | 認証メソッドの有効化 |
+| `vault policy write myapp-policy myapp-policy.hcl` | ポリシーの作成 |
 
 ### セキュリティスキャン：Trivy & SonarQube
 
-コンテナとコードをスキャンしてセキュリティの脆弱性を検出します。
-
-```bash
-# Trivyコンテナスキャン
-trivy image nginx:latest
-# ファイルシステムのスキャン
-trivy fs /path/to/project
-# SonarQube分析
-sonar-scanner -Dsonar.projectKey=myproject -Dsonar.sources=. -Dsonar.host.url=http://localhost:9000
-```
+| コマンド | 操作 |
+| --- | --- |
+| `trivy image nginx:latest` | Trivyコンテナスキャン |
+| `trivy fs /path/to/project` | ファイルシステムのスキャン |
+| `sonar-scanner -Dsonar.projectKey=myproject -Dsonar.sources=. -Dsonar.host.url=http://localhost:9000` | SonarQube分析 |
 
 ### SSL/TLS証明書管理
 
-安全な通信のために SSL 証明書を管理します。
-
-```bash
-# Certbotを使用したLet's Encrypt
-certbot --nginx -d example.com
-# 証明書の更新
-certbot renew
-# 証明書の有効期限の確認
-openssl x509 -in cert.pem -text -noout | grep "Not After"
-# 自己署名証明書の生成
-openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365
-```
+| コマンド | 操作 |
+| --- | --- |
+| `certbot --nginx -d example.com` | Certbotを使用したLet's Encrypt |
+| `certbot renew` | 証明書の更新 |
+| `openssl x509 -in cert.pem -text -noout \| grep "Not After"` | 証明書の有効期限の確認 |
+| `openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365` | 自己署名証明書の生成 |
 
 ### コンテナセキュリティ
 
-コンテナ化されたアプリケーションとランタイム環境を保護します。
+| コマンド | 操作 |
+| --- | --- |
+| `docker run --user 1000:1000 myapp` | 非rootユーザーとしてコンテナを実行 |
+| `docker scan myapp:latest` | イメージの脆弱性スキャン |
 
 ```bash
 # 非rootユーザーとしてコンテナを実行
@@ -530,56 +472,38 @@ ENTRYPOINT ["java", "-jar", "/app.jar"]
 
 ### システムパフォーマンス監視
 
-サーバーの管理、デプロイの設定、本番環境で発生した問題の修正など、これらのコマンドはより速く、よりスマートに作業するのに役立ちます。
-
-```bash
-# CPUとメモリの使用率
-htop
-# ディスク使用量
-df -h
-# ネットワーク接続
-netstat -tulpn
-# プロセス監視
-ps aux | grep process_name
-# システム負荷
-uptime
-# メモリ詳細
-free -h
-```
+| コマンド | 操作 |
+| --- | --- |
+| `htop` | CPUとメモリの使用率 |
+| `df -h` | ディスク使用量 |
+| `netstat -tulpn` | ネットワーク接続 |
+| `ps aux \| grep process_name` | プロセス監視 |
+| `uptime` | システム負荷 |
+| `free -h` | メモリ詳細 |
 
 ### アプリケーションパフォーマンスチューニング
 
-アプリケーションのパフォーマンスとリソース使用率を最適化します。
-
-```bash
-# JVMパフォーマンス監視
-jstat -gc -t PID 1s
-# Node.jsパフォーマンス
-node --inspect app.js
-# データベースクエリの最適化
-EXPLAIN ANALYZE SELECT * FROM table WHERE condition;
-# Nginxパフォーマンスチューニング
-nginx -t && nginx -s reload
-```
+| コマンド | 操作 |
+| --- | --- |
+| `jstat -gc -t PID 1s` | JVMパフォーマンス監視 |
+| `node --inspect app.js` | Node.jsパフォーマンス |
+| `EXPLAIN ANALYZE SELECT * FROM table WHERE condition;` | データベースクエリの最適化 |
+| `nginx -t && nginx -s reload` | Nginxパフォーマンスチューニング |
 
 ### ロードテストとベンチマーク
 
-さまざまな負荷条件下でアプリケーションのパフォーマンスをテストします。
-
-```bash
-# Apache Bench
-ab -n 1000 -c 10 http://example.com/
-# wrk HTTPベンチマーク
-wrk -t12 -c400 -d30s http://example.com/
-# Artilleryロードテスト
-artillery run load-test.yml
-# Kubernetes水平Podオートスケーラー
-kubectl autoscale deployment myapp --cpu-percent=70 --min=1 --max=10
-```
+| コマンド | 操作 |
+| --- | --- |
+| `ab -n 1000 -c 10 http://example.com/` | Apache Bench |
+| `wrk -t12 -c400 -d30s http://example.com/` | wrk HTTPベンチマーク |
+| `artillery run load-test.yml` | Artilleryロードテスト |
+| `kubectl autoscale deployment myapp --cpu-percent=70 --min=1 --max=10` | Kubernetes水平Podオートスケーラー |
 
 ### データベースパフォーマンス
 
-データベースのパフォーマンスとクエリを監視および最適化します。
+| コマンド | 操作 |
+| --- | --- |
+| `EXPLAIN SELECT * FROM users WHERE id = 1;` | データベースのパフォーマンスとクエリを監視および最適化します。 |
 
 ```sql
 # MySQLパフォーマンス
@@ -602,20 +526,17 @@ redis-cli info memory
 
 ### パッケージマネージャー
 
-システムパッケージマネージャーを使用してツールをインストールします。
-
-```bash
-# Ubuntu/Debian
-apt update && apt install -y docker.io kubectl terraform
-# CentOS/RHEL
-yum install -y docker kubernetes-client terraform
-# macOS Homebrew
-brew install docker kubectl terraform ansible
-```
+| コマンド | 操作 |
+| --- | --- |
+| `apt update && apt install -y docker.io kubectl terraform` | Ubuntu/Debian |
+| `yum install -y docker kubernetes-client terraform` | CentOS/RHEL |
+| `brew install docker kubectl terraform ansible` | macOS Homebrew |
 
 ### コンテナランタイムのインストール
 
-Docker とコンテナオーケストレーションツールを設定します。
+| コマンド | 操作 |
+| --- | --- |
+| `docker info` | Docker とコンテナオーケストレーションツールを設定します。 |
 
 ```bash
 # Dockerのインストール
@@ -629,7 +550,10 @@ chmod +x /usr/local/bin/docker-compose
 
 ### クラウド CLI ツールのインストール
 
-主要なクラウドプロバイダーのコマンドラインインターフェイスをインストールします。
+| コマンド | 操作 |
+| --- | --- |
+| `curl -sL https://aka.ms/InstallAzureCLIDeb \| bash` | Azure CLI |
+| `curl https://sdk.cloud.google.com \| bash` | Google Cloud SDK |
 
 ```bash
 # AWS CLI
@@ -645,7 +569,11 @@ curl https://sdk.cloud.google.com | bash
 
 ### 環境変数管理
 
-異なる環境全体で構成を安全に管理します。
+| コマンド | 操作 |
+| --- | --- |
+| `export $(cat .env \| xargs)` | 環境変数のロード |
+| `docker run -e NODE_ENV=production -e API_KEY=secret myapp` | Docker環境変数 |
+| `kubectl create configmap app-config --from-env-file=.env` | Kubernetes configmap |
 
 ```bash
 # .env ファイルの例
@@ -662,7 +590,10 @@ kubectl create configmap app-config --from-env-file=.env
 
 ### サービスディスカバリと構成
 
-サービスディスカバリと動的構成を管理します。
+| コマンド | 操作 |
+| --- | --- |
+| `consul services register myservice.json` | Consulサービス登録 |
+| `consul health service web` | サービスヘルスチェックの取得 |
 
 ```bash
 # Consulサービス登録
@@ -676,7 +607,9 @@ etcdctl get /config/database/host
 
 ### 開発環境セットアップ
 
-コンテナを使用して一貫した開発環境をセットアップします。
+| コマンド | 操作 |
+| --- | --- |
+| `docker compose up -d` | コンテナを使用して一貫した開発環境をセットアップします。 |
 
 ```dockerfile
 # 開発用Dockerfile
@@ -708,7 +641,9 @@ services:
 
 ### 本番環境の強化
 
-本番環境を保護し、最適化します。
+| コマンド | 操作 |
+| --- | --- |
+| `After=network.target` | 本番環境を保護し、最適化します。 |
 
 ```ini
 # Systemd サービス設定
@@ -730,7 +665,9 @@ WantedBy=multi-user.target
 
 ### Ansible によるインフラストラクチャ自動化
 
-インフラストラクチャのプロビジョニングと構成管理を自動化します。
+| コマンド | 操作 |
+| --- | --- |
+| `terraform plan` | インフラストラクチャのプロビジョニングと構成管理を自動化します。 |
 
 ```yaml
 # Ansible プレイブックの例
@@ -755,7 +692,9 @@ WantedBy=multi-user.target
 
 ### ワークフローオーケストレーション
 
-複雑なワークフローとデータパイプラインをオーケストレートします。
+| コマンド | 操作 |
+| --- | --- |
+| `airflow dags list` | 複雑なワークフローとデータパイプラインをオーケストレートします。 |
 
 ```python
 # Apache Airflow DAG の例
@@ -778,7 +717,9 @@ extract >> transform
 
 ### イベント駆動型自動化
 
-システムイベントと Webhook に基づいて自動化をトリガーします。
+| コマンド | 操作 |
+| --- | --- |
+| `if [ "$1" = "push" ]; then echo "Push received"; fi` | システムイベントと Webhook に基づいて自動化をトリガーします。 |
 
 ```bash
 # GitHub webhookハンドラ
@@ -796,7 +737,9 @@ curl -X POST http://webhook-handler/deploy \
 
 ### ChatOps 統合
 
-共同自動化のために DevOps 操作をチャットプラットフォームと統合します。
+| コマンド | 操作 |
+| --- | --- |
+| `/status` | 共同自動化のために DevOps 操作をチャットプラットフォームと統合します。 |
 
 ```bash
 # Slackボットコマンドの例
@@ -812,11 +755,11 @@ curl -H "Content-Type: application/json" \
 
 ## 関連リンク
 
-- <router-link to="/linux">Linux チートシート</router-link>
-- <router-link to="/shell">Shell チートシート</router-link>
-- <router-link to="/git">Git チートシート</router-link>
-- <router-link to="/docker">Docker チートシート</router-link>
-- <router-link to="/kubernetes">Kubernetes チートシート</router-link>
-- <router-link to="/ansible">Ansible チートシート</router-link>
-- <router-link to="/jenkins">Jenkins チートシート</router-link>
-- <router-link to="/python">Python チートシート</router-link>
+- [Linux チートシート](./linux.md)
+- [Shell チートシート](./shell.md)
+- [Git チートシート](./git.md)
+- [Docker チートシート](./docker.md)
+- [Kubernetes チートシート](./kubernetes.md)
+- [Ansible チートシート](./ansible.md)
+- [Jenkins チートシート](./jenkins.md)
+- [Python チートシート](./python.md)

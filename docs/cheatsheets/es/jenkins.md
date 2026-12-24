@@ -1,29 +1,23 @@
 ---
+reference: commands
 title: 'Chuleta de Jenkins | LabEx'
 description: 'Aprenda CI/CD con Jenkins con esta hoja de trucos completa. Referencia rápida para pipelines, trabajos, plugins, automatización, integración continua y flujos de trabajo DevOps de Jenkins.'
 pdfUrl: '/cheatsheets/pdf/jenkins-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Hoja de Trucos de Jenkins
-</base-title>
+# Hoja de Trucos de Jenkins
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/es/learn/jenkins">Aprenda Jenkins con Laboratorios Prácticos</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Aprenda la automatización CI/CD de Jenkins a través de laboratorios prácticos y escenarios del mundo real. LabEx ofrece cursos completos de Jenkins que cubren operaciones esenciales, creación de pipelines, gestión de plugins, automatización de compilaciones y técnicas avanzadas. Domine Jenkins para construir pipelines eficientes de integración y despliegue continuos para el desarrollo de software moderno.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Aprenda Jenkins con Laboratorios Prácticos](https://labex.io/es/learn/jenkins)
+>
+> Aprenda la automatización CI/CD de Jenkins a través de laboratorios prácticos y escenarios del mundo real. LabEx ofrece cursos completos de Jenkins que cubren operaciones esenciales, creación de pipelines, gestión de plugins, automatización de compilaciones y técnicas avanzadas. Domine Jenkins para construir pipelines eficientes de integración y despliegue continuos para el desarrollo de software moderno.
 
 ## Instalación y Configuración
 
 ### Instalación en Linux
 
-Instalar Jenkins en sistemas Ubuntu/Debian.
+| Comando | Acción |
+| --- | --- |
+| `systemctl status jenkins` | Instalar Jenkins en sistemas Ubuntu/Debian. |
 
 ```bash
 # Actualizar el gestor de paquetes e instalar Java
@@ -46,7 +40,11 @@ sudo systemctl enable jenkins
 
 ### Windows y macOS
 
-Instalar Jenkins usando instaladores o gestores de paquetes.
+| Comando | Acción |
+| --- | --- |
+| `choco install jenkins` | O usar Chocolatey |
+| `brew install jenkins-lts` | macOS: Usar Homebrew |
+| `brew services start jenkins-lts` | Iniciar el servicio de Jenkins |
 
 ```bash
 # Windows: Descargar el instalador de Jenkins desde jenkins.io
@@ -62,7 +60,10 @@ brew services start jenkins-lts
 
 ### Configuración Post-Instalación
 
-Configuración inicial y desbloqueo de Jenkins.
+| Comando | Acción |
+| --- | --- |
+| `sudo cat /var/lib/jenkins/secrets/initialAdminPassword` | Obtener la contraseña de administrador inicial |
+| `docker exec jenkins_container cat /var/jenkins_home/secrets/initialAdminPassword` | O para instalaciones de Docker |
 
 ```bash
 # Obtener la contraseña de administrador inicial
@@ -77,7 +78,10 @@ docker exec jenkins_container cat /var/jenkins_home/secrets/initialAdminPassword
 
 ### Configuración Inicial
 
-Completar el asistente de configuración y crear el usuario administrador.
+| Comando | Acción |
+| --- | --- |
+| `sudo systemctl status jenkins` | Verificar que Jenkins se está ejecutando |
+| `sudo journalctl -u jenkins.service` | Revisar los logs de Jenkins si es necesario |
 
 ```bash
 # Después de desbloquear Jenkins:
@@ -95,18 +99,14 @@ sudo journalctl -u jenkins.service
 
 ### Acceder a Jenkins: Interfaz Web y Configuración de CLI
 
-Acceder a Jenkins a través del navegador y configurar las herramientas CLI.
+<!-- quick: http://localhost:8080 -->
 
-```bash
-# Acceder a la interfaz web de Jenkins
-http://localhost:8080
-# Descargar Jenkins CLI
-wget http://localhost:8080/jnlpJars/jenkins-cli.jar
-# Probar la conexión CLI
-java -jar jenkins-cli.jar -s http://localhost:8080 help
-# Listar comandos disponibles
-java -jar jenkins-cli.jar -s http://localhost:8080 help
-```
+| Comando | Acción |
+| --- | --- |
+| `http://localhost:8080` | Acceder a la interfaz web de Jenkins |
+| `wget http://localhost:8080/jnlpJars/jenkins-cli.jar` | Descargar Jenkins CLI |
+| `java -jar jenkins-cli.jar -s http://localhost:8080 help` | Probar la conexión CLI |
+| `java -jar jenkins-cli.jar -s http://localhost:8080 help` | Listar comandos disponibles |
 
 ### Creación de Trabajos: `create-job` / Interfaz Web
 
@@ -125,52 +125,40 @@ java -jar jenkins-cli.jar -auth usuario:token create-job mi-trabajo < job-config
 
 ### Listar Trabajos: `list-jobs`
 
-Ver todos los trabajos configurados en Jenkins.
-
-```bash
-# Listar todos los trabajos
-java -jar jenkins-cli.jar -auth usuario:token list-jobs
-# Listar trabajos que coinciden con un patrón
-java -jar jenkins-cli.jar -auth usuario:token list-jobs "*test*"
-# Obtener la configuración del trabajo
-java -jar jenkins-cli.jar -auth usuario:token get-job mi-trabajo > job-config.xml
-```
+| Comando | Acción |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth usuario:token list-jobs` | Listar todos los trabajos |
+| `java -jar jenkins-cli.jar -auth usuario:token list-jobs "*test*"` | Listar trabajos que coinciden con un patrón |
+| `java -jar jenkins-cli.jar -auth usuario:token get-job mi-trabajo > job-config.xml` | Obtener la configuración del trabajo |
 
 ## Gestión de Trabajos
 
 ### Compilar Trabajos: `build`
 
-Activar y gestionar compilaciones de trabajos.
+| Comando | Acción |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth usuario:token build mi-trabajo` | Compilar un trabajo |
+| `java -jar jenkins-cli.jar -auth usuario:token build mi-trabajo -p PARAM=valor` | Compilar con parámetros |
+| `java -jar jenkins-cli.jar -auth usuario:token build mi-trabajo -s -v` | Compilar y esperar a que finalice |
+| `java -jar jenkins-cli.jar -auth usuario:token build mi-trabajo -f` | Compilar y seguir la salida de la consola |
 
-```bash
-# Compilar un trabajo
-java -jar jenkins-cli.jar -auth usuario:token build mi-trabajo
-# Compilar con parámetros
-java -jar jenkins-cli.jar -auth usuario:token build mi-trabajo -p PARAM=valor
-# Compilar y esperar a que finalice
-java -jar jenkins-cli.jar -auth usuario:token build mi-trabajo -s -v
-# Compilar y seguir la salida de la consola
-java -jar jenkins-cli.jar -auth usuario:token build mi-trabajo -f
-```
+:::quiz jenkins-build-1
+¿Qué hace la bandera `-s` en `jenkins-cli.jar build mi-trabajo -s`?
 
-<BaseQuiz id="jenkins-build-1" correct="B">
-  <template #question>
-    ¿Qué hace la bandera <code>-s</code> en <code>jenkins-cli.jar build mi-trabajo -s</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Omite la compilación</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Espera a que la compilación finalice (síncrono)</BaseQuizOption>
-  <BaseQuizOption value="C">Muestra el estado de la compilación</BaseQuizOption>
-  <BaseQuizOption value="D">Detiene la compilación</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    La bandera <code>-s</code> hace que el comando de compilación sea síncrono, lo que significa que espera a que la compilación finalice antes de devolver el control. Sin ella, el comando se devuelve inmediatamente después de activar la compilación.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Omite la compilación
+- [x] Espera a que la compilación finalice (síncrono)
+- [ ] Muestra el estado de la compilación
+- [ ] Detiene la compilación
+
+La bandera `-s` hace que el comando de compilación sea síncrono, lo que significa que espera a que la compilación finalice antes de devolver el control. Sin ella, el comando se devuelve inmediatamente después de activar la compilación.
+:::
 
 ### Control de Trabajos: `enable-job` / `disable-job`
 
-Habilitar o deshabilitar trabajos.
+| Comando | Acción |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth usuario:token enable-job mi-trabajo` | Habilitar un trabajo |
+| `java -jar jenkins-cli.jar -auth usuario:token disable-job mi-trabajo` | Deshabilitar un trabajo |
 
 ```bash
 # Habilitar un trabajo
@@ -182,20 +170,16 @@ java -jar jenkins-cli.jar -auth usuario:token disable-job mi-trabajo
 # Buscar el botón "Deshabilitar/Habilitar"
 ```
 
-<BaseQuiz id="jenkins-job-control-1" correct="B">
-  <template #question>
-    ¿Qué sucede cuando se deshabilita un trabajo de Jenkins?
-  </template>
-  
-  <BaseQuizOption value="A">El trabajo se elimina permanentemente</BaseQuizOption>
-  <BaseQuizOption value="B" correct>La configuración del trabajo se conserva pero no se ejecutará automáticamente</BaseQuizOption>
-  <BaseQuizOption value="C">El trabajo se mueve a una carpeta diferente</BaseQuizOption>
-  <BaseQuizOption value="D">Se elimina todo el historial de compilaciones</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Deshabilitar un trabajo evita que se ejecute automáticamente (compilaciones programadas, activadores, etc.) pero conserva la configuración del trabajo y el historial de compilaciones. Se puede volver a habilitar más tarde.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz jenkins-job-control-1
+¿Qué sucede cuando se deshabilita un trabajo de Jenkins?
+
+- [ ] El trabajo se elimina permanentemente
+- [x] La configuración del trabajo se conserva pero no se ejecutará automáticamente
+- [ ] El trabajo se mueve a una carpeta diferente
+- [ ] Se elimina todo el historial de compilaciones
+
+Deshabilitar un trabajo evita que se ejecute automáticamente (compilaciones programadas, activadores, etc.) pero conserva la configuración del trabajo y el historial de compilaciones. Se puede volver a habilitar más tarde.
+:::
 
 ### Eliminación de Trabajos: `delete-job`
 
@@ -212,37 +196,30 @@ done
 
 ### Salida de Consola: `console`
 
-Ver los logs de compilación y la salida de la consola.
+| Comando | Acción |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth usuario:token console mi-trabajo` | Ver la salida de la consola de la última compilación |
+| `java -jar jenkins-cli.jar -auth usuario:token console mi-trabajo 15` | Ver un número de compilación específico |
+| `java -jar jenkins-cli.jar -auth usuario:token console mi-trabajo -f` | Seguir la salida de la consola en tiempo real |
 
-```bash
-# Ver la salida de la consola de la última compilación
-java -jar jenkins-cli.jar -auth usuario:token console mi-trabajo
-# Ver un número de compilación específico
-java -jar jenkins-cli.jar -auth usuario:token console mi-trabajo 15
-# Seguir la salida de la consola en tiempo real
-java -jar jenkins-cli.jar -auth usuario:token console mi-trabajo -f
-```
+:::quiz jenkins-console-1
+¿Qué hace la bandera `-f` en `jenkins-cli.jar console mi-trabajo -f`?
 
-<BaseQuiz id="jenkins-console-1" correct="C">
-  <template #question>
-    ¿Qué hace la bandera <code>-f</code> en <code>jenkins-cli.jar console mi-trabajo -f</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Fuerza la detención de la compilación</BaseQuizOption>
-  <BaseQuizOption value="B">Muestra solo las compilaciones fallidas</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Sigue la salida de la consola en tiempo real</BaseQuizOption>
-  <BaseQuizOption value="D">Formatea la salida como JSON</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    La bandera <code>-f</code> sigue la salida de la consola en tiempo real, similar a <code>tail -f</code> en Linux. Esto es útil para monitorear las compilaciones mientras se ejecutan.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Fuerza la detención de la compilación
+- [ ] Muestra solo las compilaciones fallidas
+- [x] Sigue la salida de la consola en tiempo real
+- [ ] Formatea la salida como JSON
+
+La bandera `-f` sigue la salida de la consola en tiempo real, similar a `tail -f` en Linux. Esto es útil para monitorear las compilaciones mientras se ejecutan.
+:::
 
 ## Gestión de Pipelines
 
 ### Creación de Pipelines
 
-Crear y configurar pipelines de Jenkins.
+| Comando | Acción |
+| --- | --- |
+| `Jenkinsfile` | Crear y configurar pipelines de Jenkins. |
 
 ```groovy
 // Jenkinsfile básico (Pipeline Declarativo)
@@ -276,7 +253,11 @@ pipeline {
 
 ### Sintaxis de Pipeline
 
-Sintaxis y directivas comunes de pipeline.
+<!-- quick: agent any -->
+
+| Comando | Acción |
+| --- | --- |
+| `agent any` | Sintaxis y directivas comunes de pipeline. |
 
 ```groovy
 // Sintaxis de Pipeline Scripted
@@ -315,7 +296,9 @@ stages {
 
 ### Configuración de Pipeline
 
-Configuración avanzada de pipelines y opciones.
+| Comando | Acción |
+| --- | --- |
+| `Jenkinsfile` | Configuración avanzada de pipelines y opciones. |
 
 ```groovy
 // Pipeline con acciones post-compilación
@@ -349,7 +332,11 @@ pipeline {
 
 ### Activadores de Pipeline
 
-Configurar activadores automáticos de pipeline.
+<!-- quick: triggers { cron('H 2 * * *') } -->
+
+| Comando | Acción |
+| --- | --- |
+| `triggers { cron('H 2 * * *') }` | Configurar activadores automáticos de pipeline. |
 
 ```groovy
 // Pipeline con activadores
@@ -382,7 +369,11 @@ pipeline {
 
 ### Instalación de Plugins: CLI
 
-Instalar plugins usando la interfaz de línea de comandos.
+| Comando | Acción |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth usuario:token install-plugin git` | Instalar plugin vía CLI (requiere reinicio) |
+| `java -jar jenkins-cli.jar -auth usuario:token list-plugins` | Listar plugins instalados |
+| `jenkins-plugin-cli --plugins git maven-plugin docker-plugin` | Usar la herramienta jenkins-plugin-cli |
 
 ```bash
 # Instalar plugin vía CLI (requiere reinicio)
@@ -407,7 +398,9 @@ jenkins-plugin-cli --plugins git maven-plugin docker-plugin
 
 ### Plugins Esenciales
 
-Plugins comúnmente utilizados para diferentes propósitos.
+| Comando | Acción |
+| --- | --- |
+| `Pipeline` | Plugins comúnmente utilizados para diferentes propósitos. |
 
 ```bash
 # Plugins de Compilación y SCM
@@ -433,18 +426,18 @@ sonarqube           # Análisis de calidad de código
 
 Administrar plugins a través de la interfaz web de Jenkins.
 
-```bash
-# Acceder al Administrador de Plugins:
-# 1. Navegar a Administrar Jenkins
-# 2. Hacer clic en "Administrar Plugins"
-# 3. Usar las pestañas Disponible/Instalado/Actualizaciones
-# 4. Buscar plugins
-# 5. Seleccionar e instalar
-# 6. Reiniciar Jenkins si es necesario
-# Proceso de actualización de plugins:
-# 1. Revisar la pestaña "Actualizaciones"
-# 2. Seleccionar plugins a actualizar
-# 3. Hacer clic en "Descargar ahora e instalar después de reiniciar"
+```notes
+# Acceder al Administrador de Plugins
+1. Navegar a Administrar Jenkins
+2. Hacer clic en "Administrar Plugins"
+3. Usar las pestañas Disponible/Instalado/Actualizaciones
+4. Buscar plugins
+5. Seleccionar e instalar
+6. Reiniciar Jenkins si es necesario
+# Proceso de actualización de plugins
+1. Revisar la pestaña "Actualizaciones"
+2. Seleccionar plugins a actualizar
+3. Hacer clic en "Descargar ahora e instalar después de reiniciar"
 ```
 
 ## Gestión de Usuarios y Seguridad
@@ -453,38 +446,36 @@ Administrar plugins a través de la interfaz web de Jenkins.
 
 Crear y administrar usuarios de Jenkins.
 
-```bash
-# Habilitar seguridad en Jenkins:
-# 1. Administrar Jenkins → Configurar Seguridad Global
-# 2. Habilitar "Base de datos de usuarios propia de Jenkins"
-# 3. Permitir que los usuarios se registren (configuración inicial)
-# 4. Establecer estrategia de autorización
-# Crear usuario a través de CLI (requiere permisos apropiados)
-# Los usuarios se crean típicamente a través de la interfaz web:
-# 1. Administrar Jenkins → Administrar Usuarios
-# 2. Hacer clic en "Crear Usuario"
-# 3. Rellenar detalles del usuario
-# 4. Asignar roles/permisos
+```notes
+# Habilitar seguridad en Jenkins
+1. Administrar Jenkins → Configurar Seguridad Global
+2. Habilitar "Base de datos de usuarios propia de Jenkins"
+3. Permitir que los usuarios se registren (configuración inicial)
+4. Establecer estrategia de autorización
+# Los usuarios se crean típicamente a través de la interfaz web
+1. Administrar Jenkins → Administrar Usuarios
+2. Hacer clic en "Crear Usuario"
+3. Rellenar detalles del usuario
+4. Asignar roles/permisos
 ```
 
 ### Autenticación y Autorización
 
 Configurar reinos de seguridad y estrategias de autorización.
 
-```bash
-# Opciones de configuración de seguridad:
-# 1. Reino de Seguridad (cómo se autentican los usuarios):
-#    - Base de datos de usuarios propia de Jenkins
-#    - LDAP
-#    - Active Directory
-#    - Seguridad basada en matriz
-#    - Autorización basada en roles
-# 2. Estrategia de Autorización:
-#    - Cualquiera puede hacer cualquier cosa
-#    - Modo heredado (Legacy mode)
-#    - Usuarios conectados pueden hacer cualquier cosa
-#    - Seguridad basada en matriz
-#    - Autorización de Matriz basada en Proyectos
+```notes
+# 1. Reino de Seguridad (cómo se autentican los usuarios)
+- Base de datos de usuarios propia de Jenkins
+- LDAP
+- Active Directory
+- Seguridad basada en matriz
+- Autorización basada en roles
+# 2. Estrategia de Autorización
+- Cualquiera puede hacer cualquier cosa
+- Modo heredado (Legacy mode)
+- Usuarios conectados pueden hacer cualquier cosa
+- Seguridad basada en matriz
+- Autorización de Matriz basada en Proyectos
 ```
 
 ### Tokens de API
@@ -535,7 +526,10 @@ withCredentials([usernamePassword(
 
 ### Estado y Logs de Compilación
 
-Monitorear el estado de la compilación y acceder a logs detallados.
+| Comando | Acción |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth usuario:token console mi-trabajo` | Verificar estado de compilación |
+| `java -jar jenkins-cli.jar -auth usuario:token get-job mi-trabajo` | Obtener información del trabajo |
 
 ```bash
 # Verificar estado de compilación
@@ -552,7 +546,10 @@ java -jar jenkins-cli.jar -auth usuario:token get-job mi-trabajo
 
 ### Información del Sistema
 
-Obtener información del sistema Jenkins y diagnósticos.
+| Comando | Acción |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth usuario:token version` | Información del sistema |
+| `java -jar jenkins-cli.jar -auth usuario:token list-computers` | Información de nodos |
 
 ```bash
 # Información del sistema
@@ -569,7 +566,9 @@ println System.getProperty("java.version")
 
 ### Análisis de Logs
 
-Acceder y analizar los logs del sistema Jenkins.
+| Comando | Acción |
+| --- | --- |
+| `journalctl -u jenkins -n 50` | Acceder y analizar los logs del sistema Jenkins. |
 
 ```bash
 # Ubicación de los logs del sistema
@@ -589,19 +588,19 @@ sudo cat /var/lib/jenkins/jenkins.log  # Archivo de log de Jenkins
 
 Monitorear el rendimiento y el uso de recursos de Jenkins.
 
-```bash
+```notes
 # Monitoreo incorporado
-# Administrar Jenkins → Estadísticas de Carga
-# Muestra la utilización del ejecutor a lo largo del tiempo
+Administrar Jenkins → Estadísticas de Carga
+Muestra la utilización del ejecutor a lo largo del tiempo
 # Monitoreo de JVM
-# Administrar Jenkins → Administrar Nodos → Maestro
-# Muestra el uso de memoria, CPU y propiedades del sistema
+Administrar Jenkins → Administrar Nodos → Maestro
+Muestra el uso de memoria, CPU y propiedades del sistema
 # Tendencias de compilación
-# Instalar el plugin "Build History Metrics"
-# Ver tendencias de duración de compilación y tasas de éxito
+Instalar el plugin "Build History Metrics"
+Ver tendencias de duración de compilación y tasas de éxito
 # Monitoreo de uso de disco
-# Instalar el plugin "Disk Usage"
-# Monitorear el espacio de trabajo y el almacenamiento de artefactos de compilación
+Instalar el plugin "Disk Usage"
+Monitorear el espacio de trabajo y el almacenamiento de artefactos de compilación
 ```
 
 ## Configuración y Ajustes de Jenkins
@@ -610,27 +609,31 @@ Monitorear el rendimiento y el uso de recursos de Jenkins.
 
 Configurar ajustes globales y herramientas de Jenkins.
 
-```bash
+```notes
 # Configuración Global de Herramientas
-# Administrar Jenkins → Configuración Global de Herramientas
-# Configurar:
-# - Instalaciones de JDK
-# - Instalaciones de Git
-# - Instalaciones de Maven
-# - Instalaciones de Docker
+Administrar Jenkins → Configuración Global de Herramientas
+Configurar:
+- Instalaciones de JDK
+- Instalaciones de Git
+- Instalaciones de Maven
+- Instalaciones de Docker
 # Configuración del Sistema
-# Administrar Jenkins → Configurar Sistema
-# Establecer:
-# - URL de Jenkins
-# - Mensaje del sistema
-# - # de ejecutores
-# - Período de silencio (Quiet period)
-# - Límites de sondeo SCM
+Administrar Jenkins → Configurar Sistema
+Establecer:
+- URL de Jenkins
+- Mensaje del sistema
+- # de ejecutores
+- Período de silencio (Quiet period)
+- Límites de sondeo SCM
 ```
 
 ### Variables de Entorno
 
-Configurar variables de entorno y propiedades del sistema de Jenkins.
+<!-- quick: echo "${env.BUILD_NUMBER}" -->
+
+| Comando | Acción |
+| --- | --- |
+| `echo "${env.BUILD_NUMBER}"` | Configurar variables de entorno y propiedades del sistema de Jenkins. |
 
 ```bash
 # Variables de entorno incorporadas
@@ -648,7 +651,9 @@ NODE_NAME            # Nombre del nodo
 
 ### Configuración de Jenkins como Código
 
-Administrar la configuración de Jenkins usando el plugin JCasC.
+| Comando | Acción |
+| --- | --- |
+| `jenkins.yaml` | Administrar la configuración de Jenkins usando el plugin JCasC. |
 
 ```yaml
 # Archivo de configuración JCasC (jenkins.yaml)
@@ -672,46 +677,46 @@ export CASC_JENKINS_CONFIG=/ruta/a/jenkins.yaml
 
 Mantener su instancia de Jenkins segura y lista para producción.
 
-```bash
-# Recomendaciones de seguridad:
-# 1. Habilitar seguridad y autenticación
-# 2. Usar autorización basada en matriz
-# 3. Actualizaciones de seguridad regulares
-# 4. Limitar permisos de usuario
-# 5. Usar tokens de API en lugar de contraseñas
-# Asegurar la configuración de Jenkins:
-# - Deshabilitar CLI sobre remoting
-# - Usar HTTPS con certificados válidos
-# - Copia de seguridad regular de JENKINS_HOME
-# - Monitorear avisos de seguridad
-# - Usar plugins de credenciales para secretos
+```notes
+# Recomendaciones de seguridad
+1. Habilitar seguridad y autenticación
+2. Usar autorización basada en matriz
+3. Actualizaciones de seguridad regulares
+4. Limitar permisos de usuario
+5. Usar tokens de API en lugar de contraseñas
+# Asegurar la configuración de Jenkins
+- Deshabilitar CLI sobre remoting
+- Usar HTTPS con certificados válidos
+- Copia de seguridad regular de JENKINS_HOME
+- Monitorear avisos de seguridad
+- Usar plugins de credenciales para secretos
 ```
 
 ### Optimización del Rendimiento
 
 Optimizar Jenkins para un mejor rendimiento y escalabilidad.
 
-```bash
-# Consejos de rendimiento:
-# 1. Usar compilaciones distribuidas con agentes
-# 2. Optimizar scripts de compilación y dependencias
-# 3. Limpiar compilaciones antiguas automáticamente
-# 4. Usar librerías de pipeline para reutilización
-# 5. Monitorear el espacio en disco y el uso de memoria
-# Optimización de compilación:
-# - Usar compilaciones incrementales siempre que sea posible
-# - Ejecución paralela de etapas
-# - Caché de artefactos
-# - Limpieza del espacio de trabajo
-# - Ajuste de asignación de recursos
+```notes
+# Consejos de rendimiento
+1. Usar compilaciones distribuidas con agentes
+2. Optimizar scripts de compilación y dependencias
+3. Limpiar compilaciones antiguas automáticamente
+4. Usar librerías de pipeline para reutilización
+5. Monitorear el espacio en disco y el uso de memoria
+# Optimización de compilación
+- Usar compilaciones incrementales siempre que sea posible
+- Ejecución paralela de etapas
+- Caché de artefactos
+- Limpieza del espacio de trabajo
+- Ajuste de asignación de recursos
 ```
 
 ## Enlaces Relevantes
 
-- <router-link to="/devops">Hoja de Trucos de DevOps</router-link>
-- <router-link to="/docker">Hoja de Trucos de Docker</router-link>
-- <router-link to="/kubernetes">Hoja de Trucos de Kubernetes</router-link>
-- <router-link to="/ansible">Hoja de Trucos de Ansible</router-link>
-- <router-link to="/git">Hoja de Trucos de Git</router-link>
-- <router-link to="/linux">Hoja de Trucos de Linux</router-link>
-- <router-link to="/shell">Hoja de Trucos de Shell</router-link>
+- [Hoja de Trucos de DevOps](./devops.md)
+- [Hoja de Trucos de Docker](./docker.md)
+- [Hoja de Trucos de Kubernetes](./kubernetes.md)
+- [Hoja de Trucos de Ansible](./ansible.md)
+- [Hoja de Trucos de Git](./git.md)
+- [Hoja de Trucos de Linux](./linux.md)
+- [Hoja de Trucos de Shell](./shell.md)

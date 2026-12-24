@@ -1,0 +1,183 @@
+import { readFileSync, existsSync } from 'node:fs'
+import { expect, it } from 'vitest'
+import { parseHTML } from 'linkedom'
+import { groups, topics } from '../src/lib/topics'
+import { pages, href, route, canonical, translations } from '../src/lib/site'
+import { SUPPORTED_LOCALES } from '../shared/site'
+
+it('serves every translated page, local reference, quiz and canonical URL', () => {
+  const sitemap = readFileSync('dist/sitemap.xml', 'utf8')
+  expect(sitemap).not.toMatch(/<(priority|changefreq)>/)
+  const records = new Map(Array.from(sitemap.matchAll(/<url>\s*<loc>(.*?)<\/loc>([\s\S]*?)<\/url>/g),
+    ([, url, rest]) => [url, rest.match(/<lastmod>(.*?)<\/lastmod>/)?.[1]]))
+  expect(records.size).toBe(pages.length)
+  expect(sitemap.match(/hreflang="x-default"/g)).toHaveLength(pages.length)
+  const anchors = new Map<string, Set<string>>()
+  const links = new Set<string>()
+  for (const { lang, topic } of pages) {
+    const pathname = href(lang, topic)
+    const html = readFileSync(`dist/${route(lang, topic) || 'index'}.html`, 'utf8')
+    const { document } = parseHTML(html)
+    expect(document.documentElement.lang, pathname).toBe(lang)
+    expect(document.querySelectorAll('h1'), pathname).toHaveLength(1)
+    expect(document.querySelector('link[rel=canonical]')?.getAttribute('href')).toBe(canonical(lang, topic))
+    const url = canonical(lang, topic)
+    expect(records.has(url)).toBe(true)
+    expect(document.querySelector('meta[name=keywords]')).toBeNull()
+    const schema = Array.from(document.querySelectorAll('script[type="application/ld+json"]'),
+      script => JSON.parse(script.textContent!))
+    const crumbs = schema.find(item => item['@type'] === 'BreadcrumbList')
+    const t = translations(lang)
+    const sections = Array.from(document.querySelectorAll('article h2'), el => '#' + el.id)
+    const linksIn = (selector: string) => Array.from(document.querySelectorAll(selector), a => a.getAttribute('href'))
+    const directory = topics.map(item => href(lang, item.slug))
+    for (const nav of topic ? ['aside nav', '#menu nav'] : ['#menu nav']) {
+      expect(linksIn(`${nav} details a`), pathname).toEqual(directory)
+      expect(document.querySelectorAll(`${nav} details[open]`), pathname).toHaveLength(topic ? 1 : 0)
+      if (topic) expect(linksIn(`${nav} details[open] a[aria-current="page"]`)).toEqual([pathname])
+    }
+    if (sections.length > 1) {
+      expect(linksIn('#mobile-toc a'), pathname).toEqual(sections)
+      expect(document.querySelector('#mobile-toc summary')?.textContent?.trim()).toBe(t.common.contents)
+    }
+    if (topic) {
+      expect(linksIn('#toc li a')).toEqual(sections)
+      expect(linksIn('#toc .back-top')).toEqual(['#top'])
+      expect(linksIn('.prose .permalink')).toEqual(
+        Array.from(document.querySelectorAll('.prose h2, .prose h3'), el => '#' + el.id)
+      )
+      const article = schema.find(item => item['@type'] === 'Article')
+      expect(article.articleSection).toBeTruthy()
+      expect(article.headline).toBe(document.querySelector('h1')?.textContent?.trim())
+      expect(article.dateModified).toBe(records.get(url))
+      expect(document.querySelector('meta[property="article:modified_time"]')?.getAttribute('content')).toBe(records.get(url))
+      expect(crumbs.itemListElement.map((item: { item: string }) => item.item)).toEqual([canonical(lang), url])
+      expect(linksIn('article > nav a')).toEqual([href(lang)])
+    } else {
+      expect(crumbs).toBeUndefined()
+      expect(schema[0]['@type']).toBe('CollectionPage')
+      expect(schema[0].mainEntity.itemListElement.map((entry: { url: string }) => entry.url))
+        .toEqual(topics.map(item => canonical(lang, item.slug)))
+      expect(document.querySelector('aside')).toBeNull()
+      expect(linksIn('#directory ul a')).toEqual(directory)
+      for (const group of groups) {
+        expect(document.getElementById(group.id)?.textContent?.trim()).toBe(t.sidebar.categories[group.id])
+      }
+    }
+    for (const locale of SUPPORTED_LOCALES) {
+      expect(document.querySelector(`link[hreflang="${locale}"]`)?.getAttribute('href')).toBe(canonical(locale, topic))
+    }
+    const ids = Array.from(document.querySelectorAll('[id]'), el => el.id)
+    anchors.set(pathname, new Set(ids))
+    expect(new Set(ids).size, pathname).toBe(ids.length)
+
+    for (const a of document.querySelectorAll('a[href]')) {
+      const url = a.getAttribute('href')!
+      if (url.startsWith('#')) links.add(pathname + url)
+      else if (url.startsWith('/')) links.add(url)
+    }
+    if (!topic) continue
+    const source = readFileSync(`docs/cheatsheets/${lang}/${topic}.md`, 'utf8')
+    const examples = Array.from(source.matchAll(/^<!-- quick(?:\[.+?\])?: (.+) -->$/gm), m => m[1])
+    expect(Array.from(document.querySelectorAll('.quick td code'), el => el.textContent), pathname).toEqual(examples)
+    expect(document.querySelectorAll('.quick button[data-copy]')).toHaveLength(examples.length)
+    expect(html).not.toContain('&lt;!-- quick')
+    for (const link of linksIn('.quick th a')) expect(document.getElementById(link!.slice(1))?.tagName).toBe('H3')
+    {
+      expect(document.querySelector('.references .reference'), pathname).toBeTruthy()
+      const tables = Array.from(document.querySelectorAll('.reference table'))
+      expect(tables.length, pathname).toBe(source.match(/^\| --- \| --- \|$/gm)?.length ?? 0)
+      expect(document.querySelectorAll('.reference .example pre').length, pathname)
+        .toBe(document.querySelectorAll('.reference pre').length)
+      expect(document.querySelectorAll('.reference .note-group').length > 0, pathname).toBe(source.includes('```notes'))
+      for (const table of tables) {
+        expect(table.getAttribute('aria-labelledby')).toBe(table.closest('.reference')?.querySelector('h3')?.id)
+        expect(table.querySelectorAll('thead th[scope=col]')).toHaveLength(2)
+        const rows = table.querySelectorAll('tbody tr').length
+        expect(table.querySelectorAll('th[scope=row]')).toHaveLength(rows)
+        expect(table.querySelectorAll('td [data-copy]')).toHaveLength(rows)
+      }
+      if (topic === 'vim' || topic === 'tmux') expect(document.querySelector('.reference kbd kbd')).toBeTruthy()
+      if (topic === 'tmux') {
+        const labels = Array.from(document.querySelectorAll('.comparison th'), th => th.textContent).slice(1)
+        expect(labels).toHaveLength(2)
+        for (const row of document.querySelectorAll('.comparison tbody tr')) {
+          expect(Array.from(row.querySelectorAll('[data-column]'), cell => cell.getAttribute('data-column'))).toEqual(labels)
+        }
+      }
+      if (topic === 'jenkins') {
+        expect(document.querySelector('.note-group ol')).toBeTruthy()
+        expect(Array.from(document.querySelectorAll('.note-group li')).some(item => /^\d+\. /.test(item.textContent!))).toBe(false)
+      }
+      if (topic === 'vim') expect(document.querySelector('.prose pre')).toBeNull()
+      if (topic === 'javascript') expect(document.querySelector('.reference details.example pre')).toBeTruthy()
+    }
+    const quizIds = Array.from(source.matchAll(/^:::quiz (.+)$/gm), m => m[1])
+    const quizzes = document.querySelectorAll('[data-quiz]')
+    expect(Array.from(quizzes, el => el.getAttribute('data-quiz')), pathname).toEqual(quizIds)
+    for (const quiz of quizzes) {
+      expect(quiz.querySelectorAll('.choice'), pathname).toHaveLength(4)
+      expect(quiz.querySelector('[data-answer]')?.hasAttribute('hidden')).toBe(true)
+    }
+  }
+  for (const link of links) {
+    const [path, fragment] = link.split('#')
+    if (path.includes('/pdf/')) {
+      expect(existsSync(path.replace('/cheatsheets/', 'dist/')), path).toBe(true)
+    } else {
+      expect(anchors.has(path), link).toBe(true)
+      if (fragment) expect(anchors.get(path)?.has(decodeURIComponent(fragment)), link).toBe(true)
+    }
+  }
+}, 30000)
+
+it('shares the localized header and the four groups of LabEx links on home, article and error pages', () => {
+  for (const lang of SUPPORTED_LOCALES) {
+    const { footer } = translations(lang)
+    for (const topic of ['', 'git', '404']) {
+      const html = readFileSync(`dist/${route(lang, topic) || 'index'}.html`, 'utf8')
+      const { document } = parseHTML(html)
+      expect(document.querySelector('header a')?.getAttribute('href')).toBe(href(lang))
+      expect(document.querySelectorAll('#languages a')).toHaveLength(SUPPORTED_LOCALES.length)
+      const headings = document.querySelectorAll('footer nav h2')
+      expect(Array.from(headings, h => h.textContent)).toEqual([
+        footer.learn, footer.playgrounds, footer.paths, footer.resources,
+      ])
+      const urls = new Set<string>()
+      for (const link of document.querySelectorAll('footer nav a')) {
+        expect(link.textContent?.trim()).toBeTruthy()
+        const url = link.getAttribute('href')!
+        expect(url).toMatch(/^https:\/\/(support\.)?labex\.io\//)
+        urls.add(url)
+      }
+      expect(urls.size).toBe(24)
+      const bottom = document.querySelector('footer .footline')!
+      expect(Array.from(bottom.children, el => el.getAttribute('href'))).toEqual([
+        null, 'https://github.com/labex-labs/labex-cheatsheets', '#top',
+      ])
+      const slogan = document.querySelector('footer .signoff h2')!
+      expect(slogan.querySelector('em')?.textContent).toBe(footer.accent)
+      expect(slogan.textContent).toBe([footer.heading, footer.accent].filter(Boolean).join(' ') + footer.suffix)
+    }
+  }
+})
+
+it('indexes every localized section and points each result at the rendered heading', () => {
+  const examples = new Map<string, string[]>()
+  for (const lang of SUPPORTED_LOCALES) {
+    const index: { url: string; sections: [string, string, string][] }[] = JSON.parse(
+      readFileSync(`dist/search/${lang}.json`, 'utf8')
+    )
+    expect(index.map(page => page.url)).toEqual(topics.map(item => href(lang, item.slug)))
+    for (const [i, page] of index.entries()) {
+      const slug = topics[i].slug
+      const html = readFileSync(`dist/${route(lang, slug)}.html`, 'utf8')
+      const { document } = parseHTML(html)
+      const ids = Array.from(document.querySelectorAll('.prose h2, .prose h3'), el => el.id)
+      expect(page.sections.map(([, id]) => id), page.url).toEqual(ids)
+      const snippets = page.sections.map(([, , code]) => code).filter(Boolean)
+      if (lang === 'en') examples.set(slug, snippets)
+      else expect(snippets, page.url).toEqual(examples.get(slug))
+    }
+  }
+}, 30000)

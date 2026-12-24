@@ -1,37 +1,30 @@
 ---
+reference: commands
 title: 'Kubernetes Commands Cheat Sheet | LabEx'
-description: 'Kubernetes commands cheat sheet for kubectl. Quick reference for pods, deployments, services, ingress, config maps, secrets, logs, exec, scaling, rollout, and troubleshooting.'
+description: 'Check your kubectl context, list pods across namespaces and inspect deployments, services and recent cluster events.'
 pdfUrl: '/cheatsheets/pdf/kubernetes-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Kubernetes Commands Cheat Sheet
-</base-title>
+# Kubernetes Commands Cheat Sheet
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/learn/kubernetes">Practice Kubernetes Commands with Hands-On Labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Use this Kubernetes commands cheat sheet as a quick reference for kubectl workflows: cluster access, pods, deployments, services, ingress, namespaces, config maps, secrets, logs, exec, scaling, rollouts, resource inspection, and troubleshooting.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Practice Kubernetes Commands with Hands-On Labs](https://labex.io/learn/kubernetes)
+>
+> Use this Kubernetes commands cheat sheet as a quick reference for kubectl workflows: cluster access, pods, deployments, services, ingress, namespaces, config maps, secrets, logs, exec, scaling, rollouts, resource inspection, and troubleshooting.
 
 ## Installation & Setup
 
 ### Install kubectl
 
-Install the Kubernetes command-line tool.
+| Command | Task |
+| --- | --- |
+| `brew install kubectl` | macOS with Homebrew |
+| `choco install kubernetes-cli` | Windows with Chocolatey |
 
 ```bash
 # macOS with Homebrew
 brew install kubectl
 # Linux (official binary)
-curl -LO "https://dl.k8s.io/release/$(curl -L -s
-https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kube
-ctl"
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
 chmod +x kubectl
 sudo mv kubectl /usr/local/bin/
 # Windows with Chocolatey
@@ -40,382 +33,266 @@ choco install kubernetes-cli
 
 ### Verify Installation
 
-Check kubectl version and cluster connection.
-
-```bash
-# Check kubectl version
-kubectl version --client
-# Check both client and server versions
-kubectl version
-# Get cluster information
-kubectl cluster-info
-```
+| Command | Task |
+| --- | --- |
+| `kubectl version --client` | Check kubectl version |
+| `kubectl version` | Check both client and server versions |
+| `kubectl cluster-info` | Get cluster information |
 
 ### Configure kubectl
 
-Set up cluster access and context.
-
-```bash
-# View current config
-kubectl config view
-# List all contexts
-kubectl config get-contexts
-# Switch to a context
-kubectl config use-context my-cluster
-# Set default namespace
-kubectl config set-context --current --namespace=my-
-namespace
-```
+| Command | Task |
+| --- | --- |
+| `kubectl config view` | View current config |
+| `kubectl config get-contexts` | List all contexts |
+| `kubectl config use-context my-cluster` | Switch to a context |
+| `kubectl config set-context --current --namespace=my-namespace` | Set default namespace |
 
 ### Minikube Setup
 
-Quick local Kubernetes cluster for development.
-
-```bash
-# Start Minikube
-minikube start
-# Check status
-minikube status
-# Access dashboard
-minikube dashboard
-# Stop cluster
-minikube stop
-```
+| Command | Task |
+| --- | --- |
+| `minikube start` | Start Minikube |
+| `minikube status` | Check status |
+| `minikube dashboard` | Access dashboard |
+| `minikube stop` | Stop cluster |
 
 ## Basic Commands & Cluster Info
 
 ### Cluster Information: `kubectl cluster-info`
 
-Display essential cluster details and service endpoints.
+<!-- quick: kubectl cluster-info -->
 
-```bash
-# Get cluster information
-kubectl cluster-info
-# Get cluster configuration
-kubectl config view
-# Check available API resources
-kubectl api-resources
-# Display supported API versions
-kubectl api-versions
-```
+| Command | Task |
+| --- | --- |
+| `kubectl cluster-info` | Get cluster information |
+| `kubectl config view` | Get cluster configuration |
+| `kubectl api-resources` | Check available API resources |
+| `kubectl api-versions` | Display supported API versions |
 
 ### Node Management: `kubectl get nodes`
 
-View and manage cluster nodes.
+<!-- quick: kubectl get nodes -->
 
-```bash
-# List all nodes
-kubectl get nodes
-# Detailed node information
-kubectl get nodes -o wide
-# Describe specific node
-kubectl describe node
-# Get node resource usage
-kubectl top nodes
-```
+| Command | Task |
+| --- | --- |
+| `kubectl get nodes` | List all nodes |
+| `kubectl get nodes -o wide` | Detailed node information |
+| `kubectl describe node worker-1` | Describe specific node |
+| `kubectl top nodes` | Get node resource usage |
 
 ### Namespace Operations: `kubectl get namespaces`
 
-Organize and isolate resources using namespaces.
+<!-- quick: kubectl get namespaces -->
+
+| Command | Task |
+| --- | --- |
+| `kubectl get namespaces` | List all namespaces |
+| `kubectl create namespace my-namespace` | Create a namespace |
+| `kubectl delete namespace my-namespace` | Delete a namespace |
 
 ```bash
 # List all namespaces
 kubectl get namespaces
 # Create a namespace
-kubectl create namespace my-
-namespace
+kubectl create namespace my-namespace
 # Delete a namespace
-kubectl delete namespace my-
-namespace
+kubectl delete namespace my-namespace
 # Get resources in a specific
 namespace
 kubectl get all -n my-namespace
 ```
 
-<BaseQuiz id="kubernetes-namespace-1" correct="B">
-  <template #question>
-    What is the primary purpose of Kubernetes namespaces?
-  </template>
-  
-  <BaseQuizOption value="A">To improve cluster performance</BaseQuizOption>
-  <BaseQuizOption value="B" correct>To organize and isolate resources within a cluster</BaseQuizOption>
-  <BaseQuizOption value="C">To connect clusters together</BaseQuizOption>
-  <BaseQuizOption value="D">To store container images</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Namespaces provide a way to divide cluster resources between multiple users or teams. They help organize resources and provide scope for names, allowing you to have resources with the same name in different namespaces.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kubernetes-namespace-1
+What is the primary purpose of Kubernetes namespaces?
+
+- [ ] To improve cluster performance
+- [x] To organize and isolate resources within a cluster
+- [ ] To connect clusters together
+- [ ] To store container images
+
+Namespaces provide a way to divide cluster resources between multiple users or teams. They help organize resources and provide scope for names, allowing you to have resources with the same name in different namespaces.
+:::
 
 ## Pod Management
 
 ### Create & Run Pods: `kubectl run` / `kubectl create`
 
-Launch containers and manage their lifecycle.
-
-```bash
-# Run a simple pod
-kubectl run nginx --image=nginx
-# Create pod from YAML file
-kubectl create -f pod.yaml
-# Run pod with command
-kubectl run busybox --image=busybox -- echo "Hello
-World"
-# Create job
-kubectl create job hello --image=busybox:1.28 -- echo
-"Hello World"
-```
+| Command | Task |
+| --- | --- |
+| `kubectl run nginx --image=nginx` | Run a simple pod |
+| `kubectl create -f pod.yaml` | Create pod from YAML file |
+| `kubectl run busybox --image=busybox -- echo "Hello World"` | Run pod with command |
+| `kubectl create job hello --image=busybox:1.28 -- echo "Hello World"` | Create job |
 
 ### View Pod Information: `kubectl get pods`
 
-List and inspect running pods.
+<!-- quick: kubectl get pods -A -->
 
-```bash
-# List all pods in default namespace
-kubectl get pods
-# List pods with more details
-kubectl get pods -o wide
-# List pods in all namespaces
-kubectl get pods --all-namespaces
-# Watch pod status changes
-kubectl get pods --watch
-```
+| Command | Task |
+| --- | --- |
+| `kubectl get pods` | List all pods in default namespace |
+| `kubectl get pods -o wide` | List pods with more details |
+| `kubectl get pods --all-namespaces` | List pods in all namespaces |
+| `kubectl get pods --watch` | Watch pod status changes |
 
-<BaseQuiz id="kubernetes-pods-1" correct="C">
-  <template #question>
-    What does <code>kubectl get pods --all-namespaces</code> do?
-  </template>
-  
-  <BaseQuizOption value="A">Lists only running pods</BaseQuizOption>
-  <BaseQuizOption value="B">Lists pods in the default namespace</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Lists pods across all namespaces in the cluster</BaseQuizOption>
-  <BaseQuizOption value="D">Deletes all pods</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>--all-namespaces</code> flag (or <code>-A</code>) shows pods from all namespaces, not just the default namespace. This is useful for cluster-wide visibility.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kubernetes-pods-1
+What does `kubectl get pods --all-namespaces` do?
+
+- [ ] Lists only running pods
+- [ ] Lists pods in the default namespace
+- [x] Lists pods across all namespaces in the cluster
+- [ ] Deletes all pods
+
+The `--all-namespaces` flag (or `-A`) shows pods from all namespaces, not just the default namespace. This is useful for cluster-wide visibility.
+:::
 
 ### Pod Details: `kubectl describe pod`
 
-Get comprehensive information about specific pods.
-
-```bash
-# Describe a specific pod
-kubectl describe pod
-# Describe pod in specific namespace
-kubectl describe pod  -n
-```
+| Command | Task |
+| --- | --- |
+| `kubectl describe pod web` | Describe a specific pod |
+| `kubectl describe pod web -n default` | Describe pod in specific namespace |
 
 ### Pod Operations: `kubectl exec` / `kubectl delete`
 
-Execute commands in pods and manage pod lifecycle.
-
-```bash
-# Get pod logs
-kubectl logs
-# Follow logs in real-time
-kubectl logs -f
-# Execute command in pod
-kubectl exec -it  -- /bin/bash
-# Execute command in specific container
-kubectl exec -it  -c  -- sh
-# Delete a pod
-kubectl delete pod
-# Force delete a pod
-kubectl delete pod  --grace-period=0 --force
-```
+| Command | Task |
+| --- | --- |
+| `kubectl logs web` | Get pod logs |
+| `kubectl logs -f web` | Follow logs in real-time |
+| `kubectl exec -it web -- /bin/bash` | Execute command in pod |
+| `kubectl exec -it web -c nginx -- sh` | Execute command in specific container |
+| `kubectl delete pod web` | Delete a pod |
+| `kubectl delete pod web --grace-period=0 --force` | Force delete a pod |
 
 ## Deployments & ReplicaSets
 
 ### Create Deployments: `kubectl create deployment`
 
-Deploy and manage applications declaratively.
+| Command | Task |
+| --- | --- |
+| `kubectl create deployment nginx --image=nginx` | Create deployment |
+| `kubectl create deployment webapp --image=nginx --replicas=3` | Create deployment with replicas |
+| `kubectl apply -f deployment.yaml` | Create from YAML file |
+| `kubectl expose deployment nginx --port=80 --type=LoadBalancer` | Expose deployment as service |
 
-```bash
-# Create deployment
-kubectl create deployment nginx --image=nginx
-# Create deployment with replicas
-kubectl create deployment webapp --image=nginx --
-replicas=3
-# Create from YAML file
-kubectl apply -f deployment.yaml
-# Expose deployment as service
-kubectl expose deployment nginx --port=80 --
-type=LoadBalancer
-```
+:::quiz kubernetes-deployment-1
+What is the main purpose of a Kubernetes Deployment?
 
-<BaseQuiz id="kubernetes-deployment-1" correct="A">
-  <template #question>
-    What is the main purpose of a Kubernetes Deployment?
-  </template>
-  
-  <BaseQuizOption value="A" correct>To manage and maintain a desired number of pod replicas</BaseQuizOption>
-  <BaseQuizOption value="B">To expose pods to external traffic</BaseQuizOption>
-  <BaseQuizOption value="C">To store configuration data</BaseQuizOption>
-  <BaseQuizOption value="D">To manage cluster nodes</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    A Deployment manages a ReplicaSet, which ensures a specified number of pod replicas are running. It provides declarative updates, rolling updates, and rollback capabilities.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [x] To manage and maintain a desired number of pod replicas
+- [ ] To expose pods to external traffic
+- [ ] To store configuration data
+- [ ] To manage cluster nodes
+
+A Deployment manages a ReplicaSet, which ensures a specified number of pod replicas are running. It provides declarative updates, rolling updates, and rollback capabilities.
+:::
 
 ### Manage Deployments: `kubectl get deployments`
 
-View and control deployment status and configuration.
+<!-- quick: kubectl get deployments -->
 
-```bash
-# List deployments
-kubectl get deployments
-# Describe deployment
-kubectl describe deployment
-# Edit deployment
-kubectl edit deployment
-# Delete deployment
-kubectl delete deployment
-```
+| Command | Task |
+| --- | --- |
+| `kubectl get deployments` | List deployments |
+| `kubectl describe deployment nginx` | Describe deployment |
+| `kubectl edit deployment nginx` | Edit deployment |
+| `kubectl delete deployment nginx` | Delete deployment |
 
 ### Scaling: `kubectl scale`
 
-Adjust the number of running replicas.
+| Command | Task |
+| --- | --- |
+| `kubectl scale deployment nginx --replicas=5` | Scale deployment |
+| `kubectl scale rs web-rs --replicas=3` | Scale ReplicaSet |
+| `kubectl autoscale deployment nginx --min=2 --max=10 --cpu-percent=80` | Auto-scale deployment |
 
-```bash
-# Scale deployment
-kubectl scale deployment nginx --replicas=5
-# Scale ReplicaSet
-kubectl scale rs  --replicas=3
-# Auto-scale deployment
-kubectl autoscale deployment nginx --min=2 --max=10 --
-cpu-percent=80
-```
+:::quiz kubernetes-scale-1
+What does `kubectl scale deployment nginx --replicas=5` do?
 
-<BaseQuiz id="kubernetes-scale-1" correct="B">
-  <template #question>
-    What does <code>kubectl scale deployment nginx --replicas=5</code> do?
-  </template>
-  
-  <BaseQuizOption value="A">Creates 5 new deployments</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Scales the nginx deployment to run 5 pod replicas</BaseQuizOption>
-  <BaseQuizOption value="C">Deletes 5 pods from the deployment</BaseQuizOption>
-  <BaseQuizOption value="D">Updates the deployment image</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>scale</code> command adjusts the number of replicas for a deployment. This command ensures the nginx deployment runs exactly 5 pod replicas, creating or deleting pods as needed.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Creates 5 new deployments
+- [x] Scales the nginx deployment to run 5 pod replicas
+- [ ] Deletes 5 pods from the deployment
+- [ ] Updates the deployment image
+
+The `scale` command adjusts the number of replicas for a deployment. This command ensures the nginx deployment runs exactly 5 pod replicas, creating or deleting pods as needed.
+:::
 
 ### Rolling Updates: `kubectl rollout`
 
-Manage deployment updates and rollbacks.
-
-```bash
-# Check rollout status
-kubectl rollout status deployment/nginx
-# View rollout history
-kubectl rollout history deployment/nginx
-# Rollback to previous version
-kubectl rollout undo deployment/nginx
-# Rollback to specific revision
-kubectl rollout undo deployment/nginx --to-revision=2
-```
+| Command | Task |
+| --- | --- |
+| `kubectl rollout status deployment/nginx` | Check rollout status |
+| `kubectl rollout history deployment/nginx` | View rollout history |
+| `kubectl rollout undo deployment/nginx` | Rollback to previous version |
+| `kubectl rollout undo deployment/nginx --to-revision=2` | Rollback to specific revision |
 
 ## Services & Networking
 
 ### Expose Services: `kubectl expose`
 
-Make applications accessible via network services.
+| Command | Task |
+| --- | --- |
+| `kubectl expose deployment nginx --port=80` | Expose deployment as ClusterIP service |
+| `kubectl expose deployment nginx --port=80 --type=NodePort` | Expose as NodePort service |
+| `kubectl expose deployment nginx --port=80 --type=LoadBalancer` | Expose as LoadBalancer |
+| `kubectl apply -f service.yaml` | Create service from YAML |
 
-```bash
-# Expose deployment as ClusterIP service
-kubectl expose deployment nginx --port=80
-# Expose as NodePort service
-kubectl expose deployment nginx --port=80 --
-type=NodePort
-# Expose as LoadBalancer
-kubectl expose deployment nginx --port=80 --
-type=LoadBalancer
-# Create service from YAML
-kubectl apply -f service.yaml
-```
+:::quiz kubernetes-service-1
+What is the default service type when using `kubectl expose`?
 
-<BaseQuiz id="kubernetes-service-1" correct="A">
-  <template #question>
-    What is the default service type when using <code>kubectl expose</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>ClusterIP</BaseQuizOption>
-  <BaseQuizOption value="B">NodePort</BaseQuizOption>
-  <BaseQuizOption value="C">LoadBalancer</BaseQuizOption>
-  <BaseQuizOption value="D">ExternalName</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    ClusterIP is the default service type. It exposes the service on a cluster-internal IP, making it only accessible within the cluster. NodePort and LoadBalancer types provide external access.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [x] ClusterIP
+- [ ] NodePort
+- [ ] LoadBalancer
+- [ ] ExternalName
+
+ClusterIP is the default service type. It exposes the service on a cluster-internal IP, making it only accessible within the cluster. NodePort and LoadBalancer types provide external access.
+:::
 
 ### Service Discovery: `kubectl get services`
 
-List and inspect services in your cluster.
+<!-- quick: kubectl get services -->
 
-```bash
-# List all services
-kubectl get services
-# List services with more details
-kubectl get svc -o wide
-# Describe specific service
-kubectl describe service
-# Get service endpoints
-kubectl get endpoints
-```
+| Command | Task |
+| --- | --- |
+| `kubectl get services` | List all services |
+| `kubectl get svc -o wide` | List services with more details |
+| `kubectl describe service nginx` | Describe specific service |
+| `kubectl get endpoints` | Get service endpoints |
 
 ### Port Forwarding: `kubectl port-forward`
 
-Access applications locally for testing and debugging.
-
-```bash
-# Forward pod port to local machine
-kubectl port-forward pod/ 8080:80
-# Forward service port
-kubectl port-forward svc/ 8080:80
-# Forward deployment port
-kubectl port-forward deployment/ 8080:80
-# Forward multiple ports
-kubectl port-forward pod/ 8080:80 8443:443
-```
+| Command | Task |
+| --- | --- |
+| `kubectl port-forward pod/web 8080:80` | Forward pod port to local machine |
+| `kubectl port-forward svc/web 8080:80` | Forward service port |
+| `kubectl port-forward deployment/web 8080:80` | Forward deployment port |
+| `kubectl port-forward pod/web 8080:80 8443:443` | Forward multiple ports |
 
 ### Ingress Management
 
-Manage external access to services via HTTP/HTTPS routes.
-
-```bash
-# List ingress resources
-kubectl get ingress
-# Describe ingress
-kubectl describe ingress
-# Create ingress from YAML
-kubectl apply -f ingress.yaml
-```
+| Command | Task |
+| --- | --- |
+| `kubectl get ingress` | List ingress resources |
+| `kubectl describe ingress web` | Describe ingress |
+| `kubectl apply -f ingress.yaml` | Create ingress from YAML |
 
 ## ConfigMaps & Secrets
 
 ### ConfigMaps: `kubectl create configmap`
 
-Store non-confidential configuration data in key-value pairs.
-
-```bash
-# Create ConfigMap from literals
-kubectl create configmap app-config --from-
-literal=database_url=localhost --from-literal=debug=true
-# Create from file
-kubectl create configmap app-config --from-
-file=app.properties
-# Create from directory
-kubectl create configmap app-config --from-file=config/
-```
+| Command | Task |
+| --- | --- |
+| `kubectl create configmap app-config --from-literal=database_url=localhost --from-literal=debug=true` | Create ConfigMap from literals |
+| `kubectl create configmap app-config --from-file=app.properties` | Create from file |
+| `kubectl create configmap app-config --from-file=config/` | Create from directory |
 
 ### ConfigMap Usage
 
-Use ConfigMaps in pods as environment variables or volumes.
+| Command | Task |
+| --- | --- |
+| `kubectl get configmap app-config -o yaml` | Get ConfigMap YAML |
+| `kubectl edit configmap app-config` | Edit ConfigMap |
+| `kubectl delete configmap app-config` | Delete ConfigMap |
 
 ```bash
 # View ConfigMap
@@ -431,193 +308,140 @@ kubectl delete configmap app-config
 
 ### Secrets: `kubectl create secret`
 
-Store and manage sensitive information like passwords and API keys.
+| Command | Task |
+| --- | --- |
+| `kubectl create secret generic db-secret --from-literal=username=admin --from-literal=password=secret123` | Create generic secret |
+| `kubectl create secret generic ssl-certs --from-file=tls.crt --from-file=tls.key` | Create secret from file |
 
 ```bash
 # Create generic secret
-kubectl create secret generic db-secret --from-
-literal=username=admin --from-
-literal=password=secret123
+kubectl create secret generic db-secret --from-literal=username=admin --from-literal=password=secret123
 # Create secret from file
-kubectl create secret generic ssl-certs --from-file=tls.crt --
-from-file=tls.key
+kubectl create secret generic ssl-certs --from-file=tls.crt --from-file=tls.key
 # Create docker registry secret
-kubectl create secret docker-registry my-registry --
-docker-server=myregistry.com --docker-username=user -
--docker-password=pass
+kubectl create secret docker-registry my-registry --docker-server=myregistry.com --docker-username=user --docker-password=pass
 ```
 
 ### Secret Management
 
-View and manage secrets securely.
-
-```bash
-# List secrets
-kubectl get secrets
-# Describe secret (values are hidden)
-kubectl describe secret db-secret
-# Decode secret values
-kubectl get secret db-secret -o
-jsonpath='{.data.password}' | base64 -d
-# Delete secret
-kubectl delete secret db-secret
-```
+| Command | Task |
+| --- | --- |
+| `kubectl get secrets` | List secrets |
+| `kubectl describe secret db-secret` | Describe secret (values are hidden) |
+| `kubectl get secret db-secret -o jsonpath='{.data.password}' \| base64 -d` | Decode secret values |
+| `kubectl delete secret db-secret` | Delete secret |
 
 ## Storage & Volumes
 
 ### Persistent Volumes: `kubectl get pv`
 
-Manage cluster-wide storage resources.
-
-```bash
-# List persistent volumes
-kubectl get pv
-# Describe persistent volume
-kubectl describe pv
-# Create PV from YAML
-kubectl apply -f persistent-volume.yaml
-# Delete persistent volume
-kubectl delete pv
-```
+| Command | Task |
+| --- | --- |
+| `kubectl get pv` | List persistent volumes |
+| `kubectl describe pv my-pv` | Describe persistent volume |
+| `kubectl apply -f persistent-volume.yaml` | Create PV from YAML |
+| `kubectl delete pv my-pv` | Delete persistent volume |
 
 ### Persistent Volume Claims: `kubectl get pvc`
 
-Request storage resources for pods.
-
-```bash
-# List PVCs
-kubectl get pvc
-# Describe PVC
-kubectl describe pvc
-# Create PVC from YAML
-kubectl apply -f pvc.yaml
-# Delete PVC
-kubectl delete pvc
-```
+| Command | Task |
+| --- | --- |
+| `kubectl get pvc` | List PVCs |
+| `kubectl describe pvc my-pvc` | Describe PVC |
+| `kubectl apply -f pvc.yaml` | Create PVC from YAML |
+| `kubectl delete pvc my-pvc` | Delete PVC |
 
 ### Storage Classes: `kubectl get storageclass`
 
-Define different types of storage with various properties.
+| Command | Task |
+| --- | --- |
+| `kubectl get storageclass` | List storage classes |
+| `kubectl describe storageclass standard` | Describe storage class |
 
 ```bash
 # List storage classes
 kubectl get storageclass
 # Describe storage class
-kubectl describe storageclass
+kubectl describe storageclass standard
 # Set default storage class
-kubectl patch storageclass  -p '{"metadata":
-{"annotations":{"storageclass.kubernetes.io/is-default-
-class":"true"}}}'
+kubectl patch storageclass standard -p '{"metadata": {"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'
 ```
 
 ### Volume Operations
 
-Work with different volume types in your pods.
-
-```bash
-# Check volume mounts in pod
-kubectl describe pod  | grep -A5 "Mounts:"
-# List volumes in pod
-kubectl get pod  -o yaml | grep -A10 "volumes:"
-```
+| Command | Task |
+| --- | --- |
+| `kubectl describe pod web \| grep -A5 "Mounts:"` | Check volume mounts in pod |
+| `kubectl get pod web -o yaml \| grep -A10 "volumes:"` | List volumes in pod |
 
 ## Troubleshooting & Debugging
 
 ### Logs & Events: `kubectl logs` / `kubectl get events`
 
-Examine application logs and cluster events for debugging.
+<!-- quick: kubectl get events -->
 
-```bash
-# View pod logs
-kubectl logs
-# Follow logs in real-time
-kubectl logs -f
-# View previous container logs
-kubectl logs  --previous
-# View logs from specific container
-kubectl logs  -c
-# View cluster events
-kubectl get events --sort-
-by=.metadata.creationTimestamp
-```
+| Command | Task |
+| --- | --- |
+| `kubectl logs web` | View pod logs |
+| `kubectl logs -f web` | Follow logs in real-time |
+| `kubectl logs web --previous` | View previous container logs |
+| `kubectl logs web -c nginx` | View logs from specific container |
+| `kubectl get events --sort-by=.metadata.creationTimestamp` | View cluster events |
 
 ### Resource Inspection: `kubectl describe`
 
-Get detailed information about any Kubernetes resource.
-
-```bash
-# Describe pod
-kubectl describe pod
-# Describe deployment
-kubectl describe deployment
-# Describe service
-kubectl describe service
-# Describe node
-kubectl describe node
-```
+| Command | Task |
+| --- | --- |
+| `kubectl describe pod web` | Describe pod |
+| `kubectl describe deployment nginx` | Describe deployment |
+| `kubectl describe service nginx` | Describe service |
+| `kubectl describe node worker-1` | Describe node |
 
 ### Resource Usage: `kubectl top`
 
-Monitor resource consumption across pods and nodes.
-
-```bash
-# View node resource usage
-kubectl top nodes
-# View pod resource usage
-kubectl top pods
-# View pod resource usage in namespace
-kubectl top pods -n
-# Sort pods by CPU usage
-kubectl top pods --sort-by=cpu
-```
+| Command | Task |
+| --- | --- |
+| `kubectl top nodes` | View node resource usage |
+| `kubectl top pods` | View pod resource usage |
+| `kubectl top pods -n default` | View pod resource usage in namespace |
+| `kubectl top pods --sort-by=cpu` | Sort pods by CPU usage |
 
 ### Interactive Debugging: `kubectl exec` / `kubectl debug`
 
-Access running containers for hands-on troubleshooting.
-
-```bash
-# Execute interactive shell
-kubectl exec -it  -- /bin/bash
-# Debug with ephemeral container (K8s 1.23+)
-kubectl debug  -it --image=busybox
-# Copy files from pod
-kubectl cp :/path/to/file ./local-file
-# Copy files to pod
-kubectl cp ./local-file :/path/to/destination
-```
+| Command | Task |
+| --- | --- |
+| `kubectl exec -it web -- /bin/bash` | Execute interactive shell |
+| `kubectl debug web -it --image=busybox` | Debug with ephemeral container (K8s 1.23+) |
+| `kubectl cp web:/path/to/file ./local-file` | Copy files from pod |
+| `kubectl cp ./local-file web:/path/to/destination` | Copy files to pod |
 
 ## Resource Management
 
 ### Apply Resources: `kubectl apply`
 
-Create or update resources using declarative configuration files.
-
-```bash
-# Apply single file
-kubectl apply -f deployment.yaml
-# Apply multiple files
-kubectl apply -f deployment.yaml -f service.yaml
-# Apply entire directory
-kubectl apply -f ./k8s-configs/
-# Apply from URL
-kubectl apply -f https://example.com/manifest.yaml
-# Show what would be applied (dry run)
-kubectl apply -f deployment.yaml --dry-run=client -o yaml
-```
+| Command | Task |
+| --- | --- |
+| `kubectl apply -f deployment.yaml` | Apply single file |
+| `kubectl apply -f deployment.yaml -f service.yaml` | Apply multiple files |
+| `kubectl apply -f ./k8s-configs/` | Apply entire directory |
+| `kubectl apply -f https://example.com/manifest.yaml` | Apply from URL |
+| `kubectl apply -f deployment.yaml --dry-run=client -o yaml` | Show what would be applied (dry run) |
 
 ### Resource Operations: `kubectl get` / `kubectl delete`
 
-List, inspect, and remove Kubernetes resources.
+| Command | Task |
+| --- | --- |
+| `kubectl get all` | Get all resources in namespace |
+| `kubectl get pods -o custom-columns=NAME:.metadata.name,STATUS:.status.phase` | Get resources with custom columns |
 
 ```bash
 # Get all resources in namespace
 kubectl get all
 # Get resources with custom columns
-kubectl get pods -o custom-
-columns=NAME:.metadata.name,STATUS:.status.phase
+kubectl get pods -o custom-columns=NAME:.metadata.name,STATUS:.status.phase
 # Get resources as JSON/YAML
 kubectl get deployment nginx -o yaml
-kubectl get pod  -o json
+kubectl get pod web -o json
 # Delete resources
 kubectl delete -f deployment.yaml
 kubectl delete pod,service -l app=nginx
@@ -625,69 +449,59 @@ kubectl delete pod,service -l app=nginx
 
 ### Resource Editing: `kubectl edit` / `kubectl patch`
 
-Modify existing resources directly.
+| Command | Task |
+| --- | --- |
+| `kubectl edit deployment nginx` | Edit resource interactively |
+| `kubectl patch deployment nginx -p '{"spec": {"replicas":3}}'` | Patch resource with strategic merge |
+| `kubectl replace -f updated-deployment.yaml` | Replace resource entirely |
 
 ```bash
 # Edit resource interactively
-kubectl edit deployment
+kubectl edit deployment nginx
 # Patch resource with strategic merge
-kubectl patch deployment nginx -p '{"spec":
-{"replicas":3}}'
+kubectl patch deployment nginx -p '{"spec": {"replicas":3}}'
 # Patch with JSON merge
-kubectl patch pod  --type='json' -p='[{"op": "replace",
-"path": "/metadata/labels/env", "value": "prod"}]'
+kubectl patch pod web --type='json' -p='[{"op": "replace", "path": "/metadata/labels/env", "value": "prod"}]'
 # Replace resource entirely
 kubectl replace -f updated-deployment.yaml
 ```
 
 ### Resource Validation: `kubectl diff` / `kubectl explain`
 
-Compare configurations and understand resource schemas.
-
-```bash
-# Show differences before applying
-kubectl diff -f deployment.yaml
-# Explain resource structure
-kubectl explain pod.spec.containers
-# Explain with examples
-kubectl explain deployment --recursive
-# Validate resource without applying
-kubectl apply -f deployment.yaml --dry-run=client --
-validate=true
-```
+| Command | Task |
+| --- | --- |
+| `kubectl diff -f deployment.yaml` | Show differences before applying |
+| `kubectl explain pod.spec.containers` | Explain resource structure |
+| `kubectl explain deployment --recursive` | Explain with examples |
+| `kubectl apply -f deployment.yaml --dry-run=client --validate=true` | Validate resource without applying |
 
 ## Advanced Operations
 
 ### Node Management: `kubectl cordon` / `kubectl drain`
 
-Manage node availability for maintenance and updates.
-
-```bash
-# Mark node as unschedulable
-kubectl cordon
-# Mark node as schedulable
-kubectl uncordon
-# Drain node for maintenance
-kubectl drain  --ignore-daemonsets --delete-emptydir-
-data
-# Add taint to node
-kubectl taint nodes  key=value:NoSchedule
-# Remove taint from node
-kubectl taint nodes  key:NoSchedule-
-```
+| Command | Task |
+| --- | --- |
+| `kubectl cordon worker-1` | Mark node as unschedulable |
+| `kubectl uncordon worker-1` | Mark node as schedulable |
+| `kubectl drain worker-1 --ignore-daemonsets --delete-emptydir-data` | Drain node for maintenance |
+| `kubectl taint nodes worker-1 key=value:NoSchedule` | Add taint to node |
+| `kubectl taint nodes worker-1 key:NoSchedule-` | Remove taint from node |
 
 ### Labeling & Annotations: `kubectl label` / `kubectl annotate`
 
-Add metadata to resources for organization and selection.
+| Command | Task |
+| --- | --- |
+| `kubectl label pod web environment=production` | Add label to resource |
+| `kubectl label pod web environment-` | Remove label from resource |
+| `kubectl annotate pod web description="Frontend web server"` | Add annotation to resource |
 
 ```bash
 # Add label to resource
-kubectl label pod  environment=production
+kubectl label pod web environment=production
 # Remove label from resource
-kubectl label pod  environment-
+kubectl label pod web environment-
 # Add annotation to resource
-kubectl annotate pod  description="Frontend web
-server"
+kubectl annotate pod web description="Frontend web server"
 # Select resources by label
 kubectl get pods -l environment=production
 kubectl get pods -l 'environment in (production,staging)'
@@ -695,44 +509,40 @@ kubectl get pods -l 'environment in (production,staging)'
 
 ### Proxy & Authentication: `kubectl proxy` / `kubectl auth`
 
-Access cluster APIs and manage authentication.
+| Command | Task |
+| --- | --- |
+| `kubectl proxy --port=8080` | Start proxy to Kubernetes API |
+| `kubectl get pods --as=system:serviceaccount:default:my-sa` | Impersonate user |
+| `kubectl config view --raw -o jsonpath='{.users[*].name}'` | View user authentication info |
 
 ```bash
 # Start proxy to Kubernetes API
 kubectl proxy --port=8080
 # Check if user can perform action
 kubectl auth can-i create pods
-kubectl auth can-i '*' '*' --
-as=system:serviceaccount:default:my-sa
+kubectl auth can-i '*' '*' --as=system:serviceaccount:default:my-sa
 # Impersonate user
-kubectl get pods --as=system:serviceaccount:default:my-
-sa
+kubectl get pods --as=system:serviceaccount:default:my-sa
 # View user authentication info
 kubectl config view --raw -o jsonpath='{.users[*].name}'
 ```
 
 ### Utility Commands
 
-Additional helpful commands for Kubernetes operations.
-
-```bash
-# Wait for condition
-kubectl wait --for=condition=Ready pod/ --timeout=300s
-# Run temporary pod for testing
-kubectl run tmp-pod --rm -i --tty --image=busybox --
-/bin/sh
-# Generate resource YAML without creating
-kubectl create deployment nginx --image=nginx --dry-
-run=client -o yaml
-# Sort resources by creation time
-kubectl get pods --sort-by=.metadata.creationTimestamp
-```
+| Command | Task |
+| --- | --- |
+| `kubectl wait --for=condition=Ready pod/web --timeout=300s` | Wait for condition |
+| `kubectl run tmp-pod --rm -i --tty --image=busybox -- /bin/sh` | Run temporary pod for testing |
+| `kubectl create deployment nginx --image=nginx --dry-run=client -o yaml` | Generate resource YAML without creating |
+| `kubectl get pods --sort-by=.metadata.creationTimestamp` | Sort resources by creation time |
 
 ## Performance & Monitoring
 
 ### Resource Metrics: `kubectl top`
 
-View real-time resource usage across the cluster.
+| Command | Task |
+| --- | --- |
+| `kubectl top pods --containers=true` | Container resource usage |
 
 ```bash
 # Node resource usage
@@ -743,17 +553,19 @@ kubectl top pods --sort-by=cpu
 kubectl top pods --sort-by=memory -A
 # Container resource usage
 kubectl top pods --containers=true
-# Historical resource usage (requires metrics-server)
-kubectl top pods --previous
 ```
 
 ### Health Checks & Status
 
-Monitor application and cluster health.
+| Command | Task |
+| --- | --- |
+| `kubectl rollout status deployment/web` | Check deployment rollout status |
+| `kubectl get pods --field-selector=status.phase=Running` | Check pod readiness |
+| `kubectl get componentstatuses` | Check cluster component status |
 
 ```bash
 # Check deployment rollout status
-kubectl rollout status deployment/
+kubectl rollout status deployment/web
 # Check pod readiness
 kubectl get pods --field-selector=status.phase=Running
 # Monitor resource quotas
@@ -765,71 +577,55 @@ kubectl get componentstatuses
 
 ### Performance Optimization
 
-Commands to help optimize cluster performance.
-
-```bash
-# View resource requests and limits
-kubectl describe node  | grep -A5 "Allocated resources:"
-# Check pod disruption budgets
-kubectl get pdb
-# View horizontal pod autoscalers
-kubectl get hpa
-# Check network policies
-kubectl get networkpolicy
-```
+| Command | Task |
+| --- | --- |
+| `kubectl describe node worker-1 \| grep -A5 "Allocated resources:"` | View resource requests and limits |
+| `kubectl get pdb` | Check pod disruption budgets |
+| `kubectl get hpa` | View horizontal pod autoscalers |
+| `kubectl get networkpolicy` | Check network policies |
 
 ### Backup & Recovery
 
-Essential commands for cluster backup and disaster recovery.
+| Command | Task |
+| --- | --- |
+| `kubectl get all -o yaml -n default > backup.yaml` | Backup all resources in namespace |
+| `kubectl get deployment nginx -o yaml > deployment-backup.yaml` | Export specific resource |
 
 ```bash
 # Backup all resources in namespace
-kubectl get all -o yaml -n  > backup.yaml
+kubectl get all -o yaml -n default > backup.yaml
 # Export specific resource
-kubectl get deployment  -o yaml > deployment-
-backup.yaml
+kubectl get deployment nginx -o yaml > deployment-backup.yaml
 # List all resources for backup
-kubectl api-resources --verbs=list --namespaced -o name
-| xargs -n 1 kubectl get --show-kind --ignore-not-found -n
+kubectl api-resources --verbs=list --namespaced -o name | xargs -n 1 kubectl get --show-kind --ignore-not-found -n default
 ```
 
 ## Configuration & Context Management
 
 ### Context Management
 
-Switch between different Kubernetes clusters and users.
+<!-- quick: kubectl config current-context -->
 
-```bash
-# View current context
-kubectl config current-context
-# List all contexts
-kubectl config get-contexts
-# Switch context
-kubectl config use-context
-# Create new context
-kubectl config set-context dev-
-context --cluster=dev-cluster --
-user=dev-user --
-namespace=development
-```
+| Command | Task |
+| --- | --- |
+| `kubectl config current-context` | View current context |
+| `kubectl config get-contexts` | List all contexts |
+| `kubectl config use-context my-cluster` | Switch context |
+| `kubectl config set-context dev-context --cluster=dev-cluster --user=dev-user --namespace=development` | Create new context |
 
 ### Kubeconfig Management
 
-Configure kubectl to work with multiple clusters.
+| Command | Task |
+| --- | --- |
+| `kubectl config view` | Configure kubectl to work with multiple clusters. |
 
 ```bash
 # View merged kubeconfig
 kubectl config view
 # Set cluster information
-kubectl config set-cluster  --
-server=https://cluster-api-url --
-certificate-
-authority=/path/to/ca.crt
+kubectl config set-cluster dev-cluster --server=https://cluster-api-url --certificate-authority=/path/to/ca.crt
 # Set user credentials
-kubectl config set-credentials  --
-client-
-certificate=/path/to/client.crt --
-client-key=/path/to/client.key
+kubectl config set-credentials dev-user --client-certificate=/path/to/client.crt --client-key=/path/to/client.key
 # Merge kubeconfig files
 KUBECONFIG=~/.kube/config:~/.
 kube/config2 kubectl config
@@ -839,20 +635,16 @@ view --merge --flatten >
 
 ### Default Settings
 
-Set default namespaces and preferences for kubectl operations.
+| Command | Task |
+| --- | --- |
+| `kubectl config current-context` | Set default namespaces and preferences for kubectl operations. |
 
 ```bash
 # Set default namespace for
 current context
-kubectl config set-context --
-current --namespace=
-# Set different output format as
-default
-kubectl config set-context --
-current --output=yaml
+kubectl config set-context --current --namespace=
 # View configuration details
-kubectl config view -o
-jsonpath='{.users[*].name}'
+kubectl config view -o jsonpath='{.users[*].name}'
 kubectl config view --raw
 ```
 
@@ -860,7 +652,9 @@ kubectl config view --raw
 
 ### Command Efficiency
 
-Shortcuts and aliases to speed up daily operations.
+| Command | Task |
+| --- | --- |
+| `alias k=kubectl` | Shortcuts and aliases to speed up daily operations. |
 
 ```bash
 # Common kubectl aliases
@@ -881,7 +675,9 @@ kubectl get events --watch
 
 ### Resource Selection
 
-Efficient ways to select and filter resources.
+| Command | Task |
+| --- | --- |
+| `kubectl get pods -l app=web` | Efficient ways to select and filter resources. |
 
 ```bash
 # Select by labels
@@ -890,16 +686,16 @@ kubectl get pods -l 'environment in (prod,staging)'
 kubectl get pods -l app=nginx,version!=v1.0
 # Select by field
 kubectl get pods --field-selector=status.phase=Running
-kubectl get pods --field-
-selector=spec.nodeName=worker-node-1
+kubectl get pods --field-selector=spec.nodeName=worker-node-1
 # Combine selectors
-kubectl get pods -l app=nginx --field-
-selector=status.phase=Running
+kubectl get pods -l app=nginx --field-selector=status.phase=Running
 ```
 
 ### Output Formatting
 
-Customize command output for better readability and processing.
+| Command | Task |
+| --- | --- |
+| `kubectl get pods -o wide` | Customize command output for better readability and processing. |
 
 ```bash
 # Different output formats
@@ -908,38 +704,28 @@ kubectl get pods -o yaml
 kubectl get pods -o json
 kubectl get pods -o name
 # Custom columns
-kubectl get pods -o custom-
-columns=NAME:.metadata.name,STATUS:.status.phase,N
-ODE:.spec.nodeName
+kubectl get pods -o custom-columns=NAME:.metadata.name,STATUS:.status.phase,NODE:.spec.nodeName
 # JSONPath queries
 kubectl get pods -o jsonpath='{.items[*].metadata.name}'
-kubectl get pods -o
-jsonpath='{.items[*].spec.containers[*].image}'
+kubectl get pods -o jsonpath='{.items[*].spec.containers[*].image}'
 ```
 
 ### Safety & Validation
 
-Commands to ensure safe operations and validate configurations.
-
-```bash
-# Dry run to preview changes
-kubectl apply -f deployment.yaml --dry-run=client -o yaml
-# Validate configuration
-kubectl apply -f deployment.yaml --validate=true --dry-
-run=client
-# Show differences before applying
-kubectl diff -f deployment.yaml
-# Force delete with grace period
-kubectl delete pod  --grace-period=0 --force
-```
+| Command | Task |
+| --- | --- |
+| `kubectl apply -f deployment.yaml --dry-run=client -o yaml` | Dry run to preview changes |
+| `kubectl apply -f deployment.yaml --validate=true --dry-run=client` | Validate configuration |
+| `kubectl diff -f deployment.yaml` | Show differences before applying |
+| `kubectl delete pod web --grace-period=0 --force` | Force delete with grace period |
 
 ## Relevant Links
 
-- <router-link to="/docker">Docker Commands Cheat Sheet</router-link>
-- <router-link to="/linux">Ubuntu Commands Cheat Sheet</router-link>
-- <router-link to="/shell">Bash Commands Cheat Sheet</router-link>
-- <router-link to="/devops">DevOps Cheat Sheet</router-link>
-- <router-link to="/ansible">Ansible Cheat Sheet</router-link>
-- <router-link to="/git">Git Commands Cheat Sheet</router-link>
-- <router-link to="/rhel">Red Hat Enterprise Linux Cheat Sheet</router-link>
-- <router-link to="/cybersecurity">Cybersecurity Cheat Sheet</router-link>
+- [Docker Commands Cheat Sheet](./docker.md)
+- [Ubuntu Commands Cheat Sheet](./linux.md)
+- [Bash Commands Cheat Sheet](./shell.md)
+- [DevOps Cheat Sheet](./devops.md)
+- [Ansible Cheat Sheet](./ansible.md)
+- [Git Commands Cheat Sheet](./git.md)
+- [Red Hat Enterprise Linux Cheat Sheet](./rhel.md)
+- [Cybersecurity Cheat Sheet](./cybersecurity.md)

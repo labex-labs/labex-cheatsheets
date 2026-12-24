@@ -1,29 +1,23 @@
 ---
+reference: commands
 title: 'Jenkins チートシート | LabEx'
 description: 'この包括的なチートシートで Jenkins CI/CDを学ぶ。Jenkinsパイプライン、ジョブ、プラグイン、自動化、継続的インテグレーション、DevOpsワークフローのクイックリファレンス。'
 pdfUrl: '/cheatsheets/pdf/jenkins-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Jenkins チートシート
-</base-title>
+# Jenkins チートシート
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ja/learn/jenkins">ハンズオンラボで Jenkins を学ぶ</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-ハンズオンラボと実世界のシナリオを通じて、Jenkins CI/CDオートメーションを学びます。LabExは、必須操作、パイプライン作成、プラグイン管理、ビルド自動化、高度なテクニックを網羅した包括的なJenkinsコースを提供します。Jenkinsを習得し、モダンなソフトウェア開発のための効率的な継続的インテグレーションおよびデプロイメントパイプラインを構築しましょう。
-</base-disclaimer-content>
-</base-disclaimer>
+> [ハンズオンラボで Jenkins を学ぶ](https://labex.io/ja/learn/jenkins)
+>
+> ハンズオンラボと実世界のシナリオを通じて、Jenkins CI/CDオートメーションを学びます。LabExは、必須操作、パイプライン作成、プラグイン管理、ビルド自動化、高度なテクニックを網羅した包括的なJenkinsコースを提供します。Jenkinsを習得し、モダンなソフトウェア開発のための効率的な継続的インテグレーションおよびデプロイメントパイプラインを構築しましょう。
 
 ## インストールとセットアップ
 
 ### Linux インストール
 
-Ubuntu/DebianシステムへのJenkinsのインストール。
+| コマンド | 操作 |
+| --- | --- |
+| `systemctl status jenkins` | Ubuntu/DebianシステムへのJenkinsのインストール。 |
 
 ```bash
 # パッケージマネージャを更新し、Javaをインストール
@@ -46,7 +40,11 @@ sudo systemctl enable jenkins
 
 ### Windows & macOS
 
-インストーラまたはパッケージマネージャを使用した Jenkins のインストール。
+| コマンド | 操作 |
+| --- | --- |
+| `choco install jenkins` | またはChocolateyを使用 |
+| `brew install jenkins-lts` | macOS: Homebrewを使用 |
+| `brew services start jenkins-lts` | Jenkinsサービスの開始 |
 
 ```bash
 # Windows: jenkins.ioからJenkinsインストーラをダウンロード
@@ -62,7 +60,10 @@ brew services start jenkins-lts
 
 ### インストール後のセットアップ
 
-初期設定と Jenkins のアンロック。
+| コマンド | 操作 |
+| --- | --- |
+| `sudo cat /var/lib/jenkins/secrets/initialAdminPassword` | 初期管理者パスワードの取得 |
+| `docker exec jenkins_container cat /var/jenkins_home/secrets/initialAdminPassword` | またはDockerインストールの場合は |
 
 ```bash
 # 初期管理者パスワードの取得
@@ -77,7 +78,10 @@ docker exec jenkins_container cat /var/jenkins_home/secrets/initialAdminPassword
 
 ### 初期設定
 
-セットアップウィザードを完了し、管理者ユーザーを作成します。
+| コマンド | 操作 |
+| --- | --- |
+| `sudo systemctl status jenkins` | Jenkinsが実行中であることを確認 |
+| `sudo journalctl -u jenkins.service` | 必要に応じてJenkinsログを確認 |
 
 ```bash
 # Jenkinsのロック解除後:
@@ -95,18 +99,14 @@ sudo journalctl -u jenkins.service
 
 ### Jenkins へのアクセス：Web インターフェースと CLI セットアップ
 
-ブラウザ経由での Jenkins アクセスと CLI ツールのセットアップ。
+<!-- quick: http://localhost:8080 -->
 
-```bash
-# Jenkins Webインターフェースへのアクセス
-http://localhost:8080
-# Jenkins CLIのダウンロード
-wget http://localhost:8080/jnlpJars/jenkins-cli.jar
-# CLI接続のテスト
-java -jar jenkins-cli.jar -s http://localhost:8080 help
-# 利用可能なコマンドの一覧表示
-java -jar jenkins-cli.jar -s http://localhost:8080 help
-```
+| コマンド | 操作 |
+| --- | --- |
+| `http://localhost:8080` | Jenkins Webインターフェースへのアクセス |
+| `wget http://localhost:8080/jnlpJars/jenkins-cli.jar` | Jenkins CLIのダウンロード |
+| `java -jar jenkins-cli.jar -s http://localhost:8080 help` | CLI接続のテスト |
+| `java -jar jenkins-cli.jar -s http://localhost:8080 help` | 利用可能なコマンドの一覧表示 |
 
 ### ジョブ作成：`create-job` / Web UI
 
@@ -125,52 +125,40 @@ java -jar jenkins-cli.jar -auth user:token create-job my-job < job-config.xml
 
 ### ジョブの一覧表示：`list-jobs`
 
-設定されているすべてのジョブを表示します。
-
-```bash
-# すべてのジョブを一覧表示
-java -jar jenkins-cli.jar -auth user:token list-jobs
-# パターンマッチングでジョブを一覧表示
-java -jar jenkins-cli.jar -auth user:token list-jobs "*test*"
-# ジョブの設定を取得
-java -jar jenkins-cli.jar -auth user:token get-job my-job > job-config.xml
-```
+| コマンド | 操作 |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth user:token list-jobs` | すべてのジョブを一覧表示 |
+| `java -jar jenkins-cli.jar -auth user:token list-jobs "*test*"` | パターンマッチングでジョブを一覧表示 |
+| `java -jar jenkins-cli.jar -auth user:token get-job my-job > job-config.xml` | ジョブの設定を取得 |
 
 ## ジョブ管理
 
 ### ジョブのビルド：`build`
 
-ジョブのビルドをトリガーおよび管理します。
+| コマンド | 操作 |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth user:token build my-job` | ジョブをビルド |
+| `java -jar jenkins-cli.jar -auth user:token build my-job -p PARAM=value` | パラメータ付きでビルド |
+| `java -jar jenkins-cli.jar -auth user:token build my-job -s -v` | ビルド完了を待機してビルド |
+| `java -jar jenkins-cli.jar -auth user:token build my-job -f` | コンソール出力を追跡してビルド |
 
-```bash
-# ジョブをビルド
-java -jar jenkins-cli.jar -auth user:token build my-job
-# パラメータ付きでビルド
-java -jar jenkins-cli.jar -auth user:token build my-job -p PARAM=value
-# ビルド完了を待機してビルド
-java -jar jenkins-cli.jar -auth user:token build my-job -s -v
-# コンソール出力を追跡してビルド
-java -jar jenkins-cli.jar -auth user:token build my-job -f
-```
+:::quiz jenkins-build-1
+`jenkins-cli.jar build my-job -s` の `-s` フラグは何をしますか？
 
-<BaseQuiz id="jenkins-build-1" correct="B">
-  <template #question>
-    <code>jenkins-cli.jar build my-job -s</code> の <code>-s</code> フラグは何をしますか？
-  </template>
-  
-  <BaseQuizOption value="A">ビルドをスキップする</BaseQuizOption>
-  <BaseQuizOption value="B" correct>ビルド完了を待機する（同期）</BaseQuizOption>
-  <BaseQuizOption value="C">ビルドステータスを表示する</BaseQuizOption>
-  <BaseQuizOption value="D">ビルドを停止する</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-s</code> フラグはビルドコマンドを同期的にし、ビルドが完了するまで待機します。このフラグがない場合、コマンドはビルドをトリガーした直後に返されます。
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] ビルドをスキップする
+- [x] ビルド完了を待機する（同期）
+- [ ] ビルドステータスを表示する
+- [ ] ビルドを停止する
+
+`-s` フラグはビルドコマンドを同期的にし、ビルドが完了するまで待機します。このフラグがない場合、コマンドはビルドをトリガーした直後に返されます。
+:::
 
 ### ジョブ制御：`enable-job` / `disable-job`
 
-ジョブを有効化または無効化します。
+| コマンド | 操作 |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth user:token enable-job my-job` | ジョブを有効化 |
+| `java -jar jenkins-cli.jar -auth user:token disable-job my-job` | ジョブを無効化 |
 
 ```bash
 # ジョブを有効化
@@ -182,20 +170,16 @@ java -jar jenkins-cli.jar -auth user:token disable-job my-job
 # 「無効化/有効化」ボタンを探す
 ```
 
-<BaseQuiz id="jenkins-job-control-1" correct="B">
-  <template #question>
-    Jenkins ジョブを無効化するとどうなりますか？
-  </template>
-  
-  <BaseQuizOption value="A">ジョブは完全に削除される</BaseQuizOption>
-  <BaseQuizOption value="B" correct>ジョブの設定は保持されるが、自動的には実行されなくなる</BaseQuizOption>
-  <BaseQuizOption value="C">ジョブは別のフォルダに移動される</BaseQuizOption>
-  <BaseQuizOption value="D">すべてのビルド履歴が削除される</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    ジョブを無効化すると、自動実行（スケジュールされたビルド、トリガーなど）は防止されますが、ジョブの設定とビルド履歴は保持されます。後で再度有効にできます。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz jenkins-job-control-1
+Jenkins ジョブを無効化するとどうなりますか？
+
+- [ ] ジョブは完全に削除される
+- [x] ジョブの設定は保持されるが、自動的には実行されなくなる
+- [ ] ジョブは別のフォルダに移動される
+- [ ] すべてのビルド履歴が削除される
+
+ジョブを無効化すると、自動実行（スケジュールされたビルド、トリガーなど）は防止されますが、ジョブの設定とビルド履歴は保持されます。後で再度有効にできます。
+:::
 
 ### ジョブの削除：`delete-job`
 
@@ -212,37 +196,30 @@ done
 
 ### コンソール出力：`console`
 
-ビルドログとコンソール出力を表示します。
+| コマンド | 操作 |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth user:token console my-job` | 最新のビルドコンソール出力を表示 |
+| `java -jar jenkins-cli.jar -auth user:token console my-job 15` | 特定のビルド番号を表示 |
+| `java -jar jenkins-cli.jar -auth user:token console my-job -f` | コンソール出力をリアルタイムで追跡 |
 
-```bash
-# 最新のビルドコンソール出力を表示
-java -jar jenkins-cli.jar -auth user:token console my-job
-# 特定のビルド番号を表示
-java -jar jenkins-cli.jar -auth user:token console my-job 15
-# コンソール出力をリアルタイムで追跡
-java -jar jenkins-cli.jar -auth user:token console my-job -f
-```
+:::quiz jenkins-console-1
+`jenkins-cli.jar console my-job -f` の `-f` フラグは何をしますか？
 
-<BaseQuiz id="jenkins-console-1" correct="C">
-  <template #question>
-    <code>jenkins-cli.jar console my-job -f</code> の <code>-f</code> フラグは何をしますか？
-  </template>
-  
-  <BaseQuizOption value="A">ビルドの停止を強制する</BaseQuizOption>
-  <BaseQuizOption value="B">失敗したビルドのみを表示する</BaseQuizOption>
-  <BaseQuizOption value="C" correct>コンソール出力をリアルタイムで追跡する</BaseQuizOption>
-  <BaseQuizOption value="D">出力を JSON 形式でフォーマットする</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-f</code> フラグは、Linux の <code>tail -f</code> と同様に、コンソール出力をリアルタイムで追跡します。これはビルドの実行中に監視するのに役立ちます。
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] ビルドの停止を強制する
+- [ ] 失敗したビルドのみを表示する
+- [x] コンソール出力をリアルタイムで追跡する
+- [ ] 出力を JSON 形式でフォーマットする
+
+`-f` フラグは、Linux の `tail -f` と同様に、コンソール出力をリアルタイムで追跡します。これはビルドの実行中に監視するのに役立ちます。
+:::
 
 ## パイプライン管理
 
 ### パイプラインの作成
 
-Jenkins パイプラインの作成と設定。
+| コマンド | 操作 |
+| --- | --- |
+| `Jenkinsfile` | Jenkins パイプラインの作成と設定。 |
 
 ```groovy
 // 基本的なJenkinsfile (宣言的パイプライン)
@@ -276,7 +253,11 @@ pipeline {
 
 ### パイプライン構文
 
-一般的なパイプライン構文とディレクティブ。
+<!-- quick: agent any -->
+
+| コマンド | 操作 |
+| --- | --- |
+| `agent any` | 一般的なパイプライン構文とディレクティブ。 |
 
 ```groovy
 // スクリプト型パイプライン構文
@@ -315,7 +296,9 @@ stages {
 
 ### パイプラインの設定
 
-高度なパイプライン設定とオプション。
+| コマンド | 操作 |
+| --- | --- |
+| `Jenkinsfile` | 高度なパイプライン設定とオプション。 |
 
 ```groovy
 // ビルド後のアクションを持つパイプライン
@@ -349,7 +332,11 @@ pipeline {
 
 ### パイプライントリガー
 
-パイプラインの自動トリガーを設定します。
+<!-- quick: triggers { cron('H 2 * * *') } -->
+
+| コマンド | 操作 |
+| --- | --- |
+| `triggers { cron('H 2 * * *') }` | パイプラインの自動トリガーを設定します。 |
 
 ```groovy
 // トリガーを持つパイプライン
@@ -382,7 +369,11 @@ pipeline {
 
 ### プラグインのインストール：CLI
 
-コマンドラインインターフェースを使用してプラグインをインストールします。
+| コマンド | 操作 |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth user:token install-plugin git` | CLI経由でプラグインをインストール（再起動が必要） |
+| `java -jar jenkins-cli.jar -auth user:token list-plugins` | インストール済みプラグインの一覧表示 |
+| `jenkins-plugin-cli --plugins git maven-plugin docker-plugin` | jenkins-plugin-cli ツールを使用 |
 
 ```bash
 # CLI経由でプラグインをインストール（再起動が必要）
@@ -407,7 +398,9 @@ jenkins-plugin-cli --plugins git maven-plugin docker-plugin
 
 ### 必須プラグイン
 
-さまざまな目的のために一般的に使用される Jenkins プラグイン。
+| コマンド | 操作 |
+| --- | --- |
+| `Pipeline` | さまざまな目的のために一般的に使用される Jenkins プラグイン。 |
 
 ```bash
 # ビルド & SCM プラグイン
@@ -433,17 +426,17 @@ sonarqube           # コード品質分析
 
 Jenkins Web インターフェース経由でのプラグイン管理。
 
-```bash
-# プラグインマネージャへのアクセス:
-# 1. Manage Jenkins → Manage Plugins に移動
-# 2. Available/Installed/Updates タブを使用
-# 3. プラグインを検索
-# 4. 選択してインストール
-# 5. 必要に応じてJenkinsを再起動
-# プラグイン更新プロセス:
-# 1. "Updates" タブをクリック
-# 2. 更新するプラグインを選択
-# 3. "Download now and install after restart" をクリック
+```notes
+# プラグインマネージャへのアクセス
+1. Manage Jenkins → Manage Plugins に移動
+2. Available/Installed/Updates タブを使用
+3. プラグインを検索
+4. 選択してインストール
+5. 必要に応じてJenkinsを再起動
+# プラグイン更新プロセス
+1. "Updates" タブをクリック
+2. 更新するプラグインを選択
+3. "Download now and install after restart" をクリック
 ```
 
 ## ユーザー管理とセキュリティ
@@ -452,38 +445,36 @@ Jenkins Web インターフェース経由でのプラグイン管理。
 
 Jenkins ユーザーの作成と管理。
 
-```bash
-# Jenkinsセキュリティの有効化:
-# 1. Manage Jenkins → Configure Global Security
-# 2. 「Jenkins独自のユーザーデータベース」を有効化
-# 3. ユーザー登録を許可（初期セットアップ用）
-# 4. 認証戦略を設定
-# CLI経由でのユーザー作成（適切な権限が必要）
-# ユーザーは通常Web UI経由で作成されます:
-# 1. Manage Jenkins → Manage Users
-# 2. 「ユーザー作成」をクリック
-# 3. ユーザー詳細を入力
-# 4. ロール/権限を割り当て
+```notes
+# Jenkinsセキュリティの有効化
+1. Manage Jenkins → Configure Global Security
+2. 「Jenkins独自のユーザーデータベース」を有効化
+3. ユーザー登録を許可（初期セットアップ用）
+4. 認証戦略を設定
+# ユーザーは通常Web UI経由で作成されます
+1. Manage Jenkins → Manage Users
+2. 「ユーザー作成」をクリック
+3. ユーザー詳細を入力
+4. ロール/権限を割り当て
 ```
 
 ### 認証と認可
 
 セキュリティレルムと認可戦略の設定。
 
-```bash
-# セキュリティ設定のオプション:
-# 1. Security Realm (ユーザー認証方法):
-#    - Jenkins' own user database
-#    - LDAP
-#    - Active Directory
-#    - Matrix-based security
-#    - Role-based authorization
-# 2. Authorization Strategy:
-#    - Anyone can do anything
-#    - Legacy mode
-#    - Logged-in users can do anything
-#    - Matrix-based security
-#    - Project-based Matrix Authorization
+```notes
+# 1. Security Realm (ユーザー認証方法)
+- Jenkins' own user database
+- LDAP
+- Active Directory
+- Matrix-based security
+- Role-based authorization
+# 2. Authorization Strategy
+- Anyone can do anything
+- Legacy mode
+- Logged-in users can do anything
+- Matrix-based security
+- Project-based Matrix Authorization
 ```
 
 ### API トークン
@@ -534,7 +525,10 @@ withCredentials([usernamePassword(
 
 ### ビルドステータスとログ
 
-ビルドステータスを監視し、詳細なログにアクセスします。
+| コマンド | 操作 |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth user:token console my-job` | ビルドステータスの確認 |
+| `java -jar jenkins-cli.jar -auth user:token get-job my-job` | ビルド情報の取得 |
 
 ```bash
 # ビルドステータスの確認
@@ -551,7 +545,10 @@ java -jar jenkins-cli.jar -auth user:token get-job my-job
 
 ### システム情報
 
-Jenkins システム情報を取得し、診断を行います。
+| コマンド | 操作 |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth user:token version` | システム情報 |
+| `java -jar jenkins-cli.jar -auth user:token list-computers` | ノード情報 |
 
 ```bash
 # システム情報
@@ -568,7 +565,9 @@ println System.getProperty("java.version")
 
 ### ログ分析
 
-Jenkins システムログへのアクセスと分析。
+| コマンド | 操作 |
+| --- | --- |
+| `journalctl -u jenkins -n 50` | Jenkins システムログへのアクセスと分析。 |
 
 ```bash
 # システムログの場所
@@ -588,19 +587,19 @@ sudo cat /var/lib/jenkins/jenkins.log  # Jenkinsログファイル
 
 Jenkins のパフォーマンスとリソース使用率を監視します。
 
-```bash
+```notes
 # 組み込み監視
-# Manage Jenkins → Load Statistics
-# 実行中のエグゼキュータの利用状況を時間経過とともに表示
+Manage Jenkins → Load Statistics
+実行中のエグゼキュータの利用状況を時間経過とともに表示
 # JVM監視
-# Manage Jenkins → Manage Nodes → Master
-# メモリ、CPU使用率、システムプロパティを表示
+Manage Jenkins → Manage Nodes → Master
+メモリ、CPU使用率、システムプロパティを表示
 # ビルドトレンド
-# "Build History Metrics" プラグインをインストール
-# ビルド期間のトレンドと成功率を表示
+"Build History Metrics" プラグインをインストール
+ビルド期間のトレンドと成功率を表示
 # ディスク使用量監視
-# "Disk Usage" プラグインをインストール
-# ワークスペースとビルド成果物のストレージを監視
+"Disk Usage" プラグインをインストール
+ワークスペースとビルド成果物のストレージを監視
 ```
 
 ## Jenkins 設定と環境設定
@@ -609,27 +608,31 @@ Jenkins のパフォーマンスとリソース使用率を監視します。
 
 グローバルな Jenkins 設定とツールの設定。
 
-```bash
+```notes
 # グローバルツール設定
-# Manage Jenkins → Global Tool Configuration
-# 設定するもの:
-# - JDKインストール
-# - Gitインストール
-# - Mavenインストール
-# - Dockerインストール
+Manage Jenkins → Global Tool Configuration
+設定するもの:
+- JDKインストール
+- Gitインストール
+- Mavenインストール
+- Dockerインストール
 # システム設定
-# Manage Jenkins → Configure System
-# 設定するもの:
-# - Jenkins URL
-# - システムメッセージ
-# - エグゼキュータ数
-# - Quiet period
-# - SCMポーリング制限
+Manage Jenkins → Configure System
+設定するもの:
+- Jenkins URL
+- システムメッセージ
+- エグゼキュータ数
+- Quiet period
+- SCMポーリング制限
 ```
 
 ### 環境変数
 
-Jenkins 環境変数とシステムプロパティの設定。
+<!-- quick: echo "${env.BUILD_NUMBER}" -->
+
+| コマンド | 操作 |
+| --- | --- |
+| `echo "${env.BUILD_NUMBER}"` | Jenkins 環境変数とシステムプロパティの設定。 |
 
 ```bash
 # 組み込み環境変数
@@ -647,7 +650,9 @@ NODE_NAME            # ノード名
 
 ### コードとしての Jenkins 設定 (JCasC)
 
-JCasC プラグインを使用して Jenkins 設定を管理します。
+| コマンド | 操作 |
+| --- | --- |
+| `jenkins.yaml` | JCasC プラグインを使用して Jenkins 設定を管理します。 |
 
 ```yaml
 # JCasC 設定ファイル (jenkins.yaml)
@@ -671,46 +676,46 @@ export CASC_JENKINS_CONFIG=/path/to/jenkins.yaml
 
 Jenkins インスタンスを安全に保ち、本番環境に対応させます。
 
-```bash
-# セキュリティ推奨事項:
-# 1. セキュリティと認証を有効化
-# 2. マトリックスベースの認可を使用
-# 3. 定期的なセキュリティアップデート
-# 4. ユーザー権限の制限
-# 5. パスワードの代わりにAPIトークンを使用
-# Jenkins設定の保護:
-# - CLI over remoting を無効化
-# - 有効な証明書を使用してHTTPSを使用
-# - JENKINS_HOMEの定期的なバックアップ
-# - セキュリティアドバイザリの監視
-# - シークレットには認証情報プラグインを使用
+```notes
+# セキュリティ推奨事項
+1. セキュリティと認証を有効化
+2. マトリックスベースの認可を使用
+3. 定期的なセキュリティアップデート
+4. ユーザー権限の制限
+5. パスワードの代わりにAPIトークンを使用
+# Jenkins設定の保護
+- CLI over remoting を無効化
+- 有効な証明書を使用してHTTPSを使用
+- JENKINS_HOMEの定期的なバックアップ
+- セキュリティアドバイザリの監視
+- シークレットには認証情報プラグインを使用
 ```
 
 ### パフォーマンス最適化
 
 パフォーマンスとスケーラビリティ向上のために Jenkins を最適化します。
 
-```bash
-# パフォーマンスのヒント:
-# 1. 分散ビルドをエージェントと共に行う
-# 2. ビルドスクリプトと依存関係の最適化
-# 3. 古いビルドの自動クリーンアップ
-# 4. 再利用性のためにパイプラインライブラリを使用
-# 5. ディスク容量とメモリ使用率の監視
-# ビルドの最適化:
-# - 可能な限りインクリメンタルビルドを使用
-# - ステージの並列実行
-# - アーティファクトのキャッシュ
-# - ワークスペースのクリーンアップ
-# - リソース割り当てのチューニング
+```notes
+# パフォーマンスのヒント
+1. 分散ビルドをエージェントと共に行う
+2. ビルドスクリプトと依存関係の最適化
+3. 古いビルドの自動クリーンアップ
+4. 再利用性のためにパイプラインライブラリを使用
+5. ディスク容量とメモリ使用率の監視
+# ビルドの最適化
+- 可能な限りインクリメンタルビルドを使用
+- ステージの並列実行
+- アーティファクトのキャッシュ
+- ワークスペースのクリーンアップ
+- リソース割り当てのチューニング
 ```
 
 ## 関連リンク
 
-- <router-link to="/devops">DevOps チートシート</router-link>
-- <router-link to="/docker">Docker チートシート</router-link>
-- <router-link to="/kubernetes">Kubernetes チートシート</router-link>
-- <router-link to="/ansible">Ansible チートシート</router-link>
-- <router-link to="/git">Git チートシート</router-link>
-- <router-link to="/linux">Linux チートシート</router-link>
-- <router-link to="/shell">Shell チートシート</router-link>
+- [DevOps チートシート](./devops.md)
+- [Docker チートシート](./docker.md)
+- [Kubernetes チートシート](./kubernetes.md)
+- [Ansible チートシート](./ansible.md)
+- [Git チートシート](./git.md)
+- [Linux チートシート](./linux.md)
+- [Shell チートシート](./shell.md)

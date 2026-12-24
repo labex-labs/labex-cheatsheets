@@ -1,42 +1,33 @@
 ---
+reference: commands
 title: 'Redis Cheat Sheet | LabEx'
-description: 'Learn Redis in-memory data store with this comprehensive cheat sheet. Quick reference for Redis commands, data structures, caching, pub/sub, persistence, and high-performance caching solutions.'
+description: 'Check a Redis connection, inspect a key’s type and expiration time, and read strings, lists and hashes from redis-cli.'
 pdfUrl: '/cheatsheets/pdf/redis-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Redis Cheat Sheet
-</base-title>
+# Redis Cheat Sheet
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/learn/redis">Learn Redis with Hands-On Labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Learn Redis in-memory data structure operations through hands-on labs and real-world scenarios. LabEx provides comprehensive Redis courses covering essential commands, data structures, caching strategies, pub/sub messaging, and performance optimization. Master high-performance caching and real-time data processing.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Learn Redis with Hands-On Labs](https://labex.io/learn/redis)
+>
+> Learn Redis in-memory data structure operations through hands-on labs and real-world scenarios. LabEx provides comprehensive Redis courses covering essential commands, data structures, caching strategies, pub/sub messaging, and performance optimization. Master high-performance caching and real-time data processing.
 
 ## Redis Installation & Setup
 
 ### Docker: `docker run redis`
 
-Quickest way to get Redis running locally.
-
-```bash
-# Run Redis in Docker
-docker run --name my-redis -p 6379:6379 -d redis
-# Connect to Redis CLI
-docker exec -it my-redis redis-cli
-# Run with persistent storage
-docker run --name redis-persistent -p 6379:6379 -v redis-data:/data -d redis
-```
+| Command | Task |
+| --- | --- |
+| `docker run --name my-redis -p 6379:6379 -d redis` | Run Redis in Docker |
+| `docker exec -it my-redis redis-cli` | Connect to Redis CLI |
+| `docker run --name redis-persistent -p 6379:6379 -v redis-data:/data -d redis` | Run with persistent storage |
 
 ### Linux: `sudo apt install redis`
 
-Install Redis server on Ubuntu/Debian systems.
+| Command | Task |
+| --- | --- |
+| `sudo systemctl start redis-server` | Start Redis service |
+| `sudo systemctl enable redis-server` | Enable auto-start on boot |
+| `sudo systemctl status redis` | Check status |
 
 ```bash
 # Install Redis
@@ -52,108 +43,75 @@ sudo systemctl status redis
 
 ### Connect & Test: `redis-cli`
 
-Connect to Redis server and verify installation.
+<!-- quick: PING -->
 
-```bash
-# Connect to local Redis
-redis-cli
-# Test connection
-redis-cli PING
-# Connect to remote Redis
-redis-cli -h hostname -p 6379 -a password
-# Execute single command
-redis-cli SET mykey "Hello Redis"
-```
+| Command | Task |
+| --- | --- |
+| `redis-cli` | Connect to local Redis |
+| `redis-cli PING` | Test connection |
+| `redis-cli -h hostname -p 6379 -a password` | Connect to remote Redis |
+| `redis-cli SET mykey "Hello Redis"` | Execute single command |
 
 ## Basic String Operations
 
 ### Set & Get: `SET` / `GET`
 
-Store simple values (text, numbers, JSON, etc.).
+<!-- quick: GET name -->
 
-```redis
-# Set a key-value pair
-SET mykey "Hello World"
-# Get value by key
-GET mykey
-# Set with expiration (in seconds)
-SET session:123 "user_data" EX 3600
-# Set only if key doesn't exist
-SET mykey "new_value" NX
-```
+| Command | Task |
+| --- | --- |
+| `SET mykey "Hello World"` | Set a key-value pair |
+| `GET mykey` | Get value by key |
+| `SET session:123 "user_data" EX 3600` | Set with expiration (in seconds) |
+| `SET mykey "new_value" NX` | Set only if key doesn't exist |
 
-<BaseQuiz id="redis-set-get-1" correct="C">
-  <template #question>
-    What does <code>SET mykey "value" EX 3600</code> do?
-  </template>
-  
-  <BaseQuizOption value="A">Sets the key with a 3600-byte value</BaseQuizOption>
-  <BaseQuizOption value="B">Sets the key only if it exists</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Sets the key with a value that expires after 3600 seconds</BaseQuizOption>
-  <BaseQuizOption value="D">Sets the key with 3600 different values</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>EX</code> option sets an expiration time in seconds. <code>SET mykey "value" EX 3600</code> stores the value and automatically deletes it after 3600 seconds (1 hour).
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz redis-set-get-1
+What does `SET mykey "value" EX 3600` do?
+
+- [ ] Sets the key with a 3600-byte value
+- [ ] Sets the key only if it exists
+- [x] Sets the key with a value that expires after 3600 seconds
+- [ ] Sets the key with 3600 different values
+
+The `EX` option sets an expiration time in seconds. `SET mykey "value" EX 3600` stores the value and automatically deletes it after 3600 seconds (1 hour).
+:::
 
 ### String Manipulation: `APPEND` / `STRLEN`
 
-Modify and inspect string values.
-
-```redis
-# Append to existing string
-APPEND mykey " - Welcome!"
-# Get string length
-STRLEN mykey
-# Get substring
-GETRANGE mykey 0 4
-# Set substring
-SETRANGE mykey 6 "Redis"
-```
+| Command | Task |
+| --- | --- |
+| `APPEND mykey " - Welcome!"` | Append to existing string |
+| `STRLEN mykey` | Get string length |
+| `GETRANGE mykey 0 4` | Get substring |
+| `SETRANGE mykey 6 "Redis"` | Set substring |
 
 ### Number Operations: `INCR` / `DECR`
 
-Increment or decrement integer values stored in Redis.
+| Command | Task |
+| --- | --- |
+| `INCR counter` | Increment by 1 |
+| `DECR counter` | Decrement by 1 |
+| `INCRBY counter 5` | Increment by specific amount |
+| `INCRBYFLOAT price 0.1` | Increment float |
 
-```redis
-# Increment by 1
-INCR counter
-# Decrement by 1
-DECR counter
-# Increment by specific amount
-INCRBY counter 5
-# Increment float
-INCRBYFLOAT price 0.1
-```
+:::quiz redis-incr-1
+What happens if you use `INCR` on a key that doesn't exist?
 
-<BaseQuiz id="redis-incr-1" correct="A">
-  <template #question>
-    What happens if you use <code>INCR</code> on a key that doesn't exist?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Redis creates the key with value 1</BaseQuizOption>
-  <BaseQuizOption value="B">Redis returns an error</BaseQuizOption>
-  <BaseQuizOption value="C">Redis creates the key with value 0</BaseQuizOption>
-  <BaseQuizOption value="D">Nothing happens</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    If a key doesn't exist, <code>INCR</code> treats it as if it had a value of 0, increments it to 1, and creates the key. This makes <code>INCR</code> useful for initializing counters.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [x] Redis creates the key with value 1
+- [ ] Redis returns an error
+- [ ] Redis creates the key with value 0
+- [ ] Nothing happens
+
+If a key doesn't exist, `INCR` treats it as if it had a value of 0, increments it to 1, and creates the key. This makes `INCR` useful for initializing counters.
+:::
 
 ### Multiple Operations: `MSET` / `MGET`
 
-Work with multiple key-value pairs efficiently.
-
-```redis
-# Set multiple keys at once
-MSET key1 "value1" key2 "value2" key3 "value3"
-# Get multiple values
-MGET key1 key2 key3
-# Set multiple only if none exist
-MSETNX key1 "val1" key2 "val2"
-```
+| Command | Task |
+| --- | --- |
+| `MSET key1 "value1" key2 "value2" key3 "value3"` | Set multiple keys at once |
+| `MGET key1 key2 key3` | Get multiple values |
+| `MSETNX key1 "val1" key2 "val2"` | Set multiple only if none exist |
 
 ## List Operations
 
@@ -161,72 +119,49 @@ Lists are ordered sequences of strings, useful as queues or stacks.
 
 ### Add Elements: `LPUSH` / `RPUSH`
 
-Add elements to the left (head) or right (tail) of a list.
-
-```redis
-# Add to head (left)
-LPUSH mylist "first"
-# Add to tail (right)
-RPUSH mylist "last"
-# Add multiple elements
-LPUSH mylist "item1" "item2" "item3"
-```
+| Command | Task |
+| --- | --- |
+| `LPUSH mylist "first"` | Add to head (left) |
+| `RPUSH mylist "last"` | Add to tail (right) |
+| `LPUSH mylist "item1" "item2" "item3"` | Add multiple elements |
 
 ### Remove Elements: `LPOP` / `RPOP`
 
-Remove and return elements from list ends.
-
-```redis
-# Remove from head
-LPOP mylist
-# Remove from tail
-RPOP mylist
-# Blocking pop (wait for element)
-BLPOP mylist 10
-```
+| Command | Task |
+| --- | --- |
+| `LPOP mylist` | Remove from head |
+| `RPOP mylist` | Remove from tail |
+| `BLPOP mylist 10` | Blocking pop (wait for element) |
 
 ### Access Elements: `LRANGE` / `LINDEX`
 
-Retrieve elements or ranges from lists.
+<!-- quick: LRANGE queue 0 9 -->
 
-```redis
-# Get entire list
-LRANGE mylist 0 -1
-# Get first 3 elements
-LRANGE mylist 0 2
-# Get specific element by index
-LINDEX mylist 0
-# Get list length
-LLEN mylist
-```
+| Command | Task |
+| --- | --- |
+| `LRANGE mylist 0 -1` | Get entire list |
+| `LRANGE mylist 0 2` | Get first 3 elements |
+| `LINDEX mylist 0` | Get specific element by index |
+| `LLEN mylist` | Get list length |
 
-<BaseQuiz id="redis-list-1" correct="B">
-  <template #question>
-    What does <code>LRANGE mylist 0 -1</code> return?
-  </template>
-  
-  <BaseQuizOption value="A">Only the first element</BaseQuizOption>
-  <BaseQuizOption value="B" correct>All elements in the list</BaseQuizOption>
-  <BaseQuizOption value="C">Only the last element</BaseQuizOption>
-  <BaseQuizOption value="D">An error</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>LRANGE</code> with <code>0 -1</code> returns all elements in the list. The <code>0</code> is the start index and <code>-1</code> represents the last element, so this retrieves everything from the first to the last element.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz redis-list-1
+What does `LRANGE mylist 0 -1` return?
+
+- [ ] Only the first element
+- [x] All elements in the list
+- [ ] Only the last element
+- [ ] An error
+
+`LRANGE` with `0 -1` returns all elements in the list. The `0` is the start index and `-1` represents the last element, so this retrieves everything from the first to the last element.
+:::
 
 ### List Utilities: `LSET` / `LTRIM`
 
-Modify list contents and structure.
-
-```redis
-# Set element at index
-LSET mylist 0 "new_value"
-# Trim list to range
-LTRIM mylist 0 99
-# Find position of element
-LPOS mylist "search_value"
-```
+| Command | Task |
+| --- | --- |
+| `LSET mylist 0 "new_value"` | Set element at index |
+| `LTRIM mylist 0 99` | Trim list to range |
+| `LPOS mylist "search_value"` | Find position of element |
 
 ## Set Operations
 
@@ -234,73 +169,47 @@ Sets are collections of unique, unordered string elements.
 
 ### Basic Set Operations: `SADD` / `SMEMBERS`
 
-Add unique elements to sets and retrieve all members.
+| Command | Task |
+| --- | --- |
+| `SADD myset "apple" "banana" "cherry"` | Add elements to set |
+| `SMEMBERS myset` | Get all set members |
+| `SISMEMBER myset "apple"` | Check if element exists |
+| `SCARD myset` | Get set size |
 
-```redis
-# Add elements to set
-SADD myset "apple" "banana" "cherry"
-# Get all set members
-SMEMBERS myset
-# Check if element exists
-SISMEMBER myset "apple"
-```
+:::quiz redis-set-1
+What happens if you try to add a duplicate element to a Redis set?
 
-<BaseQuiz id="redis-set-1" correct="C">
-  <template #question>
-    What happens if you try to add a duplicate element to a Redis set?
-  </template>
-  
-  <BaseQuizOption value="A">It creates an error</BaseQuizOption>
-  <BaseQuizOption value="B">It replaces the existing element</BaseQuizOption>
-  <BaseQuizOption value="C" correct>The duplicate is ignored, and the set remains unchanged</BaseQuizOption>
-  <BaseQuizOption value="D">It creates a list instead</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Redis sets only contain unique elements. If you try to add an element that already exists, Redis ignores it and returns 0 (indicating no elements were added). The set remains unchanged.
-  </BaseQuizAnswer>
-</BaseQuiz>
-# Get set size
-SCARD myset
-```
+- [ ] It creates an error
+- [ ] It replaces the existing element
+- [x] The duplicate is ignored, and the set remains unchanged
+- [ ] It creates a list instead
+
+Redis sets only contain unique elements. If you try to add an element that already exists, Redis ignores it and returns 0 (indicating no elements were added). The set remains unchanged.
+:::
 
 ### Set Modifications: `SREM` / `SPOP`
 
-Remove elements from sets in different ways.
-
-```redis
-# Remove specific elements
-SREM myset "banana"
-# Remove and return random element
-SPOP myset
-# Get random element without removing
-SRANDMEMBER myset
-```
+| Command | Task |
+| --- | --- |
+| `SREM myset "banana"` | Remove specific elements |
+| `SPOP myset` | Remove and return random element |
+| `SRANDMEMBER myset` | Get random element without removing |
 
 ### Set Operations: `SINTER` / `SUNION`
 
-Perform mathematical set operations.
-
-```redis
-# Intersection of sets
-SINTER set1 set2
-# Union of sets
-SUNION set1 set2
-# Difference of sets
-SDIFF set1 set2
-# Store result in new set
-SINTERSTORE result set1 set2
-```
+| Command | Task |
+| --- | --- |
+| `SINTER set1 set2` | Intersection of sets |
+| `SUNION set1 set2` | Union of sets |
+| `SDIFF set1 set2` | Difference of sets |
+| `SINTERSTORE result set1 set2` | Store result in new set |
 
 ### Set Utilities: `SMOVE` / `SSCAN`
 
-Advanced set manipulation and scanning.
-
-```redis
-# Move element between sets
-SMOVE source_set dest_set "element"
-# Scan set incrementally
-SSCAN myset 0 MATCH "a*" COUNT 10
-```
+| Command | Task |
+| --- | --- |
+| `SMOVE source_set dest_set "element"` | Move element between sets |
+| `SSCAN myset 0 MATCH "a*" COUNT 10` | Scan set incrementally |
 
 ## Hash Operations
 
@@ -308,59 +217,39 @@ Hashes store field-value pairs, like mini JSON objects or dictionaries.
 
 ### Basic Hash Operations: `HSET` / `HGET`
 
-Set and retrieve individual hash fields.
-
-```redis
-# Set hash field
-HSET user:123 name "John Doe" age 30
-# Get hash field
-HGET user:123 name
-# Set multiple fields
-HMSET user:123 email "john@example.com" city "NYC"
-# Get multiple fields
-HMGET user:123 name age email
-```
+| Command | Task |
+| --- | --- |
+| `HSET user:123 name "John Doe" age 30` | Set hash field |
+| `HGET user:123 name` | Get hash field |
+| `HMSET user:123 email "john@example.com" city "NYC"` | Set multiple fields |
+| `HMGET user:123 name age email` | Get multiple fields |
 
 ### Hash Inspection: `HKEYS` / `HVALS`
 
-Examine hash structure and contents.
+<!-- quick: HKEYS user:1 -->
 
-```redis
-# Get all field names
-HKEYS user:123
-# Get all values
-HVALS user:123
-# Get all fields and values
-HGETALL user:123
-# Get number of fields
-HLEN user:123
-```
+| Command | Task |
+| --- | --- |
+| `HKEYS user:123` | Get all field names |
+| `HVALS user:123` | Get all values |
+| `HGETALL user:123` | Get all fields and values |
+| `HLEN user:123` | Get number of fields |
 
 ### Hash Utilities: `HEXISTS` / `HDEL`
 
-Check existence and remove hash fields.
-
-```redis
-# Check if field exists
-HEXISTS user:123 email
-# Delete fields
-HDEL user:123 age city
-# Increment hash field
-HINCRBY user:123 age 1
-# Increment by float
-HINCRBYFLOAT user:123 balance 10.50
-```
+| Command | Task |
+| --- | --- |
+| `HEXISTS user:123 email` | Check if field exists |
+| `HDEL user:123 age city` | Delete fields |
+| `HINCRBY user:123 age 1` | Increment hash field |
+| `HINCRBYFLOAT user:123 balance 10.50` | Increment by float |
 
 ### Hash Scanning: `HSCAN`
 
-Iterate through large hashes incrementally.
-
-```redis
-# Scan hash fields
-HSCAN user:123 0
-# Scan with pattern matching
-HSCAN user:123 0 MATCH "addr*" COUNT 10
-```
+| Command | Task |
+| --- | --- |
+| `HSCAN user:123 0` | Scan hash fields |
+| `HSCAN user:123 0 MATCH "addr*" COUNT 10` | Scan with pattern matching |
 
 ## Sorted Set Operations
 
@@ -368,144 +257,99 @@ Sorted sets combine uniqueness of sets with ordering based on scores.
 
 ### Basic Operations: `ZADD` / `ZRANGE`
 
-Add scored members and retrieve ranges.
-
-```redis
-# Add members with scores
-ZADD leaderboard 100 "player1" 200 "player2"
-# Get members by rank (0-based)
-ZRANGE leaderboard 0 -1
-# Get with scores
-ZRANGE leaderboard 0 -1 WITHSCORES
-# Get by score range
-ZRANGEBYSCORE leaderboard 100 200
-```
+| Command | Task |
+| --- | --- |
+| `ZADD leaderboard 100 "player1" 200 "player2"` | Add members with scores |
+| `ZRANGE leaderboard 0 -1` | Get members by rank (0-based) |
+| `ZRANGE leaderboard 0 -1 WITHSCORES` | Get with scores |
+| `ZRANGEBYSCORE leaderboard 100 200` | Get by score range |
 
 ### Sorted Set Info: `ZCARD` / `ZSCORE`
 
-Get information about sorted set members.
-
-```redis
-# Get set size
-ZCARD leaderboard
-# Get member score
-ZSCORE leaderboard "player1"
-# Get member rank
-ZRANK leaderboard "player1"
-# Count members in score range
-ZCOUNT leaderboard 100 200
-```
+| Command | Task |
+| --- | --- |
+| `ZCARD leaderboard` | Get set size |
+| `ZSCORE leaderboard "player1"` | Get member score |
+| `ZRANK leaderboard "player1"` | Get member rank |
+| `ZCOUNT leaderboard 100 200` | Count members in score range |
 
 ### Modifications: `ZREM` / `ZINCRBY`
 
-Remove members and modify scores.
-
-```redis
-# Remove members
-ZREM leaderboard "player1"
-# Increment member score
-ZINCRBY leaderboard 10 "player2"
-# Remove by rank
-ZREMRANGEBYRANK leaderboard 0 2
-# Remove by score
-ZREMRANGEBYSCORE leaderboard 0 100
-```
+| Command | Task |
+| --- | --- |
+| `ZREM leaderboard "player1"` | Remove members |
+| `ZINCRBY leaderboard 10 "player2"` | Increment member score |
+| `ZREMRANGEBYRANK leaderboard 0 2` | Remove by rank |
+| `ZREMRANGEBYSCORE leaderboard 0 100` | Remove by score |
 
 ### Advanced: `ZUNIONSTORE` / `ZINTERSTORE`
 
-Combine multiple sorted sets.
-
-```redis
-# Union of sorted sets
-ZUNIONSTORE result 2 set1 set2
-# Intersection with weights
-ZINTERSTORE result 2 set1 set2 WEIGHTS 1 2
-# With aggregation function
-ZUNIONSTORE result 2 set1 set2 AGGREGATE MAX
-```
+| Command | Task |
+| --- | --- |
+| `ZUNIONSTORE result 2 set1 set2` | Union of sorted sets |
+| `ZINTERSTORE result 2 set1 set2 WEIGHTS 1 2` | Intersection with weights |
+| `ZUNIONSTORE result 2 set1 set2 AGGREGATE MAX` | With aggregation function |
 
 ## Key Management
 
 ### Key Inspection: `KEYS` / `EXISTS`
 
-Find keys using patterns and check existence.
+<!-- quick: TYPE name -->
 
-```redis
-# Get all keys (use carefully in production)
-KEYS *
-# Keys with pattern
-KEYS user:*
-# Keys ending with pattern
-KEYS *:profile
-# Single character wildcard
-KEYS order:?
-# Check if key exists
-EXISTS mykey
-```
+| Command | Task |
+| --- | --- |
+| `KEYS *` | Get all keys (use carefully in production) |
+| `KEYS user:*` | Keys with pattern |
+| `KEYS *:profile` | Keys ending with pattern |
+| `KEYS order:?` | Single character wildcard |
+| `EXISTS mykey` | Check if key exists |
 
 ### Key Information: `TYPE` / `TTL`
 
-Get key metadata and expiration information.
-
-```redis
-# Get key data type
-TYPE mykey
-# Get time to live (seconds)
-TTL mykey
-# Get TTL in milliseconds
-PTTL mykey
-# Remove expiration
-PERSIST mykey
-```
+| Command | Task |
+| --- | --- |
+| `TYPE mykey` | Get key data type |
+| `TTL mykey` | Get time to live (seconds) |
+| `PTTL mykey` | Get TTL in milliseconds |
+| `PERSIST mykey` | Remove expiration |
 
 ### Key Operations: `RENAME` / `DEL`
 
-Rename, delete, and move keys.
-
-```redis
-# Rename key
-RENAME oldkey newkey
-# Rename only if new key doesn't exist
-RENAMENX oldkey newkey
-# Delete keys
-DEL key1 key2 key3
-# Move key to different database
-MOVE mykey 1
-```
+| Command | Task |
+| --- | --- |
+| `RENAME oldkey newkey` | Rename key |
+| `RENAMENX oldkey newkey` | Rename only if new key doesn't exist |
+| `DEL key1 key2 key3` | Delete keys |
+| `MOVE mykey 1` | Move key to different database |
 
 ### Expiration: `EXPIRE` / `EXPIREAT`
 
-Set key expiration times.
+<!-- quick: TTL name -->
 
-```redis
-# Set expiration in seconds
-EXPIRE mykey 3600
-# Set expiration at specific timestamp
-EXPIREAT mykey 1609459200
-# Set expiration in milliseconds
-PEXPIRE mykey 60000
-```
+| Command | Task |
+| --- | --- |
+| `EXPIRE mykey 3600` | Set expiration in seconds |
+| `EXPIREAT mykey 1609459200` | Set expiration at specific timestamp |
+| `PEXPIRE mykey 60000` | Set expiration in milliseconds |
 
 ## Database Management
 
 ### Database Selection: `SELECT` / `FLUSHDB`
 
-Manage multiple databases within Redis.
-
-```redis
-# Select database (0-15 by default)
-SELECT 0
-# Clear current database
-FLUSHDB
-# Clear all databases
-FLUSHALL
-# Get current database size
-DBSIZE
-```
+| Command | Task |
+| --- | --- |
+| `SELECT 0` | Select database (0-15 by default) |
+| `FLUSHDB` | Clear current database |
+| `FLUSHALL` | Clear all databases |
+| `DBSIZE` | Get current database size |
 
 ### Server Info: `INFO` / `PING`
 
-Get server statistics and test connectivity.
+| Command | Task |
+| --- | --- |
+| `PING` | Test server connection |
+| `INFO` | Get server information |
+| `TIME` | Get server time |
 
 ```redis
 # Test server connection
@@ -521,99 +365,68 @@ TIME
 
 ### Persistence: `SAVE` / `BGSAVE`
 
-Control Redis data persistence and backups.
-
-```redis
-# Synchronous save (blocks server)
-SAVE
-# Background save (non-blocking)
-BGSAVE
-# Get last save time
-LASTSAVE
-# Rewrite AOF file
-BGREWRITEAOF
-```
+| Command | Task |
+| --- | --- |
+| `SAVE` | Synchronous save (blocks server) |
+| `BGSAVE` | Background save (non-blocking) |
+| `LASTSAVE` | Get last save time |
+| `BGREWRITEAOF` | Rewrite AOF file |
 
 ### Configuration: `CONFIG GET` / `CONFIG SET`
 
-View and modify Redis configuration.
-
-```redis
-# Get all configuration
-CONFIG GET *
-# Get specific config
-CONFIG GET maxmemory
-# Set configuration
-CONFIG SET timeout 300
-# Reset configuration
-CONFIG RESETSTAT
-```
+| Command | Task |
+| --- | --- |
+| `CONFIG GET *` | Get all configuration |
+| `CONFIG GET maxmemory` | Get specific config |
+| `CONFIG SET timeout 300` | Set configuration |
+| `CONFIG RESETSTAT` | Reset configuration |
 
 ## Performance Monitoring
 
 ### Real-time Monitoring: `MONITOR` / `SLOWLOG`
 
-Track commands and identify performance bottlenecks.
-
-```redis
-# Monitor all commands in real-time
-MONITOR
-# Get slow query log
-SLOWLOG GET 10
-# Get slow log length
-SLOWLOG LEN
-# Reset slow log
-SLOWLOG RESET
-```
+| Command | Task |
+| --- | --- |
+| `MONITOR` | Monitor all commands in real-time |
+| `SLOWLOG GET 10` | Get slow query log |
+| `SLOWLOG LEN` | Get slow log length |
+| `SLOWLOG RESET` | Reset slow log |
 
 ### Memory Analysis: `MEMORY USAGE` / `MEMORY STATS`
 
-Analyze memory consumption and optimization.
-
-```redis
-# Get key memory usage
-MEMORY USAGE mykey
-# Get memory statistics
-MEMORY STATS
-# Get memory doctor report
-MEMORY DOCTOR
-# Purge memory
-MEMORY PURGE
-```
+| Command | Task |
+| --- | --- |
+| `MEMORY USAGE mykey` | Get key memory usage |
+| `MEMORY STATS` | Get memory statistics |
+| `MEMORY DOCTOR` | Get memory doctor report |
+| `MEMORY PURGE` | Purge memory |
 
 ### Client Information: `CLIENT LIST`
 
-Monitor connected clients and connections.
-
-```redis
-# List all clients
-CLIENT LIST
-# Get client info
-CLIENT INFO
-# Kill client connection
-CLIENT KILL ip:port
-# Set client name
-CLIENT SETNAME "my-app"
-```
+| Command | Task |
+| --- | --- |
+| `CLIENT LIST` | List all clients |
+| `CLIENT INFO` | Get client info |
+| `CLIENT KILL ip:port` | Kill client connection |
+| `CLIENT SETNAME "my-app"` | Set client name |
 
 ### Benchmarking: `redis-benchmark`
 
-Test Redis performance with built-in benchmark tool.
-
-```bash
-# Basic benchmark
-redis-benchmark
-# Specific operations
-redis-benchmark -t SET,GET -n 100000
-# Custom payload size
-redis-benchmark -d 1024 -t SET -n 10000
-```
+| Command | Task |
+| --- | --- |
+| `redis-benchmark` | Basic benchmark |
+| `redis-benchmark -t SET,GET -n 100000` | Specific operations |
+| `redis-benchmark -d 1024 -t SET -n 10000` | Custom payload size |
 
 ## Advanced Features
 
 ### Transactions: `MULTI` / `EXEC`
 
-Execute multiple commands atomically.
+| Command | Task |
+| --- | --- |
+| `EXEC` | Execute all commands |
+| `DISCARD` | Discard transaction |
+| `WATCH mykey` | Watch keys for changes |
 
 ```redis
 # Start transaction
@@ -630,54 +443,38 @@ WATCH mykey
 
 ### Pub/Sub: `PUBLISH` / `SUBSCRIBE`
 
-Implement message passing between clients.
-
-```redis
-# Subscribe to channel
-SUBSCRIBE news sports
-# Publish message
-PUBLISH news "Breaking: Redis 7.0 released!"
-# Pattern subscription
-PSUBSCRIBE news:*
-# Unsubscribe
-UNSUBSCRIBE news
-```
+| Command | Task |
+| --- | --- |
+| `SUBSCRIBE news sports` | Subscribe to channel |
+| `PUBLISH news "Breaking: Redis 7.0 released!"` | Publish message |
+| `PSUBSCRIBE news:*` | Pattern subscription |
+| `UNSUBSCRIBE news` | Unsubscribe |
 
 ### Lua Scripting: `EVAL` / `SCRIPT`
 
-Execute custom Lua scripts atomically.
-
-```redis
-# Execute Lua script
-EVAL "return redis.call('SET', 'key', 'value')" 0
-# Load script and get SHA
-SCRIPT LOAD "return redis.call('GET', KEYS[1])"
-# Execute by SHA
-EVALSHA sha1 1 mykey
-# Check script existence
-SCRIPT EXISTS sha1
-```
+| Command | Task |
+| --- | --- |
+| `EVAL "return redis.call('SET', 'key', 'value')" 0` | Execute Lua script |
+| `SCRIPT LOAD "return redis.call('GET', KEYS[1])"` | Load script and get SHA |
+| `EVALSHA sha1 1 mykey` | Execute by SHA |
+| `SCRIPT EXISTS sha1` | Check script existence |
 
 ### Streams: `XADD` / `XREAD`
 
-Work with Redis streams for log-like data.
-
-```redis
-# Add entry to stream
-XADD mystream * field1 value1 field2 value2
-# Read from stream
-XREAD STREAMS mystream 0
-# Get stream length
-XLEN mystream
-# Create consumer group
-XGROUP CREATE mystream mygroup 0
-```
+| Command | Task |
+| --- | --- |
+| `XADD mystream * field1 value1 field2 value2` | Add entry to stream |
+| `XREAD STREAMS mystream 0` | Read from stream |
+| `XLEN mystream` | Get stream length |
+| `XGROUP CREATE mystream mygroup 0` | Create consumer group |
 
 ## Data Types Overview
 
 ### Strings: Most versatile type
 
-Can store text, numbers, JSON, binary data. Max size: 512MB. Use for: caching, counters, flags.
+| Command | Task |
+| --- | --- |
+| `SET greeting "Hello"` | Can store text, numbers, JSON, binary data. Max size: 512MB. Use for: caching, counters, flags. |
 
 ```redis
 SET user:123:name "John"
@@ -687,7 +484,9 @@ INCR page:views
 
 ### Lists: Ordered collections
 
-Linked lists of strings. Use for: queues, stacks, activity feeds, recent items.
+| Command | Task |
+| --- | --- |
+| `LPUSH queue item` | Linked lists of strings. Use for: queues, stacks, activity feeds, recent items. |
 
 ```redis
 LPUSH queue:jobs "job1"
@@ -697,7 +496,9 @@ LRANGE recent:posts 0 9
 
 ### Sets: Unique collections
 
-Unordered collections of unique strings. Use for: tags, unique visitors, relationships.
+| Command | Task |
+| --- | --- |
+| `SADD tags redis` | Unordered collections of unique strings. Use for: tags, unique visitors, relationships. |
 
 ```redis
 SADD post:123:tags "redis" "database"
@@ -709,52 +510,36 @@ SINTER user:123:friends user:456:friends
 
 ### Memory Management
 
-Configure memory limits and eviction policies.
-
-```redis
-# Set memory limit
-CONFIG SET maxmemory 2gb
-# Set eviction policy
-CONFIG SET maxmemory-policy allkeys-lru
-# Check memory usage
-INFO memory
-```
+| Command | Task |
+| --- | --- |
+| `CONFIG SET maxmemory 2gb` | Set memory limit |
+| `CONFIG SET maxmemory-policy allkeys-lru` | Set eviction policy |
+| `INFO memory` | Check memory usage |
 
 ### Persistence Settings
 
-Configure data durability options.
-
-```redis
-# Enable AOF
-CONFIG SET appendonly yes
-# Set save intervals
-CONFIG SET save "900 1 300 10 60 10000"
-# AOF rewrite settings
-CONFIG SET auto-aof-rewrite-percentage 100
-```
+| Command | Task |
+| --- | --- |
+| `CONFIG SET appendonly yes` | Enable AOF |
+| `CONFIG SET save "900 1 300 10 60 10000"` | Set save intervals |
+| `CONFIG SET auto-aof-rewrite-percentage 100` | AOF rewrite settings |
 
 ### Security Settings
 
-Basic security configurations for Redis.
-
-```redis
-# Set password
-CONFIG SET requirepass mypassword
-# Authenticate
-AUTH mypassword
-# Disable dangerous commands
-CONFIG SET rename-command FLUSHALL ""
-# Set timeout
-CONFIG SET timeout 300
-# TCP keep alive
-CONFIG SET tcp-keepalive 60
-# Max clients
-CONFIG SET maxclients 10000
-```
+| Command | Task |
+| --- | --- |
+| `CONFIG SET requirepass mypassword` | Set password |
+| `AUTH mypassword` | Authenticate |
+| `CONFIG SET rename-command FLUSHALL ""` | Disable dangerous commands |
+| `CONFIG SET timeout 300` | Set timeout |
+| `CONFIG SET tcp-keepalive 60` | TCP keep alive |
+| `CONFIG SET maxclients 10000` | Max clients |
 
 ### Performance Tuning
 
-Optimize Redis for better performance.
+| Command | Task |
+| --- | --- |
+| `INFO memory` | Optimize Redis for better performance. |
 
 ```redis
 # Enable pipelining for multiple commands
@@ -766,11 +551,11 @@ Optimize Redis for better performance.
 
 ## Relevant Links
 
-- <router-link to="/database">Database Cheat Sheet</router-link>
-- <router-link to="/mysql">MySQL Cheat Sheet</router-link>
-- <router-link to="/postgresql">PostgreSQL Cheat Sheet</router-link>
-- <router-link to="/mongodb">MongoDB Cheat Sheet</router-link>
-- <router-link to="/sqlite">SQLite Cheat Sheet</router-link>
-- <router-link to="/python">Python Cheat Sheet</router-link>
-- <router-link to="/javascript">JavaScript Cheat Sheet</router-link>
-- <router-link to="/devops">DevOps Cheat Sheet</router-link>
+- [Database Cheat Sheet](./database.md)
+- [MySQL Cheat Sheet](./mysql.md)
+- [PostgreSQL Cheat Sheet](./postgresql.md)
+- [MongoDB Cheat Sheet](./mongodb.md)
+- [SQLite Cheat Sheet](./sqlite.md)
+- [Python Cheat Sheet](./python.md)
+- [JavaScript Cheat Sheet](./javascript.md)
+- [DevOps Cheat Sheet](./devops.md)

@@ -1,42 +1,31 @@
 ---
+reference: syntax
 title: 'scikit-learn チートシート | LabEx'
 description: 'この包括的なチートシートで scikit-learn 機械学習を学ぶ。ML アルゴリズム、モデルトレーニング、前処理、評価、Python 機械学習ワークフローのクイックリファレンス。'
-pdfUrl: '/cheatsheets/pdf/sklearn-cheatsheet.pdf'
+pdfUrl: '/cheatsheets/pdf/scikit-learn-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-scikit-learn チートシート
-</base-title>
+# scikit-learn チートシート
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ja/learn/sklearn">ハンズオンラボで scikit-learn を学ぶ</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-LabEx では、必須のデータ前処理、モデル選択、トレーニング、評価、特徴量エンジニアリングを網羅した包括的な scikit-learn コースを提供しています。Python を使用して機械学習アルゴリズムを習得し、予測モデルを構築しましょう。
-</base-disclaimer-content>
-</base-disclaimer>
+> [ハンズオンラボで scikit-learn を学ぶ](https://labex.io/ja/learn/sklearn)
+>
+> LabEx では、必須のデータ前処理、モデル選択、トレーニング、評価、特徴量エンジニアリングを網羅した包括的な scikit-learn コースを提供しています。Python を使用して機械学習アルゴリズムを習得し、予測モデルを構築しましょう。
 
 ## インストールとインポート
 
 ### インストール：`pip install scikit-learn`
 
-scikit-learn と一般的な依存関係をインストールします。
-
-```bash
-# scikit-learnをインストール
-pip install scikit-learn
-# 追加パッケージと共にインストール
-pip install scikit-learn pandas numpy matplotlib
-# 最新バージョンにアップグレード
-pip install scikit-learn --upgrade
-```
+| 操作 | 構文 |
+| --- | --- |
+| scikit-learnをインストール | `pip install scikit-learn` |
+| 追加パッケージと共にインストール | `pip install scikit-learn pandas numpy matplotlib` |
+| 最新バージョンにアップグレード | `pip install scikit-learn --upgrade` |
 
 ### 必須インポート
 
-scikit-learn のワークフローのための標準的なインポート。
+| 操作 | 構文 |
+| --- | --- |
+| scikit-learn のワークフローのための標準的なインポート。 | `from sklearn.model_selection import train_test_split` |
 
 ```python
 # コアインポート
@@ -57,7 +46,9 @@ from sklearn.tree import DecisionTreeClassifier
 
 ### バージョンの確認
 
-scikit-learn のインストールを確認します。
+| 操作 | 構文 |
+| --- | --- |
+| scikit-learn のインストールを確認します。 | `import sklearn; print(sklearn.__version__)` |
 
 ```python
 import sklearn
@@ -68,7 +59,11 @@ sklearn.show_versions()
 
 ### データセットの読み込み
 
-練習用に組み込みデータセットを読み込みます。
+<!-- quick: X, y = load_iris(return_X_y=True) -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 練習用に組み込みデータセットを読み込みます。 | `X, y = load_iris(return_X_y=True)` |
 
 ```python
 from sklearn.datasets import load_iris, load_boston,
@@ -85,7 +80,12 @@ n_features=20, n_informative=10, random_state=42)
 
 ### 訓練 - テスト分割：`train_test_split()`
 
-データを訓練セットとテストセットに分割します。
+<!-- quick: train_test_split(X, y, random_state=42) -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 基本的な分割 (80% 訓練，20% テスト) | `X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)` |
+| 分類のための層化分割 | `X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)` |
 
 ```python
 # 基本的な分割 (80% 訓練，20% テスト)
@@ -105,24 +105,24 @@ train_test_split(X_temp, y_temp,
 test_size=0.5, random_state=42)
 ```
 
-<BaseQuiz id="sklearn-split-1" correct="B">
-  <template #question>
-    データを訓練セットとテストセットに分割することが重要なのはなぜですか？
-  </template>
-  
-  <BaseQuizOption value="A">データセットのサイズを減らすため</BaseQuizOption>
-  <BaseQuizOption value="B" correct>未見のデータに対するモデル性能を評価し、過学習を防ぐため</BaseQuizOption>
-  <BaseQuizOption value="C">モデルの訓練を高速化するため</BaseQuizOption>
-  <BaseQuizOption value="D">データセットのバランスを取るため</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    データを分割することで、一方のデータでモデルを訓練し、もう一方のデータでテストすることができます。これにより、モデルが新しい未見のデータにどれだけ汎化するかを評価し、訓練データへの過学習を防ぐのに役立ちます。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz sklearn-split-1
+データを訓練セットとテストセットに分割することが重要なのはなぜですか？
+
+- [ ] データセットのサイズを減らすため
+- [x] 未見のデータに対するモデル性能を評価し、過学習を防ぐため
+- [ ] モデルの訓練を高速化するため
+- [ ] データセットのバランスを取るため
+
+データを分割することで、一方のデータでモデルを訓練し、もう一方のデータでテストすることができます。これにより、モデルが新しい未見のデータにどれだけ汎化するかを評価し、訓練データへの過学習を防ぐのに役立ちます。
+:::
 
 ### 特徴量スケーリング：`StandardScaler()` / `MinMaxScaler()`
 
-特徴量を類似したスケールに正規化します。
+<!-- quick: StandardScaler().fit_transform(X_train) -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 特徴量を類似したスケールに正規化します。 | `StandardScaler().fit_transform(X_train)` |
 
 ```python
 # 標準化 (平均=0, 標準偏差=1)
@@ -141,24 +141,22 @@ X_test_minmax =
 minmax_scaler.transform(X_test)
 ```
 
-<BaseQuiz id="sklearn-scaling-1" correct="A">
-  <template #question>
-    機械学習において特徴量スケーリングが重要なのはなぜですか？
-  </template>
-  
-  <BaseQuizOption value="A" correct>すべての特徴量が類似したスケールになり、特定の特徴量が支配的になるのを防ぐため</BaseQuizOption>
-  <BaseQuizOption value="B">欠損値を削除するため</BaseQuizOption>
-  <BaseQuizOption value="C">特徴量の数を増やすため</BaseQuizOption>
-  <BaseQuizOption value="D">重複行を削除するため</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    特徴量スケーリングは、SVM、KNN、ニューラルネットワークなどのアルゴリズムが特徴量のスケールに敏感であるため重要です。スケーリングがないと、範囲の広い特徴量がモデルの学習プロセスを支配してしまう可能性があります。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz sklearn-scaling-1
+機械学習において特徴量スケーリングが重要なのはなぜですか？
+
+- [x] すべての特徴量が類似したスケールになり、特定の特徴量が支配的になるのを防ぐため
+- [ ] 欠損値を削除するため
+- [ ] 特徴量の数を増やすため
+- [ ] 重複行を削除するため
+
+特徴量スケーリングは、SVM、KNN、ニューラルネットワークなどのアルゴリズムが特徴量のスケールに敏感であるため重要です。スケーリングがないと、範囲の広い特徴量がモデルの学習プロセスを支配してしまう可能性があります。
+:::
 
 ### エンコーディング：`LabelEncoder()` / `OneHotEncoder()`
 
-カテゴリ変数を数値形式に変換します。
+| 操作 | 構文 |
+| --- | --- |
+| カテゴリ変数を数値形式に変換します。 | `OneHotEncoder(handle_unknown="ignore").fit_transform(X_train)` |
 
 ```python
 # ターゲット変数のラベルエンコーディング
@@ -184,7 +182,11 @@ encoder.get_feature_names_out()
 
 ### ロジスティック回帰：`LogisticRegression()`
 
-二値分類および多クラス分類のための線形モデル。
+<!-- quick: LogisticRegression().fit(X_train, y_train) -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 二値分類および多クラス分類のための線形モデル。 | `LogisticRegression(max_iter=1000).fit(X_train, y_train)` |
 
 ```python
 # 基本的なロジスティック回帰
@@ -201,7 +203,9 @@ solver='liblinear')
 
 ### 決定木：`DecisionTreeClassifier()`
 
-分類タスクのためのツリーベースのモデル。
+| 操作 | 構文 |
+| --- | --- |
+| 分類タスクのためのツリーベースのモデル。 | `DecisionTreeClassifier(max_depth=5, random_state=42)` |
 
 ```python
 # 決定木分類器
@@ -219,7 +223,9 @@ plot_tree(tree_clf, max_depth=3, filled=True)
 
 ### ランダムフォレスト：`RandomForestClassifier()`
 
-複数の決定木を組み合わせるアンサンブル手法。
+| 操作 | 構文 |
+| --- | --- |
+| 複数の決定木を組み合わせるアンサンブル手法。 | `RandomForestClassifier(n_estimators=100, random_state=42)` |
 
 ```python
 # ランダムフォレスト分類器
@@ -238,24 +244,22 @@ rf_clf = RandomForestClassifier(
 )
 ```
 
-<BaseQuiz id="sklearn-randomforest-1" correct="A">
-  <template #question>
-    <code>RandomForestClassifier</code>における <code>n_estimators</code> は何を制御しますか？
-  </template>
-  
-  <BaseQuizOption value="A" correct>フォレスト内の決定木の数</BaseQuizOption>
-  <BaseQuizOption value="B">各木の最大深さ</BaseQuizOption>
-  <BaseQuizOption value="C">考慮する特徴量の数</BaseQuizOption>
-  <BaseQuizOption value="D">ランダムシード</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>n_estimators</code> は、ランダムフォレストに含まれる決定木の数を指定します。木の数が多いほど、通常は性能が向上しますが、計算時間も増加します。デフォルトは通常 100 です。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz sklearn-randomforest-1
+`RandomForestClassifier`における `n_estimators` は何を制御しますか？
+
+- [x] フォレスト内の決定木の数
+- [ ] 各木の最大深さ
+- [ ] 考慮する特徴量の数
+- [ ] ランダムシード
+
+`n_estimators` は、ランダムフォレストに含まれる決定木の数を指定します。木の数が多いほど、通常は性能が向上しますが、計算時間も増加します。デフォルトは通常 100 です。
+:::
 
 ### サポートベクターマシン：`SVC()`
 
-カーネル法を用いた強力な分類器。
+| 操作 | 構文 |
+| --- | --- |
+| カーネル法を用いた強力な分類器。 | `SVC(kernel="rbf", C=1.0)` |
 
 ```python
 # SVM 分類器
@@ -274,7 +278,9 @@ svm_rbf = SVC(kernel='rbf', gamma=0.1)
 
 ### 線形回帰：`LinearRegression()`
 
-連続的なターゲット変数に対する基本的な線形モデル。
+| 操作 | 構文 |
+| --- | --- |
+| 連続的なターゲット変数に対する基本的な線形モデル。 | `LinearRegression().fit(X_train, y_train)` |
 
 ```python
 # 単純な線形回帰
@@ -290,7 +296,9 @@ print(f"R² スコア：{lin_reg.score(X_test, y_test)}")
 
 ### リッジ回帰：`Ridge()`
 
-L2 正則化を伴う線形回帰。
+| 操作 | 構文 |
+| --- | --- |
+| L2 正則化を伴う線形回帰。 | `Ridge(alpha=1.0)` |
 
 ```python
 # リッジ回帰 (L2 正則化)
@@ -306,7 +314,9 @@ ridge_cv.fit(X_train, y_train)
 
 ### ラッソ回帰：`Lasso()`
 
-特徴量選択のための L1 正則化を伴う線形回帰。
+| 操作 | 構文 |
+| --- | --- |
+| 特徴量選択のための L1 正則化を伴う線形回帰。 | `Lasso(alpha=0.1)` |
 
 ```python
 # ラッソ回帰 (L1 正則化)
@@ -321,7 +331,9 @@ print(f"選択された特徴量：{len(selected_features)}")
 
 ### ランダムフォレスト回帰：`RandomForestRegressor()`
 
-回帰タスクのためのアンサンブル手法。
+| 操作 | 構文 |
+| --- | --- |
+| 回帰タスクのためのアンサンブル手法。 | `RandomForestRegressor(n_estimators=100, random_state=42)` |
 
 ```python
 # ランダムフォレスト回帰器
@@ -338,7 +350,11 @@ feature_importance = rf_reg.feature_importances_
 
 ### 分類メトリクス
 
-分類モデルの性能を評価します。
+<!-- quick: accuracy_score(y_test, predictions) -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 分類モデルの性能を評価します。 | `classification_report(y_test, y_pred)` |
 
 ```python
 # 基本的な正解率
@@ -359,7 +375,9 @@ cm = confusion_matrix(y_test, y_pred)
 
 ### ROC 曲線と AUC
 
-ROC 曲線をプロットし、曲線下面積を計算します。
+| 操作 | 構文 |
+| --- | --- |
+| ROC 曲線をプロットし、曲線下面積を計算します。 | `roc_auc_score(y_test, y_score)` |
 
 ```python
 # 二値分類のための ROC 曲線
@@ -378,7 +396,9 @@ plt.legend()
 
 ### 回帰メトリクス
 
-回帰モデルの性能を評価します。
+| 操作 | 構文 |
+| --- | --- |
+| 回帰モデルの性能を評価します。 | `mean_squared_error(y_test, y_pred)` |
 
 ```python
 # 回帰メトリクス
@@ -396,7 +416,11 @@ print(f"R²: {r2:.4f}")
 
 ### 交差検証 (Cross-Validation)
 
-交差検証を用いた堅牢なモデル評価。
+<!-- quick: cross_val_score(model, X, y, cv=5) -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 交差検証を用いた堅牢なモデル評価。 | `cross_val_score(model, X, y, cv=5)` |
 
 ```python
 # K 分割交差検証
@@ -417,7 +441,9 @@ scoring='f1_weighted')
 
 ### K 平均法クラスタリング：`KMeans()`
 
-データを k 個のクラスターに分割します。
+| 操作 | 構文 |
+| --- | --- |
+| データを k 個のクラスターに分割します。 | `KMeans(n_clusters=3, random_state=42).fit_predict(X)` |
 
 ```python
 # K 平均法クラスタリング
@@ -436,7 +462,9 @@ for k in K_range:
 
 ### 主成分分析：`PCA()`
 
-次元削減技術。
+| 操作 | 構文 |
+| --- | --- |
+| 次元削減技術。 | `PCA(n_components=2).fit_transform(X)` |
 
 ```python
 # 次元削減のための PCA
@@ -455,7 +483,9 @@ n_components = np.argmax(cumsum >= 0.95) + 1
 
 ### DBSCAN クラスタリング：`DBSCAN()`
 
-密度ベースのクラスタリングアルゴリズム。
+| 操作 | 構文 |
+| --- | --- |
+| 密度ベースのクラスタリングアルゴリズム。 | `DBSCAN(eps=0.5, min_samples=5).fit_predict(X)` |
 
 ```python
 # DBSCAN クラスタリング
@@ -471,7 +501,9 @@ print(f"ノイズ点数：{n_noise}")
 
 ### 階層的クラスタリング：`AgglomerativeClustering()`
 
-クラスターの階層を構築します。
+| 操作 | 構文 |
+| --- | --- |
+| クラスターの階層を構築します。 | `AgglomerativeClustering(n_clusters=3).fit_predict(X)` |
 
 ```python
 # 階層的クラスタリング
@@ -490,7 +522,9 @@ dendrogram(linked)
 
 ### グリッドサーチ：`GridSearchCV()`
 
-パラメータグリッド全体での網羅的な探索。
+| 操作 | 構文 |
+| --- | --- |
+| パラメータグリッド全体での網羅的な探索。 | `GridSearchCV(model, param_grid, cv=5)` |
 
 ```python
 # ハイパーパラメータチューニングのためのグリッドサーチ
@@ -511,7 +545,9 @@ best_params = grid_search.best_params_
 
 ### ランダムサーチ：`RandomizedSearchCV()`
 
-パラメータ分布からのランダムサンプリング。
+| 操作 | 構文 |
+| --- | --- |
+| パラメータ分布からのランダムサンプリング。 | `RandomizedSearchCV(model, params, n_iter=10, random_state=42)` |
 
 ```python
 # ランダムサーチ (大規模なパラメータ空間では高速)
@@ -533,7 +569,9 @@ random_search.fit(X_train, y_train)
 
 ### パイプライン：`Pipeline()`
 
-前処理とモデリングのステップを連鎖させます。
+| 操作 | 構文 |
+| --- | --- |
+| 前処理とモデリングのステップを連鎖させます。 | `make_pipeline(StandardScaler(), LogisticRegression())` |
 
 ```python
 # 前処理とモデリングパイプラインの作成
@@ -555,7 +593,9 @@ grid_search.fit(X_train, y_train)
 
 ### 特徴量選択：`SelectKBest()` / `RFE()`
 
-最も情報量の多い特徴量を選択します。
+| 操作 | 構文 |
+| --- | --- |
+| 最も情報量の多い特徴量を選択します。 | `SelectKBest(k=5).fit_transform(X_train, y_train)` |
 
 ```python
 # 単変量特徴量選択
@@ -575,7 +615,9 @@ X_rfe = rfe.fit_transform(X_train, y_train)
 
 ### アンサンブル手法：`VotingClassifier()` / `BaggingClassifier()`
 
-複数のモデルを組み合わせて性能を向上させます。
+| 操作 | 構文 |
+| --- | --- |
+| 複数のモデルを組み合わせて性能を向上させます。 | `VotingClassifier(estimators=models, voting="soft")` |
 
 ```python
 # 投票分類器 (異なるアルゴリズムのアンサンブル)
@@ -598,7 +640,9 @@ bagging_clf.fit(X_train, y_train)
 
 ### 勾配ブースティング：`GradientBoostingClassifier()`
 
-誤差修正を伴う逐次的なアンサンブル手法。
+| 操作 | 構文 |
+| --- | --- |
+| 誤差修正を伴う逐次的なアンサンブル手法。 | `GradientBoostingClassifier(random_state=42)` |
 
 ```python
 # 勾配ブースティング分類器
@@ -618,7 +662,9 @@ learning_curve(gb_clf, X, y, cv=5)
 
 ### 不均衡データの処理：`SMOTE()` / クラスウェイト
 
-データセット内のクラス不均衡に対処します。
+| 操作 | 構文 |
+| --- | --- |
+| データセット内のクラス不均衡に対処します。 | `LogisticRegression(class_weight="balanced")` |
 
 ```python
 # imbalanced-learn のインストール：pip install imbalanced-learn
@@ -641,7 +687,9 @@ weight_dict = dict(zip(np.unique(y_train), class_weights))
 
 ### モデルの永続化：`joblib`
 
-訓練済みモデルの保存と読み込み。
+| 操作 | 構文 |
+| --- | --- |
+| 訓練済みモデルの保存と読み込み。 | `joblib.dump(model, "model.joblib")` |
 
 ```python
 # モデルの保存
@@ -666,7 +714,9 @@ with open('model.pkl', 'rb') as f:
 
 ### 学習曲線：`learning_curve()`
 
-過学習と未学習を診断します。
+| 操作 | 構文 |
+| --- | --- |
+| 過学習と未学習を診断します。 | `learning_curve(model, X, y, cv=5)` |
 
 ```python
 # 学習曲線のプロット
@@ -686,7 +736,9 @@ plt.legend()
 
 ### 検証曲線：`validation_curve()`
 
-ハイパーパラメータの影響を分析します。
+| 操作 | 構文 |
+| --- | --- |
+| ハイパーパラメータの影響を分析します。 | `validation_curve(model, X, y, param_name="C", param_range=values)` |
 
 ```python
 # 単一ハイパーパラメータの検証曲線
@@ -708,7 +760,9 @@ plt.ylabel('スコア')
 
 ### 特徴量の重要度の可視化
 
-どの特徴量がモデルの予測を駆動しているかを理解します。
+| 操作 | 構文 |
+| --- | --- |
+| どの特徴量がモデルの予測を駆動しているかを理解します。 | `model.feature_importances_` |
 
 ```python
 # 特徴量の重要度のプロット
@@ -729,7 +783,9 @@ shap.summary_plot(shap_values, X_test)
 
 ### モデル比較
 
-複数のアルゴリズムを体系的に比較します。
+| 操作 | 構文 |
+| --- | --- |
+| 複数のアルゴリズムを体系的に比較します。 | `cross_val_score(model, X, y, scoring="accuracy")` |
 
 ```python
 # 複数のモデルを比較
@@ -756,7 +812,9 @@ scoring='accuracy')
 
 ### ランダムステートと再現性
 
-実行間で結果の一貫性を保証します。
+| 操作 | 構文 |
+| --- | --- |
+| 実行間で結果の一貫性を保証します。 | `train_test_split(X, y, random_state=42)` |
 
 ```python
 # 再現性のためのランダムステートの設定
@@ -775,7 +833,9 @@ shuffle=True, random_state=42)
 
 ### メモリとパフォーマンス
 
-大規模データセットと計算効率のための最適化。
+| 操作 | 構文 |
+| --- | --- |
+| 大規模データセットと計算効率のための最適化。 | `X.astype("float32")` |
 
 ```python
 # 並列処理のために n_jobs=-1 を使用
@@ -797,7 +857,9 @@ chunk_y)
 
 ### 警告とデバッグ
 
-一般的な問題の処理とモデルのデバッグ。
+| 操作 | 構文 |
+| --- | --- |
+| 一般的な問題の処理とモデルのデバッグ。 | `sklearn.show_versions()` |
 
 ```python
 # 警告の抑制 (注意して使用)
@@ -815,9 +877,9 @@ import cross_val_score
 
 ## 関連リンク
 
-- <router-link to="/python">Python チートシート</router-link>
-- <router-link to="/pandas">Pandas チートシート</router-link>
-- <router-link to="/numpy">NumPy チートシート</router-link>
-- <router-link to="/matplotlib">Matplotlib チートシート</router-link>
-- <router-link to="/datascience">データサイエンス チートシート</router-link>
-- <router-link to="/database">データベース チートシート</router-link>
+- [Python チートシート](./python.md)
+- [Pandas チートシート](./pandas.md)
+- [NumPy チートシート](./numpy.md)
+- [Matplotlib チートシート](./matplotlib.md)
+- [データサイエンス チートシート](./datascience.md)
+- [データベース チートシート](./database.md)

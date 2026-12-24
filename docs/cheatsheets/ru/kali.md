@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Шпаргалка по командам Kali | LabEx'
 description: 'Шпаргалка по командам Kali для тестирования на проникновение. Быстрый справочник по apt, сети, Nmap, Metasploit, SQLmap, Hydra, John, веб-тестам, wireless-инструментам и forensic-командам.'
 pdfUrl: '/cheatsheets/pdf/kali-linux-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Шпаргалка по командам Kali
-</base-title>
+# Шпаргалка по командам Kali
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ru/learn/kali">Практикуйте команды Kali в лабораториях</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Используйте эту шпаргалку по командам Kali как быстрый справочник по workflow тестирования на проникновение. Она охватывает настройку системы, сетевое сканирование, enumeration, оценку уязвимостей, Metasploit, SQLmap, атаки на пароли, веб-тесты, wireless-инструменты, форензику, отчёты и ответственную безопасность.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Практикуйте команды Kali в лабораториях](https://labex.io/ru/learn/kali)
+>
+> Используйте эту шпаргалку по командам Kali как быстрый справочник по workflow тестирования на проникновение. Она охватывает настройку системы, сетевое сканирование, enumeration, оценку уязвимостей, Metasploit, SQLmap, атаки на пароли, веб-тесты, wireless-инструменты, форензику, отчёты и ответственную безопасность.
 
 ## Настройка и конфигурация системы
 
@@ -94,20 +86,16 @@ export WORDLIST=/usr/share/wordlists/rockyou.txt
 env | grep TARGET
 ```
 
-<BaseQuiz id="kali-env-1" correct="C">
-  <template #question>
-    Что происходит с переменными окружения, установленными с помощью <code>export</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Они сохраняются после перезагрузки системы</BaseQuizOption>
-  <BaseQuizOption value="B">Они доступны только в текущем файле</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Они доступны для текущей оболочки и дочерних процессов</BaseQuizOption>
-  <BaseQuizOption value="D">Это глобальные системные переменные</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Переменные окружения, установленные с помощью <code>export</code>, доступны для текущей сессии оболочки и всех порожденных ею дочерних процессов. Они теряются, когда сессия оболочки завершается, если только они не добавлены в файлы конфигурации оболочки, такие как <code>.bashrc</code>.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-env-1
+Что происходит с переменными окружения, установленными с помощью `export`?
+
+- [ ] Они сохраняются после перезагрузки системы
+- [ ] Они доступны только в текущем файле
+- [x] Они доступны для текущей оболочки и дочерних процессов
+- [ ] Это глобальные системные переменные
+
+Переменные окружения, установленные с помощью `export`, доступны для текущей сессии оболочки и всех порожденных ею дочерних процессов. Они теряются, когда сессия оболочки завершается, если только они не добавлены в файлы конфигурации оболочки, такие как `.bashrc`.
+:::
 
 ### Установка инструментов: `apt install`
 
@@ -154,20 +142,16 @@ nmap -sU 192.168.1.1
 nmap -sS 192.168.1.1
 ```
 
-<BaseQuiz id="kali-nmap-1" correct="B">
-  <template #question>
-    Что делает <code>nmap -sS</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Выполняет UDP-сканирование</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Выполняет скрытое SYN-сканирование (полуоткрытое сканирование)</BaseQuizOption>
-  <BaseQuizOption value="C">Сканирует все порты</BaseQuizOption>
-  <BaseQuizOption value="D">Выполняет обнаружение ОС</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Флаг <code>-sS</code> выполняет SYN-сканирование (также известное как полуоткрытое сканирование), поскольку оно никогда не завершает TCP-рукопожатие. Оно отправляет SYN-пакеты и анализирует ответы, что делает его более скрытным, чем полное TCP-соединение.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-nmap-1
+Что делает `nmap -sS`?
+
+- [ ] Выполняет UDP-сканирование
+- [x] Выполняет скрытое SYN-сканирование (полуоткрытое сканирование)
+- [ ] Сканирует все порты
+- [ ] Выполняет обнаружение ОС
+
+Флаг `-sS` выполняет SYN-сканирование (также известное как полуоткрытое сканирование), поскольку оно никогда не завершает TCP-рукопожатие. Оно отправляет SYN-пакеты и анализирует ответы, что делает его более скрытным, чем полное TCP-соединение.
+:::
 
 ### Перечисление служб: `nmap -sV`
 
@@ -180,20 +164,18 @@ nmap -sV 192.168.1.1
 nmap -O 192.168.1.1
 ```
 
-<BaseQuiz id="kali-enumeration-1" correct="A">
-  <template #question>
-    Что делает <code>nmap -sV</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Обнаруживает версии служб, работающих на открытых портах</BaseQuizOption>
-  <BaseQuizOption value="B">Сканирует только порты версий</BaseQuizOption>
-  <BaseQuizOption value="C">Показывает только уязвимые службы</BaseQuizOption>
-  <BaseQuizOption value="D">Выполняет только обнаружение ОС</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Флаг <code>-sV</code> включает обнаружение версий, которое опрашивает открытые порты для определения запущенной службы и ее версии. Это полезно для выявления потенциальных уязвимостей, связанных с конкретными версиями программного обеспечения.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-enumeration-1
+Что делает `nmap -sV`?
+
+- [x] Обнаруживает версии служб, работающих на открытых портах
+- [ ] Сканирует только порты версий
+- [ ] Показывает только уязвимые службы
+- [ ] Выполняет только обнаружение ОС
+
+Флаг `-sV` включает обнаружение версий, которое опрашивает открытые порты для определения запущенной службы и ее версии. Это полезно для выявления потенциальных уязвимостей, связанных с конкретными версиями программного обеспечения.
+:::
+
+```bash
 # Скриптовое сканирование
 nmap -sC 192.168.1.1
 # Комплексное сканирование
@@ -797,11 +779,11 @@ tmux attach -t pentest
 
 ## Соответствующие ссылки
 
-- <router-link to="/linux">Шпаргалка по Linux</router-link>
-- <router-link to="/shell">Шпаргалка по Shell</router-link>
-- <router-link to="/cybersecurity">Шпаргалка по кибербезопасности</router-link>
-- <router-link to="/nmap">Шпаргалка по Nmap</router-link>
-- <router-link to="/wireshark">Шпаргалка по Wireshark</router-link>
-- <router-link to="/hydra">Шпаргалка по Hydra</router-link>
-- <router-link to="/devops">Шпаргалка по DevOps</router-link>
-- <router-link to="/docker">Шпаргалка по Docker</router-link>
+- [Шпаргалка по Linux](./linux.md)
+- [Шпаргалка по Shell](./shell.md)
+- [Шпаргалка по кибербезопасности](./cybersecurity.md)
+- [Шпаргалка по Nmap](./nmap.md)
+- [Шпаргалка по Wireshark](./wireshark.md)
+- [Шпаргалка по Hydra](./hydra.md)
+- [Шпаргалка по DevOps](./devops.md)
+- [Шпаргалка по Docker](./docker.md)

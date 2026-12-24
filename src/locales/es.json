@@ -1,11 +1,17 @@
 {
   "sidebar": {
-    "introduction": "Introducción",
-    "cheatsheet": "Hoja de referencia",
-    "gettingStarted": "Primeros pasos"
+    "all": "Todas las guías",
+    "categories": {
+      "linux": "Linux y Shell",
+      "devops": "DevOps y Git",
+      "programming": "Programación",
+      "databases": "Bases de datos",
+      "web": "Desarrollo web",
+      "data": "Ciencia de datos",
+      "cybersecurity": "Ciberseguridad"
+    }
   },
   "navbar": {
-    "repositoryLink": "repositorio de hoja de referencia Python",
     "cheatsheets": "Hojas de Referencia",
     "login": "Iniciar sesión"
   },
@@ -16,7 +22,6 @@
   },
   "common": {
     "language": "Idioma",
-    "practiceInLabexVm": "Practicar en LabEx VM",
     "downloadPdf": "Descargar PDF",
     "previousPage": "Página anterior",
     "nextPage": "Página siguiente",
@@ -30,7 +35,11 @@
       "ru": "Русский",
       "ko": "한국어",
       "pt": "Português"
-    }
+    },
+    "contents": "En esta página",
+    "practice": "Practicar en LabEx",
+    "share": "Compartir",
+    "breadcrumb": "Ruta de navegación"
   },
   "error404": {
     "title": "404 No encontrado",
@@ -41,51 +50,13 @@
   },
   "home": {
     "title": "LabEx Hojas de Referencia",
-    "description": "LabEx Hojas de Referencia proporciona guías de referencia técnica completas que cubren Linux, DevOps, Ciberseguridad, Base de Datos, Ciencia de Datos, Docker, Kubernetes, Python, Git, Java, Go, C++ y muchas más tecnologías. Descarga versiones PDF para acceso sin conexión.",
-    "cardLinks": {
-      "linux": "Linux",
-      "linuxDesc": "Guía completa de referencia de comandos Linux y administración del sistema.",
-      "devops": "DevOps",
-      "devopsDesc": "Herramientas esenciales de DevOps, prácticas y técnicas de automatización.",
-      "cybersecurity": "Ciberseguridad",
-      "cybersecurityDesc": "Herramientas de seguridad, técnicas y mejores prácticas para proteger sistemas.",
-      "viewOnGithub": "Ver en GitHub",
-      "viewOnGithubDesc": "Deja una estrella en GitHub si encuentras útil este proyecto."
-    }
-  },
-  "navigation": {
-    "cheatsheet": {
-      "basics": "Básicos",
-      "built-in-functions": "Funciones integradas",
-      "control-flow": "Flujo de control",
-      "functions": "Funciones",
-      "lists-and-tuples": "Listas y tuplas",
-      "dictionaries": "Diccionarios",
-      "sets": "Conjuntos",
-      "comprehensions": "Comprensiones",
-      "manipulating-strings": "Manipulación de cadenas",
-      "string-formatting": "Formato de cadenas",
-      "regular-expressions": "Expresiones regulares",
-      "file-directory-path": "Archivos y rutas de directorio",
-      "reading-and-writing-files": "Lectura y escritura de archivos",
-      "json-yaml": "JSON y YAML",
-      "exception-handling": "Manejo de excepciones",
-      "debugging": "Depuración",
-      "args-and-kwargs": "Args y kwargs",
-      "decorators": "Decoradores",
-      "context-manager": "Administrador de contexto",
-      "oop-basics": "POO",
-      "dataclasses": "Clases de datos",
-      "setup-py": "setup.py",
-      "main": "Principal: Script de nivel superior",
-      "virtual-environments": "Entornos virtuales"
-    }
+    "description": "Busca por tema o comando en las hojas de referencia de LabEx. Copia ejemplos de Linux, Git, Docker y SQL o descarga un PDF para consultarlo sin conexión.",
+    "intro": "Consulta comandos y ejemplos de código por tema y descarga guías en PDF.",
+    "viewOnGithub": "Ver en GitHub"
   },
   "codeBlock": {
     "copy": "Copiar",
-    "copied": "Copiado",
-    "expand": "Expandir",
-    "collapse": "Contraer"
+    "copied": "Copiado"
   },
   "quiz": {
     "label": "Quiz",
@@ -101,9 +72,54 @@
     "loginRefreshDesc": "Por favor, actualiza esta página después de iniciar sesión para continuar",
     "refresh": "Actualizar"
   },
-  "meta": {
-    "title": "LabEx Hojas de Referencia",
-    "description": "Guías de referencia técnica para Linux, DevOps, Ciberseguridad, Base de Datos, Ciencia de Datos, Docker, Kubernetes, Python, Git, Java, Go, C++ y más. Descarga PDF para acceso sin conexión.",
-    "keywords": "labex hojas de referencia, hojas de referencia técnica, hoja de referencia linux, hoja de referencia devops, hoja de referencia ciberseguridad, hoja de referencia base de datos, hoja de referencia docker, hoja de referencia kubernetes, hoja de referencia python, hoja de referencia git, guía de referencia programación"
+  "footer": {
+    "learn": "Aprender",
+    "playgrounds": "Entornos en línea",
+    "paths": "Rutas de aprendizaje",
+    "resources": "Recursos",
+    "challenges": "Desafíos",
+    "pythonLab": "Python en línea",
+    "gitLab": "Git en línea",
+    "blog": "Blog",
+    "teams": "Equipos",
+    "pricing": "Precios",
+    "terminal": "Terminal Linux en línea",
+    "kali": "Kali Linux en línea",
+    "dockerLab": "Docker en línea",
+    "kubernetesLab": "Kubernetes en línea",
+    "security": "Ciberseguridad",
+    "allPaths": "Todas las rutas",
+    "labs": "Labs gratuitos",
+    "tutorials": "Tutoriales",
+    "exercises": "Ejercicios",
+    "flashcards": "Tarjetas de estudio",
+    "forum": "Foro",
+    "support": "Centro de ayuda",
+    "heading": "Aprende Linux, DevOps y Ciberseguridad con",
+    "accent": "Laboratorios Prácticos",
+    "suffix": "",
+    "explore": "Explorar LabEx"
+  },
+  "tools": {
+    "quick": "Referencia rápida",
+    "search": "Buscar",
+    "find": "Buscar un tema o comando",
+    "nothing": "Sin resultados. Prueba otro término.",
+    "error": "No se pudo cargar la búsqueda. Vuelve a abrirla.",
+    "close": "Cerrar",
+    "theme": "Modo oscuro",
+    "reader": "Modo lectura",
+    "exit": "Salir del modo lectura",
+    "smaller": "Reducir texto",
+    "larger": "Ampliar texto",
+    "top": "Volver arriba",
+    "link": "Enlace copiado",
+    "failed": "Error al copiar",
+    "section": "Ir a la sección",
+    "skip": "Saltar al contenido",
+    "task": "Tarea",
+    "example": "Ejemplo",
+    "copyLink": "Copiar enlace",
+    "print": "Imprimir"
   }
 }

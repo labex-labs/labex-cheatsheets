@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'HTML Spickzettel | LabEx'
 description: 'Lernen Sie HTML5 mit diesem umfassenden Spickzettel. Schnelle Referenz für HTML-Tags, semantische Elemente, Formulare, Barrierefreiheit und moderne Webentwicklungsstandards für Frontend-Entwickler.'
 pdfUrl: '/cheatsheets/pdf/html-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-HTML Spickzettel
-</base-title>
+# HTML Spickzettel
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/de/learn/html">HTML mit praktischen Übungen lernen</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Lernen Sie die HTML-Webstruktur durch praktische Übungen und reale Szenarien. LabEx bietet umfassende HTML-Kurse, die wesentliche Elemente, semantische Auszeichnung, Formulare, Medienintegration und moderne HTML5-Funktionen abdecken. Meistern Sie die effiziente Strukturierung von Webseiten und die Organisation von Inhalten für moderne Webentwicklungs-Workflows.
-</base-disclaimer-content>
-</base-disclaimer>
+> [HTML mit praktischen Übungen lernen](https://labex.io/de/learn/html)
+>
+> Lernen Sie die HTML-Webstruktur durch praktische Übungen und reale Szenarien. LabEx bietet umfassende HTML-Kurse, die wesentliche Elemente, semantische Auszeichnung, Formulare, Medienintegration und moderne HTML5-Funktionen abdecken. Meistern Sie die effiziente Strukturierung von Webseiten und die Organisation von Inhalten für moderne Webentwicklungs-Workflows.
 
 ## HTML-Dokumentstruktur
 
 ### Basis-HTML-Dokument: `<!DOCTYPE html>`
 
-Jedes HTML-Dokument beginnt mit einer Dokumenttypdeklaration und folgt einer Standardstruktur.
+| Aufgabe | Syntax |
+| --- | --- |
+| Jedes HTML-Dokument beginnt mit einer Dokumenttypdeklaration und folgt einer Standardstruktur. | `<!doctype html>` |
 
 ```html
 <!DOCTYPE html>
@@ -39,41 +33,34 @@ Jedes HTML-Dokument beginnt mit einer Dokumenttypdeklaration und folgt einer Sta
 </html>
 ```
 
-<BaseQuiz id="html-doctype-1" correct="A">
-  <template #question>
-    Was ist der Zweck von <code><!DOCTYPE html></code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Es deklariert den Dokumenttyp und die HTML-Version</BaseQuizOption>
-  <BaseQuizOption value="B">Es erstellt ein neues HTML-Element</BaseQuizOption>
-  <BaseQuizOption value="C">Es verlinkt auf ein externes Stylesheet</BaseQuizOption>
-  <BaseQuizOption value="D">Es legt den Seitentitel fest</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Die Deklaration <code><!DOCTYPE html></code> teilt dem Browser mit, welche HTML-Version das Dokument verwendet. Für HTML5 ist diese einfache Deklaration ausreichend und sollte die erste Zeile jedes HTML-Dokuments sein.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-doctype-1
+Was ist der Zweck von `<!DOCTYPE html>`?
+
+- [x] Es deklariert den Dokumenttyp und die HTML-Version
+- [ ] Es erstellt ein neues HTML-Element
+- [ ] Es verlinkt auf ein externes Stylesheet
+- [ ] Es legt den Seitentitel fest
+
+Die Deklaration `<!DOCTYPE html>` teilt dem Browser mit, welche HTML-Version das Dokument verwendet. Für HTML5 ist diese einfache Deklaration ausreichend und sollte die erste Zeile jedes HTML-Dokuments sein.
+:::
 
 ### Head-Elemente: `<head>`
 
-Der Head-Bereich enthält Metadaten über das Dokument.
+<!-- quick: <meta charset="utf-8"> -->
 
-```html
-<!-- Zeichenkodierung -->
-<meta charset="UTF-8" />
-<!-- Viewport für responsives Design -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- Seitenbeschreibung -->
-<meta name="description" content="Seitenbeschreibung" />
-<!-- Link zu CSS -->
-<link rel="stylesheet" href="styles.css" />
-<!-- Link zu Favicon -->
-<link rel="icon" href="favicon.ico" />
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Zeichenkodierung | `<meta charset="UTF-8" />` |
+| Viewport für responsives Design | `<meta name="viewport" content="width=device-width, initial-scale=1.0" />` |
+| Seitenbeschreibung | `<meta name="description" content="Seitenbeschreibung" />` |
+| Link zu CSS | `<link rel="stylesheet" href="styles.css" />` |
+| Link zu Favicon | `<link rel="icon" href="favicon.ico" />` |
 
 ### HTML-Kommentare: `<!-- -->`
 
-Kommentare werden nicht angezeigt, helfen aber bei der Dokumentation Ihres Codes.
+| Aufgabe | Syntax |
+| --- | --- |
+| Kommentare werden nicht angezeigt, helfen aber bei der Dokumentation Ihres Codes. | `<!-- Note -->` |
 
 ```html
 <!-- Dies ist ein Kommentar -->
@@ -85,7 +72,9 @@ Kommentare werden nicht angezeigt, helfen aber bei der Dokumentation Ihres Codes
 
 ### Anatomie von HTML-Elementen
 
-HTML-Elemente bestehen aus öffnenden Tags, Inhalt und schließenden Tags.
+| Aufgabe | Syntax |
+| --- | --- |
+| HTML-Elemente bestehen aus öffnenden Tags, Inhalt und schließenden Tags. | `<a href="/docs">Docs</a>` |
 
 ```html
 <!-- Element mit Inhalt -->
@@ -106,7 +95,9 @@ HTML-Elemente bestehen aus öffnenden Tags, Inhalt und schließenden Tags.
 
 ### Überschriften: `h1` bis `h6`
 
-Definieren die Hierarchie und Wichtigkeit von Inhaltsabschnitten.
+| Aufgabe | Syntax |
+| --- | --- |
+| Definieren die Hierarchie und Wichtigkeit von Inhaltsabschnitten. | `<h1>Page title</h1>` |
 
 ```html
 <h1>Haupttitel</h1>
@@ -117,24 +108,22 @@ Definieren die Hierarchie und Wichtigkeit von Inhaltsabschnitten.
 <h6>Kleinste Überschrift</h6>
 ```
 
-<BaseQuiz id="html-headings-1" correct="B">
-  <template #question>
-    Was ist die korrekte Überschriftenhierarchie?
-  </template>
-  
-  <BaseQuizOption value="A">h1 sollte mehrmals auf einer Seite verwendet werden</BaseQuizOption>
-  <BaseQuizOption value="B" correct>h1 sollte einmal als Haupttitel verwendet werden, gefolgt von h2, h3 usw.</BaseQuizOption>
-  <BaseQuizOption value="C">Alle Überschriften haben die gleiche Wichtigkeit</BaseQuizOption>
-  <BaseQuizOption value="D">h6 ist die wichtigste Überschrift</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    HTML-Überschriften sollten einer logischen Hierarchie folgen: Verwenden Sie ein <code>h1</code> für den Hauptseitentitel, dann <code>h2</code> für Hauptabschnitte, <code>h3</code> für Unterabschnitte usw. Dies hilft bei der Barrierefreiheit und SEO.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-headings-1
+Was ist die korrekte Überschriftenhierarchie?
+
+- [ ] h1 sollte mehrmals auf einer Seite verwendet werden
+- [x] h1 sollte einmal als Haupttitel verwendet werden, gefolgt von h2, h3 usw.
+- [ ] Alle Überschriften haben die gleiche Wichtigkeit
+- [ ] h6 ist die wichtigste Überschrift
+
+HTML-Überschriften sollten einer logischen Hierarchie folgen: Verwenden Sie ein `h1` für den Hauptseitentitel, dann `h2` für Hauptabschnitte, `h3` für Unterabschnitte usw. Dies hilft bei der Barrierefreiheit und SEO.
+:::
 
 ### Absätze: `p`
 
-Das gängigste Element für Textinhaltsblöcke.
+| Aufgabe | Syntax |
+| --- | --- |
+| Das gängigste Element für Textinhaltsblöcke. | `<p>Text</p>` |
 
 ```html
 <p>
@@ -146,7 +135,9 @@ Das gängigste Element für Textinhaltsblöcke.
 
 ### Textformatierung: `<strong>`, `<em>`, `<b>`, `<i>`
 
-Elemente zur Hervorhebung und Formatierung von Text inline.
+| Aufgabe | Syntax |
+| --- | --- |
+| Elemente zur Hervorhebung und Formatierung von Text inline. | `<strong>Important</strong> <em>Emphasis</em>` |
 
 ```html
 <strong>Starke Wichtigkeit (fett)</strong>
@@ -162,7 +153,9 @@ Elemente zur Hervorhebung und Formatierung von Text inline.
 
 ### Zeilenumbrüche & Abstand: `<br>`, `<hr>`, `<pre>`
 
-Steuern Sie den Textfluss und den Abstand innerhalb des Inhalts.
+| Aufgabe | Syntax |
+| --- | --- |
+| Steuern Sie den Textfluss und den Abstand innerhalb des Inhalts. | `<pre>Line 1<br>Line 2</pre>` |
 
 ```html
 <!-- Zeilenumbruch -->
@@ -184,7 +177,9 @@ Zeile 2
 
 ### Ungeordnete Listen: `<ul>`
 
-Erstellen Sie Aufzählungslisten für nicht-sequenzielle Elemente.
+| Aufgabe | Syntax |
+| --- | --- |
+| Erstellen Sie Aufzählungslisten für nicht-sequenzielle Elemente. | `<ul><li>Item</li></ul>` |
 
 ```html
 <ul>
@@ -206,7 +201,9 @@ Erstellen Sie Aufzählungslisten für nicht-sequenzielle Elemente.
 
 ### Geordnete Listen: `<ol>`
 
-Erstellen Sie nummerierte Listen für sequentielle Elemente.
+| Aufgabe | Syntax |
+| --- | --- |
+| Erstellen Sie nummerierte Listen für sequentielle Elemente. | `<ol><li>First</li></ol>` |
 
 ```html
 <ol>
@@ -228,7 +225,9 @@ Erstellen Sie nummerierte Listen für sequentielle Elemente.
 
 ### Beschreibungslisten: `<dl>`
 
-Erstellen Sie Listen von Begriffen und deren Beschreibungen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Erstellen Sie Listen von Begriffen und deren Beschreibungen. | `<dl><dt>Term</dt><dd>Definition</dd></dl>` |
 
 ```html
 <dl>
@@ -245,7 +244,11 @@ Erstellen Sie Listen von Begriffen und deren Beschreibungen.
 
 ### Links & Navigation: `<a>`
 
-Erstellen Sie Hyperlinks und Navigationsstrukturen.
+<!-- quick: <a href="/docs">Docs</a> -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Erstellen Sie Hyperlinks und Navigationsstrukturen. | `<a href="#intro">Introduction</a>` |
 
 ```html
 <!-- Basis-Link -->
@@ -261,26 +264,24 @@ Erstellen Sie Hyperlinks und Navigationsstrukturen.
 <h2 id="section1">Abschnitt 1</h2>
 ```
 
-<BaseQuiz id="html-links-1" correct="B">
-  <template #question>
-    Was bewirkt <code>target="_blank"</code> in einem Anker-Tag?
-  </template>
-  
-  <BaseQuizOption value="A">Öffnet den Link im selben Fenster</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Öffnet den Link in einem neuen Tab oder Fenster</BaseQuizOption>
-  <BaseQuizOption value="C">Schließt das aktuelle Fenster</BaseQuizOption>
-  <BaseQuizOption value="D">Lädt den Link herunter</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Das Attribut <code>target="_blank"</code> öffnet die verlinkte Seite in einem neuen Browser-Tab oder -Fenster, sodass der Benutzer die ursprüngliche Seite geöffnet lassen kann.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-links-1
+Was bewirkt `target="_blank"` in einem Anker-Tag?
+
+- [ ] Öffnet den Link im selben Fenster
+- [x] Öffnet den Link in einem neuen Tab oder Fenster
+- [ ] Schließt das aktuelle Fenster
+- [ ] Lädt den Link herunter
+
+Das Attribut `target="_blank"` öffnet die verlinkte Seite in einem neuen Browser-Tab oder -Fenster, sodass der Benutzer die ursprüngliche Seite geöffnet lassen kann.
+:::
 
 ## Formulare & Eingabeelemente
 
 ### Grundlegende Formularstruktur: `<form>`
 
-Die Grundlage für die Erfassung von Benutzereingaben.
+| Aufgabe | Syntax |
+| --- | --- |
+| Die Grundlage für die Erfassung von Benutzereingaben. | `<form method="post"><button>Submit</button></form>` |
 
 ```html
 <form action="/submit" method="POST">
@@ -296,7 +297,11 @@ Die Grundlage für die Erfassung von Benutzereingaben.
 
 ### Eingabetypen: `<input>`
 
-Verschiedene Eingabetypen für unterschiedliche Datenerfassungsanforderungen.
+<!-- quick: <input type="email" name="email"> -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Verschiedene Eingabetypen für unterschiedliche Datenerfassungsanforderungen. | `<input type="email" name="email">` |
 
 ```html
 <!-- Texteingaben -->
@@ -316,7 +321,9 @@ Verschiedene Eingabetypen für unterschiedliche Datenerfassungsanforderungen.
 
 ### Formularelemente: `<checkbox>`, `<radio>`, `<select>`, `<textarea>`
 
-Zusätzliche Formularelemente für die Benutzerinteraktion.
+| Aufgabe | Syntax |
+| --- | --- |
+| Zusätzliche Formularelemente für die Benutzerinteraktion. | `<label><input type="checkbox" name="news"> News</label>` |
 
 ```html
 <!-- Checkboxen -->
@@ -344,7 +351,9 @@ Zusätzliche Formularelemente für die Benutzerinteraktion.
 
 ### Formularvalidierung: `required`, `min`, `max`, `pattern`
 
-Integrierte HTML-Formularvalidierungsattribute.
+| Aufgabe | Syntax |
+| --- | --- |
+| Integrierte HTML-Formularvalidierungsattribute. | `<input type="number" min="1" max="10" required>` |
 
 ```html
 <input type="text" required />
@@ -354,26 +363,26 @@ Integrierte HTML-Formularvalidierungsattribute.
 <input type="text" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" />
 ```
 
-<BaseQuiz id="html-validation-1" correct="A">
-  <template #question>
-    Was bewirkt das Attribut <code>required</code> in einem HTML-Input?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Verhindert das Absenden des Formulars, wenn das Feld leer ist</BaseQuizOption>
-  <BaseQuizOption value="B">Macht das Feld schreibgeschützt</BaseQuizOption>
-  <BaseQuizOption value="C">Blendet das Feld aus</BaseQuizOption>
-  <BaseQuizOption value="D">Setzt einen Standardwert</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Das Attribut <code>required</code> macht ein Eingabefeld obligatorisch. Wenn das Feld beim Absenden des Formulars leer ist, verhindert der Browser das Absenden und zeigt eine Validierungsnachricht an.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-validation-1
+Was bewirkt das Attribut `required` in einem HTML-Input?
+
+- [x] Verhindert das Absenden des Formulars, wenn das Feld leer ist
+- [ ] Macht das Feld schreibgeschützt
+- [ ] Blendet das Feld aus
+- [ ] Setzt einen Standardwert
+
+Das Attribut `required` macht ein Eingabefeld obligatorisch. Wenn das Feld beim Absenden des Formulars leer ist, verhindert der Browser das Absenden und zeigt eine Validierungsnachricht an.
+:::
 
 ## Medienelemente
 
 ### Bilder: `<img>`, `<picture>`
 
-Bilder mit verschiedenen Attributen und Optionen anzeigen.
+<!-- quick: <img src="map.png" alt="Site map"> -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Bilder mit verschiedenen Attributen und Optionen anzeigen. | `<img src="cat.jpg" alt="A sleeping cat">` |
 
 ```html
 <!-- Basisbild -->
@@ -392,7 +401,9 @@ Bilder mit verschiedenen Attributen und Optionen anzeigen.
 
 ### Audio: `<audio>`
 
-Audiodaten mit Wiedergabesteuerungen einbetten.
+| Aufgabe | Syntax |
+| --- | --- |
+| Audiodaten mit Wiedergabesteuerungen einbetten. | `<audio src="clip.ogg" controls></audio>` |
 
 ```html
 <!-- Basis-Audio -->
@@ -409,7 +420,9 @@ Audiodaten mit Wiedergabesteuerungen einbetten.
 
 ### Video: `<video>`
 
-Videoinhalte mit umfassenden Optionen einbetten.
+| Aufgabe | Syntax |
+| --- | --- |
+| Videoinhalte mit umfassenden Optionen einbetten. | `<video src="clip.mp4" controls></video>` |
 
 ```html
 <!-- Basis-Video -->
@@ -427,7 +440,9 @@ Videoinhalte mit umfassenden Optionen einbetten.
 
 ### Eingebettete Inhalte: `<iframe>`
 
-Externe Inhalte und Anwendungen einbetten.
+| Aufgabe | Syntax |
+| --- | --- |
+| Externe Inhalte und Anwendungen einbetten. | `<iframe src="/map" title="Map"></iframe>` |
 
 ```html
 <!-- iFrame für externe Inhalte -->
@@ -446,7 +461,9 @@ Externe Inhalte und Anwendungen einbetten.
 
 ### Grundlegende Tabellenstruktur: `<table>`
 
-Strukturierte Datendarstellungen mit Tabellen erstellen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Strukturierte Datendarstellungen mit Tabellen erstellen. | `<table><tr><th>Name</th><td>Sam</td></tr></table>` |
 
 ```html
 <table>
@@ -474,7 +491,9 @@ Strukturierte Datendarstellungen mit Tabellen erstellen.
 
 ### Erweiterte Tabellenfunktionen: `rowspan`, `colspan`, `<caption>`
 
-Erweiterte Tabellenfunktionalität mit Spanning und Gruppierung.
+| Aufgabe | Syntax |
+| --- | --- |
+| Erweiterte Tabellenfunktionalität mit Spanning und Gruppierung. | `<th colspan="2">Total</th>` |
 
 ```html
 <table>
@@ -510,7 +529,9 @@ Erweiterte Tabellenfunktionalität mit Spanning und Gruppierung.
 
 ### Seitenstruktur-Elemente: `<header>`, `<nav>`, `<main>`, `<footer>`
 
-Definieren Sie die Hauptabschnitte des Seitenlayouts.
+| Aufgabe | Syntax |
+| --- | --- |
+| Definieren Sie die Hauptabschnitte des Seitenlayouts. | `<main><h1>Overview</h1></main>` |
 
 ```html
 <!-- Seitenkopf -->
@@ -544,7 +565,9 @@ Definieren Sie die Hauptabschnitte des Seitenlayouts.
 
 ### Inhaltgruppierungselemente: `<section>`, `<article>`, `<div>`, `<figure>`
 
-Organisieren und gruppieren Sie zusammengehörige Inhaltsabschnitte.
+| Aufgabe | Syntax |
+| --- | --- |
+| Organisieren und gruppieren Sie zusammengehörige Inhaltsabschnitte. | `<article><h2>Title</h2><p>Text</p></article>` |
 
 ```html
 <!-- Generischer Abschnitt -->
@@ -575,28 +598,23 @@ Organisieren und gruppieren Sie zusammengehörige Inhaltsabschnitte.
 
 ### Globale Attribute: `id`, `class`, `title`, `data-*`
 
-Attribute, die auf jedem HTML-Element verwendet werden können.
-
-```html
-<!-- ID zur eindeutigen Identifizierung -->
-<div id="unique-element">Inhalt</div>
-<!-- Klasse für Styling und Auswahl -->
-<p class="highlight important">Text</p>
-<!-- Titel für Tooltips -->
-<span title="Dies ist ein Tooltip">Fahren Sie mit der Maus darüber</span>
-<!-- Datenattribute -->
-<div data-user-id="123" data-role="admin">Benutzer</div>
-<!-- Sprache -->
-<p lang="es">Hola mundo</p>
-<!-- Inhaltsrichtung -->
-<p dir="rtl">Rechts nach links Text</p>
-<!-- Ausgeblendete Elemente -->
-<div hidden>Wird nicht angezeigt</div>
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| ID zur eindeutigen Identifizierung | `<div id="unique-element">Inhalt</div>` |
+| Klasse für Styling und Auswahl | `<p class="highlight important">Text</p>` |
+| Titel für Tooltips | `<span title="Dies ist ein Tooltip">Fahren Sie mit der Maus darüber</span>` |
+| Datenattribute | `<div data-user-id="123" data-role="admin">Benutzer</div>` |
+| Sprache | `<p lang="es">Hola mundo</p>` |
+| Inhaltsrichtung | `<p dir="rtl">Rechts nach links Text</p>` |
+| Ausgeblendete Elemente | `<div hidden>Wird nicht angezeigt</div>` |
 
 ### Barrierefreiheitsattribute: `alt`, `aria-*`, `tabindex`, `role`
 
-Attribute, die die Barrierefreiheit und Benutzererfahrung verbessern.
+<!-- quick: <button aria-label="Close">×</button> -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Attribute, die die Barrierefreiheit und Benutzererfahrung verbessern. | `<button aria-label="Close">×</button>` |
 
 ```html
 <!-- Alternativtext für Bilder -->
@@ -619,7 +637,9 @@ Attribute, die die Barrierefreiheit und Benutzererfahrung verbessern.
 
 ### Neue Eingabefunktionen: `color`, `search`, `file`, `datalist`
 
-HTML5 führte neue Eingabetypen und Attribute ein.
+| Aufgabe | Syntax |
+| --- | --- |
+| HTML5 führte neue Eingabetypen und Attribute ein. | `<input type="color" name="accent">` |
 
 ```html
 <!-- Neue Eingabetypen -->
@@ -640,7 +660,9 @@ HTML5 führte neue Eingabetypen und Attribute ein.
 
 ### Canvas & SVG: `<canvas>`, `<svg>`
 
-Grafik- und Zeichenfunktionen in HTML5.
+| Aufgabe | Syntax |
+| --- | --- |
+| Grafik- und Zeichenfunktionen in HTML5. | `<canvas id="chart" width="300" height="150"></canvas>` |
 
 ```html
 <!-- Canvas für dynamische Grafiken -->
@@ -655,7 +677,11 @@ Grafik- und Zeichenfunktionen in HTML5.
 
 ### Details & Zusammenfassung: `<details>`, `<summary>`
 
-Erstellen Sie einklappbare Inhaltsabschnitte ohne JavaScript.
+<!-- quick: <details><summary>Info</summary>…</details> -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Erstellen Sie einklappbare Inhaltsabschnitte ohne JavaScript. | `<details><summary>More</summary>Text</details>` |
 
 ```html
 <details>
@@ -677,7 +703,9 @@ Erstellen Sie einklappbare Inhaltsabschnitte ohne JavaScript.
 
 ### Dialog-Element: `<dialog>`
 
-Native Dialog- und Modal-Funktionalität.
+| Aufgabe | Syntax |
+| --- | --- |
+| Native Dialog- und Modal-Funktionalität. | `<dialog id="info">Details</dialog>` |
 
 ```html
 <!-- Dialog-Element -->
@@ -698,7 +726,9 @@ Native Dialog- und Modal-Funktionalität.
 
 ### HTML Best Practices
 
-Schreiben Sie sauberes, wartbares und zugängliches HTML.
+| Aufgabe | Syntax |
+| --- | --- |
+| Schreiben Sie sauberes, wartbares und zugängliches HTML. | `<html lang="en">` |
 
 ```html
 <!-- Immer Doctype deklarieren -->
@@ -721,7 +751,9 @@ Schreiben Sie sauberes, wartbares und zugängliches HTML.
 
 ### HTML-Validierung & Debugging
 
-Stellen Sie sicher, dass Ihr HTML gültig und zugänglich ist.
+| Aufgabe | Syntax |
+| --- | --- |
+| Stellen Sie sicher, dass Ihr HTML gültig und zugänglich ist. | `<!doctype html>` |
 
 ```html
 <!-- W3C HTML Validator verwenden -->
@@ -748,7 +780,9 @@ Stellen Sie sicher, dass Ihr HTML gültig und zugänglich ist.
 
 ### Template-Engines: Handlebars, Mustache
 
-Dynamische HTML-Generierung mit Template-Sprachen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Dynamische HTML-Generierung mit Template-Sprachen. | `<p>{{name}}</p>` |
 
 ```html
 <!-- Handlebars-Vorlage -->
@@ -769,7 +803,9 @@ Dynamische HTML-Generierung mit Template-Sprachen.
 
 ### Web Components: `<template>`, Custom Elements
 
-Wiederverwendbare benutzerdefinierte HTML-Elemente.
+| Aufgabe | Syntax |
+| --- | --- |
+| Wiederverwendbare benutzerdefinierte HTML-Elemente. | `<template id="row"><li></li></template>` |
 
 ```html
 <!-- Benutzerdefinierte Elementdefinition -->
@@ -793,7 +829,9 @@ Wiederverwendbare benutzerdefinierte HTML-Elemente.
 
 ### Framework-Integration: React JSX, Vue Templates
 
-HTML innerhalb moderner JavaScript-Frameworks.
+| Aufgabe | Syntax |
+| --- | --- |
+| HTML innerhalb moderner JavaScript-Frameworks. | `<div className="item">{name}</div>` |
 
 ```html
 <!-- React JSX -->
@@ -814,11 +852,11 @@ function Component() { return (
 
 ## Relevante Links
 
-- <router-link to="/css">CSS Spickzettel</router-link>
-- <router-link to="/javascript">JavaScript Spickzettel</router-link>
-- <router-link to="/web-development">Webentwicklung Spickzettel</router-link>
-- <router-link to="/react">React Spickzettel</router-link>
-- <router-link to="/git">Git Spickzettel</router-link>
-- <router-link to="/linux">Linux Spickzettel</router-link>
-- <router-link to="/shell">Shell Spickzettel</router-link>
-- <router-link to="/docker">Docker Spickzettel</router-link>
+- [CSS Spickzettel](./css.md)
+- [JavaScript Spickzettel](./javascript.md)
+- [Webentwicklung Spickzettel](./web-development.md)
+- [React Spickzettel](./react.md)
+- [Git Spickzettel](./git.md)
+- [Linux Spickzettel](./linux.md)
+- [Shell Spickzettel](./shell.md)
+- [Docker Spickzettel](./docker.md)

@@ -1,11 +1,17 @@
 {
   "sidebar": {
-    "introduction": "소개",
-    "cheatsheet": "치트 시트",
-    "gettingStarted": "시작하기"
+    "all": "전체 치트 시트",
+    "categories": {
+      "linux": "Linux 및 셸",
+      "devops": "DevOps 및 Git",
+      "programming": "프로그래밍",
+      "databases": "데이터베이스",
+      "web": "웹 개발",
+      "data": "데이터 과학",
+      "cybersecurity": "사이버 보안"
+    }
   },
   "navbar": {
-    "repositoryLink": "Python 치트 시트 저장소",
     "cheatsheets": "치트 시트",
     "login": "로그인"
   },
@@ -16,7 +22,6 @@
   },
   "common": {
     "language": "언어",
-    "practiceInLabexVm": "LabEx VM 에서 연습하기",
     "downloadPdf": "PDF 다운로드",
     "previousPage": "이전 페이지",
     "nextPage": "다음 페이지",
@@ -30,7 +35,11 @@
       "ru": "Русский",
       "ko": "한국어",
       "pt": "Português"
-    }
+    },
+    "contents": "이 페이지의 목차",
+    "practice": "LabEx에서 실습",
+    "share": "공유",
+    "breadcrumb": "탐색 경로"
   },
   "error404": {
     "title": "404 찾을 수 없음",
@@ -41,51 +50,13 @@
   },
   "home": {
     "title": "LabEx 치트 시트",
-    "description": "LabEx 치트 시트는 Linux, DevOps, 사이버 보안, 데이터베이스, 데이터 과학, Docker, Kubernetes, Python, Git, Java, Go, C++ 및 기타 많은 기술을 다루는 포괄적인 기술 참조 가이드를 제공합니다. 오프라인 액세스를 위해 PDF 버전을 다운로드할 수 있습니다.",
-    "cardLinks": {
-      "linux": "Linux",
-      "linuxDesc": "포괄적인 Linux 명령 참조 및 시스템 관리 가이드.",
-      "devops": "DevOps",
-      "devopsDesc": "필수 DevOps 도구, 관행 및 자동화 기술.",
-      "cybersecurity": "사이버 보안",
-      "cybersecurityDesc": "시스템을 보호하기 위한 보안 도구, 기술 및 모범 사례.",
-      "viewOnGithub": "GitHub 에서 보기",
-      "viewOnGithubDesc": "이 프로젝트가 유용하다고 생각되면 GitHub 에서 별표를 남겨주세요."
-    }
-  },
-  "navigation": {
-    "cheatsheet": {
-      "basics": "기초",
-      "built-in-functions": "내장 함수",
-      "control-flow": "제어 흐름",
-      "functions": "함수",
-      "lists-and-tuples": "리스트와 튜플",
-      "dictionaries": "딕셔너리",
-      "sets": "세트",
-      "comprehensions": "컴프리헨션",
-      "manipulating-strings": "문자열 조작",
-      "string-formatting": "문자열 포맷팅",
-      "regular-expressions": "정규 표현식",
-      "file-directory-path": "파일 및 디렉토리 경로",
-      "reading-and-writing-files": "파일 읽기 및 쓰기",
-      "json-yaml": "JSON 및 YAML",
-      "exception-handling": "예외 처리",
-      "debugging": "디버깅",
-      "args-and-kwargs": "Args 및 kwargs",
-      "decorators": "데코레이터",
-      "context-manager": "컨텍스트 매니저",
-      "oop-basics": "OOP",
-      "dataclasses": "데이터 클래스",
-      "setup-py": "setup.py",
-      "main": "메인: 최상위 스크립트",
-      "virtual-environments": "가상 환경"
-    }
+    "description": "LabEx 치트시트에서 주제나 명령어를 검색하세요. Linux, Git, Docker, SQL 등의 예제를 복사하거나 PDF를 내려받아 오프라인에서 확인할 수 있습니다.",
+    "intro": "주제별로 명령어와 코드 예제를 찾아보고 PDF를 다운로드하세요.",
+    "viewOnGithub": "GitHub 에서 보기"
   },
   "codeBlock": {
     "copy": "복사",
-    "copied": "복사됨",
-    "expand": "펼치기",
-    "collapse": "접기"
+    "copied": "복사됨"
   },
   "quiz": {
     "label": "퀴즈",
@@ -101,9 +72,54 @@
     "loginRefreshDesc": "로그인 후 이 페이지를 새로고침하여 계속하세요",
     "refresh": "새로고침"
   },
-  "meta": {
-    "title": "LabEx 치트 시트",
-    "description": "Linux, DevOps, 사이버 보안, 데이터베이스, 데이터 과학, Docker, Kubernetes, Python, Git, Java, Go, C++ 등의 기술 참조 가이드. 오프라인 액세스를 위해 PDF 버전을 다운로드할 수 있습니다.",
-    "keywords": "labex 치트 시트, 기술 치트 시트, linux 치트 시트, devops 치트 시트, 사이버 보안 치트 시트, 데이터베이스 치트 시트, docker 치트 시트, kubernetes 치트 시트, python 치트 시트, git 치트 시트, 프로그래밍 참조 가이드"
+  "footer": {
+    "learn": "학습",
+    "playgrounds": "온라인 환경",
+    "paths": "학습 경로",
+    "resources": "자료 및 지원",
+    "challenges": "챌린지",
+    "pythonLab": "온라인 Python",
+    "gitLab": "온라인 Git",
+    "blog": "블로그",
+    "teams": "팀",
+    "pricing": "요금제",
+    "terminal": "온라인 Linux 터미널",
+    "kali": "온라인 Kali Linux",
+    "dockerLab": "온라인 Docker",
+    "kubernetesLab": "온라인 Kubernetes",
+    "security": "사이버 보안",
+    "allPaths": "모든 학습 경로",
+    "labs": "무료 실습",
+    "tutorials": "튜토리얼",
+    "exercises": "연습 문제",
+    "flashcards": "플래시카드",
+    "forum": "포럼",
+    "support": "도움말 센터",
+    "heading": "",
+    "accent": "실습 랩",
+    "suffix": "으로 Linux, DevOps 및 사이버 보안을 배우세요",
+    "explore": "LabEx 둘러보기"
+  },
+  "tools": {
+    "quick": "빠른 참조",
+    "search": "검색",
+    "find": "주제 또는 명령어 검색",
+    "nothing": "검색 결과가 없습니다. 다른 검색어를 입력하세요.",
+    "error": "검색을 불러오지 못했습니다. 다시 열어 주세요.",
+    "close": "닫기",
+    "theme": "다크 모드",
+    "reader": "읽기 모드",
+    "exit": "읽기 모드 종료",
+    "smaller": "글자 작게",
+    "larger": "글자 크게",
+    "top": "맨 위로",
+    "link": "링크 복사됨",
+    "failed": "복사 실패",
+    "section": "섹션으로 이동",
+    "skip": "본문으로 이동",
+    "task": "작업",
+    "example": "예시",
+    "copyLink": "링크 복사",
+    "print": "인쇄"
   }
 }

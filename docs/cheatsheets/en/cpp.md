@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'C++ Cheat Sheet | LabEx'
-description: 'Learn C++ programming with this comprehensive cheat sheet. Quick reference for C++ syntax, OOP, STL, templates, memory management, and modern C++ features for software developers.'
+description: 'Declare a vector, iterate over its elements and sort it with the standard library. The build example targets C++17.'
 pdfUrl: '/cheatsheets/pdf/cpp-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-C++ Cheat Sheet
-</base-title>
+# C++ Cheat Sheet
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/learn/cpp">Learn C++ with Hands-On Labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Learn C++ programming through hands-on labs and real-world scenarios. LabEx provides comprehensive C++ courses covering essential syntax, object-oriented programming, STL containers, memory management, and advanced techniques. Master C++'s powerful features to build high-performance applications and systems software.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Learn C++ with Hands-On Labs](https://labex.io/learn/cpp)
+>
+> Learn C++ programming through hands-on labs and real-world scenarios. LabEx provides comprehensive C++ courses covering essential syntax, object-oriented programming, STL containers, memory management, and advanced techniques. Master C++'s powerful features to build high-performance applications and systems software.
 
 ## Basic Syntax & Structure
 
 ### Hello World Program
 
-Basic structure of a C++ program.
+| Task | Syntax |
+| --- | --- |
+| Basic structure of a C++ program. | `std::cout << "Hello, World!\n";` |
 
 ```cpp
 #include <iostream>
@@ -36,7 +30,9 @@ int main() {
 
 ### Headers & Namespaces
 
-Include libraries and manage namespaces.
+| Task | Syntax |
+| --- | --- |
+| Include libraries and manage namespaces. | `#include <iostream>` |
 
 ```cpp
 #include <iostream>  // Input/output stream
@@ -51,7 +47,9 @@ using namespace std;
 
 ### Comments
 
-Single-line and multi-line comments.
+| Task | Syntax |
+| --- | --- |
+| Single-line and multi-line comments. | `// Comment` |
 
 ```cpp
 // Single-line comment
@@ -65,7 +63,9 @@ spans multiple lines
 
 ### Main Function
 
-Program entry point with return values.
+| Task | Syntax |
+| --- | --- |
+| Program entry point with return values. | `int main() { return 0; }` |
 
 ```cpp
 int main() {
@@ -79,24 +79,24 @@ int main(int argc, char* argv[]) {
 }
 ```
 
-<BaseQuiz id="cpp-main-1" correct="B">
-  <template #question>
-    What is the difference between C and C++ output statements?
-  </template>
-  
-  <BaseQuizOption value="A">There is no difference</BaseQuizOption>
-  <BaseQuizOption value="B" correct>C uses printf(), C++ uses cout with << operator</BaseQuizOption>
-  <BaseQuizOption value="C">C++ doesn't support output</BaseQuizOption>
-  <BaseQuizOption value="D">C uses cout, C++ uses printf</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    C uses <code>printf()</code> from stdio.h, while C++ uses <code>cout</code> from iostream with the stream insertion operator <code><<</code>. C++ also supports printf for compatibility.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cpp-main-1
+What is the difference between C and C++ output statements?
+
+- [ ] There is no difference
+- [x] C uses printf(), C++ uses cout with << operator
+- [ ] C++ doesn't support output
+- [ ] C uses cout, C++ uses printf
+
+C uses `printf()` from stdio.h, while C++ uses `cout` from iostream with the stream insertion operator `<<`. C++ also supports printf for compatibility.
+:::
 
 ### Basic Output
 
-Display text and variables to console.
+<!-- quick: std::cout << "Hello\n"; -->
+
+| Task | Syntax |
+| --- | --- |
+| Display text and variables to console. | `std::cout << value << '\n';` |
 
 ```cpp
 cout << "Hello" << endl;
@@ -107,7 +107,9 @@ cout << "Name: " << name << ", Age: " << age << endl;
 
 ### Basic Input
 
-Read user input from console.
+| Task | Syntax |
+| --- | --- |
+| Read user input from console. | `std::getline(std::cin, name);` |
 
 ```cpp
 int age;
@@ -122,7 +124,9 @@ getline(cin, name);
 
 ### Primitive Types
 
-Basic data types for storing different kinds of values.
+| Task | Syntax |
+| --- | --- |
+| Basic data types for storing different kinds of values. | `bool active = true;` |
 
 ```cpp
 // Integer types
@@ -140,7 +144,9 @@ bool is_valid = true;
 
 ### String & Arrays
 
-Text and collection data types.
+| Task | Syntax |
+| --- | --- |
+| Text and collection data types. | `std::string name = "Alice";` |
 
 ```cpp
 // Strings
@@ -154,24 +160,24 @@ vector<int> dynamic_array = {10, 20, 30};
 vector<string> names(5); // Size 5, empty strings
 ```
 
-<BaseQuiz id="cpp-vector-1" correct="B">
-  <template #question>
-    What is the main advantage of <code>vector</code> over regular arrays in C++?
-  </template>
-  
-  <BaseQuizOption value="A">Vectors are faster</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Vectors can dynamically resize, while arrays have fixed size</BaseQuizOption>
-  <BaseQuizOption value="C">Vectors use less memory</BaseQuizOption>
-  <BaseQuizOption value="D">There is no advantage</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>vector</code> is a dynamic array that can grow or shrink at runtime, unlike regular arrays which have a fixed size determined at compile time. This makes vectors more flexible for many use cases.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cpp-vector-1
+What is the main advantage of `vector` over regular arrays in C++?
+
+- [ ] Vectors are faster
+- [x] Vectors can dynamically resize, while arrays have fixed size
+- [ ] Vectors use less memory
+- [ ] There is no advantage
+
+`vector` is a dynamic array that can grow or shrink at runtime, unlike regular arrays which have a fixed size determined at compile time. This makes vectors more flexible for many use cases.
+:::
 
 ### Constants & Auto
 
-Immutable values and automatic type deduction.
+<!-- quick: const auto count = 3; -->
+
+| Task | Syntax |
+| --- | --- |
+| Immutable values and automatic type deduction. | `constexpr auto limit = 10;` |
 
 ```cpp
 // Constants
@@ -190,7 +196,9 @@ using real = double;
 
 ### Conditional Statements
 
-Make decisions based on conditions.
+| Task | Syntax |
+| --- | --- |
+| Make decisions based on conditions. | `if (n > 0) { std::cout << n; }` |
 
 ```cpp
 // If-else statement
@@ -218,7 +226,11 @@ switch (grade) {
 
 ### For Loops
 
-Iterate with counter-based loops.
+<!-- quick: for (auto id : ids) {} -->
+
+| Task | Syntax |
+| --- | --- |
+| Iterate with counter-based loops. | `for (const auto& item : items) { std::cout << item; }` |
 
 ```cpp
 // Traditional for loop
@@ -236,24 +248,22 @@ for (auto& item : container) {
 }
 ```
 
-<BaseQuiz id="cpp-range-for-1" correct="B">
-  <template #question>
-    What is a range-based for loop in C++?
-  </template>
-  
-  <BaseQuizOption value="A">A loop that only works with arrays</BaseQuizOption>
-  <BaseQuizOption value="B" correct>A loop that iterates over all elements in a container automatically</BaseQuizOption>
-  <BaseQuizOption value="C">A loop that runs forever</BaseQuizOption>
-  <BaseQuizOption value="D">A loop that requires manual index management</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Range-based for loops (introduced in C++11) automatically iterate over all elements in a container (like vectors, arrays, strings) without needing to manage indices manually. The syntax is <code>for (auto item : container)</code>.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cpp-range-for-1
+What is a range-based for loop in C++?
+
+- [ ] A loop that only works with arrays
+- [x] A loop that iterates over all elements in a container automatically
+- [ ] A loop that runs forever
+- [ ] A loop that requires manual index management
+
+Range-based for loops (introduced in C++11) automatically iterate over all elements in a container (like vectors, arrays, strings) without needing to manage indices manually. The syntax is `for (auto item : container)`.
+:::
 
 ### While Loops
 
-Condition-based iteration.
+| Task | Syntax |
+| --- | --- |
+| Condition-based iteration. | `while (n > 0) { --n; }` |
 
 ```cpp
 // While loop
@@ -272,7 +282,9 @@ do {
 
 ### Loop Control
 
-Break and continue statements.
+| Task | Syntax |
+| --- | --- |
+| Break and continue statements. | `if (done) break;` |
 
 ```cpp
 for (int i = 0; i < 10; i++) {
@@ -297,7 +309,9 @@ for (int i = 0; i < 3; i++) {
 
 ### Function Declaration & Definition
 
-Create reusable code blocks.
+| Task | Syntax |
+| --- | --- |
+| Create reusable code blocks. | `int add(int a, int b) { return a + b; }` |
 
 ```cpp
 // Function declaration (prototype)
@@ -317,7 +331,9 @@ printMessage("Hello, functions!");
 
 ### Function Overloading
 
-Multiple functions with the same name.
+| Task | Syntax |
+| --- | --- |
+| Multiple functions with the same name. | `double add(double a, double b) { return a + b; }` |
 
 ```cpp
 // Different parameter types
@@ -335,7 +351,9 @@ int multiply(int a, int b, int c) {
 
 ### Default Parameters
 
-Provide default values for function parameters.
+| Task | Syntax |
+| --- | --- |
+| Provide default values for function parameters. | `void greet(std::string name = "World");` |
 
 ```cpp
 void greet(string name, string greeting = "Hello") {
@@ -348,7 +366,9 @@ greet("Bob", "Good morning"); // Uses custom greeting
 
 ### Pass by Reference
 
-Modify variables through function parameters.
+| Task | Syntax |
+| --- | --- |
+| Modify variables through function parameters. | `void increment(int& n) { ++n; }` |
 
 ```cpp
 // Pass by value (copy)
@@ -369,7 +389,9 @@ void processLargeData(const vector<int>& data) {
 
 ### Class Definition
 
-Define custom data types with attributes and methods.
+| Task | Syntax |
+| --- | --- |
+| Define custom data types with attributes and methods. | `class Point { public: int x, y; };` |
 
 ```cpp
 class Rectangle {
@@ -400,7 +422,9 @@ public:
 
 ### Object Creation & Usage
 
-Instantiate and use class objects.
+| Task | Syntax |
+| --- | --- |
+| Instantiate and use class objects. | `Point point{1, 2};` |
 
 ```cpp
 // Create objects
@@ -417,7 +441,9 @@ delete rect3; // Clean up memory
 
 ### Inheritance
 
-Create specialized classes from base classes.
+| Task | Syntax |
+| --- | --- |
+| Create specialized classes from base classes. | `class Dog : public Animal {};` |
 
 ```cpp
 class Shape {
@@ -444,7 +470,9 @@ public:
 
 ### Polymorphism
 
-Use base class pointers to access derived objects.
+| Task | Syntax |
+| --- | --- |
+| Use base class pointers to access derived objects. | `virtual void draw() const = 0;` |
 
 ```cpp
 // Virtual functions and polymorphism
@@ -461,7 +489,9 @@ for (Shape* shape : shapes) {
 
 ### Dynamic Memory Allocation
 
-Allocate and deallocate memory at runtime.
+| Task | Syntax |
+| --- | --- |
+| Allocate and deallocate memory at runtime. | `auto data = std::make_unique<int[]>(n);` |
 
 ```cpp
 // Single object
@@ -484,7 +514,9 @@ if (large_array == nullptr) {
 
 ### Smart Pointers (C++11+)
 
-Automatic memory management with RAII.
+| Task | Syntax |
+| --- | --- |
+| Automatic memory management with RAII. | `auto ptr = std::make_shared<int>(42);` |
 
 ```cpp
 #include <memory>
@@ -499,7 +531,9 @@ cout << sptr1.use_count() << endl; // Reference count
 
 ### References vs Pointers
 
-Two ways to indirectly access objects.
+| Task | Syntax |
+| --- | --- |
+| Two ways to indirectly access objects. | `int& ref = value;` |
 
 ```cpp
 int x = 10;
@@ -518,7 +552,9 @@ const int* const ptr3 = &x; // Can't change either
 
 ### Stack vs Heap
 
-Memory allocation strategies.
+| Task | Syntax |
+| --- | --- |
+| Memory allocation strategies. | `auto heap = std::make_unique<int>(42);` |
 
 ```cpp
 // Stack allocation (automatic)
@@ -537,7 +573,11 @@ delete[] heap_array;
 
 ### Containers: Vector & String
 
-Dynamic arrays and string manipulation.
+<!-- quick: std::vector<int> ids{3, 1, 2}; -->
+
+| Task | Syntax |
+| --- | --- |
+| Dynamic arrays and string manipulation. | `std::vector<int> ids{1, 2, 3};` |
 
 ```cpp
 #include <vector>
@@ -558,7 +598,9 @@ text.replace(6, 5, "C++"); // Replace "World" with "C++"
 
 ### Containers: Map & Set
 
-Associative containers for key-value pairs and unique elements.
+| Task | Syntax |
+| --- | --- |
+| Associative containers for key-value pairs and unique elements. | `std::map<std::string, int> scores;` |
 
 ```cpp
 #include <map>
@@ -577,7 +619,11 @@ unique_nums.erase(1);
 
 ### Algorithms
 
-STL algorithms for common operations.
+<!-- quick: std::sort(ids.begin(), ids.end()); -->
+
+| Task | Syntax |
+| --- | --- |
+| STL algorithms for common operations. | `std::sort(ids.begin(), ids.end());` |
 
 ```cpp
 #include <algorithm>
@@ -599,7 +645,9 @@ int count = count_if(nums.begin(), nums.end(),
 
 ### Iterators
 
-Navigate through containers efficiently.
+| Task | Syntax |
+| --- | --- |
+| Navigate through containers efficiently. | `auto it = ids.begin();` |
 
 ```cpp
 vector<string> words = {"hello", "world", "cpp"};
@@ -620,7 +668,9 @@ for (const auto& word : words) {
 
 ### File Input: Reading Files
 
-Read data from text files.
+| Task | Syntax |
+| --- | --- |
+| Read data from text files. | `std::ifstream in("data.txt");` |
 
 ```cpp
 #include <fstream>
@@ -648,7 +698,9 @@ if (!file.good()) {
 
 ### String Stream Processing
 
-Parse and manipulate strings as streams.
+| Task | Syntax |
+| --- | --- |
+| Parse and manipulate strings as streams. | `std::istringstream in(text);` |
 
 ```cpp
 #include <sstream>
@@ -669,7 +721,9 @@ string back_to_str = to_string(num);
 
 ### File Output: Writing Files
 
-Write data to text files.
+| Task | Syntax |
+| --- | --- |
+| Write data to text files. | `std::ofstream out("data.txt");` |
 
 ```cpp
 // Write to file
@@ -692,7 +746,9 @@ for (int num : numbers) {
 
 ### Stream Formatting
 
-Control output format and precision.
+| Task | Syntax |
+| --- | --- |
+| Control output format and precision. | `std::cout << std::fixed << std::setprecision(2) << price;` |
 
 ```cpp
 #include <iomanip>
@@ -707,7 +763,9 @@ cout << hex << 255 << endl;                    // Hexadecimal: ff
 
 ### Try-Catch Blocks
 
-Handle exceptions that may occur during execution.
+| Task | Syntax |
+| --- | --- |
+| Handle exceptions that may occur during execution. | `try { run(); } catch (const std::exception& e) { log(e.what()); }` |
 
 ```cpp
 try {
@@ -733,7 +791,9 @@ try {
 
 ### Throwing Custom Exceptions
 
-Create and throw your own exceptions.
+| Task | Syntax |
+| --- | --- |
+| Create and throw your own exceptions. | `throw std::invalid_argument("Invalid input");` |
 
 ```cpp
 // Custom exception class
@@ -761,7 +821,9 @@ try {
 
 ### RAII Pattern
 
-Resource Acquisition Is Initialization for safe resource management.
+| Task | Syntax |
+| --- | --- |
+| Resource Acquisition Is Initialization for safe resource management. | `std::lock_guard<std::mutex> lock(mutex);` |
 
 ```cpp
 // RAII with smart pointers
@@ -793,7 +855,9 @@ public:
 
 ### Assertions & Debugging
 
-Debug and validate program assumptions.
+| Task | Syntax |
+| --- | --- |
+| Debug and validate program assumptions. | `assert(n > 0);` |
 
 ```cpp
 #include <cassert>
@@ -818,43 +882,32 @@ DBG_PRINT("Starting function");
 
 ### GCC/G++ Compilation
 
-GNU Compiler Collection for C++.
+<!-- quick: g++ -std=c++17 main.cpp -o app -->
 
-```bash
-# Basic compilation
-g++ -o program main.cpp
-# With debugging information
-g++ -g -o program main.cpp
-# Optimization levels
-g++ -O2 -o program main.cpp
-# Multiple source files
-g++ -o program main.cpp utils.cpp math.cpp
-# Include additional directories
-g++ -I/usr/local/include -o program main.cpp
-# Link libraries
-g++ -o program main.cpp -lm -lpthread
-```
+| Task | Syntax |
+| --- | --- |
+| Basic compilation | `g++ -o program main.cpp` |
+| With debugging information | `g++ -g -o program main.cpp` |
+| Optimization levels | `g++ -O2 -o program main.cpp` |
+| Multiple source files | `g++ -o program main.cpp utils.cpp math.cpp` |
+| Include additional directories | `g++ -I/usr/local/include -o program main.cpp` |
+| Link libraries | `g++ -o program main.cpp -lm -lpthread` |
 
 ### Modern C++ Standards
 
-Compile with specific C++ standard versions.
-
-```bash
-# C++11 standard
-g++ -std=c++11 -o program main.cpp
-# C++14 standard
-g++ -std=c++14 -o program main.cpp
-# C++17 standard (recommended)
-g++ -std=c++17 -o program main.cpp
-# C++20 standard (latest)
-g++ -std=c++20 -o program main.cpp
-# Enable all warnings
-g++ -Wall -Wextra -std=c++17 -o program main.cpp
-```
+| Task | Syntax |
+| --- | --- |
+| C++11 standard | `g++ -std=c++11 -o program main.cpp` |
+| C++14 standard | `g++ -std=c++14 -o program main.cpp` |
+| C++17 standard (recommended) | `g++ -std=c++17 -o program main.cpp` |
+| C++20 standard (latest) | `g++ -std=c++20 -o program main.cpp` |
+| Enable all warnings | `g++ -Wall -Wextra -std=c++17 -o program main.cpp` |
 
 ### Makefile Basics
 
-Automate compilation with make utility.
+| Task | Syntax |
+| --- | --- |
+| Automate compilation with make utility. | `make` |
 
 ```makefile
 # Simple Makefile
@@ -873,7 +926,9 @@ rm -f $(TARGET)
 
 ### Naming Conventions
 
-Consistent naming makes code more readable.
+| Task | Syntax |
+| --- | --- |
+| Consistent naming makes code more readable. | `constexpr int MaxSize = 100;` |
 
 ```cpp
 // Variables and functions: snake_case or camelCase
@@ -898,7 +953,9 @@ public:
 
 ### Memory Safety
 
-Prevent common memory-related bugs.
+| Task | Syntax |
+| --- | --- |
+| Prevent common memory-related bugs. | `auto ptr = std::make_unique<int>(0);` |
 
 ```cpp
 // Use smart pointers instead of raw pointers
@@ -919,7 +976,9 @@ if (ptr != nullptr) {
 
 ### Performance Tips
 
-Write efficient C++ code.
+| Task | Syntax |
+| --- | --- |
+| Write efficient C++ code. | `items.reserve(100);` |
 
 ```cpp
 // Pass large objects by const reference
@@ -941,7 +1000,9 @@ words.push_back(string("World")); // Construct then copy
 
 ### Code Organization
 
-Structure code for maintainability.
+| Task | Syntax |
+| --- | --- |
+| Structure code for maintainability. | `#include "utils.hpp"` |
 
 ```cpp
 // Header file (utils.h)
@@ -965,11 +1026,11 @@ double getRadius() const { return radius; }
 
 ## Relevant Links
 
-- <router-link to="/c-programming">C Programming Cheat Sheet</router-link>
-- <router-link to="/java">Java Cheat Sheet</router-link>
-- <router-link to="/python">Python Cheat Sheet</router-link>
-- <router-link to="/javascript">JavaScript Cheat Sheet</router-link>
-- <router-link to="/golang">Golang Cheat Sheet</router-link>
-- <router-link to="/linux">Linux Cheat Sheet</router-link>
-- <router-link to="/shell">Shell Cheat Sheet</router-link>
-- <router-link to="/devops">DevOps Cheat Sheet</router-link>
+- [C Programming Cheat Sheet](./c-programming.md)
+- [Java Cheat Sheet](./java.md)
+- [Python Cheat Sheet](./python.md)
+- [JavaScript Cheat Sheet](./javascript.md)
+- [Golang Cheat Sheet](./golang.md)
+- [Linux Cheat Sheet](./linux.md)
+- [Shell Cheat Sheet](./shell.md)
+- [DevOps Cheat Sheet](./devops.md)

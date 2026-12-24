@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Hoja de Trucos CompTIA | LabEx'
 description: 'Aprenda certificaciones de TI CompTIA con esta hoja de trucos completa. Referencia rápida para CompTIA A+, Network+, Security+, Linux+ y fundamentos de TI para la preparación de exámenes de certificación.'
 pdfUrl: '/cheatsheets/pdf/comptia-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Hoja de Trucos CompTIA
-</base-title>
+# Hoja de Trucos CompTIA
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/es/learn/comptia">Aprenda CompTIA con Laboratorios Prácticos</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Aprenda las certificaciones CompTIA a través de laboratorios prácticos y escenarios del mundo real. LabEx proporciona cursos integrales de CompTIA que cubren A+, Network+, Security+ y certificaciones especializadas. Domine los fundamentos de TI, redes, seguridad y avance en su carrera de TI con credenciales reconocidas en la industria.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Aprenda CompTIA con Laboratorios Prácticos](https://labex.io/es/learn/comptia)
+>
+> Aprenda las certificaciones CompTIA a través de laboratorios prácticos y escenarios del mundo real. LabEx proporciona cursos integrales de CompTIA que cubren A+, Network+, Security+ y certificaciones especializadas. Domine los fundamentos de TI, redes, seguridad y avance en su carrera de TI con credenciales reconocidas en la industria.
 
 ## Resumen de Certificaciones CompTIA
 
@@ -25,7 +17,7 @@ Aprenda las certificaciones CompTIA a través de laboratorios prácticos y escen
 
 Certificaciones fundamentales para el éxito en la carrera de TI.
 
-```text
+```notes
 # CompTIA A+ (220-1101, 220-1102)
 - Hardware y dispositivos móviles
 - Sistemas operativos y software
@@ -47,26 +39,22 @@ Certificaciones fundamentales para el éxito en la carrera de TI.
 - Gobernanza, riesgo y cumplimiento
 ```
 
-<BaseQuiz id="comptia-core-1" correct="B">
-  <template #question>
-    ¿Qué certificación CompTIA se centra en los fundamentos de red y la solución de problemas?
-  </template>
-  
-  <BaseQuizOption value="A">CompTIA A+</BaseQuizOption>
-  <BaseQuizOption value="B" correct>CompTIA Network+</BaseQuizOption>
-  <BaseQuizOption value="C">CompTIA Security+</BaseQuizOption>
-  <BaseQuizOption value="D">CompTIA Linux+</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    CompTIA Network+ (N10-008) se centra en los fundamentos de red, implementaciones, operaciones, seguridad y solución de problemas. Está diseñado para administradores y técnicos de red.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-core-1
+¿Qué certificación CompTIA se centra en los fundamentos de red y la solución de problemas?
+
+- [ ] CompTIA A+
+- [x] CompTIA Network+
+- [ ] CompTIA Security+
+- [ ] CompTIA Linux+
+
+CompTIA Network+ (N10-008) se centra en los fundamentos de red, implementaciones, operaciones, seguridad y solución de problemas. Está diseñado para administradores y técnicos de red.
+:::
 
 ### Certificaciones Especializadas
 
 Credenciales de TI avanzadas y especializadas.
 
-```text
+```notes
 # CompTIA PenTest+ (PT0-002)
 - Planificación y alcance de pruebas de penetración
 - Recopilación de información e identificación de vulnerabilidades
@@ -112,7 +100,7 @@ Credenciales de TI avanzadas y especializadas.
 
 Conocimiento esencial de hardware de computadora y solución de problemas.
 
-```text
+```notes
 # Tipos y Características de la CPU
 - Procesadores Intel vs AMD
 - Tipos de socket (LGA, PGA, BGA)
@@ -136,7 +124,7 @@ Conocimiento esencial de hardware de computadora y solución de problemas.
 
 Smartphones, tabletas y gestión de dispositivos móviles.
 
-```text
+```notes
 # Tipos de Dispositivos Móviles
 - Arquitectura iOS vs Android
 - Factores de forma de portátil vs tableta
@@ -160,7 +148,7 @@ Smartphones, tabletas y gestión de dispositivos móviles.
 
 Gestión de Windows, macOS, Linux y sistemas operativos móviles.
 
-```text
+```notes
 # Administración de Windows
 - Ediciones de Windows 10/11
 - Control de Cuentas de Usuario (UAC)
@@ -186,7 +174,7 @@ Gestión de Windows, macOS, Linux y sistemas operativos móviles.
 
 Comprensión de las capas de red y conocimiento de protocolos.
 
-```text
+```notes
 # Modelo OSI de 7 Capas
 Capa 7: Aplicación (HTTP, HTTPS, FTP)
 Capa 6: Presentación (SSL, TLS)
@@ -203,26 +191,22 @@ Capa 1: Física (Cables, Hubs)
 - Protocolos ARP e ICMP
 ```
 
-<BaseQuiz id="comptia-osi-1" correct="C">
-  <template #question>
-    ¿En qué capa OSI opera TCP?
-  </template>
-  
-  <BaseQuizOption value="A">Capa 3 (Red)</BaseQuizOption>
-  <BaseQuizOption value="B">Capa 5 (Sesión)</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Capa 4 (Transporte)</BaseQuizOption>
-  <BaseQuizOption value="D">Capa 7 (Aplicación)</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    TCP (Protocolo de Control de Transmisión) opera en la Capa 4 (Transporte) del modelo OSI. Esta capa es responsable de la transmisión de datos confiable, la verificación de errores y el control de flujo.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-osi-1
+¿En qué capa OSI opera TCP?
+
+- [ ] Capa 3 (Red)
+- [ ] Capa 5 (Sesión)
+- [x] Capa 4 (Transporte)
+- [ ] Capa 7 (Aplicación)
+
+TCP (Protocolo de Control de Transmisión) opera en la Capa 4 (Transporte) del modelo OSI. Esta capa es responsable de la transmisión de datos confiable, la verificación de errores y el control de flujo.
+:::
 
 ### Dispositivos de Red
 
 Routers, switches y equipos de red.
 
-```text
+```notes
 # Dispositivos de Capa 2
 - Switches y VLANs
 - Protocolo Spanning Tree (STP)
@@ -239,7 +223,7 @@ Routers, switches y equipos de red.
 
 Estándares Wi-Fi, seguridad y solución de problemas.
 
-```text
+```notes
 # Estándares Wi-Fi
 802.11a: 5GHz, 54Mbps
 802.11b: 2.4GHz, 11Mbps
@@ -280,7 +264,7 @@ ipconfig/ifconfig       # Configuración IP
 
 Tríada CIA y principios básicos de seguridad.
 
-```text
+```notes
 # Tríada CIA
 Confidencialidad: Privacidad y cifrado de datos
 Integridad: Precisión y autenticidad de los datos
@@ -294,26 +278,22 @@ Algo que haces: Patrones de comportamiento
 Algún lugar donde estás: Basado en la ubicación
 ```
 
-<BaseQuiz id="comptia-cia-1" correct="A">
-  <template #question>
-    ¿Qué representa la tríada CIA en ciberseguridad?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Confidencialidad, Integridad y Disponibilidad: los tres principios básicos de seguridad</BaseQuizOption>
-  <BaseQuizOption value="B">Una agencia gubernamental</BaseQuizOption>
-  <BaseQuizOption value="C">Tres tipos de ataques</BaseQuizOption>
-  <BaseQuizOption value="D">Tres métodos de autenticación</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    La tríada CIA representa los tres principios fundamentales de la seguridad de la información: Confidencialidad (proteger los datos del acceso no autorizado), Integridad (garantizar la precisión y autenticidad de los datos) y Disponibilidad (garantizar que los sistemas y datos estén accesibles cuando sea necesario).
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-cia-1
+¿Qué representa la tríada CIA en ciberseguridad?
+
+- [x] Confidencialidad, Integridad y Disponibilidad: los tres principios básicos de seguridad
+- [ ] Una agencia gubernamental
+- [ ] Tres tipos de ataques
+- [ ] Tres métodos de autenticación
+
+La tríada CIA representa los tres principios fundamentales de la seguridad de la información: Confidencialidad (proteger los datos del acceso no autorizado), Integridad (garantizar la precisión y autenticidad de los datos) y Disponibilidad (garantizar que los sistemas y datos estén accesibles cuando sea necesario).
+:::
 
 ### Panorama de Amenazas
 
 Ataques comunes y actores de amenazas.
 
-```text
+```notes
 # Tipos de Ataques
 - Phishing y ingeniería social
 - Malware (virus, troyanos, ransomware)
@@ -334,7 +314,7 @@ Ataques comunes y actores de amenazas.
 
 Métodos de cifrado y gestión de claves.
 
-```text
+```notes
 # Tipos de Cifrado
 Simétrico: AES, 3DES (misma clave)
 Asimétrico: RSA, ECC (pares de claves)
@@ -348,26 +328,22 @@ Firmas Digitales: No repudio
 - Infraestructura de Clave Pública (PKI)
 ```
 
-<BaseQuiz id="comptia-crypto-1" correct="B">
-  <template #question>
-    ¿Cuál es la principal diferencia entre el cifrado simétrico y asimétrico?
-  </template>
-  
-  <BaseQuizOption value="A">El simétrico es más rápido, el asimétrico es más lento</BaseQuizOption>
-  <BaseQuizOption value="B" correct>El simétrico usa una clave para cifrar/descifrar, el asimétrico usa un par de claves</BaseQuizOption>
-  <BaseQuizOption value="C">El simétrico es para correos electrónicos, el asimétrico es para archivos</BaseQuizOption>
-  <BaseQuizOption value="D">No hay diferencia</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    El cifrado simétrico utiliza la misma clave para cifrar y descifrar, lo que lo hace más rápido pero requiere una distribución segura de claves. El cifrado asimétrico utiliza un par de claves pública/privada, resolviendo el problema de distribución de claves pero siendo computacionalmente más costoso.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-crypto-1
+¿Cuál es la principal diferencia entre el cifrado simétrico y asimétrico?
+
+- [ ] El simétrico es más rápido, el asimétrico es más lento
+- [x] El simétrico usa una clave para cifrar/descifrar, el asimétrico usa un par de claves
+- [ ] El simétrico es para correos electrónicos, el asimétrico es para archivos
+- [ ] No hay diferencia
+
+El cifrado simétrico utiliza la misma clave para cifrar y descifrar, lo que lo hace más rápido pero requiere una distribución segura de claves. El cifrado asimétrico utiliza un par de claves pública/privada, resolviendo el problema de distribución de claves pero siendo computacionalmente más costoso.
+:::
 
 ### Control de Acceso
 
 Gestión de identidad y modelos de autorización.
 
-```text
+```notes
 # Modelos de Control de Acceso
 DAC: Control de Acceso Discrecional
 MAC: Control de Acceso Mandatorio
@@ -387,7 +363,7 @@ ABAC: Control de Acceso Basado en Atributos
 
 Crear un enfoque estructurado para la preparación de la certificación.
 
-```text
+```notes
 # Horario de Estudio
 Semana 1-2: Revisar objetivos del examen
 Semana 3-6: Estudio del material principal
@@ -407,7 +383,7 @@ Semana 11-12: Revisión final y examen
 
 Experiencia práctica para reforzar el conocimiento teórico.
 
-```text
+```notes
 # Entornos de Laboratorio
 - VMs de VMware o VirtualBox
 - Configuración de laboratorio en casa
@@ -425,7 +401,7 @@ Experiencia práctica para reforzar el conocimiento teórico.
 
 Técnicas para tomar exámenes de CompTIA.
 
-```text
+```notes
 # Tipos de Preguntas
 Opción múltiple: Lea todas las opciones
 Basadas en rendimiento (PBQ): Practique simulaciones
@@ -443,7 +419,7 @@ Punto de acceso (Hot spot): Conozca los diseños de interfaz
 
 Temas de alta frecuencia en los exámenes CompTIA.
 
-```text
+```notes
 # Áreas Frecuentemente Evaluadas
 - Metodologías de solución de problemas
 - Mejores prácticas de seguridad
@@ -459,7 +435,7 @@ Temas de alta frecuencia en los exámenes CompTIA.
 
 Términos y abreviaturas comunes de redes.
 
-```text
+```notes
 # Protocolos y Estándares
 HTTP/HTTPS: Protocolos web
 FTP/SFTP: Transferencia de archivos
@@ -483,7 +459,7 @@ QoS: Calidad de Servicio
 
 Terminología de hardware y software de computadora.
 
-```text
+```notes
 # Almacenamiento y Memoria
 HDD: Unidad de Disco Duro
 SSD: Unidad de Estado Sólido
@@ -505,7 +481,7 @@ RJ45: Conector Ethernet
 
 Términos y conceptos de seguridad de la información.
 
-```text
+```notes
 # Marcos de Seguridad
 CIA: Confidencialidad, Integridad, Disponibilidad
 AAA: Autenticación, Autorización, Contabilidad
@@ -527,7 +503,7 @@ ISO 27001: Estándar de gestión de seguridad
 
 Terminología de infraestructura de TI moderna.
 
-```text
+```notes
 # Servicios en la Nube
 IaaS: Infraestructura como Servicio
 PaaS: Plataforma como Servicio
@@ -541,47 +517,27 @@ CDN: Red de Distribución de Contenidos
 
 ### Nivel Inicial (Entry Level)
 
-Certificación fundamental para roles de soporte de TI, que cubre hardware, software y habilidades básicas de solución de problemas.
+**CompTIA A+**
 
-```text
-1. Nivel Inicial
-CompTIA A+
-Certificación fundamental para roles de soporte de TI, que cubre
-hardware, software y habilidades básicas de solución de problemas.
-```
+Certificación fundamental para roles de soporte de TI, que cubre hardware, software y habilidades básicas de solución de problemas.
 
 ### Infraestructura
 
-Desarrolle experiencia en administración de redes y servidores para roles de infraestructura.
+**Network+ & Server+**
 
-```text
-2. Infraestructura
-Network+ & Server+
-Desarrolle experiencia en administración de redes y servidores para
-roles de infraestructura.
-```
+Desarrolle experiencia en administración de redes y servidores para roles de infraestructura.
 
 ### Enfoque en Seguridad
 
-Desarrolle conocimientos de ciberseguridad para puestos de analista y administrador de seguridad.
+**Security+ & CySA+**
 
-```text
-3. Enfoque en Seguridad
-Security+ & CySA+
-Desarrolle conocimientos de ciberseguridad para puestos de analista y
-administrador de seguridad.
-```
+Desarrolle conocimientos de ciberseguridad para puestos de analista y administrador de seguridad.
 
 ### Especialización
 
-Especializaciones avanzadas en pruebas de penetración y tecnologías en la nube.
+**PenTest+ & Cloud+**
 
-```text
-4. Especialización
-PenTest+ & Cloud+
-Especializaciones avanzadas en pruebas de penetración y tecnologías
-en la nube.
-```
+Especializaciones avanzadas en pruebas de penetración y tecnologías en la nube.
 
 ## Números de Puerto Comunes
 
@@ -589,7 +545,7 @@ en la nube.
 
 Puertos estándar para servicios de red comunes.
 
-```text
+```notes
 Puerto 20/21: FTP (Protocolo de Transferencia de Archivos)
 Puerto 22: SSH (Secure Shell)
 Puerto 23: Telnet
@@ -610,7 +566,7 @@ Puerto 995: POP3S (POP3 Seguro)
 
 Puertos comunes de aplicaciones y bases de datos.
 
-```text
+```notes
 # Bases de Datos y Aplicaciones
 Puerto 1433: Microsoft SQL Server
 Puerto 1521: Base de Datos Oracle
@@ -635,20 +591,20 @@ Puerto 989/990: FTPS (FTP Seguro)
 
 Metodología estándar para la resolución de problemas técnicos.
 
-```text
+```notes
 # Proceso de 6 Pasos
-1. Identificar el problema
+# 1. Identificar el problema
    - Recopilar información
    - Preguntar a los usuarios sobre los síntomas
    - Identificar cambios en el sistema
    - Duplicar el problema si es posible
 
-2. Establecer una teoría de causa probable
+# 2. Establecer una teoría de causa probable
    - Cuestionar lo obvio
    - Considerar múltiples enfoques
    - Comenzar con soluciones simples
 
-3. Probar la teoría para determinar la causa
+# 3. Probar la teoría para determinar la causa
    - Si la teoría se confirma, continuar
    - Si no, establecer una nueva teoría
    - Escalar si es necesario
@@ -658,19 +614,19 @@ Metodología estándar para la resolución de problemas técnicos.
 
 Pasos finales en el proceso de solución de problemas.
 
-```bash
+```notes
 # Pasos Restantes
-4. Establecer un plan de acción
+# 4. Establecer un plan de acción
    - Determinar los pasos para resolver
    - Identificar efectos potenciales
    - Implementar la solución o escalar
 
-5. Implementar la solución o escalar
+# 5. Implementar la solución o escalar
    - Aplicar la corrección apropiada
    - Probar la solución a fondo
    - Verificar la funcionalidad completa
 
-6. Documentar hallazgos, acciones y resultados
+# 6. Documentar hallazgos, acciones y resultados
    - Actualizar sistemas de tickets
    - Compartir lecciones aprendidas
    - Prevenir ocurrencias futuras
@@ -682,7 +638,7 @@ Pasos finales en el proceso de solución de problemas.
 
 Escenarios de simulación comunes y sus soluciones.
 
-```text
+```notes
 # Solución de Problemas de Hardware
 - Identificar componentes fallidos en ensamblajes de PC
 - Configurar ajustes de BIOS/UEFI
@@ -702,7 +658,7 @@ Escenarios de simulación comunes y sus soluciones.
 
 Configuración de red y escenarios de solución de problemas.
 
-```text
+```notes
 # Configuración de Red
 - Configuración de VLAN y asignación de puertos
 - Configuración de ACL de router
@@ -722,7 +678,7 @@ Configuración de red y escenarios de solución de problemas.
 
 Implementación de seguridad y respuesta a incidentes.
 
-```text
+```notes
 # Configuración de Seguridad
 - Creación de reglas de firewall
 - Configuración de control de acceso de usuario
@@ -742,7 +698,7 @@ Implementación de seguridad y respuesta a incidentes.
 
 Mejores prácticas para preguntas basadas en rendimiento.
 
-```text
+```notes
 # Estrategias de Éxito
 - Lea las instrucciones completa y cuidadosamente
 - Tome capturas de pantalla antes de realizar cambios
@@ -759,7 +715,7 @@ Mejores prácticas para preguntas basadas en rendimiento.
 
 Pasos para programar y prepararse para los exámenes CompTIA.
 
-```text
+```notes
 # Pasos de Registro
 1. Crear cuenta en Pearson VUE
 2. Seleccionar el examen de certificación
@@ -781,7 +737,7 @@ CompTIA CySA+: $392
 
 Qué esperar y qué llevar el día del examen.
 
-```text
+```notes
 # Artículos Requeridos
 - Identificación oficial con foto emitida por el gobierno
 - Correo electrónico/número de confirmación
@@ -802,7 +758,7 @@ Qué esperar y qué llevar el día del examen.
 
 Educación continua y renovación de la certificación.
 
-```text
+```notes
 # Validez de la Certificación
 La mayoría de las certificaciones CompTIA: 3 años
 CompTIA A+: Permanente (sin caducidad)
@@ -824,7 +780,7 @@ Cloud+: 30 CEUs en 3 años
 
 Valor y reconocimiento de las certificaciones CompTIA.
 
-```text
+```notes
 # Reconocimiento en la Industria
 - Aprobado por DOD 8570 (Security+)
 - Requisitos de contratistas gubernamentales
@@ -837,11 +793,11 @@ Valor y reconocimiento de las certificaciones CompTIA.
 
 ## Enlaces Relevantes
 
-- <router-link to="/linux">Hoja de Trucos de Linux</router-link>
-- <router-link to="/cybersecurity">Hoja de Trucos de Ciberseguridad</router-link>
-- <router-link to="/network">Hoja de Trucos de Redes</router-link>
-- <router-link to="/rhel">Hoja de Trucos de Red Hat Enterprise Linux</router-link>
-- <router-link to="/devops">Hoja de Trucos de DevOps</router-link>
-- <router-link to="/docker">Hoja de Trucos de Docker</router-link>
-- <router-link to="/kubernetes">Hoja de Trucos de Kubernetes</router-link>
-- <router-link to="/ansible">Hoja de Trucos de Ansible</router-link>
+- [Hoja de Trucos de Linux](./linux.md)
+- [Hoja de Trucos de Ciberseguridad](./cybersecurity.md)
+- [Hoja de Trucos de Redes](./linux.md#operaciones-de-red)
+- [Hoja de Trucos de Red Hat Enterprise Linux](./rhel.md)
+- [Hoja de Trucos de DevOps](./devops.md)
+- [Hoja de Trucos de Docker](./docker.md)
+- [Hoja de Trucos de Kubernetes](./kubernetes.md)
+- [Hoja de Trucos de Ansible](./ansible.md)

@@ -1,117 +1,81 @@
 ---
+reference: commands
 title: 'Bash コマンドチートシート | LabEx'
-description: 'Linux と Unix シェル向けの Bash コマンドチートシート。ファイル操作、移動、権限、テキスト処理、パイプ、リダイレクト、プロセス、履歴、スクリプトのクイックリファレンス。'
+description: 'Bash でディレクトリを移動し、ファイル名や内容を検索します。パイプとリダイレクトを使ってコマンドを組み合わせます。'
 pdfUrl: '/cheatsheets/pdf/shell-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Bash コマンドチートシート
-</base-title>
+# Bash コマンドチートシート
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ja/learn/shell">ハンズオンラボで Bash コマンドを練習</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-この Bash コマンドチートシートを、シェル作業のクイックリファレンスとして使用してください。ファイルとディレクトリ、移動、権限、検索、テキスト処理、パイプ、リダイレクト、プロセス管理、履歴、エイリアス、変数、ループ、関数、自動化スクリプトを扱います。
-</base-disclaimer-content>
-</base-disclaimer>
+> [ハンズオンラボで Bash コマンドを練習](https://labex.io/ja/learn/shell)
+>
+> この Bash コマンドチートシートを、シェル作業のクイックリファレンスとして使用してください。ファイルとディレクトリ、移動、権限、検索、テキスト処理、パイプ、リダイレクト、プロセス管理、履歴、エイリアス、変数、ループ、関数、自動化スクリプトを扱います。
 
 ## ファイルとディレクトリの操作
 
 ### ファイル一覧表示：`ls`
 
-現在の場所にあるファイルとディレクトリを表示します。
+<!-- quick: ls -la -->
 
-```bash
-# 現在のディレクトリのファイルを一覧表示
-ls
-# 詳細情報付きで一覧表示
-ls -l
-# 隠しファイルを表示
-ls -a
-# 人間が読みやすいファイルサイズで一覧表示
-ls -lh
-# 変更時刻順にソート
-ls -lt
-```
+| コマンド | 操作 |
+| --- | --- |
+| `ls` | 現在のディレクトリのファイルを一覧表示 |
+| `ls -l` | 詳細情報付きで一覧表示 |
+| `ls -a` | 隠しファイルを表示 |
+| `ls -lh` | 人間が読みやすいファイルサイズで一覧表示 |
+| `ls -lt` | 変更時刻順にソート |
 
 ### ファイル作成：`touch`
 
-空のファイルを作成するか、タイムスタンプを更新します。
-
-```bash
-# 新しいファイルを作成
-touch newfile.txt
-# 複数のファイルを作成
-touch file1.txt file2.txt file3.txt
-# 既存ファイルのタイムスタンプを更新
-touch existing_file.txt
-```
+| コマンド | 操作 |
+| --- | --- |
+| `touch newfile.txt` | 新しいファイルを作成 |
+| `touch file1.txt file2.txt file3.txt` | 複数のファイルを作成 |
+| `touch existing_file.txt` | 既存ファイルのタイムスタンプを更新 |
 
 ### ディレクトリ作成：`mkdir`
 
-新しいディレクトリを作成します。
-
-```bash
-# ディレクトリを作成
-mkdir my_directory
-# ネストされたディレクトリを作成
-mkdir -p parent/child/grandchild
-# 複数のディレクトリを作成
-mkdir dir1 dir2 dir3
-```
+| コマンド | 操作 |
+| --- | --- |
+| `mkdir my_directory` | ディレクトリを作成 |
+| `mkdir -p parent/child/grandchild` | ネストされたディレクトリを作成 |
+| `mkdir dir1 dir2 dir3` | 複数のディレクトリを作成 |
 
 ### ファイルコピー: `cp`
 
-ファイルとディレクトリをコピーします。
-
-```bash
-# ファイルをコピー
-cp source.txt destination.txt
-# ディレクトリを再帰的にコピー
-cp -r source_dir dest_dir
-# 確認プロンプト付きでコピー
-cp -i file1.txt file2.txt
-# ファイル属性を保持してコピー
-cp -p original.txt copy.txt
-```
+| コマンド | 操作 |
+| --- | --- |
+| `cp source.txt destination.txt` | ファイルをコピー |
+| `cp -r source_dir dest_dir` | ディレクトリを再帰的にコピー |
+| `cp -i file1.txt file2.txt` | 確認プロンプト付きでコピー |
+| `cp -p original.txt copy.txt` | ファイル属性を保持してコピー |
 
 ### 移動/名前変更：`mv`
 
-ファイルやディレクトリを移動または名前変更します。
-
-```bash
-# ファイルの名前を変更
-mv oldname.txt newname.txt
-# ファイルをディレクトリに移動
-mv file.txt /path/to/directory/
-# 複数のファイルを移動
-mv file1 file2 file3 target_directory/
-```
+| コマンド | 操作 |
+| --- | --- |
+| `mv oldname.txt newname.txt` | ファイルの名前を変更 |
+| `mv file.txt /path/to/directory/` | ファイルをディレクトリに移動 |
+| `mv file1 file2 file3 target_directory/` | 複数のファイルを移動 |
 
 ### ファイル削除：`rm`
 
-ファイルとディレクトリを削除します。
-
-```bash
-# ファイルを削除
-rm file.txt
-# ディレクトリとその内容を削除
-rm -r directory/
-# 確認なしで強制削除
-rm -f file.txt
-# 対話形式で削除 (それぞれ確認)
-rm -i *.txt
-```
+| コマンド | 操作 |
+| --- | --- |
+| `rm file.txt` | ファイルを削除 |
+| `rm -r directory/` | ディレクトリとその内容を削除 |
+| `rm -f file.txt` | 確認なしで強制削除 |
+| `rm -i *.txt` | 対話形式で削除 (それぞれ確認) |
 
 ## 移動とパス管理
 
 ### 現在のディレクトリ：`pwd`
 
-現在の作業ディレクトリのパスを表示します。
+<!-- quick: pwd -->
+
+| コマンド | 操作 |
+| --- | --- |
+| `pwd` | 現在の作業ディレクトリのパスを表示します。 |
 
 ```bash
 # 現在のディレクトリを表示
@@ -122,139 +86,101 @@ pwd
 
 ### ディレクトリ変更：`cd`
 
-別のディレクトリに変更します。
+<!-- quick: cd - -->
 
-```bash
-# ホームディレクトリに移動
-cd ~
-# 親ディレクトリに移動
-cd ..
-# 前のディレクトリに移動
-cd -
-# 特定のディレクトリに移動
-cd /path/to/directory
-```
+| コマンド | 操作 |
+| --- | --- |
+| `cd ~` | ホームディレクトリに移動 |
+| `cd ..` | 親ディレクトリに移動 |
+| `cd -` | 前のディレクトリに移動 |
+| `cd /path/to/directory` | 特定のディレクトリに移動 |
 
-<BaseQuiz id="shell-cd-1" correct="A">
-  <template #question>
-    <code>cd ~</code> は何を行いますか？
-  </template>
-  
-  <BaseQuizOption value="A" correct>ホームディレクトリに変更する</BaseQuizOption>
-  <BaseQuizOption value="B">ルートディレクトリに変更する</BaseQuizOption>
-  <BaseQuizOption value="C">親ディレクトリに変更する</BaseQuizOption>
-  <BaseQuizOption value="D">新しいディレクトリを作成する</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>~</code> 記号はホームディレクトリのショートカットです。<code>cd ~</code> はホームディレクトリに移動し、<code>cd $HOME</code> または <code>cd /home/username</code> と同等です。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz shell-cd-1
+`cd ~` は何を行いますか？
+
+- [x] ホームディレクトリに変更する
+- [ ] ルートディレクトリに変更する
+- [ ] 親ディレクトリに変更する
+- [ ] 新しいディレクトリを作成する
+
+`~` 記号はホームディレクトリのショートカットです。`cd ~` はホームディレクトリに移動し、`cd $HOME` または `cd /home/username` と同等です。
+:::
 
 ### ディレクトリツリー: `tree`
 
-ディレクトリ構造をツリー形式で表示します。
-
-```bash
-# ディレクトリツリーを表示
-tree
-# 階層を2レベルに制限
-tree -L 2
-# ディレクトリのみ表示
-tree -d
-```
+| コマンド | 操作 |
+| --- | --- |
+| `tree` | ディレクトリツリーを表示 |
+| `tree -L 2` | 階層を2レベルに制限 |
+| `tree -d` | ディレクトリのみ表示 |
 
 ## テキスト処理と検索
 
 ### ファイル表示：`cat` / `less` / `head` / `tail`
 
-ファイルの内容を異なる方法で表示します。
+<!-- quick: head -n 10 README.md -->
 
-```bash
-# ファイル全体を表示
-cat file.txt
-# ページごとに表示
-less file.txt
-# 最初の10行を表示
-head file.txt
-# 最後の10行を表示
-tail file.txt
-# 最後の20行を表示
-tail -n 20 file.txt
-# ファイルの変更を追跡 (ログに便利)
-tail -f logfile.txt
-```
+| コマンド | 操作 |
+| --- | --- |
+| `cat file.txt` | ファイル全体を表示 |
+| `less file.txt` | ページごとに表示 |
+| `head file.txt` | 最初の10行を表示 |
+| `tail file.txt` | 最後の10行を表示 |
+| `tail -n 20 file.txt` | 最後の20行を表示 |
+| `tail -f logfile.txt` | ファイルの変更を追跡 (ログに便利) |
 
 ### ファイル内検索：`grep`
 
-テキストファイル内のパターンを検索します。
+<!-- quick: grep -n 'TODO' README.md -->
 
-```bash
-# ファイル内のパターンを検索
-grep "pattern" file.txt
-# 大文字・小文字を区別しない検索
-grep -i "pattern" file.txt
-# ディレクトリ内で再帰的に検索
-grep -r "pattern" directory/
-# 行番号を表示
-grep -n "pattern" file.txt
-# 一致した行数をカウント
-grep -c "pattern" file.txt
-```
+| コマンド | 操作 |
+| --- | --- |
+| `grep "pattern" file.txt` | ファイル内のパターンを検索 |
+| `grep -i "pattern" file.txt` | 大文字・小文字を区別しない検索 |
+| `grep -r "pattern" directory/` | ディレクトリ内で再帰的に検索 |
+| `grep -n "pattern" file.txt` | 行番号を表示 |
+| `grep -c "pattern" file.txt` | 一致した行数をカウント |
 
-<BaseQuiz id="shell-grep-1" correct="B">
-  <template #question>
-    <code>grep -r "pattern" directory/</code> は何を行いますか？
-  </template>
-  
-  <BaseQuizOption value="A">現在のファイルのみを検索する</BaseQuizOption>
-  <BaseQuizOption value="B" correct>ディレクトリ内のすべてのファイルを再帰的に検索する</BaseQuizOption>
-  <BaseQuizOption value="C">ファイル内のパターンを置換する</BaseQuizOption>
-  <BaseQuizOption value="D">パターンを含むファイルを削除する</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-r</code> フラグにより、grep はすべてのファイルとサブディレクトリを再帰的に検索します。これはディレクトリツリー全体でテキストパターンを見つけるのに役立ちます。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz shell-grep-1
+`grep -r "pattern" directory/` は何を行いますか？
+
+- [ ] 現在のファイルのみを検索する
+- [x] ディレクトリ内のすべてのファイルを再帰的に検索する
+- [ ] ファイル内のパターンを置換する
+- [ ] パターンを含むファイルを削除する
+
+`-r` フラグにより、grep はすべてのファイルとサブディレクトリを再帰的に検索します。これはディレクトリツリー全体でテキストパターンを見つけるのに役立ちます。
+:::
 
 ### ファイル検索：`find`
 
-基準に基づいてファイルやディレクトリを見つけます。
+<!-- quick: find . -type f -name '*.sh' -->
 
-```bash
-# 名前でファイルを検索
-find . -name "*.txt"
-# タイプでファイルを検索
-find . -type f -name "config*"
-# ディレクトリを検索
-find . -type d -name "backup"
-# 過去7日間に変更されたファイルを検索
-find . -mtime -7
-# 検索してコマンドを実行
-find . -name "*.log" -delete
-```
+| コマンド | 操作 |
+| --- | --- |
+| `find . -name "*.txt"` | 名前でファイルを検索 |
+| `find . -type f -name "config*"` | タイプでファイルを検索 |
+| `find . -type d -name "backup"` | ディレクトリを検索 |
+| `find . -mtime -7` | 過去7日間に変更されたファイルを検索 |
+| `find . -name "*.log" -delete` | 検索してコマンドを実行 |
 
 ### テキスト操作：`sed` / `awk` / `sort`
 
-テキストデータを処理および操作します。
-
-```bash
-# ファイル内のテキストを置換
-sed 's/old/new/g' file.txt
-# 特定の列を抽出
-awk '{print $1, $3}' file.txt
-# ファイル内容をソート
-sort file.txt
-# 重複行を削除
-sort file.txt | uniq
-# 単語の頻度をカウント
-cat file.txt | tr ' ' '\n' | sort | uniq -c
-```
+| コマンド | 操作 |
+| --- | --- |
+| `sed 's/old/new/g' file.txt` | ファイル内のテキストを置換 |
+| `awk '{print $1, $3}' file.txt` | 特定の列を抽出 |
+| `sort file.txt` | ファイル内容をソート |
+| `sort file.txt \| uniq` | 重複行を削除 |
+| `cat file.txt \| tr ' ' '\n' \| sort \| uniq -c` | 単語の頻度をカウント |
 
 ## ファイルの権限と所有権
 
 ### 権限表示：`ls -l`
 
-詳細なファイル権限と所有権を表示します。
+| コマンド | 操作 |
+| --- | --- |
+| `ls -l` | 詳細なファイル権限と所有権を表示します。 |
 
 ```bash
 # 詳細なファイル情報を表示
@@ -266,52 +192,38 @@ ls -l
 
 ### 権限変更：`chmod`
 
-ファイルとディレクトリの権限を変更します。
+| コマンド | 操作 |
+| --- | --- |
+| `chmod +x script.sh` | オーナーに実行権限を付与 |
+| `chmod 755 file.txt` | 特定の権限 (755) を設定 |
+| `chmod go-w file.txt` | グループとその他の書き込み権限を削除 |
+| `chmod -R 644 directory/` | 再帰的な権限変更 |
 
-```bash
-# オーナーに実行権限を付与
-chmod +x script.sh
-# 特定の権限 (755) を設定
-chmod 755 file.txt
-# グループとその他の書き込み権限を削除
-chmod go-w file.txt
-# 再帰的な権限変更
-chmod -R 644 directory/
-```
+:::quiz shell-chmod-1
+`chmod 755 file.txt` は何をセットしますか？
 
-<BaseQuiz id="shell-chmod-1" correct="C">
-  <template #question>
-    <code>chmod 755 file.txt</code> は何をセットしますか？
-  </template>
-  
-  <BaseQuizOption value="A">すべてのユーザーに読み取り、書き込み、実行</BaseQuizOption>
-  <BaseQuizOption value="B">オーナーに読み取りと書き込み、その他に読み取り</BaseQuizOption>
-  <BaseQuizOption value="C" correct>オーナーに読み取り、書き込み、実行。グループとその他に読み取り、実行</BaseQuizOption>
-  <BaseQuizOption value="D">すべてのユーザーに読み取りのみ</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>chmod 755</code> は権限を次のように設定します：オーナー = 7 (rwx)、グループ = 5 (r-x)、その他 = 5 (r-x)。これは実行可能ファイルやディレクトリの一般的な権限設定です。
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] すべてのユーザーに読み取り、書き込み、実行
+- [ ] オーナーに読み取りと書き込み、その他に読み取り
+- [x] オーナーに読み取り、書き込み、実行。グループとその他に読み取り、実行
+- [ ] すべてのユーザーに読み取りのみ
+
+`chmod 755` は権限を次のように設定します：オーナー = 7 (rwx)、グループ = 5 (r-x)、その他 = 5 (r-x)。これは実行可能ファイルやディレクトリの一般的な権限設定です。
+:::
 
 ### 所有権変更：`chown` / `chgrp`
 
-ファイル所有者とグループを変更します。
-
-```bash
-# 所有者を変更
-chown newowner file.txt
-# 所有者とグループを変更
-chown newowner:newgroup file.txt
-# グループのみ変更
-chgrp newgroup file.txt
-# 再帰的な所有権変更
-chown -R user:group directory/
-```
+| コマンド | 操作 |
+| --- | --- |
+| `chown newowner file.txt` | 所有者を変更 |
+| `chown newowner:newgroup file.txt` | 所有者とグループを変更 |
+| `chgrp newgroup file.txt` | グループのみ変更 |
+| `chown -R user:group directory/` | 再帰的な所有権変更 |
 
 ### 権限の数値
 
-数値による権限表記の理解。
+| コマンド | 操作 |
+| --- | --- |
+| `755 = rwxr-xr-x` | 数値による権限表記の理解。 |
 
 ```text
 # 権限の計算：
@@ -326,73 +238,52 @@ chown -R user:group directory/
 
 ### プロセス表示：`ps` / `top` / `htop`
 
-実行中のプロセスに関する情報を表示します。
-
-```bash
-# 現在のユーザーのプロセスを表示
-ps
-# すべてのプロセスを詳細付きで表示
-ps aux
-# ツリー形式でプロセスを表示
-ps -ef --forest
-# 対話型プロセスビューア
-top
-# 強化されたプロセスビューア (利用可能な場合)
-htop
-```
+| コマンド | 操作 |
+| --- | --- |
+| `ps` | 現在のユーザーのプロセスを表示 |
+| `ps aux` | すべてのプロセスを詳細付きで表示 |
+| `ps -ef --forest` | ツリー形式でプロセスを表示 |
+| `top` | 対話型プロセスビューア |
+| `htop` | 強化されたプロセスビューア (利用可能な場合) |
 
 ### バックグラウンドジョブ：`&` / `jobs` / `fg` / `bg`
 
-バックグラウンドおよびフォアグラウンドのプロセスを管理します。
-
-```bash
-# コマンドをバックグラウンドで実行
-command &
-# アクティブなジョブを一覧表示
-jobs
-# ジョブをフォアグラウンドに持ってくる
-fg %1
-# ジョブをバックグラウンドに送る
-bg %1
-# 現在のプロセスを中断
-Ctrl+Z
-```
+| コマンド | 操作 |
+| --- | --- |
+| `command &` | コマンドをバックグラウンドで実行 |
+| `jobs` | アクティブなジョブを一覧表示 |
+| `fg %1` | ジョブをフォアグラウンドに持ってくる |
+| `bg %1` | ジョブをバックグラウンドに送る |
+| `Ctrl+Z` | 現在のプロセスを中断 |
 
 ### プロセス終了：`kill` / `killall`
 
-PID または名前でプロセスを終了させます。
-
-```bash
-# PIDでプロセスを終了
-kill 1234
-# プロセスを強制終了
-kill -9 1234
-# 名前が一致するすべてのプロセスを終了
-killall firefox
-# 特定のシグナルを送信
-kill -TERM 1234
-```
+| コマンド | 操作 |
+| --- | --- |
+| `kill 1234` | PIDでプロセスを終了 |
+| `kill -9 1234` | プロセスを強制終了 |
+| `killall firefox` | 名前が一致するすべてのプロセスを終了 |
+| `kill -TERM 1234` | 特定のシグナルを送信 |
 
 ### システム監視：`free` / `df` / `du`
 
-システムリソースとディスク使用量を監視します。
-
-```bash
-# メモリ使用量を表示
-free -h
-# ディスク空き容量を表示
-df -h
-# ディレクトリサイズを表示
-du -sh directory/
-# 最も大きいディレクトリを表示
-du -h --max-depth=1 | sort -hr
-```
+| コマンド | 操作 |
+| --- | --- |
+| `free -h` | メモリ使用量を表示 |
+| `df -h` | ディスク空き容量を表示 |
+| `du -sh directory/` | ディレクトリサイズを表示 |
+| `du -h --max-depth=1 \| sort -hr` | 最も大きいディレクトリを表示 |
 
 ## 入出力のリダイレクト
 
 ### リダイレクト：`>` / `>>` / `<`
 
-コマンドの出力と入力をリダイレクトします。
+| コマンド | 操作 |
+| --- | --- |
+| `command > output.txt` | 出力をファイルにリダイレクト (上書き) |
+| `command >> output.txt` | 出力をファイルに追加 |
+| `command > output.txt 2>&1` | 出力とエラーの両方をリダイレクト |
+| `command > /dev/null` | 出力を破棄 |
 
 ```bash
 # 出力をファイルにリダイレクト (上書き)
@@ -407,48 +298,33 @@ command > output.txt 2>&1
 command > /dev/null
 ```
 
-<BaseQuiz id="shell-redirect-1" correct="B">
-  <template #question>
-    シェルリダイレクトにおける <code>></code> と <code>>></code> の違いは何ですか？
-  </template>
-  
-  <BaseQuizOption value="A"><code>></code> は追加し、<code>>></code> は上書きする</BaseQuizOption>
-  <BaseQuizOption value="B" correct><code>></code> はファイルを上書きし、<code>>></code> はファイルに追加する</BaseQuizOption>
-  <BaseQuizOption value="C"><code>></code> は stdout をリダイレクトし、<code>>></code> は stderr をリダイレクトする</BaseQuizOption>
-  <BaseQuizOption value="D">違いはない</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>></code> 演算子は、ファイルが存在する場合にターゲットファイルを上書きしますが、<code>>></code> は出力の末尾に追記します。既存のコンテンツを保持したい場合は <code>>></code> を使用します。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz shell-redirect-1
+シェルリダイレクトにおける `>` と `>>` の違いは何ですか？
+
+- [ ] `>` は追加し、`>>` は上書きする
+- [x] `>` はファイルを上書きし、`>>` はファイルに追加する
+- [ ] `>` は stdout をリダイレクトし、`>>` は stderr をリダイレクトする
+- [ ] 違いはない
+
+`>` 演算子は、ファイルが存在する場合にターゲットファイルを上書きしますが、`>>` は出力の末尾に追記します。既存のコンテンツを保持したい場合は `>>` を使用します。
+:::
 
 ### パイプ：`|`
 
-パイプを使用してコマンドを連鎖させます。
-
-```bash
-# 基本的なパイプの使用
-command1 | command2
-# 複数のパイプ
-cat file.txt | grep "pattern" | sort | uniq
-# 出力行数をカウント
-ps aux | wc -l
-# 長い出力をページ送り
-ls -la | less
-```
+| コマンド | 操作 |
+| --- | --- |
+| `command1 \| command2` | 基本的なパイプの使用 |
+| `cat file.txt \| grep "pattern" \| sort \| uniq` | 複数のパイプ |
+| `ps aux \| wc -l` | 出力行数をカウント |
+| `ls -la \| less` | 長い出力をページ送り |
 
 ### Tee: `tee`
 
-出力をファイルと標準出力の両方に書き込みます。
-
-```bash
-# 出力を保存し、表示する
-command | tee output.txt
-# ファイルに追加
-command | tee -a output.txt
-# 複数の出力先
-command | tee file1.txt file2.txt
-```
+| コマンド | 操作 |
+| --- | --- |
+| `command \| tee output.txt` | 出力を保存し、表示する |
+| `command \| tee -a output.txt` | ファイルに追加 |
+| `command \| tee file1.txt file2.txt` | 複数の出力先 |
 
 ### Here Document: `<<`
 
@@ -472,7 +348,9 @@ EOF
 
 ### 変数：代入と使用
 
-シェル変数を作成し、使用します。
+| コマンド | 操作 |
+| --- | --- |
+| `name="Alice"` | シェル変数を作成し、使用します。 |
 
 ```bash
 # 変数の代入 ( = の周りにスペースなし)
@@ -489,7 +367,10 @@ date_today=$(date +%Y-%m-%d)
 
 ### 環境変数：`export` / `env`
 
-環境変数を管理します。
+| コマンド | 操作 |
+| --- | --- |
+| `env` | すべての環境変数を表示 |
+| `unset MY_VAR` | 変数を解除 |
 
 ```bash
 # 変数を環境にエクスポート
@@ -506,24 +387,22 @@ unset MY_VAR
 
 ### 特殊変数
 
-特別な意味を持つ組み込みシェル変数。
-
-```bash
-# スクリプト引数
-$0  # スクリプト名
-$1, $2, $3...  # 1番目、2番目、3番目の引数
-$#  # 引数の数
-$@  # すべての引数 (単語ごとに分離)
-$*  # すべての引数 (単一の単語として)
-$?  # 最後のコマンドの終了ステータス
-# プロセス情報
-$$  # 現在のシェルのPID
-$!  # 最後にバックグラウンド実行されたプロセスのPID
-```
+| コマンド | 操作 |
+| --- | --- |
+| `$0` | スクリプト名 |
+| `$1, $2, $3...` | 1番目、2番目、3番目の引数 |
+| `$#` | 引数の数 |
+| `$@` | すべての引数 (単語ごとに分離) |
+| `$*` | すべての引数 (単一の単語として) |
+| `$?` | 最後のコマンドの終了ステータス |
+| `$$` | 現在のシェルのPID |
+| `$!` | 最後にバックグラウンド実行されたプロセスのPID |
 
 ### パラメータ展開
 
-高度な変数操作技術。
+| コマンド | 操作 |
+| --- | --- |
+| `${name:-Guest}` | 高度な変数操作技術。 |
 
 ```bash
 # デフォルト値
@@ -540,7 +419,10 @@ ${var%%pattern}  # 末尾から最長一致を削除
 
 ### スクリプト構造
 
-基本的なスクリプト形式と実行方法。
+| コマンド | 操作 |
+| --- | --- |
+| `chmod +x script.sh` | スクリプトの実行権限を付与 |
+| `./script.sh` | スクリプトを実行 |
 
 ```bash
 #!/bin/bash
@@ -559,7 +441,9 @@ chmod +x script.sh
 
 ### 条件文：`if`
 
-条件によってスクリプトの流れを制御します。
+| コマンド | 操作 |
+| --- | --- |
+| `if [ -f file.txt ]; then echo "Found"; fi` | 条件によってスクリプトの流れを制御します。 |
 
 ```bash
 #!/bin/bash
@@ -582,7 +466,9 @@ fi
 
 ### ループ：`for` / `while`
 
-ループを使用してコマンドを繰り返します。
+| コマンド | 操作 |
+| --- | --- |
+| `for f in *.txt; do echo "$f"; done` | ループを使用してコマンドを繰り返します。 |
 
 ```bash
 #!/bin/bash
@@ -604,7 +490,9 @@ done
 
 ### 関数
 
-再利用可能なコードブロックを作成します。
+| コマンド | 操作 |
+| --- | --- |
+| `greet() { echo "Hello, $1"; }` | 再利用可能なコードブロックを作成します。 |
 
 ```bash
 #!/bin/bash
@@ -628,7 +516,12 @@ echo "Sum: $result"
 
 ### ネットワークコマンド
 
-接続性をテストし、ネットワーク構成を表示します。
+| コマンド | 操作 |
+| --- | --- |
+| `ping -c 4 google.com` | 4パケットのみ送信 |
+| `dig google.com` | ネットワーク設定 |
+| `ip addr show` | IPアドレスを表示 |
+| `ip route show` | ルーティングテーブルを表示 |
 
 ```bash
 # ネットワーク接続性をテスト
@@ -647,24 +540,25 @@ curl -O https://example.com/file.txt
 
 ### システム情報：`uname` / `whoami` / `date`
 
-システムおよびユーザー情報を取得します。
-
-```bash
-# システム情報
-uname -a      # すべてのシステム情報
-uname -r      # カーネルバージョン
-hostname      # コンピュータ名
-whoami        # 現在のユーザー名
-id            # ユーザーIDとグループ
-# 日付と時刻
-date          # 現在の日付/時刻
-date +%Y-%m-%d # カスタム形式
-uptime        # システム稼働時間
-```
+| コマンド | 操作 |
+| --- | --- |
+| `uname -a` | すべてのシステム情報 |
+| `uname -r` | カーネルバージョン |
+| `hostname` | コンピュータ名 |
+| `whoami` | 現在のユーザー名 |
+| `id` | ユーザーIDとグループ |
+| `date` | 現在の日付/時刻 |
+| `date +%Y-%m-%d` | カスタム形式 |
+| `uptime` | システム稼働時間 |
 
 ### アーカイブと圧縮：`tar` / `zip`
 
-圧縮アーカイブの作成と展開を行います。
+| コマンド | 操作 |
+| --- | --- |
+| `tar -czf archive.tar.gz directory/` | tarアーカイブの作成 |
+| `tar -xzf archive.tar.gz` | tarアーカイブの展開 |
+| `zip -r archive.zip directory/` | zipアーカイブの作成 |
+| `unzip archive.zip` | zipアーカイブの展開 |
 
 ```bash
 # tarアーカイブの作成
@@ -682,43 +576,34 @@ unzip -l archive.zip
 
 ### ファイル転送：`scp` / `rsync`
 
-システム間でファイルを転送します。
-
-```bash
-# リモートサーバーにファイルをコピー
-scp file.txt user@server:/path/to/destination
-# リモートサーバーからコピー
-scp user@server:/path/to/file.txt .
-# ディレクトリの同期 (ローカルからリモートへ)
-rsync -avz local_dir/ user@server:/remote_dir/
-# 削除付きの同期 (ミラーリング)
-rsync -avz --delete local_dir/ user@server:/remote_dir/
-```
+| コマンド | 操作 |
+| --- | --- |
+| `scp file.txt user@server:/path/to/destination` | リモートサーバーにファイルをコピー |
+| `scp user@server:/path/to/file.txt .` | リモートサーバーからコピー |
+| `rsync -avz local_dir/ user@server:/remote_dir/` | ディレクトリの同期 (ローカルからリモートへ) |
+| `rsync -avz --delete local_dir/ user@server:/remote_dir/` | 削除付きの同期 (ミラーリング) |
 
 ## コマンド履歴とショートカット
 
 ### コマンド履歴：`history`
 
-以前のコマンドを表示し、再利用します。
-
-```bash
-# コマンド履歴を表示
-history
-# 最後の10個のコマンドを表示
-history 10
-# 直前のコマンドを実行
-!!
-# 番号でコマンドを実行
-!123
-# 'ls'で始まる最後のコマンドを実行
-!ls
-# 対話形式で履歴を検索
-Ctrl+R
-```
+| コマンド | 操作 |
+| --- | --- |
+| `history` | コマンド履歴を表示 |
+| `history 10` | 最後の10個のコマンドを表示 |
+| `!!` | 直前のコマンドを実行 |
+| `!123` | 番号でコマンドを実行 |
+| `!ls` | 'ls'で始まる最後のコマンドを実行 |
+| `Ctrl+R` | 対話形式で履歴を検索 |
 
 ### 履歴展開
 
-以前のコマンドの一部を再利用します。
+| コマンド | 操作 |
+| --- | --- |
+| `!$` | 直前のコマンドの最後の引数 |
+| `!^` | 直前のコマンドの最初の引数 |
+| `!*` | 直前のコマンドのすべての引数 |
+| `cd !$` | /very/long/path/to/file.txt に移動 |
 
 ```bash
 # 前のコマンドの引数
@@ -732,49 +617,39 @@ cd !$  # /very/long/path/to/file.txt に移動
 
 ### キーボードショートカット
 
-効率的なコマンドライン操作のための必須ショートカット。
-
-```bash
-# ナビゲーション
-Ctrl+A  # 行の先頭に移動
-Ctrl+E  # 行の末尾に移動
-Ctrl+F  # 1文字前に移動
-Ctrl+B  # 1文字後ろに移動
-Alt+F   # 1単語前に移動
-Alt+B   # 1単語後ろに移動
-# 編集
-Ctrl+U  # カーソルより前の行全体をクリア
-Ctrl+K  # カーソルより後の行全体をクリア
-Ctrl+W  # カーソルより前の単語を削除
-Ctrl+Y  # 最後に削除したテキストを貼り付け
-# プロセス制御
-Ctrl+C  # 現在のコマンドを中断
-Ctrl+Z  # 現在のコマンドを一時停止
-Ctrl+D  # シェルを終了またはEOF
-```
+| コマンド | 操作 |
+| --- | --- |
+| `Ctrl+A` | 行の先頭に移動 |
+| `Ctrl+E` | 行の末尾に移動 |
+| `Ctrl+F` | 1文字前に移動 |
+| `Ctrl+B` | 1文字後ろに移動 |
+| `Alt+F` | 1単語前に移動 |
+| `Alt+B` | 1単語後ろに移動 |
+| `Ctrl+U` | カーソルより前の行全体をクリア |
+| `Ctrl+K` | カーソルより後の行全体をクリア |
+| `Ctrl+W` | カーソルより前の単語を削除 |
+| `Ctrl+Y` | 最後に削除したテキストを貼り付け |
+| `Ctrl+C` | 現在のコマンドを中断 |
+| `Ctrl+Z` | 現在のコマンドを一時停止 |
+| `Ctrl+D` | シェルを終了またはEOF |
 
 ## コマンドの組み合わせとヒント
 
 ### 役立つコマンドの組み合わせ
 
-一般的なタスクのための強力なワンライナー。
-
-```bash
-# 複数ファイル内のテキストを検索・置換
-find . -name "*.txt" -exec sed -i 's/old/new/g' {} \;
-# 現在のディレクトリで最大のファイルを見つける
-du -ah . | sort -rh | head -10
-# 特定のパターンについてログファイルを監視
-tail -f /var/log/syslog | grep "ERROR"
-# ディレクトリ内のファイルをカウント
-ls -1 | wc -l
-# タイムスタンプ付きでバックアップを作成
-cp file.txt file.txt.backup.$(date +%Y%m%d-%H%M%S)
-```
+| コマンド | 操作 |
+| --- | --- |
+| `find . -name "*.txt" -exec sed -i 's/old/new/g' {} \;` | 複数ファイル内のテキストを検索・置換 |
+| `du -ah . \| sort -rh \| head -10` | 現在のディレクトリで最大のファイルを見つける |
+| `tail -f /var/log/syslog \| grep "ERROR"` | 特定のパターンについてログファイルを監視 |
+| `ls -1 \| wc -l` | ディレクトリ内のファイルをカウント |
+| `cp file.txt file.txt.backup.$(date +%Y%m%d-%H%M%S)` | タイムスタンプ付きでバックアップを作成 |
 
 ### エイリアスと関数
 
-頻繁に使用するコマンドのショートカットを作成します。
+| コマンド | 操作 |
+| --- | --- |
+| `alias ll='ls -la'` | 頻繁に使用するコマンドのショートカットを作成します。 |
 
 ```bash
 # エイリアスの作成 ( ~/.bashrc に追加)
@@ -793,7 +668,13 @@ source ~/.bashrc
 
 ### ジョブ制御と画面セッション
 
-長時間実行されるプロセスとセッションを管理します。
+| コマンド | 操作 |
+| --- | --- |
+| `nohup long_running_command &` | コマンドをバックグラウンドで開始 |
+| `screen -S mysession` | screenセッションの開始 |
+| `screen -r mysession` | screenに再アタッチ |
+| `screen -ls` | screenセッションの一覧表示 |
+| `tmux new -s mysession` | 代替: tmux |
 
 ```bash
 # コマンドをバックグラウンドで開始
@@ -813,7 +694,10 @@ tmux attach -t mysession
 
 ### システムメンテナンス
 
-一般的なシステム管理タスク。
+| コマンド | 操作 |
+| --- | --- |
+| `sudo apt update && sudo apt upgrade` | パッケージリストの更新 (Ubuntu/Debian) |
+| `dpkg -l \| grep package_name` | インストール済みパッケージの検索 |
 
 ```bash
 # ディスク使用量の確認
@@ -833,11 +717,12 @@ dpkg -l | grep package_name
 
 ## 関連リンク
 
-- <router-link to="/linux">Linux チートシート</router-link>
-- <router-link to="/rhel">Red Hat Enterprise Linux チートシート</router-link>
-- <router-link to="/git">Git チートシート</router-link>
-- <router-link to="/docker">Docker チートシート</router-link>
-- <router-link to="/kubernetes">Kubernetes チートシート</router-link>
-- <router-link to="/ansible">Ansible チートシート</router-link>
-- <router-link to="/devops">DevOps チートシート</router-link>
-- <router-link to="/python">Python チートシート</router-link>
+- [Linux チートシート](./linux.md)
+- [tmux チートシート](./tmux.md)
+- [Red Hat Enterprise Linux チートシート](./rhel.md)
+- [Git チートシート](./git.md)
+- [Docker チートシート](./docker.md)
+- [Kubernetes チートシート](./kubernetes.md)
+- [Ansible チートシート](./ansible.md)
+- [DevOps チートシート](./devops.md)
+- [Python チートシート](./python.md)

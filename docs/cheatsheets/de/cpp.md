@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'C++ Spickzettel | LabEx'
 description: 'Lernen Sie C++ Programmierung mit diesem umfassenden Spickzettel. Schnelle Referenz für C++ Syntax, OOP, STL, Templates, Speichermanagement und moderne C++ Features für Softwareentwickler.'
 pdfUrl: '/cheatsheets/pdf/cpp-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-C++ Spickzettel
-</base-title>
+# C++ Spickzettel
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/de/learn/cpp">C++ mit praxisnahen Labs lernen</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Lernen Sie die C++-Programmierung durch praxisnahe Labs und reale Szenarien. LabEx bietet umfassende C++-Kurse, die wesentliche Syntax, objektorientierte Programmierung, STL-Container, Speicherverwaltung und fortgeschrittene Techniken abdecken. Meistern Sie die leistungsstarken Funktionen von C++, um Hochleistungsanwendungen und Systemsoftware zu erstellen.
-</base-disclaimer-content>
-</base-disclaimer>
+> [C++ mit praxisnahen Labs lernen](https://labex.io/de/learn/cpp)
+>
+> Lernen Sie die C++-Programmierung durch praxisnahe Labs und reale Szenarien. LabEx bietet umfassende C++-Kurse, die wesentliche Syntax, objektorientierte Programmierung, STL-Container, Speicherverwaltung und fortgeschrittene Techniken abdecken. Meistern Sie die leistungsstarken Funktionen von C++, um Hochleistungsanwendungen und Systemsoftware zu erstellen.
 
 ## Grundlegende Syntax & Struktur
 
 ### Hallo Welt Programm
 
-Grundstruktur eines C++-Programms.
+| Aufgabe | Syntax |
+| --- | --- |
+| Grundstruktur eines C++-Programms. | `std::cout << "Hello, World!\n";` |
 
 ```cpp
 #include <iostream>
@@ -36,7 +30,9 @@ int main() {
 
 ### Header und Namespaces
 
-Bibliotheken einbinden und Namespaces verwalten.
+| Aufgabe | Syntax |
+| --- | --- |
+| Bibliotheken einbinden und Namespaces verwalten. | `#include <iostream>` |
 
 ```cpp
 #include <iostream>  // Eingabe-/Ausgabestream
@@ -51,7 +47,9 @@ using namespace std;
 
 ### Kommentare
 
-Einzeilige und mehrzeilige Kommentare.
+| Aufgabe | Syntax |
+| --- | --- |
+| Einzeilige und mehrzeilige Kommentare. | `// Comment` |
 
 ```cpp
 // Einzeiliger Kommentar
@@ -65,7 +63,9 @@ erstreckt sich über mehrere Zeilen
 
 ### Main Funktion
 
-Einstiegspunkt des Programms mit Rückgabewerten.
+| Aufgabe | Syntax |
+| --- | --- |
+| Einstiegspunkt des Programms mit Rückgabewerten. | `int main() { return 0; }` |
 
 ```cpp
 int main() {
@@ -79,24 +79,24 @@ int main(int argc, char* argv[]) {
 }
 ```
 
-<BaseQuiz id="cpp-main-1" correct="B">
-  <template #question>
-    Was ist der Unterschied zwischen C- und C++-Ausgabenanweisungen?
-  </template>
-  
-  <BaseQuizOption value="A">Es gibt keinen Unterschied</BaseQuizOption>
-  <BaseQuizOption value="B" correct>C verwendet printf(), C++ verwendet cout mit dem << Operator</BaseQuizOption>
-  <BaseQuizOption value="C">C++ unterstützt keine Ausgabe</BaseQuizOption>
-  <BaseQuizOption value="D">C verwendet cout, C++ verwendet printf</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    C verwendet <code>printf()</code> aus stdio.h, während C++ <code>cout</code> aus iostream mit dem Stream-Einfügeoperator <code><<</code> verwendet. C++ unterstützt auch printf zur Kompatibilität.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cpp-main-1
+Was ist der Unterschied zwischen C- und C++-Ausgabenanweisungen?
+
+- [ ] Es gibt keinen Unterschied
+- [x] C verwendet printf(), C++ verwendet cout mit dem << Operator
+- [ ] C++ unterstützt keine Ausgabe
+- [ ] C verwendet cout, C++ verwendet printf
+
+C verwendet `printf()` aus stdio.h, während C++ `cout` aus iostream mit dem Stream-Einfügeoperator `<<` verwendet. C++ unterstützt auch printf zur Kompatibilität.
+:::
 
 ### Einfache Ausgabe
 
-Text und Variablen auf der Konsole anzeigen.
+<!-- quick: std::cout << "Hello\n"; -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Text und Variablen auf der Konsole anzeigen. | `std::cout << value << '\n';` |
 
 ```cpp
 cout << "Hallo" << endl;
@@ -107,7 +107,9 @@ cout << "Name: " << name << ", Alter: " << age << endl;
 
 ### Einfache Eingabe
 
-Benutzereingaben von der Konsole lesen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Benutzereingaben von der Konsole lesen. | `std::getline(std::cin, name);` |
 
 ```cpp
 int age;
@@ -122,7 +124,9 @@ getline(cin, name);
 
 ### Primitive Typen
 
-Grundlegende Datentypen zur Speicherung verschiedener Wertarten.
+| Aufgabe | Syntax |
+| --- | --- |
+| Grundlegende Datentypen zur Speicherung verschiedener Wertarten. | `bool active = true;` |
 
 ```cpp
 // Integer-Typen
@@ -140,7 +144,9 @@ bool is_valid = true;
 
 ### String & Arrays
 
-Text- und Sammlungstypen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Text- und Sammlungstypen. | `std::string name = "Alice";` |
 
 ```cpp
 // Strings
@@ -154,24 +160,24 @@ vector<int> dynamic_array = {10, 20, 30};
 vector<string> names(5); // Größe 5, leere Strings
 ```
 
-<BaseQuiz id="cpp-vector-1" correct="B">
-  <template #question>
-    Was ist der Hauptvorteil von <code>vector</code> gegenüber normalen Arrays in C++?
-  </template>
-  
-  <BaseQuizOption value="A">Vektoren sind schneller</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Vektoren können dynamisch in der Größe geändert werden, während Arrays eine feste Größe haben</BaseQuizOption>
-  <BaseQuizOption value="C">Vektoren verbrauchen weniger Speicher</BaseQuizOption>
-  <BaseQuizOption value="D">Es gibt keinen Vorteil</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>vector</code> ist ein dynamisches Array, das zur Laufzeit wachsen oder schrumpfen kann, im Gegensatz zu normalen Arrays, deren Größe zur Kompilierzeit festgelegt wird. Dies macht Vektoren für viele Anwendungsfälle flexibler.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cpp-vector-1
+Was ist der Hauptvorteil von `vector` gegenüber normalen Arrays in C++?
+
+- [ ] Vektoren sind schneller
+- [x] Vektoren können dynamisch in der Größe geändert werden, während Arrays eine feste Größe haben
+- [ ] Vektoren verbrauchen weniger Speicher
+- [ ] Es gibt keinen Vorteil
+
+`vector` ist ein dynamisches Array, das zur Laufzeit wachsen oder schrumpfen kann, im Gegensatz zu normalen Arrays, deren Größe zur Kompilierzeit festgelegt wird. Dies macht Vektoren für viele Anwendungsfälle flexibler.
+:::
 
 ### Konstanten & Auto
 
-Unveränderliche Werte und automatische Typableitung.
+<!-- quick: const auto count = 3; -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Unveränderliche Werte und automatische Typableitung. | `constexpr auto limit = 10;` |
 
 ```cpp
 // Konstanten
@@ -190,7 +196,9 @@ using real = double;
 
 ### Bedingte Anweisungen
 
-Entscheidungen basierend auf Bedingungen treffen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Entscheidungen basierend auf Bedingungen treffen. | `if (n > 0) { std::cout << n; }` |
 
 ```cpp
 // If-else-Anweisung
@@ -218,7 +226,11 @@ switch (grade) {
 
 ### For-Schleifen
 
-Iteration mit zählerbasierten Schleifen.
+<!-- quick: for (auto id : ids) {} -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Iteration mit zählerbasierten Schleifen. | `for (const auto& item : items) { std::cout << item; }` |
 
 ```cpp
 // Traditionelle for-Schleife
@@ -236,24 +248,22 @@ for (auto& item : container) {
 }
 ```
 
-<BaseQuiz id="cpp-range-for-1" correct="B">
-  <template #question>
-    Was ist eine bereichsbasierte for-Schleife in C++?
-  </template>
-  
-  <BaseQuizOption value="A">Eine Schleife, die nur mit Arrays funktioniert</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Eine Schleife, die automatisch über alle Elemente in einem Container iteriert</BaseQuizOption>
-  <BaseQuizOption value="C">Eine Schleife, die ewig läuft</BaseQuizOption>
-  <BaseQuizOption value="D">Eine Schleife, die eine manuelle Indexverwaltung erfordert</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Bereichsbasierte for-Schleifen (eingeführt in C++11) iterieren automatisch über alle Elemente in einem Container (wie Vektoren, Arrays, Strings), ohne dass die Indizes manuell verwaltet werden müssen. Die Syntax lautet <code>for (auto item : container)</code>.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cpp-range-for-1
+Was ist eine bereichsbasierte for-Schleife in C++?
+
+- [ ] Eine Schleife, die nur mit Arrays funktioniert
+- [x] Eine Schleife, die automatisch über alle Elemente in einem Container iteriert
+- [ ] Eine Schleife, die ewig läuft
+- [ ] Eine Schleife, die eine manuelle Indexverwaltung erfordert
+
+Bereichsbasierte for-Schleifen (eingeführt in C++11) iterieren automatisch über alle Elemente in einem Container (wie Vektoren, Arrays, Strings), ohne dass die Indizes manuell verwaltet werden müssen. Die Syntax lautet `for (auto item : container)`.
+:::
 
 ### While-Schleifen
 
-Zustandsbasierte Iteration.
+| Aufgabe | Syntax |
+| --- | --- |
+| Zustandsbasierte Iteration. | `while (n > 0) { --n; }` |
 
 ```cpp
 // While-Schleife
@@ -272,7 +282,9 @@ do {
 
 ### Schleifenkontrolle
 
-Break- und Continue-Anweisungen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Break- und Continue-Anweisungen. | `if (done) break;` |
 
 ```cpp
 for (int i = 0; i < 10; i++) {
@@ -297,7 +309,9 @@ for (int i = 0; i < 3; i++) {
 
 ### Funktionsdeklaration & Definition
 
-Wiederverwendbare Codeblöcke erstellen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Wiederverwendbare Codeblöcke erstellen. | `int add(int a, int b) { return a + b; }` |
 
 ```cpp
 // Funktionsdeklaration (Prototyp)
@@ -317,7 +331,9 @@ printMessage("Hallo, Funktionen!");
 
 ### Funktionsüberladung
 
-Mehrere Funktionen mit demselben Namen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Mehrere Funktionen mit demselben Namen. | `double add(double a, double b) { return a + b; }` |
 
 ```cpp
 // Unterschiedliche Parametertypen
@@ -335,7 +351,9 @@ int multiply(int a, int b, int c) {
 
 ### Standardparameter
 
-Standardwerte für Funktionsparameter bereitstellen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Standardwerte für Funktionsparameter bereitstellen. | `void greet(std::string name = "World");` |
 
 ```cpp
 void greet(string name, string greeting = "Hallo") {
@@ -348,7 +366,9 @@ greet("Bob", "Guten Morgen"); // Verwendet benutzerdefinierte Begrüßung
 
 ### Übergabe per Referenz
 
-Variablen über Funktionsparameter modifizieren.
+| Aufgabe | Syntax |
+| --- | --- |
+| Variablen über Funktionsparameter modifizieren. | `void increment(int& n) { ++n; }` |
 
 ```cpp
 // Übergabe per Wert (Kopie)
@@ -369,7 +389,9 @@ void processLargeData(const vector<int>& data) {
 
 ### Klassendefinition
 
-Benutzerdefinierte Datentypen mit Attributen und Methoden definieren.
+| Aufgabe | Syntax |
+| --- | --- |
+| Benutzerdefinierte Datentypen mit Attributen und Methoden definieren. | `class Point { public: int x, y; };` |
 
 ```cpp
 class Rectangle {
@@ -400,7 +422,9 @@ public:
 
 ### Objekterstellung & Verwendung
 
-Klassenobjekte instanziieren und verwenden.
+| Aufgabe | Syntax |
+| --- | --- |
+| Klassenobjekte instanziieren und verwenden. | `Point point{1, 2};` |
 
 ```cpp
 // Objekte erstellen
@@ -417,7 +441,9 @@ delete rect3; // Speicher freigeben
 
 ### Vererbung
 
-Spezialisierte Klassen aus Basisklassen erstellen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Spezialisierte Klassen aus Basisklassen erstellen. | `class Dog : public Animal {};` |
 
 ```cpp
 class Shape {
@@ -444,7 +470,9 @@ public:
 
 ### Polymorphismus
 
-Basisklassenzeiger verwenden, um abgeleitete Objekte abzurufen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Basisklassenzeiger verwenden, um abgeleitete Objekte abzurufen. | `virtual void draw() const = 0;` |
 
 ```cpp
 // Virtuelle Funktionen und Polymorphismus
@@ -461,7 +489,9 @@ for (Shape* shape : shapes) {
 
 ### Dynamische Speicherzuweisung
 
-Speicher zur Laufzeit zuweisen und freigeben.
+| Aufgabe | Syntax |
+| --- | --- |
+| Speicher zur Laufzeit zuweisen und freigeben. | `auto data = std::make_unique<int[]>(n);` |
 
 ```cpp
 // Einzelnes Objekt
@@ -484,7 +514,9 @@ if (large_array == nullptr) {
 
 ### Smart Pointers (C++11+)
 
-Automatische Speicherverwaltung mit RAII.
+| Aufgabe | Syntax |
+| --- | --- |
+| Automatische Speicherverwaltung mit RAII. | `auto ptr = std::make_shared<int>(42);` |
 
 ```cpp
 #include <memory>
@@ -499,7 +531,9 @@ cout << sptr1.use_count() << endl; // Referenzzähler
 
 ### Referenzen vs Zeiger
 
-Zwei Wege, um indirekt auf Objekte zuzugreifen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Zwei Wege, um indirekt auf Objekte zuzugreifen. | `int& ref = value;` |
 
 ```cpp
 int x = 10;
@@ -518,7 +552,9 @@ const int* const ptr3 = &x; // Keines von beiden kann geändert werden
 
 ### Stack vs Heap
 
-Speicherzuweisungsstrategien.
+| Aufgabe | Syntax |
+| --- | --- |
+| Speicherzuweisungsstrategien. | `auto heap = std::make_unique<int>(42);` |
 
 ```cpp
 // Stack-Zuweisung (automatisch)
@@ -537,7 +573,11 @@ delete[] heap_array;
 
 ### Container: Vector & String
 
-Dynamische Arrays und String-Manipulation.
+<!-- quick: std::vector<int> ids{3, 1, 2}; -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Dynamische Arrays und String-Manipulation. | `std::vector<int> ids{1, 2, 3};` |
 
 ```cpp
 #include <vector>
@@ -558,7 +598,9 @@ text.replace(6, 5, "C++"); // "Welt" durch "C++" ersetzen
 
 ### Container: Map & Set
 
-Assoziative Container für Schlüssel-Wert-Paare und eindeutige Elemente.
+| Aufgabe | Syntax |
+| --- | --- |
+| Assoziative Container für Schlüssel-Wert-Paare und eindeutige Elemente. | `std::map<std::string, int> scores;` |
 
 ```cpp
 #include <map>
@@ -577,7 +619,11 @@ unique_nums.erase(1);
 
 ### Algorithmen
 
-STL-Algorithmen für gängige Operationen.
+<!-- quick: std::sort(ids.begin(), ids.end()); -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| STL-Algorithmen für gängige Operationen. | `std::sort(ids.begin(), ids.end());` |
 
 ```cpp
 #include <algorithm>
@@ -599,7 +645,9 @@ int count = count_if(nums.begin(), nums.end(),
 
 ### Iteratoren
 
-Effiziente Navigation durch Container.
+| Aufgabe | Syntax |
+| --- | --- |
+| Effiziente Navigation durch Container. | `auto it = ids.begin();` |
 
 ```cpp
 vector<string> words = {"hallo", "welt", "cpp"};
@@ -620,7 +668,9 @@ for (const auto& word : words) {
 
 ### Dateieingabe: Dateien lesen
 
-Daten aus Textdateien lesen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Daten aus Textdateien lesen. | `std::ifstream in("data.txt");` |
 
 ```cpp
 #include <fstream>
@@ -648,7 +698,9 @@ if (!file.good()) {
 
 ### String Stream Verarbeitung
 
-Strings als Streams parsen und manipulieren.
+| Aufgabe | Syntax |
+| --- | --- |
+| Strings als Streams parsen und manipulieren. | `std::istringstream in(text);` |
 
 ```cpp
 #include <sstream>
@@ -669,7 +721,9 @@ string back_to_str = to_string(num);
 
 ### Dateiausgabe: Dateien schreiben
 
-Daten in Textdateien schreiben.
+| Aufgabe | Syntax |
+| --- | --- |
+| Daten in Textdateien schreiben. | `std::ofstream out("data.txt");` |
 
 ```cpp
 // In Datei schreiben
@@ -692,7 +746,9 @@ for (int num : numbers) {
 
 ### Stream-Formatierung
 
-Ausgabeformat und Präzision steuern.
+| Aufgabe | Syntax |
+| --- | --- |
+| Ausgabeformat und Präzision steuern. | `std::cout << std::fixed << std::setprecision(2) << price;` |
 
 ```cpp
 #include <iomanip>
@@ -707,7 +763,9 @@ cout << hex << 255 << endl;                    // Hexadezimal: ff
 
 ### Try-Catch-Blöcke
 
-Ausnahmen behandeln, die während der Ausführung auftreten können.
+| Aufgabe | Syntax |
+| --- | --- |
+| Ausnahmen behandeln, die während der Ausführung auftreten können. | `try { run(); } catch (const std::exception& e) { log(e.what()); }` |
 
 ```cpp
 try {
@@ -733,7 +791,9 @@ try {
 
 ### Benutzerdefinierte Ausnahmen werfen
 
-Eigene Ausnahmen erstellen und auslösen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Eigene Ausnahmen erstellen und auslösen. | `throw std::invalid_argument("Invalid input");` |
 
 ```cpp
 // Benutzerdefinierte Ausnahme-Klasse
@@ -761,7 +821,9 @@ try {
 
 ### RAII-Muster
 
-Resource Acquisition Is Initialization für sicheres Ressourcenmanagement.
+| Aufgabe | Syntax |
+| --- | --- |
+| Resource Acquisition Is Initialization für sicheres Ressourcenmanagement. | `std::lock_guard<std::mutex> lock(mutex);` |
 
 ```cpp
 // RAII mit Smart Pointern
@@ -793,7 +855,9 @@ public:
 
 ### Assertions & Debugging
 
-Annahmen des Programms debuggen und validieren.
+| Aufgabe | Syntax |
+| --- | --- |
+| Annahmen des Programms debuggen und validieren. | `assert(n > 0);` |
 
 ```cpp
 #include <cassert>
@@ -818,43 +882,32 @@ DBG_PRINT("Funktion wird gestartet");
 
 ### GCC/G++ Kompilierung
 
-GNU Compiler Collection für C++.
+<!-- quick: g++ -std=c++17 main.cpp -o app -->
 
-```bash
-# Einfache Kompilierung
-g++ -o program main.cpp
-# Mit Debugging-Informationen
-g++ -g -o program main.cpp
-# Optimierungsstufen
-g++ -O2 -o program main.cpp
-# Mehrere Quelldateien
-g++ -o program main.cpp utils.cpp math.cpp
-# Zusätzliche Verzeichnisse einbinden
-g++ -I/usr/local/include -o program main.cpp
-# Bibliotheken verknüpfen
-g++ -o program main.cpp -lm -lpthread
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Einfache Kompilierung | `g++ -o program main.cpp` |
+| Mit Debugging-Informationen | `g++ -g -o program main.cpp` |
+| Optimierungsstufen | `g++ -O2 -o program main.cpp` |
+| Mehrere Quelldateien | `g++ -o program main.cpp utils.cpp math.cpp` |
+| Zusätzliche Verzeichnisse einbinden | `g++ -I/usr/local/include -o program main.cpp` |
+| Bibliotheken verknüpfen | `g++ -o program main.cpp -lm -lpthread` |
 
 ### Moderne C++ Standards
 
-Kompilieren mit spezifischen C++-Standardversionen.
-
-```bash
-# C++11 Standard
-g++ -std=c++11 -o program main.cpp
-# C++14 Standard
-g++ -std=c++14 -o program main.cpp
-# C++17 Standard (empfohlen)
-g++ -std=c++17 -o program main.cpp
-# C++20 Standard (neueste)
-g++ -std=c++20 -o program main.cpp
-# Alle Warnungen aktivieren
-g++ -Wall -Wextra -std=c++17 -o program main.cpp
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| C++11 Standard | `g++ -std=c++11 -o program main.cpp` |
+| C++14 Standard | `g++ -std=c++14 -o program main.cpp` |
+| C++17 Standard (empfohlen) | `g++ -std=c++17 -o program main.cpp` |
+| C++20 Standard (neueste) | `g++ -std=c++20 -o program main.cpp` |
+| Alle Warnungen aktivieren | `g++ -Wall -Wextra -std=c++17 -o program main.cpp` |
 
 ### Makefile Grundlagen
 
-Kompilierung mit dem make-Dienstprogramm automatisieren.
+| Aufgabe | Syntax |
+| --- | --- |
+| Kompilierung mit dem make-Dienstprogramm automatisieren. | `make` |
 
 ```makefile
 # Einfaches Makefile
@@ -873,7 +926,9 @@ rm -f $(TARGET)
 
 ### Benennungskonventionen
 
-Konsistente Benennung macht Code lesbarer.
+| Aufgabe | Syntax |
+| --- | --- |
+| Konsistente Benennung macht Code lesbarer. | `constexpr int MaxSize = 100;` |
 
 ```cpp
 // Variablen und Funktionen: snake_case oder camelCase
@@ -898,7 +953,9 @@ public:
 
 ### Speichersicherheit
 
-Häufige speicherbezogene Fehler vermeiden.
+| Aufgabe | Syntax |
+| --- | --- |
+| Häufige speicherbezogene Fehler vermeiden. | `auto ptr = std::make_unique<int>(0);` |
 
 ```cpp
 // Smart Pointer anstelle von Rohzeigern verwenden
@@ -919,7 +976,9 @@ if (ptr != nullptr) {
 
 ### Performance-Tipps
 
-Effizienten C++-Code schreiben.
+| Aufgabe | Syntax |
+| --- | --- |
+| Effizienten C++-Code schreiben. | `items.reserve(100);` |
 
 ```cpp
 // Große Objekte per const Referenz übergeben
@@ -941,7 +1000,9 @@ words.push_back(string("Welt")); // Konstruieren und dann kopieren
 
 ### Code-Organisation
 
-Code für Wartbarkeit strukturieren.
+| Aufgabe | Syntax |
+| --- | --- |
+| Code für Wartbarkeit strukturieren. | `#include "utils.hpp"` |
 
 ```cpp
 // Header-Datei (utils.h)
@@ -965,11 +1026,11 @@ double getRadius() const { return radius; }
 
 ## Relevante Links
 
-- <router-link to="/c-programming">C Programmierung Spickzettel</router-link>
-- <router-link to="/java">Java Spickzettel</router-link>
-- <router-link to="/python">Python Spickzettel</router-link>
-- <router-link to="/javascript">JavaScript Spickzettel</router-link>
-- <router-link to="/golang">Golang Spickzettel</router-link>
-- <router-link to="/linux">Linux Spickzettel</router-link>
-- <router-link to="/shell">Shell Spickzettel</router-link>
-- <router-link to="/devops">DevOps Spickzettel</router-link>
+- [C Programmierung Spickzettel](./c-programming.md)
+- [Java Spickzettel](./java.md)
+- [Python Spickzettel](./python.md)
+- [JavaScript Spickzettel](./javascript.md)
+- [Golang Spickzettel](./golang.md)
+- [Linux Spickzettel](./linux.md)
+- [Shell Spickzettel](./shell.md)
+- [DevOps Spickzettel](./devops.md)

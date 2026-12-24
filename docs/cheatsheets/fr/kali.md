@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Aide-mémoire des commandes Kali | LabEx'
 description: 'Aide-mémoire des commandes Kali pour les tests d’intrusion. Référence rapide pour apt, réseau, Nmap, Metasploit, SQLmap, Hydra, John, tests web, outils sans fil et commandes forensiques.'
 pdfUrl: '/cheatsheets/pdf/kali-linux-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Aide-mémoire des commandes Kali
-</base-title>
+# Aide-mémoire des commandes Kali
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/fr/learn/kali">Pratiquer les commandes Kali avec des labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Utilisez cet aide-mémoire des commandes Kali comme référence rapide pour les workflows de test d’intrusion. Il couvre configuration système, scan réseau, énumération, évaluation de vulnérabilités, Metasploit, SQLmap, attaques de mots de passe, tests web, outils sans fil, forensique, rapports et audit responsable.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Pratiquer les commandes Kali avec des labs](https://labex.io/fr/learn/kali)
+>
+> Utilisez cet aide-mémoire des commandes Kali comme référence rapide pour les workflows de test d’intrusion. Il couvre configuration système, scan réseau, énumération, évaluation de vulnérabilités, Metasploit, SQLmap, attaques de mots de passe, tests web, outils sans fil, forensique, rapports et audit responsable.
 
 ## Configuration et Configuration du Système
 
@@ -94,20 +86,16 @@ export WORDLIST=/usr/share/wordlists/rockyou.txt
 env | grep TARGET
 ```
 
-<BaseQuiz id="kali-env-1" correct="C">
-  <template #question>
-    Que se passe-t-il avec les variables d'environnement définies avec <code>export</code> ?
-  </template>
-  
-  <BaseQuizOption value="A">Elles persistent après les redémarrages du système</BaseQuizOption>
-  <BaseQuizOption value="B">Elles ne sont disponibles que dans le fichier actuel</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Elles sont disponibles pour le shell actuel et les processus enfants</BaseQuizOption>
-  <BaseQuizOption value="D">Ce sont des variables système globales</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Les variables d'environnement définies avec <code>export</code> sont disponibles pour la session shell actuelle et tous les processus enfants qui en sont issus. Elles sont perdues lorsque la session shell se termine, sauf si elles sont ajoutées aux fichiers de configuration du shell comme <code>.bashrc</code>.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-env-1
+Que se passe-t-il avec les variables d'environnement définies avec `export` ?
+
+- [ ] Elles persistent après les redémarrages du système
+- [ ] Elles ne sont disponibles que dans le fichier actuel
+- [x] Elles sont disponibles pour le shell actuel et les processus enfants
+- [ ] Ce sont des variables système globales
+
+Les variables d'environnement définies avec `export` sont disponibles pour la session shell actuelle et tous les processus enfants qui en sont issus. Elles sont perdues lorsque la session shell se termine, sauf si elles sont ajoutées aux fichiers de configuration du shell comme `.bashrc`.
+:::
 
 ### Installation d'Outils : `apt install`
 
@@ -154,20 +142,16 @@ nmap -sU 192.168.1.1
 nmap -sS 192.168.1.1
 ```
 
-<BaseQuiz id="kali-nmap-1" correct="B">
-  <template #question>
-    Que fait <code>nmap -sS</code> ?
-  </template>
-  
-  <BaseQuizOption value="A">Effectue un balayage UDP</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Effectue un balayage SYN furtif (balayage demi-ouvert)</BaseQuizOption>
-  <BaseQuizOption value="C">Analyse tous les ports</BaseQuizOption>
-  <BaseQuizOption value="D">Effectue la détection du système d'exploitation</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Le drapeau <code>-sS</code> effectue un balayage SYN (également appelé balayage demi-ouvert) car il ne complète jamais la poignée de main TCP. Il envoie des paquets SYN et analyse les réponses, ce qui le rend plus furtif qu'un balayage de connexion TCP complet.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-nmap-1
+Que fait `nmap -sS` ?
+
+- [ ] Effectue un balayage UDP
+- [x] Effectue un balayage SYN furtif (balayage demi-ouvert)
+- [ ] Analyse tous les ports
+- [ ] Effectue la détection du système d'exploitation
+
+Le drapeau `-sS` effectue un balayage SYN (également appelé balayage demi-ouvert) car il ne complète jamais la poignée de main TCP. Il envoie des paquets SYN et analyse les réponses, ce qui le rend plus furtif qu'un balayage de connexion TCP complet.
+:::
 
 ### Énumération de Services : `nmap -sV`
 
@@ -180,20 +164,18 @@ nmap -sV 192.168.1.1
 nmap -O 192.168.1.1
 ```
 
-<BaseQuiz id="kali-enumeration-1" correct="A">
-  <template #question>
-    Que fait <code>nmap -sV</code> ?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Détecte les versions de services s'exécutant sur les ports ouverts</BaseQuizOption>
-  <BaseQuizOption value="B">Analyse uniquement les ports de contrôle de version</BaseQuizOption>
-  <BaseQuizOption value="C">Affiche uniquement les services vulnérables</BaseQuizOption>
-  <BaseQuizOption value="D">Effectue uniquement la détection du système d'exploitation</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Le drapeau <code>-sV</code> active la détection de version, qui sonde les ports ouverts pour déterminer quel service et quelle version sont en cours d'exécution. Ceci est utile pour identifier les vulnérabilités potentielles associées à des versions logicielles spécifiques.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-enumeration-1
+Que fait `nmap -sV` ?
+
+- [x] Détecte les versions de services s'exécutant sur les ports ouverts
+- [ ] Analyse uniquement les ports de contrôle de version
+- [ ] Affiche uniquement les services vulnérables
+- [ ] Effectue uniquement la détection du système d'exploitation
+
+Le drapeau `-sV` active la détection de version, qui sonde les ports ouverts pour déterminer quel service et quelle version sont en cours d'exécution. Ceci est utile pour identifier les vulnérabilités potentielles associées à des versions logicielles spécifiques.
+:::
+
+```bash
 # Balayage de scripts
 nmap -sC 192.168.1.1
 # Balayage complet
@@ -797,11 +779,11 @@ tmux attach -t pentest
 
 ## Liens Pertinents
 
-- <router-link to="/linux">Feuille de triche Linux</router-link>
-- <router-link to="/shell">Feuille de triche Shell</router-link>
-- <router-link to="/cybersecurity">Feuille de triche Cybersécurité</router-link>
-- <router-link to="/nmap">Feuille de triche Nmap</router-link>
-- <router-link to="/wireshark">Feuille de triche Wireshark</router-link>
-- <router-link to="/hydra">Feuille de triche Hydra</router-link>
-- <router-link to="/devops">Feuille de triche DevOps</router-link>
-- <router-link to="/docker">Feuille de triche Docker</router-link>
+- [Feuille de triche Linux](./linux.md)
+- [Feuille de triche Shell](./shell.md)
+- [Feuille de triche Cybersécurité](./cybersecurity.md)
+- [Feuille de triche Nmap](./nmap.md)
+- [Feuille de triche Wireshark](./wireshark.md)
+- [Feuille de triche Hydra](./hydra.md)
+- [Feuille de triche DevOps](./devops.md)
+- [Feuille de triche Docker](./docker.md)

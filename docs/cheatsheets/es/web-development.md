@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'Hoja de Trucos de Desarrollo Web | LabEx'
 description: 'Aprenda desarrollo web con esta hoja de trucos completa. Referencia rápida para HTML, CSS, JavaScript, APIs, diseño responsivo, optimización de rendimiento y esenciales de desarrollo full-stack.'
 pdfUrl: '/cheatsheets/pdf/web-development-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Hoja de Trucos de Desarrollo Web
-</base-title>
+# Hoja de Trucos de Desarrollo Web
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/es/learn/web-development">Aprenda Desarrollo Web con Laboratorios Prácticos</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Aprenda desarrollo web a través de laboratorios prácticos y escenarios del mundo real. LabEx ofrece cursos completos de desarrollo web que cubren HTML, CSS, JavaScript, manipulación del DOM y diseño responsivo esenciales. Domine la creación de sitios web interactivos y responsivos para flujos de trabajo de desarrollo web modernos.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Aprenda Desarrollo Web con Laboratorios Prácticos](https://labex.io/es/learn/web-development)
+>
+> Aprenda desarrollo web a través de laboratorios prácticos y escenarios del mundo real. LabEx ofrece cursos completos de desarrollo web que cubren HTML, CSS, JavaScript, manipulación del DOM y diseño responsivo esenciales. Domine la creación de sitios web interactivos y responsivos para flujos de trabajo de desarrollo web modernos.
 
 ## Fundamentos de HTML y Estructura del Documento
 
 ### Estructura Básica de HTML: `<!DOCTYPE html>`
 
-Cree la base de cada página web.
+| Acción | Sintaxis |
+| --- | --- |
+| Cree la base de cada página web. | `<!doctype html>` |
 
 ```html
 <!DOCTYPE html>
@@ -43,7 +37,11 @@ Cree la base de cada página web.
 
 ### Elementos Semánticos: `<header>` / `<main>` / `<footer>`
 
-Utilice elementos semánticos HTML5 significativos para una mejor estructura.
+<!-- quick: <main>Content</main> -->
+
+| Acción | Sintaxis |
+| --- | --- |
+| Utilice elementos semánticos HTML5 significativos para una mejor estructura. | `<main><article>Text</article></main>` |
 
 ```html
 <header>
@@ -65,24 +63,22 @@ Utilice elementos semánticos HTML5 significativos para una mejor estructura.
 </footer>
 ```
 
-<BaseQuiz id="webdev-semantic-1" correct="B">
-  <template #question>
-    ¿Cuál es el principal beneficio de usar elementos HTML semánticos como <code>header</code>, <code>main</code> y <code>footer</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Hacen que la página se cargue más rápido</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Mejoran la accesibilidad y el SEO al proporcionar significado a la estructura</BaseQuizOption>
-  <BaseQuizOption value="C">Estilizan la página automáticamente</BaseQuizOption>
-  <BaseQuizOption value="D">Son necesarios para que JavaScript funcione</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Los elementos HTML semánticos proporcionan significado a la estructura del documento, lo que facilita a los lectores de pantalla, motores de búsqueda y desarrolladores comprender la organización del contenido. Esto mejora la accesibilidad y el SEO.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz webdev-semantic-1
+¿Cuál es el principal beneficio de usar elementos HTML semánticos como `header`, `main` y `footer`?
+
+- [ ] Hacen que la página se cargue más rápido
+- [x] Mejoran la accesibilidad y el SEO al proporcionar significado a la estructura
+- [ ] Estilizan la página automáticamente
+- [ ] Son necesarios para que JavaScript funcione
+
+Los elementos HTML semánticos proporcionan significado a la estructura del documento, lo que facilita a los lectores de pantalla, motores de búsqueda y desarrolladores comprender la organización del contenido. Esto mejora la accesibilidad y el SEO.
+:::
 
 ### Elementos de Texto: `<h1>` a `<h6>` / `<p>`
 
-Estructure el contenido con una jerarquía de encabezados y párrafos adecuados.
+| Acción | Sintaxis |
+| --- | --- |
+| Estructure el contenido con una jerarquía de encabezados y párrafos adecuados. | `<h1>Title</h1><p>Body</p>` |
 
 ```html
 <h1>Main Title</h1>
@@ -96,7 +92,9 @@ Estructure el contenido con una jerarquía de encabezados y párrafos adecuados.
 
 ### Listas: `<ul>` / `<ol>` / `<li>`
 
-Cree listas organizadas de información.
+| Acción | Sintaxis |
+| --- | --- |
+| Cree listas organizadas de información. | `<ul><li>Item</li></ul>` |
 
 ```html
 <!-- Unordered list -->
@@ -116,7 +114,9 @@ Cree listas organizadas de información.
 
 ### Imágenes y Medios: `<img>` / `<video>` / `<audio>`
 
-Incruste contenido multimedia con los atributos adecuados.
+| Acción | Sintaxis |
+| --- | --- |
+| Incruste contenido multimedia con los atributos adecuados. | `<img src="logo.svg" alt="LabEx">` |
 
 ```html
 <!-- Image with alt text -->
@@ -136,7 +136,9 @@ Incruste contenido multimedia con los atributos adecuados.
 
 ### Tablas: `<table>` / `<tr>` / `<td>`
 
-Muestre datos tabulares con la estructura correcta.
+| Acción | Sintaxis |
+| --- | --- |
+| Muestre datos tabulares con la estructura correcta. | `<table><tr><td>Value</td></tr></table>` |
 
 ```html
 <table>
@@ -161,7 +163,9 @@ Muestre datos tabulares con la estructura correcta.
 
 ### Estructura del Formulario: `<form>`
 
-Cree el contenedor para las entradas y controles del usuario.
+| Acción | Sintaxis |
+| --- | --- |
+| Cree el contenedor para las entradas y controles del usuario. | `<form method="post"><button>Submit</button></form>` |
 
 ```html
 <form action="/submit" method="POST">
@@ -177,7 +181,11 @@ Cree el contenedor para las entradas y controles del usuario.
 
 ### Tipos de Entrada: `type="text"` / `type="email"`
 
-Utilice los tipos de entrada apropiados para diferentes datos.
+<!-- quick: <input type="email" required> -->
+
+| Acción | Sintaxis |
+| --- | --- |
+| Utilice los tipos de entrada apropiados para diferentes datos. | `<input type="email" required>` |
 
 ```html
 <input type="text" placeholder="Enter your name" />
@@ -192,7 +200,9 @@ Utilice los tipos de entrada apropiados para diferentes datos.
 
 ### Controles de Formulario: `<select>` / `<textarea>`
 
-Proporcione varias formas para que los usuarios ingresen información.
+| Acción | Sintaxis |
+| --- | --- |
+| Proporcione varias formas para que los usuarios ingresen información. | `<select><option>First</option></select>` |
 
 ```html
 <select name="country" id="country">
@@ -213,7 +223,9 @@ Proporcione varias formas para que los usuarios ingresen información.
 
 ### Selectores CSS: `element` / `.class` / `#id`
 
-Seleccione elementos HTML para estilizar con diferentes tipos de selectores.
+| Acción | Sintaxis |
+| --- | --- |
+| Seleccione elementos HTML para estilizar con diferentes tipos de selectores. | `.item { color: teal; }` |
 
 ```css
 /* Element selector */
@@ -242,7 +254,9 @@ h1 {
 
 ### Modelo de Caja (Box Model): `margin` / `padding` / `border`
 
-Controle el espaciado y el diseño con el modelo de caja CSS.
+| Acción | Sintaxis |
+| --- | --- |
+| Controle el espaciado y el diseño con el modelo de caja CSS. | `.box { box-sizing: border-box; padding: 1rem; }` |
 
 ```css
 .box {
@@ -261,24 +275,24 @@ Controle el espaciado y el diseño con el modelo de caja CSS.
 }
 ```
 
-<BaseQuiz id="webdev-boxmodel-1" correct="B">
-  <template #question>
-    ¿Cuál es la diferencia entre <code>margin</code> y <code>padding</code> en CSS?
-  </template>
-  
-  <BaseQuizOption value="A">No hay diferencia</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Margin es el espacio fuera del elemento, padding es el espacio dentro del elemento</BaseQuizOption>
-  <BaseQuizOption value="C">Margin es para espaciado horizontal, padding es para espaciado vertical</BaseQuizOption>
-  <BaseQuizOption value="D">Margin es para bordes, padding es para contenido</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Margin crea espacio fuera del borde del elemento (entre elementos), mientras que padding crea espacio dentro del elemento entre el contenido y el borde. Ambos afectan el espaciado pero en diferentes áreas.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz webdev-boxmodel-1
+¿Cuál es la diferencia entre `margin` y `padding` en CSS?
+
+- [ ] No hay diferencia
+- [x] Margin es el espacio fuera del elemento, padding es el espacio dentro del elemento
+- [ ] Margin es para espaciado horizontal, padding es para espaciado vertical
+- [ ] Margin es para bordes, padding es para contenido
+
+Margin crea espacio fuera del borde del elemento (entre elementos), mientras que padding crea espacio dentro del elemento entre el contenido y el borde. Ambos afectan el espaciado pero en diferentes áreas.
+:::
 
 ### Flexbox: `display: flex`
 
-Cree diseños flexibles y responsivos fácilmente.
+<!-- quick: display: flex; gap: 1rem; -->
+
+| Acción | Sintaxis |
+| --- | --- |
+| Cree diseños flexibles y responsivos fácilmente. | `.row { display: flex; gap: 1rem; }` |
 
 ```css
 .container {
@@ -299,24 +313,24 @@ Cree diseños flexibles y responsivos fácilmente.
 }
 ```
 
-<BaseQuiz id="webdev-flexbox-1" correct="A">
-  <template #question>
-    ¿Qué hace <code>justify-content: center</code> en Flexbox?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Centra los elementos flex a lo largo del eje principal (horizontal por defecto)</BaseQuizOption>
-  <BaseQuizOption value="B">Centra los elementos verticalmente</BaseQuizOption>
-  <BaseQuizOption value="C">Distribuye los elementos uniformemente</BaseQuizOption>
-  <BaseQuizOption value="D">Estira los elementos para llenar el espacio</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>justify-content</code> controla la alineación a lo largo del eje principal (horizontal por defecto). <code>center</code> centra todos los elementos flex en el contenedor. Use <code>align-items</code> para controlar la alineación del eje transversal (vertical).
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz webdev-flexbox-1
+¿Qué hace `justify-content: center` en Flexbox?
+
+- [x] Centra los elementos flex a lo largo del eje principal (horizontal por defecto)
+- [ ] Centra los elementos verticalmente
+- [ ] Distribuye los elementos uniformemente
+- [ ] Estira los elementos para llenar el espacio
+
+`justify-content` controla la alineación a lo largo del eje principal (horizontal por defecto). `center` centra todos los elementos flex en el contenedor. Use `align-items` para controlar la alineación del eje transversal (vertical).
+:::
 
 ### Diseño de Cuadrícula (Grid Layout): `display: grid`
 
-Cree diseños bidimensionales complejos.
+<!-- quick: display: grid; place-items: center; -->
+
+| Acción | Sintaxis |
+| --- | --- |
+| Cree diseños bidimensionales complejos. | `.grid { display: grid; grid-template-columns: repeat(2, 1fr); }` |
 
 ```css
 .grid-container {
@@ -344,7 +358,9 @@ Cree diseños bidimensionales complejos.
 
 ### Variables: `let` / `const` / `var`
 
-Almacene y manipule datos con diferentes declaraciones de variables.
+| Acción | Sintaxis |
+| --- | --- |
+| Almacene y manipule datos con diferentes declaraciones de variables. | `const count = 3` |
 
 ```javascript
 // Modern variable declarations
@@ -366,7 +382,9 @@ let user = {
 
 ### Funciones: `function` / Arrow Functions
 
-Cree bloques de código reutilizables con diferente sintaxis de funciones.
+| Acción | Sintaxis |
+| --- | --- |
+| Cree bloques de código reutilizables con diferente sintaxis de funciones. | `const double = x => x * 2` |
 
 ```javascript
 // Function declaration
@@ -391,7 +409,9 @@ function createUser(name, age = 18) {
 
 ### Lógica Condicional: `if` / `else` / `switch`
 
-Controle el flujo del programa con sentencias condicionales.
+| Acción | Sintaxis |
+| --- | --- |
+| Controle el flujo del programa con sentencias condicionales. | `const label = active ? 'On' : 'Off'` |
 
 ```javascript
 // If/else statement
@@ -421,7 +441,9 @@ switch (day) {
 
 ### Bucles (Loops): `for` / `while` / Array Methods
 
-Itere a través de datos y repita operaciones.
+| Acción | Sintaxis |
+| --- | --- |
+| Itere a través de datos y repita operaciones. | `for (const item of items) console.log(item)` |
 
 ```javascript
 // For loop
@@ -446,7 +468,11 @@ const sum = numbers.reduce((total, num) => total + num, 0)
 
 ### Selección de Elementos: `querySelector` / `getElementById`
 
-Encuentre y acceda a elementos HTML en JavaScript.
+<!-- quick: document.querySelector('main') -->
+
+| Acción | Sintaxis |
+| --- | --- |
+| Encuentre y acceda a elementos HTML en JavaScript. | `document.querySelector('main')` |
 
 ```javascript
 // Select single elements
@@ -466,7 +492,9 @@ if (button) {
 
 ### Modificación de Contenido: `innerHTML` / `textContent`
 
-Cambie el contenido y los atributos de los elementos HTML.
+| Acción | Sintaxis |
+| --- | --- |
+| Cambie el contenido y los atributos de los elementos HTML. | `element.textContent = 'Ready'` |
 
 ```javascript
 // Change text content
@@ -485,7 +513,9 @@ button.classList.toggle('highlighted')
 
 ### Manejo de Eventos: `addEventListener`
 
-Responda a las interacciones del usuario y a los eventos del navegador.
+| Acción | Sintaxis |
+| --- | --- |
+| Responda a las interacciones del usuario y a los eventos del navegador. | `button.addEventListener('click', handleClick)` |
 
 ```javascript
 // Click event
@@ -510,7 +540,9 @@ document.addEventListener('keydown', function (e) {
 
 ### Creación de Elementos: `createElement` / `appendChild`
 
-Cree dinámicamente y agregue nuevos elementos HTML.
+| Acción | Sintaxis |
+| --- | --- |
+| Cree dinámicamente y agregue nuevos elementos HTML. | `list.appendChild(document.createElement('li'))` |
 
 ```javascript
 // Create new element
@@ -534,7 +566,9 @@ oldElement.remove()
 
 ### Etiqueta Meta Viewport: `viewport`
 
-Configure el viewport adecuado para el diseño responsivo.
+| Acción | Sintaxis |
+| --- | --- |
+| Configure el viewport adecuado para el diseño responsivo. | `<meta name="viewport" content="width=device-width, initial-scale=1">` |
 
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -558,7 +592,9 @@ img {
 
 ### Consultas de Medios (Media Queries): `@media`
 
-Aplique diferentes estilos basados en el tamaño de la pantalla y las capacidades del dispositivo.
+| Acción | Sintaxis |
+| --- | --- |
+| Aplique diferentes estilos basados en el tamaño de la pantalla y las capacidades del dispositivo. | `@media (max-width: 40rem) { .grid { display: block; } }` |
 
 ```css
 /* Mobile first approach */
@@ -585,7 +621,9 @@ Aplique diferentes estilos basados en el tamaño de la pantalla y las capacidade
 
 ### Unidades Flexibles: `rem` / `em` / `%` / `vw` / `vh`
 
-Utilice unidades relativas para diseños escalables y responsivos.
+| Acción | Sintaxis |
+| --- | --- |
+| Utilice unidades relativas para diseños escalables y responsivos. | `main { width: min(90vw, 60rem); }` |
 
 ```css
 /* Relative to root font-size */
@@ -612,7 +650,9 @@ p {
 
 ### Tipografía Responsiva: `clamp()`
 
-Cree tipografía fluida que escale con el tamaño de la pantalla.
+| Acción | Sintaxis |
+| --- | --- |
+| Cree tipografía fluida que escale con el tamaño de la pantalla. | `h1 { font-size: clamp(2rem, 5vw, 4rem); }` |
 
 ```css
 /* Fluid typography */
@@ -638,7 +678,11 @@ h1 {
 
 ### Métodos de Consola: `console.log()` / `console.error()`
 
-Depure y monitoree su código con la salida de la consola.
+<!-- quick: console.table(data) -->
+
+| Acción | Sintaxis |
+| --- | --- |
+| Depure y monitoree su código con la salida de la consola. | `console.table(items)` |
 
 ```javascript
 // Basic logging
@@ -659,7 +703,9 @@ console.groupEnd()
 
 ### Técnicas de Depuración: `debugger` / Breakpoints
 
-Pause la ejecución del código para inspeccionar variables y el estado del programa.
+| Acción | Sintaxis |
+| --- | --- |
+| Pause la ejecución del código para inspeccionar variables y el estado del programa. | `debugger` |
 
 ```javascript
 function calculateTotal(items) {
@@ -683,7 +729,9 @@ try {
 
 ### DevTools del Navegador: Elements / Console / Network
 
-Utilice las herramientas del navegador para inspeccionar HTML, depurar JavaScript y monitorear solicitudes de red.
+| Acción | Sintaxis |
+| --- | --- |
+| Utilice las herramientas del navegador para inspeccionar HTML, depurar JavaScript y monitorear solicitudes de red. | `Elements / Console / Network` |
 
 ```javascript
 // Inspect elements in console
@@ -713,7 +761,7 @@ Comprenda los errores comunes de JavaScript y cómo solucionarlos.
 
 ## Enlaces Relevantes
 
-- <router-link to="/html">HTML Cheat Sheet</router-link>
-- <router-link to="/css">CSS Cheat Sheet</router-link>
-- <router-link to="/javascript">JavaScript Cheat Sheet</router-link>
-- <router-link to="/react">React Cheat Sheet</router-link>
+- [HTML Cheat Sheet](./html.md)
+- [CSS Cheat Sheet](./css.md)
+- [JavaScript Cheat Sheet](./javascript.md)
+- [React Cheat Sheet](./react.md)

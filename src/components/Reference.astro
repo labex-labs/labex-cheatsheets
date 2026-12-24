@@ -1,0 +1,62 @@
+---
+import type { Reference, ReferenceKind } from '../lib/reference'
+import type { Messages } from '../lib/site'
+import Icon from './Icon.astro'
+
+interface Props { block: Reference; kind: ReferenceKind; t: Messages }
+const { block, kind, t } = Astro.props
+const syntax = kind === 'syntax'
+function keystrokes(code: string) {
+  if (/^(?:Ctrl|Alt)\+/.test(code)) return code.split(/([+ ])/)
+  if (kind !== 'keys' || /^(vim |tmux |[:/?].)/.test(code)) return
+  if (code.startsWith('Ctrl-')) return code.replace('Ctrl-', 'Ctrl+').split(/([+ ])/)
+  return code === 'Esc' ? [code] : [...code]
+}
+const shortcuts = kind === 'keys' && block.rows.every(({ code }) => !code.includes(' ') && keystrokes(code))
+---
+<section class:list={['reference', kind]} data-pair={block.pair}>
+  <Fragment set:html={block.heading} />
+  {block.rows.length > 0 && <table aria-labelledby={block.id} class:list={{ shortcuts }}>
+    <colgroup><col /><col /></colgroup>
+    <thead class="sr-only"><tr>{block.columns.map(label => <th scope="col">{label}</th>)}</tr></thead>
+    <tbody>
+      {block.rows.map(({ code, task }) => {
+        const keys = keystrokes(code)
+        return (
+          <tr>
+            {syntax && <th scope="row">{task}</th>}
+            <td>
+              <div class="snippet">
+                {keys ? (
+                  <kbd aria-label={code}>
+                    {keys.map(key => ['+', '/', ' '].includes(key)
+                      ? <span aria-hidden="true">{key === ' ' ? '→' : key}</span>
+                      : <kbd>{key}</kbd>)}
+                  </kbd>
+                ) : <code>{code}</code>}
+                <button data-copy class="icon-button" title={t.codeBlock.copy} aria-label={t.codeBlock.copy + ' · ' + code}>
+                  <Icon name="copy" size={15}/><Icon name="check" size={15}/>
+                </button>
+              </div>
+            </td>
+            {!syntax && <th scope="row">{task}</th>}
+          </tr>
+        )
+      })}
+    </tbody>
+  </table>}
+  {block.notes?.map(({ heading, items }) => (
+    <div class="note-group">
+      {heading && <h4>{heading}</h4>}
+      {items.length > 0 && (items.every((item, i) => item.startsWith(`${i + 1}. `))
+        ? <ol>{items.map(item => <li>{item.slice(item.indexOf(' ') + 1)}</li>)}</ol>
+        : <ul>{items.map(item => <li>{item}</li>)}</ul>)}
+    </div>
+  ))}
+  {block.after && (block.example ? (
+    <details class="example">
+      <summary>{t.tools.example}<Icon name="down" size={16}/></summary>
+      <Fragment set:html={block.after} />
+    </details>
+  ) : <Fragment set:html={block.after} />)}
+</section>

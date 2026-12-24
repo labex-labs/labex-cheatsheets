@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'Java 速查表 | LabEx'
-description: '使用这份全面的 Java 速查表学习 Java 编程。快速参考 Java 语法、OOP、集合、流、Spring 框架和企业开发要点。'
+description: '查阅变量声明、数组遍历、字符串处理和输出语法。ArrayList 示例中的 var 需要 Java 10 或更高版本。'
 pdfUrl: '/cheatsheets/pdf/java-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Java 速查表
-</base-title>
+# Java 速查表
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/zh/learn/java">使用实践实验室学习 Java</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-通过实践实验室和真实场景学习 Java 编程。LabEx 提供全面的 Java 课程，涵盖基本语法、面向对象编程、集合、异常处理和最佳实践。掌握 Java 开发基础知识并构建健壮的应用程序。
-</base-disclaimer-content>
-</base-disclaimer>
+> [使用实践实验室学习 Java](https://labex.io/zh/learn/java)
+>
+> 通过实践实验室和真实场景学习 Java 编程。LabEx 提供全面的 Java 课程，涵盖基本语法、面向对象编程、集合、异常处理和最佳实践。掌握 Java 开发基础知识并构建健壮的应用程序。
 
 ## 程序结构与基本语法
 
 ### Hello World：基本程序
 
-在屏幕上显示“Hello, World!”的最简单的 Java 程序。
+| 操作 | 语法 |
+| --- | --- |
+| 在屏幕上显示“Hello, World!”的最简单的 Java 程序。 | `System.out.println("Hello, World!");` |
 
 ```java
 public class HelloWorld {
@@ -35,7 +29,9 @@ public class HelloWorld {
 
 ### 类声明：`public class`
 
-类是描述对象所支持的行为/状态的模板/蓝图。
+| 操作 | 语法 |
+| --- | --- |
+| 类是描述对象所支持的行为/状态的模板/蓝图。 | `public class MyClass { int value; }` |
 
 ```java
 public class MyClass {
@@ -50,7 +46,9 @@ public class MyClass {
 
 ### Main 方法：程序入口点
 
-main 方法是 Java 程序执行开始的地方。
+| 操作 | 语法 |
+| --- | --- |
+| main 方法是 Java 程序执行开始的地方。 | `public static void main(String[] args) { }` |
 
 ```java
 public static void main(String[] args) {
@@ -59,24 +57,22 @@ public static void main(String[] args) {
 }
 ```
 
-<BaseQuiz id="java-main-1" correct="C">
-  <template #question>
-    Java 中 main 方法的正确签名是什么？
-  </template>
-  
-  <BaseQuizOption value="A">public void main(String[] args)</BaseQuizOption>
-  <BaseQuizOption value="B">static void main(String[] args)</BaseQuizOption>
-  <BaseQuizOption value="C" correct>public static void main(String[] args)</BaseQuizOption>
-  <BaseQuizOption value="D">public static int main(String[] args)</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    main 方法必须是 <code>public static void main(String[] args)</code>。<code>public</code> 允许 JVM 访问它，<code>static</code> 表示它属于类，<code>void</code> 表示它不返回任何内容，<code>String[] args</code> 接收命令行参数。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz java-main-1
+Java 中 main 方法的正确签名是什么？
+
+- [ ] public void main(String[] args)
+- [ ] static void main(String[] args)
+- [x] public static void main(String[] args)
+- [ ] public static int main(String[] args)
+
+main 方法必须是 `public static void main(String[] args)`。`public` 允许 JVM 访问它，`static` 表示它属于类，`void` 表示它不返回任何内容，`String[] args` 接收命令行参数。
+:::
 
 ### 注释：代码文档
 
-使用单行 (`//`) 和多行 (`/* */`) 注释使代码更易于理解和维护。
+| 操作 | 语法 |
+| --- | --- |
+| 使用单行 (//) 和多行 (/* */) 注释使代码更易于理解和维护。 | `// Comment` |
 
 ```java
 // 单行注释
@@ -89,7 +85,9 @@ System.out.println("Hello");
 
 ### 语句与分号
 
-Java 中的每条语句都必须以分号结束。
+| 操作 | 语法 |
+| --- | --- |
+| Java 中的每条语句都必须以分号结束。 | `int total = 2 + 3;` |
 
 ```java
 int number = 10;
@@ -99,7 +97,9 @@ System.out.println(name);
 
 ### 代码块：花括号
 
-代码块用花括号 `{}` 括起来，标记代码部分的开始和结束。
+| 操作 | 语法 |
+| --- | --- |
+| 代码块用花括号 {} 括起来，标记代码部分的开始和结束。 | `{ int local = 1; }` |
 
 ```java
 public class Example {
@@ -115,7 +115,9 @@ public class Example {
 
 ### 基本数据类型
 
-Java 语言内置的基本数据类型。
+| 操作 | 语法 |
+| --- | --- |
+| Java 语言内置的基本数据类型。 | `int count = 42;` |
 
 ```java
 // 整数类型
@@ -135,7 +137,11 @@ boolean flag = true;        // true 或 false
 
 ### 变量声明与初始化
 
-创建和给变量赋值。
+<!-- quick: int count = 0; -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 创建和给变量赋值。 | `String name = "Alice";` |
 
 ```java
 // 仅声明
@@ -155,7 +161,11 @@ final double PI = 3.14159;
 
 ### 字符串操作
 
-字符串表示字符序列，并且是不可变的，意味着一旦创建，其值就不能更改。
+<!-- quick: String name = "LabEx".trim(); -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 字符串表示字符序列，并且是不可变的，意味着一旦创建，其值就不能更改。 | `String greeting = "Hello, " + name;` |
 
 ```java
 String greeting = "Hello";
@@ -171,26 +181,24 @@ boolean isEmpty = message.isEmpty();
 String uppercase = message.toUpperCase();
 ```
 
-<BaseQuiz id="java-string-1" correct="A">
-  <template #question>
-    Java 字符串不可变性意味着什么？
-  </template>
-  
-  <BaseQuizOption value="A" correct>一旦创建，字符串的值就不能更改</BaseQuizOption>
-  <BaseQuizOption value="B">字符串不能被创建</BaseQuizOption>
-  <BaseQuizOption value="C">字符串只能存储数字</BaseQuizOption>
-  <BaseQuizOption value="D">字符串会自动删除</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    不可变性意味着一旦创建了 String 对象，其值就不能被修改。像 <code>toUpperCase()</code> 这样的操作会返回一个新的 String 对象，而不是修改原始对象。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz java-string-1
+Java 字符串不可变性意味着什么？
+
+- [x] 一旦创建，字符串的值就不能更改
+- [ ] 字符串不能被创建
+- [ ] 字符串只能存储数字
+- [ ] 字符串会自动删除
+
+不可变性意味着一旦创建了 String 对象，其值就不能被修改。像 `toUpperCase()` 这样的操作会返回一个新的 String 对象，而不是修改原始对象。
+:::
 
 ## 控制流语句
 
 ### 条件语句：`if`, `else if`, `else`
 
-根据条件执行不同的代码块。
+| 操作 | 语法 |
+| --- | --- |
+| 根据条件执行不同的代码块。 | `if (n > 0) { System.out.println(n); }` |
 
 ```java
 int score = 85;
@@ -207,7 +215,9 @@ if (score >= 90) {
 
 ### Switch 语句
 
-基于变量值进行多路分支。
+| 操作 | 语法 |
+| --- | --- |
+| 基于变量值进行多路分支。 | `switch (n) { case 1: break; default: break; }` |
 
 ```java
 int day = 3;
@@ -228,7 +238,11 @@ switch (day) {
 
 ### For 循环：计数重复
 
-重复执行代码特定的次数。
+<!-- quick: for (int i = 0; i < 5; i++) {} -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 重复执行代码特定的次数。 | `for (int i = 0; i < 5; i++) { System.out.println(i); }` |
 
 ```java
 // 标准 for 循环
@@ -243,24 +257,22 @@ for (int num : numbers) {
 }
 ```
 
-<BaseQuiz id="java-for-loop-1" correct="C">
-  <template #question>
-    增强型 for 循环（for-each）用于什么？
-  </template>
-  
-  <BaseQuizOption value="A">使用计数器变量进行迭代</BaseQuizOption>
-  <BaseQuizOption value="B">无限循环</BaseQuizOption>
-  <BaseQuizOption value="C" correct>在没有索引的情况下迭代数组和集合</BaseQuizOption>
-  <BaseQuizOption value="D">仅用于嵌套循环</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    增强型 for 循环（for-each）通过自动处理索引来简化对数组和集合的迭代，使代码更具可读性，并减少出错的可能性。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz java-for-loop-1
+增强型 for 循环（for-each）用于什么？
+
+- [ ] 使用计数器变量进行迭代
+- [ ] 无限循环
+- [x] 在没有索引的情况下迭代数组和集合
+- [ ] 仅用于嵌套循环
+
+增强型 for 循环（for-each）通过自动处理索引来简化对数组和集合的迭代，使代码更具可读性，并减少出错的可能性。
+:::
 
 ### While 和 Do-While 循环
 
-只要条件为真就重复执行代码。
+| 操作 | 语法 |
+| --- | --- |
+| 只要条件为真就重复执行代码。 | `while (n > 0) { n--; }` |
 
 ```java
 // While 循环
@@ -278,26 +290,24 @@ do {
 } while (j < 3);
 ```
 
-<BaseQuiz id="java-while-1" correct="B">
-  <template #question>
-    <code>while</code> 和 <code>do-while</code> 循环之间的主要区别是什么？
-  </template>
-  
-  <BaseQuizOption value="A">没有区别</BaseQuizOption>
-  <BaseQuizOption value="B" correct>do-while 至少执行一次，而 while 可能一次都不执行</BaseQuizOption>
-  <BaseQuizOption value="C">while 速度更快</BaseQuizOption>
-  <BaseQuizOption value="D">do-while 只适用于数组</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>do-while</code> 循环在执行循环体后检查条件，因此至少会运行一次。<code>while</code> 循环首先检查条件，如果条件一开始就为 false，则可能不会执行。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz java-while-1
+`while` 和 `do-while` 循环之间的主要区别是什么？
+
+- [ ] 没有区别
+- [x] do-while 至少执行一次，而 while 可能一次都不执行
+- [ ] while 速度更快
+- [ ] do-while 只适用于数组
+
+`do-while` 循环在执行循环体后检查条件，因此至少会运行一次。`while` 循环首先检查条件，如果条件一开始就为 false，则可能不会执行。
+:::
 
 ## 面向对象编程
 
 ### 类与对象
 
-对象具有状态和行为。对象是类的实例。
+| 操作 | 语法 |
+| --- | --- |
+| 对象具有状态和行为。对象是类的实例。 | `User user = new User();` |
 
 ```java
 public class Car {
@@ -326,7 +336,9 @@ myCar.start();
 
 ### 构造函数
 
-用于初始化对象的特殊方法。
+| 操作 | 语法 |
+| --- | --- |
+| 用于初始化对象的特殊方法。 | `User(String name) { this.name = name; }` |
 
 ```java
 public class Person {
@@ -349,7 +361,9 @@ public class Person {
 
 ### 继承：`extends`
 
-继承支持代码重用，并在类之间创建层次结构关系。
+| 操作 | 语法 |
+| --- | --- |
+| 继承支持代码重用，并在类之间创建层次结构关系。 | `class Dog extends Animal { }` |
 
 ```java
 public class Animal {
@@ -377,7 +391,9 @@ myDog.bark(); // 自己的方法
 
 ### 访问修饰符
 
-修饰符控制对类、方法和变量的访问。
+| 操作 | 语法 |
+| --- | --- |
+| 修饰符控制对类、方法和变量的访问。 | `private int count;` |
 
 ```java
 public class Example {
@@ -396,7 +412,9 @@ public class Example {
 
 ### 方法声明
 
-方法基本上是编写逻辑、操作数据和执行操作的地方。
+| 操作 | 语法 |
+| --- | --- |
+| 方法基本上是编写逻辑、操作数据和执行操作的地方。 | `int add(int a, int b) { return a + b; }` |
 
 ```java
 public class Calculator {
@@ -420,7 +438,9 @@ public class Calculator {
 
 ### 方法重载
 
-多个同名但参数不同的方法。
+| 操作 | 语法 |
+| --- | --- |
+| 多个同名但参数不同的方法。 | `double add(double a, double b) { return a + b; }` |
 
 ```java
 public class MathUtils {
@@ -440,7 +460,9 @@ public class MathUtils {
 
 ### 方法参数与返回类型
 
-将数据传递给方法并返回结果。
+| 操作 | 语法 |
+| --- | --- |
+| 将数据传递给方法并返回结果。 | `int square(int x) { return x * x; }` |
 
 ```java
 public class StringHelper {
@@ -464,7 +486,9 @@ public class StringHelper {
 
 ### 递归方法
 
-调用自身来解决问题的方法。
+| 操作 | 语法 |
+| --- | --- |
+| 调用自身来解决问题的方法。 | `int fact(int n) { return n < 2 ? 1 : n * fact(n - 1); }` |
 
 ```java
 public class RecursiveExamples {
@@ -490,7 +514,11 @@ public class RecursiveExamples {
 
 ### 数组声明与初始化
 
-创建和初始化不同类型的数组。
+<!-- quick: int[] ids = {1, 2, 3}; -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 创建和初始化不同类型的数组。 | `int[] ids = {1, 2, 3};` |
 
 ```java
 // 数组声明和初始化
@@ -514,7 +542,9 @@ for (int i = 0; i < numbers.length; i++) {
 
 ### 多维数组
 
-用于矩阵等数据结构的数组的数组。
+| 操作 | 语法 |
+| --- | --- |
+| 用于矩阵等数据结构的数组的数组。 | `int[][] grid = new int[2][3];` |
 
 ```java
 // 二维数组声明
@@ -538,7 +568,11 @@ for (int i = 0; i < matrix.length; i++) {
 
 ### ArrayList：动态数组
 
-可动态增长和缩小的可调整大小的数组。
+<!-- quick: var items = new java.util.ArrayList<String>(); -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 可动态增长和缩小的可调整大小的数组。 | `List<String> names = new ArrayList<>();` |
 
 ```java
 import java.util.ArrayList;
@@ -566,7 +600,9 @@ for (String item : list) {
 
 ### HashMap：键值对
 
-以键值对形式存储数据，以便快速查找。
+| 操作 | 语法 |
+| --- | --- |
+| 以键值对形式存储数据，以便快速查找。 | `Map<String, Integer> scores = new HashMap<>();` |
 
 ```java
 import java.util.HashMap;
@@ -592,7 +628,9 @@ if (ages.containsKey("Bob")) {
 
 ### Try-Catch 块
 
-处理异常以防止程序崩溃。
+| 操作 | 语法 |
+| --- | --- |
+| 处理异常以防止程序崩溃。 | `try { run(); } catch (Exception e) { e.printStackTrace(); }` |
 
 ```java
 public class ExceptionExample {
@@ -612,7 +650,9 @@ public class ExceptionExample {
 
 ### 多个 Catch 块
 
-分别处理不同类型的异常。
+| 操作 | 语法 |
+| --- | --- |
+| 分别处理不同类型的异常。 | `catch (IOException \| SecurityException e) { log(e); }` |
 
 ```java
 public void processArray(String[] arr, int index) {
@@ -632,7 +672,9 @@ public void processArray(String[] arr, int index) {
 
 ### 抛出自定义异常
 
-创建并抛出自己的异常。
+| 操作 | 语法 |
+| --- | --- |
+| 创建并抛出自己的异常。 | `throw new IllegalArgumentException("Invalid value");` |
 
 ```java
 public class AgeValidator {
@@ -659,7 +701,9 @@ public class AgeValidator {
 
 ### 常见异常类型
 
-Java 程序中经常遇到的异常类型。
+| 操作 | 语法 |
+| --- | --- |
+| Java 程序中经常遇到的异常类型。 | `NumberFormatException` |
 
 ```java
 // NullPointerException
@@ -681,7 +725,9 @@ int[] arr = {1, 2, 3};
 
 ### 控制台输入：Scanner 类
 
-使用 Scanner 从键盘读取输入。
+| 操作 | 语法 |
+| --- | --- |
+| 使用 Scanner 从键盘读取输入。 | `Scanner in = new Scanner(System.in);` |
 
 ```java
 import java.util.Scanner;
@@ -710,7 +756,11 @@ public class InputExample {
 
 ### 控制台输出：System.out
 
-以各种格式将输出显示到控制台。
+<!-- quick: System.out.println("Hello"); -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 以各种格式将输出显示到控制台。 | `System.out.printf("%s%n", name);` |
 
 ```java
 public class OutputExample {
@@ -735,7 +785,9 @@ public class OutputExample {
 
 ### 文件读取：BufferedReader
 
-高效地逐行读取文本文件。
+| 操作 | 语法 |
+| --- | --- |
+| 高效地逐行读取文本文件。 | `BufferedReader in = Files.newBufferedReader(path);` |
 
 ```java
 import java.io.*;
@@ -759,7 +811,9 @@ public class FileReadExample {
 
 ### 文件写入：PrintWriter
 
-带有适当异常处理的将文本数据写入文件。
+| 操作 | 语法 |
+| --- | --- |
+| 带有适当异常处理的将文本数据写入文件。 | `try (PrintWriter out = new PrintWriter(file)) { out.println(text); }` |
 
 ```java
 import java.io.*;
@@ -787,7 +841,9 @@ public class FileWriteExample {
 
 ### JDK 安装
 
-JDK (Java Development Kit) = JRE + 开发工具。开发 Java 应用程序所需。
+| 操作 | 语法 |
+| --- | --- |
+| JDK (Java Development Kit) = JRE + 开发工具。开发 Java 应用程序所需。 | `javac -version` |
 
 ```bash
 # 从 Oracle 或 OpenJDK 下载 JDK
@@ -803,25 +859,18 @@ javac -version
 
 ### 编译与运行 Java 程序
 
-使用 `javac` 编译 Java 源代码，使用 `java` 运行编译后的程序。
-
-```bash
-# 编译 Java 源文件
-javac MyProgram.java
-
-# 运行编译后的 Java 程序
-java MyProgram
-
-# 带类路径编译
-javac -cp .:mylib.jar MyProgram.java
-
-# 带类路径运行
-java -cp .:mylib.jar MyProgram
-```
+| 操作 | 语法 |
+| --- | --- |
+| 编译 Java 源文件 | `javac MyProgram.java` |
+| 运行编译后的 Java 程序 | `java MyProgram` |
+| 带类路径编译 | `javac -cp .:mylib.jar MyProgram.java` |
+| 带类路径运行 | `java -cp .:mylib.jar MyProgram` |
 
 ### IDE 设置与开发
 
-用于 Java 开发的流行集成开发环境。
+| 操作 | 语法 |
+| --- | --- |
+| 用于 Java 开发的流行集成开发环境。 | `java -version` |
 
 ```bash
 # 流行的 Java IDE：
@@ -842,7 +891,9 @@ jar cf myapp.jar -C bin .
 
 ### 命名约定
 
-遵循 Java 命名标准以提高代码可读性。
+| 操作 | 语法 |
+| --- | --- |
+| 遵循 Java 命名标准以提高代码可读性。 | `static final int MAX_SIZE = 100;` |
 
 ```java
 // 类：PascalCase (帕斯卡命名法)
@@ -867,7 +918,9 @@ package com.example.myapp;
 
 ### 代码组织
 
-构建结构化的 Java 程序以方便维护。
+| 操作 | 语法 |
+| --- | --- |
+| 构建结构化的 Java 程序以方便维护。 | `package com.example.app;` |
 
 ```java
 import java.util.ArrayList;
@@ -906,7 +959,9 @@ public class WellOrganizedClass {
 
 ### 错误预防
 
-避免错误的常见做法，提高代码质量。
+| 操作 | 语法 |
+| --- | --- |
+| 避免错误的常见做法，提高代码质量。 | `Objects.requireNonNull(input);` |
 
 ```java
 public class BestPractices {
@@ -942,7 +997,9 @@ public class BestPractices {
 
 ### 资源管理
 
-妥善处理资源以防止内存泄漏。
+| 操作 | 语法 |
+| --- | --- |
+| 妥善处理资源以防止内存泄漏。 | `try (var in = Files.newBufferedReader(path)) { return in.readLine(); }` |
 
 ```java
 import java.io.*;
@@ -983,11 +1040,11 @@ public class ResourceManagement {
 
 ## 相关链接
 
-- <router-link to="/python">Python 速查表</router-link>
-- <router-link to="/javascript">JavaScript 速查表</router-link>
-- <router-link to="/cpp">C++ 速查表</router-link>
-- <router-link to="/golang">Go 速查表</router-link>
-- <router-link to="/web-development">Web 开发速查表</router-link>
-- <router-link to="/devops">DevOps 速查表</router-link>
-- <router-link to="/docker">Docker 速查表</router-link>
-- <router-link to="/kubernetes">Kubernetes 速查表</router-link>
+- [Python 速查表](./python.md)
+- [JavaScript 速查表](./javascript.md)
+- [C++ 速查表](./cpp.md)
+- [Go 速查表](./golang.md)
+- [Web 开发速查表](./web-development.md)
+- [DevOps 速查表](./devops.md)
+- [Docker 速查表](./docker.md)
+- [Kubernetes 速查表](./kubernetes.md)

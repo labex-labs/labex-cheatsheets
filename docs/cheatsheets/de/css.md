@@ -1,105 +1,57 @@
 ---
+reference: syntax
 title: 'CSS Spickzettel | LabEx'
 description: 'Lernen Sie CSS3 mit diesem umfassenden Spickzettel. Schnelle Referenz für CSS-Selektoren, Flexbox, Grid, Animationen, responsives Design und moderne Styling-Techniken für Webentwickler.'
 pdfUrl: '/cheatsheets/pdf/css-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-CSS Spickzettel
-</base-title>
+# CSS Spickzettel
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/de/learn/css">CSS mit praktischen Übungen lernen</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Lernen Sie CSS-Web-Styling durch praktische Übungen und reale Szenarien. LabEx bietet umfassende CSS-Kurse, die wesentliche Eigenschaften, Selektoren, Layout-Techniken, responsives Design und moderne Funktionen abdecken. Meistern Sie effizientes Web-Styling und Layout-Design für moderne Webentwicklungs-Workflows.
-</base-disclaimer-content>
-</base-disclaimer>
+> [CSS mit praktischen Übungen lernen](https://labex.io/de/learn/css)
+>
+> Lernen Sie CSS-Web-Styling durch praktische Übungen und reale Szenarien. LabEx bietet umfassende CSS-Kurse, die wesentliche Eigenschaften, Selektoren, Layout-Techniken, responsives Design und moderne Funktionen abdecken. Meistern Sie effizientes Web-Styling und Layout-Design für moderne Webentwicklungs-Workflows.
 
 ## CSS Syntax & Selektoren
 
 ### Grundlegende Syntax
 
-CSS besteht aus Selektoren und Deklarationen. Der Selektor zielt auf HTML-Elemente ab, und Deklarationen legen Eigenschaftswerte fest.
-
-```css
-/* Grundlegende Syntax */
-selector {
-  property: value;
-  property: value;
-}
-
-/* Beispiel */
-p {
-  color: red;
-  font-size: 16px;
-}
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Grundlegende Syntax | `selector { property: value; property: value; }` |
+| Beispiel | `p { color: red; font-size: 16px; }` |
 
 ### Element-Selektoren
 
-Zielen auf HTML-Elemente anhand ihres Tag-Namens ab.
-
-```css
-/* Alle Absätze auswählen */
-p {
-  color: blue;
-}
-
-/* Alle Überschriften auswählen */
-h1 {
-  font-size: 2em;
-}
-
-/* Alle Links auswählen */
-a {
-  text-decoration: none;
-}
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Alle Absätze auswählen | `p { color: blue; }` |
+| Alle Überschriften auswählen | `h1 { font-size: 2em; }` |
+| Alle Links auswählen | `a { text-decoration: none; }` |
 
 ### Klassen-Selektoren
 
-Zielen auf Elemente mit spezifischen Klassenattributen ab.
+| Aufgabe | Syntax |
+| --- | --- |
+| Elemente mit class="highlight" auswählen | `.highlight { background-color: yellow; }` |
+| Absätze mit class="intro" auswählen | `p.intro { font-weight: bold; }` |
+| Mehrere Klassen | `.large.bold { font-size: 20px; font-weight: bold; }` |
 
-```css
-/* Elemente mit class="highlight" auswählen */
-.highlight {
-  background-color: yellow;
-}
+:::quiz css-class-1
+Wie wählen Sie in CSS ein Element mit class="highlight" aus?
 
-/* Absätze mit class="intro" auswählen */
-p.intro {
-  font-weight: bold;
-}
+- [ ] highlight { }
+- [x] .highlight { }
+- [ ] #highlight { }
+- [ ] class="highlight" { }
 
-/* Mehrere Klassen */
-.large.bold {
-  font-size: 20px;
-  font-weight: bold;
-}
-```
-
-<BaseQuiz id="css-class-1" correct="B">
-  <template #question>
-    Wie wählen Sie in CSS ein Element mit class="highlight" aus?
-  </template>
-  
-  <BaseQuizOption value="A">highlight { }</BaseQuizOption>
-  <BaseQuizOption value="B" correct>.highlight { }</BaseQuizOption>
-  <BaseQuizOption value="C">#highlight { }</BaseQuizOption>
-  <BaseQuizOption value="D">class="highlight" { }</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Klassen-Selektoren verwenden einen Punkt (<code>.</code>) als Präfix. <code>.highlight</code> wählt alle Elemente mit <code>class="highlight"</code> aus. ID-Selektoren verwenden <code>#</code>, und Element-Selektoren verwenden kein Präfix.
-  </BaseQuizAnswer>
-</BaseQuiz>
+Klassen-Selektoren verwenden einen Punkt (`.`) als Präfix. `.highlight` wählt alle Elemente mit `class="highlight"` aus. ID-Selektoren verwenden `#`, und Element-Selektoren verwenden kein Präfix.
+:::
 
 ### ID-Selektoren
 
-Zielen auf Elemente mit spezifischen ID-Attributen ab.
+| Aufgabe | Syntax |
+| --- | --- |
+| Zielen auf Elemente mit spezifischen ID-Attributen ab. | `#header { padding: 1rem; }` |
 
 ```css
 /* Element mit id="header" auswählen */
@@ -115,28 +67,17 @@ Zielen auf Elemente mit spezifischen ID-Attributen ab.
 
 ### Attribut-Selektoren
 
-Zielen auf Elemente mit bestimmten Attributen mithilfe von Attribut-Selektoren ab.
-
-```css
-/* Elemente mit title-Attribut */
-[title] {
-  cursor: help;
-}
-
-/* Links zu externen Seiten */
-a[href^='http'] {
-  color: red;
-}
-
-/* Eingabeelemente vom Typ text */
-input[type='text'] {
-  border: 1px solid #ccc;
-}
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Elemente mit title-Attribut | `[title] { cursor: help; }` |
+| Links zu externen Seiten | `a[href^='http'] { color: red; }` |
+| Eingabeelemente vom Typ text | `input[type='text'] { border: 1px solid #ccc; }` |
 
 ### Pseudo-Klassen
 
-Pseudo-Klassen wenden CSS basierend auf Zustandsänderungen und Benutzerinteraktionen an.
+| Aufgabe | Syntax |
+| --- | --- |
+| Pseudo-Klassen wenden CSS basierend auf Zustandsänderungen und Benutzerinteraktionen an. | `a:hover { text-decoration: underline; }` |
 
 ```css
 /* Link-Zustände */
@@ -171,136 +112,70 @@ li:nth-child(odd) {
 
 ### Inhalt: `width` / `height`
 
-Der tatsächliche Inhaltsbereich des Elements.
-
-```css
-/* Dimensionen festlegen */
-div {
-  width: 300px;
-  height: 200px;
-}
-
-/* Responsive Größenanpassung */
-.container {
-  width: 100%;
-  max-width: 1200px;
-}
-
-/* Min/Max-Beschränkungen */
-.box {
-  min-height: 100px;
-  max-width: 500px;
-}
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Dimensionen festlegen | `div { width: 300px; height: 200px; }` |
+| Responsive Größenanpassung | `.container { width: 100%; max-width: 1200px; }` |
+| Min/Max-Beschränkungen | `.box { min-height: 100px; max-width: 500px; }` |
 
 ### Padding: `padding`
 
-Platz zwischen Inhalt und Rahmen, innerhalb des Elements.
+<!-- quick: padding: 12px 16px; -->
 
-```css
-/* Alle Seiten */
-div {
-  padding: 20px;
-}
+| Aufgabe | Syntax |
+| --- | --- |
+| Alle Seiten | `div { padding: 20px; }` |
+| Einzelne Seiten | `div { padding-top: 10px; padding-right: 15px; }` |
+| Kurzschreibweise: oben rechts unten links | `div { padding: 10px 15px 20px 5px; }` |
 
-/* Einzelne Seiten */
-div {
-  padding-top: 10px;
-  padding-right: 15px;
-}
+:::quiz css-padding-1
+Was bewirkt `padding: 10px 20px`?
 
-/* Kurzschreibweise: oben rechts unten links */
-div {
-  padding: 10px 15px 20px 5px;
-}
-```
+- [ ] 10px oben/unten, 20px links/rechts
+- [ ] 10px alle Seiten
+- [x] 10px oben/unten, 20px links/rechts
+- [ ] 10px oben, 20px unten
 
-<BaseQuiz id="css-padding-1" correct="C">
-  <template #question>
-    Was bewirkt <code>padding: 10px 20px</code>?
-  </template>
-  
-  <BaseQuizOption value="A">10px oben/unten, 20px links/rechts</BaseQuizOption>
-  <BaseQuizOption value="B">10px alle Seiten</BaseQuizOption>
-  <BaseQuizOption value="C" correct>10px oben/unten, 20px links/rechts</BaseQuizOption>
-  <BaseQuizOption value="D">10px oben, 20px unten</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Wenn zwei Werte angegeben werden, gilt der erste für oben und unten, und der zweite für links und rechts. Also bedeutet <code>padding: 10px 20px</code> 10px vertikales Padding und 20px horizontales Padding.
-  </BaseQuizAnswer>
-</BaseQuiz>
-```
+Wenn zwei Werte angegeben werden, gilt der erste für oben und unten, und der zweite für links und rechts. Also bedeutet `padding: 10px 20px` 10px vertikales Padding und 20px horizontales Padding.
+:::
 
 ### Border: `border`
 
-Ränder bieten einen Rahmen für Elemente mit anpassbarer Größe, Stil und Farbe.
-
-```css
-/* Border Kurzschreibweise */
-div {
-  border: 2px solid #333;
-}
-
-/* Einzelne Eigenschaften */
-div {
-  border-width: 1px;
-  border-style: dashed;
-  border-color: red;
-}
-
-/* Einzelne Seiten */
-div {
-  border-bottom: 3px solid blue;
-}
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Border Kurzschreibweise | `div { border: 2px solid #333; }` |
+| Einzelne Eigenschaften | `div { border-width: 1px; border-style: dashed; border-color: red; }` |
+| Einzelne Seiten | `div { border-bottom: 3px solid blue; }` |
 
 ### Margin: `margin`
 
-Platz außerhalb des Rahmens, zwischen Elementen.
+<!-- quick: margin-inline: auto; -->
 
-```css
-/* Alle Seiten */
-div {
-  margin: 20px;
-}
+| Aufgabe | Syntax |
+| --- | --- |
+| Alle Seiten | `div { margin: 20px; }` |
+| Horizontal zentrieren | `div { margin: 0 auto; }` |
+| Einzelne Seiten | `div { margin-top: 30px; margin-bottom: 10px; }` |
+| Negative Margins | `div { margin-left: -20px; }` |
 
-/* Horizontal zentrieren */
-div {
-  margin: 0 auto;
-}
+:::quiz css-margin-1
+Was bewirkt `margin: 0 auto`?
 
-/* Einzelne Seiten */
-div {
-  margin-top: 30px;
-  margin-bottom: 10px;
-}
+- [ ] Entfernt alle Margins
+- [ ] Fügt gleiche Margins auf allen Seiten hinzu
+- [x] Zentriert ein Blockelement horizontal
+- [ ] Zentriert ein Blockelement vertikal
 
-/* Negative Margins */
-div {
-  margin-left: -20px;
-}
-```
-
-<BaseQuiz id="css-margin-1" correct="C">
-  <template #question>
-    Was bewirkt <code>margin: 0 auto</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Entfernt alle Margins</BaseQuizOption>
-  <BaseQuizOption value="B">Fügt gleiche Margins auf allen Seiten hinzu</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Zentriert ein Blockelement horizontal</BaseQuizOption>
-  <BaseQuizOption value="D">Zentriert ein Blockelement vertikal</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>margin: 0 auto</code> setzt obere und untere Margins auf 0 und linke/rechte Margins auf auto, was ein Block-Level-Element horizontal innerhalb seines Containers zentriert.
-  </BaseQuizAnswer>
-</BaseQuiz>
+`margin: 0 auto` setzt obere und untere Margins auf 0 und linke/rechte Margins auf auto, was ein Block-Level-Element horizontal innerhalb seines Containers zentriert.
+:::
 
 ## Text & Typografie
 
 ### Schriftarten-Eigenschaften
 
-Steuern Sie Schriftfamilie, -größe, -stärke und -stil.
+| Aufgabe | Syntax |
+| --- | --- |
+| Steuern Sie Schriftfamilie, -größe, -stärke und -stil. | `body { font: 1rem/1.5 system-ui, sans-serif; }` |
 
 ```css
 /* Schriftfamilie */
@@ -333,7 +208,9 @@ span {
 
 ### Textausrichtung
 
-Steuern Sie die Textpositionierung und den Abstand.
+| Aufgabe | Syntax |
+| --- | --- |
+| Steuern Sie die Textpositionierung und den Abstand. | `p { text-align: center; }` |
 
 ```css
 /* Horizontale Ausrichtung */
@@ -360,7 +237,9 @@ p {
 
 ### Text-Styling
 
-Fügen Sie Textdekorationen und Transformationen hinzu.
+| Aufgabe | Syntax |
+| --- | --- |
+| Fügen Sie Textdekorationen und Transformationen hinzu. | `em { text-decoration: underline; }` |
 
 ```css
 /* Textdekoration */
@@ -387,7 +266,9 @@ h1 {
 
 ### Farben
 
-CSS bietet verschiedene Möglichkeiten, Farben für unterschiedliche Styling-Anforderungen anzugeben.
+| Aufgabe | Syntax |
+| --- | --- |
+| CSS bietet verschiedene Möglichkeiten, Farben für unterschiedliche Styling-Anforderungen anzugeben. | `.box { color: #285c40; background: white; }` |
 
 ```css
 /* Farbformate */
@@ -397,22 +278,6 @@ p {
 div {
   background-color: #ff5733;
 }
-```
-
-<BaseQuiz id="css-colors-1" correct="D">
-  <template #question>
-    Welches CSS-Farbformat wird am häufigsten für Webdesign verwendet?
-  </template>
-  
-  <BaseQuizOption value="A">Nur RGB</BaseQuizOption>
-  <BaseQuizOption value="B">Nur benannte Farben</BaseQuizOption>
-  <BaseQuizOption value="C">Nur HSL</BaseQuizOption>
-  <BaseQuizOption value="D" correct>Hex-Codes (#RRGGBB) sind sehr verbreitet, zusammen mit benannten Farben und RGB</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Hex-Farb-Codes (#RRGGBB) sind weit verbreitet, da sie prägnant sind und leicht aus Designtools kopiert werden können. Benannte Farben sowie RGB/rgba sind ebenfalls üblich. Die Wahl hängt vom spezifischen Anwendungsfall und der Präferenz ab.
-  </BaseQuizAnswer>
-</BaseQuiz>
 span {
   color: rgb(255, 87, 51);
 }
@@ -420,12 +285,12 @@ section {
   background-color: rgba(255, 87, 51, 0.8);
 }
 
-/_ HSL Farben _/
+/* HSL Farben */
 header {
 background-color: hsl(200, 100%, 50%);
 }
 
-/_ CSS Variablen für Farben _/
+/* CSS Variablen für Farben */
 :root {
 --primary-color: #3498db;
 }
@@ -433,13 +298,28 @@ background-color: hsl(200, 100%, 50%);
 background-color: var(--primary-color);
 }
 
-````
+```
+
+:::quiz css-colors-1
+Welches CSS-Farbformat wird am häufigsten für Webdesign verwendet?
+
+- [ ] Nur RGB
+- [ ] Nur benannte Farben
+- [ ] Nur HSL
+- [x] Hex-Codes (#RRGGBB) sind sehr verbreitet, zusammen mit benannten Farben und RGB
+
+Hex-Farb-Codes (#RRGGBB) sind weit verbreitet, da sie prägnant sind und leicht aus Designtools kopiert werden können. Benannte Farben sowie RGB/rgba sind ebenfalls üblich. Die Wahl hängt vom spezifischen Anwendungsfall und der Präferenz ab.
+:::
 
 ## Flexbox Layout
 
 ### Flex Container Eigenschaften
 
-Eigenschaften, die auf den übergeordneten Container angewendet werden.
+<!-- quick: display: flex; gap: 1rem; -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Eigenschaften, die auf den übergeordneten Container angewendet werden. | `.row { display: flex; justify-content: space-between; }` |
 
 ```css
 /* Flexbox aktivieren */
@@ -472,7 +352,9 @@ Eigenschaften, die auf den übergeordneten Container angewendet werden.
 
 ### Flex Item Eigenschaften
 
-Eigenschaften, die auf die Kindelemente angewendet werden.
+| Aufgabe | Syntax |
+| --- | --- |
+| Eigenschaften, die auf die Kindelemente angewendet werden. | `.item { flex: 1 1 auto; }` |
 
 ```css
 /* Flex wachsen/schrumpfen */
@@ -504,39 +386,20 @@ Eigenschaften, die auf die Kindelemente angewendet werden.
 
 ### Grid Container
 
-Definieren Sie die Rasterstruktur und -eigenschaften.
+<!-- quick: grid-template-columns: repeat(3, 1fr); -->
 
-```css
-/* Grid aktivieren */
-.grid-container {
-  display: grid;
-}
-
-/* Spalten und Reihen definieren */
-.grid-container {
-  grid-template-columns: 1fr 2fr 1fr;
-  grid-template-rows: 100px auto 50px;
-}
-
-/* Grid-Abstände */
-.grid-container {
-  gap: 20px;
-  column-gap: 30px;
-  row-gap: 10px;
-}
-
-/* Benannte Grid-Bereiche */
-.grid-container {
-  grid-template-areas:
-    'header header header'
-    'sidebar main main'
-    'footer footer footer';
-}
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Grid aktivieren | `.grid-container { display: grid; }` |
+| Spalten und Reihen definieren | `.grid-container { grid-template-columns: 1fr 2fr 1fr; grid-template-rows: 100px auto 50px; }` |
+| Grid-Abstände | `.grid-container { gap: 20px; column-gap: 30px; row-gap: 10px; }` |
+| Benannte Grid-Bereiche | `.grid-container { grid-template-areas: 'header header header' 'sidebar main main' 'footer footer footer'; }` |
 
 ### Grid Items
 
-Positionieren und dimensionieren Sie Grid-Elemente.
+| Aufgabe | Syntax |
+| --- | --- |
+| Positionieren und dimensionieren Sie Grid-Elemente. | `.item { grid-column: 1 / 3; }` |
 
 ```css
 /* Grid-Positionierung */
@@ -572,45 +435,19 @@ Positionieren und dimensionieren Sie Grid-Elemente.
 
 ### Position Eigenschaft
 
-Steuern Sie das Positionierungsverhalten von Elementen.
-
-```css
-/* Statisch (Standard) */
-.element {
-  position: static;
-}
-
-/* Relative Positionierung */
-.element {
-  position: relative;
-  top: 20px;
-  left: 10px;
-}
-
-/* Absolute Positionierung */
-.element {
-  position: absolute;
-  top: 0;
-  right: 0;
-}
-
-/* Feste Positionierung */
-.navbar {
-  position: fixed;
-  top: 0;
-  width: 100%;
-}
-
-/* Sticky Positionierung */
-.sidebar {
-  position: sticky;
-  top: 20px;
-}
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Statisch (Standard) | `.element { position: static; }` |
+| Relative Positionierung | `.element { position: relative; top: 20px; left: 10px; }` |
+| Absolute Positionierung | `.element { position: absolute; top: 0; right: 0; }` |
+| Feste Positionierung | `.navbar { position: fixed; top: 0; width: 100%; }` |
+| Sticky Positionierung | `.sidebar { position: sticky; top: 20px; }` |
 
 ### Z-Index & Stapelreihenfolge
 
-Steuern Sie die Reihenfolge, in der sich Elemente überlagern, mithilfe von z-index und Stapelkontext.
+| Aufgabe | Syntax |
+| --- | --- |
+| Steuern Sie die Reihenfolge, in der sich Elemente überlagern, mithilfe von z-index und Stapelkontext. | `.overlay { position: fixed; z-index: 10; }` |
 
 ```css
 /* Stapelreihenfolge */
@@ -645,7 +482,11 @@ Steuern Sie die Reihenfolge, in der sich Elemente überlagern, mithilfe von z-in
 
 ### Media Queries
 
-Wenden Sie Stile basierend auf Geräte- oder Anzeigeeigenschaften an.
+<!-- quick: @media (width < 640px) { .nav { display: none; } } -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Wenden Sie Stile basierend auf Geräte- oder Anzeigeeigenschaften an. | `@media (max-width: 40rem) { main { padding: 1rem; } }` |
 
 ```css
 /* Mobile first Ansatz */
@@ -687,7 +528,10 @@ Wenden Sie Stile basierend auf Geräte- oder Anzeigeeigenschaften an.
 
 ### Responsive Einheiten
 
-Verwenden Sie relative Einheiten für flexible Layouts.
+| Aufgabe | Syntax |
+| --- | --- |
+| CSS Grid responsiv | `.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }` |
+| Flexbox responsiv | `.flex-container { display: flex; flex-wrap: wrap; }` |
 
 ```css
 /* Viewport-Einheiten */
@@ -731,7 +575,9 @@ h1 {
 
 ### CSS Übergänge (Transitions)
 
-Sanfte Änderungen zwischen Eigenschaftswerten.
+| Aufgabe | Syntax |
+| --- | --- |
+| Sanfte Änderungen zwischen Eigenschaftswerten. | `button { transition: color 150ms ease; }` |
 
 ```css
 /* Grundlegender Übergang */
@@ -764,7 +610,9 @@ Sanfte Änderungen zwischen Eigenschaftswerten.
 
 ### CSS Animationen
 
-Erstellen Sie komplexe Animationen mit Keyframes.
+| Aufgabe | Syntax |
+| --- | --- |
+| Erstellen Sie komplexe Animationen mit Keyframes. | `@keyframes fade { from { opacity: 0; } to { opacity: 1; } }` |
 
 ```css
 /* Keyframes definieren */
@@ -813,7 +661,13 @@ Erstellen Sie komplexe Animationen mit Keyframes.
 
 ### CSS Variablen
 
-Definieren und verwenden Sie benutzerdefinierte Eigenschaften für konsistentes Theming.
+<!-- quick: color: var(--ink, #222); -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Variablen verwenden | `.button { background-color: var(--primary-color); border-radius: var(--border-radius); }` |
+| Fallback-Werte | `.text { color: var(--text-color, #333); }` |
+| Lokale Variablen | `.card { --card-padding: 20px; padding: var(--card-padding); }` |
 
 ```css
 /* Variablen definieren */
@@ -844,7 +698,11 @@ Definieren und verwenden Sie benutzerdefinierte Eigenschaften für konsistentes 
 
 ### CSS Funktionen
 
-CSS verfügt über eine Reihe integrierter Funktionen für Berechnungen und dynamische Werte.
+| Aufgabe | Syntax |
+| --- | --- |
+| Calc Funktion | `.container { width: calc(100% - 40px); height: calc(100vh - 60px); }` |
+| Min/Max Funktionen | `.responsive { width: min(90%, 1200px); font-size: max(16px, 1.2vw); height: clamp(200px, 50vh, 400px); }` |
+| Farb-Funktionen | `.element { background-color: hsl(200, 50%, 50%); color: rgb(255, 87, 51); }` |
 
 ```css
 /* Calc Funktion */
@@ -882,7 +740,9 @@ CSS verfügt über eine Reihe integrierter Funktionen für Berechnungen und dyna
 
 ### CSS Organisation
 
-Strukturieren Sie Ihr CSS für Wartbarkeit.
+| Aufgabe | Syntax |
+| --- | --- |
+| Strukturieren Sie Ihr CSS für Wartbarkeit. | `.card__title { font-weight: 600; }` |
 
 ```css
 /* Sinnvolle Klassennamen verwenden */
@@ -927,7 +787,13 @@ Strukturieren Sie Ihr CSS für Wartbarkeit.
 
 ### Performance & Optimierung
 
-Schreiben Sie effizientes CSS für bessere Leistung.
+| Aufgabe | Syntax |
+| --- | --- |
+| Schlecht | `.header .nav ul li a { }` |
+| Gut | `.nav-link { }` |
+| Schlecht | `body div.container > p { }` |
+| Gut | `.content-text { }` |
+| Vendor-Präfixe gruppieren | `.element { -webkit-border-radius: 5px; -moz-border-radius: 5px; border-radius: 5px; }` |
 
 ```css
 /* Tiefes Nesting vermeiden */
@@ -967,7 +833,9 @@ body div.container > p {
 
 ### Browser DevTools
 
-CSS in Echtzeit inspizieren und ändern.
+| Aufgabe | Syntax |
+| --- | --- |
+| CSS in Echtzeit inspizieren und ändern. | `getComputedStyle(document.body).color` |
 
 ```css
 /* Häufige Debugging-Schritte */
@@ -980,7 +848,10 @@ CSS in Echtzeit inspizieren und ändern.
 
 ### Häufige CSS-Probleme
 
-Häufig auftretende Probleme beheben.
+| Aufgabe | Syntax |
+| --- | --- |
+| Floats löschen | `.clearfix::after { content: ''; display: table; clear: both; }` |
+| Sicherstellen, dass Elemente für z-index positioniert sind | `.element { position: relative; z-index: 1; }` |
 
 ```css
 /* Box-Modell Probleme */
@@ -1005,7 +876,9 @@ Häufig auftretende Probleme beheben.
 
 ### CSS Validierung
 
-Stellen Sie sicher, dass Ihr CSS Standards und Best Practices entspricht.
+| Aufgabe | Syntax |
+| --- | --- |
+| Stellen Sie sicher, dass Ihr CSS Standards und Best Practices entspricht. | `npx stylelint "**/*.css"` |
 
 ```css
 /* CSS-Validatoren verwenden */
@@ -1031,7 +904,9 @@ Stellen Sie sicher, dass Ihr CSS Standards und Best Practices entspricht.
 
 ### CSS-Präprozessoren
 
-Erweitern Sie CSS um Variablen, Verschachtelung und Funktionen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Erweitern Sie CSS um Variablen, Verschachtelung und Funktionen. | `$accent: teal;` |
 
 ```scss
 /* SCSS/Sass Beispiel */
@@ -1063,7 +938,9 @@ $border-radius: 8px;
 
 ### CSS-in-JS & Moderne Tools
 
-Moderne Ansätze zum Styling in Webanwendungen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Moderne Ansätze zum Styling in Webanwendungen. | `const styles = { color: 'teal' }` |
 
 ```css
 /* PostCSS Plugins */
@@ -1092,8 +969,7 @@ const Button = styled.button`
 
 ## Relevante Links
 
-- <router-link to="/html">HTML Spickzettel</router-link>
-- <router-link to="/javascript">JavaScript Spickzettel</router-link>
-- <router-link to="/react">React Spickzettel</router-link>
-- <router-link to="/web-development">Webentwicklung Spickzettel</router-link>
-````
+- [HTML Spickzettel](./html.md)
+- [JavaScript Spickzettel](./javascript.md)
+- [React Spickzettel](./react.md)
+- [Webentwicklung Spickzettel](./web-development.md)

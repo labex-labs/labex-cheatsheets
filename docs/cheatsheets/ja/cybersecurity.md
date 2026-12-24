@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'サイバーセキュリティチートシート | LabEx'
 description: 'この包括的なチートシートでサイバーセキュリティを学習。セキュリティ概念、脅威検出、脆弱性評価、ペネトレーションテスト、情報セキュリティのベストプラクティスのクイックリファレンス。'
 pdfUrl: '/cheatsheets/pdf/cybersecurity-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-サイバーセキュリティ チートシート
-</base-title>
+# サイバーセキュリティ チートシート
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ja/learn/cybersecurity">ハンズオンラボでサイバーセキュリティを学ぶ</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-ハンズオンラボと現実世界のシナリオを通じてサイバーセキュリティを学びましょう。LabEx は、脅威の特定、セキュリティ評価、システム強化、インシデント対応、監視技術を網羅した包括的なサイバーセキュリティコースを提供します。業界標準のツールとベストプラクティスを使用して、システムとデータをサイバー脅威から保護する方法を学びます。
-</base-disclaimer-content>
-</base-disclaimer>
+> [ハンズオンラボでサイバーセキュリティを学ぶ](https://labex.io/ja/learn/cybersecurity)
+>
+> ハンズオンラボと現実世界のシナリオを通じてサイバーセキュリティを学びましょう。LabEx は、脅威の特定、セキュリティ評価、システム強化、インシデント対応、監視技術を網羅した包括的なサイバーセキュリティコースを提供します。業界標準のツールとベストプラクティスを使用して、システムとデータをサイバー脅威から保護する方法を学びます。
 
 ## システムセキュリティの基礎
 
@@ -53,20 +45,16 @@ chmod -R 755 directory/
 ls -la
 ```
 
-<BaseQuiz id="cybersecurity-chmod-1" correct="C">
-  <template #question>
-    <code>chmod 644 file.txt</code> はファイルパーミッションをどのように設定しますか？
-  </template>
-  
-  <BaseQuizOption value="A">全ユーザーに読み取り、書き込み、実行</BaseQuizOption>
-  <BaseQuizOption value="B">所有者に読み取り、書き込み、他のユーザーに読み取り</BaseQuizOption>
-  <BaseQuizOption value="C" correct>所有者に読み取り、書き込み、グループと他のユーザーに読み取り</BaseQuizOption>
-  <BaseQuizOption value="D">全ユーザーに読み取りのみ</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>chmod 644</code> は、所有者 = 6 (rw-)、グループ = 4 (r--)、その他 = 4 (r--) を設定します。これは、すべてが読み取り可能だが、所有者のみが書き込み可能であるべきファイルに対する一般的なパーミッション設定です。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-chmod-1
+`chmod 644 file.txt` はファイルパーミッションをどのように設定しますか？
+
+- [ ] 全ユーザーに読み取り、書き込み、実行
+- [ ] 所有者に読み取り、書き込み、他のユーザーに読み取り
+- [x] 所有者に読み取り、書き込み、グループと他のユーザーに読み取り
+- [ ] 全ユーザーに読み取りのみ
+
+`chmod 644` は、所有者 = 6 (rw-)、グループ = 4 (r--)、その他 = 4 (r--) を設定します。これは、すべてが読み取り可能だが、所有者のみが書き込み可能であるべきファイルに対する一般的なパーミッション設定です。
+:::
 
 ### ネットワークセキュリティ設定
 
@@ -82,20 +70,16 @@ netstat -tuln
 sudo ss -tuln
 ```
 
-<BaseQuiz id="cybersecurity-firewall-1" correct="B">
-  <template #question>
-    <code>sudo ufw allow 22/tcp</code> は何を行いますか？
-  </template>
-  
-  <BaseQuizOption value="A">ポート 22 をブロックする</BaseQuizOption>
-  <BaseQuizOption value="B" correct>ポート 22 (SSH) への TCP トラフィックを許可する</BaseQuizOption>
-  <BaseQuizOption value="C">ポート 22 で UDP を有効にする</BaseQuizOption>
-  <BaseQuizOption value="D">ファイアウォールのステータスを表示する</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>ufw allow 22/tcp</code> は、ポート 22 (デフォルトの SSH ポート) への着信 TCP 接続を許可するファイアウォールルールを作成します。これはリモートサーバーアクセスに不可欠です。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-firewall-1
+`sudo ufw allow 22/tcp` は何を行いますか？
+
+- [ ] ポート 22 をブロックする
+- [x] ポート 22 (SSH) への TCP トラフィックを許可する
+- [ ] ポート 22 で UDP を有効にする
+- [ ] ファイアウォールのステータスを表示する
+
+`ufw allow 22/tcp` は、ポート 22 (デフォルトの SSH ポート) への着信 TCP 接続を許可するファイアウォールルールを作成します。これはリモートサーバーアクセスに不可欠です。
+:::
 
 ### システムアップデートとパッチ
 
@@ -137,20 +121,16 @@ sudo journalctl -f
 grep "Failed password" /var/log/auth.log
 ```
 
-<BaseQuiz id="cybersecurity-logs-1" correct="A">
-  <template #question>
-    <code>tail -f /var/log/auth.log</code> は何を行いますか？
-  </template>
-  
-  <BaseQuizOption value="A" correct>認証ログファイルをリアルタイムで追跡する</BaseQuizOption>
-  <BaseQuizOption value="B">ログイン失敗のみを表示する</BaseQuizOption>
-  <BaseQuizOption value="C">古いログエントリを削除する</BaseQuizOption>
-  <BaseQuizOption value="D">ログファイルをアーカイブする</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-f</code> フラグにより <code>tail</code> はファイルを追跡し、新しいログエントリが書き込まれると同時に表示します。これは認証イベントやセキュリティインシデントのリアルタイム監視に役立ちます。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-logs-1
+`tail -f /var/log/auth.log` は何を行いますか？
+
+- [x] 認証ログファイルをリアルタイムで追跡する
+- [ ] ログイン失敗のみを表示する
+- [ ] 古いログエントリを削除する
+- [ ] ログファイルをアーカイブする
+
+`-f` フラグにより `tail` はファイルを追跡し、新しいログエントリが書き込まれると同時に表示します。これは認証イベントやセキュリティインシデントのリアルタイム監視に役立ちます。
+:::
 
 ## パスワードセキュリティと認証
 
@@ -809,11 +789,11 @@ sudo apt update && sudo apt install elasticsearch
 
 ## 関連リンク
 
-- <router-link to="/linux">Linux チートシート</router-link>
-- <router-link to="/shell">Shell チートシート</router-link>
-- <router-link to="/kali">Kali Linux チートシート</router-link>
-- <router-link to="/nmap">Nmap チートシート</router-link>
-- <router-link to="/wireshark">Wireshark チートシート</router-link>
-- <router-link to="/hydra">Hydra チートシート</router-link>
-- <router-link to="/devops">DevOps チートシート</router-link>
-- <router-link to="/git">Git チートシート</router-link>
+- [Linux チートシート](./linux.md)
+- [Shell チートシート](./shell.md)
+- [Kali Linux チートシート](./kali.md)
+- [Nmap チートシート](./nmap.md)
+- [Wireshark チートシート](./wireshark.md)
+- [Hydra チートシート](./hydra.md)
+- [DevOps チートシート](./devops.md)
+- [Git チートシート](./git.md)

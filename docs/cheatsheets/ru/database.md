@@ -1,84 +1,57 @@
 ---
+reference: syntax
 title: 'Шпаргалка по командам SQL | LabEx'
 description: 'Шпаргалка по командам SQL для работы с базами данных. Быстрый справочник по CREATE, SELECT, INSERT, UPDATE, DELETE, JOIN, GROUP BY, индексам, транзакциям, пользователям, резервным копиям и лучшим практикам SQL.'
 pdfUrl: '/cheatsheets/pdf/database-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Шпаргалка по командам SQL
-</base-title>
+# Шпаргалка по командам SQL
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ru/learn/database">Практикуйте команды SQL в лабораториях</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Используйте эту шпаргалку по командам SQL как практический справочник по созданию баз, проектированию таблиц, запросам, JOIN, агрегациям, индексам, транзакциям, правам пользователей, резервному копированию и оптимизации запросов.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Практикуйте команды SQL в лабораториях](https://labex.io/ru/learn/database)
+>
+> Используйте эту шпаргалку по командам SQL как практический справочник по созданию баз, проектированию таблиц, запросам, JOIN, агрегациям, индексам, транзакциям, правам пользователей, резервному копированию и оптимизации запросов.
 
 ## Создание и управление базами данных
 
 ### Создать базу данных: `CREATE DATABASE`
 
-Создайте новую базу данных для хранения ваших данных.
+| Действие | Синтаксис |
+| --- | --- |
+| Создать новую базу данных | `CREATE DATABASE company_db;` |
+| Создать базу данных с набором символов | `CREATE DATABASE company_db CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;` |
+| Использовать базу данных | `USE company_db;` |
 
-```sql
--- Создать новую базу данных
-CREATE DATABASE company_db;
--- Создать базу данных с набором символов
-CREATE DATABASE company_db
-CHARACTER SET utf8mb4
-COLLATE utf8mb4_general_ci;
--- Использовать базу данных
-USE company_db;
-```
+:::quiz database-create-1
+Что делает команда `CREATE DATABASE company_db`?
 
-<BaseQuiz id="database-create-1" correct="A">
-  <template #question>
-    Что делает команда <code>CREATE DATABASE company_db</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Создает новую пустую базу данных с именем company_db</BaseQuizOption>
-  <BaseQuizOption value="B">Создает таблицу в базе данных</BaseQuizOption>
-  <BaseQuizOption value="C">Удаляет базу данных</BaseQuizOption>
-  <BaseQuizOption value="D">Создает резервную копию базы данных</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>CREATE DATABASE</code> создает новую пустую базу данных. После создания необходимо использовать <code>USE</code> для ее выбора, а затем создавать в ней таблицы.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [x] Создает новую пустую базу данных с именем company_db
+- [ ] Создает таблицу в базе данных
+- [ ] Удаляет базу данных
+- [ ] Создает резервную копию базы данных
+
+`CREATE DATABASE` создает новую пустую базу данных. После создания необходимо использовать `USE` для ее выбора, а затем создавать в ней таблицы.
+:::
 
 ### Показать базы данных: `SHOW DATABASES`
 
-Вывести список всех доступных баз данных на сервере.
-
-```sql
--- Вывести список всех баз данных
-SHOW DATABASES;
--- Показать информацию о базе данных
-SELECT SCHEMA_NAME FROM
-INFORMATION_SCHEMA.SCHEMATA;
--- Показать текущую базу данных
-SELECT DATABASE();
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Вывести список всех баз данных | `SHOW DATABASES;` |
+| Показать информацию о базе данных | `SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA;` |
+| Показать текущую базу данных | `SELECT DATABASE();` |
 
 ### Удалить базу данных: `DROP DATABASE`
 
-Окончательно удалить всю базу данных.
-
-```sql
--- Удалить базу данных (будьте осторожны!)
-DROP DATABASE old_company_db;
--- Удалить базу данных, если она существует
-DROP DATABASE IF EXISTS old_company_db;
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Удалить базу данных (будьте осторожны!) | `DROP DATABASE old_company_db;` |
+| Удалить базу данных, если она существует | `DROP DATABASE IF EXISTS old_company_db;` |
 
 ### Резервное копирование базы данных: `mysqldump`
 
-Создайте резервные копии вашей базы данных.
+| Действие | Синтаксис |
+| --- | --- |
+| Создайте резервные копии вашей базы данных. | `mysqldump -u root -p mydb > backup.sql` |
 
 ```sql
 -- Резервное копирование через командную строку
@@ -89,37 +62,26 @@ mysql -u username -p database_name < backup.sql
 
 ### Пользователи базы данных: `CREATE USER`
 
-Управление учетными записями пользователей базы данных и разрешениями.
-
-```sql
--- Создать нового пользователя
-CREATE USER 'newuser'@'localhost' IDENTIFIED BY
-'password';
--- Предоставить привилегии
-GRANT SELECT, INSERT ON company_db.* TO
-'newuser'@'localhost';
--- Показать привилегии пользователя
-SHOW GRANTS FOR 'newuser'@'localhost';
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Создать нового пользователя | `CREATE USER 'newuser'@'localhost' IDENTIFIED BY 'password';` |
+| Предоставить привилегии | `GRANT SELECT, INSERT ON company_db.* TO 'newuser'@'localhost';` |
+| Показать привилегии пользователя | `SHOW GRANTS FOR 'newuser'@'localhost';` |
 
 ### Информация о базе данных: `INFORMATION_SCHEMA`
 
-Запрос метаданных и информации о структуре базы данных.
-
-```sql
--- Показать все таблицы
-SELECT TABLE_NAME FROM
-INFORMATION_SCHEMA.TABLES
-WHERE TABLE_SCHEMA = 'company_db';
--- Показать столбцы таблицы
-DESCRIBE employees;
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Показать все таблицы | `SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = 'company_db';` |
+| Показать столбцы таблицы | `DESCRIBE employees;` |
 
 ## Структура и информация о таблицах
 
 ### Создать таблицу: `CREATE TABLE`
 
-Определите новые таблицы со столбцами и типами данных.
+| Действие | Синтаксис |
+| --- | --- |
+| Определите новые таблицы со столбцами и типами данных. | `CREATE TABLE users (id INT PRIMARY KEY, name VARCHAR(80));` |
 
 ```sql
 -- Создание базовой таблицы
@@ -139,58 +101,40 @@ SHOW COLUMNS FROM employees;
 
 ### Изменить таблицу: `ALTER TABLE`
 
-Измените структуру и столбцы существующей таблицы.
+| Действие | Синтаксис |
+| --- | --- |
+| Добавить новый столбец | `ALTER TABLE employees ADD COLUMN phone VARCHAR(15);` |
+| Изменить тип столбца | `ALTER TABLE employees MODIFY COLUMN salary DECIMAL(12,2);` |
+| Удалить столбец | `ALTER TABLE employees DROP COLUMN phone;` |
+| Переименовать таблицу | `RENAME TABLE employees TO staff;` |
 
-```sql
--- Добавить новый столбец
-ALTER TABLE employees ADD
-COLUMN phone VARCHAR(15);
--- Изменить тип столбца
-ALTER TABLE employees MODIFY
-COLUMN salary DECIMAL(12,2);
--- Удалить столбец
-ALTER TABLE employees DROP
-COLUMN phone;
--- Переименовать таблицу
-RENAME TABLE employees TO staff;
-```
+:::quiz database-alter-1
+Что делает команда `ALTER TABLE employees ADD COLUMN phone VARCHAR(15)`?
 
-<BaseQuiz id="database-alter-1" correct="C">
-  <template #question>
-    Что делает команда <code>ALTER TABLE employees ADD COLUMN phone VARCHAR(15)</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Удаляет столбец phone</BaseQuizOption>
-  <BaseQuizOption value="B">Изменяет столбец phone</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Добавляет новый столбец с именем phone в таблицу employees</BaseQuizOption>
-  <BaseQuizOption value="D">Переименовывает таблицу</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>ALTER TABLE ... ADD COLUMN</code> добавляет новый столбец в существующую таблицу. Новый столбец будет добавлен с указанным типом данных и будет иметь значение NULL для существующих строк, если не указано значение по умолчанию.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Удаляет столбец phone
+- [ ] Изменяет столбец phone
+- [x] Добавляет новый столбец с именем phone в таблицу employees
+- [ ] Переименовывает таблицу
+
+`ALTER TABLE ... ADD COLUMN` добавляет новый столбец в существующую таблицу. Новый столбец будет добавлен с указанным типом данных и будет иметь значение NULL для существующих строк, если не указано значение по умолчанию.
+:::
 
 ### Информация о таблице: `SHOW`
 
-Получите подробную информацию о таблицах и их свойствах.
-
-```sql
--- Показать все таблицы
-SHOW TABLES;
--- Показать структуру таблицы
-SHOW CREATE TABLE employees;
--- Показать статус таблицы
-SHOW TABLE STATUS LIKE
-'employees';
--- Подсчитать строки в таблице
-SELECT COUNT(*) FROM employees;
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Показать все таблицы | `SHOW TABLES;` |
+| Показать структуру таблицы | `SHOW CREATE TABLE employees;` |
+| Показать статус таблицы | `SHOW TABLE STATUS LIKE 'employees';` |
+| Подсчитать строки в таблице | `SELECT COUNT(*) FROM employees;` |
 
 ## Манипулирование данными и операции CRUD
 
 ### Вставить данные: `INSERT INTO`
 
-Добавьте новые записи в ваши таблицы.
+| Действие | Синтаксис |
+| --- | --- |
+| Добавьте новые записи в ваши таблицы. | `INSERT INTO users (id, name) VALUES (1, 'Ada');` |
 
 ```sql
 -- Вставить одну запись
@@ -212,7 +156,10 @@ SELECT * FROM employees WHERE department =
 
 ### Обновить данные: `UPDATE`
 
-Измените существующие записи в таблицах.
+| Действие | Синтаксис |
+| --- | --- |
+| Обновить одну запись | `UPDATE employees SET salary = 85000.00, department = 'Senior Engineering' WHERE id = 1;` |
+| Обновить с помощью JOIN | `UPDATE employees e JOIN departments d ON e.department = d.name SET e.salary = e.salary + d.bonus;` |
 
 ```sql
 -- Обновить одну запись
@@ -231,7 +178,10 @@ SET e.salary = e.salary + d.bonus;
 
 ### Удалить данные: `DELETE FROM`
 
-Удалите записи из таблиц.
+| Действие | Синтаксис |
+| --- | --- |
+| Удалить определенные записи | `DELETE FROM employees WHERE department = 'Temporary';` |
+| Очистить таблицу (быстрее для всех записей) | `TRUNCATE TABLE temp_employees;` |
 
 ```sql
 -- Удалить определенные записи
@@ -246,7 +196,9 @@ TRUNCATE TABLE temp_employees;
 
 ### Заменить данные: `REPLACE INTO`
 
-Вставить или обновить записи на основе первичного ключа.
+| Действие | Синтаксис |
+| --- | --- |
+| Вставить или обновить записи на основе первичного ключа. | `REPLACE INTO users (id, name) VALUES (1, 'Ada');` |
 
 ```sql
 -- Заменить запись (вставить или обновить)
@@ -263,114 +215,76 @@ ON DUPLICATE KEY UPDATE salary = VALUES(salary);
 
 ### Базовый SELECT: `SELECT`
 
-Извлечение данных из таблиц базы данных.
+<!-- quick: SELECT id, name FROM users; -->
 
-```sql
--- Выбрать все столбцы
-SELECT * FROM employees;
--- Выбрать определенные столбцы
-SELECT name, email, salary FROM employees;
--- Выбрать с псевдонимом
-SELECT name AS employee_name, salary AS
-annual_salary
-FROM employees;
--- Выбрать уникальные значения
-SELECT DISTINCT department FROM employees;
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Выбрать все столбцы | `SELECT * FROM employees;` |
+| Выбрать определенные столбцы | `SELECT name, email, salary FROM employees;` |
+| Выбрать с псевдонимом | `SELECT name AS employee_name, salary AS annual_salary FROM employees;` |
+| Выбрать уникальные значения | `SELECT DISTINCT department FROM employees;` |
 
 ### Фильтрация данных: `WHERE`
 
-Применение условий для фильтрации результатов запроса.
+<!-- quick: SELECT * FROM users WHERE id = 1; -->
 
-```sql
--- Базовые условия
-SELECT * FROM employees WHERE salary > 70000;
--- Несколько условий
-SELECT * FROM employees
-WHERE department = 'Engineering' AND salary > 75000;
--- Сопоставление с шаблоном
-SELECT * FROM employees WHERE name LIKE 'John%';
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Базовые условия | `SELECT * FROM employees WHERE salary > 70000;` |
+| Несколько условий | `SELECT * FROM employees WHERE department = 'Engineering' AND salary > 75000;` |
+| Сопоставление с шаблоном | `SELECT * FROM employees WHERE name LIKE 'John%';` |
+| Диапазонные запросы | `SELECT * FROM employees WHERE hire_date BETWEEN '2023-01-01' AND '2023-12-31';` |
 
-<BaseQuiz id="database-where-1" correct="C">
-  <template #question>
-    Что соответствует <code>LIKE 'John%'</code> в предложении WHERE?
-  </template>
-  
-  <BaseQuizOption value="A">Только точные совпадения с "John"</BaseQuizOption>
-  <BaseQuizOption value="B">Значения, оканчивающиеся на "John"</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Значения, начинающиеся с "John"</BaseQuizOption>
-  <BaseQuizOption value="D">Значения, содержащие "John" где-либо</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Символ подстановки <code>%</code> в SQL соответствует любой последовательности символов. <code>LIKE 'John%'</code> соответствует любому значению, начинающемуся с "John", например, "John", "Johnny", "Johnson" и т. д.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz database-where-1
+Что соответствует `LIKE 'John%'` в предложении WHERE?
 
-```sql
--- Диапазонные запросы
-SELECT * FROM employees
-WHERE hire_date BETWEEN '2023-01-01' AND '2023-12-
-31';
-```
+- [ ] Только точные совпадения с "John"
+- [ ] Значения, оканчивающиеся на "John"
+- [x] Значения, начинающиеся с "John"
+- [ ] Значения, содержащие "John" где-либо
+
+Символ подстановки `%` в SQL соответствует любой последовательности символов. `LIKE 'John%'` соответствует любому значению, начинающемуся с "John", например, "John", "Johnny", "Johnson" и т. д.
+:::
 
 ### Сортировка данных: `ORDER BY`
 
-Сортировка результатов запроса по возрастанию или убыванию.
+<!-- quick: SELECT * FROM users ORDER BY name; -->
 
-```sql
--- Сортировка по одному столбцу
-SELECT * FROM employees ORDER BY salary DESC;
--- Сортировка по нескольким столбцам
-SELECT * FROM employees
-ORDER BY department ASC, salary DESC;
--- Сортировка с LIMIT
-SELECT * FROM employees
-ORDER BY hire_date DESC LIMIT 10;
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Сортировка по одному столбцу | `SELECT * FROM employees ORDER BY salary DESC;` |
+| Сортировка по нескольким столбцам | `SELECT * FROM employees ORDER BY department ASC, salary DESC;` |
+| Сортировка с LIMIT | `SELECT * FROM employees ORDER BY hire_date DESC LIMIT 10;` |
 
 ### Ограничение результатов: `LIMIT`
 
-Управление количеством возвращаемых записей.
+<!-- quick: SELECT * FROM users LIMIT 10; -->
 
-```sql
--- Ограничить количество результатов
-SELECT * FROM employees LIMIT 5;
--- Пагинация с OFFSET
-SELECT * FROM employees
-ORDER BY id LIMIT 10 OFFSET 20;
--- Топ N результатов
-SELECT * FROM employees
-ORDER BY salary DESC LIMIT 5;
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Ограничить количество результатов | `SELECT * FROM employees LIMIT 5;` |
+| Пагинация с OFFSET | `SELECT * FROM employees ORDER BY id LIMIT 10 OFFSET 20;` |
+| Топ N результатов | `SELECT * FROM employees ORDER BY salary DESC LIMIT 5;` |
 
 ## Расширенные запросы
 
 ### Агрегатные функции: `COUNT`, `SUM`, `AVG`
 
-Выполнение вычислений над группами данных.
+<!-- quick: SELECT COUNT(*) FROM users; -->
 
-```sql
--- Подсчет записей
-SELECT COUNT(*) FROM employees;
--- Сумма и среднее
-SELECT SUM(salary) as total_payroll, AVG(salary) as
-avg_salary
-FROM employees;
--- Статистика по группам
-SELECT department, COUNT(*) as employee_count,
-AVG(salary) as avg_salary
-FROM employees GROUP BY department;
--- Предложение HAVING для фильтрации групп
-SELECT department, COUNT(*) as count
-FROM employees
-GROUP BY department
-HAVING COUNT(*) > 5;
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Подсчет записей | `SELECT COUNT(*) FROM employees;` |
+| Сумма и среднее | `SELECT SUM(salary) as total_payroll, AVG(salary) as avg_salary FROM employees;` |
+| Статистика по группам | `SELECT department, COUNT(*) as employee_count, AVG(salary) as avg_salary FROM employees GROUP BY department;` |
+| Предложение HAVING для фильтрации групп | `SELECT department, COUNT(*) as count FROM employees GROUP BY department HAVING COUNT(*) > 5;` |
 
 ### Подзапросы: Вложенные запросы
 
-Использование запросов внутри других запросов для сложных операций.
+| Действие | Синтаксис |
+| --- | --- |
+| Подзапрос в предложении WHERE | `SELECT * FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);` |
+| Подзапрос с IN | `SELECT * FROM employees WHERE department IN ( SELECT name FROM departments WHERE budget > 100000 );` |
 
 ```sql
 -- Подзапрос в предложении WHERE
@@ -392,7 +306,12 @@ WHERE salary > (
 
 ### Объединение таблиц: `JOIN`
 
-Объединение данных из нескольких таблиц.
+<!-- quick: SELECT u.name FROM users u JOIN orders o ON u.id = o.user_id; -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Внутреннее соединение (INNER JOIN) | `SELECT e.name, e.salary, d.department_name FROM employees e INNER JOIN departments d ON e.department = d.id;` |
+| Левое соединение (LEFT JOIN) | `SELECT e.name, d.department_name FROM employees e LEFT JOIN departments d ON e.department = d.id;` |
 
 ```sql
 -- Внутреннее соединение (INNER JOIN)
@@ -412,49 +331,26 @@ LEFT JOIN projects p ON e.id = p.employee_id;
 
 ### Оконные функции: Расширенная аналитика
 
-Выполнение вычислений по связанным строкам.
-
-```sql
--- Нумерация строк
-SELECT name, salary,
-    ROW_NUMBER() OVER (ORDER BY salary DESC) as rank
-FROM employees;
--- Накопительные суммы
-SELECT name, salary,
-    SUM(salary) OVER (ORDER BY hire_date) as
-running_total
-FROM employees;
--- Разделение по группам
-SELECT name, department, salary,
-    AVG(salary) OVER (PARTITION BY department) as
-dept_avg
-FROM employees;
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Нумерация строк | `SELECT name, salary, ROW_NUMBER() OVER (ORDER BY salary DESC) as rank FROM employees;` |
+| Накопительные суммы | `SELECT name, salary, SUM(salary) OVER (ORDER BY hire_date) as running_total FROM employees;` |
+| Разделение по группам | `SELECT name, department, salary, AVG(salary) OVER (PARTITION BY department) as dept_avg FROM employees;` |
 
 ## Ограничения и целостность базы данных
 
 ### Первичные ключи: `PRIMARY KEY`
 
-Обеспечение уникальной идентификации каждой записи.
-
-```sql
--- Первичный ключ из одного столбца
-CREATE TABLE employees (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100)
-);
--- Составной первичный ключ
-CREATE TABLE order_items (
-    order_id INT,
-    product_id INT,
-    quantity INT,
-    PRIMARY KEY (order_id, product_id)
-);
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Первичный ключ из одного столбца | `CREATE TABLE employees ( id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) );` |
+| Составной первичный ключ | `CREATE TABLE order_items ( order_id INT, product_id INT, quantity INT, PRIMARY KEY (order_id, product_id) );` |
 
 ### Внешние ключи: `FOREIGN KEY`
 
-Поддержание ссылочной целостности между таблицами.
+| Действие | Синтаксис |
+| --- | --- |
+| Поддержание ссылочной целостности между таблицами. | `FOREIGN KEY (user_id) REFERENCES users(id)` |
 
 ```sql
 -- Добавить ограничение внешнего ключа
@@ -472,99 +368,60 @@ departments(id);
 
 ### Уникальные ограничения: `UNIQUE`
 
-Предотвращение дублирования значений в столбцах.
-
-```sql
--- Уникальное ограничение для одного столбца
-ALTER TABLE employees
-ADD CONSTRAINT unique_email UNIQUE (email);
--- Составное уникальное ограничение
-ALTER TABLE employees
-ADD CONSTRAINT unique_name_dept UNIQUE (name,
-department);
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Уникальное ограничение для одного столбца | `ALTER TABLE employees ADD CONSTRAINT unique_email UNIQUE (email);` |
+| Составное уникальное ограничение | `ALTER TABLE employees ADD CONSTRAINT unique_name_dept UNIQUE (name, department);` |
 
 ### Ограничения проверки: `CHECK`
 
-Принудительное применение бизнес-правил и проверки данных.
-
-```sql
--- Простое ограничение проверки
-ALTER TABLE employees
-ADD CONSTRAINT check_salary CHECK (salary > 0);
--- Сложное ограничение проверки
-ALTER TABLE employees
-ADD CONSTRAINT check_age
-CHECK (YEAR(CURDATE()) - YEAR(birth_date) >= 18);
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Простое ограничение проверки | `ALTER TABLE employees ADD CONSTRAINT check_salary CHECK (salary > 0);` |
+| Сложное ограничение проверки | `ALTER TABLE employees ADD CONSTRAINT check_age CHECK (YEAR(CURDATE()) - YEAR(birth_date) >= 18);` |
 
 ## Производительность и оптимизация базы данных
 
 ### Индексы: `CREATE INDEX`
 
-Ускорение выборки данных с помощью индексов базы данных.
-
-```sql
--- Создать индекс по одному столбцу
-CREATE INDEX idx_employee_name ON
-employees(name);
--- Составной индекс
-CREATE INDEX idx_dept_salary ON
-employees(department, salary);
--- Уникальный индекс
-CREATE UNIQUE INDEX idx_employee_email ON
-employees(email);
--- Показать индексы таблицы
-SHOW INDEX FROM employees;
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Создать индекс по одному столбцу | `CREATE INDEX idx_employee_name ON employees(name);` |
+| Составной индекс | `CREATE INDEX idx_dept_salary ON employees(department, salary);` |
+| Уникальный индекс | `CREATE UNIQUE INDEX idx_employee_email ON employees(email);` |
+| Показать индексы таблицы | `SHOW INDEX FROM employees;` |
 
 ### Оптимизация запросов: `EXPLAIN`
 
-Анализ и оптимизация производительности запросов.
-
-```sql
--- Анализ плана выполнения запроса
-EXPLAIN SELECT * FROM employees WHERE salary >
-75000;
--- Детальный анализ
-EXPLAIN ANALYZE SELECT e.name, d.department_name
-FROM employees e
-JOIN departments d ON e.department = d.id;
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Анализ плана выполнения запроса | `EXPLAIN SELECT * FROM employees WHERE salary > 75000;` |
+| Детальный анализ | `EXPLAIN ANALYZE SELECT e.name, d.department_name FROM employees e JOIN departments d ON e.department = d.id;` |
 
 ### Мониторинг производительности
 
-Мониторинг производительности базы данных и выявление узких мест.
-
-```sql
--- Показать выполняющиеся процессы
-SHOW PROCESSLIST;
--- Показать статус базы данных
-SHOW STATUS LIKE 'Slow_queries';
--- Информация об индексе кэша запросов
-SHOW STATUS LIKE 'Qcache%';
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Показать выполняющиеся процессы | `SHOW PROCESSLIST;` |
+| Показать статус базы данных | `SHOW STATUS LIKE 'Slow_queries';` |
+| Информация об индексе кэша запросов | `SHOW STATUS LIKE 'Qcache%';` |
 
 ### Обслуживание базы данных
 
-Регулярные задачи обслуживания для оптимальной производительности.
-
-```sql
--- Оптимизация таблицы
-OPTIMIZE TABLE employees;
--- Анализ статистики таблицы
-ANALYZE TABLE employees;
--- Проверка целостности таблицы
-CHECK TABLE employees;
--- Восстановление таблицы при необходимости
-REPAIR TABLE employees;
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Оптимизация таблицы | `OPTIMIZE TABLE employees;` |
+| Анализ статистики таблицы | `ANALYZE TABLE employees;` |
+| Проверка целостности таблицы | `CHECK TABLE employees;` |
+| Восстановление таблицы при необходимости | `REPAIR TABLE employees;` |
 
 ## Импорт/Экспорт данных
 
 ### Импорт данных: `LOAD DATA`
 
-Импорт данных из внешних файлов в таблицы базы данных.
+| Действие | Синтаксис |
+| --- | --- |
+| Импорт данных из внешних файлов в таблицы базы данных. | `LOAD DATA LOCAL INFILE 'data.csv' INTO TABLE users FIELDS TERMINATED BY ',';` |
 
 ```sql
 -- Импорт из CSV файла
@@ -580,7 +437,9 @@ INTO TABLE employees (name, email, salary);
 
 ### Экспорт данных: `SELECT INTO`
 
-Экспорт результатов запроса во внешние файлы.
+| Действие | Синтаксис |
+| --- | --- |
+| Экспорт результатов запроса во внешние файлы. | `SELECT * FROM users INTO OUTFILE '/tmp/users.csv' FIELDS TERMINATED BY ',';` |
 
 ```sql
 -- Экспорт в CSV файл
@@ -596,22 +455,17 @@ database_name table_name
 
 ### Миграция данных: Между базами данных
 
-Перемещение данных между различными системами баз данных.
-
-```sql
--- Создать таблицу по существующей структуре
-CREATE TABLE employees_backup LIKE employees;
--- Скопировать данные между таблицами
-INSERT INTO employees_backup SELECT * FROM
-employees;
--- Миграция с условиями
-INSERT INTO new_employees
-SELECT * FROM old_employees WHERE active = 1;
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Создать таблицу по существующей структуре | `CREATE TABLE employees_backup LIKE employees;` |
+| Скопировать данные между таблицами | `INSERT INTO employees_backup SELECT * FROM employees;` |
+| Миграция с условиями | `INSERT INTO new_employees SELECT * FROM old_employees WHERE active = 1;` |
 
 ### Массовые операции
 
-Эффективная обработка крупномасштабных операций с данными.
+| Действие | Синтаксис |
+| --- | --- |
+| Эффективная обработка крупномасштабных операций с данными. | `INSERT INTO users (id, name) VALUES (1, 'Ada'), (2, 'Sam');` |
 
 ```sql
 -- Массовая вставка с INSERT IGNORE
@@ -627,40 +481,27 @@ department = 'Sales';
 
 ### Управление пользователями: `CREATE USER`
 
-Создание и управление учетными записями пользователей базы данных.
-
-```sql
--- Создать пользователя с паролем
-CREATE USER 'app_user'@'localhost' IDENTIFIED BY
-'secure_password';
--- Создать пользователя для определенного хоста
-CREATE USER 'remote_user'@'192.168.1.%' IDENTIFIED
-BY 'password';
--- Удалить пользователя
-DROP USER 'old_user'@'localhost';
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Создать пользователя с паролем | `CREATE USER 'app_user'@'localhost' IDENTIFIED BY 'secure_password';` |
+| Создать пользователя для определенного хоста | `CREATE USER 'remote_user'@'192.168.1.%' IDENTIFIED BY 'password';` |
+| Удалить пользователя | `DROP USER 'old_user'@'localhost';` |
 
 ### Разрешения: `GRANT` & `REVOKE`
 
-Управление доступом к объектам базы данных и операциям.
-
-```sql
--- Предоставить определенные привилегии
-GRANT SELECT, INSERT ON company_db.employees TO
-'app_user'@'localhost';
--- Предоставить все привилегии
-GRANT ALL PRIVILEGES ON company_db.* TO
-'admin_user'@'localhost';
--- Отозвать привилегии
-REVOKE INSERT ON company_db.employees FROM
-'app_user'@'localhost';
--- Показать права пользователя
-SHOW GRANTS FOR 'app_user'@'localhost';
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Предоставить определенные привилегии | `GRANT SELECT, INSERT ON company_db.employees TO 'app_user'@'localhost';` |
+| Предоставить все привилегии | `GRANT ALL PRIVILEGES ON company_db.* TO 'admin_user'@'localhost';` |
+| Отозвать привилегии | `REVOKE INSERT ON company_db.employees FROM 'app_user'@'localhost';` |
+| Показать права пользователя | `SHOW GRANTS FOR 'app_user'@'localhost';` |
 
 ### Роли базы данных
 
-Организация разрешений с использованием ролей базы данных.
+| Действие | Синтаксис |
+| --- | --- |
+| Создать роль (MySQL 8.0+) | `CREATE ROLE 'app_read_role', 'app_write_role';` |
+| Назначить роль пользователю | `GRANT 'app_read_role' TO 'readonly_user'@'localhost';` |
 
 ```sql
 -- Создать роль (MySQL 8.0+)
@@ -675,7 +516,9 @@ GRANT 'app_read_role' TO 'readonly_user'@'localhost';
 
 ### Предотвращение SQL-инъекций
 
-Защита от распространенных уязвимостей безопасности.
+| Действие | Синтаксис |
+| --- | --- |
+| Защита от распространенных уязвимостей безопасности. | `SELECT * FROM users WHERE id = ?;` |
 
 ```sql
 -- Использование подготовленных операторов (на уровне приложения)
@@ -690,7 +533,9 @@ GRANT 'app_read_role' TO 'readonly_user'@'localhost';
 
 ### Установка MySQL
 
-Популярная реляционная база данных с открытым исходным кодом.
+| Действие | Синтаксис |
+| --- | --- |
+| Популярная реляционная база данных с открытым исходным кодом. | `sudo apt install mysql-server` |
 
 ```bash
 # Ubuntu/Debian
@@ -705,7 +550,9 @@ sudo mysql_secure_installation
 
 ### Установка PostgreSQL
 
-Передовая реляционная база данных с открытым исходным кодом.
+| Действие | Синтаксис |
+| --- | --- |
+| Передовая реляционная база данных с открытым исходным кодом. | `sudo apt install postgresql` |
 
 ```bash
 # Ubuntu/Debian
@@ -722,7 +569,10 @@ PASSWORD 'mypassword';
 
 ### Настройка SQLite
 
-Легковесная база данных на основе файлов.
+| Действие | Синтаксис |
+| --- | --- |
+| Установить SQLite | `sudo apt install sqlite3` |
+| Создать файл базы данных | `sqlite3 mydatabase.db` |
 
 ```bash
 # Установить SQLite
@@ -740,7 +590,9 @@ sqlite3 mydatabase.db
 
 ### Конфигурация MySQL
 
-Ключевые параметры конфигурации MySQL.
+| Действие | Синтаксис |
+| --- | --- |
+| Ключевые параметры конфигурации MySQL. | `SHOW VARIABLES LIKE 'max_connections';` |
 
 ```sql
 -- Конфигурационный файл my.cnf
@@ -757,7 +609,10 @@ SHOW STATUS LIKE 'Connections';
 
 ### Управление соединениями
 
-Управление соединениями с базой данных и их пулами.
+| Действие | Синтаксис |
+| --- | --- |
+| Показать текущие соединения | `SHOW PROCESSLIST;` |
+| Завершить конкретное соединение | `KILL CONNECTION 123;` |
 
 ```sql
 -- Показать текущие соединения
@@ -771,7 +626,9 @@ SET SESSION interactive_timeout = 600;
 
 ### Настройка резервного копирования
 
-Настройка автоматического резервного копирования базы данных.
+| Действие | Синтаксис |
+| --- | --- |
+| Настройка автоматического резервного копирования базы данных. | `mysqldump --single-transaction -u root -p mydb > backup.sql` |
 
 ```bash
 # Скрипт автоматического резервного копирования
@@ -785,7 +642,9 @@ backup_$DATE.sql
 
 ### Мониторинг и логирование
 
-Мониторинг активности и производительности базы данных.
+| Действие | Синтаксис |
+| --- | --- |
+| Мониторинг активности и производительности базы данных. | `SHOW PROCESSLIST;` |
 
 ```sql
 -- Настройка восстановления на момент времени
@@ -806,7 +665,10 @@ GROUP BY table_schema;
 
 ### Лучшие практики написания запросов
 
-Пишите чистые, эффективные и читаемые SQL-запросы.
+| Действие | Синтаксис |
+| --- | --- |
+| Использовать осмысленные псевдонимы таблиц | `SELECT e.name, d.department_name FROM employees e JOIN departments d ON e.dept_id = d.id;` |
+| Указывать имена столбцов вместо SELECT * | `SELECT name, email, salary FROM employees;` |
 
 ```sql
 -- Использовать осмысленные псевдонимы таблиц
@@ -826,28 +688,19 @@ CURRENT_TIMESTAMP
 
 ### Советы по оптимизации производительности
 
-Оптимизируйте запросы для лучшей производительности базы данных.
-
-```sql
--- Использовать индексы для часто запрашиваемых столбцов
-CREATE INDEX idx_employee_dept ON
-employees(department);
--- Ограничивать наборы результатов, когда это возможно
-SELECT name FROM employees WHERE active = 1 LIMIT
-100;
--- Использовать EXISTS вместо IN для подзапросов
-SELECT * FROM customers c
-WHERE EXISTS (SELECT 1 FROM orders o WHERE
-o.customer_id = c.id);
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Использовать индексы для часто запрашиваемых столбцов | `CREATE INDEX idx_employee_dept ON employees(department);` |
+| Ограничивать наборы результатов, когда это возможно | `SELECT name FROM employees WHERE active = 1 LIMIT 100;` |
+| Использовать EXISTS вместо IN для подзапросов | `SELECT * FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id);` |
 
 ## Соответствующие ссылки
 
-- <router-link to="/mysql">Шпаргалка по MySQL</router-link>
-- <router-link to="/postgresql">Шпаргалка по PostgreSQL</router-link>
-- <router-link to="/sqlite">Шпаргалка по SQLite</router-link>
-- <router-link to="/mongodb">Шпаргалка по MongoDB</router-link>
-- <router-link to="/redis">Шпаргалка по Redis</router-link>
-- <router-link to="/python">Шпаргалка по Python</router-link>
-- <router-link to="/javascript">Шпаргалка по JavaScript</router-link>
-- <router-link to="/devops">Шпаргалка по DevOps</router-link>
+- [Шпаргалка по MySQL](./mysql.md)
+- [Шпаргалка по PostgreSQL](./postgresql.md)
+- [Шпаргалка по SQLite](./sqlite.md)
+- [Шпаргалка по MongoDB](./mongodb.md)
+- [Шпаргалка по Redis](./redis.md)
+- [Шпаргалка по Python](./python.md)
+- [Шпаргалка по JavaScript](./javascript.md)
+- [Шпаргалка по DevOps](./devops.md)

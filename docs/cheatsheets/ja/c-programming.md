@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'C 言語チートシート | LabEx'
 description: 'この包括的なチートシートで C 言語を習得。C の構文、ポインタ、メモリ管理、データ構造、システムプログラミングの要点を開発者向けに素早く参照できます。'
 pdfUrl: '/cheatsheets/pdf/c-programming-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-C 言語チートシート
-</base-title>
+# C 言語チートシート
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ja/learn/c">ハンズオンラボで C プログラミングを学ぶ</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-ハンズオンラボと実世界のシナリオを通じて C プログラミングを学びましょう。LabEx は、必須の構文、メモリ管理、ポインタ、データ構造、高度なテクニックを網羅した包括的な C コースを提供します。C の強力な機能を習得し、効率的なシステムレベルのアプリケーションを構築し、低レベルのプログラミング概念を理解してください。
-</base-disclaimer-content>
-</base-disclaimer>
+> [ハンズオンラボで C プログラミングを学ぶ](https://labex.io/ja/learn/c)
+>
+> ハンズオンラボと実世界のシナリオを通じて C プログラミングを学びましょう。LabEx は、必須の構文、メモリ管理、ポインタ、データ構造、高度なテクニックを網羅した包括的な C コースを提供します。C の強力な機能を習得し、効率的なシステムレベルのアプリケーションを構築し、低レベルのプログラミング概念を理解してください。
 
 ## 基本構文と構造
 
 ### Hello World プログラム
 
-C プログラムの基本構造。
+| 操作 | 構文 |
+| --- | --- |
+| C プログラムの基本構造。 | `printf("Hello, World!\n");` |
 
 ```c
 #include <stdio.h>
@@ -35,7 +29,9 @@ int main() {
 
 ### ヘッダーとプリプロセッサ
 
-ライブラリのインクルードとプリプロセッサディレクティブの使用。
+| 操作 | 構文 |
+| --- | --- |
+| ライブラリのインクルードとプリプロセッサディレクティブの使用。 | `#include <stdio.h>` |
 
 ```c
 #include <stdio.h>    // 標準入出力
@@ -48,7 +44,9 @@ int main() {
 
 ### コメント
 
-一行コメントと複数行コメント。
+| 操作 | 構文 |
+| --- | --- |
+| 一行コメントと複数行コメント。 | `/* Comment */` |
 
 ```c
 // 一行コメント
@@ -62,7 +60,9 @@ int main() {
 
 ### main 関数
 
-戻り値を持つプログラムのエントリーポイント。
+| 操作 | 構文 |
+| --- | --- |
+| 戻り値を持つプログラムのエントリーポイント。 | `int main(void) { return 0; }` |
 
 ```c
 int main() {
@@ -76,24 +76,24 @@ int main(int argc, char *argv[]) {
 }
 ```
 
-<BaseQuiz id="c-main-1" correct="C">
-  <template #question>
-    main 関数内の<code>return 0</code>は何を示しますか？
-  </template>
-  
-  <BaseQuizOption value="A">プログラムは失敗した</BaseQuizOption>
-  <BaseQuizOption value="B">プログラムはまだ実行中である</BaseQuizOption>
-  <BaseQuizOption value="C" correct>プログラムは正常に実行された</BaseQuizOption>
-  <BaseQuizOption value="D">プログラムは値を返さなかった</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    C では、main 関数からの<code>return 0</code>はプログラムが正常に実行されたことを示します。ゼロ以外の戻り値は通常、エラーまたは異常終了を示します。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz c-main-1
+main 関数内の`return 0`は何を示しますか？
+
+- [ ] プログラムは失敗した
+- [ ] プログラムはまだ実行中である
+- [x] プログラムは正常に実行された
+- [ ] プログラムは値を返さなかった
+
+C では、main 関数からの`return 0`はプログラムが正常に実行されたことを示します。ゼロ以外の戻り値は通常、エラーまたは異常終了を示します。
+:::
 
 ### 基本的な出力
 
-コンソールへのテキストと変数の表示。
+<!-- quick: printf("%d\n", count); -->
+
+| 操作 | 構文 |
+| --- | --- |
+| コンソールへのテキストと変数の表示。 | `printf("%d\n", n);` |
 
 ```c
 printf("Hello\n");
@@ -104,7 +104,9 @@ printf("Name: %s, Age: %d\n", name, age);
 
 ### 基本的な入力
 
-コンソールからのユーザー入力の読み取り。
+| 操作 | 構文 |
+| --- | --- |
+| コンソールからのユーザー入力の読み取り。 | `if (scanf("%d", &n) == 1) { printf("%d\n", n); }` |
 
 ```c
 int age;
@@ -119,7 +121,9 @@ fgets(name, sizeof(name), stdin);
 
 ### プリミティブ型
 
-さまざまな種類の値を格納するための基本的なデータ型。
+| 操作 | 構文 |
+| --- | --- |
+| さまざまな種類の値を格納するための基本的なデータ型。 | `double price = 9.5;` |
 
 ```c
 // 整数型
@@ -137,7 +141,11 @@ int is_valid = 1;  // 1 は true、0 は false
 
 ### 配列と文字列
 
-C における配列と文字列の取り扱い。
+<!-- quick: int ids[] = {1, 2, 3}; -->
+
+| 操作 | 構文 |
+| --- | --- |
+| C における配列と文字列の取り扱い。 | `char name[] = "Alice";` |
 
 ```c
 // 配列
@@ -152,24 +160,22 @@ int len = strlen(name);
 int size = sizeof(buffer);
 ```
 
-<BaseQuiz id="c-arrays-1" correct="C">
-  <template #question>
-    C では文字列は何として表現されますか？
-  </template>
-  
-  <BaseQuizOption value="A">特別な文字列型として</BaseQuizOption>
-  <BaseQuizOption value="B">整数として</BaseQuizOption>
-  <BaseQuizOption value="C" correct>文字の配列として</BaseQuizOption>
-  <BaseQuizOption value="D">ポインタのみとして</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    C では、文字列は文字の配列（<code>char</code>）として表現されます。文字列はヌル文字（<code>\0</code>）で終端され、これが文字列の終わりを示します。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz c-arrays-1
+C では文字列は何として表現されますか？
+
+- [ ] 特別な文字列型として
+- [ ] 整数として
+- [x] 文字の配列として
+- [ ] ポインタのみとして
+
+C では、文字列は文字の配列（`char`）として表現されます。文字列はヌル文字（`\0`）で終端され、これが文字列の終わりを示します。
+:::
 
 ### 定数と修飾子
 
-不変の値とストレージ修飾子。
+| 操作 | 構文 |
+| --- | --- |
+| 不変の値とストレージ修飾子。 | `const int limit = 10;` |
 
 ```c
 // 定数
@@ -189,7 +195,9 @@ register int fast_var;    // レジスタヒント
 
 ### 条件分岐文
 
-条件に基づいた意思決定。
+| 操作 | 構文 |
+| --- | --- |
+| 条件に基づいた意思決定。 | `if (n > 0) { puts("positive"); }` |
 
 ```c
 // If-else 文
@@ -217,7 +225,11 @@ switch (grade) {
 
 ### For ループ
 
-カウンターベースのループによる反復処理。
+<!-- quick: for (int i = 0; i < 5; ++i) {} -->
+
+| 操作 | 構文 |
+| --- | --- |
+| カウンターベースのループによる反復処理。 | `for (int i = 0; i < 5; ++i) { printf("%d\n", i); }` |
 
 ```c
 // 従来の for ループ
@@ -238,24 +250,22 @@ for (int i = 0; i < 3; i++) {
 }
 ```
 
-<BaseQuiz id="c-for-loop-1" correct="A">
-  <template #question>
-    <code>sizeof(numbers) / sizeof(numbers[0])</code>は何を計算しますか？
-  </template>
-  
-  <BaseQuizOption value="A" correct>配列の要素数</BaseQuizOption>
-  <BaseQuizOption value="B">配列の総メモリサイズ</BaseQuizOption>
-  <BaseQuizOption value="C">最後の要素のインデックス</BaseQuizOption>
-  <BaseQuizOption value="D">1 つの要素のサイズ</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    この式は、配列の総サイズを 1 つの要素のサイズで割ることにより、配列の長さを計算します。これは、配列が長さを格納しないため、C で一般的なイディオムです。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz c-for-loop-1
+`sizeof(numbers) / sizeof(numbers[0])`は何を計算しますか？
+
+- [x] 配列の要素数
+- [ ] 配列の総メモリサイズ
+- [ ] 最後の要素のインデックス
+- [ ] 1 つの要素のサイズ
+
+この式は、配列の総サイズを 1 つの要素のサイズで割ることにより、配列の長さを計算します。これは、配列が長さを格納しないため、C で一般的なイディオムです。
+:::
 
 ### While ループ
 
-条件ベースの反復処理。
+| 操作 | 構文 |
+| --- | --- |
+| 条件ベースの反復処理。 | `while (n > 0) { --n; }` |
 
 ```c
 // While ループ
@@ -274,7 +284,9 @@ do {
 
 ### ループ制御
 
-`break`と`continue`ステートメント。
+| 操作 | 構文 |
+| --- | --- |
+| breakとcontinueステートメント。 | `if (done) break;` |
 
 ```c
 for (int i = 0; i < 10; i++) {
@@ -299,7 +311,9 @@ for (int i = 0; i < 3; i++) {
 
 ### 関数宣言と定義
 
-再利用可能なコードブロックの作成。
+| 操作 | 構文 |
+| --- | --- |
+| 再利用可能なコードブロックの作成。 | `int add(int a, int b) { return a + b; }` |
 
 ```c
 // 関数宣言（プロトタイプ）
@@ -319,7 +333,9 @@ printMessage("Hello, functions!");
 
 ### 配列を関数に渡す
 
-配列を扱う関数。
+| 操作 | 構文 |
+| --- | --- |
+| 配列を扱う関数。 | `void print_array(const int a[], size_t n);` |
 
 ```c
 // パラメータとしての配列（ポインタ）
@@ -339,7 +355,9 @@ void doubleValues(int arr[], int size) {
 
 ### 再帰関数
 
-自分自身を呼び出す関数。
+| 操作 | 構文 |
+| --- | --- |
+| 自分自身を呼び出す関数。 | `int fact(int n) { return n < 2 ? 1 : n * fact(n - 1); }` |
 
 ```c
 // 階乗の計算
@@ -360,7 +378,9 @@ int fibonacci(int n) {
 
 ### 関数ポインタ
 
-動的な動作のための関数へのポインタ。
+| 操作 | 構文 |
+| --- | --- |
+| 動的な動作のための関数へのポインタ。 | `int (*op)(int, int) = add;` |
 
 ```c
 // 関数ポインタの宣言
@@ -377,7 +397,11 @@ result = operations[0](10, 5);
 
 ### ポインタの基本
 
-メモリのアドレスを参照し、アクセスするためのポインタの宣言と使用。
+<!-- quick: int *ptr = &count; -->
+
+| 操作 | 構文 |
+| --- | --- |
+| メモリのアドレスを参照し、アクセスするためのポインタの宣言と使用。 | `int *p = &n;` |
 
 ```c
 int x = 10;
@@ -395,7 +419,9 @@ int *null_ptr = NULL;
 
 ### 配列とポインタ
 
-配列とポインタの関係。
+| 操作 | 構文 |
+| --- | --- |
+| 配列とポインタの関係。 | `int *first = &values[0];` |
 
 ```c
 int arr[5] = {1, 2, 3, 4, 5};
@@ -412,7 +438,9 @@ for (int i = 0; i < 5; i++) {
 
 ### 動的メモリ割り当て
 
-実行時にメモリを割り当ておよび解放する。
+| 操作 | 構文 |
+| --- | --- |
+| 実行時にメモリを割り当ておよび解放する。 | `int *p = malloc(n * sizeof *p);` |
 
 ```c
 #include <stdlib.h>
@@ -435,7 +463,9 @@ if (arr != NULL) {
 
 ### 文字列ポインタ
 
-文字列と文字ポインタの操作。
+| 操作 | 構文 |
+| --- | --- |
+| 文字列と文字ポインタの操作。 | `const char *s = "Hello";` |
 
 ```c
 // 文字列リテラルとポインタ
@@ -455,7 +485,9 @@ free(str3);
 
 ### 構造体の定義
 
-複数のフィールドを持つカスタムデータ型の定義。
+| 操作 | 構文 |
+| --- | --- |
+| 複数のフィールドを持つカスタムデータ型の定義。 | `struct Point { int x, y; };` |
 
 ```c
 // 構造体の定義
@@ -479,7 +511,9 @@ printf("Student: %s, Age: %d\n", student1.name, student1.age);
 
 ### 構造体のネスト
 
-他の構造体を含む構造体。
+| 操作 | 構文 |
+| --- | --- |
+| 他の構造体を含む構造体。 | `struct Line { struct Point start, end; };` |
 
 ```c
 typedef struct {
@@ -503,7 +537,9 @@ printf("Born: %d/%d/%d\n",
 
 ### 構造体へのポインタ
 
-構造体へのポインタを使用してアクセスおよび変更する。
+| 操作 | 構文 |
+| --- | --- |
+| 構造体へのポインタを使用してアクセスおよび変更する。 | `point->x = 10;` |
 
 ```c
 Student *student_ptr = &student1;
@@ -525,7 +561,9 @@ if (new_student != NULL) {
 
 ### 共用体と列挙型
 
-代替のデータ編成方法。
+| 操作 | 構文 |
+| --- | --- |
+| 代替のデータ編成方法。 | `enum Color { RED, GREEN, BLUE };` |
 
 ```c
 // 共用体 - メモリ空間を共有
@@ -550,7 +588,9 @@ printf("Today is day %d\n", today);
 
 ### ファイル読み取り
 
-テキストファイルからのデータ読み取り。
+| 操作 | 構文 |
+| --- | --- |
+| テキストファイルからのデータ読み取り。 | `FILE *file = fopen("data.txt", "r");` |
 
 ```c
 #include <stdio.h>
@@ -581,7 +621,9 @@ fclose(numbers);
 
 ### エラーチェック
 
-ファイル操作を安全に処理する。
+| 操作 | 構文 |
+| --- | --- |
+| ファイル操作を安全に処理する。 | `if (!file) { perror("fopen"); return 1; }` |
 
 ```c
 FILE *file = fopen("data.txt", "r");
@@ -603,7 +645,9 @@ fclose(file);
 
 ### ファイル書き込み
 
-テキストファイルへのデータ書き込み。
+| 操作 | 構文 |
+| --- | --- |
+| テキストファイルへのデータ書き込み。 | `fprintf(file, "%s\n", text);` |
 
 ```c
 // ファイルへの書き込み
@@ -630,7 +674,9 @@ fclose(numfile);
 
 ### バイナリファイル操作
 
-バイナリデータの効率的な読み書き。
+| 操作 | 構文 |
+| --- | --- |
+| バイナリデータの効率的な読み書き。 | `fread(buffer, 1, sizeof buffer, file);` |
 
 ```c
 // バイナリデータの書き込み
@@ -653,7 +699,11 @@ fclose(readbin);
 
 ### 文字列関数
 
-string.h ライブラリからの一般的な文字列操作。
+<!-- quick: size_t n = strlen(text); -->
+
+| 操作 | 構文 |
+| --- | --- |
+| string.h ライブラリからの一般的な文字列操作。 | `size_t len = strlen(text);` |
 
 ```c
 #include <string.h>
@@ -679,7 +729,9 @@ if (result == 0) {
 
 ### 文字列検索
 
-文字列内での部分文字列や文字の検索。
+| 操作 | 構文 |
+| --- | --- |
+| 文字列内での部分文字列や文字の検索。 | `const char *hit = strstr(text, "abc");` |
 
 ```c
 char text[] = "The quick brown fox";
@@ -701,7 +753,9 @@ if (ptr != NULL) {
 
 ### 文字列変換
 
-文字列を数値に、数値を文字列に変換する。
+| 操作 | 構文 |
+| --- | --- |
+| 文字列を数値に、数値を文字列に変換する。 | `long value = strtol(text, &end, 10);` |
 
 ```c
 #include <stdlib.h>
@@ -723,7 +777,9 @@ printf("String: %s\n", buffer);
 
 ### カスタム文字列処理
 
-手動での文字列操作テクニック。
+| 操作 | 構文 |
+| --- | --- |
+| 手動での文字列操作テクニック。 | `for (char *p = text; *p; ++p) { putchar(*p); }` |
 
 ```c
 // 文字列内の文字をカウント
@@ -750,43 +806,32 @@ void reverseString(char *str) {
 
 ### GCC コンパイル
 
-C 言語用の GNU コンパイラコレクション。
+<!-- quick: gcc -Wall -Wextra main.c -o app -->
 
-```bash
-# 基本的なコンパイル
-gcc -o program main.c
-# デバッグ情報付き
-gcc -g -o program main.c
-# 最適化レベル
-gcc -O2 -o program main.c
-# 複数のソースファイル
-gcc -o program main.c utils.c math.c
-# 追加のディレクトリを含める
-gcc -I/usr/local/include -o program main.c
-# ライブラリをリンク
-gcc -o program main.c -lm -lpthread
-```
+| 操作 | 構文 |
+| --- | --- |
+| 基本的なコンパイル | `gcc -o program main.c` |
+| デバッグ情報付き | `gcc -g -o program main.c` |
+| 最適化レベル | `gcc -O2 -o program main.c` |
+| 複数のソースファイル | `gcc -o program main.c utils.c math.c` |
+| 追加のディレクトリを含める | `gcc -I/usr/local/include -o program main.c` |
+| ライブラリをリンク | `gcc -o program main.c -lm -lpthread` |
 
 ### C 標準
 
-特定の C 標準バージョンでコンパイルする。
-
-```bash
-# C90/C89標準 (ANSI C)
-gcc -std=c89 -o program main.c
-# C99標準
-gcc -std=c99 -o program main.c
-# C11標準（推奨）
-gcc -std=c11 -o program main.c
-# C18標準（最新）
-gcc -std=c18 -o program main.c
-# すべての警告を有効にする
-gcc -Wall -Wextra -std=c11 -o program main.c
-```
+| 操作 | 構文 |
+| --- | --- |
+| C90/C89標準 (ANSI C) | `gcc -std=c89 -o program main.c` |
+| C99標準 | `gcc -std=c99 -o program main.c` |
+| C11標準（推奨） | `gcc -std=c11 -o program main.c` |
+| C18標準（最新） | `gcc -std=c18 -o program main.c` |
+| すべての警告を有効にする | `gcc -Wall -Wextra -std=c11 -o program main.c` |
 
 ### Makefile の基本
 
-make ユーティリティを使用したコンパイルの自動化。
+| 操作 | 構文 |
+| --- | --- |
+| make ユーティリティを使用したコンパイルの自動化。 | `make` |
 
 ```makefile
 # シンプルなMakefile
@@ -805,7 +850,9 @@ rm -f $(TARGET)
 
 ### 名前付け規則
 
-一貫した名前付けはコードの可読性を高めます。
+| 操作 | 構文 |
+| --- | --- |
+| 一貫した名前付けはコードの可読性を高めます。 | `const int MAX_SIZE = 100;` |
 
 ```c
 // 変数と関数：snake_case
@@ -827,7 +874,9 @@ void process_data(int *input_array, int array_size);
 
 ### メモリ安全性
 
-一般的なメモリ関連のバグを防ぐ。
+| 操作 | 構文 |
+| --- | --- |
+| 一般的なメモリ関連のバグを防ぐ。 | `free(p);` |
 
 ```c
 // 変数は常に初期化する
@@ -851,7 +900,9 @@ for (int i = 0; i < array_size; i++) {
 
 ### パフォーマンスのヒント
 
-効率的な C コードを書く。
+| 操作 | 構文 |
+| --- | --- |
+| 効率的な C コードを書く。 | `gcc -O2 main.c -o app` |
 
 ```c
 // 適切なデータ型を使用する
@@ -872,7 +923,9 @@ int *dynamic_array = malloc(100 * sizeof(int));
 
 ### コードの構成
 
-保守性のためにコードを構造化する。
+| 操作 | 構文 |
+| --- | --- |
+| 保守性のためにコードを構造化する。 | `#include "utils.h"` |
 
 ```c
 // ヘッダーファイル (utils.h)
@@ -896,11 +949,11 @@ double calculate_area(double radius) {
 
 ## 関連リンク
 
-- <router-link to="/cpp">C++ チートシート</router-link>
-- <router-link to="/java">Java チートシート</router-link>
-- <router-link to="/python">Python チートシート</router-link>
-- <router-link to="/javascript">JavaScript チートシート</router-link>
-- <router-link to="/golang">Golang チートシート</router-link>
-- <router-link to="/linux">Linux チートシート</router-link>
-- <router-link to="/shell">Shell チートシート</router-link>
-- <router-link to="/devops">DevOps チートシート</router-link>
+- [C++ チートシート](./cpp.md)
+- [Java チートシート](./java.md)
+- [Python チートシート](./python.md)
+- [JavaScript チートシート](./javascript.md)
+- [Golang チートシート](./golang.md)
+- [Linux チートシート](./linux.md)
+- [Shell チートシート](./shell.md)
+- [DevOps チートシート](./devops.md)

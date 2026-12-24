@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Cybersecurity Cheat Sheet | LabEx'
 description: 'Learn cybersecurity with this comprehensive cheat sheet. Quick reference for security concepts, threat detection, vulnerability assessment, penetration testing, and information security best practices.'
 pdfUrl: '/cheatsheets/pdf/cybersecurity-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Cybersecurity Cheat Sheet
-</base-title>
+# Cybersecurity Cheat Sheet
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/learn/cybersecurity">Learn Cybersecurity with Hands-On Labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Learn cybersecurity through hands-on labs and real-world scenarios. LabEx provides comprehensive cybersecurity courses covering threat identification, security assessment, system hardening, incident response, and monitoring techniques. Learn to protect systems and data from cyber threats using industry-standard tools and best practices.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Learn Cybersecurity with Hands-On Labs](https://labex.io/learn/cybersecurity)
+>
+> Learn cybersecurity through hands-on labs and real-world scenarios. LabEx provides comprehensive cybersecurity courses covering threat identification, security assessment, system hardening, incident response, and monitoring techniques. Learn to protect systems and data from cyber threats using industry-standard tools and best practices.
 
 ## System Security Fundamentals
 
@@ -53,20 +45,16 @@ chmod -R 755 directory/
 ls -la
 ```
 
-<BaseQuiz id="cybersecurity-chmod-1" correct="C">
-  <template #question>
-    What does <code>chmod 644 file.txt</code> set for file permissions?
-  </template>
-  
-  <BaseQuizOption value="A">Read, write, execute for all users</BaseQuizOption>
-  <BaseQuizOption value="B">Read, write, execute for owner; read for others</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Read, write for owner; read for group and others</BaseQuizOption>
-  <BaseQuizOption value="D">Read only for all users</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>chmod 644</code> sets: owner = 6 (rw-), group = 4 (r--), others = 4 (r--). This is a common permission set for files that should be readable by all but only writable by the owner.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-chmod-1
+What does `chmod 644 file.txt` set for file permissions?
+
+- [ ] Read, write, execute for all users
+- [ ] Read, write, execute for owner; read for others
+- [x] Read, write for owner; read for group and others
+- [ ] Read only for all users
+
+`chmod 644` sets: owner = 6 (rw-), group = 4 (r--), others = 4 (r--). This is a common permission set for files that should be readable by all but only writable by the owner.
+:::
 
 ### Network Security Configuration
 
@@ -82,20 +70,16 @@ netstat -tuln
 sudo ss -tuln
 ```
 
-<BaseQuiz id="cybersecurity-firewall-1" correct="B">
-  <template #question>
-    What does <code>sudo ufw allow 22/tcp</code> do?
-  </template>
-  
-  <BaseQuizOption value="A">Blocks port 22</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Allows TCP traffic on port 22 (SSH)</BaseQuizOption>
-  <BaseQuizOption value="C">Enables UDP on port 22</BaseQuizOption>
-  <BaseQuizOption value="D">Shows firewall status</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>ufw allow 22/tcp</code> creates a firewall rule that permits incoming TCP connections on port 22, which is the default SSH port. This is essential for remote server access.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-firewall-1
+What does `sudo ufw allow 22/tcp` do?
+
+- [ ] Blocks port 22
+- [x] Allows TCP traffic on port 22 (SSH)
+- [ ] Enables UDP on port 22
+- [ ] Shows firewall status
+
+`ufw allow 22/tcp` creates a firewall rule that permits incoming TCP connections on port 22, which is the default SSH port. This is essential for remote server access.
+:::
 
 ### System Updates & Patches
 
@@ -137,20 +121,16 @@ sudo journalctl -f
 grep "Failed password" /var/log/auth.log
 ```
 
-<BaseQuiz id="cybersecurity-logs-1" correct="A">
-  <template #question>
-    What does <code>tail -f /var/log/auth.log</code> do?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Follows the authentication log file in real-time</BaseQuizOption>
-  <BaseQuizOption value="B">Shows only failed login attempts</BaseQuizOption>
-  <BaseQuizOption value="C">Deletes old log entries</BaseQuizOption>
-  <BaseQuizOption value="D">Archives the log file</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>-f</code> flag makes <code>tail</code> follow the file, displaying new log entries as they are written. This is useful for real-time monitoring of authentication events and security incidents.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-logs-1
+What does `tail -f /var/log/auth.log` do?
+
+- [x] Follows the authentication log file in real-time
+- [ ] Shows only failed login attempts
+- [ ] Deletes old log entries
+- [ ] Archives the log file
+
+The `-f` flag makes `tail` follow the file, displaying new log entries as they are written. This is useful for real-time monitoring of authentication events and security incidents.
+:::
 
 ## Password Security & Authentication
 
@@ -805,11 +785,11 @@ Build a security-aware organizational culture.
 
 ## Relevant Links
 
-- <router-link to="/linux">Linux Cheat Sheet</router-link>
-- <router-link to="/shell">Shell Cheat Sheet</router-link>
-- <router-link to="/kali">Kali Linux Cheat Sheet</router-link>
-- <router-link to="/nmap">Nmap Cheat Sheet</router-link>
-- <router-link to="/wireshark">Wireshark Cheat Sheet</router-link>
-- <router-link to="/hydra">Hydra Cheat Sheet</router-link>
-- <router-link to="/devops">DevOps Cheat Sheet</router-link>
-- <router-link to="/git">Git Cheat Sheet</router-link>
+- [Linux Cheat Sheet](./linux.md)
+- [Shell Cheat Sheet](./shell.md)
+- [Kali Linux Cheat Sheet](./kali.md)
+- [Nmap Cheat Sheet](./nmap.md)
+- [Wireshark Cheat Sheet](./wireshark.md)
+- [Hydra Cheat Sheet](./hydra.md)
+- [DevOps Cheat Sheet](./devops.md)
+- [Git Cheat Sheet](./git.md)

@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Folha de consulta de comandos Kali | LabEx'
 description: 'Folha de consulta de comandos Kali para testes de penetração. Referência rápida para apt, rede, Nmap, Metasploit, SQLmap, Hydra, John, testes web, ferramentas wireless e comandos forenses.'
 pdfUrl: '/cheatsheets/pdf/kali-linux-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Folha de consulta de comandos Kali
-</base-title>
+# Folha de consulta de comandos Kali
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/pt/learn/kali">Pratique comandos Kali com laboratórios práticos</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Use esta folha de consulta de comandos Kali como referência rápida para fluxos de teste de penetração. Ela cobre configuração do sistema, varredura de rede, enumeração, avaliação de vulnerabilidades, Metasploit, SQLmap, ataques de senha, testes web, ferramentas wireless, forense, relatórios e auditoria responsável.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Pratique comandos Kali com laboratórios práticos](https://labex.io/pt/learn/kali)
+>
+> Use esta folha de consulta de comandos Kali como referência rápida para fluxos de teste de penetração. Ela cobre configuração do sistema, varredura de rede, enumeração, avaliação de vulnerabilidades, Metasploit, SQLmap, ataques de senha, testes web, ferramentas wireless, forense, relatórios e auditoria responsável.
 
 ## Configuração e Configuração do Sistema
 
@@ -94,20 +86,16 @@ export WORDLIST=/usr/share/wordlists/rockyou.txt
 env | grep TARGET
 ```
 
-<BaseQuiz id="kali-env-1" correct="C">
-  <template #question>
-    O que acontece com as variáveis de ambiente definidas com <code>export</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Elas persistem após reinicializações do sistema</BaseQuizOption>
-  <BaseQuizOption value="B">Elas estão disponíveis apenas no arquivo atual</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Elas estão disponíveis para o shell atual e processos filhos</BaseQuizOption>
-  <BaseQuizOption value="D">Elas são variáveis globais do sistema</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    As variáveis de ambiente definidas com <code>export</code> estão disponíveis para a sessão de shell atual e todos os processos filhos gerados a partir dela. Elas são perdidas quando a sessão do shell termina, a menos que sejam adicionadas a arquivos de configuração do shell como <code>.bashrc</code>.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-env-1
+O que acontece com as variáveis de ambiente definidas com `export`?
+
+- [ ] Elas persistem após reinicializações do sistema
+- [ ] Elas estão disponíveis apenas no arquivo atual
+- [x] Elas estão disponíveis para o shell atual e processos filhos
+- [ ] Elas são variáveis globais do sistema
+
+As variáveis de ambiente definidas com `export` estão disponíveis para a sessão de shell atual e todos os processos filhos gerados a partir dela. Elas são perdidas quando a sessão do shell termina, a menos que sejam adicionadas a arquivos de configuração do shell como `.bashrc`.
+:::
 
 ### Instalação de Ferramentas: `apt install`
 
@@ -154,20 +142,16 @@ nmap -sU 192.168.1.1
 nmap -sS 192.168.1.1
 ```
 
-<BaseQuiz id="kali-nmap-1" correct="B">
-  <template #question>
-    O que o <code>nmap -sS</code> faz?
-  </template>
-  
-  <BaseQuizOption value="A">Realiza uma varredura UDP</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Realiza uma varredura SYN furtiva (varredura meio aberta)</BaseQuizOption>
-  <BaseQuizOption value="C">Varre todas as portas</BaseQuizOption>
-  <BaseQuizOption value="D">Realiza detecção de SO</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    O sinalizador <code>-sS</code> realiza uma varredura SYN (também chamada de varredura meio aberta) porque nunca completa o handshake TCP. Ele envia pacotes SYN e analisa as respostas, tornando-o mais furtivo do que uma varredura de conexão TCP completa.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-nmap-1
+O que o `nmap -sS` faz?
+
+- [ ] Realiza uma varredura UDP
+- [x] Realiza uma varredura SYN furtiva (varredura meio aberta)
+- [ ] Varre todas as portas
+- [ ] Realiza detecção de SO
+
+O sinalizador `-sS` realiza uma varredura SYN (também chamada de varredura meio aberta) porque nunca completa o handshake TCP. Ele envia pacotes SYN e analisa as respostas, tornando-o mais furtivo do que uma varredura de conexão TCP completa.
+:::
 
 ### Enumeração de Serviços: `nmap -sV`
 
@@ -180,20 +164,18 @@ nmap -sV 192.168.1.1
 nmap -O 192.168.1.1
 ```
 
-<BaseQuiz id="kali-enumeration-1" correct="A">
-  <template #question>
-    O que o <code>nmap -sV</code> faz?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Detecta as versões de serviço em execução nas portas abertas</BaseQuizOption>
-  <BaseQuizOption value="B">Varre apenas portas de controle de versão</BaseQuizOption>
-  <BaseQuizOption value="C">Mostra apenas serviços vulneráveis</BaseQuizOption>
-  <BaseQuizOption value="D">Realiza apenas detecção de SO</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    O sinalizador <code>-sV</code> habilita a detecção de versão, que sonda portas abertas para determinar qual serviço e versão estão em execução. Isso é útil para identificar vulnerabilidades potenciais associadas a versões específicas de software.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz kali-enumeration-1
+O que o `nmap -sV` faz?
+
+- [x] Detecta as versões de serviço em execução nas portas abertas
+- [ ] Varre apenas portas de controle de versão
+- [ ] Mostra apenas serviços vulneráveis
+- [ ] Realiza apenas detecção de SO
+
+O sinalizador `-sV` habilita a detecção de versão, que sonda portas abertas para determinar qual serviço e versão estão em execução. Isso é útil para identificar vulnerabilidades potenciais associadas a versões específicas de software.
+:::
+
+```bash
 # Varredura de scripts
 nmap -sC 192.168.1.1
 # Varredura abrangente
@@ -797,11 +779,11 @@ tmux attach -t pentest
 
 ## Links Relevantes
 
-- <router-link to="/linux">Folha de Dicas do Linux</router-link>
-- <router-link to="/shell">Folha de Dicas do Shell</router-link>
-- <router-link to="/cybersecurity">Folha de Dicas de Cibersegurança</router-link>
-- <router-link to="/nmap">Folha de Dicas do Nmap</router-link>
-- <router-link to="/wireshark">Folha de Dicas do Wireshark</router-link>
-- <router-link to="/hydra">Folha de Dicas do Hydra</router-link>
-- <router-link to="/devops">Folha de Dicas de DevOps</router-link>
-- <router-link to="/docker">Folha de Dicas do Docker</router-link>
+- [Folha de Dicas do Linux](./linux.md)
+- [Folha de Dicas do Shell](./shell.md)
+- [Folha de Dicas de Cibersegurança](./cybersecurity.md)
+- [Folha de Dicas do Nmap](./nmap.md)
+- [Folha de Dicas do Wireshark](./wireshark.md)
+- [Folha de Dicas do Hydra](./hydra.md)
+- [Folha de Dicas de DevOps](./devops.md)
+- [Folha de Dicas do Docker](./docker.md)

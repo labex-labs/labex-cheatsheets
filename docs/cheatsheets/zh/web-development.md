@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'Web 开发速查表 | LabEx'
-description: '使用本综合速查表学习 Web 开发。HTML、CSS、JavaScript、API、响应式设计、性能优化和全栈开发要点的快速参考。'
+description: '用语义化 HTML 组织页面，用 CSS 排版，再通过 JavaScript 查找元素、检查数据。'
 pdfUrl: '/cheatsheets/pdf/web-development-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Web 开发速查表
-</base-title>
+# Web 开发速查表
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/zh/learn/web-development">通过实践实验室学习 Web 开发</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-通过实践实验室和真实场景学习 Web 开发。LabEx 提供全面的 Web 开发课程，涵盖基本的 HTML、CSS、JavaScript、DOM 操作和响应式设计。掌握构建交互式和响应式网站所需的现代 Web 开发工作流程。
-</base-disclaimer-content>
-</base-disclaimer>
+> [通过实践实验室学习 Web 开发](https://labex.io/zh/learn/web-development)
+>
+> 通过实践实验室和真实场景学习 Web 开发。LabEx 提供全面的 Web 开发课程，涵盖基本的 HTML、CSS、JavaScript、DOM 操作和响应式设计。掌握构建交互式和响应式网站所需的现代 Web 开发工作流程。
 
 ## HTML 基础与文档结构
 
 ### 基本 HTML 结构：`<!DOCTYPE html>`
 
-创建每个网页的基础。
+| 操作 | 语法 |
+| --- | --- |
+| 创建每个网页的基础。 | `<!doctype html>` |
 
 ```html
 <!DOCTYPE html>
@@ -43,7 +37,11 @@ Web 开发速查表
 
 ### 语义化元素：`<header>` / `<main>` / `<footer>`
 
-使用有意义的 HTML5 语义化元素以获得更好的结构。
+<!-- quick: <main>Content</main> -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 使用有意义的 HTML5 语义化元素以获得更好的结构。 | `<main><article>Text</article></main>` |
 
 ```html
 <header>
@@ -65,24 +63,22 @@ Web 开发速查表
 </footer>
 ```
 
-<BaseQuiz id="webdev-semantic-1" correct="B">
-  <template #question>
-    使用 <code>header</code>、<code>main</code> 和 <code>footer</code> 等语义化 HTML 元素的主要好处是什么？
-  </template>
-  
-  <BaseQuizOption value="A">它们使页面加载速度更快</BaseQuizOption>
-  <BaseQuizOption value="B" correct>它们通过为结构提供意义来提高可访问性和 SEO</BaseQuizOption>
-  <BaseQuizOption value="C">它们会自动为页面设置样式</BaseQuizOption>
-  <BaseQuizOption value="D">它们是 JavaScript 工作的必需条件</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    语义化 HTML 元素为文档结构提供了意义，使屏幕阅读器、搜索引擎和开发人员更容易理解内容组织。这提高了可访问性和 SEO。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz webdev-semantic-1
+使用 `header`、`main` 和 `footer` 等语义化 HTML 元素的主要好处是什么？
+
+- [ ] 它们使页面加载速度更快
+- [x] 它们通过为结构提供意义来提高可访问性和 SEO
+- [ ] 它们会自动为页面设置样式
+- [ ] 它们是 JavaScript 工作的必需条件
+
+语义化 HTML 元素为文档结构提供了意义，使屏幕阅读器、搜索引擎和开发人员更容易理解内容组织。这提高了可访问性和 SEO。
+:::
 
 ### 文本元素：`<h1>` 到 `<h6>` / `<p>`
 
-使用正确的标题层级和段落来构建内容。
+| 操作 | 语法 |
+| --- | --- |
+| 使用正确的标题层级和段落来构建内容。 | `<h1>Title</h1><p>Body</p>` |
 
 ```html
 <h1>主标题</h1>
@@ -94,7 +90,9 @@ Web 开发速查表
 
 ### 列表：`<ul>` / `<ol>` / `<li>`
 
-创建有组织的、信息化的列表。
+| 操作 | 语法 |
+| --- | --- |
+| 创建有组织的、信息化的列表。 | `<ul><li>Item</li></ul>` |
 
 ```html
 <!-- 无序列表 -->
@@ -114,7 +112,9 @@ Web 开发速查表
 
 ### 图像与媒体：`<img>` / `<video>` / `<audio>`
 
-使用正确的属性嵌入多媒体内容。
+| 操作 | 语法 |
+| --- | --- |
+| 使用正确的属性嵌入多媒体内容。 | `<img src="logo.svg" alt="LabEx">` |
 
 ```html
 <!-- 带有 alt 文本的图像 -->
@@ -134,7 +134,9 @@ Web 开发速查表
 
 ### 表格：`<table>` / `<tr>` / `<td>`
 
-使用正确的结构显示表格数据。
+| 操作 | 语法 |
+| --- | --- |
+| 使用正确的结构显示表格数据。 | `<table><tr><td>Value</td></tr></table>` |
 
 ```html
 <table>
@@ -159,7 +161,9 @@ Web 开发速查表
 
 ### 表单结构：`<form>`
 
-创建用户输入和控件的容器。
+| 操作 | 语法 |
+| --- | --- |
+| 创建用户输入和控件的容器。 | `<form method="post"><button>Submit</button></form>` |
 
 ```html
 <form action="/submit" method="POST">
@@ -175,7 +179,11 @@ Web 开发速查表
 
 ### 输入类型：`type="text"` / `type="email"`
 
-为不同数据使用适当的输入类型。
+<!-- quick: <input type="email" required> -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 为不同数据使用适当的输入类型。 | `<input type="email" required>` |
 
 ```html
 <input type="text" placeholder="输入您的姓名" />
@@ -190,7 +198,9 @@ Web 开发速查表
 
 ### 表单控件：`<select>` / `<textarea>`
 
-提供各种方式让用户输入信息。
+| 操作 | 语法 |
+| --- | --- |
+| 提供各种方式让用户输入信息。 | `<select><option>First</option></select>` |
 
 ```html
 <select name="country" id="country">
@@ -211,7 +221,9 @@ Web 开发速查表
 
 ### CSS 选择器：`element` / `.class` / `#id`
 
-使用不同类型的选择器来定位 HTML 元素以进行样式设置。
+| 操作 | 语法 |
+| --- | --- |
+| 使用不同类型的选择器来定位 HTML 元素以进行样式设置。 | `.item { color: teal; }` |
 
 ```css
 /* 元素选择器 */
@@ -240,7 +252,9 @@ h1 {
 
 ### 盒子模型：`margin` / `padding` / `border`
 
-使用 CSS 盒子模型控制间距和布局。
+| 操作 | 语法 |
+| --- | --- |
+| 使用 CSS 盒子模型控制间距和布局。 | `.box { box-sizing: border-box; padding: 1rem; }` |
 
 ```css
 .box {
@@ -259,24 +273,24 @@ h1 {
 }
 ```
 
-<BaseQuiz id="webdev-boxmodel-1" correct="B">
-  <template #question>
-    CSS 中的 <code>margin</code> 和 <code>padding</code> 有什么区别？
-  </template>
-  
-  <BaseQuizOption value="A">没有区别</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Margin 是元素外部的空间，padding 是元素内部的空间</BaseQuizOption>
-  <BaseQuizOption value="C">Margin 用于水平间距，padding 用于垂直间距</BaseQuizOption>
-  <BaseQuizOption value="D">Margin 用于边框，padding 用于内容</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Margin 在元素边框外部创建空间（元素之间），而 padding 在元素内部内容和边框之间创建空间。两者都影响间距，但区域不同。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz webdev-boxmodel-1
+CSS 中的 `margin` 和 `padding` 有什么区别？
+
+- [ ] 没有区别
+- [x] Margin 是元素外部的空间，padding 是元素内部的空间
+- [ ] Margin 用于水平间距，padding 用于垂直间距
+- [ ] Margin 用于边框，padding 用于内容
+
+Margin 在元素边框外部创建空间（元素之间），而 padding 在元素内部内容和边框之间创建空间。两者都影响间距，但区域不同。
+:::
 
 ### Flexbox: `display: flex`
 
-轻松创建灵活且响应式的布局。
+<!-- quick: display: flex; gap: 1rem; -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 轻松创建灵活且响应式的布局。 | `.row { display: flex; gap: 1rem; }` |
 
 ```css
 .container {
@@ -297,24 +311,24 @@ h1 {
 }
 ```
 
-<BaseQuiz id="webdev-flexbox-1" correct="A">
-  <template #question>
-    Flexbox 中的 <code>justify-content: center</code> 是做什么的？
-  </template>
-  
-  <BaseQuizOption value="A" correct>沿主轴（默认为水平方向）居中对齐 flex 项目</BaseQuizOption>
-  <BaseQuizOption value="B">垂直居中对齐项目</BaseQuizOption>
-  <BaseQuizOption value="C">将项目均匀分布</BaseQuizOption>
-  <BaseQuizOption value="D">拉伸项目以填充空间</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>justify-content</code> 控制主轴（默认为水平方向）上的对齐方式。<code>center</code> 将所有 flex 项目居中到容器中。使用 <code>align-items</code> 控制交叉轴（垂直方向）的对齐。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz webdev-flexbox-1
+Flexbox 中的 `justify-content: center` 是做什么的？
+
+- [x] 沿主轴（默认为水平方向）居中对齐 flex 项目
+- [ ] 垂直居中对齐项目
+- [ ] 将项目均匀分布
+- [ ] 拉伸项目以填充空间
+
+`justify-content` 控制主轴（默认为水平方向）上的对齐方式。`center` 将所有 flex 项目居中到容器中。使用 `align-items` 控制交叉轴（垂直方向）的对齐。
+:::
 
 ### Grid 布局：`display: grid`
 
-创建复杂的二维布局。
+<!-- quick: display: grid; place-items: center; -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 创建复杂的二维布局。 | `.grid { display: grid; grid-template-columns: repeat(2, 1fr); }` |
 
 ```css
 .grid-container {
@@ -342,7 +356,9 @@ h1 {
 
 ### 变量：`let` / `const` / `var`
 
-使用不同的变量声明来存储和操作数据。
+| 操作 | 语法 |
+| --- | --- |
+| 使用不同的变量声明来存储和操作数据。 | `const count = 3` |
 
 ```javascript
 // 现代变量声明
@@ -364,7 +380,9 @@ let user = {
 
 ### 函数：`function` / 箭头函数
 
-使用不同的函数语法创建可重用的代码块。
+| 操作 | 语法 |
+| --- | --- |
+| 使用不同的函数语法创建可重用的代码块。 | `const double = x => x * 2` |
 
 ```javascript
 // 函数声明
@@ -389,7 +407,9 @@ function createUser(name, age = 18) {
 
 ### 条件逻辑：`if` / `else` / `switch`
 
-使用条件语句控制程序流程。
+| 操作 | 语法 |
+| --- | --- |
+| 使用条件语句控制程序流程。 | `const label = active ? 'On' : 'Off'` |
 
 ```javascript
 // If/else 语句
@@ -419,7 +439,9 @@ switch (day) {
 
 ### 循环：`for` / `while` / 数组方法
 
-遍历数据并重复操作。
+| 操作 | 语法 |
+| --- | --- |
+| 遍历数据并重复操作。 | `for (const item of items) console.log(item)` |
 
 ```javascript
 // For 循环
@@ -444,7 +466,11 @@ const sum = numbers.reduce((total, num) => total + num, 0)
 
 ### 选择元素：`querySelector` / `getElementById`
 
-在 JavaScript 中查找和访问 HTML 元素。
+<!-- quick: document.querySelector('main') -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 在 JavaScript 中查找和访问 HTML 元素。 | `document.querySelector('main')` |
 
 ```javascript
 // 选择单个元素
@@ -464,7 +490,9 @@ if (button) {
 
 ### 修改内容：`innerHTML` / `textContent`
 
-更改 HTML 元素的内容和属性。
+| 操作 | 语法 |
+| --- | --- |
+| 更改 HTML 元素的内容和属性。 | `element.textContent = 'Ready'` |
 
 ```javascript
 // 更改文本内容
@@ -483,7 +511,9 @@ button.classList.toggle('highlighted')
 
 ### 事件处理：`addEventListener`
 
-响应用户交互和浏览器事件。
+| 操作 | 语法 |
+| --- | --- |
+| 响应用户交互和浏览器事件。 | `button.addEventListener('click', handleClick)` |
 
 ```javascript
 // 点击事件
@@ -508,7 +538,9 @@ document.addEventListener('keydown', function (e) {
 
 ### 创建元素：`createElement` / `appendChild`
 
-动态创建和添加新的 HTML 元素。
+| 操作 | 语法 |
+| --- | --- |
+| 动态创建和添加新的 HTML 元素。 | `list.appendChild(document.createElement('li'))` |
 
 ```javascript
 // 创建新元素
@@ -532,7 +564,9 @@ oldElement.remove()
 
 ### 视口 Meta 标签：`viewport`
 
-为响应式设计设置正确的视口。
+| 操作 | 语法 |
+| --- | --- |
+| 为响应式设计设置正确的视口。 | `<meta name="viewport" content="width=device-width, initial-scale=1">` |
 
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -556,7 +590,9 @@ img {
 
 ### 媒体查询：`@media`
 
-根据屏幕大小和设备功能应用不同的样式。
+| 操作 | 语法 |
+| --- | --- |
+| 根据屏幕大小和设备功能应用不同的样式。 | `@media (max-width: 40rem) { .grid { display: block; } }` |
 
 ```css
 /* 移动优先方法 */
@@ -583,7 +619,9 @@ img {
 
 ### 弹性单位：`rem` / `em` / `%` / `vw` / `vh`
 
-使用相对单位实现可扩展和响应式的设计。
+| 操作 | 语法 |
+| --- | --- |
+| 使用相对单位实现可扩展和响应式的设计。 | `main { width: min(90vw, 60rem); }` |
 
 ```css
 /* 相对于根字体大小 */
@@ -610,7 +648,9 @@ p {
 
 ### 响应式排版：`clamp()`
 
-创建随屏幕尺寸缩放的流式排版。
+| 操作 | 语法 |
+| --- | --- |
+| 创建随屏幕尺寸缩放的流式排版。 | `h1 { font-size: clamp(2rem, 5vw, 4rem); }` |
 
 ```css
 /* 流式排版 */
@@ -636,7 +676,11 @@ h1 {
 
 ### Console 方法：`console.log()` / `console.error()`
 
-使用控制台输出调试和监控代码。
+<!-- quick: console.table(data) -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 使用控制台输出调试和监控代码。 | `console.table(items)` |
 
 ```javascript
 // 基本日志记录
@@ -657,7 +701,9 @@ console.groupEnd()
 
 ### 调试技术：`debugger` / 断点
 
-暂停代码执行以检查变量和程序状态。
+| 操作 | 语法 |
+| --- | --- |
+| 暂停代码执行以检查变量和程序状态。 | `debugger` |
 
 ```javascript
 function calculateTotal(items) {
@@ -681,7 +727,9 @@ try {
 
 ### 浏览器 DevTools: Elements / Console / Network
 
-使用浏览器工具检查 HTML、调试 JavaScript 和监控网络请求。
+| 操作 | 语法 |
+| --- | --- |
+| 使用浏览器工具检查 HTML、调试 JavaScript 和监控网络请求。 | `Elements / Console / Network` |
 
 ```javascript
 // 在控制台中检查元素
@@ -711,7 +759,7 @@ console.timeEnd('operation')
 
 ## 相关链接
 
-- <router-link to="/html">HTML 速查表</router-link>
-- <router-link to="/css">CSS 速查表</router-link>
-- <router-link to="/javascript">JavaScript 速查表</router-link>
-- <router-link to="/react">React 速查表</router-link>
+- [HTML 速查表](./html.md)
+- [CSS 速查表](./css.md)
+- [JavaScript 速查表](./javascript.md)
+- [React 速查表](./react.md)

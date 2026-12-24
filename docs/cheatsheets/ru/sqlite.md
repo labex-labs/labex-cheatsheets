@@ -1,65 +1,46 @@
 ---
+reference: syntax
 title: 'Шпаргалка по SQLite | LabEx'
 description: 'Изучите базу данных SQLite с помощью этой исчерпывающей шпаргалки. Краткий справочник по синтаксису SQL SQLite, транзакциям, триггерам, представлениям и легковесному управлению базами данных для приложений.'
 pdfUrl: '/cheatsheets/pdf/sqlite-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Шпаргалка по SQLite
-</base-title>
+# Шпаргалка по SQLite
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ru/learn/sqlite">Изучите SQLite с практическими лабораториями</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Изучите управление базами данных SQLite с помощью практических лабораторий и сценариев из реального мира. LabEx предлагает комплексные курсы по SQLite, охватывающие основные операции SQL, манипулирование данными, оптимизацию запросов, проектирование баз данных и настройку производительности. Освойте разработку легковесных баз данных и эффективное управление данными.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Изучите SQLite с практическими лабораториями](https://labex.io/ru/learn/sqlite)
+>
+> Изучите управление базами данных SQLite с помощью практических лабораторий и сценариев из реального мира. LabEx предлагает комплексные курсы по SQLite, охватывающие основные операции SQL, манипулирование данными, оптимизацию запросов, проектирование баз данных и настройку производительности. Освойте разработку легковесных баз данных и эффективное управление данными.
 
 ## Создание базы данных и подключение
 
 ### Создание базы данных: `sqlite3 database.db`
 
-Создает новый файл базы данных SQLite.
-
-```bash
-# Создать или открыть базу данных
-sqlite3 mydata.db
-# Создать базу данных в памяти (временную)
-sqlite3 :memory:
-# Создать базу данных командой
-.open mydata.db
-# Показать все присоединенные базы данных
-.databases
-# Показать схему всех таблиц
-.schema
-# Показать список таблиц
-.tables
-# Выход из SQLite
-.exit
-# Альтернативная команда выхода
-.quit
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Создать или открыть базу данных | `sqlite3 mydata.db` |
+| Создать базу данных в памяти (временную) | `sqlite3 :memory:` |
+| Создать базу данных командой | `.open mydata.db` |
+| Показать все присоединенные базы данных | `.databases` |
+| Показать схему всех таблиц | `.schema` |
+| Показать список таблиц | `.tables` |
+| Выход из SQLite | `.exit` |
+| Альтернативная команда выхода | `.quit` |
 
 ### Информация о базе данных: `.databases`
 
-Перечисляет все присоединенные базы данных и их файлы.
+<!-- quick: .databases -->
 
-```sql
--- Присоединить другую базу данных
-ATTACH DATABASE 'backup.db' AS backup;
--- Запрос из присоединенной базы данных
-SELECT * FROM backup.users;
--- Отсоединить базу данных
-DETACH DATABASE backup;
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Присоединить другую базу данных | `ATTACH DATABASE 'backup.db' AS backup;` |
+| Запрос из присоединенной базы данных | `SELECT * FROM backup.users;` |
+| Отсоединить базу данных | `DETACH DATABASE backup;` |
 
 ### Выход из SQLite: `.exit` или `.quit`
 
-Закрывает интерфейс командной строки SQLite.
+| Действие | Синтаксис |
+| --- | --- |
+| Закрывает интерфейс командной строки SQLite. | `.quit` |
 
 ```bash
 .exit
@@ -68,7 +49,11 @@ DETACH DATABASE backup;
 
 ### Резервное копирование базы данных: `.backup`
 
-Создает резервную копию текущей базы данных.
+| Действие | Синтаксис |
+| --- | --- |
+| Резервное копирование в файл | `.backup backup.db` |
+| Восстановление из резервной копии | `.restore backup.db` |
+| Импорт SQL-скрипта | `.read backup.sql` |
 
 ```bash
 # Резервное копирование в файл
@@ -86,7 +71,9 @@ DETACH DATABASE backup;
 
 ### Создание таблицы: `CREATE TABLE`
 
-Создает новую таблицу в базе данных с колонками и ограничениями.
+| Действие | Синтаксис |
+| --- | --- |
+| Создает новую таблицу в базе данных с колонками и ограничениями. | `CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT);` |
 
 ```sql
 -- Базовое создание таблицы
@@ -107,24 +94,22 @@ CREATE TABLE orders (
 );
 ```
 
-<BaseQuiz id="sqlite-create-table-1" correct="A">
-  <template #question>
-    Что делает <code>INTEGER PRIMARY KEY AUTOINCREMENT</code> в SQLite?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Создает целочисленный первичный ключ с автоматической нумерацией</BaseQuizOption>
-  <BaseQuizOption value="B">Создает текстовый первичный ключ</BaseQuizOption>
-  <BaseQuizOption value="C">Создает ограничение внешнего ключа</BaseQuizOption>
-  <BaseQuizOption value="D">Создает уникальный индекс</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>INTEGER PRIMARY KEY AUTOINCREMENT</code> создает целочисленный столбец, который автоматически увеличивается для каждой новой строки и служит первичным ключом. Это гарантирует, что каждая строка имеет уникальный идентификатор.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz sqlite-create-table-1
+Что делает `INTEGER PRIMARY KEY AUTOINCREMENT` в SQLite?
+
+- [x] Создает целочисленный первичный ключ с автоматической нумерацией
+- [ ] Создает текстовый первичный ключ
+- [ ] Создает ограничение внешнего ключа
+- [ ] Создает уникальный индекс
+
+`INTEGER PRIMARY KEY AUTOINCREMENT` создает целочисленный столбец, который автоматически увеличивается для каждой новой строки и служит первичным ключом. Это гарантирует, что каждая строка имеет уникальный идентификатор.
+:::
 
 ### Типы данных: `INTEGER`, `TEXT`, `REAL`, `BLOB`
 
-SQLite использует динамическую типизацию с классами хранения для гибкого хранения данных.
+| Действие | Синтаксис |
+| --- | --- |
+| SQLite использует динамическую типизацию с классами хранения для гибкого хранения данных. | `SELECT typeof(42), typeof('text');` |
 
 ```sql
 -- Общие типы данных
@@ -140,7 +125,9 @@ CREATE TABLE products (
 
 ### Ограничения: `PRIMARY KEY`, `NOT NULL`, `UNIQUE`
 
-Определяют ограничения для обеспечения целостности данных и связей между таблицами.
+| Действие | Синтаксис |
+| --- | --- |
+| Определяют ограничения для обеспечения целостности данных и связей между таблицами. | `CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT NOT NULL);` |
 
 ```sql
 CREATE TABLE employees (
@@ -156,7 +143,10 @@ CREATE TABLE employees (
 
 ### Вставка данных: `INSERT INTO`
 
-Добавляет новые записи в таблицы с одной или несколькими строками.
+| Действие | Синтаксис |
+| --- | --- |
+| Вставка одной записи | `INSERT INTO users (name, email, age) VALUES ('John Doe', 'john@email.com', 30);` |
+| Вставка со всеми столбцами | `INSERT INTO users VALUES (NULL, 'Alice Brown', 'alice@email.com', 28, datetime('now'));` |
 
 ```sql
 -- Вставка одной записи
@@ -175,41 +165,29 @@ INSERT INTO users VALUES
 
 ### Обновление данных: `UPDATE SET`
 
-Изменяет существующие записи на основе условий.
+| Действие | Синтаксис |
+| --- | --- |
+| Обновление одного столбца | `UPDATE users SET age = 31 WHERE name = 'John Doe';` |
+| Обновление нескольких столбцов | `UPDATE users SET email = 'newemail@example.com', age = age + 1 WHERE id = 1;` |
+| Обновление с подзапросом | `UPDATE products SET price = price * 1.1 WHERE category = 'Electronics';` |
 
-```sql
--- Обновление одного столбца
-UPDATE users SET age = 31 WHERE name = 'John Doe';
+:::quiz sqlite-update-1
+Что произойдет, если вы забудете предложение WHERE в операторе UPDATE?
 
--- Обновление нескольких столбцов
-UPDATE users SET
-    email = 'newemail@example.com',
-    age = age + 1
-WHERE id = 1;
+- [ ] Обновление завершится ошибкой
+- [ ] Обновляется только первая строка
+- [ ] Ничего не произойдет
+- [x] Обновляются все строки в таблице
 
--- Обновление с подзапросом
-UPDATE products SET price = price * 1.1
-WHERE category = 'Electronics';
-```
-
-<BaseQuiz id="sqlite-update-1" correct="D">
-  <template #question>
-    Что произойдет, если вы забудете предложение WHERE в операторе UPDATE?
-  </template>
-  
-  <BaseQuizOption value="A">Обновление завершится ошибкой</BaseQuizOption>
-  <BaseQuizOption value="B">Обновляется только первая строка</BaseQuizOption>
-  <BaseQuizOption value="C">Ничего не произойдет</BaseQuizOption>
-  <BaseQuizOption value="D" correct>Обновляются все строки в таблице</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Без предложения WHERE оператор UPDATE изменит все строки в таблице. Всегда используйте WHERE, чтобы указать, какие строки следует обновить, чтобы избежать случайного изменения непреднамеренных данных.
-  </BaseQuizAnswer>
-</BaseQuiz>
+Без предложения WHERE оператор UPDATE изменит все строки в таблице. Всегда используйте WHERE, чтобы указать, какие строки следует обновить, чтобы избежать случайного изменения непреднамеренных данных.
+:::
 
 ### Удаление данных: `DELETE FROM`
 
-Удаляет записи из таблиц на основе указанных условий.
+| Действие | Синтаксис |
+| --- | --- |
+| Удаление всех записей (сохранение структуры таблицы) | `DELETE FROM users;` |
+| Удаление с подзапросом | `DELETE FROM orders WHERE user_id IN (SELECT id FROM users WHERE active = 0);` |
 
 ```sql
 -- Удаление конкретных записей
@@ -225,71 +203,51 @@ WHERE user_id IN (SELECT id FROM users WHERE active = 0);
 
 ### Upsert: `INSERT OR REPLACE`
 
-Вставляет новые записи или обновляет существующие на основе конфликтов.
+| Действие | Синтаксис |
+| --- | --- |
+| Вставка или замена при конфликте | `INSERT OR REPLACE INTO users (id, name, email) VALUES (1, 'Updated Name', 'updated@email.com');` |
+| Вставка или игнорирование дубликатов | `INSERT OR IGNORE INTO users (name, email) VALUES ('Duplicate', 'existing@email.com');` |
 
-```sql
--- Вставка или замена при конфликте
-INSERT OR REPLACE INTO users (id, name, email)
-VALUES (1, 'Updated Name', 'updated@email.com');
+:::quiz sqlite-upsert-1
+В чем разница между `INSERT OR REPLACE` и `INSERT OR IGNORE`?
 
--- Вставка или игнорирование дубликатов
-INSERT OR IGNORE INTO users (name, email)
-VALUES ('Duplicate', 'existing@email.com');
-```
+- [x] REPLACE обновляет существующие строки, IGNORE пропускает дубликаты
+- [ ] Разницы нет
+- [ ] REPLACE удаляет строку, IGNORE обновляет ее
+- [ ] REPLACE работает с таблицами, IGNORE работает с представлениями
 
-<BaseQuiz id="sqlite-upsert-1" correct="A">
-  <template #question>
-    В чем разница между <code>INSERT OR REPLACE</code> и <code>INSERT OR IGNORE</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>REPLACE обновляет существующие строки, IGNORE пропускает дубликаты</BaseQuizOption>
-  <BaseQuizOption value="B">Разницы нет</BaseQuizOption>
-  <BaseQuizOption value="C">REPLACE удаляет строку, IGNORE обновляет ее</BaseQuizOption>
-  <BaseQuizOption value="D">REPLACE работает с таблицами, IGNORE работает с представлениями</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>INSERT OR REPLACE</code> заменит существующую строку, если возникнет конфликт (например, дубликат первичного ключа). <code>INSERT OR IGNORE</code> просто пропустит вставку, если возникнет конфликт, оставив существующую строку без изменений.
-  </BaseQuizAnswer>
-</BaseQuiz>
+`INSERT OR REPLACE` заменит существующую строку, если возникнет конфликт (например, дубликат первичного ключа). `INSERT OR IGNORE` просто пропустит вставку, если возникнет конфликт, оставив существующую строку без изменений.
+:::
 
 ## Запросы данных и выборка
 
 ### Базовые запросы: `SELECT`
 
-Запрашивает данные из таблиц с использованием оператора SELECT с различными опциями.
+<!-- quick: SELECT * FROM users LIMIT 10; -->
 
-```sql
--- Выбрать все столбцы
-SELECT * FROM users;
+| Действие | Синтаксис |
+| --- | --- |
+| Выбрать все столбцы | `SELECT * FROM users;` |
+| Выбрать определенные столбцы | `SELECT name, email FROM users;` |
+| Выбрать с псевдонимом | `SELECT name AS full_name, age AS years_old FROM users;` |
+| Выбрать уникальные значения | `SELECT DISTINCT department FROM employees;` |
 
--- Выбрать определенные столбцы
-SELECT name, email FROM users;
+:::quiz sqlite-select-1
+Что делает `SELECT DISTINCT`?
 
--- Выбрать с псевдонимом
-SELECT name AS full_name, age AS years_old FROM users;
+- [ ] Выбирает все строки
+- [x] Возвращает только уникальные значения, удаляя дубликаты
+- [ ] Выбирает только первую строку
+- [ ] Сортирует результаты
 
--- Выбрать уникальные значения
-SELECT DISTINCT department FROM employees;
-```
-
-<BaseQuiz id="sqlite-select-1" correct="B">
-  <template #question>
-    Что делает <code>SELECT DISTINCT</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Выбирает все строки</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Возвращает только уникальные значения, удаляя дубликаты</BaseQuizOption>
-  <BaseQuizOption value="C">Выбирает только первую строку</BaseQuizOption>
-  <BaseQuizOption value="D">Сортирует результаты</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>SELECT DISTINCT</code> устраняет дублирующиеся строки из результирующего набора, возвращая только уникальные значения. Это полезно, когда вы хотите увидеть все уникальные значения в столбце.
-  </BaseQuizAnswer>
-</BaseQuiz>
+`SELECT DISTINCT` устраняет дублирующиеся строки из результирующего набора, возвращая только уникальные значения. Это полезно, когда вы хотите увидеть все уникальные значения в столбце.
+:::
 
 ### Фильтрация: `WHERE`
 
-Фильтрует строки с использованием различных условий и операторов сравнения.
+| Действие | Синтаксис |
+| --- | --- |
+| Фильтрует строки с использованием различных условий и операторов сравнения. | `SELECT * FROM users WHERE age >= 18;` |
 
 ```sql
 -- Простые условия
@@ -307,28 +265,22 @@ SELECT * FROM users WHERE name GLOB 'J*';
 
 ### Сортировка и ограничение: `ORDER BY` / `LIMIT`
 
-Сортирует результаты и ограничивает количество возвращаемых строк для лучшего управления данными.
-
-```sql
--- Сортировка по возрастанию (по умолчанию)
-SELECT * FROM users ORDER BY age;
-
--- Сортировка по убыванию
-SELECT * FROM users ORDER BY age DESC;
-
--- Множественные столбцы сортировки
-SELECT * FROM users ORDER BY department, salary DESC;
-
--- Ограничение результатов
-SELECT * FROM users LIMIT 10;
-
--- Ограничение с смещением (пагинация)
-SELECT * FROM users LIMIT 10 OFFSET 20;
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Сортировка по возрастанию (по умолчанию) | `SELECT * FROM users ORDER BY age;` |
+| Сортировка по убыванию | `SELECT * FROM users ORDER BY age DESC;` |
+| Множественные столбцы сортировки | `SELECT * FROM users ORDER BY department, salary DESC;` |
+| Ограничение результатов | `SELECT * FROM users LIMIT 10;` |
+| Ограничение с смещением (пагинация) | `SELECT * FROM users LIMIT 10 OFFSET 20;` |
 
 ### Агрегатные функции: `COUNT`, `SUM`, `AVG`
 
-Выполняет вычисления над группами строк для статистического анализа.
+<!-- quick: SELECT COUNT(*) FROM users; -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Сумма и среднее | `SELECT SUM(salary), AVG(salary) FROM employees;` |
+| Минимальное и максимальное значения | `SELECT MIN(age), MAX(age) FROM users;` |
 
 ```sql
 -- Подсчет записей
@@ -346,29 +298,18 @@ SELECT MIN(age), MAX(age) FROM users;
 
 ### Группировка: `GROUP BY` / `HAVING`
 
-Группирует строки по заданным критериям и фильтрует группы для сводной отчетности.
-
-```sql
--- Группировка по одному столбцу
-SELECT department, COUNT(*)
-FROM employees
-GROUP BY department;
-
--- Группировка по нескольким столбцам
-SELECT department, job_title, AVG(salary)
-FROM employees
-GROUP BY department, job_title;
-
--- Фильтрация групп с помощью HAVING
-SELECT department, AVG(salary) as avg_salary
-FROM employees
-GROUP BY department
-HAVING avg_salary > 60000;
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Группировка по одному столбцу | `SELECT department, COUNT(*) FROM employees GROUP BY department;` |
+| Группировка по нескольким столбцам | `SELECT department, job_title, AVG(salary) FROM employees GROUP BY department, job_title;` |
+| Фильтрация групп с помощью HAVING | `SELECT department, AVG(salary) as avg_salary FROM employees GROUP BY department HAVING avg_salary > 60000;` |
 
 ### Подзапросы
 
-Использует вложенные запросы для сложного извлечения данных и условной логики.
+| Действие | Синтаксис |
+| --- | --- |
+| Подзапрос в предложении WHERE | `SELECT name FROM users WHERE age > (SELECT AVG(age) FROM users);` |
+| Подзапрос EXISTS | `SELECT * FROM users u WHERE EXISTS ( SELECT 1 FROM orders o WHERE o.user_id = u.id );` |
 
 ```sql
 -- Подзапрос в предложении WHERE
@@ -391,7 +332,9 @@ WHERE EXISTS (
 
 ### Объединения: `INNER`, `LEFT`, `RIGHT`
 
-Объединяет данные из нескольких таблиц с использованием различных типов объединений для реляционных запросов.
+| Действие | Синтаксис |
+| --- | --- |
+| Объединяет данные из нескольких таблиц с использованием различных типов объединений для реляционных запросов. | `SELECT u.name, o.id FROM users u JOIN orders o ON o.user_id = u.id;` |
 
 ```sql
 -- Внутреннее объединение (Inner join)
@@ -413,95 +356,56 @@ LEFT JOIN employees e2 ON e1.manager_id = e2.id;
 
 ### Операции с множествами: `UNION` / `INTERSECT`
 
-Объединяет результаты нескольких запросов с использованием операций с множествами.
-
-```sql
--- Union (объединение результатов)
-SELECT name FROM customers
-UNION
-SELECT name FROM suppliers;
-
--- Intersect (общие результаты)
-SELECT email FROM users
-INTERSECT
-SELECT email FROM newsletter_subscribers;
-
--- Except (разница)
-SELECT email FROM users
-EXCEPT
-SELECT email FROM unsubscribed;
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Union (объединение результатов) | `SELECT name FROM customers UNION SELECT name FROM suppliers;` |
+| Intersect (общие результаты) | `SELECT email FROM users INTERSECT SELECT email FROM newsletter_subscribers;` |
+| Except (разница) | `SELECT email FROM users EXCEPT SELECT email FROM unsubscribed;` |
 
 ## Индексы и производительность
 
 ### Создание индексов: `CREATE INDEX`
 
-Создает индексы по столбцам для ускорения запросов и повышения производительности.
-
-```sql
--- Индекс по одному столбцу
-CREATE INDEX idx_user_email ON users(email);
-
--- Индекс по нескольким столбцам
-CREATE INDEX idx_order_user_date ON orders(user_id, order_date);
-
--- Уникальный индекс
-CREATE UNIQUE INDEX idx_product_sku ON products(sku);
-
--- Частичный индекс (с условием)
-CREATE INDEX idx_active_users ON users(name) WHERE active = 1;
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Индекс по одному столбцу | `CREATE INDEX idx_user_email ON users(email);` |
+| Индекс по нескольким столбцам | `CREATE INDEX idx_order_user_date ON orders(user_id, order_date);` |
+| Уникальный индекс | `CREATE UNIQUE INDEX idx_product_sku ON products(sku);` |
+| Частичный индекс (с условием) | `CREATE INDEX idx_active_users ON users(name) WHERE active = 1;` |
 
 ### Анализ запросов: `EXPLAIN QUERY PLAN`
 
-Анализирует планы выполнения запросов для выявления узких мест производительности.
-
-```sql
--- Анализ производительности запроса
-EXPLAIN QUERY PLAN SELECT * FROM users WHERE email = 'test@example.com';
-
--- Проверка использования индекса
-EXPLAIN QUERY PLAN SELECT * FROM orders WHERE user_id = 123;
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Анализ производительности запроса | `EXPLAIN QUERY PLAN SELECT * FROM users WHERE email = 'test@example.com';` |
+| Проверка использования индекса | `EXPLAIN QUERY PLAN SELECT * FROM orders WHERE user_id = 123;` |
 
 ### Оптимизация базы данных: `VACUUM` / `ANALYZE`
 
-Оптимизирует файлы базы данных и обновляет статистику для лучшей производительности.
-
-```sql
--- Перестроить базу данных для освобождения места
-VACUUM;
-
--- Обновить статистику индексов
-ANALYZE;
-
--- Проверить целостность базы данных
-PRAGMA integrity_check;
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Перестроить базу данных для освобождения места | `VACUUM;` |
+| Обновить статистику индексов | `ANALYZE;` |
+| Проверить целостность базы данных | `PRAGMA integrity_check;` |
 
 ### Настройки производительности: `PRAGMA`
 
-Настраивает параметры SQLite для оптимальной производительности и поведения.
-
-```sql
--- Установить режим журнала для лучшей производительности
-PRAGMA journal_mode = WAL;
-
--- Установить режим синхронизации
-PRAGMA synchronous = NORMAL;
-
--- Включить ограничения внешних ключей
-PRAGMA foreign_keys = ON;
-
--- Установить размер кэша (в страницах)
-PRAGMA cache_size = 10000;
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Установить режим журнала для лучшей производительности | `PRAGMA journal_mode = WAL;` |
+| Установить режим синхронизации | `PRAGMA synchronous = NORMAL;` |
+| Включить ограничения внешних ключей | `PRAGMA foreign_keys = ON;` |
+| Установить размер кэша (в страницах) | `PRAGMA cache_size = 10000;` |
 
 ## Представления и триггеры
 
 ### Представления: `CREATE VIEW`
 
-Создает виртуальные таблицы, которые представляют собой сохраненные запросы для повторного использования доступа к данным.
+| Действие | Синтаксис |
+| --- | --- |
+| Создание простого представления | `CREATE VIEW active_users AS SELECT id, name, email FROM users WHERE active = 1;` |
+| Запрос представления | `SELECT * FROM active_users WHERE name LIKE 'J%';` |
+| Удалить представление | `DROP VIEW IF EXISTS order_summary;` |
 
 ```sql
 -- Создание простого представления
@@ -529,7 +433,9 @@ DROP VIEW IF EXISTS order_summary;
 
 ### Использование представлений
 
-Запрашивает представления как обычные таблицы для упрощения доступа к данным.
+| Действие | Синтаксис |
+| --- | --- |
+| Запрашивает представления как обычные таблицы для упрощения доступа к данным. | `CREATE VIEW names AS SELECT name FROM users;` |
 
 ```sql
 SELECT * FROM active_users;
@@ -538,7 +444,9 @@ SELECT * FROM order_summary WHERE total_spent > 1000;
 
 ### Триггеры: `CREATE TRIGGER`
 
-Автоматически выполняет код в ответ на события базы данных.
+| Действие | Синтаксис |
+| --- | --- |
+| Автоматически выполняет код в ответ на события базы данных. | `SELECT name FROM sqlite_schema WHERE type = 'trigger';` |
 
 ```sql
 -- Триггер при INSERT
@@ -564,7 +472,11 @@ DROP TRIGGER IF EXISTS update_user_count;
 
 ### Функции даты и времени
 
-Обрабатывает операции с датой и временем с помощью встроенных функций SQLite.
+<!-- quick: SELECT date('now'); -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Обрабатывает операции с датой и временем с помощью встроенных функций SQLite. | `SELECT date('now');` |
 
 ```sql
 -- Текущая дата/время
@@ -584,7 +496,9 @@ SELECT strftime('%w', 'now'); -- день недели
 
 ### Функции строк
 
-Манипулирует текстовыми данными с помощью различных строковых операций.
+| Действие | Синтаксис |
+| --- | --- |
+| Манипулирует текстовыми данными с помощью различных строковых операций. | `SELECT upper(name) FROM users;` |
 
 ```sql
 -- Манипуляции со строками
@@ -603,7 +517,9 @@ SELECT replace(phone, '-', '') FROM users;
 
 ### Числовые функции
 
-Выполняет математические операции и вычисления.
+| Действие | Синтаксис |
+| --- | --- |
+| Выполняет математические операции и вычисления. | `SELECT round(3.14159, 2);` |
 
 ```sql
 -- Математические функции
@@ -619,7 +535,9 @@ GROUP BY department;
 
 ### Условная логика: `CASE`
 
-Реализует условную логику внутри SQL-запросов.
+| Действие | Синтаксис |
+| --- | --- |
+| Реализует условную логику внутри SQL-запросов. | `SELECT coalesce(name, 'Guest') FROM users;` |
 
 ```sql
 -- Простое выражение CASE
@@ -641,7 +559,9 @@ WHERE CASE WHEN category = 'Electronics' THEN price < 1000
 
 ### Управление транзакциями
 
-Транзакции SQLite полностью соответствуют требованиям ACID для надежных операций с данными.
+| Действие | Синтаксис |
+| --- | --- |
+| Транзакции SQLite полностью соответствуют требованиям ACID для надежных операций с данными. | `BEGIN TRANSACTION;` |
 
 ```sql
 -- Базовая транзакция
@@ -666,27 +586,23 @@ COMMIT;
 
 ### Блокировка и параллелизм
 
-Управляет блокировками базы данных и параллельным доступом для обеспечения целостности данных.
-
-```sql
--- Проверить статус блокировки
-PRAGMA locking_mode;
-
--- Установить режим WAL для лучшего параллелизма
-PRAGMA journal_mode = WAL;
-
--- Таймаут занятости для ожидания блокировок
-PRAGMA busy_timeout = 5000;
-
--- Проверить текущие подключения к базе данных
-.databases
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Проверить статус блокировки | `PRAGMA locking_mode;` |
+| Установить режим WAL для лучшего параллелизма | `PRAGMA journal_mode = WAL;` |
+| Таймаут занятости для ожидания блокировок | `PRAGMA busy_timeout = 5000;` |
+| Проверить текущие подключения к базе данных | `.databases` |
 
 ## Инструменты командной строки SQLite
 
 ### Команды базы данных: `.help`
 
-Получите доступ к справке командной строки SQLite и документации по доступным точечным командам.
+<!-- quick: .tables -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Показать все доступные команды | `.help` |
+| Показать текущие настройки | `.show` |
 
 ```bash
 # Показать все доступные команды
@@ -700,7 +616,9 @@ PRAGMA busy_timeout = 5000;
 
 ### Импорт/Экспорт: `.import` / `.export`
 
-Передача данных между SQLite и внешними файлами в различных форматах.
+| Действие | Синтаксис |
+| --- | --- |
+| Передача данных между SQLite и внешними файлами в различных форматах. | `.import --csv data.csv users` |
 
 ```bash
 # Импорт CSV-файла
@@ -716,7 +634,13 @@ SELECT * FROM users;
 
 ### Управление схемой: `.schema` / `.tables`
 
-Просмотр структуры базы данных и определений таблиц для разработки и отладки.
+<!-- quick: .schema users -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Показать все таблицы | `.tables` |
+| Показать схему для конкретной таблицы | `.schema users` |
+| Показать все схемы | `.schema` |
 
 ```bash
 # Показать все таблицы
@@ -733,7 +657,11 @@ PRAGMA table_info(users);
 
 ### Форматирование вывода: `.mode`
 
-Управляет отображением результатов запросов в интерфейсе командной строки.
+| Действие | Синтаксис |
+| --- | --- |
+| Установить ширину столбца | `.width 10 15 20` |
+| Чтение SQL из файла | `.read script.sql` |
+| Сменить файл базы данных | `.open another_database.db` |
 
 ```bash
 # Различные режимы вывода
@@ -763,7 +691,11 @@ SELECT * FROM users;
 
 ### Настройки базы данных: `PRAGMA`
 
-Управляет поведением SQLite с помощью прагма-инструкций для оптимизации и конфигурации.
+| Действие | Синтаксис |
+| --- | --- |
+| Включить ограничения внешних ключей | `PRAGMA foreign_keys = ON;` |
+| Установить режим безопасного удаления | `PRAGMA secure_delete = ON;` |
+| Проверить ограничения | `PRAGMA foreign_key_check;` |
 
 ```sql
 -- Информация о базе данных
@@ -788,24 +720,21 @@ PRAGMA foreign_key_check;
 
 ### Настройки безопасности
 
-Настраивает параметры и ограничения, связанные с безопасностью базы данных.
-
-```sql
--- Включить ограничения внешних ключей
-PRAGMA foreign_keys = ON;
-
--- Режим безопасного удаления
-PRAGMA secure_delete = ON;
-
--- Проверить целостность
-PRAGMA integrity_check;
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Включить ограничения внешних ключей | `PRAGMA foreign_keys = ON;` |
+| Режим безопасного удаления | `PRAGMA secure_delete = ON;` |
+| Проверить целостность | `PRAGMA integrity_check;` |
 
 ## Установка и настройка
 
 ### Загрузка и установка
 
-Загрузите инструменты SQLite и настройте интерфейс командной строки для вашей операционной системы.
+| Действие | Синтаксис |
+| --- | --- |
+| Ubuntu/Debian | `sudo apt-get install sqlite3` |
+| macOS с Homebrew | `brew install sqlite` |
+| Проверить установку | `sqlite3 --version` |
 
 ```bash
 # Загрузить с sqlite.org
@@ -824,7 +753,9 @@ sqlite3 --version
 
 ### Создание первой базы данных
 
-Создайте файлы базы данных SQLite и начните работу с данными с помощью простых команд.
+| Действие | Синтаксис |
+| --- | --- |
+| Создайте файлы базы данных SQLite и начните работу с данными с помощью простых команд. | `sqlite3 myapp.db` |
 
 ```bash
 # Создать новую базу данных
@@ -843,7 +774,9 @@ VALUES ('John Doe', 'john@example.com');
 
 ### Интеграция с языками программирования
 
-Используйте SQLite с различными языками программирования через встроенные или сторонние библиотеки.
+| Действие | Синтаксис |
+| --- | --- |
+| Используйте SQLite с различными языками программирования через встроенные или сторонние библиотеки. | `sqlite3.connect("myapp.db")` |
 
 ```python
 # Python (встроенный модуль sqlite3)
@@ -870,11 +803,11 @@ $stmt = $pdo->query('SELECT * FROM users');
 
 ## Связанные ссылки
 
-- <router-link to="/database">Шпаргалка по базам данных</router-link>
-- <router-link to="/mysql">Шпаргалка по MySQL</router-link>
-- <router-link to="/postgresql">Шпаргалка по PostgreSQL</router-link>
-- <router-link to="/mongodb">Шпаргалка по MongoDB</router-link>
-- <router-link to="/redis">Шпаргалка по Redis</router-link>
-- <router-link to="/python">Шпаргалка по Python</router-link>
-- <router-link to="/javascript">Шпаргалка по JavaScript</router-link>
-- <router-link to="/devops">Шпаргалка по DevOps</router-link>
+- [Шпаргалка по базам данных](./database.md)
+- [Шпаргалка по MySQL](./mysql.md)
+- [Шпаргалка по PostgreSQL](./postgresql.md)
+- [Шпаргалка по MongoDB](./mongodb.md)
+- [Шпаргалка по Redis](./redis.md)
+- [Шпаргалка по Python](./python.md)
+- [Шпаргалка по JavaScript](./javascript.md)
+- [Шпаргалка по DevOps](./devops.md)

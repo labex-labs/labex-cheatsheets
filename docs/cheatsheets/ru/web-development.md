@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'Шпаргалка по веб-разработке | LabEx'
 description: 'Изучите веб-разработку с помощью этой комплексной шпаргалки. Краткий справочник по HTML, CSS, JavaScript, API, адаптивному дизайну, оптимизации производительности и основам full-stack разработки.'
 pdfUrl: '/cheatsheets/pdf/web-development-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Шпаргалка по веб-разработке
-</base-title>
+# Шпаргалка по веб-разработке
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ru/learn/web-development">Изучайте веб-разработку с практическими лабораториями</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Изучайте веб-разработку с помощью практических лабораторий и сценариев из реального мира. LabEx предлагает комплексные курсы по веб-разработке, охватывающие основные сведения о HTML, CSS, JavaScript, манипулировании DOM и адаптивном дизайне. Освойте создание интерактивных и адаптивных веб-сайтов для современных рабочих процессов веб-разработки.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Изучайте веб-разработку с практическими лабораториями](https://labex.io/ru/learn/web-development)
+>
+> Изучайте веб-разработку с помощью практических лабораторий и сценариев из реального мира. LabEx предлагает комплексные курсы по веб-разработке, охватывающие основные сведения о HTML, CSS, JavaScript, манипулировании DOM и адаптивном дизайне. Освойте создание интерактивных и адаптивных веб-сайтов для современных рабочих процессов веб-разработки.
 
 ## Основы HTML и структура документа
 
 ### Базовая структура HTML: `<!DOCTYPE html>`
 
-Создайте основу каждой веб-страницы.
+| Действие | Синтаксис |
+| --- | --- |
+| Создайте основу каждой веб-страницы. | `<!doctype html>` |
 
 ```html
 <!DOCTYPE html>
@@ -43,7 +37,11 @@ pdfUrl: '/cheatsheets/pdf/web-development-cheatsheet.pdf'
 
 ### Семантические элементы: `<header>` / `<main>` / `<footer>`
 
-Используйте значимые семантические элементы HTML5 для лучшей структуры.
+<!-- quick: <main>Content</main> -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Используйте значимые семантические элементы HTML5 для лучшей структуры. | `<main><article>Text</article></main>` |
 
 ```html
 <header>
@@ -65,24 +63,22 @@ pdfUrl: '/cheatsheets/pdf/web-development-cheatsheet.pdf'
 </footer>
 ```
 
-<BaseQuiz id="webdev-semantic-1" correct="B">
-  <template #question>
-    Каково основное преимущество использования семантических элементов HTML, таких как <code>header</code>, <code>main</code> и <code>footer</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Они заставляют страницу загружаться быстрее</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Они улучшают доступность (accessibility) и SEO, предоставляя смысл структуре</BaseQuizOption>
-  <BaseQuizOption value="C">Они автоматически стилизуют страницу</BaseQuizOption>
-  <BaseQuizOption value="D">Они необходимы для работы JavaScript</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Семантические элементы HTML придают смысл структуре документа, что облегчает понимание организации контента для программ чтения с экрана, поисковых систем и разработчиков. Это улучшает доступность и SEO.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz webdev-semantic-1
+Каково основное преимущество использования семантических элементов HTML, таких как `header`, `main` и `footer`?
+
+- [ ] Они заставляют страницу загружаться быстрее
+- [x] Они улучшают доступность (accessibility) и SEO, предоставляя смысл структуре
+- [ ] Они автоматически стилизуют страницу
+- [ ] Они необходимы для работы JavaScript
+
+Семантические элементы HTML придают смысл структуре документа, что облегчает понимание организации контента для программ чтения с экрана, поисковых систем и разработчиков. Это улучшает доступность и SEO.
+:::
 
 ### Текстовые элементы: `<h1>` до `<h6>` / `<p>`
 
-Структурируйте контент с правильной иерархией заголовков и абзацами.
+| Действие | Синтаксис |
+| --- | --- |
+| Структурируйте контент с правильной иерархией заголовков и абзацами. | `<h1>Title</h1><p>Body</p>` |
 
 ```html
 <h1>Main Title</h1>
@@ -96,7 +92,9 @@ pdfUrl: '/cheatsheets/pdf/web-development-cheatsheet.pdf'
 
 ### Списки: `<ul>` / `<ol>` / `<li>`
 
-Создавайте организованные списки информации.
+| Действие | Синтаксис |
+| --- | --- |
+| Создавайте организованные списки информации. | `<ul><li>Item</li></ul>` |
 
 ```html
 <!-- Unordered list -->
@@ -116,7 +114,9 @@ pdfUrl: '/cheatsheets/pdf/web-development-cheatsheet.pdf'
 
 ### Изображения и медиа: `<img>` / `<video>` / `<audio>`
 
-Встраивайте мультимедийный контент с правильными атрибутами.
+| Действие | Синтаксис |
+| --- | --- |
+| Встраивайте мультимедийный контент с правильными атрибутами. | `<img src="logo.svg" alt="LabEx">` |
 
 ```html
 <!-- Image with alt text -->
@@ -136,7 +136,9 @@ pdfUrl: '/cheatsheets/pdf/web-development-cheatsheet.pdf'
 
 ### Таблицы: `<table>` / `<tr>` / `<td>`
 
-Отображайте табличные данные с правильной структурой.
+| Действие | Синтаксис |
+| --- | --- |
+| Отображайте табличные данные с правильной структурой. | `<table><tr><td>Value</td></tr></table>` |
 
 ```html
 <table>
@@ -161,7 +163,9 @@ pdfUrl: '/cheatsheets/pdf/web-development-cheatsheet.pdf'
 
 ### Структура формы: `<form>`
 
-Создайте контейнер для пользовательских вводов и элементов управления.
+| Действие | Синтаксис |
+| --- | --- |
+| Создайте контейнер для пользовательских вводов и элементов управления. | `<form method="post"><button>Submit</button></form>` |
 
 ```html
 <form action="/submit" method="POST">
@@ -177,7 +181,11 @@ pdfUrl: '/cheatsheets/pdf/web-development-cheatsheet.pdf'
 
 ### Типы ввода: `type="text"` / `type="email"`
 
-Используйте соответствующие типы ввода для различных данных.
+<!-- quick: <input type="email" required> -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Используйте соответствующие типы ввода для различных данных. | `<input type="email" required>` |
 
 ```html
 <input type="text" placeholder="Enter your name" />
@@ -192,7 +200,9 @@ pdfUrl: '/cheatsheets/pdf/web-development-cheatsheet.pdf'
 
 ### Элементы управления формой: `<select>` / `<textarea>`
 
-Предоставьте пользователям различные способы ввода информации.
+| Действие | Синтаксис |
+| --- | --- |
+| Предоставьте пользователям различные способы ввода информации. | `<select><option>First</option></select>` |
 
 ```html
 <select name="country" id="country">
@@ -213,7 +223,9 @@ pdfUrl: '/cheatsheets/pdf/web-development-cheatsheet.pdf'
 
 ### Селекторы CSS: `element` / `.class` / `#id`
 
-Выбирайте элементы HTML для стилизации с помощью различных типов селекторов.
+| Действие | Синтаксис |
+| --- | --- |
+| Выбирайте элементы HTML для стилизации с помощью различных типов селекторов. | `.item { color: teal; }` |
 
 ```css
 /* Element selector */
@@ -242,7 +254,9 @@ h1 {
 
 ### Блочная модель: `margin` / `padding` / `border`
 
-Управляйте отступами и макетом с помощью блочной модели CSS.
+| Действие | Синтаксис |
+| --- | --- |
+| Управляйте отступами и макетом с помощью блочной модели CSS. | `.box { box-sizing: border-box; padding: 1rem; }` |
 
 ```css
 .box {
@@ -261,24 +275,24 @@ h1 {
 }
 ```
 
-<BaseQuiz id="webdev-boxmodel-1" correct="B">
-  <template #question>
-    В чем разница между <code>margin</code> и <code>padding</code> в CSS?
-  </template>
-  
-  <BaseQuizOption value="A">Разницы нет</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Margin — это пространство снаружи элемента, padding — это пространство внутри элемента</BaseQuizOption>
-  <BaseQuizOption value="C">Margin используется для горизонтального расстояния, padding — для вертикального</BaseQuizOption>
-  <BaseQuizOption value="D">Margin используется для границ, padding — для контента</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Margin создает пространство за пределами границы элемента (между элементами), в то время как padding создает пространство внутри элемента между контентом и границей. Оба влияют на расстояние, но в разных областях.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz webdev-boxmodel-1
+В чем разница между `margin` и `padding` в CSS?
+
+- [ ] Разницы нет
+- [x] Margin — это пространство снаружи элемента, padding — это пространство внутри элемента
+- [ ] Margin используется для горизонтального расстояния, padding — для вертикального
+- [ ] Margin используется для границ, padding — для контента
+
+Margin создает пространство за пределами границы элемента (между элементами), в то время как padding создает пространство внутри элемента между контентом и границей. Оба влияют на расстояние, но в разных областях.
+:::
 
 ### Flexbox: `display: flex`
 
-Легко создавайте гибкие и адаптивные макеты.
+<!-- quick: display: flex; gap: 1rem; -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Легко создавайте гибкие и адаптивные макеты. | `.row { display: flex; gap: 1rem; }` |
 
 ```css
 .container {
@@ -299,24 +313,24 @@ h1 {
 }
 ```
 
-<BaseQuiz id="webdev-flexbox-1" correct="A">
-  <template #question>
-    Что делает <code>justify-content: center</code> во Flexbox?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Центрирует flex-элементы вдоль главной оси (по умолчанию по горизонтали)</BaseQuizOption>
-  <BaseQuizOption value="B">Центрирует элементы по вертикали</BaseQuizOption>
-  <BaseQuizOption value="C">Равномерно распределяет элементы</BaseQuizOption>
-  <BaseQuizOption value="D">Растягивает элементы, чтобы заполнить пространство</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>justify-content</code> управляет выравниванием вдоль главной оси (по умолчанию горизонтальной). <code>center</code> центрирует все flex-элементы в контейнере. Используйте <code>align-items</code> для управления выравниванием по поперечной оси (вертикальной).
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz webdev-flexbox-1
+Что делает `justify-content: center` во Flexbox?
+
+- [x] Центрирует flex-элементы вдоль главной оси (по умолчанию по горизонтали)
+- [ ] Центрирует элементы по вертикали
+- [ ] Равномерно распределяет элементы
+- [ ] Растягивает элементы, чтобы заполнить пространство
+
+`justify-content` управляет выравниванием вдоль главной оси (по умолчанию горизонтальной). `center` центрирует все flex-элементы в контейнере. Используйте `align-items` для управления выравниванием по поперечной оси (вертикальной).
+:::
 
 ### Сетка (Grid Layout): `display: grid`
 
-Создавайте сложные двумерные макеты.
+<!-- quick: display: grid; place-items: center; -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Создавайте сложные двумерные макеты. | `.grid { display: grid; grid-template-columns: repeat(2, 1fr); }` |
 
 ```css
 .grid-container {
@@ -344,7 +358,9 @@ h1 {
 
 ### Переменные: `let` / `const` / `var`
 
-Храните и манипулируйте данными с помощью различных объявлений переменных.
+| Действие | Синтаксис |
+| --- | --- |
+| Храните и манипулируйте данными с помощью различных объявлений переменных. | `const count = 3` |
 
 ```javascript
 // Modern variable declarations
@@ -366,7 +382,9 @@ let user = {
 
 ### Функции: `function` / Стрелочные функции
 
-Создавайте многократно используемые блоки кода с различным синтаксисом функций.
+| Действие | Синтаксис |
+| --- | --- |
+| Создавайте многократно используемые блоки кода с различным синтаксисом функций. | `const double = x => x * 2` |
 
 ```javascript
 // Function declaration
@@ -391,7 +409,9 @@ function createUser(name, age = 18) {
 
 ### Условная логика: `if` / `else` / `switch`
 
-Управляйте потоком программы с помощью условных операторов.
+| Действие | Синтаксис |
+| --- | --- |
+| Управляйте потоком программы с помощью условных операторов. | `const label = active ? 'On' : 'Off'` |
 
 ```javascript
 // If/else statement
@@ -421,7 +441,9 @@ switch (day) {
 
 ### Циклы: `for` / `while` / Методы массивов
 
-Итерируйте по данным и повторяйте операции.
+| Действие | Синтаксис |
+| --- | --- |
+| Итерируйте по данным и повторяйте операции. | `for (const item of items) console.log(item)` |
 
 ```javascript
 // For loop
@@ -446,7 +468,11 @@ const sum = numbers.reduce((total, num) => total + num, 0)
 
 ### Выбор элементов: `querySelector` / `getElementById`
 
-Находите и получайте доступ к элементам HTML в JavaScript.
+<!-- quick: document.querySelector('main') -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Находите и получайте доступ к элементам HTML в JavaScript. | `document.querySelector('main')` |
 
 ```javascript
 // Select single elements
@@ -466,7 +492,9 @@ if (button) {
 
 ### Изменение контента: `innerHTML` / `textContent`
 
-Изменяйте содержимое и атрибуты HTML-элементов.
+| Действие | Синтаксис |
+| --- | --- |
+| Изменяйте содержимое и атрибуты HTML-элементов. | `element.textContent = 'Ready'` |
 
 ```javascript
 // Change text content
@@ -485,7 +513,9 @@ button.classList.toggle('highlighted')
 
 ### Обработка событий: `addEventListener`
 
-Реагируйте на взаимодействие пользователя и события браузера.
+| Действие | Синтаксис |
+| --- | --- |
+| Реагируйте на взаимодействие пользователя и события браузера. | `button.addEventListener('click', handleClick)` |
 
 ```javascript
 // Click event
@@ -510,7 +540,9 @@ document.addEventListener('keydown', function (e) {
 
 ### Создание элементов: `createElement` / `appendChild`
 
-Динамически создавайте и добавляйте новые HTML-элементы.
+| Действие | Синтаксис |
+| --- | --- |
+| Динамически создавайте и добавляйте новые HTML-элементы. | `list.appendChild(document.createElement('li'))` |
 
 ```javascript
 // Create new element
@@ -534,7 +566,9 @@ oldElement.remove()
 
 ### Мета-тег Viewport: `viewport`
 
-Настройте правильный viewport для адаптивного дизайна.
+| Действие | Синтаксис |
+| --- | --- |
+| Настройте правильный viewport для адаптивного дизайна. | `<meta name="viewport" content="width=device-width, initial-scale=1">` |
 
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -558,7 +592,9 @@ img {
 
 ### Медиа-запросы: `@media`
 
-Применяйте разные стили в зависимости от размера экрана и возможностей устройства.
+| Действие | Синтаксис |
+| --- | --- |
+| Применяйте разные стили в зависимости от размера экрана и возможностей устройства. | `@media (max-width: 40rem) { .grid { display: block; } }` |
 
 ```css
 /* Mobile first approach */
@@ -585,7 +621,9 @@ img {
 
 ### Гибкие единицы: `rem` / `em` / `%` / `vw` / `vh`
 
-Используйте относительные единицы для масштабируемого и адаптивного дизайна.
+| Действие | Синтаксис |
+| --- | --- |
+| Используйте относительные единицы для масштабируемого и адаптивного дизайна. | `main { width: min(90vw, 60rem); }` |
 
 ```css
 /* Relative to root font-size */
@@ -612,7 +650,9 @@ p {
 
 ### Адаптивная типографика: `clamp()`
 
-Создавайте плавную типографику, которая масштабируется в зависимости от размера экрана.
+| Действие | Синтаксис |
+| --- | --- |
+| Создавайте плавную типографику, которая масштабируется в зависимости от размера экрана. | `h1 { font-size: clamp(2rem, 5vw, 4rem); }` |
 
 ```css
 /* Fluid typography */
@@ -638,7 +678,11 @@ h1 {
 
 ### Методы Console: `console.log()` / `console.error()`
 
-Отлаживайте и отслеживайте свой код с помощью вывода в консоль.
+<!-- quick: console.table(data) -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Отлаживайте и отслеживайте свой код с помощью вывода в консоль. | `console.table(items)` |
 
 ```javascript
 // Basic logging
@@ -659,7 +703,9 @@ console.groupEnd()
 
 ### Методы отладки: `debugger` / Точки останова (Breakpoints)
 
-Приостановите выполнение кода для проверки переменных и состояния программы.
+| Действие | Синтаксис |
+| --- | --- |
+| Приостановите выполнение кода для проверки переменных и состояния программы. | `debugger` |
 
 ```javascript
 function calculateTotal(items) {
@@ -683,7 +729,9 @@ try {
 
 ### Инструменты разработчика браузера: Elements / Console / Network
 
-Используйте инструменты браузера для проверки HTML, отладки JavaScript и мониторинга сетевых запросов.
+| Действие | Синтаксис |
+| --- | --- |
+| Используйте инструменты браузера для проверки HTML, отладки JavaScript и мониторинга сетевых запросов. | `Elements / Console / Network` |
 
 ```javascript
 // Inspect elements in console
@@ -713,7 +761,7 @@ console.timeEnd('operation')
 
 ## Соответствующие ссылки
 
-- <router-link to="/html">Шпаргалка по HTML</router-link>
-- <router-link to="/css">Шпаргалка по CSS</router-link>
-- <router-link to="/javascript">Шпаргалка по JavaScript</router-link>
-- <router-link to="/react">Шпаргалка по React</router-link>
+- [Шпаргалка по HTML](./html.md)
+- [Шпаргалка по CSS](./css.md)
+- [Шпаргалка по JavaScript](./javascript.md)
+- [Шпаргалка по React](./react.md)

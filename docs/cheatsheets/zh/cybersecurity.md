@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: '网络安全速查表 | LabEx'
 description: '使用本综合速查表学习网络安全。快速参考安全概念、威胁检测、漏洞评估、渗透测试和信息安全最佳实践。'
 pdfUrl: '/cheatsheets/pdf/cybersecurity-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-网络安全速查表
-</base-title>
+# 网络安全速查表
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/zh/learn/cybersecurity">通过实践实验室学习网络安全</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-通过实践实验室和真实场景学习网络安全。LabEx 提供全面的网络安全课程，涵盖威胁识别、安全评估、系统加固、事件响应和监控技术。学习如何使用行业标准工具和最佳实践来保护系统和数据免受网络威胁。
-</base-disclaimer-content>
-</base-disclaimer>
+> [通过实践实验室学习网络安全](https://labex.io/zh/learn/cybersecurity)
+>
+> 通过实践实验室和真实场景学习网络安全。LabEx 提供全面的网络安全课程，涵盖威胁识别、安全评估、系统加固、事件响应和监控技术。学习如何使用行业标准工具和最佳实践来保护系统和数据免受网络威胁。
 
 ## 系统安全基础
 
@@ -53,20 +45,16 @@ chmod -R 755 directory/
 ls -la
 ```
 
-<BaseQuiz id="cybersecurity-chmod-1" correct="C">
-  <template #question>
-    <code>chmod 644 file.txt</code> 设置的文件权限是什么？
-  </template>
-  
-  <BaseQuizOption value="A">所有用户都具有读、写、执行权限</BaseQuizOption>
-  <BaseQuizOption value="B">所有者具有读、写、执行权限；其他用户具有读权限</BaseQuizOption>
-  <BaseQuizOption value="C" correct>所有者具有读、写权限；组和其他用户具有读权限</BaseQuizOption>
-  <BaseQuizOption value="D">所有用户都只有读权限</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>chmod 644</code> 设置为：所有者 = 6 (rw-)，组 = 4 (r--)，其他用户 = 4 (r--)。这是一种常见的文件权限设置，文件应可被所有人读取，但只能被所有者写入。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-chmod-1
+`chmod 644 file.txt` 设置的文件权限是什么？
+
+- [ ] 所有用户都具有读、写、执行权限
+- [ ] 所有者具有读、写、执行权限；其他用户具有读权限
+- [x] 所有者具有读、写权限；组和其他用户具有读权限
+- [ ] 所有用户都只有读权限
+
+`chmod 644` 设置为：所有者 = 6 (rw-)，组 = 4 (r--)，其他用户 = 4 (r--)。这是一种常见的文件权限设置，文件应可被所有人读取，但只能被所有者写入。
+:::
 
 ### 网络安全配置
 
@@ -82,20 +70,16 @@ netstat -tuln
 sudo ss -tuln
 ```
 
-<BaseQuiz id="cybersecurity-firewall-1" correct="B">
-  <template #question>
-    <code>sudo ufw allow 22/tcp</code> 的作用是什么？
-  </template>
-  
-  <BaseQuizOption value="A">阻止端口 22</BaseQuizOption>
-  <BaseQuizOption value="B" correct>允许端口 22 (SSH) 上的 TCP 流量</BaseQuizOption>
-  <BaseQuizOption value="C">启用端口 22 上的 UDP</BaseQuizOption>
-  <BaseQuizOption value="D">显示防火墙状态</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>ufw allow 22/tcp</code> 创建了一个防火墙规则，允许传入到端口 22（默认的 SSH 端口）的 TCP 连接。这对于远程服务器访问至关重要。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-firewall-1
+`sudo ufw allow 22/tcp` 的作用是什么？
+
+- [ ] 阻止端口 22
+- [x] 允许端口 22 (SSH) 上的 TCP 流量
+- [ ] 启用端口 22 上的 UDP
+- [ ] 显示防火墙状态
+
+`ufw allow 22/tcp` 创建了一个防火墙规则，允许传入到端口 22（默认的 SSH 端口）的 TCP 连接。这对于远程服务器访问至关重要。
+:::
 
 ### 系统更新与补丁
 
@@ -137,20 +121,16 @@ sudo journalctl -f
 grep "Failed password" /var/log/auth.log
 ```
 
-<BaseQuiz id="cybersecurity-logs-1" correct="A">
-  <template #question>
-    <code>tail -f /var/log/auth.log</code> 的作用是什么？
-  </template>
-  
-  <BaseQuizOption value="A" correct>实时跟踪身份验证日志文件</BaseQuizOption>
-  <BaseQuizOption value="B">仅显示失败的登录尝试</BaseQuizOption>
-  <BaseQuizOption value="C">删除旧的日志条目</BaseQuizOption>
-  <BaseQuizOption value="D">归档日志文件</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-f</code> 标志使 <code>tail</code> 跟踪文件，在新条目写入时显示它们。这对于实时监控身份验证事件和安全事件非常有用。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-logs-1
+`tail -f /var/log/auth.log` 的作用是什么？
+
+- [x] 实时跟踪身份验证日志文件
+- [ ] 仅显示失败的登录尝试
+- [ ] 删除旧的日志条目
+- [ ] 归档日志文件
+
+`-f` 标志使 `tail` 跟踪文件，在新条目写入时显示它们。这对于实时监控身份验证事件和安全事件非常有用。
+:::
 
 ## 密码安全与身份验证
 
@@ -809,11 +789,11 @@ sudo apt update && sudo apt install elasticsearch
 
 ## 相关链接
 
-- <router-link to="/linux">Linux 速查表</router-link>
-- <router-link to="/shell">Shell 速查表</router-link>
-- <router-link to="/kali">Kali Linux 速查表</router-link>
-- <router-link to="/nmap">Nmap 速查表</router-link>
-- <router-link to="/wireshark">Wireshark 速查表</router-link>
-- <router-link to="/hydra">Hydra 速查表</router-link>
-- <router-link to="/devops">DevOps 速查表</router-link>
-- <router-link to="/git">Git 速查表</router-link>
+- [Linux 速查表](./linux.md)
+- [Shell 速查表](./shell.md)
+- [Kali Linux 速查表](./kali.md)
+- [Nmap 速查表](./nmap.md)
+- [Wireshark 速查表](./wireshark.md)
+- [Hydra 速查表](./hydra.md)
+- [DevOps 速查表](./devops.md)
+- [Git 速查表](./git.md)

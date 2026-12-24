@@ -1,29 +1,23 @@
 ---
+reference: commands
 title: 'Cheat Sheet Jenkins | LabEx'
 description: 'Aprenda CI/CD com Jenkins com este cheatsheet abrangente. Referência rápida para pipelines, jobs, plugins, automação, integração contínua e fluxos de trabalho DevOps do Jenkins.'
 pdfUrl: '/cheatsheets/pdf/jenkins-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Folha de Dicas Jenkins
-</base-title>
+# Folha de Dicas Jenkins
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/pt/learn/jenkins">Aprenda Jenkins com Laboratórios Práticos</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Aprenda automação CI/CD com Jenkins através de laboratórios práticos e cenários do mundo real. O LabEx oferece cursos abrangentes de Jenkins cobrindo operações essenciais, criação de pipelines, gerenciamento de plugins, automação de builds e técnicas avançadas. Domine o Jenkins para construir pipelines eficientes de integração contínua e entrega contínua para o desenvolvimento de software moderno.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Aprenda Jenkins com Laboratórios Práticos](https://labex.io/pt/learn/jenkins)
+>
+> Aprenda automação CI/CD com Jenkins através de laboratórios práticos e cenários do mundo real. O LabEx oferece cursos abrangentes de Jenkins cobrindo operações essenciais, criação de pipelines, gerenciamento de plugins, automação de builds e técnicas avançadas. Domine o Jenkins para construir pipelines eficientes de integração contínua e entrega contínua para o desenvolvimento de software moderno.
 
 ## Instalação e Configuração
 
 ### Instalação no Linux
 
-Instale o Jenkins em sistemas Ubuntu/Debian.
+| Comando | Ação |
+| --- | --- |
+| `systemctl status jenkins` | Instale o Jenkins em sistemas Ubuntu/Debian. |
 
 ```bash
 # Atualizar gerenciador de pacotes e instalar Java
@@ -46,7 +40,11 @@ sudo systemctl enable jenkins
 
 ### Windows e macOS
 
-Instale o Jenkins usando instaladores ou gerenciadores de pacotes.
+| Comando | Ação |
+| --- | --- |
+| `choco install jenkins` | Ou usar Chocolatey |
+| `brew install jenkins-lts` | macOS: Usar Homebrew |
+| `brew services start jenkins-lts` | Iniciar serviço Jenkins |
 
 ```bash
 # Windows: Baixar instalador do Jenkins em jenkins.io
@@ -62,7 +60,10 @@ brew services start jenkins-lts
 
 ### Configuração Pós-Instalação
 
-Configuração inicial e desbloqueio do Jenkins.
+| Comando | Ação |
+| --- | --- |
+| `sudo cat /var/lib/jenkins/secrets/initialAdminPassword` | Obter senha de administrador inicial |
+| `docker exec jenkins_container cat /var/jenkins_home/secrets/initialAdminPassword` | Ou para instalações Docker |
 
 ```bash
 # Obter senha de administrador inicial
@@ -77,7 +78,10 @@ docker exec jenkins_container cat /var/jenkins_home/secrets/initialAdminPassword
 
 ### Configuração Inicial
 
-Concluir o assistente de configuração e criar o usuário administrador.
+| Comando | Ação |
+| --- | --- |
+| `sudo systemctl status jenkins` | Verificar se o Jenkins está em execução |
+| `sudo journalctl -u jenkins.service` | Verificar logs do Jenkins se necessário |
 
 ```bash
 # Após desbloquear o Jenkins:
@@ -95,18 +99,14 @@ sudo journalctl -u jenkins.service
 
 ### Acessar Jenkins: Interface Web e Configuração CLI
 
-Acessar Jenkins pelo navegador e configurar ferramentas CLI.
+<!-- quick: http://localhost:8080 -->
 
-```bash
-# Acessar interface web do Jenkins
-http://localhost:8080
-# Baixar CLI do Jenkins
-wget http://localhost:8080/jnlpJars/jenkins-cli.jar
-# Testar conexão CLI
-java -jar jenkins-cli.jar -s http://localhost:8080 help
-# Listar comandos disponíveis
-java -jar jenkins-cli.jar -s http://localhost:8080 help
-```
+| Comando | Ação |
+| --- | --- |
+| `http://localhost:8080` | Acessar interface web do Jenkins |
+| `wget http://localhost:8080/jnlpJars/jenkins-cli.jar` | Baixar CLI do Jenkins |
+| `java -jar jenkins-cli.jar -s http://localhost:8080 help` | Testar conexão CLI |
+| `java -jar jenkins-cli.jar -s http://localhost:8080 help` | Listar comandos disponíveis |
 
 ### Criação de Job: `create-job` / UI Web
 
@@ -125,52 +125,40 @@ java -jar jenkins-cli.jar -auth user:token create-job meu-job < job-config.xml
 
 ### Listar Jobs: `list-jobs`
 
-Visualizar todos os jobs configurados no Jenkins.
-
-```bash
-# Listar todos os jobs
-java -jar jenkins-cli.jar -auth user:token list-jobs
-# Listar jobs com correspondência de padrão
-java -jar jenkins-cli.jar -auth user:token list-jobs "*teste*"
-# Obter configuração do job
-java -jar jenkins-cli.jar -auth user:token get-job meu-job > job-config.xml
-```
+| Comando | Ação |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth user:token list-jobs` | Listar todos os jobs |
+| `java -jar jenkins-cli.jar -auth user:token list-jobs "*teste*"` | Listar jobs com correspondência de padrão |
+| `java -jar jenkins-cli.jar -auth user:token get-job meu-job > job-config.xml` | Obter configuração do job |
 
 ## Gerenciamento de Jobs
 
 ### Executar Jobs: `build`
 
-Disparar e gerenciar builds de jobs.
+| Comando | Ação |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth user:token build meu-job` | Executar um job |
+| `java -jar jenkins-cli.jar -auth user:token build meu-job -p PARAM=valor` | Executar com parâmetros |
+| `java -jar jenkins-cli.jar -auth user:token build meu-job -s -v` | Executar e aguardar conclusão |
+| `java -jar jenkins-cli.jar -auth user:token build meu-job -f` | Executar e seguir o output do console |
 
-```bash
-# Executar um job
-java -jar jenkins-cli.jar -auth user:token build meu-job
-# Executar com parâmetros
-java -jar jenkins-cli.jar -auth user:token build meu-job -p PARAM=valor
-# Executar e aguardar conclusão
-java -jar jenkins-cli.jar -auth user:token build meu-job -s -v
-# Executar e seguir o output do console
-java -jar jenkins-cli.jar -auth user:token build meu-job -f
-```
+:::quiz jenkins-build-1
+O que a flag `-s` em `jenkins-cli.jar build meu-job -s` faz?
 
-<BaseQuiz id="jenkins-build-1" correct="B">
-  <template #question>
-    O que a flag <code>-s</code> em <code>jenkins-cli.jar build meu-job -s</code> faz?
-  </template>
-  
-  <BaseQuizOption value="A">Pula o build</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Aguarda a conclusão do build (síncrono)</BaseQuizOption>
-  <BaseQuizOption value="C">Mostra o status do build</BaseQuizOption>
-  <BaseQuizOption value="D">Para o build</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    A flag <code>-s</code> torna o comando de build síncrono, ou seja, espera o build terminar antes de retornar. Sem ela, o comando retorna imediatamente após disparar o build.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Pula o build
+- [x] Aguarda a conclusão do build (síncrono)
+- [ ] Mostra o status do build
+- [ ] Para o build
+
+A flag `-s` torna o comando de build síncrono, ou seja, espera o build terminar antes de retornar. Sem ela, o comando retorna imediatamente após disparar o build.
+:::
 
 ### Controle de Job: `enable-job` / `disable-job`
 
-Habilitar ou desabilitar jobs.
+| Comando | Ação |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth user:token enable-job meu-job` | Habilitar um job |
+| `java -jar jenkins-cli.jar -auth user:token disable-job meu-job` | Desabilitar um job |
 
 ```bash
 # Habilitar um job
@@ -182,20 +170,16 @@ java -jar jenkins-cli.jar -auth user:token disable-job meu-job
 # Procurar botão "Disable/Enable"
 ```
 
-<BaseQuiz id="jenkins-job-control-1" correct="B">
-  <template #question>
-    O que acontece quando você desabilita um job do Jenkins?
-  </template>
-  
-  <BaseQuizOption value="A">O job é excluído permanentemente</BaseQuizOption>
-  <BaseQuizOption value="B" correct>A configuração do job é preservada, mas ele não será executado automaticamente</BaseQuizOption>
-  <BaseQuizOption value="C">O job é movido para outra pasta</BaseQuizOption>
-  <BaseQuizOption value="D">Todo o histórico de builds é excluído</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Desabilitar um job impede que ele seja executado automaticamente (builds agendados, gatilhos, etc.), mas preserva a configuração do job e o histórico de builds. Você pode reabilitá-lo mais tarde.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz jenkins-job-control-1
+O que acontece quando você desabilita um job do Jenkins?
+
+- [ ] O job é excluído permanentemente
+- [x] A configuração do job é preservada, mas ele não será executado automaticamente
+- [ ] O job é movido para outra pasta
+- [ ] Todo o histórico de builds é excluído
+
+Desabilitar um job impede que ele seja executado automaticamente (builds agendados, gatilhos, etc.), mas preserva a configuração do job e o histórico de builds. Você pode reabilitá-lo mais tarde.
+:::
 
 ### Exclusão de Job: `delete-job`
 
@@ -212,37 +196,30 @@ done
 
 ### Output do Console: `console`
 
-Visualizar logs de build e output do console.
+| Comando | Ação |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth user:token console meu-job` | Visualizar output do console do build mais recente |
+| `java -jar jenkins-cli.jar -auth user:token console meu-job 15` | Visualizar número de build específico |
+| `java -jar jenkins-cli.jar -auth user:token console meu-job -f` | Seguir output do console em tempo real |
 
-```bash
-# Visualizar output do console do build mais recente
-java -jar jenkins-cli.jar -auth user:token console meu-job
-# Visualizar número de build específico
-java -jar jenkins-cli.jar -auth user:token console meu-job 15
-# Seguir output do console em tempo real
-java -jar jenkins-cli.jar -auth user:token console meu-job -f
-```
+:::quiz jenkins-console-1
+O que a flag `-f` em `jenkins-cli.jar console meu-job -f` faz?
 
-<BaseQuiz id="jenkins-console-1" correct="C">
-  <template #question>
-    O que a flag <code>-f</code> em <code>jenkins-cli.jar console meu-job -f</code> faz?
-  </template>
-  
-  <BaseQuizOption value="A">Força a parada do build</BaseQuizOption>
-  <BaseQuizOption value="B">Mostra apenas builds com falha</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Segue o output do console em tempo real</BaseQuizOption>
-  <BaseQuizOption value="D">Formata o output como JSON</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    A flag <code>-f</code> segue o output do console em tempo real, semelhante a <code>tail -f</code> no Linux. Isso é útil para monitorar builds enquanto eles estão em execução.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Força a parada do build
+- [ ] Mostra apenas builds com falha
+- [x] Segue o output do console em tempo real
+- [ ] Formata o output como JSON
+
+A flag `-f` segue o output do console em tempo real, semelhante a `tail -f` no Linux. Isso é útil para monitorar builds enquanto eles estão em execução.
+:::
 
 ## Gerenciamento de Pipeline
 
 ### Criação de Pipeline
 
-Criar e configurar pipelines Jenkins.
+| Comando | Ação |
+| --- | --- |
+| `Jenkinsfile` | Criar e configurar pipelines Jenkins. |
 
 ```groovy
 // Jenkinsfile Básico (Pipeline Declarativo)
@@ -276,7 +253,11 @@ pipeline {
 
 ### Sintaxe de Pipeline
 
-Sintaxe comum de pipeline e diretivas.
+<!-- quick: agent any -->
+
+| Comando | Ação |
+| --- | --- |
+| `agent any` | Sintaxe comum de pipeline e diretivas. |
 
 ```groovy
 // Sintaxe de Pipeline Scripted
@@ -315,7 +296,9 @@ stages {
 
 ### Configuração de Pipeline
 
-Configuração avançada de pipeline e opções.
+| Comando | Ação |
+| --- | --- |
+| `Jenkinsfile` | Configuração avançada de pipeline e opções. |
 
 ```groovy
 // Pipeline com ações pós-build
@@ -349,7 +332,11 @@ pipeline {
 
 ### Gatilhos de Pipeline
 
-Configurar gatilhos automáticos de pipeline.
+<!-- quick: triggers { cron('H 2 * * *') } -->
+
+| Comando | Ação |
+| --- | --- |
+| `triggers { cron('H 2 * * *') }` | Configurar gatilhos automáticos de pipeline. |
 
 ```groovy
 // Pipeline com gatilhos
@@ -382,7 +369,11 @@ pipeline {
 
 ### Instalação de Plugin: CLI
 
-Instalar plugins usando interface de linha de comando.
+| Comando | Ação |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth user:token install-plugin git` | Instalar plugin via CLI (requer reinicialização) |
+| `java -jar jenkins-cli.jar -auth user:token list-plugins` | Listar plugins instalados |
+| `jenkins-plugin-cli --plugins git maven-plugin docker-plugin` | Usar ferramenta jenkins-plugin-cli |
 
 ```bash
 # Instalar plugin via CLI (requer reinicialização)
@@ -407,7 +398,9 @@ jenkins-plugin-cli --plugins git maven-plugin docker-plugin
 
 ### Plugins Essenciais
 
-Plugins comumente usados para diferentes propósitos.
+| Comando | Ação |
+| --- | --- |
+| `Pipeline` | Plugins comumente usados para diferentes propósitos. |
 
 ```bash
 # Plugins de Build e SCM
@@ -433,18 +426,18 @@ sonarqube           # Análise de qualidade de código
 
 Gerenciar plugins através da interface web do Jenkins.
 
-```bash
-# Acessar Gerenciador de Plugins:
-# 1. Navegar para Gerenciar Jenkins
-# 2. Clicar em "Gerenciar Plugins"
-# 3. Usar abas Disponíveis/Instalados/Atualizações
-# 4. Pesquisar por plugins
-# 5. Selecionar e instalar
-# 6. Reiniciar Jenkins se necessário
-# Processo de atualização de plugin:
-# 1. Verificar aba "Updates"
-# 2. Selecionar plugins para atualizar
-# 3. Clicar em "Download now and install after restart"
+```notes
+# Acessar Gerenciador de Plugins
+1. Navegar para Gerenciar Jenkins
+2. Clicar em "Gerenciar Plugins"
+3. Usar abas Disponíveis/Instalados/Atualizações
+4. Pesquisar por plugins
+5. Selecionar e instalar
+6. Reiniciar Jenkins se necessário
+# Processo de atualização de plugin
+1. Verificar aba "Updates"
+2. Selecionar plugins para atualizar
+3. Clicar em "Download now and install after restart"
 ```
 
 ## Gerenciamento de Usuários e Segurança
@@ -453,38 +446,36 @@ Gerenciar plugins através da interface web do Jenkins.
 
 Criar e gerenciar usuários do Jenkins.
 
-```bash
-# Habilitar segurança no Jenkins:
-# 1. Gerenciar Jenkins → Configurar Segurança Global
-# 2. Habilitar "Banco de dados de usuários próprio do Jenkins"
-# 3. Permitir que usuários se inscrevam (configuração inicial)
-# 4. Definir estratégia de autorização
-# Criar usuário via CLI (requer permissões apropriadas)
-# Usuários são tipicamente criados via UI web:
-# 1. Gerenciar Jenkins → Gerenciar Usuários
-# 2. Clicar em "Criar Usuário"
-# 3. Preencher detalhes do usuário
-# 4. Atribuir funções/permissões
+```notes
+# Habilitar segurança no Jenkins
+1. Gerenciar Jenkins → Configurar Segurança Global
+2. Habilitar "Banco de dados de usuários próprio do Jenkins"
+3. Permitir que usuários se inscrevam (configuração inicial)
+4. Definir estratégia de autorização
+# Usuários são tipicamente criados via UI web
+1. Gerenciar Jenkins → Gerenciar Usuários
+2. Clicar em "Criar Usuário"
+3. Preencher detalhes do usuário
+4. Atribuir funções/permissões
 ```
 
 ### Autenticação e Autorização
 
 Configurar reinos de segurança e estratégias de autorização.
 
-```bash
-# Opções de configuração de segurança:
-# 1. Realm de Segurança (como os usuários se autenticam):
-#    - Banco de dados de usuários próprio do Jenkins
-#    - LDAP
-#    - Active Directory
-#    - Segurança baseada em Matriz
-#    - Autorização baseada em Funções
-# 2. Estratégia de Autorização:
-#    - Qualquer um pode fazer qualquer coisa
-#    - Modo legado
-#    - Usuários logados podem fazer qualquer coisa
-#    - Segurança baseada em Matriz
-#    - Autorização de Matriz baseada em Projeto
+```notes
+# 1. Realm de Segurança (como os usuários se autenticam)
+- Banco de dados de usuários próprio do Jenkins
+- LDAP
+- Active Directory
+- Segurança baseada em Matriz
+- Autorização baseada em Funções
+# 2. Estratégia de Autorização
+- Qualquer um pode fazer qualquer coisa
+- Modo legado
+- Usuários logados podem fazer qualquer coisa
+- Segurança baseada em Matriz
+- Autorização de Matriz baseada em Projeto
 ```
 
 ### Tokens de API
@@ -535,7 +526,10 @@ withCredentials([usernamePassword(
 
 ### Status e Logs do Build
 
-Monitorar o status do build e acessar logs detalhados.
+| Comando | Ação |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth user:token console meu-job` | Verificar status do build |
+| `java -jar jenkins-cli.jar -auth user:token get-job meu-job` | Obter informações do build |
 
 ```bash
 # Verificar status do build
@@ -552,7 +546,10 @@ java -jar jenkins-cli.jar -auth user:token get-job meu-job
 
 ### Informações do Sistema
 
-Obter informações do sistema Jenkins e diagnósticos.
+| Comando | Ação |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth user:token version` | Informações do sistema |
+| `java -jar jenkins-cli.jar -auth user:token list-computers` | Informações do nó |
 
 ```bash
 # Informações do sistema
@@ -569,7 +566,9 @@ println System.getProperty("java.version")
 
 ### Análise de Logs
 
-Acessar e analisar logs do sistema Jenkins.
+| Comando | Ação |
+| --- | --- |
+| `journalctl -u jenkins -n 50` | Acessar e analisar logs do sistema Jenkins. |
 
 ```bash
 # Localização dos logs do sistema
@@ -589,19 +588,19 @@ sudo cat /var/lib/jenkins/jenkins.log  # Arquivo de log do Jenkins
 
 Monitorar o desempenho e uso de recursos do Jenkins.
 
-```bash
+```notes
 # Monitoramento embutido
-# Gerenciar Jenkins → Estatísticas de Carga
-# Mostra a utilização do executor ao longo do tempo
+Gerenciar Jenkins → Estatísticas de Carga
+Mostra a utilização do executor ao longo do tempo
 # Monitoramento de JVM
-# Gerenciar Jenkins → Gerenciar Nós → Master
-# Mostra uso de memória, CPU e propriedades do sistema
+Gerenciar Jenkins → Gerenciar Nós → Master
+Mostra uso de memória, CPU e propriedades do sistema
 # Tendências de Build
-# Instalar plugin "Build History Metrics"
-# Visualizar tendências de duração e taxas de sucesso de builds
+Instalar plugin "Build History Metrics"
+Visualizar tendências de duração e taxas de sucesso de builds
 # Monitoramento de uso de disco
-# Instalar plugin "Disk Usage"
-# Monitorar espaço de trabalho e armazenamento de artefatos de build
+Instalar plugin "Disk Usage"
+Monitorar espaço de trabalho e armazenamento de artefatos de build
 ```
 
 ## Configuração e Configurações do Jenkins
@@ -610,27 +609,31 @@ Monitorar o desempenho e uso de recursos do Jenkins.
 
 Configurar configurações globais do Jenkins e ferramentas.
 
-```bash
+```notes
 # Configuração Global de Ferramentas
-# Gerenciar Jenkins → Configuração Global de Ferramentas
-# Configurar:
-# - Instalações de JDK
-# - Instalações de Git
-# - Instalações de Maven
-# - Instalações de Docker
+Gerenciar Jenkins → Configuração Global de Ferramentas
+Configurar:
+- Instalações de JDK
+- Instalações de Git
+- Instalações de Maven
+- Instalações de Docker
 # Configuração do Sistema
-# Gerenciar Jenkins → Configurar Sistema
-# Definir:
-# - URL do Jenkins
-# - Mensagem do sistema
-# - # de executores
-# - Período de silêncio (Quiet period)
-# - Limites de sondagem SCM
+Gerenciar Jenkins → Configurar Sistema
+Definir:
+- URL do Jenkins
+- Mensagem do sistema
+- # de executores
+- Período de silêncio (Quiet period)
+- Limites de sondagem SCM
 ```
 
 ### Variáveis de Ambiente
 
-Configurar variáveis de ambiente e propriedades do sistema do Jenkins.
+<!-- quick: echo "${env.BUILD_NUMBER}" -->
+
+| Comando | Ação |
+| --- | --- |
+| `echo "${env.BUILD_NUMBER}"` | Configurar variáveis de ambiente e propriedades do sistema do Jenkins. |
 
 ```bash
 # Variáveis de ambiente embutidas
@@ -648,7 +651,9 @@ NODE_NAME            # Nome do nó
 
 ### Jenkins Configuration as Code
 
-Gerenciar a configuração do Jenkins usando o plugin JCasC.
+| Comando | Ação |
+| --- | --- |
+| `jenkins.yaml` | Gerenciar a configuração do Jenkins usando o plugin JCasC. |
 
 ```yaml
 # Arquivo de configuração JCasC (jenkins.yaml)
@@ -672,46 +677,46 @@ export CASC_JENKINS_CONFIG=/caminho/para/jenkins.yaml
 
 Mantenha sua instância Jenkins segura e pronta para produção.
 
-```bash
-# Recomendações de segurança:
-# 1. Habilitar segurança e autenticação
-# 2. Usar autorização baseada em matriz
-# 3. Atualizações de segurança regulares
-# 4. Limitar permissões de usuário
-# 5. Usar tokens de API em vez de senhas
-# Proteger a configuração do Jenkins:
-# - Desabilitar CLI sobre remoting
-# - Usar HTTPS com certificados válidos
-# - Backup regular do JENKINS_HOME
-# - Monitorar avisos de segurança
-# - Usar plugins de credenciais para segredos
+```notes
+# Recomendações de segurança
+1. Habilitar segurança e autenticação
+2. Usar autorização baseada em matriz
+3. Atualizações de segurança regulares
+4. Limitar permissões de usuário
+5. Usar tokens de API em vez de senhas
+# Proteger a configuração do Jenkins
+- Desabilitar CLI sobre remoting
+- Usar HTTPS com certificados válidos
+- Backup regular do JENKINS_HOME
+- Monitorar avisos de segurança
+- Usar plugins de credenciais para segredos
 ```
 
 ### Otimização de Desempenho
 
 Otimizar o Jenkins para melhor desempenho e escalabilidade.
 
-```bash
-# Dicas de desempenho:
-# 1. Usar builds distribuídos com agentes
-# 2. Otimizar scripts de build e dependências
-# 3. Limpar builds antigos automaticamente
-# 4. Usar bibliotecas de pipeline para reutilização
-# 5. Monitorar espaço em disco e uso de memória
-# Otimização de build:
-# - Usar builds incrementais sempre que possível
-# - Execução paralela de estágios
-# - Cache de artefatos
-# - Limpeza de espaço de trabalho
-# - Ajuste de alocação de recursos
+```notes
+# Dicas de desempenho
+1. Usar builds distribuídos com agentes
+2. Otimizar scripts de build e dependências
+3. Limpar builds antigos automaticamente
+4. Usar bibliotecas de pipeline para reutilização
+5. Monitorar espaço em disco e uso de memória
+# Otimização de build
+- Usar builds incrementais sempre que possível
+- Execução paralela de estágios
+- Cache de artefatos
+- Limpeza de espaço de trabalho
+- Ajuste de alocação de recursos
 ```
 
 ## Links Relevantes
 
-- <router-link to="/devops">Folha de Dicas DevOps</router-link>
-- <router-link to="/docker">Folha de Dicas Docker</router-link>
-- <router-link to="/kubernetes">Folha de Dicas Kubernetes</router-link>
-- <router-link to="/ansible">Folha de Dicas Ansible</router-link>
-- <router-link to="/git">Folha de Dicas Git</router-link>
-- <router-link to="/linux">Folha de Dicas Linux</router-link>
-- <router-link to="/shell">Folha de Dicas Shell</router-link>
+- [Folha de Dicas DevOps](./devops.md)
+- [Folha de Dicas Docker](./docker.md)
+- [Folha de Dicas Kubernetes](./kubernetes.md)
+- [Folha de Dicas Ansible](./ansible.md)
+- [Folha de Dicas Git](./git.md)
+- [Folha de Dicas Linux](./linux.md)
+- [Folha de Dicas Shell](./shell.md)

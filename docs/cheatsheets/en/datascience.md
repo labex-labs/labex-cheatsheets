@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'Data Science Cheat Sheet | LabEx'
-description: 'Learn data science with this comprehensive cheat sheet. Quick reference for data analysis, machine learning, statistics, visualization, Python libraries, and data science workflows.'
+description: 'Explore a DataFrame, count missing values, summarize numeric columns and plot the results with pandas, NumPy and Matplotlib.'
 pdfUrl: '/cheatsheets/pdf/data-science-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Data Science Cheat Sheet
-</base-title>
+# Data Science Cheat Sheet
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/learn/datascience">Learn Data Science with Hands-On Labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Learn data science through hands-on labs and real-world scenarios. LabEx provides comprehensive data science courses covering essential Python libraries, data manipulation, statistical analysis, machine learning, and data visualization. Master data collection, cleaning, analysis, and model deployment techniques.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Learn Data Science with Hands-On Labs](https://labex.io/learn/datascience)
+>
+> Learn data science through hands-on labs and real-world scenarios. LabEx provides comprehensive data science courses covering essential Python libraries, data manipulation, statistical analysis, machine learning, and data visualization. Master data collection, cleaning, analysis, and model deployment techniques.
 
 ## Essential Python Libraries
 
 ### Core Data Science Stack
 
-Key libraries like NumPy, Pandas, Matplotlib, Seaborn, and scikit-learn form the foundation of data science workflows.
+| Task | Syntax |
+| --- | --- |
+| Install the core libraries | `pip install numpy pandas matplotlib seaborn scikit-learn` |
 
 ```python
 # Essential imports for data science
@@ -39,7 +33,11 @@ classification_report
 
 ### NumPy: `import numpy as np`
 
-Fundamental package for numerical computing with Python.
+<!-- quick: np.mean(values) -->
+
+| Task | Syntax |
+| --- | --- |
+| Fundamental package for numerical computing with Python. | `np.array([1, 2, 3])` |
 
 ```python
 # Create arrays
@@ -56,7 +54,12 @@ distribution
 
 ### Pandas: `import pandas as pd`
 
-Data manipulation and analysis library.
+<!-- quick: df.head() -->
+
+| Task | Syntax |
+| --- | --- |
+| Create DataFrame | `df = pd.DataFrame({'A': [1, 2, 3], 'B': [4, 5, 6]})` |
+| Read data | `df = pd.read_csv('data.csv')` |
 
 ```python
 # Create DataFrame
@@ -72,24 +75,24 @@ df.groupby('column').mean()
 df.fillna(df.mean())  # Handle missing values
 ```
 
-<BaseQuiz id="datascience-pandas-1" correct="C">
-  <template #question>
-    What does <code>df.head()</code> return in Pandas?
-  </template>
-  
-  <BaseQuizOption value="A">The last 5 rows of the DataFrame</BaseQuizOption>
-  <BaseQuizOption value="B">A summary of the DataFrame</BaseQuizOption>
-  <BaseQuizOption value="C" correct>The first 5 rows of the DataFrame</BaseQuizOption>
-  <BaseQuizOption value="D">All rows of the DataFrame</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>df.head()</code> displays the first 5 rows of the DataFrame by default. You can specify a different number, like <code>df.head(10)</code> to see the first 10 rows. It's useful for quickly inspecting your data.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz datascience-pandas-1
+What does `df.head()` return in Pandas?
+
+- [ ] The last 5 rows of the DataFrame
+- [ ] A summary of the DataFrame
+- [x] The first 5 rows of the DataFrame
+- [ ] All rows of the DataFrame
+
+`df.head()` displays the first 5 rows of the DataFrame by default. You can specify a different number, like `df.head(10)` to see the first 10 rows. It's useful for quickly inspecting your data.
+:::
 
 ### Matplotlib & Seaborn: Visualization
 
-Create statistical visualizations and plots.
+<!-- quick: plt.plot(x, y) -->
+
+| Task | Syntax |
+| --- | --- |
+| Create statistical visualizations and plots. | `sns.scatterplot(data=df, x="x", y="y")` |
 
 ```python
 # Matplotlib basics
@@ -119,7 +122,9 @@ success?
 
 ### 2. Data Collection & Import
 
-Gather data from various sources and formats.
+| Task | Syntax |
+| --- | --- |
+| Gather data from various sources and formats. | `df = pd.read_csv("data.csv")` |
 
 ```python
 # Multiple data sources
@@ -136,7 +141,9 @@ m/data')
 
 ### 3. Data Exploration (EDA)
 
-Understand data structure, patterns, and quality.
+| Task | Syntax |
+| --- | --- |
+| Understand data structure, patterns, and quality. | `df.describe(include="all")` |
 
 ```python
 # Exploratory Data Analysis
@@ -158,7 +165,11 @@ sns.heatmap(df.corr(), annot=True)
 
 ### Handling Missing Data
 
-Before analyzing data, it must be cleaned and prepared. This includes handling missing data, removing duplicates, and normalizing variables. Data cleaning is often the most time-consuming yet critical aspect of the data science process.
+<!-- quick: df.isna().sum() -->
+
+| Task | Syntax |
+| --- | --- |
+| Count missing values | `df.isna().sum()` |
 
 ```python
 # Identify missing values
@@ -175,24 +186,22 @@ imputer = SimpleImputer(strategy='median')
 df_filled = pd.DataFrame(imputer.fit_transform(df))
 ```
 
-<BaseQuiz id="datascience-missing-1" correct="B">
-  <template #question>
-    What is forward fill (<code>method='forward'</code>) used for?
-  </template>
-  
-  <BaseQuizOption value="A">Filling missing values with the mean</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Filling missing values with the previous non-null value</BaseQuizOption>
-  <BaseQuizOption value="C">Filling missing values with random values</BaseQuizOption>
-  <BaseQuizOption value="D">Removing missing values</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Forward fill propagates the last valid observation forward to fill missing values. This is useful for time series data where you want to maintain the previous value until new data is available.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz datascience-missing-1
+What is forward fill (`method='forward'`) used for?
+
+- [ ] Filling missing values with the mean
+- [x] Filling missing values with the previous non-null value
+- [ ] Filling missing values with random values
+- [ ] Removing missing values
+
+Forward fill propagates the last valid observation forward to fill missing values. This is useful for time series data where you want to maintain the previous value until new data is available.
+:::
 
 ### Data Transformation
 
-Data normalization (scaling data to a standard range like [0, 1]) helps avoid biases due to differences in feature magnitude.
+| Task | Syntax |
+| --- | --- |
+| Standardize features | `StandardScaler().fit_transform(X_train)` |
 
 ```python
 # Scaling and normalization
@@ -211,24 +220,22 @@ le = LabelEncoder()
 df['encoded'] = le.fit_transform(df['category'])
 ```
 
-<BaseQuiz id="datascience-scaling-1" correct="C">
-  <template #question>
-    What is the difference between StandardScaler and MinMaxScaler?
-  </template>
-  
-  <BaseQuizOption value="A">There is no difference</BaseQuizOption>
-  <BaseQuizOption value="B">StandardScaler scales to [0,1], MinMaxScaler scales to mean=0, std=1</BaseQuizOption>
-  <BaseQuizOption value="C" correct>StandardScaler normalizes to mean=0 and std=1, MinMaxScaler scales to [0,1] range</BaseQuizOption>
-  <BaseQuizOption value="D">StandardScaler is faster</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    StandardScaler transforms data to have a mean of 0 and standard deviation of 1 (z-score normalization). MinMaxScaler scales data to a fixed range, typically [0, 1]. Both are useful but for different scenarios.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz datascience-scaling-1
+What is the difference between StandardScaler and MinMaxScaler?
+
+- [ ] There is no difference
+- [ ] StandardScaler scales to [0,1], MinMaxScaler scales to mean=0, std=1
+- [x] StandardScaler normalizes to mean=0 and std=1, MinMaxScaler scales to [0,1] range
+- [ ] StandardScaler is faster
+
+StandardScaler transforms data to have a mean of 0 and standard deviation of 1 (z-score normalization). MinMaxScaler scales data to a fixed range, typically [0, 1]. Both are useful but for different scenarios.
+:::
 
 ### Outlier Detection & Treatment
 
-Identify and handle extreme values that may skew analysis.
+| Task | Syntax |
+| --- | --- |
+| Identify and handle extreme values that may skew analysis. | `df["value"].quantile([0.25, 0.75])` |
 
 ```python
 # Statistical outlier detection
@@ -248,7 +255,9 @@ df_no_outliers = df[z_scores < 3]
 
 ### Feature Engineering
 
-Create new variables to improve model performance.
+| Task | Syntax |
+| --- | --- |
+| Create new variables to improve model performance. | `pd.get_dummies(df, columns=["category"])` |
 
 ```python
 # Create new features
@@ -269,7 +278,11 @@ df['age_group'] = pd.cut(df['age'], bins=[0, 18, 35, 50, 100],
 
 ### Descriptive Statistics
 
-These measures of central tendency summarize data and provide insight into its distribution. They are foundational for understanding any dataset. Mean is the average of all values in a dataset. It's highly sensitive to outliers.
+<!-- quick: df.describe() -->
+
+| Task | Syntax |
+| --- | --- |
+| Summarize numeric columns | `df.describe()` |
 
 ```python
 # Central tendency
@@ -289,7 +302,10 @@ percentiles = df['column'].quantile([0.25, 0.5, 0.75, 0.95])
 
 ### Hypothesis Testing
 
-Test statistical hypotheses and validate assumptions.
+| Task | Syntax |
+| --- | --- |
+| T-test for comparing means | `from scipy.stats import ttest_ind, ttest_1samp` |
+| One-sample t-test | `t_stat, p_value = ttest_1samp(data, population_mean)` |
 
 ```python
 # T-test for comparing means
@@ -308,7 +324,11 @@ chi2_contingency(contingency_table)
 
 ### Correlation Analysis
 
-Understand relationships between variables.
+<!-- quick: df.corr(numeric_only=True) -->
+
+| Task | Syntax |
+| --- | --- |
+| Understand relationships between variables. | `df.corr(numeric_only=True)` |
 
 ```python
 # Correlation matrix
@@ -327,7 +347,9 @@ correlation, p_value = pearsonr(df['var1'], df['var2'])
 
 ### ANOVA & Regression
 
-Analyze variance and relationships between variables.
+| Task | Syntax |
+| --- | --- |
+| Analyze variance and relationships between variables. | `stats.f_oneway(group_a, group_b, group_c)` |
 
 ```python
 # One-way ANOVA
@@ -349,7 +371,9 @@ r2 = r2_score(y, y_pred)
 
 ### Supervised Learning - Classification
 
-Decision Trees: A tree-like model of decisions and their possible consequences. Each node represents a test on an attribute, and each branch represents the outcome. It's commonly used for classification tasks.
+| Task | Syntax |
+| --- | --- |
+| Train a random forest | `RandomForestClassifier(random_state=42).fit(X_train, y_train)` |
 
 ```python
 # Train-test split
@@ -373,7 +397,9 @@ rf.fit(X_train, y_train)
 
 ### Supervised Learning - Regression
 
-Predict continuous target variables.
+| Task | Syntax |
+| --- | --- |
+| Predict continuous target variables. | `LinearRegression().fit(X_train, y_train)` |
 
 ```python
 # Linear Regression
@@ -395,7 +421,9 @@ lasso.fit(X_train, y_train)
 
 ### Unsupervised Learning
 
-Discover patterns in data without labeled outcomes.
+| Task | Syntax |
+| --- | --- |
+| Discover patterns in data without labeled outcomes. | `KMeans(n_clusters=3, random_state=42).fit_predict(X)` |
 
 ```python
 # K-Means Clustering
@@ -415,7 +443,9 @@ dendrogram(linkage_matrix)
 
 ### Model Evaluation
 
-Assess model performance using appropriate metrics.
+| Task | Syntax |
+| --- | --- |
+| Assess model performance using appropriate metrics. | `classification_report(y_test, y_pred)` |
 
 ```python
 # Classification metrics
@@ -441,7 +471,9 @@ rmse = np.sqrt(mse)
 
 ### Exploratory Visualizations
 
-Understand data distributions and relationships.
+| Task | Syntax |
+| --- | --- |
+| Understand data distributions and relationships. | `df.hist(figsize=(10, 6))` |
 
 ```python
 # Distribution plots
@@ -464,7 +496,9 @@ sns.barplot(data=df, x='category', y='value')
 
 ### Advanced Visualizations
 
-Create comprehensive dashboards and reports.
+| Task | Syntax |
+| --- | --- |
+| Create comprehensive dashboards and reports. | `sns.heatmap(df.corr(numeric_only=True), annot=True)` |
 
 ```python
 # Subplots for multiple views
@@ -483,7 +517,9 @@ fig.show()
 
 ### Statistical Plots
 
-Visualize statistical relationships and model results.
+| Task | Syntax |
+| --- | --- |
+| Visualize statistical relationships and model results. | `sns.boxplot(data=df, x="group", y="value")` |
 
 ```python
 # Pair plots for correlation
@@ -507,7 +543,9 @@ plt.plot(fpr, tpr, label=f'ROC Curve (AUC = {roc_auc:.2f})')
 
 ### Customization & Styling
 
-Professional visualization formatting.
+| Task | Syntax |
+| --- | --- |
+| Professional visualization formatting. | `plt.tight_layout()` |
 
 ```python
 # Set style and colors
@@ -531,7 +569,9 @@ bbox_inches='tight')
 
 ### Model Persistence
 
-Save and load trained models for production use.
+| Task | Syntax |
+| --- | --- |
+| Save and load trained models for production use. | `joblib.dump(model, "model.joblib")` |
 
 ```python
 # Save models with pickle
@@ -554,7 +594,9 @@ model_name = f'model_{timestamp}.pkl'
 
 ### Cross-Validation & Hyperparameter Tuning
 
-Optimize model performance and prevent overfitting.
+| Task | Syntax |
+| --- | --- |
+| Optimize model performance and prevent overfitting. | `cross_val_score(model, X, y, cv=5)` |
 
 ```python
 # Cross-validation
@@ -579,7 +621,9 @@ best_model = grid_search.best_estimator_
 
 ### Performance Monitoring
 
-Having quick access to essential concepts and commands can make all the difference in your workflow. Whether you're a beginner finding your footing or an experienced practitioner looking for a reliable reference, cheat sheets serve as invaluable companions.
+| Task | Syntax |
+| --- | --- |
+| Measure prediction time | `timeit.timeit(lambda: model.predict(X_test), number=1)` |
 
 ```python
 # Model performance tracking
@@ -591,8 +635,7 @@ print(f"Inference time: {inference_time:.4f} seconds")
 # Memory usage monitoring
 import psutil
 process = psutil.Process()
-memory_usage = process.memory_info().rss / 1024 /
-1024  # MB
+memory_usage = process.memory_info().rss / 1024 / 1024  # MB
 print(f"Memory usage: {memory_usage:.2f} MB")
 # Feature importance analysis
 feature_importance = model.feature_importances_
@@ -604,7 +647,9 @@ importance_df = pd.DataFrame({
 
 ### Model Documentation
 
-Document model assumptions, performance, and usage.
+| Task | Syntax |
+| --- | --- |
+| Document model assumptions, performance, and usage. | `model.get_params()` |
 
 ```python
 # Create model report
@@ -632,7 +677,9 @@ with open('model_metadata.json', 'w') as f:
 
 ### Code Organization
 
-Structure projects for reproducibility and collaboration.
+| Task | Syntax |
+| --- | --- |
+| Structure projects for reproducibility and collaboration. | `def load_data(path): return pd.read_csv(path)` |
 
 ```python
 # Project structure
@@ -657,15 +704,15 @@ science project setup"
 
 ### Environment Management
 
-Ensure reproducible environments across systems.
+| Task | Syntax |
+| --- | --- |
+| Create a virtual environment | `python -m venv ds_env` |
 
 ```bash
 # Create virtual environment
 python -m venv ds_env
-source ds_env/bin/activate  #
-Linux/Mac
-# ds_env\Scripts\activate   #
-Windows
+source ds_env/bin/activate  # Linux/Mac
+# ds_env\Scripts\activate   # Windows
 # Requirements file
 pip freeze > requirements.txt
 # Conda environment
@@ -679,7 +726,9 @@ jupyter
 
 ### Data Quality Checks
 
-Validate data integrity throughout the pipeline.
+| Task | Syntax |
+| --- | --- |
+| Validate data integrity throughout the pipeline. | `df.duplicated().sum()` |
 
 ```python
 # Data validation functions
@@ -708,11 +757,11 @@ def data_quality_report(df):
 
 ## Relevant Links
 
-- <router-link to="/python">Python Cheat Sheet</router-link>
-- <router-link to="/pandas">Pandas Cheat Sheet</router-link>
-- <router-link to="/numpy">NumPy Cheat Sheet</router-link>
-- <router-link to="/matplotlib">Matplotlib Cheat Sheet</router-link>
-- <router-link to="/sklearn">Scikit-learn Cheat Sheet</router-link>
-- <router-link to="/database">Database Cheat Sheet</router-link>
-- <router-link to="/javascript">JavaScript Cheat Sheet</router-link>
-- <router-link to="/devops">DevOps Cheat Sheet</router-link>
+- [Python Cheat Sheet](./python.md)
+- [Pandas Cheat Sheet](./pandas.md)
+- [NumPy Cheat Sheet](./numpy.md)
+- [Matplotlib Cheat Sheet](./matplotlib.md)
+- [Scikit-learn Cheat Sheet](./sklearn.md)
+- [Database Cheat Sheet](./database.md)
+- [JavaScript Cheat Sheet](./javascript.md)
+- [DevOps Cheat Sheet](./devops.md)

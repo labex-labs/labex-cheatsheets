@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'Шпаргалка по Data Science | LabEx'
 description: 'Изучите науку о данных с помощью этой комплексной шпаргалки. Быстрый справочник по анализу данных, машинному обучению, статистике, визуализации, библиотекам Python и рабочим процессам Data Science.'
 pdfUrl: '/cheatsheets/pdf/data-science-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Шпаргалка по Data Science
-</base-title>
+# Шпаргалка по Data Science
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ru/learn/datascience">Изучайте Data Science с практическими лабораториями</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Изучайте науку о данных с помощью практических лабораторий и сценариев из реального мира. LabEx предлагает комплексные курсы по науке о данных, охватывающие основные библиотеки Python, манипулирование данными, статистический анализ, машинное обучение и визуализацию данных. Освойте методы сбора, очистки, анализа данных и развертывания моделей.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Изучайте Data Science с практическими лабораториями](https://labex.io/ru/learn/datascience)
+>
+> Изучайте науку о данных с помощью практических лабораторий и сценариев из реального мира. LabEx предлагает комплексные курсы по науке о данных, охватывающие основные библиотеки Python, манипулирование данными, статистический анализ, машинное обучение и визуализацию данных. Освойте методы сбора, очистки, анализа данных и развертывания моделей.
 
 ## Основные библиотеки Python
 
 ### Основной стек Data Science
 
-Ключевые библиотеки, такие как NumPy, Pandas, Matplotlib, Seaborn и scikit-learn, составляют основу рабочих процессов науки о данных.
+| Действие | Синтаксис |
+| --- | --- |
+| Установить основные библиотеки | `pip install numpy pandas matplotlib seaborn scikit-learn` |
 
 ```python
 # Essential imports for data science
@@ -39,7 +33,11 @@ classification_report
 
 ### NumPy: `import numpy as np`
 
-Основной пакет для численных вычислений с использованием Python.
+<!-- quick: np.mean(values) -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Основной пакет для численных вычислений с использованием Python. | `np.array([1, 2, 3])` |
 
 ```python
 # Create arrays
@@ -56,7 +54,12 @@ np.random.normal(0, 1, 100)  # Случайное нормальное
 
 ### Pandas: `import pandas as pd`
 
-Библиотека для манипулирования данными и анализа.
+<!-- quick: df.head() -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Create DataFrame | `df = pd.DataFrame({'A': [1, 2, 3], 'B': [4, 5, 6]})` |
+| Read data | `df = pd.read_csv('data.csv')` |
 
 ```python
 # Create DataFrame
@@ -72,24 +75,24 @@ df.groupby('column').mean()
 df.fillna(df.mean())  # Обработка пропущенных значений
 ```
 
-<BaseQuiz id="datascience-pandas-1" correct="C">
-  <template #question>
-    Что возвращает <code>df.head()</code> в Pandas?
-  </template>
-  
-  <BaseQuizOption value="A">Последние 5 строк DataFrame</BaseQuizOption>
-  <BaseQuizOption value="B">Сводка DataFrame</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Первые 5 строк DataFrame</BaseQuizOption>
-  <BaseQuizOption value="D">Все строки DataFrame</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    По умолчанию <code>df.head()</code> отображает первые 5 строк DataFrame. Вы можете указать другое число, например <code>df.head(10)</code>, чтобы увидеть первые 10 строк. Это полезно для быстрого осмотра ваших данных.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz datascience-pandas-1
+Что возвращает `df.head()` в Pandas?
+
+- [ ] Последние 5 строк DataFrame
+- [ ] Сводка DataFrame
+- [x] Первые 5 строк DataFrame
+- [ ] Все строки DataFrame
+
+По умолчанию `df.head()` отображает первые 5 строк DataFrame. Вы можете указать другое число, например `df.head(10)`, чтобы увидеть первые 10 строк. Это полезно для быстрого осмотра ваших данных.
+:::
 
 ### Matplotlib & Seaborn: Визуализация
 
-Создание статистических визуализаций и графиков.
+<!-- quick: plt.plot(x, y) -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Создание статистических визуализаций и графиков. | `sns.scatterplot(data=df, x="x", y="y")` |
 
 ```python
 # Matplotlib basics
@@ -119,7 +122,9 @@ success?
 
 ### 2. Сбор и импорт данных
 
-Сбор данных из различных источников и форматов.
+| Действие | Синтаксис |
+| --- | --- |
+| Сбор данных из различных источников и форматов. | `df = pd.read_csv("data.csv")` |
 
 ```python
 # Multiple data sources
@@ -136,7 +141,9 @@ m/data')
 
 ### 3. Исследовательский анализ данных (EDA)
 
-Понимание структуры данных, закономерностей и качества.
+| Действие | Синтаксис |
+| --- | --- |
+| Понимание структуры данных, закономерностей и качества. | `df.describe(include="all")` |
 
 ```python
 # Exploratory Data Analysis
@@ -158,7 +165,11 @@ sns.heatmap(df.corr(), annot=True)
 
 ### Обработка пропущенных данных
 
-Прежде чем анализировать данные, их необходимо очистить и подготовить. Это включает обработку пропущенных данных, удаление дубликатов и нормализацию переменных. Очистка данных часто является самой трудоемкой, но критически важной частью процесса Data Science.
+<!-- quick: df.isna().sum() -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Подсчитать пропуски | `df.isna().sum()` |
 
 ```python
 # Identify missing values
@@ -175,24 +186,22 @@ imputer = SimpleImputer(strategy='median')
 df_filled = pd.DataFrame(imputer.fit_transform(df))
 ```
 
-<BaseQuiz id="datascience-missing-1" correct="B">
-  <template #question>
-    Для чего используется прямое заполнение (<code>method='forward'</code>)?
-  </template>
-  
-  <BaseQuizOption value="A">Заполнение пропущенных значений средним</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Заполнение пропущенных значений предыдущим непустым значением</BaseQuizOption>
-  <BaseQuizOption value="C">Заполнение пропущенных значений случайными значениями</BaseQuizOption>
-  <BaseQuizOption value="D">Удаление пропущенных значений</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Прямое заполнение распространяет последнее действительное наблюдение вперед для заполнения пропущенных значений. Это полезно для временных рядов, где вы хотите сохранить предыдущее значение до появления новых данных.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz datascience-missing-1
+Для чего используется прямое заполнение (`method='forward'`)?
+
+- [ ] Заполнение пропущенных значений средним
+- [x] Заполнение пропущенных значений предыдущим непустым значением
+- [ ] Заполнение пропущенных значений случайными значениями
+- [ ] Удаление пропущенных значений
+
+Прямое заполнение распространяет последнее действительное наблюдение вперед для заполнения пропущенных значений. Это полезно для временных рядов, где вы хотите сохранить предыдущее значение до появления новых данных.
+:::
 
 ### Преобразование данных
 
-Нормализация данных (масштабирование данных до стандартного диапазона, например [0, 1]) помогает избежать смещений из-за различий в величинах признаков.
+| Действие | Синтаксис |
+| --- | --- |
+| Стандартизировать признаки | `StandardScaler().fit_transform(X_train)` |
 
 ```python
 # Scaling and normalization
@@ -211,24 +220,22 @@ le = LabelEncoder()
 df['encoded'] = le.fit_transform(df['category'])
 ```
 
-<BaseQuiz id="datascience-scaling-1" correct="C">
-  <template #question>
-    В чем разница между StandardScaler и MinMaxScaler?
-  </template>
-  
-  <BaseQuizOption value="A">Разницы нет</BaseQuizOption>
-  <BaseQuizOption value="B">StandardScaler масштабирует до [0,1], MinMaxScaler масштабирует до среднее=0, стд=1</BaseQuizOption>
-  <BaseQuizOption value="C" correct>StandardScaler нормализует до среднего=0 и стандартного отклонения=1, MinMaxScaler масштабирует до диапазона [0,1]</BaseQuizOption>
-  <BaseQuizOption value="D">StandardScaler работает быстрее</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    StandardScaler преобразует данные так, чтобы их среднее было равно 0, а стандартное отклонение — 1 (z-оценка нормализации). MinMaxScaler масштабирует данные до фиксированного диапазона, обычно [0, 1]. Оба полезны, но для разных сценариев.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz datascience-scaling-1
+В чем разница между StandardScaler и MinMaxScaler?
+
+- [ ] Разницы нет
+- [ ] StandardScaler масштабирует до [0,1], MinMaxScaler масштабирует до среднее=0, стд=1
+- [x] StandardScaler нормализует до среднего=0 и стандартного отклонения=1, MinMaxScaler масштабирует до диапазона [0,1]
+- [ ] StandardScaler работает быстрее
+
+StandardScaler преобразует данные так, чтобы их среднее было равно 0, а стандартное отклонение — 1 (z-оценка нормализации). MinMaxScaler масштабирует данные до фиксированного диапазона, обычно [0, 1]. Оба полезны, но для разных сценариев.
+:::
 
 ### Обнаружение и обработка выбросов
 
-Выявление и обработка экстремальных значений, которые могут исказить анализ.
+| Действие | Синтаксис |
+| --- | --- |
+| Выявление и обработка экстремальных значений, которые могут исказить анализ. | `df["value"].quantile([0.25, 0.75])` |
 
 ```python
 # Statistical outlier detection
@@ -248,7 +255,9 @@ df_no_outliers = df[z_scores < 3]
 
 ### Конструирование признаков (Feature Engineering)
 
-Создание новых переменных для улучшения производительности модели.
+| Действие | Синтаксис |
+| --- | --- |
+| Создание новых переменных для улучшения производительности модели. | `pd.get_dummies(df, columns=["category"])` |
 
 ```python
 # Create new features
@@ -269,7 +278,11 @@ df['age_group'] = pd.cut(df['age'], bins=[0, 18, 35, 50, 100],
 
 ### Описательная статистика
 
-Эти меры центральной тенденции обобщают данные и дают представление об их распределении. Они являются основой для понимания любого набора данных. Среднее — это среднее всех значений в наборе данных. Оно очень чувствительно к выбросам.
+<!-- quick: df.describe() -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Сводка числовых столбцов | `df.describe()` |
 
 ```python
 # Central tendency
@@ -289,7 +302,10 @@ percentiles = df['column'].quantile([0.25, 0.5, 0.75, 0.95])
 
 ### Проверка гипотез
 
-Проверка статистических гипотез и подтверждение предположений.
+| Действие | Синтаксис |
+| --- | --- |
+| T-test for comparing means | `from scipy.stats import ttest_ind, ttest_1samp` |
+| One-sample t-test | `t_stat, p_value = ttest_1samp(data, population_mean)` |
 
 ```python
 # T-test for comparing means
@@ -308,7 +324,11 @@ chi2_contingency(contingency_table)
 
 ### Корреляционный анализ
 
-Понимание взаимосвязей между переменными.
+<!-- quick: df.corr(numeric_only=True) -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Понимание взаимосвязей между переменными. | `df.corr(numeric_only=True)` |
 
 ```python
 # Correlation matrix
@@ -327,7 +347,9 @@ correlation, p_value = pearsonr(df['var1'], df['var2'])
 
 ### ANOVA и регрессия
 
-Анализ дисперсии и взаимосвязей между переменными.
+| Действие | Синтаксис |
+| --- | --- |
+| Анализ дисперсии и взаимосвязей между переменными. | `stats.f_oneway(group_a, group_b, group_c)` |
 
 ```python
 # One-way ANOVA
@@ -349,7 +371,9 @@ r2 = r2_score(y, y_pred)
 
 ### Обучение с учителем — Классификация
 
-Деревья решений: Древовидная модель решений и их возможных последствий. Каждый узел представляет собой проверку атрибута, а каждая ветвь — результат. Обычно используется для задач классификации.
+| Действие | Синтаксис |
+| --- | --- |
+| Обучить случайный лес | `RandomForestClassifier(random_state=42).fit(X_train, y_train)` |
 
 ```python
 # Train-test split
@@ -373,7 +397,9 @@ rf.fit(X_train, y_train)
 
 ### Обучение с учителем — Регрессия
 
-Прогнозирование непрерывных целевых переменных.
+| Действие | Синтаксис |
+| --- | --- |
+| Прогнозирование непрерывных целевых переменных. | `LinearRegression().fit(X_train, y_train)` |
 
 ```python
 # Linear Regression
@@ -395,7 +421,9 @@ lasso.fit(X_train, y_train)
 
 ### Обучение без учителя
 
-Обнаружение закономерностей в данных без размеченных результатов.
+| Действие | Синтаксис |
+| --- | --- |
+| Обнаружение закономерностей в данных без размеченных результатов. | `KMeans(n_clusters=3, random_state=42).fit_predict(X)` |
 
 ```python
 # K-Means Clustering
@@ -415,7 +443,9 @@ dendrogram(linkage_matrix)
 
 ### Оценка модели
 
-Оценка производительности модели с использованием соответствующих метрик.
+| Действие | Синтаксис |
+| --- | --- |
+| Оценка производительности модели с использованием соответствующих метрик. | `classification_report(y_test, y_pred)` |
 
 ```python
 # Classification metrics
@@ -441,7 +471,9 @@ rmse = np.sqrt(mse)
 
 ### Исследовательские визуализации
 
-Понимание распределений и взаимосвязей данных.
+| Действие | Синтаксис |
+| --- | --- |
+| Понимание распределений и взаимосвязей данных. | `df.hist(figsize=(10, 6))` |
 
 ```python
 # Distribution plots
@@ -464,7 +496,9 @@ sns.barplot(data=df, x='category', y='value')
 
 ### Расширенные визуализации
 
-Создание комплексных информационных панелей и отчетов.
+| Действие | Синтаксис |
+| --- | --- |
+| Создание комплексных информационных панелей и отчетов. | `sns.heatmap(df.corr(numeric_only=True), annot=True)` |
 
 ```python
 # Subplots for multiple views
@@ -483,7 +517,9 @@ fig.show()
 
 ### Статистические графики
 
-Визуализация статистических взаимосвязей и результатов модели.
+| Действие | Синтаксис |
+| --- | --- |
+| Визуализация статистических взаимосвязей и результатов модели. | `sns.boxplot(data=df, x="group", y="value")` |
 
 ```python
 # Pair plots for correlation
@@ -507,7 +543,9 @@ plt.plot(fpr, tpr, label=f'ROC-кривая (AUC = {roc_auc:.2f})')
 
 ### Настройка и стилизация
 
-Форматирование профессиональных визуализаций.
+| Действие | Синтаксис |
+| --- | --- |
+| Форматирование профессиональных визуализаций. | `plt.tight_layout()` |
 
 ```python
 # Set style and colors
@@ -531,7 +569,9 @@ bbox_inches='tight')
 
 ### Сохранение модели (Persistence)
 
-Сохранение и загрузка обученных моделей для использования в продакшене.
+| Действие | Синтаксис |
+| --- | --- |
+| Сохранение и загрузка обученных моделей для использования в продакшене. | `joblib.dump(model, "model.joblib")` |
 
 ```python
 # Save models with pickle
@@ -554,7 +594,9 @@ model_name = f'model_{timestamp}.pkl'
 
 ### Кросс-валидация и настройка гиперпараметров
 
-Оптимизация производительности модели и предотвращение переобучения.
+| Действие | Синтаксис |
+| --- | --- |
+| Оптимизация производительности модели и предотвращение переобучения. | `cross_val_score(model, X, y, cv=5)` |
 
 ```python
 # Cross-validation
@@ -579,7 +621,9 @@ best_model = grid_search.best_estimator_
 
 ### Мониторинг производительности
 
-Наличие быстрого доступа к основным концепциям и командам может иметь решающее значение в вашем рабочем процессе. Независимо от того, являетесь ли вы новичком, осваивающим основы, или опытным специалистом, ищущим надежный справочник, шпаргалки служат бесценными помощниками.
+| Действие | Синтаксис |
+| --- | --- |
+| Измерить время предсказания | `timeit.timeit(lambda: model.predict(X_test), number=1)` |
 
 ```python
 # Model performance tracking
@@ -591,8 +635,7 @@ print(f"Inference time: {inference_time:.4f} seconds")
 # Memory usage monitoring
 import psutil
 process = psutil.Process()
-memory_usage = process.memory_info().rss / 1024 /
-1024  # MB
+memory_usage = process.memory_info().rss / 1024 / 1024  # MB
 print(f"Memory usage: {memory_usage:.2f} MB")
 # Feature importance analysis
 feature_importance = model.feature_importances_
@@ -604,7 +647,9 @@ importance_df = pd.DataFrame({
 
 ### Документация модели
 
-Документирование предположений модели, производительности и использования.
+| Действие | Синтаксис |
+| --- | --- |
+| Документирование предположений модели, производительности и использования. | `model.get_params()` |
 
 ```python
 # Create model report
@@ -632,7 +677,9 @@ with open('model_metadata.json', 'w') as f:
 
 ### Организация кода
 
-Структурирование проектов для воспроизводимости и совместной работы.
+| Действие | Синтаксис |
+| --- | --- |
+| Структурирование проектов для воспроизводимости и совместной работы. | `def load_data(path): return pd.read_csv(path)` |
 
 ```python
 # Project structure
@@ -657,15 +704,15 @@ science project setup"
 
 ### Управление средой
 
-Обеспечение воспроизводимых сред в разных системах.
+| Действие | Синтаксис |
+| --- | --- |
+| Создать виртуальное окружение | `python -m venv ds_env` |
 
 ```bash
 # Create virtual environment
 python -m venv ds_env
-source ds_env/bin/activate  #
-Linux/Mac
-# ds_env\Scripts\activate   #
-Windows
+source ds_env/bin/activate  # Linux/Mac
+# ds_env\Scripts\activate   # Windows
 # Requirements file
 pip freeze > requirements.txt
 # Conda environment
@@ -679,7 +726,9 @@ jupyter
 
 ### Проверки качества данных
 
-Проверка целостности данных на протяжении всего конвейера.
+| Действие | Синтаксис |
+| --- | --- |
+| Проверка целостности данных на протяжении всего конвейера. | `df.duplicated().sum()` |
 
 ```python
 # Data validation functions
@@ -708,11 +757,11 @@ def data_quality_report(df):
 
 ## Соответствующие ссылки
 
-- <router-link to="/python">Шпаргалка по Python</router-link>
-- <router-link to="/pandas">Шпаргалка по Pandas</router-link>
-- <router-link to="/numpy">Шпаргалка по NumPy</router-link>
-- <router-link to="/matplotlib">Шпаргалка по Matplotlib</router-link>
-- <router-link to="/sklearn">Шпаргалка по Scikit-learn</router-link>
-- <router-link to="/database">Шпаргалка по Базам данных</router-link>
-- <router-link to="/javascript">Шпаргалка по JavaScript</router-link>
-- <router-link to="/devops">Шпаргалка по DevOps</router-link>
+- [Шпаргалка по Python](./python.md)
+- [Шпаргалка по Pandas](./pandas.md)
+- [Шпаргалка по NumPy](./numpy.md)
+- [Шпаргалка по Matplotlib](./matplotlib.md)
+- [Шпаргалка по Scikit-learn](./sklearn.md)
+- [Шпаргалка по Базам данных](./database.md)
+- [Шпаргалка по JavaScript](./javascript.md)
+- [Шпаргалка по DevOps](./devops.md)

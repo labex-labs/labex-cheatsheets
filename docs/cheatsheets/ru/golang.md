@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'Шпаргалка по Golang | LabEx'
 description: 'Изучите программирование на Go с помощью этой исчерпывающей шпаргалки. Быстрый справочник по синтаксису Go, горутинам, каналам, интерфейсам, обработке ошибок и конкурентному программированию для бэкенд-разработчиков.'
 pdfUrl: '/cheatsheets/pdf/golang-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Golang Cheat Sheet
-</base-title>
+# Golang Cheat Sheet
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ru/learn/golang">Изучите Golang с практическими лабораториями</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Изучите программирование на Go с помощью практических лабораторий и сценариев из реального мира. LabEx предлагает комплексные курсы по Go, охватывающие основной синтаксис, шаблоны параллелизма, обработку ошибок и продвинутые методы. Освойте уникальные возможности Go, такие как goroutines, каналы и интерфейсы, для создания эффективных, параллельных приложений.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Изучите Golang с практическими лабораториями](https://labex.io/ru/learn/golang)
+>
+> Изучите программирование на Go с помощью практических лабораторий и сценариев из реального мира. LabEx предлагает комплексные курсы по Go, охватывающие основной синтаксис, шаблоны параллелизма, обработку ошибок и продвинутые методы. Освойте уникальные возможности Go, такие как goroutines, каналы и интерфейсы, для создания эффективных, параллельных приложений.
 
 ## Installation & Setup
 
 ### Install Go: Download & Extract
 
-Скачайте и установите Go с официального сайта.
+| Действие | Синтаксис |
+| --- | --- |
+| Скачайте и установите Go с официального сайта. | `go version` |
 
 ```bash
 # Download from https://golang.org/dl/
@@ -37,7 +31,9 @@ go version
 
 ### Package Manager: Using Homebrew (macOS)
 
-Установите Go с помощью Homebrew на macOS.
+| Действие | Синтаксис |
+| --- | --- |
+| Установите Go с помощью Homebrew на macOS. | `brew install go` |
 
 ```bash
 # Install Go with Homebrew
@@ -49,7 +45,9 @@ go env GOPATH
 
 ### Windows Installation
 
-Установка Go в системах Windows.
+| Действие | Синтаксис |
+| --- | --- |
+| Установка Go в системах Windows. | `go version` |
 
 ```bash
 # Download .msi installer from https://golang.org/dl/
@@ -61,7 +59,9 @@ echo %GOPATH%
 
 ### Workspace Setup: `go mod init`
 
-Инициализация нового модуля и рабочей области Go.
+| Действие | Синтаксис |
+| --- | --- |
+| Инициализация нового модуля и рабочей области Go. | `go mod init example.com/app` |
 
 ```bash
 # Create new directory and initialize module
@@ -80,7 +80,9 @@ go run main.go
 
 ### Environment Variables
 
-Важные переменные окружения Go.
+| Действие | Синтаксис |
+| --- | --- |
+| Важные переменные окружения Go. | `go env GOPATH` |
 
 ```bash
 # View all Go environment variables
@@ -94,7 +96,9 @@ go env GOARCH    # Architecture
 
 ### IDE Setup: VS Code
 
-Настройка VS Code для разработки на Go.
+| Действие | Синтаксис |
+| --- | --- |
+| Настройка VS Code для разработки на Go. | `code --install-extension golang.go` |
 
 ```bash
 # Install Go extension in VS Code
@@ -110,7 +114,9 @@ go env GOARCH    # Architecture
 
 ### Package & Imports
 
-Каждый файл Go начинается с объявления пакета и импортов.
+| Действие | Синтаксис |
+| --- | --- |
+| Каждый файл Go начинается с объявления пакета и импортов. | `import "fmt"` |
 
 ```go
 package main
@@ -125,7 +131,11 @@ import "os"
 
 ### Variables & Constants
 
-Объявление и инициализация переменных и констант.
+<!-- quick: count := 0 -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Объявление и инициализация переменных и констант. | `count := 42` |
 
 ```go
 // Variable declarations
@@ -140,24 +150,22 @@ const Pi = 3.14159
 const Message = "Hello, Go!"
 ```
 
-<BaseQuiz id="golang-variables-1" correct="B">
-  <template #question>
-    What is the difference between <code>var name string = "Go"</code> and <code>name := "Go"</code>?
-  </template>
-  
-  <BaseQuizOption value="A">There is no difference</BaseQuizOption>
-  <BaseQuizOption value="B" correct><code>:=</code> is short declaration that infers the type, <code>var</code> explicitly declares the type</BaseQuizOption>
-  <BaseQuizOption value="C"><code>:=</code> can only be used for constants</BaseQuizOption>
-  <BaseQuizOption value="D"><code>var</code> can only be used inside functions</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>:=</code> operator is shorthand for variable declaration and initialization, and Go infers the type automatically. <code>var</code> explicitly declares the variable type and can be used at package level or function level.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz golang-variables-1
+What is the difference between `var name string = "Go"` and `name := "Go"`?
+
+- [ ] There is no difference
+- [x] `:=` is short declaration that infers the type, `var` explicitly declares the type
+- [ ] `:=` can only be used for constants
+- [ ] `var` can only be used inside functions
+
+The `:=` operator is shorthand for variable declaration and initialization, and Go infers the type automatically. `var` explicitly declares the variable type and can be used at package level or function level.
+:::
 
 ### Basic Data Types
 
-Основные типы данных, доступные в Go.
+| Действие | Синтаксис |
+| --- | --- |
+| Основные типы данных, доступные в Go. | `var name string` |
 
 ```go
 // Numeric types
@@ -175,7 +183,9 @@ var b bool = true
 
 ### Conditionals: `if` / `else` / `switch`
 
-Управление потоком программы с помощью условных операторов.
+| Действие | Синтаксис |
+| --- | --- |
+| Управление потоком программы с помощью условных операторов. | `if n > 0 { fmt.Println(n) }` |
 
 ```go
 // If statements
@@ -199,7 +209,9 @@ default:
 
 ### Loops: `for` / `range`
 
-Итерация с использованием различных конструкций цикла.
+| Действие | Синтаксис |
+| --- | --- |
+| Итерация с использованием различных конструкций цикла. | `for i := 0; i < 5; i++ { fmt.Println(i) }` |
 
 ```go
 // Traditional for loop
@@ -218,7 +230,11 @@ for {
 
 ### Range Iteration
 
-Итерация по срезам (slices), массивам (arrays), картам (maps) и строкам (strings).
+<!-- quick: for i, v := range items { fmt.Println(i, v) } -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Итерация по срезам (slices), массивам (arrays), картам (maps) и строкам (strings). | `for i, v := range items { fmt.Println(i, v) }` |
 
 ```go
 // Iterate over slice
@@ -237,24 +253,22 @@ for i, char := range "Hello" {
 }
 ```
 
-<BaseQuiz id="golang-range-1" correct="B">
-  <template #question>
-    What does <code>range</code> return when iterating over a slice in Go?
-  </template>
-  
-  <BaseQuizOption value="A">Only the value</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Both the index and the value</BaseQuizOption>
-  <BaseQuizOption value="C">Only the index</BaseQuizOption>
-  <BaseQuizOption value="D">The length of the slice</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    When using <code>range</code> with a slice, it returns two values: the index (position) and the value at that index. You can use <code>_</code> to ignore either value if you don't need it.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz golang-range-1
+What does `range` return when iterating over a slice in Go?
+
+- [ ] Only the value
+- [x] Both the index and the value
+- [ ] Only the index
+- [ ] The length of the slice
+
+When using `range` with a slice, it returns two values: the index (position) and the value at that index. You can use `_` to ignore either value if you don't need it.
+:::
 
 ### Control Statements: `break` / `continue`
 
-Управление потоком выполнения цикла.
+| Действие | Синтаксис |
+| --- | --- |
+| Управление потоком выполнения цикла. | `if done { break }` |
 
 ```go
 // Break out of loop
@@ -273,26 +287,24 @@ for i := 0; i < 5; i++ {
 }
 ```
 
-<BaseQuiz id="golang-control-1" correct="C">
-  <template #question>
-    What is the difference between <code>break</code> and <code>continue</code> in Go loops?
-  </template>
-  
-  <BaseQuizOption value="A">There is no difference</BaseQuizOption>
-  <BaseQuizOption value="B">break skips the current iteration, continue exits the loop</BaseQuizOption>
-  <BaseQuizOption value="C" correct>break exits the loop completely, continue skips to the next iteration</BaseQuizOption>
-  <BaseQuizOption value="D">Both exit the loop</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>break</code> immediately exits the loop and continues execution after the loop. <code>continue</code> skips the rest of the current iteration and moves to the next iteration of the loop.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz golang-control-1
+What is the difference between `break` and `continue` in Go loops?
+
+- [ ] There is no difference
+- [ ] break skips the current iteration, continue exits the loop
+- [x] break exits the loop completely, continue skips to the next iteration
+- [ ] Both exit the loop
+
+`break` immediately exits the loop and continues execution after the loop. `continue` skips the rest of the current iteration and moves to the next iteration of the loop.
+:::
 
 ## Functions
 
 ### Function Declaration: `func`
 
-Определение функций с параметрами и возвращаемыми значениями.
+| Действие | Синтаксис |
+| --- | --- |
+| Определение функций с параметрами и возвращаемыми значениями. | `func add(a, b int) int { return a + b }` |
 
 ```go
 // Basic function
@@ -314,7 +326,9 @@ func divide(a, b float64) (float64, error) {
 
 ### Named Returns & Variadic Functions
 
-Расширенные возможности функций и шаблоны.
+| Действие | Синтаксис |
+| --- | --- |
+| Расширенные возможности функций и шаблоны. | `func sum(nums ...int) (total int) { for _, n := range nums { total += n }; return }` |
 
 ```go
 // Named return values
@@ -337,7 +351,9 @@ result := sum(1, 2, 3, 4, 5)
 
 ### Function Types & Closures
 
-Функции как первоклассные объекты в Go.
+| Действие | Синтаксис |
+| --- | --- |
+| Функции как первоклассные объекты в Go. | `square := func(x int) int { return x * x }` |
 
 ```go
 // Function as variable
@@ -365,7 +381,9 @@ fmt.Println(c()) // 2
 
 ### Defer Statement
 
-Отложить выполнение функций до возврата окружающей функции.
+| Действие | Синтаксис |
+| --- | --- |
+| Отложить выполнение функций до возврата окружающей функции. | `defer file.Close()` |
 
 ```go
 func processFile(filename string) {
@@ -384,7 +402,11 @@ func processFile(filename string) {
 
 ### Arrays & Slices
 
-Фиксированные и динамические последовательности элементов.
+<!-- quick: ids := []int{1, 2, 3} -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Фиксированные и динамические последовательности элементов. | `ids := []int{1, 2, 3}` |
 
 ```go
 // Arrays (fixed size)
@@ -402,7 +424,11 @@ copy(slice2, slice)   // Copy elements
 
 ### Maps
 
-Пары ключ-значение для эффективного поиска.
+<!-- quick: counts := map[string]int{} -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Пары ключ-значение для эффективного поиска. | `scores := map[string]int{"Ada": 10}` |
 
 ```go
 // Map declaration and initialization
@@ -422,7 +448,9 @@ age, exists := ages["Alice"] // Check existence
 
 ### Structs
 
-Группировка связанных данных с пользовательскими типами.
+| Действие | Синтаксис |
+| --- | --- |
+| Группировка связанных данных с пользовательскими типами. | `type Point struct { X, Y int }` |
 
 ```go
 // Struct definition
@@ -445,7 +473,9 @@ p1.Age = 31
 
 ### Pointers
 
-Ссылки на адреса памяти переменных.
+| Действие | Синтаксис |
+| --- | --- |
+| Ссылки на адреса памяти переменных. | `p := &value` |
 
 ```go
 // Pointer declaration
@@ -464,7 +494,9 @@ person.Age = 31  // Automatic dereferencing
 
 ### Methods
 
-Привязка функциональности к пользовательским типам.
+| Действие | Синтаксис |
+| --- | --- |
+| Привязка функциональности к пользовательским типам. | `func (p Point) Sum() int { return p.X + p.Y }` |
 
 ```go
 type Rectangle struct {
@@ -487,7 +519,9 @@ rect.Scale(2)            // Modifies rect
 
 ### Interfaces
 
-Определение контрактов, которым должны соответствовать типы.
+| Действие | Синтаксис |
+| --- | --- |
+| Определение контрактов, которым должны соответствовать типы. | `type Stringer interface { String() string }` |
 
 ```go
 // Interface definition
@@ -508,7 +542,9 @@ func printShapeInfo(s Shape) {
 
 ### Empty Interface & Type Assertions
 
-Работа со значениями неизвестных типов.
+| Действие | Синтаксис |
+| --- | --- |
+| Работа со значениями неизвестных типов. | `s, ok := value.(string)` |
 
 ```go
 // Empty interface can hold any value
@@ -534,7 +570,9 @@ default:
 
 ### Embedding
 
-Компоновка типов путем встраивания других типов.
+| Действие | Синтаксис |
+| --- | --- |
+| Компоновка типов путем встраивания других типов. | `type Admin struct { User }` |
 
 ```go
 type Person struct {
@@ -560,7 +598,9 @@ fmt.Println(emp.Name) // "Alice"
 
 ### Basic Error Handling
 
-Использование встроенного интерфейса `error` для обработки ошибок.
+| Действие | Синтаксис |
+| --- | --- |
+| Использование встроенного интерфейса error для обработки ошибок. | `if err != nil { return err }` |
 
 ```go
 import "errors"
@@ -581,7 +621,9 @@ fmt.Printf("Result: %.2f\n", result)
 
 ### Custom Errors
 
-Создание пользовательских типов ошибок для специфических условий.
+| Действие | Синтаксис |
+| --- | --- |
+| Создание пользовательских типов ошибок для специфических условий. | `var ErrNotFound = errors.New("not found")` |
 
 ```go
 // Custom error type
@@ -607,7 +649,9 @@ func validateAge(age int) error {
 
 ### Error Wrapping
 
-Добавление контекста к ошибкам с сохранением исходной ошибки.
+| Действие | Синтаксис |
+| --- | --- |
+| Добавление контекста к ошибкам с сохранением исходной ошибки. | `return fmt.Errorf("read: %w", err)` |
 
 ```go
 import "fmt"
@@ -635,7 +679,9 @@ if err != nil {
 
 ### Panic & Recovery
 
-Обработка исключительных ситуаций с помощью `panic` и `recover`.
+| Действие | Синтаксис |
+| --- | --- |
+| Обработка исключительных ситуаций с помощью panic и recover. | `defer func() { if r := recover(); r != nil { log.Print(r) } }()` |
 
 ```go
 // Function that might panic
@@ -657,7 +703,9 @@ riskyOperation() // Program continues after panic
 
 ### Goroutines
 
-Легковесные потоки, управляемые средой выполнения Go.
+| Действие | Синтаксис |
+| --- | --- |
+| Легковесные потоки, управляемые средой выполнения Go. | `go process(item)` |
 
 ```go
 import "time"
@@ -681,7 +729,9 @@ func main() {
 
 ### Channels
 
-Обмен данными между горутинами с использованием каналов.
+| Действие | Синтаксис |
+| --- | --- |
+| Обмен данными между горутинами с использованием каналов. | `ch := make(chan int)` |
 
 ```go
 // Create channel
@@ -699,7 +749,9 @@ close(ch)
 
 ### Channel Patterns
 
-Общие шаблоны для коммуникации по каналам.
+| Действие | Синтаксис |
+| --- | --- |
+| Общие шаблоны для коммуникации по каналам. | `for v := range ch { fmt.Println(v) }` |
 
 ```go
 // Worker pattern
@@ -725,7 +777,9 @@ close(jobs)
 
 ### Select Statement
 
-Обработка нескольких операций с каналами одновременно.
+| Действие | Синтаксис |
+| --- | --- |
+| Обработка нескольких операций с каналами одновременно. | `select { case v := <-ch: fmt.Println(v); default: }` |
 
 ```go
 func main() {
@@ -758,7 +812,9 @@ func main() {
 
 ### File Operations
 
-Чтение и запись файлов с использованием различных методов.
+| Действие | Синтаксис |
+| --- | --- |
+| Чтение и запись файлов с использованием различных методов. | `data, err := os.ReadFile("data.txt")` |
 
 ```go
 import (
@@ -784,7 +840,9 @@ defer file.Close()
 
 ### CSV Handling
 
-Чтение и запись CSV-файлов.
+| Действие | Синтаксис |
+| --- | --- |
+| Чтение и запись CSV-файлов. | `records, err := csv.NewReader(file).ReadAll()` |
 
 ```go
 import (
@@ -807,7 +865,9 @@ writer.Write([]string{"Alice", "30", "NYC"})
 
 ### JSON Processing
 
-Кодирование и декодирование JSON-данных.
+| Действие | Синтаксис |
+| --- | --- |
+| Кодирование и декодирование JSON-данных. | `data, err := json.Marshal(user)` |
 
 ```go
 import "encoding/json"
@@ -830,7 +890,9 @@ err = json.Unmarshal(jsonData, &p)
 
 ### HTTP Requests
 
-Выполнение HTTP-запросов и обработка ответов.
+| Действие | Синтаксис |
+| --- | --- |
+| Выполнение HTTP-запросов и обработка ответов. | `resp, err := http.Get(url)` |
 
 ```go
 import "net/http"
@@ -852,7 +914,11 @@ resp, err = http.Post("https://api.example.com/users",
 
 ### Unit Testing: `go test`
 
-Написание и запуск тестов с использованием фреймворка тестирования Go.
+<!-- quick: go test ./... -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Написание и запуск тестов с использованием фреймворка тестирования Go. | `go test ./...` |
 
 ```go
 // math.go
@@ -878,7 +944,9 @@ func TestAdd(t *testing.T) {
 
 ### Table-Driven Tests
 
-Эффективное тестирование нескольких случаев.
+| Действие | Синтаксис |
+| --- | --- |
+| Эффективное тестирование нескольких случаев. | `for _, tc := range tests { t.Run(tc.name, tc.run) }` |
 
 ```go
 func TestAddMultiple(t *testing.T) {
@@ -905,7 +973,9 @@ func TestAddMultiple(t *testing.T) {
 
 ### Benchmarking
 
-Измерение производительности функций.
+| Действие | Синтаксис |
+| --- | --- |
+| Измерение производительности функций. | `go test -bench=. ./...` |
 
 ```go
 func BenchmarkAdd(b *testing.B) {
@@ -920,7 +990,9 @@ func BenchmarkAdd(b *testing.B) {
 
 ### Example Tests
 
-Создание исполняемых примеров, служащих документацией.
+| Действие | Синтаксис |
+| --- | --- |
+| Создание исполняемых примеров, служащих документацией. | `func ExampleAdd() { fmt.Println(add(2, 3)) }` |
 
 ```go
 import "fmt"
@@ -942,7 +1014,9 @@ func ExampleAdd_negative() {
 
 ### Module Management
 
-Инициализация и управление модулями Go для управления зависимостями.
+| Действие | Синтаксис |
+| --- | --- |
+| Инициализация и управление модулями Go для управления зависимостями. | `go mod tidy` |
 
 ```bash
 # Initialize new module
@@ -960,7 +1034,9 @@ go mod vendor
 
 ### go.mod File
 
-Понимание файла определения модуля.
+| Действие | Синтаксис |
+| --- | --- |
+| Понимание файла определения модуля. | `go mod edit -json` |
 
 ```go
 module github.com/username/myproject
@@ -977,7 +1053,9 @@ require (
 
 ### Creating Packages
 
-Структурирование кода в многократно используемые пакеты.
+| Действие | Синтаксис |
+| --- | --- |
+| Структурирование кода в многократно используемые пакеты. | `package utils` |
 
 ```go
 // Package structure
@@ -1011,7 +1089,11 @@ func main() {
 
 ### Common Go Commands
 
-Основные команды для разработки на Go.
+<!-- quick: go run . -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Основные команды для разработки на Go. | `go fmt ./...` |
 
 ```bash
 # Run Go program
@@ -1031,11 +1113,11 @@ go clean -cache
 
 ## Relevant Links
 
-- <router-link to="/linux">Linux Cheat Sheet</router-link>
-- <router-link to="/shell">Shell Cheat Sheet</router-link>
-- <router-link to="/devops">DevOps Cheat Sheet</router-link>
-- <router-link to="/docker">Docker Cheat Sheet</router-link>
-- <router-link to="/kubernetes">Kubernetes Cheat Sheet</router-link>
-- <router-link to="/python">Python Cheat Sheet</router-link>
-- <router-link to="/javascript">JavaScript Cheat Sheet</router-link>
-- <router-link to="/java">Java Cheat Sheet</router-link>
+- [Linux Cheat Sheet](./linux.md)
+- [Shell Cheat Sheet](./shell.md)
+- [DevOps Cheat Sheet](./devops.md)
+- [Docker Cheat Sheet](./docker.md)
+- [Kubernetes Cheat Sheet](./kubernetes.md)
+- [Python Cheat Sheet](./python.md)
+- [JavaScript Cheat Sheet](./javascript.md)
+- [Java Cheat Sheet](./java.md)

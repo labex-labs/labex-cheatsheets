@@ -1,68 +1,38 @@
 ---
+reference: syntax
 title: 'CSS 치트 시트 | LabEx'
 description: '포괄적인 CSS 치트 시트로 CSS3 를 학습하세요. 웹 개발자를 위한 CSS 선택자, 플렉스박스, 그리드, 애니메이션, 반응형 디자인 및 최신 스타일링 기술에 대한 빠른 참조 가이드입니다.'
 pdfUrl: '/cheatsheets/pdf/css-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-CSS 치트 시트
-</base-title>
+# CSS 치트 시트
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ko/learn/css">Hands-On Labs 로 CSS 학습하기</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-실습 랩과 실제 시나리오를 통해 CSS 웹 스타일링을 학습하세요. LabEx 는 필수 속성, 선택자, 레이아웃 기술, 반응형 디자인 및 최신 기능을 다루는 포괄적인 CSS 강좌를 제공합니다. 현대적인 웹 개발 워크플로우를 위한 효율적인 웹 스타일링 및 레이아웃 디자인을 마스터하세요.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Hands-On Labs 로 CSS 학습하기](https://labex.io/ko/learn/css)
+>
+> 실습 랩과 실제 시나리오를 통해 CSS 웹 스타일링을 학습하세요. LabEx 는 필수 속성, 선택자, 레이아웃 기술, 반응형 디자인 및 최신 기능을 다루는 포괄적인 CSS 강좌를 제공합니다. 현대적인 웹 개발 워크플로우를 위한 효율적인 웹 스타일링 및 레이아웃 디자인을 마스터하세요.
 
 ## CSS 구문 및 선택자
 
 ### 기본 구문
 
-CSS 는 선택자와 선언으로 구성됩니다. 선택자는 HTML 요소를 대상으로 지정하고, 선언은 속성 값을 설정합니다.
-
-```css
-/* 기본 구문 */
-selector {
-  property: value;
-  property: value;
-}
-
-/* 예시 */
-p {
-  color: red;
-  font-size: 16px;
-}
-```
+| 작업 | 구문 |
+| --- | --- |
+| 기본 구문 | `selector { property: value; property: value; }` |
+| 예시 | `p { color: red; font-size: 16px; }` |
 
 ### 요소 선택자
 
-태그 이름을 사용하여 HTML 요소를 대상으로 지정합니다.
-
-```css
-/* 모든 단락 선택 */
-p {
-  color: blue;
-}
-
-/* 모든 제목 선택 */
-h1 {
-  font-size: 2em;
-}
-
-/* 모든 링크 선택 */
-a {
-  text-decoration: none;
-}
-```
+| 작업 | 구문 |
+| --- | --- |
+| 모든 단락 선택 | `p { color: blue; }` |
+| 모든 제목 선택 | `h1 { font-size: 2em; }` |
+| 모든 링크 선택 | `a { text-decoration: none; }` |
 
 ### 클래스 선택자
 
-특정 `class` 속성을 가진 요소를 대상으로 지정합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 여러 클래스 | `.large.bold { font-size: 20px; font-weight: bold; }` |
 
 ```css
 /* class="highlight"를 가진 요소 선택 */
@@ -82,24 +52,22 @@ p.intro {
 }
 ```
 
-<BaseQuiz id="css-class-1" correct="B">
-  <template #question>
-    CSS 에서 class="highlight"를 가진 요소를 선택하는 방법은 무엇입니까?
-  </template>
-  
-  <BaseQuizOption value="A">highlight { }</BaseQuizOption>
-  <BaseQuizOption value="B" correct>.highlight { }</BaseQuizOption>
-  <BaseQuizOption value="C">#highlight { }</BaseQuizOption>
-  <BaseQuizOption value="D">class="highlight" { }</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    클래스 선택자는 점 (<code>.</code>) 접두사를 사용합니다. <code>.highlight</code> 는 <code>class="highlight"</code> 를 가진 모든 요소를 선택합니다. ID 선택자는 <code>#</code> 을 사용하고, 요소 선택자는 접두사를 사용하지 않습니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz css-class-1
+CSS 에서 class="highlight"를 가진 요소를 선택하는 방법은 무엇입니까?
+
+- [ ] highlight { }
+- [x] .highlight { }
+- [ ] #highlight { }
+- [ ] class="highlight" { }
+
+클래스 선택자는 점 (`.`) 접두사를 사용합니다. `.highlight` 는 `class="highlight"` 를 가진 모든 요소를 선택합니다. ID 선택자는 `#` 을 사용하고, 요소 선택자는 접두사를 사용하지 않습니다.
+:::
 
 ### ID 선택자
 
-특정 `id` 속성을 가진 요소를 대상으로 지정합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 특정 id 속성을 가진 요소를 대상으로 지정합니다. | `#header { padding: 1rem; }` |
 
 ```css
 /* id="header"를 가진 요소 선택 */
@@ -115,28 +83,17 @@ p.intro {
 
 ### 속성 선택자
 
-속성 선택자를 사용하여 특정 속성을 가진 요소를 대상으로 지정합니다.
-
-```css
-/* title 속성을 가진 요소 */
-[title] {
-  cursor: help;
-}
-
-/* 외부 사이트로 연결되는 링크 */
-a[href^='http'] {
-  color: red;
-}
-
-/* type 이 text 인 input 요소 */
-input[type='text'] {
-  border: 1px solid #ccc;
-}
-```
+| 작업 | 구문 |
+| --- | --- |
+| title 속성을 가진 요소 | `[title] { cursor: help; }` |
+| 외부 사이트로 연결되는 링크 | `a[href^='http'] { color: red; }` |
+| type 이 text 인 input 요소 | `input[type='text'] { border: 1px solid #ccc; }` |
 
 ### 의사 클래스 (Pseudo-classes)
 
-의사 클래스는 상태 변경 및 사용자 상호 작용을 기반으로 CSS 를 적용합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 의사 클래스는 상태 변경 및 사용자 상호 작용을 기반으로 CSS 를 적용합니다. | `a:hover { text-decoration: underline; }` |
 
 ```css
 /* 링크 상태 */
@@ -171,136 +128,70 @@ li:nth-child(odd) {
 
 ### 콘텐츠: `width` / `height`
 
-요소의 실제 콘텐츠 영역입니다.
-
-```css
-/* 크기 설정 */
-div {
-  width: 300px;
-  height: 200px;
-}
-
-/* 반응형 크기 조정 */
-.container {
-  width: 100%;
-  max-width: 1200px;
-}
-
-/* 최소/최대 제약 조건 */
-.box {
-  min-height: 100px;
-  max-width: 500px;
-}
-```
+| 작업 | 구문 |
+| --- | --- |
+| 크기 설정 | `div { width: 300px; height: 200px; }` |
+| 반응형 크기 조정 | `.container { width: 100%; max-width: 1200px; }` |
+| 최소/최대 제약 조건 | `.box { min-height: 100px; max-width: 500px; }` |
 
 ### 패딩 (Padding): `padding`
 
-콘텐츠와 테두리 사이의 공간으로, 요소 내부에 있습니다.
+<!-- quick: padding: 12px 16px; -->
 
-```css
-/* 모든 면 */
-div {
-  padding: 20px;
-}
+| 작업 | 구문 |
+| --- | --- |
+| 모든 면 | `div { padding: 20px; }` |
+| 개별 면 | `div { padding-top: 10px; padding-right: 15px; }` |
+| 단축 구문: 위 오른쪽 아래 왼쪽 | `div { padding: 10px 15px 20px 5px; }` |
 
-/* 개별 면 */
-div {
-  padding-top: 10px;
-  padding-right: 15px;
-}
+:::quiz css-padding-1
+`padding: 10px 20px`는 무엇을 설정합니까?
 
-/* 단축 구문: 위 오른쪽 아래 왼쪽 */
-div {
-  padding: 10px 15px 20px 5px;
-}
-```
+- [ ] 10px 위/아래, 20px 왼쪽/오른쪽
+- [ ] 10px 모든 면
+- [x] 10px 위/아래, 20px 왼쪽/오른쪽
+- [ ] 10px 위, 20px 아래
 
-<BaseQuiz id="css-padding-1" correct="C">
-  <template #question>
-    <code>padding: 10px 20px</code>는 무엇을 설정합니까?
-  </template>
-  
-  <BaseQuizOption value="A">10px 위/아래, 20px 왼쪽/오른쪽</BaseQuizOption>
-  <BaseQuizOption value="B">10px 모든 면</BaseQuizOption>
-  <BaseQuizOption value="C" correct>10px 위/아래, 20px 왼쪽/오른쪽</BaseQuizOption>
-  <BaseQuizOption value="D">10px 위, 20px 아래</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    두 개의 값이 제공되면 첫 번째 값은 위쪽과 아래쪽에 적용되고 두 번째 값은 왼쪽과 오른쪽에 적용됩니다. 따라서 <code>padding: 10px 20px</code>는 10px 의 수직 패딩과 20px 의 수평 패딩을 의미합니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
-```
+두 개의 값이 제공되면 첫 번째 값은 위쪽과 아래쪽에 적용되고 두 번째 값은 왼쪽과 오른쪽에 적용됩니다. 따라서 `padding: 10px 20px`는 10px 의 수직 패딩과 20px 의 수평 패딩을 의미합니다.
+:::
 
 ### 테두리 (Border): `border`
 
-테두리는 사용자 정의 가능한 크기, 스타일 및 색상으로 요소에 프레임을 제공합니다.
-
-```css
-/* 테두리 단축 구문 */
-div {
-  border: 2px solid #333;
-}
-
-/* 개별 속성 */
-div {
-  border-width: 1px;
-  border-style: dashed;
-  border-color: red;
-}
-
-/* 개별 면 */
-div {
-  border-bottom: 3px solid blue;
-}
-```
+| 작업 | 구문 |
+| --- | --- |
+| 테두리 단축 구문 | `div { border: 2px solid #333; }` |
+| 개별 속성 | `div { border-width: 1px; border-style: dashed; border-color: red; }` |
+| 개별 면 | `div { border-bottom: 3px solid blue; }` |
 
 ### 마진 (Margin): `margin`
 
-테두리 바깥쪽의 공간으로, 요소들 사이에 위치합니다.
+<!-- quick: margin-inline: auto; -->
 
-```css
-/* 모든 면 */
-div {
-  margin: 20px;
-}
+| 작업 | 구문 |
+| --- | --- |
+| 모든 면 | `div { margin: 20px; }` |
+| 수평으로 가운데 정렬 | `div { margin: 0 auto; }` |
+| 개별 면 | `div { margin-top: 30px; margin-bottom: 10px; }` |
+| 음수 마진 | `div { margin-left: -20px; }` |
 
-/* 수평으로 가운데 정렬 */
-div {
-  margin: 0 auto;
-}
+:::quiz css-margin-1
+`margin: 0 auto`는 무엇을 합니까?
 
-/* 개별 면 */
-div {
-  margin-top: 30px;
-  margin-bottom: 10px;
-}
+- [ ] 모든 마진 제거
+- [ ] 모든 면에 동일한 마진 추가
+- [x] 블록 요소를 수평으로 가운데 정렬
+- [ ] 블록 요소를 수직으로 가운데 정렬
 
-/* 음수 마진 */
-div {
-  margin-left: -20px;
-}
-```
-
-<BaseQuiz id="css-margin-1" correct="C">
-  <template #question>
-    <code>margin: 0 auto</code>는 무엇을 합니까?
-  </template>
-  
-  <BaseQuizOption value="A">모든 마진 제거</BaseQuizOption>
-  <BaseQuizOption value="B">모든 면에 동일한 마진 추가</BaseQuizOption>
-  <BaseQuizOption value="C" correct>블록 요소를 수평으로 가운데 정렬</BaseQuizOption>
-  <BaseQuizOption value="D">블록 요소를 수직으로 가운데 정렬</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>margin: 0 auto</code>는 위쪽과 아래쪽 마진을 0으로 설정하고 왼쪽/오른쪽 마진을 auto로 설정하여 블록 레벨 요소를 컨테이너 내에서 수평으로 가운데 정렬합니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+`margin: 0 auto`는 위쪽과 아래쪽 마진을 0으로 설정하고 왼쪽/오른쪽 마진을 auto로 설정하여 블록 레벨 요소를 컨테이너 내에서 수평으로 가운데 정렬합니다.
+:::
 
 ## 텍스트 및 타이포그래피
 
 ### 글꼴 속성
 
-글꼴 모음, 크기, 굵기 및 스타일을 제어합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 글꼴 모음, 크기, 굵기 및 스타일을 제어합니다. | `body { font: 1rem/1.5 system-ui, sans-serif; }` |
 
 ```css
 /* 글꼴 모음 */
@@ -333,7 +224,9 @@ span {
 
 ### 텍스트 정렬
 
-텍스트 위치 및 간격을 제어합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 텍스트 위치 및 간격을 제어합니다. | `p { text-align: center; }` |
 
 ```css
 /* 수평 정렬 */
@@ -360,7 +253,9 @@ p {
 
 ### 텍스트 스타일링
 
-텍스트에 장식 및 변환을 추가합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 텍스트에 장식 및 변환을 추가합니다. | `em { text-decoration: underline; }` |
 
 ```css
 /* 텍스트 장식 */
@@ -387,7 +282,9 @@ h1 {
 
 ### 색상
 
-CSS는 다양한 스타일링 요구 사항에 대해 여러 가지 색상 지정 방법을 제공합니다.
+| 작업 | 구문 |
+| --- | --- |
+| CSS는 다양한 스타일링 요구 사항에 대해 여러 가지 색상 지정 방법을 제공합니다. | `.box { color: #285c40; background: white; }` |
 
 ```css
 /* 색상 형식 */
@@ -397,22 +294,6 @@ p {
 div {
   background-color: #ff5733;
 }
-```
-
-<BaseQuiz id="css-colors-1" correct="D">
-  <template #question>
-    웹 디자인에 가장 일반적으로 사용되는 CSS 색상 형식은 무엇입니까?
-  </template>
-  
-  <BaseQuizOption value="A">RGB만</BaseQuizOption>
-  <BaseQuizOption value="B">이름 있는 색상만</BaseQuizOption>
-  <BaseQuizOption value="C">HSL만</BaseQuizOption>
-  <BaseQuizOption value="D" correct>Hex 코드(#RRGGBB)는 이름 있는 색상과 함께 매우 일반적입니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Hex 색상 코드(#RRGGBB)는 디자인 도구에서 복사하기 쉽고 간결하기 때문에 널리 사용됩니다. 이름 있는 색상 및 RGB/rgba도 일반적입니다. 선택은 특정 사용 사례와 선호도에 따라 달라집니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
 span {
   color: rgb(255, 87, 51);
 }
@@ -420,12 +301,12 @@ section {
   background-color: rgba(255, 87, 51, 0.8);
 }
 
-/_ HSL 색상 _/
+/* HSL 색상 */
 header {
 background-color: hsl(200, 100%, 50%);
 }
 
-/_ CSS 변수를 사용한 색상 _/
+/* CSS 변수를 사용한 색상 */
 :root {
 --primary-color: #3498db;
 }
@@ -433,13 +314,28 @@ background-color: hsl(200, 100%, 50%);
 background-color: var(--primary-color);
 }
 
-````
+```
+
+:::quiz css-colors-1
+웹 디자인에 가장 일반적으로 사용되는 CSS 색상 형식은 무엇입니까?
+
+- [ ] RGB만
+- [ ] 이름 있는 색상만
+- [ ] HSL만
+- [x] Hex 코드(#RRGGBB)는 이름 있는 색상과 함께 매우 일반적입니다
+
+Hex 색상 코드(#RRGGBB)는 디자인 도구에서 복사하기 쉽고 간결하기 때문에 널리 사용됩니다. 이름 있는 색상 및 RGB/rgba도 일반적입니다. 선택은 특정 사용 사례와 선호도에 따라 달라집니다.
+:::
 
 ## Flexbox 레이아웃
 
 ### Flex 컨테이너 속성
 
-부모 컨테이너에 적용되는 속성입니다.
+<!-- quick: display: flex; gap: 1rem; -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 부모 컨테이너에 적용되는 속성입니다. | `.row { display: flex; justify-content: space-between; }` |
 
 ```css
 /* flexbox 활성화 */
@@ -468,11 +364,13 @@ background-color: var(--primary-color);
   align-items: center;
   align-items: flex-start;
 }
-````
+```
 
 ### Flex 항목 속성
 
-자식 요소에 적용되는 속성입니다.
+| 작업 | 구문 |
+| --- | --- |
+| 자식 요소에 적용되는 속성입니다. | `.item { flex: 1 1 auto; }` |
 
 ```css
 /* Flex grow/shrink */
@@ -504,39 +402,20 @@ background-color: var(--primary-color);
 
 ### Grid 컨테이너
 
-그리드 구조와 속성을 정의합니다.
+<!-- quick: grid-template-columns: repeat(3, 1fr); -->
 
-```css
-/* 그리드 활성화 */
-.grid-container {
-  display: grid;
-}
-
-/* 열 및 행 정의 */
-.grid-container {
-  grid-template-columns: 1fr 2fr 1fr;
-  grid-template-rows: 100px auto 50px;
-}
-
-/* 그리드 간격 */
-.grid-container {
-  gap: 20px;
-  column-gap: 30px;
-  row-gap: 10px;
-}
-
-/* 이름 붙여진 그리드 영역 */
-.grid-container {
-  grid-template-areas:
-    'header header header'
-    'sidebar main main'
-    'footer footer footer';
-}
-```
+| 작업 | 구문 |
+| --- | --- |
+| 그리드 활성화 | `.grid-container { display: grid; }` |
+| 열 및 행 정의 | `.grid-container { grid-template-columns: 1fr 2fr 1fr; grid-template-rows: 100px auto 50px; }` |
+| 그리드 간격 | `.grid-container { gap: 20px; column-gap: 30px; row-gap: 10px; }` |
+| 이름 붙여진 그리드 영역 | `.grid-container { grid-template-areas: 'header header header' 'sidebar main main' 'footer footer footer'; }` |
 
 ### Grid 항목
 
-그리드 항목의 위치와 크기를 지정합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 그리드 항목의 위치와 크기를 지정합니다. | `.item { grid-column: 1 / 3; }` |
 
 ```css
 /* 그리드 위치 지정 */
@@ -572,45 +451,19 @@ background-color: var(--primary-color);
 
 ### Position 속성
 
-요소의 위치 지정 동작을 제어합니다.
-
-```css
-/* Static (기본값) */
-.element {
-  position: static;
-}
-
-/* Relative 포지셔닝 */
-.element {
-  position: relative;
-  top: 20px;
-  left: 10px;
-}
-
-/* Absolute 포지셔닝 */
-.element {
-  position: absolute;
-  top: 0;
-  right: 0;
-}
-
-/* Fixed 포지셔닝 */
-.navbar {
-  position: fixed;
-  top: 0;
-  width: 100%;
-}
-
-/* Sticky 포지셔닝 */
-.sidebar {
-  position: sticky;
-  top: 20px;
-}
-```
+| 작업 | 구문 |
+| --- | --- |
+| Static (기본값) | `.element { position: static; }` |
+| Relative 포지셔닝 | `.element { position: relative; top: 20px; left: 10px; }` |
+| Absolute 포지셔닝 | `.element { position: absolute; top: 0; right: 0; }` |
+| Fixed 포지셔닝 | `.navbar { position: fixed; top: 0; width: 100%; }` |
+| Sticky 포지셔닝 | `.sidebar { position: sticky; top: 20px; }` |
 
 ### Z-Index 및 스태킹
 
-z-index 와 스태킹 컨텍스트를 사용하여 요소가 서로 위에 쌓이는 순서를 제어합니다.
+| 작업 | 구문 |
+| --- | --- |
+| z-index 와 스태킹 컨텍스트를 사용하여 요소가 서로 위에 쌓이는 순서를 제어합니다. | `.overlay { position: fixed; z-index: 10; }` |
 
 ```css
 /* 스태킹 순서 */
@@ -645,7 +498,11 @@ z-index 와 스태킹 컨텍스트를 사용하여 요소가 서로 위에 쌓�
 
 ### 미디어 쿼리 (Media Queries)
 
-장치 특성을 기반으로 스타일을 적용합니다.
+<!-- quick: @media (width < 640px) { .nav { display: none; } } -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 장치 특성을 기반으로 스타일을 적용합니다. | `@media (max-width: 40rem) { main { padding: 1rem; } }` |
 
 ```css
 /* 모바일 우선 접근 방식 */
@@ -687,7 +544,10 @@ z-index 와 스태킹 컨텍스트를 사용하여 요소가 서로 위에 쌓�
 
 ### 반응형 단위
 
-유연한 레이아웃을 위해 상대 단위를 사용합니다.
+| 작업 | 구문 |
+| --- | --- |
+| CSS Grid 반응형 | `.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }` |
+| Flexbox 반응형 | `.flex-container { display: flex; flex-wrap: wrap; }` |
 
 ```css
 /* 뷰포트 단위 */
@@ -731,7 +591,9 @@ h1 {
 
 ### CSS 전환 (Transitions)
 
-속성 값 간의 부드러운 변화입니다.
+| 작업 | 구문 |
+| --- | --- |
+| 속성 값 간의 부드러운 변화입니다. | `button { transition: color 150ms ease; }` |
 
 ```css
 /* 기본 전환 */
@@ -764,7 +626,9 @@ h1 {
 
 ### CSS 애니메이션
 
-키프레임을 사용하여 복잡한 애니메이션을 만듭니다.
+| 작업 | 구문 |
+| --- | --- |
+| 키프레임을 사용하여 복잡한 애니메이션을 만듭니다. | `@keyframes fade { from { opacity: 0; } to { opacity: 1; } }` |
 
 ```css
 /* 키프레임 정의 */
@@ -813,7 +677,13 @@ h1 {
 
 ### CSS 변수
 
-일관된 테마를 위해 사용자 정의 속성을 정의하고 사용합니다.
+<!-- quick: color: var(--ink, #222); -->
+
+| 작업 | 구문 |
+| --- | --- |
+| 변수 사용 | `.button { background-color: var(--primary-color); border-radius: var(--border-radius); }` |
+| 대체 값 | `.text { color: var(--text-color, #333); }` |
+| 로컬 변수 | `.card { --card-padding: 20px; padding: var(--card-padding); }` |
 
 ```css
 /* 변수 정의 */
@@ -844,7 +714,11 @@ h1 {
 
 ### CSS 함수
 
-계산 및 동적 값을 위해 내장된 다양한 함수를 사용합니다.
+| 작업 | 구문 |
+| --- | --- |
+| Calc 함수 | `.container { width: calc(100% - 40px); height: calc(100vh - 60px); }` |
+| Min/max 함수 | `.responsive { width: min(90%, 1200px); font-size: max(16px, 1.2vw); height: clamp(200px, 50vh, 400px); }` |
+| 색상 함수 | `.element { background-color: hsl(200, 50%, 50%); color: rgb(255, 87, 51); }` |
 
 ```css
 /* Calc 함수 */
@@ -882,7 +756,9 @@ h1 {
 
 ### CSS 구성
 
-유지 관리를 위해 CSS 구조를 구성합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 유지 관리를 위해 CSS 구조를 구성합니다. | `.card__title { font-weight: 600; }` |
 
 ```css
 /* 의미 있는 클래스 이름 사용 */
@@ -927,7 +803,13 @@ h1 {
 
 ### 성능 및 최적화
 
-더 나은 성능을 위해 효율적인 CSS 를 작성합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 나쁨 | `.header .nav ul li a { }` |
+| 좋음 | `.nav-link { }` |
+| 나쁨 | `body div.container > p { }` |
+| 좋음 | `.content-text { }` |
+| 공급업체 접두사 그룹화 | `.element { -webkit-border-radius: 5px; -moz-border-radius: 5px; border-radius: 5px; }` |
 
 ```css
 /* 깊은 중첩 피하기 */
@@ -967,7 +849,9 @@ body div.container > p {
 
 ### 브라우저 개발자 도구
 
-실시간으로 CSS 를 검사하고 수정합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 실시간으로 CSS 를 검사하고 수정합니다. | `getComputedStyle(document.body).color` |
 
 ```css
 /* 일반적인 디버깅 단계 */
@@ -980,7 +864,10 @@ body div.container > p {
 
 ### 일반적인 CSS 문제
 
-자주 발생하는 문제를 해결합니다.
+| 작업 | 구문 |
+| --- | --- |
+| float 정리 | `.clearfix::after { content: ''; display: table; clear: both; }` |
+| z-index 가 작동하려면 위치 지정된 요소가 필요합니다 | `.element { position: relative; z-index: 1; }` |
 
 ```css
 /* 박스 모델 문제 */
@@ -1005,7 +892,9 @@ body div.container > p {
 
 ### CSS 유효성 검사
 
-표준 및 모범 사례를 따르는지 확인합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 표준 및 모범 사례를 따르는지 확인합니다. | `npx stylelint "**/*.css"` |
 
 ```css
 /* CSS 검사기 사용 */
@@ -1031,7 +920,9 @@ body div.container > p {
 
 ### CSS 전처리기
 
-변수, 중첩 및 함수로 CSS 를 확장합니다.
+| 작업 | 구문 |
+| --- | --- |
+| 변수, 중첩 및 함수로 CSS 를 확장합니다. | `$accent: teal;` |
 
 ```scss
 /* SCSS/Sass 예시 */
@@ -1063,7 +954,9 @@ $border-radius: 8px;
 
 ### CSS-in-JS 및 최신 도구
 
-웹 애플리케이션 스타일링을 위한 현대적인 접근 방식입니다.
+| 작업 | 구문 |
+| --- | --- |
+| 웹 애플리케이션 스타일링을 위한 현대적인 접근 방식입니다. | `const styles = { color: 'teal' }` |
 
 ```css
 /* PostCSS 플러그인 */
@@ -1092,7 +985,7 @@ const Button = styled.button`
 
 ## 관련 링크
 
-- <router-link to="/html">HTML 치트 시트</router-link>
-- <router-link to="/javascript">JavaScript 치트 시트</router-link>
-- <router-link to="/react">React 치트 시트</router-link>
-- <router-link to="/web-development">웹 개발 치트 시트</router-link>
+- [HTML 치트 시트](./html.md)
+- [JavaScript 치트 시트](./javascript.md)
+- [React 치트 시트](./react.md)
+- [웹 개발 치트 시트](./web-development.md)

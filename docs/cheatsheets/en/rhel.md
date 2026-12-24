@@ -1,117 +1,85 @@
 ---
+reference: commands
 title: 'Red Hat Enterprise Linux Cheat Sheet | LabEx'
-description: 'Learn Red Hat Enterprise Linux (RHEL) administration with this comprehensive cheat sheet. Quick reference for RHEL commands, system management, SELinux, package management, and enterprise Linux administration.'
+description: 'Identify the RHEL release, look up a package with dnf and check a systemd service or the error log for the current boot.'
 pdfUrl: '/cheatsheets/pdf/red-hat-linux-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Red Hat Enterprise Linux Cheat Sheet
-</base-title>
+# Red Hat Enterprise Linux Cheat Sheet
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/learn/rhel">Learn Red Hat Enterprise Linux with Hands-On Labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Learn Red Hat Enterprise Linux through hands-on labs and real-world scenarios. LabEx provides comprehensive RHEL courses covering essential system administration, package management, service management, network configuration, storage management, and security. Master enterprise Linux operations and system management techniques.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Learn Red Hat Enterprise Linux with Hands-On Labs](https://labex.io/learn/rhel)
+>
+> Learn Red Hat Enterprise Linux through hands-on labs and real-world scenarios. LabEx provides comprehensive RHEL courses covering essential system administration, package management, service management, network configuration, storage management, and security. Master enterprise Linux operations and system management techniques.
 
 ## System Information & Monitoring
 
 ### System Version: `cat /etc/redhat-release`
 
-Display the RHEL version and release information.
+<!-- quick: cat /etc/redhat-release -->
 
-```bash
-# Show RHEL version
-cat /etc/redhat-release
-# Alternative method
-cat /etc/os-release
-# Show kernel version
-uname -r
-# Show system architecture
-uname -m
-```
+| Command | Task |
+| --- | --- |
+| `cat /etc/redhat-release` | Show RHEL version |
+| `cat /etc/os-release` | Alternative method |
+| `uname -r` | Show kernel version |
+| `uname -m` | Show system architecture |
 
 ### System Performance: `top` / `htop`
 
-Display running processes and system resource usage.
-
-```bash
-# Real-time process monitor
-top
-# Enhanced process viewer (if installed)
-htop
-# Show process tree
-pstree
-# Show all processes
-ps aux
-```
+| Command | Task |
+| --- | --- |
+| `top` | Real-time process monitor |
+| `htop` | Enhanced process viewer (if installed) |
+| `pstree` | Show process tree |
+| `ps aux` | Show all processes |
 
 ### Memory Information: `free` / `cat /proc/meminfo`
 
-Display memory usage and availability.
+<!-- quick: free -h -->
 
-```bash
-# Show memory usage in human-readable format
-free -h
-# Show detailed memory information
-cat /proc/meminfo
-# Show swap usage
-swapon --show
-```
+| Command | Task |
+| --- | --- |
+| `free -h` | Show memory usage in human-readable format |
+| `cat /proc/meminfo` | Show detailed memory information |
+| `swapon --show` | Show swap usage |
 
 ### Disk Usage: `df` / `du`
 
-Monitor filesystem and directory usage.
+<!-- quick: df -h -->
 
-```bash
-# Show filesystem usage
-df -h
-# Show directory sizes
-du -sh /var/log/*
-# Show largest directories
-du -h --max-depth=1 / | sort -hr
-```
+| Command | Task |
+| --- | --- |
+| `df -h` | Show filesystem usage |
+| `du -sh /var/log/*` | Show directory sizes |
+| `du -h --max-depth=1 / \| sort -hr` | Show largest directories |
 
 ### System Uptime: `uptime` / `who`
 
-Check system uptime and logged-in users.
-
-```bash
-# Show system uptime and load
-uptime
-# Show logged-in users
-who
-# Show current user
-whoami
-# Show last logins
-last
-```
+| Command | Task |
+| --- | --- |
+| `uptime` | Show system uptime and load |
+| `who` | Show logged-in users |
+| `whoami` | Show current user |
+| `last` | Show last logins |
 
 ### Hardware Information: `lscpu` / `lsblk`
 
-Display hardware components and configuration.
-
-```bash
-# Show CPU information
-lscpu
-# Show block devices
-lsblk
-# Show PCI devices
-lspci
-# Show USB devices
-lsusb
-```
+| Command | Task |
+| --- | --- |
+| `lscpu` | Show CPU information |
+| `lsblk` | Show block devices |
+| `lspci` | Show PCI devices |
+| `lsusb` | Show USB devices |
 
 ## Package Management
 
 ### Package Installation: `dnf install` / `yum install`
 
-Install software packages and dependencies.
+| Command | Task |
+| --- | --- |
+| `sudo dnf install package-name` | Install a package (RHEL 8+) |
+| `sudo yum install package-name` | Install a package (RHEL 7) |
+| `sudo rpm -i package.rpm` | Install local RPM file |
 
 ```bash
 # Install a package (RHEL 8+)
@@ -125,252 +93,173 @@ sudo dnf install --enablerepo=repo-
 name package
 ```
 
-<BaseQuiz id="rhel-package-1" correct="A">
-  <template #question>
-    What is the difference between <code>dnf</code> and <code>yum</code> in RHEL?
-  </template>
-  
-  <BaseQuizOption value="A" correct>dnf is the newer package manager for RHEL 8+, yum is used in RHEL 7</BaseQuizOption>
-  <BaseQuizOption value="B">dnf is for development packages, yum is for production</BaseQuizOption>
-  <BaseQuizOption value="C">There is no difference, they are the same</BaseQuizOption>
-  <BaseQuizOption value="D">dnf is deprecated, yum should always be used</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    DNF (Dandified YUM) is the next-generation version of YUM and is the default package manager in RHEL 8 and later. YUM is still used in RHEL 7. DNF provides better performance and dependency resolution.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz rhel-package-1
+What is the difference between `dnf` and `yum` in RHEL?
+
+- [x] dnf is the newer package manager for RHEL 8+, yum is used in RHEL 7
+- [ ] dnf is for development packages, yum is for production
+- [ ] There is no difference, they are the same
+- [ ] dnf is deprecated, yum should always be used
+
+DNF (Dandified YUM) is the next-generation version of YUM and is the default package manager in RHEL 8 and later. YUM is still used in RHEL 7. DNF provides better performance and dependency resolution.
+:::
 
 ### Package Updates: `dnf update` / `yum update`
 
-Update packages to the latest versions.
-
-```bash
-# Update all packages
-sudo dnf update
-# Update specific package
-sudo dnf update package-name
-# Check for available updates
-dnf check-update
-# Update security patches only
-sudo dnf update --security
-```
+| Command | Task |
+| --- | --- |
+| `sudo dnf update` | Update all packages |
+| `sudo dnf update package-name` | Update specific package |
+| `dnf check-update` | Check for available updates |
+| `sudo dnf update --security` | Update security patches only |
 
 ### Package Information: `dnf info` / `rpm -q`
 
-Query package information and dependencies.
+<!-- quick: dnf info bash -->
 
-```bash
-# Show package information
-dnf info package-name
-# List installed packages
-rpm -qa
-# Search for packages
-dnf search keyword
-# Show package dependencies
-dnf deplist package-name
-```
+| Command | Task |
+| --- | --- |
+| `dnf info package-name` | Show package information |
+| `rpm -qa` | List installed packages |
+| `dnf search keyword` | Search for packages |
+| `dnf deplist package-name` | Show package dependencies |
 
 ## File & Directory Operations
 
 ### Navigation: `cd` / `pwd` / `ls`
 
-Navigate filesystem and list contents.
-
-```bash
-# Change directory
-cd /path/to/directory
-# Show current directory
-pwd
-# List files and directories
-ls -la
-# List with file sizes
-ls -lh
-# Show hidden files
-ls -a
-```
+| Command | Task |
+| --- | --- |
+| `cd /path/to/directory` | Change directory |
+| `pwd` | Show current directory |
+| `ls -la` | List files and directories |
+| `ls -lh` | List with file sizes |
+| `ls -a` | Show hidden files |
 
 ### File Operations: `cp` / `mv` / `rm`
 
-Copy, move, and delete files and directories.
+| Command | Task |
+| --- | --- |
+| `cp source.txt destination.txt` | Copy file |
+| `cp -r /source/dir/ /dest/dir/` | Copy directory recursively |
+| `mv oldname.txt newname.txt` | Move/rename file |
+| `rm filename.txt` | Remove file |
+| `rm -rf directory/` | Remove directory recursively |
 
-```bash
-# Copy file
-cp source.txt destination.txt
-# Copy directory recursively
-cp -r /source/dir/ /dest/dir/
-# Move/rename file
-mv oldname.txt newname.txt
-# Remove file
-rm filename.txt
-# Remove directory recursively
-rm -rf directory/
-```
+:::quiz rhel-file-ops-1
+What does `cp -r` do?
 
-<BaseQuiz id="rhel-file-ops-1" correct="B">
-  <template #question>
-    What does <code>cp -r</code> do?
-  </template>
-  
-  <BaseQuizOption value="A">Copies files only</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Copies directories recursively, including all subdirectories and files</BaseQuizOption>
-  <BaseQuizOption value="C">Removes files</BaseQuizOption>
-  <BaseQuizOption value="D">Renames files</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>-r</code> flag (recursive) allows <code>cp</code> to copy directories and their contents, including all subdirectories and files within them. Without <code>-r</code>, <code>cp</code> cannot copy directories.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Copies files only
+- [x] Copies directories recursively, including all subdirectories and files
+- [ ] Removes files
+- [ ] Renames files
+
+The `-r` flag (recursive) allows `cp` to copy directories and their contents, including all subdirectories and files within them. Without `-r`, `cp` cannot copy directories.
+:::
 
 ### File Content: `cat` / `less` / `head` / `tail`
 
-View and examine file contents.
+| Command | Task |
+| --- | --- |
+| `cat filename.txt` | Display file content |
+| `less filename.txt` | View file page by page |
+| `head filename.txt` | Show first 10 lines |
+| `tail filename.txt` | Show last 10 lines |
+| `tail -f /var/log/messages` | Follow log file in real-time |
 
-```bash
-# Display file content
-cat filename.txt
-# View file page by page
-less filename.txt
-# Show first 10 lines
-head filename.txt
-# Show last 10 lines
-tail filename.txt
-# Follow log file in real-time
-tail -f /var/log/messages
-```
+:::quiz rhel-tail-1
+What does `tail -f /var/log/messages` do?
 
-<BaseQuiz id="rhel-tail-1" correct="C">
-  <template #question>
-    What does <code>tail -f /var/log/messages</code> do?
-  </template>
-  
-  <BaseQuizOption value="A">Shows only the first 10 lines</BaseQuizOption>
-  <BaseQuizOption value="B">Deletes the log file</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Displays the last 10 lines and follows new entries in real-time</BaseQuizOption>
-  <BaseQuizOption value="D">Archives the log file</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>-f</code> flag makes <code>tail</code> follow the file, displaying new log entries as they are written. This is essential for real-time log monitoring and troubleshooting.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Shows only the first 10 lines
+- [ ] Deletes the log file
+- [x] Displays the last 10 lines and follows new entries in real-time
+- [ ] Archives the log file
+
+The `-f` flag makes `tail` follow the file, displaying new log entries as they are written. This is essential for real-time log monitoring and troubleshooting.
+:::
 
 ### File Permissions: `chmod` / `chown` / `chgrp`
 
-Manage file permissions and ownership.
-
-```bash
-# Change file permissions
-chmod 755 script.sh
-# Change file ownership
-sudo chown user:group filename.txt
-# Change group ownership
-sudo chgrp newgroup filename.txt
-# Recursive permission change
-sudo chmod -R 644 /path/to/directory/
-```
+| Command | Task |
+| --- | --- |
+| `chmod 755 script.sh` | Change file permissions |
+| `sudo chown user:group filename.txt` | Change file ownership |
+| `sudo chgrp newgroup filename.txt` | Change group ownership |
+| `sudo chmod -R 644 /path/to/directory/` | Recursive permission change |
 
 ### File Search: `find` / `locate` / `grep`
 
-Search for files and content within files.
-
-```bash
-# Find files by name
-find /path -name "*.txt"
-# Find files by size
-find /path -size +100M
-# Search text in files
-grep "pattern" filename.txt
-# Recursive text search
-grep -r "pattern" /path/to/directory/
-```
+| Command | Task |
+| --- | --- |
+| `find /path -name "*.txt"` | Find files by name |
+| `find /path -size +100M` | Find files by size |
+| `grep "pattern" filename.txt` | Search text in files |
+| `grep -r "pattern" /path/to/directory/` | Recursive text search |
 
 ### Archive & Compression: `tar` / `gzip`
 
-Create and extract compressed archives.
-
-```bash
-# Create tar archive
-tar -czf archive.tar.gz /path/to/directory/
-# Extract tar archive
-tar -xzf archive.tar.gz
-# Create zip archive
-zip -r archive.zip /path/to/directory/
-# Extract zip archive
-unzip archive.zip
-```
+| Command | Task |
+| --- | --- |
+| `tar -czf archive.tar.gz /path/to/directory/` | Create tar archive |
+| `tar -xzf archive.tar.gz` | Extract tar archive |
+| `zip -r archive.zip /path/to/directory/` | Create zip archive |
+| `unzip archive.zip` | Extract zip archive |
 
 ## Service Management
 
 ### Service Control: `systemctl`
 
-Manage system services using systemd.
-
-```bash
-# Start a service
-sudo systemctl start service-name
-# Stop a service
-sudo systemctl stop service-name
-# Restart a service
-sudo systemctl restart service-name
-# Check service status
-systemctl status service-name
-# Enable service at boot
-sudo systemctl enable service-name
-# Disable service at boot
-sudo systemctl disable service-name
-```
+| Command | Task |
+| --- | --- |
+| `sudo systemctl start service-name` | Start a service |
+| `sudo systemctl stop service-name` | Stop a service |
+| `sudo systemctl restart service-name` | Restart a service |
+| `systemctl status service-name` | Check service status |
+| `sudo systemctl enable service-name` | Enable service at boot |
+| `sudo systemctl disable service-name` | Disable service at boot |
 
 ### Service Information: `systemctl list-units`
 
-List and query system services.
+<!-- quick: systemctl status sshd -->
 
-```bash
-# List all active services
-systemctl list-units --type=service
-# List all enabled services
-systemctl list-unit-files --type=service --state=enabled
-# Show service dependencies
-systemctl list-dependencies service-name
-```
+| Command | Task |
+| --- | --- |
+| `systemctl list-units --type=service` | List all active services |
+| `systemctl list-unit-files --type=service --state=enabled` | List all enabled services |
+| `systemctl list-dependencies service-name` | Show service dependencies |
 
 ### System Logs: `journalctl`
 
-View and analyze system logs using journald.
+<!-- quick: journalctl -b -p err -->
 
-```bash
-# View all logs
-journalctl
-# View logs for specific service
-journalctl -u service-name
-# Follow logs in real-time
-journalctl -f
-# View logs from last boot
-journalctl -b
-# View logs by time range
-journalctl --since "2024-01-01" --until "2024-01-31"
-```
+| Command | Task |
+| --- | --- |
+| `journalctl` | View all logs |
+| `journalctl -u service-name` | View logs for specific service |
+| `journalctl -f` | Follow logs in real-time |
+| `journalctl -b` | View logs from last boot |
+| `journalctl --since "2024-01-01" --until "2024-01-31"` | View logs by time range |
 
 ### Process Management: `ps` / `kill` / `killall`
 
-Monitor and control running processes.
-
-```bash
-# Show running processes
-ps aux
-# Kill process by PID
-kill 1234
-# Kill process by name
-killall process-name
-# Force kill process
-kill -9 1234
-# Show process hierarchy
-pstree
-```
+| Command | Task |
+| --- | --- |
+| `ps aux` | Show running processes |
+| `kill 1234` | Kill process by PID |
+| `killall process-name` | Kill process by name |
+| `kill -9 1234` | Force kill process |
+| `pstree` | Show process hierarchy |
 
 ## User & Group Management
 
 ### User Management: `useradd` / `usermod` / `userdel`
 
-Create, modify, and delete user accounts.
+| Command | Task |
+| --- | --- |
+| `sudo useradd -m username` | Add new user |
+| `sudo passwd username` | Set user password |
+| `sudo userdel -r username` | Delete user account |
+| `sudo usermod -L username` | Lock user account |
 
 ```bash
 # Add new user
@@ -388,7 +277,11 @@ sudo usermod -L username
 
 ### Group Management: `groupadd` / `groupmod` / `groupdel`
 
-Create, modify, and delete groups.
+| Command | Task |
+| --- | --- |
+| `sudo groupadd groupname` | Add new group |
+| `sudo groupdel groupname` | Delete group |
+| `groups username` | List user groups |
 
 ```bash
 # Add new group
@@ -407,41 +300,31 @@ groups username
 
 ### Access Control: `su` / `sudo`
 
-Switch users and execute commands with elevated privileges.
-
-```bash
-# Switch to root user
-su -
-# Switch to specific user
-su - username
-# Execute command as root
-sudo command
-# Edit sudoers file
-sudo visudo
-# Check sudo permissions
-sudo -l
-```
+| Command | Task |
+| --- | --- |
+| `su -` | Switch to root user |
+| `su - username` | Switch to specific user |
+| `sudo command` | Execute command as root |
+| `sudo visudo` | Edit sudoers file |
+| `sudo -l` | Check sudo permissions |
 
 ## Network Configuration
 
 ### Network Information: `ip` / `nmcli`
 
-Display network interface and configuration details.
-
-```bash
-# Show network interfaces
-ip addr show
-# Show routing table
-ip route show
-# Show network manager connections
-nmcli connection show
-# Show interface status
-nmcli device status
-```
+| Command | Task |
+| --- | --- |
+| `ip addr show` | Show network interfaces |
+| `ip route show` | Show routing table |
+| `nmcli connection show` | Show network manager connections |
+| `nmcli device status` | Show interface status |
 
 ### Network Configuration: `nmtui` / `nmcli`
 
-Configure network settings using NetworkManager.
+| Command | Task |
+| --- | --- |
+| `sudo nmtui` | Text-based network configuration |
+| `sudo nmcli connection up "eth0"` | Activate connection |
 
 ```bash
 # Text-based network configuration
@@ -458,116 +341,77 @@ sudo nmcli connection up "eth0"
 
 ### Network Testing: `ping` / `curl` / `wget`
 
-Test network connectivity and download files.
-
-```bash
-# Test connectivity
-ping google.com
-# Test specific port
-telnet hostname 80
-# Download file
-wget http://example.com/file.txt
-# Test HTTP requests
-curl -I http://example.com
-```
+| Command | Task |
+| --- | --- |
+| `ping google.com` | Test connectivity |
+| `telnet hostname 80` | Test specific port |
+| `wget http://example.com/file.txt` | Download file |
+| `curl -I http://example.com` | Test HTTP requests |
 
 ### Firewall Management: `firewall-cmd`
 
-Configure firewall rules using firewalld.
-
-```bash
-# Show firewall status
-sudo firewall-cmd --state
-# List active zones
-sudo firewall-cmd --get-active-zones
-# Add service to firewall
-sudo firewall-cmd --permanent --add-service=http
-# Reload firewall rules
-sudo firewall-cmd --reload
-```
+| Command | Task |
+| --- | --- |
+| `sudo firewall-cmd --state` | Show firewall status |
+| `sudo firewall-cmd --get-active-zones` | List active zones |
+| `sudo firewall-cmd --permanent --add-service=http` | Add service to firewall |
+| `sudo firewall-cmd --reload` | Reload firewall rules |
 
 ## Storage Management
 
 ### Disk Management: `fdisk` / `parted`
 
-Create and manage disk partitions.
-
-```bash
-# List disk partitions
-sudo fdisk -l
-# Interactive partition editor
-sudo fdisk /dev/sda
-# Create partition table
-sudo parted /dev/sda mklabel gpt
-# Create new partition
-sudo parted /dev/sda mkpart primary ext4 1MiB 100GiB
-```
+| Command | Task |
+| --- | --- |
+| `sudo fdisk -l` | List disk partitions |
+| `sudo fdisk /dev/sda` | Interactive partition editor |
+| `sudo parted /dev/sda mklabel gpt` | Create partition table |
+| `sudo parted /dev/sda mkpart primary ext4 1MiB 100GiB` | Create new partition |
 
 ### Filesystem Management: `mkfs` / `mount`
 
-Create filesystems and mount storage devices.
-
-```bash
-# Create ext4 filesystem
-sudo mkfs.ext4 /dev/sda1
-# Mount filesystem
-sudo mount /dev/sda1 /mnt/data
-# Unmount filesystem
-sudo umount /mnt/data
-# Check filesystem
-sudo fsck /dev/sda1
-```
+| Command | Task |
+| --- | --- |
+| `sudo mkfs.ext4 /dev/sda1` | Create ext4 filesystem |
+| `sudo mount /dev/sda1 /mnt/data` | Mount filesystem |
+| `sudo umount /mnt/data` | Unmount filesystem |
+| `sudo fsck /dev/sda1` | Check filesystem |
 
 ### LVM Management: `pvcreate` / `vgcreate` / `lvcreate`
 
-Manage Logical Volume Manager (LVM) storage.
-
-```bash
-# Create physical volume
-sudo pvcreate /dev/sdb
-# Create volume group
-sudo vgcreate vg_data /dev/sdb
-# Create logical volume
-sudo lvcreate -L 10G -n lv_data vg_data
-# Extend logical volume
-sudo lvextend -L +5G /dev/vg_data/lv_data
-```
+| Command | Task |
+| --- | --- |
+| `sudo pvcreate /dev/sdb` | Create physical volume |
+| `sudo vgcreate vg_data /dev/sdb` | Create volume group |
+| `sudo lvcreate -L 10G -n lv_data vg_data` | Create logical volume |
+| `sudo lvextend -L +5G /dev/vg_data/lv_data` | Extend logical volume |
 
 ### Mount Configuration: `/etc/fstab`
 
-Configure permanent mount points.
-
-```bash
-# Edit fstab file
-sudo vi /etc/fstab
-# Test fstab entries
-sudo mount -a
-# Show mounted filesystems
-mount | column -t
-```
+| Command | Task |
+| --- | --- |
+| `sudo vi /etc/fstab` | Edit fstab file |
+| `sudo mount -a` | Test fstab entries |
+| `mount \| column -t` | Show mounted filesystems |
 
 ## Security & SELinux
 
 ### SELinux Management: `getenforce` / `setenforce`
 
-Control SELinux enforcement and policies.
-
-```bash
-# Check SELinux status
-getenforce
-# Set SELinux to permissive
-sudo setenforce 0
-# Set SELinux to enforcing
-sudo setenforce 1
-# Check SELinux context
-ls -Z filename
-# Change SELinux context
-sudo chcon -t httpd_exec_t /path/to/file
-```
+| Command | Task |
+| --- | --- |
+| `getenforce` | Check SELinux status |
+| `sudo setenforce 0` | Set SELinux to permissive |
+| `sudo setenforce 1` | Set SELinux to enforcing |
+| `ls -Z filename` | Check SELinux context |
+| `sudo chcon -t httpd_exec_t /path/to/file` | Change SELinux context |
 
 ### SELinux Tools: `sealert` / `ausearch`
 
-Analyze SELinux denials and audit logs.
+| Command | Task |
+| --- | --- |
+| `sudo sealert -a /var/log/audit/audit.log` | Check SELinux alerts |
+| `sudo ausearch -m avc -ts recent` | Search audit logs |
 
 ```bash
 # Check SELinux alerts
@@ -580,101 +424,67 @@ sudo audit2allow -M mypolicy < /var/log/audit/audit.log
 
 ### SSH Configuration: `/etc/ssh/sshd_config`
 
-Configure SSH daemon for secure remote access.
-
-```bash
-# Edit SSH configuration
-sudo vi /etc/ssh/sshd_config
-# Restart SSH service
-sudo systemctl restart sshd
-# Test SSH connection
-ssh user@hostname
-# Copy SSH key
-ssh-copy-id user@hostname
-```
+| Command | Task |
+| --- | --- |
+| `sudo vi /etc/ssh/sshd_config` | Edit SSH configuration |
+| `sudo systemctl restart sshd` | Restart SSH service |
+| `ssh user@hostname` | Test SSH connection |
+| `ssh-copy-id user@hostname` | Copy SSH key |
 
 ### System Updates: `dnf update`
 
-Keep system secure with regular updates.
-
-```bash
-# Update all packages
-sudo dnf update
-# Update security patches only
-sudo dnf update --security
-# Check for available updates
-dnf check-update --security
-# Enable automatic updates
-sudo systemctl enable dnf-automatic.timer
-```
+| Command | Task |
+| --- | --- |
+| `sudo dnf update` | Update all packages |
+| `sudo dnf update --security` | Update security patches only |
+| `dnf check-update --security` | Check for available updates |
+| `sudo systemctl enable dnf-automatic.timer` | Enable automatic updates |
 
 ## Performance Monitoring
 
 ### System Monitoring: `iostat` / `vmstat`
 
-Monitor system performance and resource usage.
-
-```bash
-# Show I/O statistics
-iostat -x 1
-# Show virtual memory statistics
-vmstat 1
-# Show network statistics
-ss -tuln
-# Show disk I/O
-iotop
-```
+| Command | Task |
+| --- | --- |
+| `iostat -x 1` | Show I/O statistics |
+| `vmstat 1` | Show virtual memory statistics |
+| `ss -tuln` | Show network statistics |
+| `iotop` | Show disk I/O |
 
 ### Resource Usage: `sar` / `top`
 
-Analyze historical and real-time system metrics.
-
-```bash
-# System activity report
-sar -u 1 3
-# Memory usage report
-sar -r
-# Network activity report
-sar -n DEV
-# Load average monitoring
-uptime
-```
+| Command | Task |
+| --- | --- |
+| `sar -u 1 3` | System activity report |
+| `sar -r` | Memory usage report |
+| `sar -n DEV` | Network activity report |
+| `uptime` | Load average monitoring |
 
 ### Process Analysis: `strace` / `lsof`
 
-Debug processes and file access.
-
-```bash
-# Trace system calls
-strace -p 1234
-# List open files
-lsof
-# Show files opened by process
-lsof -p 1234
-# Show network connections
-lsof -i
-```
+| Command | Task |
+| --- | --- |
+| `strace -p 1234` | Trace system calls |
+| `lsof` | List open files |
+| `lsof -p 1234` | Show files opened by process |
+| `lsof -i` | Show network connections |
 
 ### Performance Tuning: `tuned`
 
-Optimize system performance for specific workloads.
-
-```bash
-# List available profiles
-tuned-adm list
-# Show active profile
-tuned-adm active
-# Set performance profile
-sudo tuned-adm profile throughput-performance
-# Create custom profile
-sudo tuned-adm profile_mode
-```
+| Command | Task |
+| --- | --- |
+| `tuned-adm list` | List available profiles |
+| `tuned-adm active` | Show active profile |
+| `sudo tuned-adm profile throughput-performance` | Set performance profile |
+| `sudo tuned-adm profile_mode` | Create custom profile |
 
 ## RHEL Installation & Setup
 
 ### System Registration: `subscription-manager`
 
-Register system with Red Hat Customer Portal.
+| Command | Task |
+| --- | --- |
+| `subscription-manager status` | Register system with Red Hat Customer Portal. |
 
 ```bash
 # Register system
@@ -693,7 +503,9 @@ subscription-manager status
 
 ### Repository Management: `dnf config-manager`
 
-Manage software repositories.
+| Command | Task |
+| --- | --- |
+| `dnf repolist` | Manage software repositories. |
 
 ```bash
 # List enabled repositories
@@ -711,7 +523,10 @@ repo https://example.com/repo
 
 ### System Configuration: `hostnamectl` / `timedatectl`
 
-Configure basic system settings.
+| Command | Task |
+| --- | --- |
+| `hostnamectl` | Show system information |
+| `timedatectl` | Show time settings |
 
 ```bash
 # Set hostname
@@ -730,84 +545,56 @@ timedatectl
 
 ### System Logs: `/var/log/`
 
-Examine system log files for issues.
-
-```bash
-# View system messages
-sudo tail -f /var/log/messages
-# View authentication logs
-sudo tail -f /var/log/secure
-# View boot logs
-sudo journalctl -b
-# View kernel messages
-dmesg | tail
-```
+| Command | Task |
+| --- | --- |
+| `sudo tail -f /var/log/messages` | View system messages |
+| `sudo tail -f /var/log/secure` | View authentication logs |
+| `sudo journalctl -b` | View boot logs |
+| `dmesg \| tail` | View kernel messages |
 
 ### Hardware Diagnostics: `dmidecode` / `lshw`
 
-Examine hardware information and health.
-
-```bash
-# Show hardware information
-sudo dmidecode -t system
-# List hardware components
-sudo lshw -short
-# Check memory information
-sudo dmidecode -t memory
-# Show CPU information
-lscpu
-```
+| Command | Task |
+| --- | --- |
+| `sudo dmidecode -t system` | Show hardware information |
+| `sudo lshw -short` | List hardware components |
+| `sudo dmidecode -t memory` | Check memory information |
+| `lscpu` | Show CPU information |
 
 ### Network Troubleshooting: `netstat` / `ss`
 
-Network diagnostic tools and utilities.
-
-```bash
-# Show network connections
-ss -tuln
-# Show routing table
-ip route show
-# Test DNS resolution
-nslookup google.com
-# Trace network path
-traceroute google.com
-```
+| Command | Task |
+| --- | --- |
+| `ss -tuln` | Show network connections |
+| `ip route show` | Show routing table |
+| `nslookup google.com` | Test DNS resolution |
+| `traceroute google.com` | Trace network path |
 
 ### Recovery & Rescue: `systemctl rescue`
 
-System recovery and emergency procedures.
-
-```bash
-# Enter rescue mode
-sudo systemctl rescue
-# Enter emergency mode
-sudo systemctl emergency
-# Reset failed services
-sudo systemctl reset-failed
-# Reconfigure boot loader
-sudo grub2-mkconfig -o /boot/grub2/grub.cfg
-```
+| Command | Task |
+| --- | --- |
+| `sudo systemctl rescue` | Enter rescue mode |
+| `sudo systemctl emergency` | Enter emergency mode |
+| `sudo systemctl reset-failed` | Reset failed services |
+| `sudo grub2-mkconfig -o /boot/grub2/grub.cfg` | Reconfigure boot loader |
 
 ## Automation & Scripting
 
 ### Cron Jobs: `crontab`
 
-Schedule automated tasks and maintenance.
-
-```bash
-# Edit user crontab
-crontab -e
-# List user crontab
-crontab -l
-# Remove user crontab
-crontab -r
-# Example: Run script daily at 2 AM
-0 2 * * * /path/to/script.sh
-```
+| Command | Task |
+| --- | --- |
+| `crontab -e` | Edit user crontab |
+| `crontab -l` | List user crontab |
+| `crontab -r` | Remove user crontab |
+| `0 2 * * * /path/to/script.sh` | Example: Run script daily at 2 AM |
 
 ### Shell Scripting: `bash`
 
-Create and execute shell scripts for automation.
+| Command | Task |
+| --- | --- |
+| `bash -n script.sh` | Create and execute shell scripts for automation. |
 
 ```bash
 #!/bin/bash
@@ -819,22 +606,19 @@ echo "Backup completed: backup_$DATE.tar.gz"
 
 ### Environment Variables: `export` / `env`
 
-Manage environment variables and shell settings.
-
-```bash
-# Set environment variable
-export MY_VAR="value"
-# Show all environment variables
-env
-# Show specific variable
-echo $PATH
-# Add to PATH
-export PATH=$PATH:/new/directory
-```
+| Command | Task |
+| --- | --- |
+| `export MY_VAR="value"` | Set environment variable |
+| `env` | Show all environment variables |
+| `echo $PATH` | Show specific variable |
+| `export PATH=$PATH:/new/directory` | Add to PATH |
 
 ### System Automation: `systemd timers`
 
-Create systemd-based scheduled tasks.
+| Command | Task |
+| --- | --- |
+| `sudo vi /etc/systemd/system/backup.timer` | Create timer unit file |
+| `systemctl list-timers` | List active timers |
 
 ```bash
 # Create timer unit file
@@ -848,11 +632,11 @@ systemctl list-timers
 
 ## Relevant Links
 
-- <router-link to="/linux">Linux Cheat Sheet</router-link>
-- <router-link to="/shell">Shell Cheat Sheet</router-link>
-- <router-link to="/git">Git Cheat Sheet</router-link>
-- <router-link to="/docker">Docker Cheat Sheet</router-link>
-- <router-link to="/kubernetes">Kubernetes Cheat Sheet</router-link>
-- <router-link to="/ansible">Ansible Cheat Sheet</router-link>
-- <router-link to="/devops">DevOps Cheat Sheet</router-link>
-- <router-link to="/cybersecurity">Cybersecurity Cheat Sheet</router-link>
+- [Linux Cheat Sheet](./linux.md)
+- [Shell Cheat Sheet](./shell.md)
+- [Git Cheat Sheet](./git.md)
+- [Docker Cheat Sheet](./docker.md)
+- [Kubernetes Cheat Sheet](./kubernetes.md)
+- [Ansible Cheat Sheet](./ansible.md)
+- [DevOps Cheat Sheet](./devops.md)
+- [Cybersecurity Cheat Sheet](./cybersecurity.md)

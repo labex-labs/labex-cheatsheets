@@ -1,117 +1,81 @@
 ---
+reference: commands
 title: 'Aide-mémoire des commandes Bash | LabEx'
-description: 'Aide-mémoire des commandes Bash pour les shells Linux et Unix. Référence rapide pour fichiers, navigation, permissions, traitement de texte, pipes, redirection, processus, historique et scripts.'
+description: 'Changez de répertoire et cherchez des fichiers par nom ou par contenu. Combinez les commandes Bash avec des tubes et des redirections.'
 pdfUrl: '/cheatsheets/pdf/shell-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Aide-mémoire des commandes Bash
-</base-title>
+# Aide-mémoire des commandes Bash
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/fr/learn/shell">Pratiquer les commandes Bash avec des labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Utilisez cet aide-mémoire des commandes Bash comme référence rapide pour le shell : fichiers et dossiers, navigation, permissions, recherche, traitement de texte, pipes, redirection, processus, historique, alias, variables, boucles, fonctions et automatisation.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Pratiquer les commandes Bash avec des labs](https://labex.io/fr/learn/shell)
+>
+> Utilisez cet aide-mémoire des commandes Bash comme référence rapide pour le shell : fichiers et dossiers, navigation, permissions, recherche, traitement de texte, pipes, redirection, processus, historique, alias, variables, boucles, fonctions et automatisation.
 
 ## Opérations sur Fichiers et Répertoires
 
 ### Lister les Fichiers : `ls`
 
-Afficher les fichiers et les répertoires dans l'emplacement actuel.
+<!-- quick: ls -la -->
 
-```bash
-# Lister les fichiers dans le répertoire courant
-ls
-# Lister avec des informations détaillées
-ls -l
-# Afficher les fichiers cachés
-ls -a
-# Lister avec des tailles de fichiers lisibles par l'homme
-ls -lh
-# Trier par heure de modification
-ls -lt
-```
+| Commande | Action |
+| --- | --- |
+| `ls` | Lister les fichiers dans le répertoire courant |
+| `ls -l` | Lister avec des informations détaillées |
+| `ls -a` | Afficher les fichiers cachés |
+| `ls -lh` | Lister avec des tailles de fichiers lisibles par l'homme |
+| `ls -lt` | Trier par heure de modification |
 
 ### Créer des Fichiers : `touch`
 
-Créer des fichiers vides ou mettre à jour les horodatages.
-
-```bash
-# Créer un nouveau fichier
-touch nouveau_fichier.txt
-# Créer plusieurs fichiers
-touch fichier1.txt fichier2.txt fichier3.txt
-# Mettre à jour l'horodatage du fichier existant
-touch fichier_existant.txt
-```
+| Commande | Action |
+| --- | --- |
+| `touch nouveau_fichier.txt` | Créer un nouveau fichier |
+| `touch fichier1.txt fichier2.txt fichier3.txt` | Créer plusieurs fichiers |
+| `touch fichier_existant.txt` | Mettre à jour l'horodatage du fichier existant |
 
 ### Créer des Répertoires : `mkdir`
 
-Créer de nouveaux répertoires.
-
-```bash
-# Créer un répertoire
-mkdir mon_repertoire
-# Créer des répertoires imbriqués
-mkdir -p parent/enfant/petit-enfant
-# Créer plusieurs répertoires
-mkdir dir1 dir2 dir3
-```
+| Commande | Action |
+| --- | --- |
+| `mkdir mon_repertoire` | Créer un répertoire |
+| `mkdir -p parent/enfant/petit-enfant` | Créer des répertoires imbriqués |
+| `mkdir dir1 dir2 dir3` | Créer plusieurs répertoires |
 
 ### Copier des Fichiers : `cp`
 
-Copier des fichiers et des répertoires.
-
-```bash
-# Copier un fichier
-cp source.txt destination.txt
-# Copier un répertoire récursivement
-cp -r repertoire_source dest_repertoire
-# Copier avec demande de confirmation
-cp -i fichier1.txt fichier2.txt
-# Préserver les attributs du fichier
-cp -p original.txt copie.txt
-```
+| Commande | Action |
+| --- | --- |
+| `cp source.txt destination.txt` | Copier un fichier |
+| `cp -r repertoire_source dest_repertoire` | Copier un répertoire récursivement |
+| `cp -i fichier1.txt fichier2.txt` | Copier avec demande de confirmation |
+| `cp -p original.txt copie.txt` | Préserver les attributs du fichier |
 
 ### Déplacer/Renommer : `mv`
 
-Déplacer ou renommer des fichiers et des répertoires.
-
-```bash
-# Renommer un fichier
-mv ancien_nom.txt nouveau_nom.txt
-# Déplacer un fichier vers un répertoire
-mv fichier.txt /chemin/vers/repertoire/
-# Déplacer plusieurs fichiers
-mv fichier1 fichier2 fichier3 repertoire_cible/
-```
+| Commande | Action |
+| --- | --- |
+| `mv ancien_nom.txt nouveau_nom.txt` | Renommer un fichier |
+| `mv fichier.txt /chemin/vers/repertoire/` | Déplacer un fichier vers un répertoire |
+| `mv fichier1 fichier2 fichier3 repertoire_cible/` | Déplacer plusieurs fichiers |
 
 ### Supprimer des Fichiers : `rm`
 
-Supprimer des fichiers et des répertoires.
-
-```bash
-# Supprimer un fichier
-rm fichier.txt
-# Supprimer un répertoire et son contenu
-rm -r repertoire/
-# Supprimer sans confirmation (force)
-rm -f fichier.txt
-# Suppression interactive (confirmer chaque élément)
-rm -i *.txt
-```
+| Commande | Action |
+| --- | --- |
+| `rm fichier.txt` | Supprimer un fichier |
+| `rm -r repertoire/` | Supprimer un répertoire et son contenu |
+| `rm -f fichier.txt` | Supprimer sans confirmation (force) |
+| `rm -i *.txt` | Suppression interactive (confirmer chaque élément) |
 
 ## Navigation et Gestion des Chemins
 
 ### Répertoire Courant : `pwd`
 
-Afficher le chemin du répertoire de travail actuel.
+<!-- quick: pwd -->
+
+| Commande | Action |
+| --- | --- |
+| `pwd` | Afficher le chemin du répertoire de travail actuel. |
 
 ```bash
 # Afficher le répertoire courant
@@ -122,139 +86,101 @@ pwd
 
 ### Changer de Répertoire : `cd`
 
-Changer pour un répertoire différent.
+<!-- quick: cd - -->
 
-```bash
-# Aller au répertoire personnel
-cd ~
-# Aller au répertoire parent
-cd ..
-# Aller au répertoire précédent
-cd -
-# Aller à un répertoire spécifique
-cd /chemin/vers/repertoire
-```
+| Commande | Action |
+| --- | --- |
+| `cd ~` | Aller au répertoire personnel |
+| `cd ..` | Aller au répertoire parent |
+| `cd -` | Aller au répertoire précédent |
+| `cd /chemin/vers/repertoire` | Aller à un répertoire spécifique |
 
-<BaseQuiz id="shell-cd-1" correct="A">
-  <template #question>
-    Que fait <code>cd ~</code> ?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Change pour le répertoire personnel</BaseQuizOption>
-  <BaseQuizOption value="B">Change pour le répertoire racine</BaseQuizOption>
-  <BaseQuizOption value="C">Change pour le répertoire parent</BaseQuizOption>
-  <BaseQuizOption value="D">Crée un nouveau répertoire</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Le symbole <code>~</code> est un raccourci pour le répertoire personnel. <code>cd ~</code> navigue vers votre répertoire personnel, ce qui est équivalent à <code>cd $HOME</code> ou <code>cd /home/nom_utilisateur</code>.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz shell-cd-1
+Que fait `cd ~` ?
+
+- [x] Change pour le répertoire personnel
+- [ ] Change pour le répertoire racine
+- [ ] Change pour le répertoire parent
+- [ ] Crée un nouveau répertoire
+
+Le symbole `~` est un raccourci pour le répertoire personnel. `cd ~` navigue vers votre répertoire personnel, ce qui est équivalent à `cd $HOME` ou `cd /home/nom_utilisateur`.
+:::
 
 ### Arborescence des Répertoires : `tree`
 
-Afficher la structure des répertoires au format arborescent.
-
-```bash
-# Afficher l'arborescence du répertoire
-tree
-# Limiter la profondeur à 2 niveaux
-tree -L 2
-# Afficher uniquement les répertoires
-tree -d
-```
+| Commande | Action |
+| --- | --- |
+| `tree` | Afficher l'arborescence du répertoire |
+| `tree -L 2` | Limiter la profondeur à 2 niveaux |
+| `tree -d` | Afficher uniquement les répertoires |
 
 ## Traitement de Texte et Recherche
 
 ### Visualiser des Fichiers : `cat` / `less` / `head` / `tail`
 
-Afficher le contenu des fichiers de différentes manières.
+<!-- quick: head -n 10 README.md -->
 
-```bash
-# Afficher le fichier entier
-cat fichier.txt
-# Visualiser le fichier page par page
-less fichier.txt
-# Afficher les 10 premières lignes
-head fichier.txt
-# Afficher les 10 dernières lignes
-tail fichier.txt
-# Afficher les 20 dernières lignes
-tail -n 20 fichier.txt
-# Suivre les changements dans le fichier (utile pour les logs)
-tail -f logfile.txt
-```
+| Commande | Action |
+| --- | --- |
+| `cat fichier.txt` | Afficher le fichier entier |
+| `less fichier.txt` | Visualiser le fichier page par page |
+| `head fichier.txt` | Afficher les 10 premières lignes |
+| `tail fichier.txt` | Afficher les 10 dernières lignes |
+| `tail -n 20 fichier.txt` | Afficher les 20 dernières lignes |
+| `tail -f logfile.txt` | Suivre les changements dans le fichier (utile pour les logs) |
 
 ### Rechercher dans les Fichiers : `grep`
 
-Rechercher des motifs dans des fichiers texte.
+<!-- quick: grep -n 'TODO' README.md -->
 
-```bash
-# Rechercher un motif dans un fichier
-grep "motif" fichier.txt
-# Recherche insensible à la casse
-grep -i "motif" fichier.txt
-# Recherche récursive dans les répertoires
-grep -r "motif" repertoire/
-# Afficher les numéros de ligne
-grep -n "motif" fichier.txt
-# Compter les lignes correspondantes
-grep -c "motif" fichier.txt
-```
+| Commande | Action |
+| --- | --- |
+| `grep "motif" fichier.txt` | Rechercher un motif dans un fichier |
+| `grep -i "motif" fichier.txt` | Recherche insensible à la casse |
+| `grep -r "motif" repertoire/` | Recherche récursive dans les répertoires |
+| `grep -n "motif" fichier.txt` | Afficher les numéros de ligne |
+| `grep -c "motif" fichier.txt` | Compter les lignes correspondantes |
 
-<BaseQuiz id="shell-grep-1" correct="B">
-  <template #question>
-    Que fait <code>grep -r "motif" repertoire/</code> ?
-  </template>
-  
-  <BaseQuizOption value="A">Recherche uniquement dans le fichier courant</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Recherche récursivement dans tous les fichiers du répertoire</BaseQuizOption>
-  <BaseQuizOption value="C">Remplace le motif dans les fichiers</BaseQuizOption>
-  <BaseQuizOption value="D">Supprime les fichiers contenant le motif</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Le drapeau <code>-r</code> fait que grep recherche récursivement dans tous les fichiers et sous-répertoires. Ceci est utile pour trouver des motifs de texte dans l'ensemble de l'arborescence d'un répertoire.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz shell-grep-1
+Que fait `grep -r "motif" repertoire/` ?
+
+- [ ] Recherche uniquement dans le fichier courant
+- [x] Recherche récursivement dans tous les fichiers du répertoire
+- [ ] Remplace le motif dans les fichiers
+- [ ] Supprime les fichiers contenant le motif
+
+Le drapeau `-r` fait que grep recherche récursivement dans tous les fichiers et sous-répertoires. Ceci est utile pour trouver des motifs de texte dans l'ensemble de l'arborescence d'un répertoire.
+:::
 
 ### Trouver des Fichiers : `find`
 
-Localiser des fichiers et des répertoires en fonction de critères.
+<!-- quick: find . -type f -name '*.sh' -->
 
-```bash
-# Trouver des fichiers par nom
-find . -name "*.txt"
-# Trouver des fichiers par type
-find . -type f -name "config*"
-# Trouver des répertoires
-find . -type d -name "backup"
-# Trouver des fichiers modifiés dans les 7 derniers jours
-find . -mtime -7
-# Trouver et exécuter une commande
-find . -name "*.log" -delete
-```
+| Commande | Action |
+| --- | --- |
+| `find . -name "*.txt"` | Trouver des fichiers par nom |
+| `find . -type f -name "config*"` | Trouver des fichiers par type |
+| `find . -type d -name "backup"` | Trouver des répertoires |
+| `find . -mtime -7` | Trouver des fichiers modifiés dans les 7 derniers jours |
+| `find . -name "*.log" -delete` | Trouver et exécuter une commande |
 
 ### Manipulation de Texte : `sed` / `awk` / `sort`
 
-Traiter et manipuler des données textuelles.
-
-```bash
-# Remplacer du texte dans un fichier
-sed 's/ancien/nouveau/g' fichier.txt
-# Extraire des colonnes spécifiques
-awk '{print $1, $3}' fichier.txt
-# Trier le contenu du fichier
-sort fichier.txt
-# Supprimer les lignes dupliquées
-sort fichier.txt | uniq
-# Compter la fréquence des mots
-cat fichier.txt | tr ' ' '\n' | sort | uniq -c
-```
+| Commande | Action |
+| --- | --- |
+| `sed 's/ancien/nouveau/g' fichier.txt` | Remplacer du texte dans un fichier |
+| `awk '{print $1, $3}' fichier.txt` | Extraire des colonnes spécifiques |
+| `sort fichier.txt` | Trier le contenu du fichier |
+| `sort fichier.txt \| uniq` | Supprimer les lignes dupliquées |
+| `cat fichier.txt \| tr ' ' '\n' \| sort \| uniq -c` | Compter la fréquence des mots |
 
 ## Permissions et Propriété des Fichiers
 
 ### Voir les Permissions : `ls -l`
 
-Afficher les permissions détaillées et la propriété des fichiers.
+| Commande | Action |
+| --- | --- |
+| `ls -l` | Afficher les permissions détaillées et la propriété des fichiers. |
 
 ```bash
 # Afficher les informations détaillées du fichier
@@ -266,52 +192,38 @@ ls -l
 
 ### Changer les Permissions : `chmod`
 
-Modifier les permissions des fichiers et des répertoires.
+| Commande | Action |
+| --- | --- |
+| `chmod +x script.sh` | Donner la permission d'exécution au propriétaire |
+| `chmod 755 fichier.txt` | Définir des permissions spécifiques (755) |
+| `chmod go-w fichier.txt` | Supprimer la permission d'écriture pour le groupe/autres |
+| `chmod -R 644 repertoire/` | Changement de permission récursif |
 
-```bash
-# Donner la permission d'exécution au propriétaire
-chmod +x script.sh
-# Définir des permissions spécifiques (755)
-chmod 755 fichier.txt
-# Supprimer la permission d'écriture pour le groupe/autres
-chmod go-w fichier.txt
-# Changement de permission récursif
-chmod -R 644 repertoire/
-```
+:::quiz shell-chmod-1
+Que définit `chmod 755 fichier.txt` ?
 
-<BaseQuiz id="shell-chmod-1" correct="C">
-  <template #question>
-    Que définit <code>chmod 755 fichier.txt</code> ?
-  </template>
-  
-  <BaseQuizOption value="A">Lecture, écriture, exécution pour tous les utilisateurs</BaseQuizOption>
-  <BaseQuizOption value="B">Lecture et écriture pour le propriétaire, lecture pour les autres</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Lecture, écriture, exécution pour le propriétaire ; lecture, exécution pour le groupe et les autres</BaseQuizOption>
-  <BaseQuizOption value="D">Lecture seule pour tous les utilisateurs</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>chmod 755</code> définit les permissions comme suit : propriétaire = 7 (rwx), groupe = 5 (r-x), autres = 5 (r-x). C'est un ensemble de permissions courant pour les fichiers exécutables et les répertoires.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Lecture, écriture, exécution pour tous les utilisateurs
+- [ ] Lecture et écriture pour le propriétaire, lecture pour les autres
+- [x] Lecture, écriture, exécution pour le propriétaire ; lecture, exécution pour le groupe et les autres
+- [ ] Lecture seule pour tous les utilisateurs
+
+`chmod 755` définit les permissions comme suit : propriétaire = 7 (rwx), groupe = 5 (r-x), autres = 5 (r-x). C'est un ensemble de permissions courant pour les fichiers exécutables et les répertoires.
+:::
 
 ### Changer la Propriété : `chown` / `chgrp`
 
-Changer le propriétaire et le groupe d'un fichier.
-
-```bash
-# Changer le propriétaire
-chown nouveau_proprietaire fichier.txt
-# Changer le propriétaire et le groupe
-chown nouveau_proprietaire:nouveau_groupe fichier.txt
-# Changer uniquement le groupe
-chgrp nouveau_groupe fichier.txt
-# Changement de propriété récursif
-chown -R utilisateur:groupe repertoire/
-```
+| Commande | Action |
+| --- | --- |
+| `chown nouveau_proprietaire fichier.txt` | Changer le propriétaire |
+| `chown nouveau_proprietaire:nouveau_groupe fichier.txt` | Changer le propriétaire et le groupe |
+| `chgrp nouveau_groupe fichier.txt` | Changer uniquement le groupe |
+| `chown -R utilisateur:groupe repertoire/` | Changement de propriété récursif |
 
 ### Nombres de Permissions
 
-Comprendre la notation numérique des permissions.
+| Commande | Action |
+| --- | --- |
+| `755 = rwxr-xr-x` | Comprendre la notation numérique des permissions. |
 
 ```text
 # Calcul des permissions :
@@ -326,73 +238,52 @@ Comprendre la notation numérique des permissions.
 
 ### Voir les Processus : `ps` / `top` / `htop`
 
-Afficher les informations sur les processus en cours d'exécution.
-
-```bash
-# Afficher les processus pour l'utilisateur courant
-ps
-# Afficher tous les processus avec détails
-ps aux
-# Afficher les processus en format arborescent
-ps -ef --forest
-# Visionneuse de processus interactive
-top
-# Visionneuse de processus améliorée (si disponible)
-htop
-```
+| Commande | Action |
+| --- | --- |
+| `ps` | Afficher les processus pour l'utilisateur courant |
+| `ps aux` | Afficher tous les processus avec détails |
+| `ps -ef --forest` | Afficher les processus en format arborescent |
+| `top` | Visionneuse de processus interactive |
+| `htop` | Visionneuse de processus améliorée (si disponible) |
 
 ### Tâches en Arrière-plan : `&` / `jobs` / `fg` / `bg`
 
-Gérer les processus d'arrière-plan et de premier plan.
-
-```bash
-# Exécuter une commande en arrière-plan
-commande &
-# Lister les tâches actives
-jobs
-# Ramener une tâche au premier plan
-fg %1
-# Envoyer une tâche à l'arrière-plan
-bg %1
-# Suspendre le processus courant
-Ctrl+Z
-```
+| Commande | Action |
+| --- | --- |
+| `commande &` | Exécuter une commande en arrière-plan |
+| `jobs` | Lister les tâches actives |
+| `fg %1` | Ramener une tâche au premier plan |
+| `bg %1` | Envoyer une tâche à l'arrière-plan |
+| `Ctrl+Z` | Suspendre le processus courant |
 
 ### Tuer les Processus : `kill` / `killall`
 
-Terminer les processus par PID ou par nom.
-
-```bash
-# Tuer un processus par PID
-kill 1234
-# Tuer un processus de force
-kill -9 1234
-# Tuer tous les processus portant le nom
-killall firefox
-# Envoyer un signal spécifique
-kill -TERM 1234
-```
+| Commande | Action |
+| --- | --- |
+| `kill 1234` | Tuer un processus par PID |
+| `kill -9 1234` | Tuer un processus de force |
+| `killall firefox` | Tuer tous les processus portant le nom |
+| `kill -TERM 1234` | Envoyer un signal spécifique |
 
 ### Surveillance du Système : `free` / `df` / `du`
 
-Surveiller les ressources système et l'utilisation du disque.
-
-```bash
-# Afficher l'utilisation de la mémoire
-free -h
-# Afficher l'espace disque
-df -h
-# Afficher la taille d'un répertoire
-du -sh repertoire/
-# Afficher les plus grands répertoires
-du -h --max-depth=1 | sort -hr
-```
+| Commande | Action |
+| --- | --- |
+| `free -h` | Afficher l'utilisation de la mémoire |
+| `df -h` | Afficher l'espace disque |
+| `du -sh repertoire/` | Afficher la taille d'un répertoire |
+| `du -h --max-depth=1 \| sort -hr` | Afficher les plus grands répertoires |
 
 ## Redirection d'Entrée/Sortie
 
 ### Redirection : `>` / `>>` / `<`
 
-Rediriger la sortie et l'entrée des commandes.
+| Commande | Action |
+| --- | --- |
+| `commande > sortie.txt` | Rediriger la sortie vers un fichier (écraser) |
+| `commande >> sortie.txt` | Ajouter la sortie à un fichier |
+| `commande > sortie.txt 2>&1` | Rediriger la sortie et les erreurs |
+| `commande > /dev/null` | Jeter la sortie |
 
 ```bash
 # Rediriger la sortie vers un fichier (écraser)
@@ -407,48 +298,33 @@ commande > sortie.txt 2>&1
 commande > /dev/null
 ```
 
-<BaseQuiz id="shell-redirect-1" correct="B">
-  <template #question>
-    Quelle est la différence entre <code>></code> et <code>>></code> dans la redirection shell ?
-  </template>
-  
-  <BaseQuizOption value="A"><code>></code> ajoute, <code>>></code> écrase</BaseQuizOption>
-  <BaseQuizOption value="B" correct><code>></code> écrase le fichier, <code>>></code> ajoute au fichier</BaseQuizOption>
-  <BaseQuizOption value="C"><code>></code> redirige stdout, <code>>></code> redirige stderr</BaseQuizOption>
-  <BaseQuizOption value="D">Il n'y a pas de différence</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    L'opérateur <code>></code> écrase le fichier cible s'il existe, tandis que <code>>></code> ajoute la sortie à la fin du fichier. Utilisez <code>>></code> lorsque vous souhaitez conserver le contenu existant.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz shell-redirect-1
+Quelle est la différence entre `>` et `>>` dans la redirection shell ?
+
+- [ ] `>` ajoute, `>>` écrase
+- [x] `>` écrase le fichier, `>>` ajoute au fichier
+- [ ] `>` redirige stdout, `>>` redirige stderr
+- [ ] Il n'y a pas de différence
+
+L'opérateur `>` écrase le fichier cible s'il existe, tandis que `>>` ajoute la sortie à la fin du fichier. Utilisez `>>` lorsque vous souhaitez conserver le contenu existant.
+:::
 
 ### Pipes : `|`
 
-Enchaîner des commandes ensemble à l'aide de pipes.
-
-```bash
-# Utilisation de base du pipe
-commande1 | commande2
-# Multiples pipes
-cat fichier.txt | grep "motif" | sort | uniq
-# Compter les lignes de la sortie
-ps aux | wc -l
-# Paginer à travers une longue sortie
-ls -la | less
-```
+| Commande | Action |
+| --- | --- |
+| `commande1 \| commande2` | Utilisation de base du pipe |
+| `cat fichier.txt \| grep "motif" \| sort \| uniq` | Multiples pipes |
+| `ps aux \| wc -l` | Compter les lignes de la sortie |
+| `ls -la \| less` | Paginer à travers une longue sortie |
 
 ### Tee : `tee`
 
-Écrire la sortie à la fois dans un fichier et dans la sortie standard.
-
-```bash
-# Sauvegarder la sortie et l'afficher
-commande | tee sortie.txt
-# Ajouter au fichier
-commande | tee -a sortie.txt
-# Sorties multiples
-commande | tee fichier1.txt fichier2.txt
-```
+| Commande | Action |
+| --- | --- |
+| `commande \| tee sortie.txt` | Sauvegarder la sortie et l'afficher |
+| `commande \| tee -a sortie.txt` | Ajouter au fichier |
+| `commande \| tee fichier1.txt fichier2.txt` | Sorties multiples |
 
 ### Here Documents : `<<`
 
@@ -472,7 +348,9 @@ EOF
 
 ### Variables : Affectation et Utilisation
 
-Créer et utiliser des variables shell.
+| Commande | Action |
+| --- | --- |
+| `name="Alice"` | Créer et utiliser des variables shell. |
 
 ```bash
 # Affecter des variables (pas d'espaces autour de =)
@@ -489,7 +367,10 @@ date_aujourdhui=$(date +%Y-%m-%d)
 
 ### Variables d'Environnement : `export` / `env`
 
-Gérer les variables d'environnement.
+| Commande | Action |
+| --- | --- |
+| `env` | Afficher toutes les variables d'environnement |
+| `unset MA_VAR` | Supprimer une variable |
 
 ```bash
 # Exporter une variable vers l'environnement
@@ -506,24 +387,22 @@ unset MA_VAR
 
 ### Variables Spéciales
 
-Variables shell intégrées ayant une signification particulière.
-
-```bash
-# Arguments du script
-$0  # Nom du script
-$1, $2, $3...  # Premier, deuxième, troisième argument
-$#  # Nombre d'arguments
-$@  # Tous les arguments comme mots séparés
-$*  # Tous les arguments comme un seul mot
-$?  # Statut de sortie de la dernière commande
-# Information sur le processus
-$$  # PID du shell courant
-$!  # PID du dernier processus en arrière-plan
-```
+| Commande | Action |
+| --- | --- |
+| `$0` | Nom du script |
+| `$1, $2, $3...` | Premier, deuxième, troisième argument |
+| `$#` | Nombre d'arguments |
+| `$@` | Tous les arguments comme mots séparés |
+| `$*` | Tous les arguments comme un seul mot |
+| `$?` | Statut de sortie de la dernière commande |
+| `$$` | PID du shell courant |
+| `$!` | PID du dernier processus en arrière-plan |
 
 ### Expansion de Paramètres
 
-Techniques avancées de manipulation de variables.
+| Commande | Action |
+| --- | --- |
+| `${name:-Guest}` | Techniques avancées de manipulation de variables. |
 
 ```bash
 # Valeurs par défaut
@@ -540,7 +419,10 @@ ${var%%motif}  # Supprimer la correspondance la plus longue depuis la fin
 
 ### Structure du Script
 
-Format de base du script et exécution.
+| Commande | Action |
+| --- | --- |
+| `chmod +x script.sh` | Rendre le script exécutable |
+| `./script.sh` | Exécuter le script |
 
 ```bash
 #!/bin/bash
@@ -559,7 +441,9 @@ chmod +x script.sh
 
 ### Instructions Conditionnelles : `if`
 
-Contrôler le flux d'exécution du script avec des conditions.
+| Commande | Action |
+| --- | --- |
+| `if [ -f file.txt ]; then echo "Found"; fi` | Contrôler le flux d'exécution du script avec des conditions. |
 
 ```bash
 #!/bin/bash
@@ -582,7 +466,9 @@ fi
 
 ### Boucles : `for` / `while`
 
-Répéter des commandes à l'aide de boucles.
+| Commande | Action |
+| --- | --- |
+| `for f in *.txt; do echo "$f"; done` | Répéter des commandes à l'aide de boucles. |
 
 ```bash
 #!/bin/bash
@@ -604,7 +490,9 @@ done
 
 ### Fonctions
 
-Créer des blocs de code réutilisables.
+| Commande | Action |
+| --- | --- |
+| `greet() { echo "Hello, $1"; }` | Créer des blocs de code réutilisables. |
 
 ```bash
 #!/bin/bash
@@ -628,7 +516,12 @@ echo "Somme : $resultat"
 
 ### Commandes Réseau
 
-Tester la connectivité et la configuration réseau.
+| Commande | Action |
+| --- | --- |
+| `ping -c 4 google.com` | Envoyer seulement 4 paquets |
+| `dig google.com` | Configuration réseau |
+| `ip addr show` | Afficher les adresses IP |
+| `ip route show` | Afficher la table de routage |
 
 ```bash
 # Tester la connectivité réseau
@@ -647,24 +540,25 @@ curl -O https://example.com/file.txt
 
 ### Informations Système : `uname` / `whoami` / `date`
 
-Obtenir des informations système et utilisateur.
-
-```bash
-# Informations système
-uname -a      # Toutes les infos système
-uname -r      # Version du noyau
-hostname      # Nom de l'ordinateur
-whoami        # Nom d'utilisateur courant
-id            # ID utilisateur et groupes
-# Date et heure
-date          # Date/heure actuelle
-date +%Y-%m-%d # Format personnalisé
-uptime        # Temps de fonctionnement du système
-```
+| Commande | Action |
+| --- | --- |
+| `uname -a` | Toutes les infos système |
+| `uname -r` | Version du noyau |
+| `hostname` | Nom de l'ordinateur |
+| `whoami` | Nom d'utilisateur courant |
+| `id` | ID utilisateur et groupes |
+| `date` | Date/heure actuelle |
+| `date +%Y-%m-%d` | Format personnalisé |
+| `uptime` | Temps de fonctionnement du système |
 
 ### Archive et Compression : `tar` / `zip`
 
-Créer et extraire des archives compressées.
+| Commande | Action |
+| --- | --- |
+| `tar -czf archive.tar.gz repertoire/` | Créer une archive tar |
+| `tar -xzf archive.tar.gz` | Extraire une archive tar |
+| `zip -r archive.zip repertoire/` | Créer une archive zip |
+| `unzip archive.zip` | Extraire une archive zip |
 
 ```bash
 # Créer une archive tar
@@ -682,43 +576,34 @@ unzip -l archive.zip
 
 ### Transfert de Fichiers : `scp` / `rsync`
 
-Transférer des fichiers entre systèmes.
-
-```bash
-# Copier un fichier vers un serveur distant
-scp fichier.txt utilisateur@serveur:/chemin/vers/destination
-# Copier depuis un serveur distant
-scp utilisateur@serveur:/chemin/vers/fichier.txt .
-# Synchroniser des répertoires (local vers distant)
-rsync -avz repertoire_local/ utilisateur@serveur:/repertoire_distant/
-# Synchroniser avec suppression (miroir)
-rsync -avz --delete repertoire_local/ utilisateur@serveur:/repertoire_distant/
-```
+| Commande | Action |
+| --- | --- |
+| `scp fichier.txt utilisateur@serveur:/chemin/vers/destination` | Copier un fichier vers un serveur distant |
+| `scp utilisateur@serveur:/chemin/vers/fichier.txt .` | Copier depuis un serveur distant |
+| `rsync -avz repertoire_local/ utilisateur@serveur:/repertoire_distant/` | Synchroniser des répertoires (local vers distant) |
+| `rsync -avz --delete repertoire_local/ utilisateur@serveur:/repertoire_distant/` | Synchroniser avec suppression (miroir) |
 
 ## Historique des Commandes et Raccourcis
 
 ### Historique des Commandes : `history`
 
-Afficher et réutiliser les commandes précédentes.
-
-```bash
-# Afficher l'historique des commandes
-history
-# Afficher les 10 dernières commandes
-history 10
-# Exécuter la commande précédente
-!!
-# Exécuter une commande par son numéro
-!123
-# Exécuter la dernière commande commençant par 'ls'
-!ls
-# Rechercher dans l'historique interactivement
-Ctrl+R
-```
+| Commande | Action |
+| --- | --- |
+| `history` | Afficher l'historique des commandes |
+| `history 10` | Afficher les 10 dernières commandes |
+| `!!` | Exécuter la commande précédente |
+| `!123` | Exécuter une commande par son numéro |
+| `!ls` | Exécuter la dernière commande commençant par 'ls' |
+| `Ctrl+R` | Rechercher dans l'historique interactivement |
 
 ### Expansion de l'Historique
 
-Réutiliser des parties des commandes précédentes.
+| Commande | Action |
+| --- | --- |
+| `!$` | Dernier argument de la commande précédente |
+| `!^` | Premier argument de la commande précédente |
+| `!*` | Tous les arguments de la commande précédente |
+| `cd !$` | Va à /chemin/très/long/vers/fichier.txt |
 
 ```bash
 # Arguments de la dernière commande
@@ -732,49 +617,39 @@ cd !$  # Va à /chemin/très/long/vers/fichier.txt
 
 ### Raccourcis Clavier
 
-Raccourcis essentiels pour une utilisation efficace de la ligne de commande.
-
-```bash
-# Navigation
-Ctrl+A  # Aller au début de la ligne
-Ctrl+E  # Aller à la fin de la ligne
-Ctrl+F  # Avancer d'un caractère
-Ctrl+B  # Reculer d'un caractère
-Alt+F   # Avancer d'un mot
-Alt+B   # Reculer d'un mot
-# Édition
-Ctrl+U  # Effacer la ligne avant le curseur
-Ctrl+K  # Effacer la ligne après le curseur
-Ctrl+W  # Supprimer le mot avant le curseur
-Ctrl+Y  # Coller le dernier texte supprimé
-# Contrôle des processus
-Ctrl+C  # Interrompre la commande courante
-Ctrl+Z  # Suspendre la commande courante
-Ctrl+D  # Quitter le shell ou EOF
-```
+| Commande | Action |
+| --- | --- |
+| `Ctrl+A` | Aller au début de la ligne |
+| `Ctrl+E` | Aller à la fin de la ligne |
+| `Ctrl+F` | Avancer d'un caractère |
+| `Ctrl+B` | Reculer d'un caractère |
+| `Alt+F` | Avancer d'un mot |
+| `Alt+B` | Reculer d'un mot |
+| `Ctrl+U` | Effacer la ligne avant le curseur |
+| `Ctrl+K` | Effacer la ligne après le curseur |
+| `Ctrl+W` | Supprimer le mot avant le curseur |
+| `Ctrl+Y` | Coller le dernier texte supprimé |
+| `Ctrl+C` | Interrompre la commande courante |
+| `Ctrl+Z` | Suspendre la commande courante |
+| `Ctrl+D` | Quitter le shell ou EOF |
 
 ## Combinaisons et Astuces de Commandes
 
 ### Combinaisons de Commandes Utiles
 
-Commandes uniques puissantes pour les tâches courantes.
-
-```bash
-# Trouver et remplacer du texte dans plusieurs fichiers
-find . -name "*.txt" -exec sed -i 's/ancien/nouveau/g' {} \;
-# Trouver les plus grands fichiers dans le répertoire courant
-du -ah . | sort -rh | head -10
-# Surveiller un fichier journal pour un motif spécifique
-tail -f /var/log/syslog | grep "ERREUR"
-# Compter les fichiers dans un répertoire
-ls -1 | wc -l
-# Créer une sauvegarde avec horodatage
-cp fichier.txt fichier.txt.sauvegarde.$(date +%Y%m%d-%H%M%S)
-```
+| Commande | Action |
+| --- | --- |
+| `find . -name "*.txt" -exec sed -i 's/ancien/nouveau/g' {} \;` | Trouver et remplacer du texte dans plusieurs fichiers |
+| `du -ah . \| sort -rh \| head -10` | Trouver les plus grands fichiers dans le répertoire courant |
+| `tail -f /var/log/syslog \| grep "ERREUR"` | Surveiller un fichier journal pour un motif spécifique |
+| `ls -1 \| wc -l` | Compter les fichiers dans un répertoire |
+| `cp fichier.txt fichier.txt.sauvegarde.$(date +%Y%m%d-%H%M%S)` | Créer une sauvegarde avec horodatage |
 
 ### Alias et Fonctions
 
-Créer des raccourcis pour les commandes fréquemment utilisées.
+| Commande | Action |
+| --- | --- |
+| `alias ll='ls -la'` | Créer des raccourcis pour les commandes fréquemment utilisées. |
 
 ```bash
 # Créer des alias (ajouter à ~/.bashrc)
@@ -793,7 +668,13 @@ source ~/.bashrc
 
 ### Contrôle des Tâches et Sessions Screen
 
-Gérer les processus de longue durée et les sessions.
+| Commande | Action |
+| --- | --- |
+| `nohup longue_commande_en_cours &` | Démarrer une commande en arrière-plan |
+| `screen -S ma_session` | Démarrer une session screen |
+| `screen -r ma_session` | Rattaché à screen |
+| `screen -ls` | Lister les sessions screen |
+| `tmux new -s ma_session` | Alternative : tmux |
 
 ```bash
 # Démarrer une commande en arrière-plan
@@ -813,7 +694,10 @@ tmux attach -t ma_session
 
 ### Maintenance du Système
 
-Tâches courantes d'administration système.
+| Commande | Action |
+| --- | --- |
+| `sudo apt update && sudo apt upgrade` | Mettre à jour les listes de paquets (Ubuntu/Debian) |
+| `dpkg -l \| grep nom_paquet` | Rechercher les paquets installés |
 
 ```bash
 # Vérifier l'utilisation du disque
@@ -833,11 +717,12 @@ dpkg -l | grep nom_paquet
 
 ## Liens Pertinents
 
-- <router-link to="/linux">Feuille de triche Linux</router-link>
-- <router-link to="/rhel">Feuille de triche Red Hat Enterprise Linux</router-link>
-- <router-link to="/git">Feuille de triche Git</router-link>
-- <router-link to="/docker">Feuille de triche Docker</router-link>
-- <router-link to="/kubernetes">Feuille de triche Kubernetes</router-link>
-- <router-link to="/ansible">Feuille de triche Ansible</router-link>
-- <router-link to="/devops">Feuille de triche DevOps</router-link>
-- <router-link to="/python">Feuille de triche Python</router-link>
+- [Feuille de triche Linux](./linux.md)
+- [Aide-mémoire tmux](./tmux.md)
+- [Feuille de triche Red Hat Enterprise Linux](./rhel.md)
+- [Feuille de triche Git](./git.md)
+- [Feuille de triche Docker](./docker.md)
+- [Feuille de triche Kubernetes](./kubernetes.md)
+- [Feuille de triche Ansible](./ansible.md)
+- [Feuille de triche DevOps](./devops.md)
+- [Feuille de triche Python](./python.md)

@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Nmap 명령어 치트 시트 | LabEx'
 description: '네트워크 스캔을 위한 Nmap 명령어 치트 시트입니다. 호스트 발견, 포트 스캔, 서비스 탐지, OS 탐지, NSE 스크립트, 출력 형식 및 보안 감사를 빠르게 참고하세요.'
 pdfUrl: '/cheatsheets/pdf/nmap-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Nmap 명령어 치트 시트
-</base-title>
+# Nmap 명령어 치트 시트
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ko/learn/nmap">실습으로 Nmap 명령어 연습하기</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-이 Nmap 명령어 치트 시트를 네트워크 발견, TCP 및 UDP 포트 스캔, 서비스/버전 탐지, OS 핑거프린팅, 타이밍 제어, NSE 스크립트, 취약점 점검, 출력 형식 및 실무 보안 감사 워크플로우의 빠른 참고 자료로 활용하세요.
-</base-disclaimer-content>
-</base-disclaimer>
+> [실습으로 Nmap 명령어 연습하기](https://labex.io/ko/learn/nmap)
+>
+> 이 Nmap 명령어 치트 시트를 네트워크 발견, TCP 및 UDP 포트 스캔, 서비스/버전 탐지, OS 핑거프린팅, 타이밍 제어, NSE 스크립트, 취약점 점검, 출력 형식 및 실무 보안 감사 워크플로우의 빠른 참고 자료로 활용하세요.
 
 ## 설치 및 설정
 
@@ -85,20 +77,16 @@ nmap 192.168.1.1 192.168.1.5
 192.168.1.10
 ```
 
-<BaseQuiz id="nmap-scan-1" correct="A">
-  <template #question>
-    기본 <code>nmap 192.168.1.1</code> 스캔은 기본적으로 무엇을 수행합니까?
-  </template>
-  
-  <BaseQuizOption value="A" correct>가장 일반적인 1000 개 TCP 포트를 스캔합니다</BaseQuizOption>
-  <BaseQuizOption value="B">모든 65535 개 포트를 스캔합니다</BaseQuizOption>
-  <BaseQuizOption value="C">호스트 검색만 수행합니다</BaseQuizOption>
-  <BaseQuizOption value="D">포트 80 만 스캔합니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    기본적으로 Nmap 은 가장 일반적인 1000 개 TCP 포트를 스캔합니다. 모든 포트를 스캔하려면 <code>-p-</code> 를 사용하거나 <code>-p 80,443,22</code>로 특정 포트를 지정합니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-scan-1
+기본 `nmap 192.168.1.1` 스캔은 기본적으로 무엇을 수행합니까?
+
+- [x] 가장 일반적인 1000 개 TCP 포트를 스캔합니다
+- [ ] 모든 65535 개 포트를 스캔합니다
+- [ ] 호스트 검색만 수행합니다
+- [ ] 포트 80 만 스캔합니다
+
+기본적으로 Nmap 은 가장 일반적인 1000 개 TCP 포트를 스캔합니다. 모든 포트를 스캔하려면 `-p-` 를 사용하거나 `-p 80,443,22`로 특정 포트를 지정합니다.
+:::
 
 ### 네트워크 범위 스캔
 
@@ -143,20 +131,16 @@ nmap -Pn 192.168.1.1
 nmap -PE 192.168.1.0/24
 ```
 
-<BaseQuiz id="nmap-ping-1" correct="A">
-  <template #question>
-    <code>nmap -sn</code>은 무엇을 합니까?
-  </template>
-  
-  <BaseQuizOption value="A" correct>포트 스캔 없이 호스트 검색만 수행합니다</BaseQuizOption>
-  <BaseQuizOption value="B">대상의 모든 포트를 스캔합니다</BaseQuizOption>
-  <BaseQuizOption value="C">은밀한 스캔을 수행합니다</BaseQuizOption>
-  <BaseQuizOption value="D">UDP 포트만 스캔합니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-sn</code> 플래그는 Nmap 에게 포트 스캔 없이 호스트 검색 (핑 스캔) 만 수행하도록 지시합니다. 이는 네트워크에서 어떤 호스트가 온라인 상태인지 빠르게 식별하는 데 유용합니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-ping-1
+`nmap -sn`은 무엇을 합니까?
+
+- [x] 포트 스캔 없이 호스트 검색만 수행합니다
+- [ ] 대상의 모든 포트를 스캔합니다
+- [ ] 은밀한 스캔을 수행합니다
+- [ ] UDP 포트만 스캔합니다
+
+`-sn` 플래그는 Nmap 에게 포트 스캔 없이 호스트 검색 (핑 스캔) 만 수행하도록 지시합니다. 이는 네트워크에서 어떤 호스트가 온라인 상태인지 빠르게 식별하는 데 유용합니다.
+:::
 
 ### TCP 핑 기술
 
@@ -180,20 +164,18 @@ nmap -PS22,80,443 192.168.1.0/24
 nmap -PU53,67,68,137 192.168.1.0/24
 ```
 
-<BaseQuiz id="nmap-udp-1" correct="B">
-  <template #question>
-    ICMP 핑 대신 UDP 핑을 사용하는 이유는 무엇일 수 있습니까?
-  </template>
-  
-  <BaseQuizOption value="A">UDP 핑이 항상 더 빠릅니다</BaseQuizOption>
-  <BaseQuizOption value="B" correct>일부 네트워크는 ICMP 를 차단하지만 UDP 패킷은 허용합니다</BaseQuizOption>
-  <BaseQuizOption value="C">UDP 핑은 포트를 자동으로 스캔합니다</BaseQuizOption>
-  <BaseQuizOption value="D">UDP 핑은 로컬 네트워크에서만 작동합니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    UDP 핑은 ICMP 가 방화벽에 의해 차단될 때 유용할 수 있습니다. 많은 네트워크에서 ICMP 는 필터링되더라도 일반 포트 (예: DNS 포트 53) 로의 UDP 패킷은 허용하므로 UDP 핑은 호스트 검색에 효과적입니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-udp-1
+ICMP 핑 대신 UDP 핑을 사용하는 이유는 무엇일 수 있습니까?
+
+- [ ] UDP 핑이 항상 더 빠릅니다
+- [x] 일부 네트워크는 ICMP 를 차단하지만 UDP 패킷은 허용합니다
+- [ ] UDP 핑은 포트를 자동으로 스캔합니다
+- [ ] UDP 핑은 로컬 네트워크에서만 작동합니다
+
+UDP 핑은 ICMP 가 방화벽에 의해 차단될 때 유용할 수 있습니다. 많은 네트워크에서 ICMP 는 필터링되더라도 일반 포트 (예: DNS 포트 53) 로의 UDP 패킷은 허용하므로 UDP 핑은 호스트 검색에 효과적입니다.
+:::
+
+```bash
 # 기본 포트로 UDP 핑
 nmap -PU 192.168.1.0/24
 ```
@@ -699,11 +681,11 @@ nmap --host-timeout 10m 192.168.1.0/24
 
 ## 관련 링크
 
-- <router-link to="/wireshark">Wireshark 치트 시트</router-link>
-- <router-link to="/kali">Kali Linux 치트 시트</router-link>
-- <router-link to="/cybersecurity">사이버 보안 치트 시트</router-link>
-- <router-link to="/linux">Linux 치트 시트</router-link>
-- <router-link to="/shell">Shell 치트 시트</router-link>
-- <router-link to="/network">네트워크 치트 시트</router-link>
-- <router-link to="/devops">DevOps 치트 시트</router-link>
-- <router-link to="/docker">Docker 치트 시트</router-link>
+- [Wireshark 치트 시트](./wireshark.md)
+- [Kali Linux 치트 시트](./kali.md)
+- [사이버 보안 치트 시트](./cybersecurity.md)
+- [Linux 치트 시트](./linux.md)
+- [Shell 치트 시트](./shell.md)
+- [네트워크 치트 시트](./linux.md#네트워크-작업)
+- [DevOps 치트 시트](./devops.md)
+- [Docker 치트 시트](./docker.md)

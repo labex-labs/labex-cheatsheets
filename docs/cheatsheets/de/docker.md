@@ -1,42 +1,34 @@
 ---
+reference: commands
 title: 'Docker Befehle Spickzettel | LabEx'
-description: 'Docker Befehle Spickzettel für Container und Images. Schnelle Referenz für docker run, ps, exec, logs, build, pull, push, Volumes, Netzwerke, Dockerfile und Docker Compose.'
+description: 'Liste Container auf, öffne eine Shell und lies die letzten 50 Logzeilen. Ersetze web durch den Namen oder die ID deines Containers.'
 pdfUrl: '/cheatsheets/pdf/docker-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Docker Befehle Spickzettel
-</base-title>
+# Docker Befehle Spickzettel
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/de/learn/docker">Docker-Befehle mit praktischen Labs üben</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Nutzen Sie diesen Docker Befehle Spickzettel als schnelle Referenz für Docker-Installation, Container ausführen, Images verwalten, Logs lesen, Befehle ausführen, Dockerfiles bauen, Volumes und Netzwerke konfigurieren, Docker Compose verwenden und lokale Ressourcen bereinigen.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Docker-Befehle mit praktischen Labs üben](https://labex.io/de/learn/docker)
+>
+> Nutzen Sie diesen Docker Befehle Spickzettel als schnelle Referenz für Docker-Installation, Container ausführen, Images verwalten, Logs lesen, Befehle ausführen, Dockerfiles bauen, Volumes und Netzwerke konfigurieren, Docker Compose verwenden und lokale Ressourcen bereinigen.
 
 ## Installation & Einrichtung
 
 ### Linux Installation
 
-Docker auf Ubuntu/Debian-Systemen installieren.
+| Befehl | Aufgabe |
+| --- | --- |
+| `sudo apt update` | Paketmanager aktualisieren |
+| `sudo apt update && sudo apt install docker-ce` | Docker installieren |
 
 ```bash
 # Paketmanager aktualisieren
 sudo apt update
 # Voraussetzungen installieren
-sudo apt install apt-transport-https ca-certificates curl
-software-properties-common
+sudo apt install apt-transport-https ca-certificates curl software-properties-common
 # GPG-Schlüssel von Docker hinzufügen
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg
-| sudo apt-key add -
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
 # Docker-Repository hinzufügen
-sudo add-apt-repository "deb [arch=amd64]
-https://download.docker.com/linux/ubuntu bionic stable"
+sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic stable"
 # Docker installieren
 sudo apt update && sudo apt install docker-ce
 # Docker-Dienst starten
@@ -46,7 +38,9 @@ sudo systemctl enable docker
 
 ### Windows & macOS
 
-Docker Desktop für GUI-basierte Verwaltung installieren.
+| Befehl | Aufgabe |
+| --- | --- |
+| `brew install --cask docker` | Docker Desktop für GUI-basierte Verwaltung installieren. |
 
 ```bash
 # Windows: Docker Desktop von docker.com herunterladen
@@ -58,7 +52,9 @@ brew install --cask docker
 
 ### Nachinstallations-Setup
 
-Docker für die Nutzung ohne Root-Rechte konfigurieren und Installation überprüfen.
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker run hello-world` | Docker für die Nutzung ohne Root-Rechte konfigurieren und Installation überprüfen. |
 
 ```bash
 # Benutzer zur Docker-Gruppe hinzufügen (Linux)
@@ -71,7 +67,9 @@ docker run hello-world
 
 ### Docker Compose Installation
 
-Docker Compose für Multi-Container-Anwendungen installieren.
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker compose version` | Docker Compose für Multi-Container-Anwendungen installieren. |
 
 ```bash
 # Linux: Installation via curl
@@ -89,7 +87,11 @@ docker-compose --version
 
 ### Systeminformationen: `docker version` / `docker system info`
 
-Docker-Installations- und Umgebungsdetails prüfen.
+<!-- quick: docker info -->
+
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker info` | Docker-Installations- und Umgebungsdetails prüfen. |
 
 ```bash
 # Docker Versionsinformationen anzeigen
@@ -104,7 +106,11 @@ docker <command> --help
 
 ### Container ausführen: `docker run`
 
-Einen Container aus einem Image erstellen und starten.
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker run -it ubuntu:latest bash` | Container interaktiv ausführen |
+| `docker run -p 8080:80 nginx` | Container mit Port-Mapping ausführen |
+| `docker run --rm hello-world` | Container mit automatischer Entfernung nach Beendigung ausführen |
 
 ```bash
 # Container interaktiv ausführen
@@ -119,41 +125,37 @@ docker run -p 8080:80 nginx
 docker run --rm hello-world
 ```
 
-<BaseQuiz id="docker-run-1" correct="C">
-  <template #question>
-    Was bewirkt <code>docker run -d</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Führt den Container im Debug-Modus aus</BaseQuizOption>
-  <BaseQuizOption value="B">Löscht den Container, nachdem er gestoppt wurde</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Führt den Container im getrennten Modus (Hintergrund) aus</BaseQuizOption>
-  <BaseQuizOption value="D">Führt den Container mit Standardeinstellungen aus</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Das Flag <code>-d</code> führt den Container im getrennten Modus aus, d.h. er läuft im Hintergrund und gibt die Kontrolle sofort an das Terminal zurück. Dies ist nützlich für langlebige Dienste.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz docker-run-1
+Was bewirkt `docker run -d`?
+
+- [ ] Führt den Container im Debug-Modus aus
+- [ ] Löscht den Container, nachdem er gestoppt wurde
+- [x] Führt den Container im getrennten Modus (Hintergrund) aus
+- [ ] Führt den Container mit Standardeinstellungen aus
+
+Das Flag `-d` führt den Container im getrennten Modus aus, d.h. er läuft im Hintergrund und gibt die Kontrolle sofort an das Terminal zurück. Dies ist nützlich für langlebige Dienste.
+:::
 
 ### Container auflisten: `docker ps`
 
-Laufende und gestoppte Container anzeigen.
+<!-- quick: docker ps -a -->
 
-```bash
-# Laufende Container auflisten
-docker ps
-# Alle Container auflisten (einschließlich gestoppter)
-docker ps -a
-# Nur Container-IDs auflisten
-docker ps -q
-# Zuletzt erstellten Container anzeigen
-docker ps -l
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker ps` | Laufende Container auflisten |
+| `docker ps -a` | Alle Container auflisten (einschließlich gestoppter) |
+| `docker ps -q` | Nur Container-IDs auflisten |
+| `docker ps -l` | Zuletzt erstellten Container anzeigen |
 
 ## Container-Verwaltung
 
 ### Container-Lebenszyklus: `start` / `stop` / `restart`
 
-Zustand der Container-Ausführung steuern.
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker stop container_name` | Einen laufenden Container stoppen |
+| `docker start container_name` | Einen gestoppten Container starten |
+| `docker restart container_name` | Einen Container neu starten |
 
 ```bash
 # Einen laufenden Container stoppen
@@ -169,131 +171,93 @@ docker unpause container_name
 
 ### Befehle ausführen: `docker exec`
 
-Befehle innerhalb laufender Container ausführen.
+<!-- quick: docker exec -it web sh -->
 
-```bash
-# Interaktive Bash-Shell ausführen
-docker exec -it container_name bash
-# Einen einzelnen Befehl ausführen
-docker exec container_name ls -la
-# Als anderer Benutzer ausführen
-docker exec -u root container_name whoami
-# In einem bestimmten Verzeichnis ausführen
-docker exec -w /app container_name pwd
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker exec -it container_name bash` | Interaktive Bash-Shell ausführen |
+| `docker exec container_name ls -la` | Einen einzelnen Befehl ausführen |
+| `docker exec -u root container_name whoami` | Als anderer Benutzer ausführen |
+| `docker exec -w /app container_name pwd` | In einem bestimmten Verzeichnis ausführen |
 
 ### Container entfernen: `docker rm`
 
-Container vom System entfernen.
-
-```bash
-# Einen gestoppten Container entfernen
-docker rm container_name
-# Einen laufenden Container zwangsweise entfernen
-docker rm -f container_name
-# Mehrere Container entfernen
-docker rm container1 container2
-# Alle gestoppten Container entfernen
-docker container prune
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker rm container_name` | Einen gestoppten Container entfernen |
+| `docker rm -f container_name` | Einen laufenden Container zwangsweise entfernen |
+| `docker rm container1 container2` | Mehrere Container entfernen |
+| `docker container prune` | Alle gestoppten Container entfernen |
 
 ### Container-Logs: `docker logs`
 
-Container-Ausgabe anzeigen und Probleme debuggen.
+<!-- quick: docker logs --tail 50 web -->
 
-```bash
-# Container-Logs anzeigen
-docker logs container_name
-# Logs in Echtzeit verfolgen
-docker logs -f container_name
-# Nur die letzten Logs anzeigen
-docker logs --tail 50 container_name
-# Logs mit Zeitstempeln anzeigen
-docker logs -t container_name
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker logs container_name` | Container-Logs anzeigen |
+| `docker logs -f container_name` | Logs in Echtzeit verfolgen |
+| `docker logs --tail 50 container_name` | Nur die letzten Logs anzeigen |
+| `docker logs -t container_name` | Logs mit Zeitstempeln anzeigen |
 
 ## Image-Verwaltung
 
 ### Images bauen: `docker build`
 
-Docker-Images aus Dockerfiles erstellen.
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker build .` | Image aus dem aktuellen Verzeichnis bauen |
+| `docker build -t myapp:latest .` | Image bauen und taggen |
+| `docker build --build-arg VERSION=1.0 -t myapp .` | Bauen mit Build-Argumenten |
+| `docker build --no-cache -t myapp .` | Bauen ohne Cache zu verwenden |
 
-```bash
-# Image aus dem aktuellen Verzeichnis bauen
-docker build .
-# Image bauen und taggen
-docker build -t myapp:latest .
-# Bauen mit Build-Argumenten
-docker build --build-arg VERSION=1.0 -t myapp .
-# Bauen ohne Cache zu verwenden
-docker build --no-cache -t myapp .
-```
+:::quiz docker-build-1
+Was bewirkt `docker build -t myapp:latest .`?
 
-<BaseQuiz id="docker-build-1" correct="A">
-  <template #question>
-    Was bewirkt <code>docker build -t myapp:latest .</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Baut ein Docker-Image mit dem Tag "myapp:latest" aus dem aktuellen Verzeichnis</BaseQuizOption>
-  <BaseQuizOption value="B">Startet einen Container namens "myapp"</BaseQuizOption>
-  <BaseQuizOption value="C">Zieht das Image "myapp:latest" von Docker Hub</BaseQuizOption>
-  <BaseQuizOption value="D">Löscht das Image "myapp:latest"</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Das Flag <code>-t</code> taggt das Image mit dem Namen "myapp:latest", und der Punkt (<code>.</code>) gibt den Build-Kontext (aktuelles Verzeichnis) an. Dieser Befehl baut ein neues Image aus einer Dockerfile im aktuellen Verzeichnis.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [x] Baut ein Docker-Image mit dem Tag "myapp:latest" aus dem aktuellen Verzeichnis
+- [ ] Startet einen Container namens "myapp"
+- [ ] Zieht das Image "myapp:latest" von Docker Hub
+- [ ] Löscht das Image "myapp:latest"
+
+Das Flag `-t` taggt das Image mit dem Namen "myapp:latest", und der Punkt (`.`) gibt den Build-Kontext (aktuelles Verzeichnis) an. Dieser Befehl baut ein neues Image aus einer Dockerfile im aktuellen Verzeichnis.
+:::
 
 ### Image-Inspektion: `docker images` / `docker inspect`
 
-Docker-Images auflisten und untersuchen.
+<!-- quick: docker image ls -->
 
-```bash
-# Alle lokalen Images auflisten
-docker images
-# Images mit spezifischen Filtern auflisten
-docker images nginx
-# Image-Details anzeigen
-docker inspect image_name
-# Image-Bauhistorie anzeigen
-docker history image_name
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker images` | Alle lokalen Images auflisten |
+| `docker images nginx` | Images mit spezifischen Filtern auflisten |
+| `docker inspect image_name` | Image-Details anzeigen |
+| `docker history image_name` | Image-Bauhistorie anzeigen |
 
 ### Registry-Operationen: `docker pull` / `docker push`
 
-Images von Registries herunterladen und hochladen.
-
-```bash
-# Image von Docker Hub ziehen
-docker pull nginx:latest
-# Spezifische Version ziehen
-docker pull ubuntu:20.04
-# Image in Registry pushen
-docker push myusername/myapp:latest
-# Image vor dem Pushen taggen
-docker tag myapp:latest myusername/myapp:v1.0
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker pull nginx:latest` | Image von Docker Hub ziehen |
+| `docker pull ubuntu:20.04` | Spezifische Version ziehen |
+| `docker push myusername/myapp:latest` | Image in Registry pushen |
+| `docker tag myapp:latest myusername/myapp:v1.0` | Image vor dem Pushen taggen |
 
 ### Image-Bereinigung: `docker rmi` / `docker image prune`
 
-Unbenutzte Images entfernen, um Speicherplatz freizugeben.
-
-```bash
-# Ein spezifisches Image entfernen
-docker rmi image_name
-# Unbenutzte Images entfernen
-docker image prune
-# Alle unbenutzten Images entfernen (nicht nur hängende)
-docker image prune -a
-# Image zwangsweise entfernen
-docker rmi -f image_name
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker rmi image_name` | Ein spezifisches Image entfernen |
+| `docker image prune` | Unbenutzte Images entfernen |
+| `docker image prune -a` | Alle unbenutzten Images entfernen (nicht nur hängende) |
+| `docker rmi -f image_name` | Image zwangsweise entfernen |
 
 ## Dockerfile-Grundlagen
 
 ### Wesentliche Anweisungen
 
-Kernbefehle der Dockerfile zum Erstellen von Images.
+| Befehl | Aufgabe |
+| --- | --- |
+| `FROM node:22` | Kernbefehle der Dockerfile zum Erstellen von Images. |
 
 ```dockerfile
 # Basis-Image
@@ -313,24 +277,22 @@ WORKDIR /app
 EXPOSE 8000
 ```
 
-<BaseQuiz id="dockerfile-1" correct="B">
-  <template #question>
-    Was ist der Zweck der <code>FROM</code>-Anweisung in einer Dockerfile?
-  </template>
-  
-  <BaseQuizOption value="A">Kopiert Dateien vom Host in den Container</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Gibt das Basis-Image an, auf dem aufgebaut werden soll</BaseQuizOption>
-  <BaseQuizOption value="C">Setzt Umgebungsvariablen</BaseQuizOption>
-  <BaseQuizOption value="D">Definiert den Befehl, der beim Start des Containers ausgeführt wird</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Die <code>FROM</code>-Anweisung muss die erste Nicht-Kommentar-Anweisung in einer Dockerfile sein. Sie gibt das Basis-Image an, auf dem Ihr Image aufgebaut wird, und bildet die Grundlage für Ihren Container.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz dockerfile-1
+Was ist der Zweck der `FROM`-Anweisung in einer Dockerfile?
+
+- [ ] Kopiert Dateien vom Host in den Container
+- [x] Gibt das Basis-Image an, auf dem aufgebaut werden soll
+- [ ] Setzt Umgebungsvariablen
+- [ ] Definiert den Befehl, der beim Start des Containers ausgeführt wird
+
+Die `FROM`-Anweisung muss die erste Nicht-Kommentar-Anweisung in einer Dockerfile sein. Sie gibt das Basis-Image an, auf dem Ihr Image aufgebaut wird, und bildet die Grundlage für Ihren Container.
+:::
 
 ### Laufzeitkonfiguration
 
-Konfigurieren, wie der Container ausgeführt wird.
+| Befehl | Aufgabe |
+| --- | --- |
+| `CMD ["node", "server.js"]` | Konfigurieren, wie der Container ausgeführt wird. |
 
 ```dockerfile
 # Umgebungsvariablen setzen
@@ -353,54 +315,41 @@ HEALTHCHECK --interval=30s --timeout=3s \
 
 ### Grundlegende Compose-Befehle: `docker-compose up` / `docker-compose down`
 
-Multi-Container-Anwendungen starten und stoppen.
+<!-- quick: docker compose ps -->
 
-```bash
-# Dienste im Vordergrund starten
-docker-compose up
-# Dienste im Hintergrund starten
-docker-compose up -d
-# Dienste bauen und starten
-docker-compose up --build
-# Dienste stoppen und entfernen
-docker-compose down
-# Stoppen und mit Volumes entfernen
-docker-compose down -v
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker-compose up` | Dienste im Vordergrund starten |
+| `docker-compose up -d` | Dienste im Hintergrund starten |
+| `docker-compose up --build` | Dienste bauen und starten |
+| `docker-compose down` | Dienste stoppen und entfernen |
+| `docker-compose down -v` | Stoppen und mit Volumes entfernen |
 
-<BaseQuiz id="docker-compose-1" correct="D">
-  <template #question>
-    Was bewirkt <code>docker-compose up -d</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Stoppt alle laufenden Container</BaseQuizOption>
-  <BaseQuizOption value="B">Baut Images ohne Container zu starten</BaseQuizOption>
-  <BaseQuizOption value="C">Zeigt Logs aller Dienste an</BaseQuizOption>
-  <BaseQuizOption value="D" correct>Startet alle in docker-compose.yml definierten Dienste im getrennten Modus</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Das Flag <code>-d</code> führt Container im getrennten Modus (Hintergrund) aus. <code>docker-compose up</code> liest die docker-compose.yml-Datei und startet alle definierten Dienste, was die Verwaltung von Multi-Container-Anwendungen vereinfacht.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz docker-compose-1
+Was bewirkt `docker-compose up -d`?
+
+- [ ] Stoppt alle laufenden Container
+- [ ] Baut Images ohne Container zu starten
+- [ ] Zeigt Logs aller Dienste an
+- [x] Startet alle in docker-compose.yml definierten Dienste im getrennten Modus
+
+Das Flag `-d` führt Container im getrennten Modus (Hintergrund) aus. `docker-compose up` liest die docker-compose.yml-Datei und startet alle definierten Dienste, was die Verwaltung von Multi-Container-Anwendungen vereinfacht.
+:::
 
 ### Dienstverwaltung
 
-Einzelne Dienste innerhalb von Compose-Anwendungen steuern.
-
-```bash
-# Laufende Dienste auflisten
-docker-compose ps
-# Dienst-Logs anzeigen
-docker-compose logs service_name
-# Logs für alle Dienste verfolgen
-docker-compose logs -f
-# Einen spezifischen Dienst neu starten
-docker-compose restart service_name
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker-compose ps` | Laufende Dienste auflisten |
+| `docker-compose logs service_name` | Dienst-Logs anzeigen |
+| `docker-compose logs -f` | Logs für alle Dienste verfolgen |
+| `docker-compose restart service_name` | Einen spezifischen Dienst neu starten |
 
 ### Beispiel docker-compose.yml
 
-Konfiguration einer Beispiel-Multi-Service-Anwendung.
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker compose config` | Konfiguration einer Beispiel-Multi-Service-Anwendung. |
 
 ```yaml
 version: '3.8'
@@ -433,91 +382,63 @@ volumes:
 
 ### Container-Netzwerk
 
-Container verbinden und Dienste freigeben.
-
-```bash
-# Netzwerke auflisten
-docker network ls
-# Ein benutzerdefiniertes Netzwerk erstellen
-docker network create mynetwork
-# Container in spezifischem Netzwerk ausführen
-docker run --network mynetwork nginx
-# Laufenden Container mit Netzwerk verbinden
-docker network connect mynetwork container_name
-# Netzwerkdetails inspizieren
-docker network inspect mynetwork
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker network ls` | Netzwerke auflisten |
+| `docker network create mynetwork` | Ein benutzerdefiniertes Netzwerk erstellen |
+| `docker run --network mynetwork nginx` | Container in spezifischem Netzwerk ausführen |
+| `docker network connect mynetwork container_name` | Laufenden Container mit Netzwerk verbinden |
+| `docker network inspect mynetwork` | Netzwerkdetails inspizieren |
 
 ### Port-Mapping
 
-Container-Ports für das Host-System freigeben.
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker run -p 8080:80 nginx` | Einzelnen Port mappen |
+| `docker run -p 8080:80 -p 8443:443 nginx` | Mehrere Ports mappen |
+| `docker run -p 127.0.0.1:8080:80 nginx` | Auf eine spezifische Host-Schnittstelle mappen |
+| `docker run -P nginx` | Alle im Image definierten Ports freigeben |
 
-```bash
-# Einzelnen Port mappen
-docker run -p 8080:80 nginx
-```
+:::quiz docker-port-1
+In `docker run -p 8080:80 nginx`, was bedeuten die Portnummern?
 
-<BaseQuiz id="docker-port-1" correct="A">
-  <template #question>
-    In <code>docker run -p 8080:80 nginx</code>, was bedeuten die Portnummern?
-  </template>
-  
-  <BaseQuizOption value="A" correct>8080 ist der Host-Port, 80 ist der Container-Port</BaseQuizOption>
-  <BaseQuizOption value="B">80 ist der Host-Port, 8080 ist der Container-Port</BaseQuizOption>
-  <BaseQuizOption value="C">Beide Ports sind Container-Ports</BaseQuizOption>
-  <BaseQuizOption value="D">Beide Ports sind Host-Ports</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Das Format ist <code>-p host_port:container_port</code>. Port 8080 auf Ihrem Host-System wird auf Port 80 im Container abgebildet, sodass Sie über localhost:8080 auf den Nginx-Webserver im Container zugreifen können.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [x] 8080 ist der Host-Port, 80 ist der Container-Port
+- [ ] 80 ist der Host-Port, 8080 ist der Container-Port
+- [ ] Beide Ports sind Container-Ports
+- [ ] Beide Ports sind Host-Ports
 
-```bash
-# Mehrere Ports mappen
-docker run -p 8080:80 -p 8443:443 nginx
-# Auf eine spezifische Host-Schnittstelle mappen
-docker run -p 127.0.0.1:8080:80 nginx
-# Alle im Image definierten Ports freigeben
-docker run -P nginx
-```
+Das Format ist `-p host_port:container_port`. Port 8080 auf Ihrem Host-System wird auf Port 80 im Container abgebildet, sodass Sie über localhost:8080 auf den Nginx-Webserver im Container zugreifen können.
+:::
 
 ### Daten-Volumes: `docker volume`
 
-Daten zwischen Containern persistent speichern und teilen.
+<!-- quick: docker volume ls -->
 
-```bash
-# Ein benanntes Volume erstellen
-docker volume create myvolume
-# Alle Volumes auflisten
-docker volume ls
-# Volume-Details inspizieren
-docker volume inspect myvolume
-# Volume entfernen
-docker volume rm myvolume
-# Unbenutzte Volumes entfernen
-docker volume prune
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker volume create myvolume` | Ein benanntes Volume erstellen |
+| `docker volume ls` | Alle Volumes auflisten |
+| `docker volume inspect myvolume` | Volume-Details inspizieren |
+| `docker volume rm myvolume` | Volume entfernen |
+| `docker volume prune` | Unbenutzte Volumes entfernen |
 
 ### Volume-Mounting
 
-Volumes und Host-Verzeichnisse in Container einbinden.
-
-```bash
-# Benanntes Volume mounten
-docker run -v myvolume:/data nginx
-# Host-Verzeichnis mounten (Bind Mount)
-docker run -v /host/path:/container/path nginx
-# Aktuelles Verzeichnis mounten
-docker run -v $(pwd):/app nginx
-# Nur Lesezugriff mounten
-docker run -v /host/path:/container/path:ro nginx
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker run -v myvolume:/data nginx` | Benanntes Volume mounten |
+| `docker run -v /host/path:/container/path nginx` | Host-Verzeichnis mounten (Bind Mount) |
+| `docker run -v $(pwd):/app nginx` | Aktuelles Verzeichnis mounten |
+| `docker run -v /host/path:/container/path:ro nginx` | Nur Lesezugriff mounten |
 
 ## Container-Inspektion & Debugging
 
 ### Container-Details: `docker inspect`
 
-Detaillierte Informationen zu Containern und Images abrufen.
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker inspect container_name` | Container-Konfiguration inspizieren |
+| `docker inspect --format='{{.Mounts}}' container_name` | Gemountete Volumes abrufen |
 
 ```bash
 # Container-Konfiguration inspizieren
@@ -534,22 +455,22 @@ docker inspect --format='{{.Mounts}}' container_name
 
 ### Ressourcenüberwachung
 
-Überwachung der Container-Ressourcennutzung und Leistung.
+<!-- quick: docker stats --no-stream -->
 
-```bash
-# Laufende Prozesse im Container anzeigen
-docker top container_name
-# Live-Ressourcennutzungsstatistiken anzeigen
-docker stats
-# Statistiken für einen spezifischen Container anzeigen
-docker stats container_name
-# Ereignisse in Echtzeit überwachen
-docker events
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker top container_name` | Laufende Prozesse im Container anzeigen |
+| `docker stats` | Live-Ressourcennutzungsstatistiken anzeigen |
+| `docker stats container_name` | Statistiken für einen spezifischen Container anzeigen |
+| `docker events` | Ereignisse in Echtzeit überwachen |
 
 ### Dateioperationen: `docker cp`
 
-Dateien zwischen Containern und dem Host-System kopieren.
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker cp container_name:/path/to/file ./` | Datei vom Container zum Host kopieren |
+| `docker cp ./file container_name:/path/to/destination` | Datei vom Host in den Container kopieren |
+| `docker cp -a ./directory container_name:/path/` | Kopieren mit Archivmodus, um Berechtigungen zu erhalten |
 
 ```bash
 # Datei vom Container zum Host kopieren
@@ -565,7 +486,11 @@ docker cp -a ./directory container_name:/path/
 
 ### Fehlerbehebung
 
-Container-Probleme und Verbindungsprobleme debuggen.
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker exec container_name ps aux` | Container-Prozesse anzeigen |
+| `docker exec container_name ping google.com` | Netzwerkverbindung testen |
+| `docker exec container_name df -h` | Festplattennutzung prüfen |
 
 ```bash
 # Exit-Code des Containers prüfen
@@ -583,22 +508,19 @@ docker exec container_name df -h
 
 ### Docker Hub Operationen: `docker login` / `docker search`
 
-Bei Docker Hub authentifizieren und mit ihm interagieren.
-
-```bash
-# Bei Docker Hub anmelden
-docker login
-# Bei spezifischer Registry anmelden
-docker login registry.example.com
-# Nach Images auf Docker Hub suchen
-docker search nginx
-# Suche mit Filter
-docker search --filter stars=100 nginx
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker login` | Bei Docker Hub anmelden |
+| `docker login registry.example.com` | Bei spezifischer Registry anmelden |
+| `docker search nginx` | Nach Images auf Docker Hub suchen |
+| `docker search --filter stars=100 nginx` | Suche mit Filter |
 
 ### Image-Tagging & Veröffentlichung
 
-Images für Registries vorbereiten und veröffentlichen.
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker push username/myapp:v1.0` | Auf Docker Hub pushen |
+| `docker push registry.example.com/myapp:latest` | Auf private Registry pushen |
 
 ```bash
 # Image für Registry taggen
@@ -613,7 +535,10 @@ docker push registry.example.com/myapp:latest
 
 ### Private Registry
 
-Arbeiten mit privaten Docker-Registries.
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker pull registry.company.com/myapp:latest` | Von privater Registry ziehen |
+| `docker run -d -p 5000:5000 --name registry registry:2` | Lokale Registry ausführen |
 
 ```bash
 # Von privater Registry ziehen
@@ -627,86 +552,58 @@ docker push localhost:5000/myapp
 
 ### Image-Sicherheit
 
-Image-Integrität und Sicherheit überprüfen.
-
-```bash
-# Docker Content Trust aktivieren
-export DOCKER_CONTENT_TRUST=1
-# Image signieren und pushen
-docker push username/myapp:signed
-# Image-Signaturen überprüfen
-docker trust inspect username/myapp:signed
-# Images auf Schwachstellen scannen
-docker scan myapp:latest
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `export DOCKER_CONTENT_TRUST=1` | Docker Content Trust aktivieren |
+| `docker push username/myapp:signed` | Image signieren und pushen |
+| `docker trust inspect username/myapp:signed` | Image-Signaturen überprüfen |
+| `docker scan myapp:latest` | Images auf Schwachstellen scannen |
 
 ## Systembereinigung & Wartung
 
 ### Systembereinigung: `docker system prune`
 
-Unbenutzte Docker-Ressourcen entfernen, um Speicherplatz freizugeben.
-
-```bash
-# Unbenutzte Container, Netzwerke, Images entfernen
-docker system prune
-# Unbenutzte Volumes in die Bereinigung einbeziehen
-docker system prune -a --volumes
-# Alles entfernen (mit Vorsicht verwenden)
-docker system prune -a -f
-# Speicherplatznutzung anzeigen
-docker system df
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker system prune` | Unbenutzte Container, Netzwerke, Images entfernen |
+| `docker system prune -a --volumes` | Unbenutzte Volumes in die Bereinigung einbeziehen |
+| `docker system prune -a -f` | Alles entfernen (mit Vorsicht verwenden) |
+| `docker system df` | Speicherplatznutzung anzeigen |
 
 ### Gezielte Bereinigung
 
-Spezifische Arten ungenutzter Ressourcen entfernen.
-
-```bash
-# Gestoppte Container entfernen
-docker container prune
-# Unbenutzte Images entfernen
-docker image prune -a
-# Unbenutzte Volumes entfernen
-docker volume prune
-# Unbenutzte Netzwerke entfernen
-docker network prune
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker container prune` | Gestoppte Container entfernen |
+| `docker image prune -a` | Unbenutzte Images entfernen |
+| `docker volume prune` | Unbenutzte Volumes entfernen |
+| `docker network prune` | Unbenutzte Netzwerke entfernen |
 
 ### Massenoperationen
 
-Operationen für mehrere Container/Images durchführen.
-
-```bash
-# Alle laufenden Container stoppen
-docker stop $(docker ps -q)
-# Alle Container entfernen
-docker rm $(docker ps -aq)
-# Alle Images entfernen
-docker rmi $(docker images -q)
-# Nur hängende Images entfernen
-docker rmi $(docker images -f "dangling=true" -q)
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker stop $(docker ps -q)` | Alle laufenden Container stoppen |
+| `docker rm $(docker ps -aq)` | Alle Container entfernen |
+| `docker rmi $(docker images -q)` | Alle Images entfernen |
+| `docker rmi $(docker images -f "dangling=true" -q)` | Nur hängende Images entfernen |
 
 ### Ressourcengrenzen
 
-Die Ressourcenverbrauchssteuerung von Containern festlegen.
-
-```bash
-# Speichernutzung begrenzen
-docker run --memory=512m nginx
-# CPU-Nutzung begrenzen
-docker run --cpus="1.5" nginx
-# Sowohl CPU als auch Speicher begrenzen
-docker run --memory=1g --cpus="2.0" nginx
-# Neustartrichtlinie festlegen
-docker run --restart=always nginx
-```
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker run --memory=512m nginx` | Speichernutzung begrenzen |
+| `docker run --cpus="1.5" nginx` | CPU-Nutzung begrenzen |
+| `docker run --memory=1g --cpus="2.0" nginx` | Sowohl CPU als auch Speicher begrenzen |
+| `docker run --restart=always nginx` | Neustartrichtlinie festlegen |
 
 ## Docker-Konfiguration & Einstellungen
 
 ### Daemon-Konfiguration
 
-Den Docker-Daemon für den Produktionseinsatz konfigurieren.
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker info` | Den Docker-Daemon für den Produktionseinsatz konfigurieren. |
 
 ```bash
 # Daemon-Konfiguration bearbeiten
@@ -727,13 +624,14 @@ sudo systemctl restart docker
 
 ### Umgebungsvariablen
 
-Das Verhalten des Docker-Clients über Umgebungsvariablen konfigurieren.
+| Befehl | Aufgabe |
+| --- | --- |
+| `printenv DOCKER_HOST` | Das Verhalten des Docker-Clients über Umgebungsvariablen konfigurieren. |
 
 ```bash
 # Docker-Host festlegen
 export
-DOCKER_HOST=tcp://remote-
-docker:2376
+DOCKER_HOST=tcp://remote-docker:2376
 # TLS-Überprüfung aktivieren
 export DOCKER_TLS_VERIFY=1
 export
@@ -749,7 +647,9 @@ export DOCKER_BUILDKIT=1
 
 ### Performance-Tuning
 
-Docker für bessere Leistung optimieren.
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker stats --no-stream` | Docker für bessere Leistung optimieren. |
 
 ```bash
 # Experimentelle Funktionen aktivieren
@@ -777,7 +677,9 @@ sudo tee
 
 ### Sicherheits-Best Practices
 
-Container sicher und produktionsreif halten.
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker run --read-only --rm alpine echo hello` | Container sicher und produktionsreif halten. |
 
 ```dockerfile
 # Als Nicht-Root-Benutzer in der Dockerfile ausführen
@@ -792,7 +694,9 @@ docker run --read-only nginx
 
 ### Performance-Optimierung
 
-Container für Geschwindigkeit und Ressourceneffizienz optimieren.
+| Befehl | Aufgabe |
+| --- | --- |
+| `docker system df` | Container für Geschwindigkeit und Ressourceneffizienz optimieren. |
 
 ```dockerfile
 # Multi-Stage Builds verwenden, um die Image-Größe zu reduzieren
@@ -810,11 +714,11 @@ CMD ["node", "server.js"]
 
 ## Relevante Links
 
-- <router-link to="/kubernetes">Kubernetes Spickzettel</router-link>
-- <router-link to="/linux">Linux Spickzettel</router-link>
-- <router-link to="/shell">Shell Spickzettel</router-link>
-- <router-link to="/devops">DevOps Spickzettel</router-link>
-- <router-link to="/ansible">Ansible Spickzettel</router-link>
-- <router-link to="/git">Git Spickzettel</router-link>
-- <router-link to="/rhel">Red Hat Enterprise Linux Spickzettel</router-link>
-- <router-link to="/python">Python Spickzettel</router-link>
+- [Kubernetes Spickzettel](./kubernetes.md)
+- [Linux Spickzettel](./linux.md)
+- [Shell Spickzettel](./shell.md)
+- [DevOps Spickzettel](./devops.md)
+- [Ansible Spickzettel](./ansible.md)
+- [Git Spickzettel](./git.md)
+- [Red Hat Enterprise Linux Spickzettel](./rhel.md)
+- [Python Spickzettel](./python.md)

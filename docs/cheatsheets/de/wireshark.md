@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Wireshark Spickzettel | LabEx'
 description: 'Lernen Sie die Wireshark-Netzwerkanalyse mit diesem umfassenden Spickzettel. Schnelle Referenz für Paketaufnahme, Netzwerkanalyse, Verkehrsinspektion, Fehlerbehebung und Netzwerksicherheitsüberwachung.'
 pdfUrl: '/cheatsheets/pdf/wireshark-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Wireshark Spickzettel
-</base-title>
+# Wireshark Spickzettel
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/de/learn/wireshark">Lernen Sie Wireshark mit Hands-On-Labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Lernen Sie die Netzwerkanalyse von Paketen mit Wireshark durch praktische Übungen und reale Szenarien. LabEx bietet umfassende Wireshark-Kurse, die sich mit dem wesentlichen Paket-Sniffing, Anzeigefiltern, Protokollanalyse, Netzwerk-Fehlerbehebung und Sicherheitsüberwachung befassen. Meistern Sie Techniken zur Analyse des Netzwerkverkehrs und zur Paketinspektion.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Lernen Sie Wireshark mit Hands-On-Labs](https://labex.io/de/learn/wireshark)
+>
+> Lernen Sie die Netzwerkanalyse von Paketen mit Wireshark durch praktische Übungen und reale Szenarien. LabEx bietet umfassende Wireshark-Kurse, die sich mit dem wesentlichen Paket-Sniffing, Anzeigefiltern, Protokollanalyse, Netzwerk-Fehlerbehebung und Sicherheitsüberwachung befassen. Meistern Sie Techniken zur Analyse des Netzwerkverkehrs und zur Paketinspektion.
 
 ## Erfassungsfilter & Verkehrsaufnahme
 
@@ -36,20 +28,16 @@ dst host 192.168.1.100
 net 192.168.1.0/24
 ```
 
-<BaseQuiz id="wireshark-filter-1" correct="A">
-  <template #question>
-    Was filtert <code>host 192.168.1.100</code> in Wireshark?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Jeglicher Verkehr zu oder von 192.168.1.100</BaseQuizOption>
-  <BaseQuizOption value="B">Nur Verkehr von 192.168.1.100</BaseQuizOption>
-  <BaseQuizOption value="C">Nur Verkehr zu 192.168.1.100</BaseQuizOption>
-  <BaseQuizOption value="D">Verkehr auf Port 192.168.1.100</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Der <code>host</code>-Filter erfasst jeglichen Verkehr, bei dem die angegebene IP-Adresse entweder die Quelle oder das Ziel ist. Verwenden Sie <code>src host</code> für Quelle-nur oder <code>dst host</code> für Ziel-nur Filterung.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz wireshark-filter-1
+Was filtert `host 192.168.1.100` in Wireshark?
+
+- [x] Jeglicher Verkehr zu oder von 192.168.1.100
+- [ ] Nur Verkehr von 192.168.1.100
+- [ ] Nur Verkehr zu 192.168.1.100
+- [ ] Verkehr auf Port 192.168.1.100
+
+Der `host`-Filter erfasst jeglichen Verkehr, bei dem die angegebene IP-Adresse entweder die Quelle oder das Ziel ist. Verwenden Sie `src host` für Quelle-nur oder `dst host` für Ziel-nur Filterung.
+:::
 
 ### Port-Filterung
 
@@ -68,20 +56,16 @@ port 53
 portrange 1000-2000
 ```
 
-<BaseQuiz id="wireshark-port-1" correct="D">
-  <template #question>
-    Was filtert <code>port 80</code> in Wireshark?
-  </template>
-  
-  <BaseQuizOption value="A">Nur HTTP-Anfragen</BaseQuizOption>
-  <BaseQuizOption value="B">Nur HTTP-Antworten</BaseQuizOption>
-  <BaseQuizOption value="C">Nur TCP-Pakete</BaseQuizOption>
-  <BaseQuizOption value="D" correct>Jeglicher Verkehr auf Port 80 (sowohl Quelle als auch Ziel)</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Der <code>port</code>-Filter erfasst jeglichen Verkehr, bei dem Port 80 entweder der Quell- oder Zielport ist. Dies schließt sowohl HTTP-Anfragen als auch Antworten ein, sowie jeglichen anderen Verkehr, der Port 80 verwendet.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz wireshark-port-1
+Was filtert `port 80` in Wireshark?
+
+- [ ] Nur HTTP-Anfragen
+- [ ] Nur HTTP-Antworten
+- [ ] Nur TCP-Pakete
+- [x] Jeglicher Verkehr auf Port 80 (sowohl Quelle als auch Ziel)
+
+Der `port`-Filter erfasst jeglichen Verkehr, bei dem Port 80 entweder der Quell- oder Zielport ist. Dies schließt sowohl HTTP-Anfragen als auch Antworten ein, sowie jeglichen anderen Verkehr, der Port 80 verwendet.
+:::
 
 ### Protokoll-Filterung
 
@@ -113,20 +97,16 @@ host 192.168.1.100 and host 192.168.1.200
 port 80 or port 443
 ```
 
-<BaseQuiz id="wireshark-advanced-1" correct="B">
-  <template #question>
-    Was filtert <code>tcp and not port 22</code> an Verkehr?
-  </template>
-  
-  <BaseQuizOption value="A">Nur SSH-Verkehr</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Jeglicher TCP-Verkehr außer SSH (Port 22)</BaseQuizOption>
-  <BaseQuizOption value="C">UDP-Verkehr auf Port 22</BaseQuizOption>
-  <BaseQuizOption value="D">Jeglicher Netzwerkverkehr</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Dieser Filter erfasst jeglichen TCP-Verkehr, schließt jedoch Pakete auf Port 22 (SSH) aus. Der Operator <code>and not</code> schließt den angegebenen Port aus, behält aber den gesamten anderen TCP-Verkehr bei.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz wireshark-advanced-1
+Was filtert `tcp and not port 22` an Verkehr?
+
+- [ ] Nur SSH-Verkehr
+- [x] Jeglicher TCP-Verkehr außer SSH (Port 22)
+- [ ] UDP-Verkehr auf Port 22
+- [ ] Jeglicher Netzwerkverkehr
+
+Dieser Filter erfasst jeglichen TCP-Verkehr, schließt jedoch Pakete auf Port 22 (SSH) aus. Der Operator `and not` schließt den angegebenen Port aus, behält aber den gesamten anderen TCP-Verkehr bei.
+:::
 
 ### Schnittstellenauswahl
 
@@ -768,11 +748,11 @@ bootp.option.dhcp == 1 or bootp.option.dhcp == 2
 
 ## Relevante Links
 
-- <router-link to="/nmap">Nmap Spickzettel</router-link>
-- <router-link to="/cybersecurity">Cybersicherheit Spickzettel</router-link>
-- <router-link to="/kali">Kali Linux Spickzettel</router-link>
-- <router-link to="/linux">Linux Spickzettel</router-link>
-- <router-link to="/shell">Shell Spickzettel</router-link>
-- <router-link to="/network">Netzwerk Spickzettel</router-link>
-- <router-link to="/devops">DevOps Spickzettel</router-link>
-- <router-link to="/docker">Docker Spickzettel</router-link>
+- [Nmap Spickzettel](./nmap.md)
+- [Cybersicherheit Spickzettel](./cybersecurity.md)
+- [Kali Linux Spickzettel](./kali.md)
+- [Linux Spickzettel](./linux.md)
+- [Shell Spickzettel](./shell.md)
+- [Netzwerk Spickzettel](./linux.md#netzwerkoperationen)
+- [DevOps Spickzettel](./devops.md)
+- [Docker Spickzettel](./docker.md)

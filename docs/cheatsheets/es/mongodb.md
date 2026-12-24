@@ -1,44 +1,34 @@
 ---
+reference: syntax
 title: 'Hoja de Trucos de MongoDB | LabEx'
 description: 'Aprenda la base de datos NoSQL MongoDB con esta hoja de trucos completa. Referencia rápida para consultas, agregación, indexación, sharding, replicación y gestión de bases de datos de documentos en MongoDB.'
 pdfUrl: '/cheatsheets/pdf/mongodb-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Hoja de Trucos de MongoDB
-</base-title>
+# Hoja de Trucos de MongoDB
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/es/learn/mongodb">Aprenda MongoDB con Laboratorios Prácticos</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Aprenda la gestión de bases de datos NoSQL de MongoDB a través de laboratorios prácticos y escenarios del mundo real. LabEx ofrece cursos completos de MongoDB que cubren operaciones esenciales, consultas de documentos, pipelines de agregación, estrategias de indexación y técnicas avanzadas. Domine el modelo de datos basado en documentos de MongoDB para construir aplicaciones de bases de datos escalables y flexibles.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Aprenda MongoDB con Laboratorios Prácticos](https://labex.io/es/learn/mongodb)
+>
+> Aprenda la gestión de bases de datos NoSQL de MongoDB a través de laboratorios prácticos y escenarios del mundo real. LabEx ofrece cursos completos de MongoDB que cubren operaciones esenciales, consultas de documentos, pipelines de agregación, estrategias de indexación y técnicas avanzadas. Domine el modelo de datos basado en documentos de MongoDB para construir aplicaciones de bases de datos escalables y flexibles.
 
 ## Gestión de Bases de Datos y Colecciones
 
 ### Mostrar Bases de Datos: `show dbs`
 
-Muestra todas las bases de datos en el servidor MongoDB.
+<!-- quick: show dbs -->
 
-```javascript
-// Mostrar todas las bases de datos
-show dbs
-// Mostrar la base de datos actual
-db
-// Obtener estadísticas de la base de datos
-db.stats()
-// Obtener ayuda de la base de datos
-db.help()
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Mostrar todas las bases de datos | `show dbs` |
+| Mostrar la base de datos actual | `db` |
+| Obtener estadísticas de la base de datos | `db.stats()` |
+| Obtener ayuda de la base de datos | `db.help()` |
 
 ### Usar Base de Datos: `use database_name`
 
-Cambia a una base de datos específica (se crea si no existe).
+| Acción | Sintaxis |
+| --- | --- |
+| Cambia a una base de datos específica (se crea si no existe). | `use mydb` |
 
 ```javascript
 // Cambiar a la base de datos myapp
@@ -48,24 +38,22 @@ use newdb
 db.users.insertOne({name: "John"})
 ```
 
-<BaseQuiz id="mongodb-use-1" correct="B">
-  <template #question>
-    ¿Qué sucede cuando ejecutas <code>use newdb</code> en MongoDB?
-  </template>
-  
-  <BaseQuizOption value="A">Crea la base de datos inmediatamente</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Cambia a la base de datos (la crea cuando insertas datos por primera vez)</BaseQuizOption>
-  <BaseQuizOption value="C">Elimina la base de datos</BaseQuizOption>
-  <BaseQuizOption value="D">Muestra todas las colecciones en la base de datos</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    El comando <code>use</code> cambia a una base de datos, pero MongoDB no la crea hasta que insertas el primer documento. Este es un enfoque de creación perezosa.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz mongodb-use-1
+¿Qué sucede cuando ejecutas `use newdb` en MongoDB?
+
+- [ ] Crea la base de datos inmediatamente
+- [x] Cambia a la base de datos (la crea cuando insertas datos por primera vez)
+- [ ] Elimina la base de datos
+- [ ] Muestra todas las colecciones en la base de datos
+
+El comando `use` cambia a una base de datos, pero MongoDB no la crea hasta que insertas el primer documento. Este es un enfoque de creación perezosa.
+:::
 
 ### Eliminar Base de Datos: `db.dropDatabase()`
 
-Elimina la base de datos actual y todas sus colecciones.
+| Acción | Sintaxis |
+| --- | --- |
+| Elimina la base de datos actual y todas sus colecciones. | `db.dropDatabase()` |
 
 ```javascript
 // Eliminar la base de datos actual
@@ -77,18 +65,18 @@ db.dropDatabase()
 
 ### Mostrar Colecciones: `show collections`
 
-Lista todas las colecciones en la base de datos actual.
+<!-- quick: show collections -->
 
-```javascript
-// Mostrar todas las colecciones
-show collections
-// Método alternativo
-db.runCommand("listCollections")
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Mostrar todas las colecciones | `show collections` |
+| Método alternativo | `db.runCommand("listCollections")` |
 
 ### Crear Colección: `db.createCollection()`
 
-Crea una nueva colección con configuración opcional.
+| Acción | Sintaxis |
+| --- | --- |
+| Crea una nueva colección con configuración opcional. | `db.createCollection("users")` |
 
 ```javascript
 // Crear colección simple
@@ -103,63 +91,47 @@ db.createCollection('logs', {
 
 ### Eliminar Colección: `db.collection.drop()`
 
-Elimina una colección y todos sus documentos.
-
-```javascript
-// Eliminar colección users
-db.users.drop()
-// Verificar si la colección fue eliminada
-show collections
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Eliminar colección users | `db.users.drop()` |
+| Verificar si la colección fue eliminada | `show collections` |
 
 ## Estructura e Información del Documento
 
 ### Estadísticas de Colección: `db.collection.stats()`
 
-Muestra estadísticas completas sobre una colección, incluyendo tamaño, recuento de documentos e información de índices.
+<!-- quick: db.users.stats() -->
 
-```javascript
-// Estadísticas de la colección
-db.users.stats()
-// Contar documentos
-db.users.countDocuments()
-// Conteo estimado (más rápido)
-db.users.estimatedDocumentCount()
-// Verificar índices de la colección
-db.users.getIndexes()
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Estadísticas de la colección | `db.users.stats()` |
+| Contar documentos | `db.users.countDocuments()` |
+| Conteo estimado (más rápido) | `db.users.estimatedDocumentCount()` |
+| Verificar índices de la colección | `db.users.getIndexes()` |
 
 ### Documentos de Muestra: `db.collection.findOne()`
 
-Recupera documentos de muestra para comprender la estructura y los tipos de datos.
-
-```javascript
-// Obtener un documento
-db.users.findOne()
-// Obtener documento específico
-db.users.findOne({ name: 'John' })
-// Obtener documento mostrando todos los campos
-db.users.findOne({}, { _id: 0 })
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Obtener un documento | `db.users.findOne()` |
+| Obtener documento específico | `db.users.findOne({ name: 'John' })` |
+| Obtener documento mostrando todos los campos | `db.users.findOne({}, { _id: 0 })` |
 
 ### Explorar Datos: `db.collection.find().limit()`
 
-Navega por los datos de la colección con paginación y formato.
-
-```javascript
-// Primeros 5 documentos
-db.users.find().limit(5)
-// Omitir y limitar (paginación)
-db.users.find().skip(10).limit(5)
-// Formato bonito
-db.users.find().pretty()
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Primeros 5 documentos | `db.users.find().limit(5)` |
+| Omitir y limitar (paginación) | `db.users.find().skip(10).limit(5)` |
+| Formato bonito | `db.users.find().pretty()` |
 
 ## Inserción de Documentos (Crear)
 
 ### Insertar Uno: `db.collection.insertOne()`
 
-Añade un único documento a una colección.
+| Acción | Sintaxis |
+| --- | --- |
+| Añade un único documento a una colección. | `db.users.insertOne({ name: "Ada" })` |
 
 ```javascript
 // Insertar documento único
@@ -176,24 +148,22 @@ db.users.insertOne({
 })
 ```
 
-<BaseQuiz id="mongodb-insert-1" correct="A">
-  <template #question>
-    ¿Qué devuelve <code>db.users.insertOne()</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Un objeto de acuse de recibo con el _id del documento insertado</BaseQuizOption>
-  <BaseQuizOption value="B">El documento insertado</BaseQuizOption>
-  <BaseQuizOption value="C">Nada</BaseQuizOption>
-  <BaseQuizOption value="D">El número de documentos insertados</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>insertOne()</code> devuelve un objeto de acuse de recibo que contiene <code>acknowledged: true</code> y <code>insertedId</code> con el <code>_id</code> del documento insertado (o el <code>_id</code> personalizado si se proporcionó).
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz mongodb-insert-1
+¿Qué devuelve `db.users.insertOne()`?
+
+- [x] Un objeto de acuse de recibo con el _id del documento insertado
+- [ ] El documento insertado
+- [ ] Nada
+- [ ] El número de documentos insertados
+
+`insertOne()` devuelve un objeto de acuse de recibo que contiene `acknowledged: true` y `insertedId` con el `_id` del documento insertado (o el `_id` personalizado si se proporcionó).
+:::
 
 ### Insertar Varios: `db.collection.insertMany()`
 
-Añade múltiples documentos en una sola operación.
+| Acción | Sintaxis |
+| --- | --- |
+| Añade múltiples documentos en una sola operación. | `db.users.insertMany([{ name: "Ada" }, { name: "Sam" }])` |
 
 ```javascript
 // Insertar múltiples documentos
@@ -214,7 +184,9 @@ db.users.insertMany(
 
 ### Insertar con Fecha: `new Date()`
 
-Añade documentos con campos de marca de tiempo.
+| Acción | Sintaxis |
+| --- | --- |
+| Añade documentos con campos de marca de tiempo. | `db.logs.insertOne({ createdAt: new Date() })` |
 
 ```javascript
 // Insertar con fecha actual
@@ -228,7 +200,9 @@ db.posts.insertOne({
 
 ### Insertar Documentos Anidados
 
-Añade documentos con objetos y arrays incrustados.
+| Acción | Sintaxis |
+| --- | --- |
+| Añade documentos con objetos y arrays incrustados. | `db.users.insertOne({ address: { city: "Paris" } })` |
 
 ```javascript
 // Insertar con objetos anidados
@@ -247,80 +221,60 @@ db.users.insertOne({
 
 ### Búsqueda Básica: `db.collection.find()`
 
-Recupera documentos basados en condiciones de consulta.
+<!-- quick: db.users.find().limit(10) -->
 
-```javascript
-// Encontrar todos los documentos
-db.users.find()
-// Encontrar con condición
-db.users.find({ age: 30 })
-// Encontrar con múltiples condiciones (AND)
-db.users.find({ age: 30, status: 'active' })
-// Encontrar con condición OR
-db.users.find({ $or: [{ age: 25 }, { age: 30 }] })
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Encontrar todos los documentos | `db.users.find()` |
+| Encontrar con condición | `db.users.find({ age: 30 })` |
+| Encontrar con múltiples condiciones (AND) | `db.users.find({ age: 30, status: 'active' })` |
+| Encontrar con condición OR | `db.users.find({ $or: [{ age: 25 }, { age: 30 }] })` |
 
 ### Proyección: `db.collection.find({}, {})`
 
-Controla qué campos se devuelven en los resultados.
+<!-- quick: db.users.find({}, {name: 1, _id: 0}) -->
 
-```javascript
-// Incluir campos específicos
-db.users.find({}, { name: 1, age: 1 })
-// Excluir campos específicos
-db.users.find({}, { password: 0, _id: 0 })
-// Proyección de campo anidado
-db.users.find({}, { 'address.city': 1 })
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Incluir campos específicos | `db.users.find({}, { name: 1, age: 1 })` |
+| Excluir campos específicos | `db.users.find({}, { password: 0, _id: 0 })` |
+| Proyección de campo anidado | `db.users.find({}, { 'address.city': 1 })` |
 
 ### Operadores de Consulta: `$gt`, `$lt`, `$in`, etc.
 
-Utiliza operadores de comparación y lógicos para consultas complejas.
+| Acción | Sintaxis |
+| --- | --- |
+| Mayor que, menor que | `db.users.find({ age: { $gt: 25, $lt: 40 } })` |
+| En array | `db.users.find({ status: { $in: ['active', 'pending'] } })` |
+| No igual | `db.users.find({ status: { $ne: 'inactive' } })` |
+| Existe | `db.users.find({ email: { $exists: true } })` |
 
-```javascript
-// Mayor que, menor que
-db.users.find({ age: { $gt: 25, $lt: 40 } })
-// En array
-db.users.find({ status: { $in: ['active', 'pending'] } })
-// No igual
-db.users.find({ status: { $ne: 'inactive' } })
-// Existe
-db.users.find({ email: { $exists: true } })
-```
+:::quiz mongodb-query-1
+¿Qué significa `$gt` en las consultas de MongoDB?
 
-<BaseQuiz id="mongodb-query-1" correct="B">
-  <template #question>
-    ¿Qué significa <code>$gt</code> en las consultas de MongoDB?
-  </template>
-  
-  <BaseQuizOption value="A">Mayor o igual que</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Mayor que</BaseQuizOption>
-  <BaseQuizOption value="C">Agrupar por</BaseQuizOption>
-  <BaseQuizOption value="D">Obtener total</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>$gt</code> es un operador de comparación que significa "mayor que". Se utiliza en consultas como <code>{ age: { $gt: 25 } }</code> para encontrar documentos donde el campo edad es mayor que 25.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Mayor o igual que
+- [x] Mayor que
+- [ ] Agrupar por
+- [ ] Obtener total
+
+`$gt` es un operador de comparación que significa "mayor que". Se utiliza en consultas como `{ age: { $gt: 25 } }` para encontrar documentos donde el campo edad es mayor que 25.
+:::
 
 ### Búsqueda de Texto: `$text`, `$regex`
 
-Busca documentos usando texto y coincidencia de patrones.
-
-```javascript
-// Búsqueda de texto (requiere índice de texto)
-db.posts.find({ $text: { $search: 'mongodb tutorial' } })
-// Búsqueda Regex
-db.users.find({ name: { $regex: '^John', $options: 'i' } })
-// Búsqueda insensible a mayúsculas y minúsculas
-db.users.find({ email: { $regex: '@gmail.com$' } })
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Búsqueda de texto (requiere índice de texto) | `db.posts.find({ $text: { $search: 'mongodb tutorial' } })` |
+| Búsqueda Regex | `db.users.find({ name: { $regex: '^John', $options: 'i' } })` |
+| Búsqueda insensible a mayúsculas y minúsculas | `db.users.find({ email: { $regex: '@gmail.com$' } })` |
 
 ## Actualizaciones de Documentos
 
 ### Actualizar Uno: `db.collection.updateOne()`
 
-Modifica el primer documento que coincide con la consulta.
+| Acción | Sintaxis |
+| --- | --- |
+| Modifica el primer documento que coincide con la consulta. | `db.users.updateOne({ id: 1 }, { $set: { active: true } })` |
 
 ```javascript
 // Actualizar campo único
@@ -340,18 +294,17 @@ db.users.updateOne(
 
 ### Actualizar Varios: `db.collection.updateMany()`
 
-Modifica todos los documentos que coinciden con la condición de consulta.
-
-```javascript
-// Actualizar múltiples documentos
-db.users.updateMany({ status: 'inactive' }, { $set: { status: 'archived' } })
-// Incrementar valores
-db.posts.updateMany({ category: 'tech' }, { $inc: { views: 1 } })
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Actualizar múltiples documentos | `db.users.updateMany({ status: 'inactive' }, { $set: { status: 'archived' } })` |
+| Incrementar valores | `db.posts.updateMany({ category: 'tech' }, { $inc: { views: 1 } })` |
 
 ### Operadores de Actualización: `$set`, `$unset`, `$push`
 
-Utiliza varios operadores para modificar campos de documentos.
+| Acción | Sintaxis |
+| --- | --- |
+| Añadir a array | `db.users.updateOne({ name: 'John' }, { $push: { hobbies: 'gaming' } })` |
+| Extraer de array | `db.users.updateOne({ name: 'John' }, { $pull: { hobbies: 'reading' } })` |
 
 ```javascript
 // Establecer y anular campos
@@ -361,31 +314,26 @@ db.users.updateOne(
 )
 // Añadir a array
 db.users.updateOne({ name: 'John' }, { $push: { hobbies: 'gaming' } })
-```
-
-<BaseQuiz id="mongodb-update-1" correct="C">
-  <template #question>
-    ¿Qué hace <code>$set</code> en las operaciones de actualización de MongoDB?
-  </template>
-  
-  <BaseQuizOption value="A">Elimina un campo</BaseQuizOption>
-  <BaseQuizOption value="B">Añade un elemento a un array</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Establece el valor de un campo</BaseQuizOption>
-  <BaseQuizOption value="D">Elimina un elemento de un array</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    El operador <code>$set</code> establece el valor de un campo en un documento. Si el campo no existe, lo crea. Si existe, actualiza el valor.
-  </BaseQuizAnswer>
-</BaseQuiz>
-
-```javascript
 // Extraer de array
 db.users.updateOne({ name: 'John' }, { $pull: { hobbies: 'reading' } })
 ```
 
+:::quiz mongodb-update-1
+¿Qué hace `$set` en las operaciones de actualización de MongoDB?
+
+- [ ] Elimina un campo
+- [ ] Añade un elemento a un array
+- [x] Establece el valor de un campo
+- [ ] Elimina un elemento de un array
+
+El operador `$set` establece el valor de un campo en un documento. Si el campo no existe, lo crea. Si existe, actualiza el valor.
+:::
+
 ### Reemplazar Documento: `db.collection.replaceOne()`
 
-Reemplaza un documento completo excepto el campo \_id.
+| Acción | Sintaxis |
+| --- | --- |
+| Reemplaza un documento completo excepto el campo \_id. | `db.users.replaceOne({ id: 1 }, { id: 1, name: "Ada" })` |
 
 ```javascript
 // Reemplazar documento completo
@@ -403,7 +351,9 @@ db.users.replaceOne(
 
 ### Agregación Básica: `db.collection.aggregate()`
 
-Procesa datos a través de etapas del pipeline de agregación.
+| Acción | Sintaxis |
+| --- | --- |
+| Procesa datos a través de etapas del pipeline de agregación. | `db.users.aggregate([{ $match: { active: true } }])` |
 
 ```javascript
 // Agrupar y contar
@@ -417,7 +367,9 @@ db.orders.aggregate([
 
 ### Etapas Comunes: `$match`, `$group`, `$sort`
 
-Utiliza etapas del pipeline para transformar y analizar datos.
+| Acción | Sintaxis |
+| --- | --- |
+| Utiliza etapas del pipeline para transformar y analizar datos. | `db.users.aggregate([{ $sort: { age: 1 } }, { $limit: 10 }])` |
 
 ```javascript
 // Pipeline de agregación complejo
@@ -437,7 +389,9 @@ db.sales.aggregate([
 
 ### Operadores de Agregación: `$sum`, `$avg`, `$max`
 
-Calcula valores estadísticos y realiza operaciones matemáticas.
+| Acción | Sintaxis |
+| --- | --- |
+| Calcula valores estadísticos y realiza operaciones matemáticas. | `db.users.aggregate([{ $group: { _id: "$city", n: { $sum: 1 } } }])` |
 
 ```javascript
 // Operaciones estadísticas
@@ -456,7 +410,9 @@ db.products.aggregate([
 
 ### Etapa de Proyección: `$project`
 
-Transforma la estructura del documento y crea campos calculados.
+| Acción | Sintaxis |
+| --- | --- |
+| Transforma la estructura del documento y crea campos calculados. | `db.users.aggregate([{ $project: { name: 1, _id: 0 } }])` |
 
 ```javascript
 // Proyectar y calcular campos
@@ -476,20 +432,18 @@ db.users.aggregate([
 
 ### Eliminar Uno: `db.collection.deleteOne()`
 
-Elimina el primer documento que coincide con la condición de consulta.
-
-```javascript
-// Eliminar documento único
-db.users.deleteOne({ name: 'John Doe' })
-// Eliminar por ID
-db.users.deleteOne({ _id: ObjectId('...') })
-// Eliminar con condición
-db.posts.deleteOne({ status: 'draft', author: 'unknown' })
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Eliminar documento único | `db.users.deleteOne({ name: 'John Doe' })` |
+| Eliminar por ID | `db.users.deleteOne({ _id: ObjectId('...') })` |
+| Eliminar con condición | `db.posts.deleteOne({ status: 'draft', author: 'unknown' })` |
 
 ### Eliminar Varios: `db.collection.deleteMany()`
 
-Elimina todos los documentos que coinciden con la condición de consulta.
+| Acción | Sintaxis |
+| --- | --- |
+| Eliminar múltiples documentos | `db.users.deleteMany({ status: 'inactive' })` |
+| Eliminar todos los documentos (¡cuidado!) | `db.temp_collection.deleteMany({})` |
 
 ```javascript
 // Eliminar múltiples documentos
@@ -504,50 +458,39 @@ db.logs.deleteMany({
 
 ### Encontrar y Eliminar: `db.collection.findOneAndDelete()`
 
-Encuentra un documento y lo elimina en una sola operación atómica.
-
-```javascript
-// Encontrar y eliminar
-const deletedDoc = db.users.findOneAndDelete({ status: 'pending' })
-// Encontrar y eliminar con opciones
-db.queue.findOneAndDelete({ processed: false }, { sort: { priority: -1 } })
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Encontrar y eliminar | `const deletedDoc = db.users.findOneAndDelete({ status: 'pending' })` |
+| Encontrar y eliminar con opciones | `db.queue.findOneAndDelete({ processed: false }, { sort: { priority: -1 } })` |
 
 ## Indexación y Rendimiento
 
 ### Crear Índice: `db.collection.createIndex()`
 
-Crea índices en campos para acelerar las consultas.
-
-```javascript
-// Índice de campo único
-db.users.createIndex({ email: 1 })
-// Índice compuesto
-db.users.createIndex({ status: 1, createdAt: -1 })
-// Índice de texto para búsqueda
-db.posts.createIndex({ title: 'text', content: 'text' })
-// Índice único
-db.users.createIndex({ email: 1 }, { unique: true })
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Índice de campo único | `db.users.createIndex({ email: 1 })` |
+| Índice compuesto | `db.users.createIndex({ status: 1, createdAt: -1 })` |
+| Índice de texto para búsqueda | `db.posts.createIndex({ title: 'text', content: 'text' })` |
+| Índice único | `db.users.createIndex({ email: 1 }, { unique: true })` |
 
 ### Gestión de Índices: `getIndexes()`, `dropIndex()`
 
-Ver y gestionar índices existentes en colecciones.
+<!-- quick: db.users.getIndexes() -->
 
-```javascript
-// Listar todos los índices
-db.users.getIndexes()
-// Eliminar índice específico
-db.users.dropIndex({ email: 1 })
-// Eliminar índice por nombre
-db.users.dropIndex('email_1')
-// Eliminar todos los índices excepto _id
-db.users.dropIndexes()
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Listar todos los índices | `db.users.getIndexes()` |
+| Eliminar índice específico | `db.users.dropIndex({ email: 1 })` |
+| Eliminar índice por nombre | `db.users.dropIndex('email_1')` |
+| Eliminar todos los índices excepto _id | `db.users.dropIndexes()` |
 
 ### Rendimiento de Consultas: `explain()`
 
-Analiza la ejecución de consultas y las estadísticas de rendimiento.
+| Acción | Sintaxis |
+| --- | --- |
+| Explicar ejecución de consulta | `db.users.find({ age: { $gt: 25 } }).explain('executionStats')` |
+| Verificar si se utiliza un índice | `db.users.find({ email: 'john@example.com' }).explain()` |
 
 ```javascript
 // Explicar ejecución de consulta
@@ -565,52 +508,38 @@ db.users
 
 ### Consejos de Rendimiento
 
-Prácticas recomendadas para optimizar consultas y operaciones de MongoDB.
-
-```javascript
-// Usar proyección para limitar la transferencia de datos
-db.users.find({ status: 'active' }, { name: 1, email: 1 })
-// Limitar resultados para un mejor rendimiento
-db.posts.find().sort({ createdAt: -1 }).limit(10)
-// Usar hint para forzar un índice específico
-db.users.find({ age: 25 }).hint({ age: 1 })
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Usar proyección para limitar la transferencia de datos | `db.users.find({ status: 'active' }, { name: 1, email: 1 })` |
+| Limitar resultados para un mejor rendimiento | `db.posts.find().sort({ createdAt: -1 }).limit(10)` |
+| Usar hint para forzar un índice específico | `db.users.find({ age: 25 }).hint({ age: 1 })` |
 
 ## Shell de MongoDB y Conexión
 
 ### Conectarse a MongoDB: `mongosh`
 
-Inicia el shell de MongoDB y conéctate a diferentes instancias.
-
-```bash
-# Conectarse a MongoDB local
-mongosh
-# Conectarse a host y puerto específicos
-mongosh "mongodb://localhost:27017"
-# Conectarse a servidor remoto
-mongosh "mongodb://username:password@host:port/database"
-# Conectarse con opciones
-mongosh --host localhost --port 27017
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Conectarse a MongoDB local | `mongosh` |
+| Conectarse a host y puerto específicos | `mongosh "mongodb://localhost:27017"` |
+| Conectarse a servidor remoto | `mongosh "mongodb://username:password@host:port/database"` |
+| Conectarse con opciones | `mongosh --host localhost --port 27017` |
 
 ### Ayudas del Shell: `help`, `exit`
 
-Obtén información de ayuda y gestiona sesiones del shell.
-
-```javascript
-// Ayuda general
-help
-// Ayuda específica de la base de datos
-db.help()
-// Ayuda específica de la colección
-db.users.help()
-// Salir del shell
-exit
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Ayuda general | `help` |
+| Ayuda específica de la base de datos | `db.help()` |
+| Ayuda específica de la colección | `db.users.help()` |
+| Salir del shell | `exit` |
 
 ### Variables y Configuración del Shell
 
-Configura el comportamiento del shell y utiliza variables de JavaScript.
+| Acción | Sintaxis |
+| --- | --- |
+| Configurar opciones de visualización | `db.users.find().pretty()` |
+| Mostrar tiempo de ejecución | `db.users.find({ age: 25 }).explain('executionStats')` |
 
 ```javascript
 // Establecer variable
@@ -629,7 +558,9 @@ print('User age: ' + user.age)
 
 ### Importar Datos: `mongoimport`
 
-Carga datos desde archivos JSON, CSV o TSV a MongoDB.
+| Acción | Sintaxis |
+| --- | --- |
+| Carga datos desde archivos JSON, CSV o TSV a MongoDB. | `mongoimport --db mydb --collection users --file users.json` |
 
 ```bash
 # Importar archivo JSON
@@ -644,7 +575,9 @@ mongoimport --db myapp --collection users \
 
 ### Exportar Datos: `mongoexport`
 
-Exporta datos de MongoDB a formato JSON o CSV.
+| Acción | Sintaxis |
+| --- | --- |
+| Exporta datos de MongoDB a formato JSON o CSV. | `mongoexport --db mydb --collection users --out users.json` |
 
 ```bash
 # Exportar a JSON
@@ -660,50 +593,37 @@ mongoexport --db myapp --collection users \
 
 ### Copia de Seguridad: `mongodump`
 
-Crea copias de seguridad binarias de bases de datos MongoDB.
-
-```bash
-# Copia de seguridad de toda la base de datos
-mongodump --db myapp --out /backup/
-# Copia de seguridad de colección específica
-mongodump --db myapp --collection users --out /backup/
-# Copia de seguridad con compresión
-mongodump --db myapp --gzip --out /backup/
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Copia de seguridad de toda la base de datos | `mongodump --db myapp --out /backup/` |
+| Copia de seguridad de colección específica | `mongodump --db myapp --collection users --out /backup/` |
+| Copia de seguridad con compresión | `mongodump --db myapp --gzip --out /backup/` |
 
 ### Restauración: `mongorestore`
 
-Restaura datos de MongoDB desde copias de seguridad binarias.
-
-```bash
-# Restaurar base de datos
-mongorestore --db myapp /backup/myapp/
-# Restaurar con eliminación previa
-mongorestore --db myapp --drop /backup/myapp/
-# Restaurar copia de seguridad comprimida
-mongorestore --gzip --db myapp /backup/myapp/
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Restaurar base de datos | `mongorestore --db myapp /backup/myapp/` |
+| Restaurar con eliminación previa | `mongorestore --db myapp --drop /backup/myapp/` |
+| Restaurar copia de seguridad comprimida | `mongorestore --gzip --db myapp /backup/myapp/` |
 
 ## Instalación y Configuración de MongoDB
 
 ### Servidor Comunitario de MongoDB
 
-Descarga e instala MongoDB Community Edition.
-
-```bash
-# Ubuntu/Debian
-sudo apt-get install -y mongodb-org
-# Iniciar servicio MongoDB
-sudo systemctl start mongod
-# Habilitar autoarranque
-sudo systemctl enable mongod
-# Verificar estado
-sudo systemctl status mongod
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Ubuntu/Debian | `sudo apt-get install -y mongodb-org` |
+| Iniciar servicio MongoDB | `sudo systemctl start mongod` |
+| Habilitar autoarranque | `sudo systemctl enable mongod` |
+| Verificar estado | `sudo systemctl status mongod` |
 
 ### Instalación con Docker
 
-Ejecuta MongoDB usando contenedores Docker.
+| Acción | Sintaxis |
+| --- | --- |
+| Descargar imagen de MongoDB | `docker pull mongo` |
+| Conectarse al contenedor | `docker exec -it mongodb mongosh` |
 
 ```bash
 # Descargar imagen de MongoDB
@@ -719,7 +639,9 @@ docker exec -it mongodb mongosh
 
 ### MongoDB Compass (GUI)
 
-Instala y utiliza la herramienta GUI oficial de MongoDB.
+| Acción | Sintaxis |
+| --- | --- |
+| Instala y utiliza la herramienta GUI oficial de MongoDB. | `mongodb://localhost:27017` |
 
 ```bash
 # Descargar desde mongodb.com
@@ -736,7 +658,9 @@ mongodb://localhost:27017
 
 ### Autenticación: Crear Usuarios
 
-Configura usuarios de base de datos con roles y permisos adecuados.
+| Acción | Sintaxis |
+| --- | --- |
+| Configura usuarios de base de datos con roles y permisos adecuados. | `mongosh --username user --authenticationDatabase admin` |
 
 ```javascript
 // Crear usuario administrador
@@ -757,7 +681,10 @@ db.createUser({
 
 ### Habilitar Autenticación
 
-Configura MongoDB para requerir autenticación.
+| Acción | Sintaxis |
+| --- | --- |
+| Reiniciar MongoDB | `sudo systemctl restart mongod` |
+| Conectarse con autenticación | `mongosh -u admin -p --authenticationDatabase admin` |
 
 ```bash
 # Editar /etc/mongod.conf
@@ -771,7 +698,9 @@ mongosh -u admin -p --authenticationDatabase admin
 
 ### Conjuntos de Réplicas: `rs.initiate()`
 
-Configura conjuntos de réplicas para alta disponibilidad.
+| Acción | Sintaxis |
+| --- | --- |
+| Configura conjuntos de réplicas para alta disponibilidad. | `rs.status()` |
 
 ```javascript
 // Inicializar conjunto de réplicas
@@ -789,7 +718,9 @@ rs.status()
 
 ### Opciones de Configuración
 
-Configuraciones comunes de MongoDB.
+| Acción | Sintaxis |
+| --- | --- |
+| Configuraciones comunes de MongoDB. | `mongod --config /etc/mongod.conf` |
 
 ```yaml
 # Ejemplo de mongod.conf
@@ -809,7 +740,10 @@ processManagement:
 
 ### Errores Comunes y Soluciones
 
-Identifica y soluciona problemas frecuentes de MongoDB.
+| Acción | Sintaxis |
+| --- | --- |
+| Verificar si MongoDB se está ejecutando | `sudo systemctl status mongod` |
+| Verificar disponibilidad del puerto | `netstat -tuln \| grep 27017` |
 
 ```javascript
 // Errores de conexión
@@ -829,39 +763,29 @@ try {
 
 ### Monitoreo: `db.currentOp()`, `db.serverStatus()`
 
-Monitorea operaciones de base de datos y rendimiento del servidor.
-
-```javascript
-// Revisar operaciones actuales
-db.currentOp()
-// Matar operación de larga duración
-db.killOp(operationId)
-// Estado del servidor
-db.serverStatus()
-// Estadísticas de conexión
-db.runCommand({ connPoolStats: 1 })
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Revisar operaciones actuales | `db.currentOp()` |
+| Matar operación de larga duración | `db.killOp(operationId)` |
+| Estado del servidor | `db.serverStatus()` |
+| Estadísticas de conexión | `db.runCommand({ connPoolStats: 1 })` |
 
 ### Perfilado: `db.setProfilingLevel()`
 
-Habilita el perfilado para analizar operaciones lentas.
-
-```javascript
-// Habilitar perfilado para operaciones lentas (>100ms)
-db.setProfilingLevel(1, { slowms: 100 })
-// Habilitar perfilado para todas las operaciones
-db.setProfilingLevel(2)
-// Ver datos del perfilador
-db.system.profile.find().sort({ ts: -1 }).limit(5)
-// Deshabilitar perfilado
-db.setProfilingLevel(0)
-```
+| Acción | Sintaxis |
+| --- | --- |
+| Habilitar perfilado para operaciones lentas (>100ms) | `db.setProfilingLevel(1, { slowms: 100 })` |
+| Habilitar perfilado para todas las operaciones | `db.setProfilingLevel(2)` |
+| Ver datos del perfilador | `db.system.profile.find().sort({ ts: -1 }).limit(5)` |
+| Deshabilitar perfilado | `db.setProfilingLevel(0)` |
 
 ## Operaciones Avanzadas
 
 ### Transacciones: `session.startTransaction()`
 
-Utiliza transacciones de múltiples documentos para la consistencia de los datos.
+| Acción | Sintaxis |
+| --- | --- |
+| Utiliza transacciones de múltiples documentos para la consistencia de los datos. | `const session = db.getMongo().startSession()` |
 
 ```javascript
 // Iniciar sesión y transacción
@@ -884,7 +808,9 @@ try {
 
 ### Flujos de Cambio: `db.collection.watch()`
 
-Observa cambios en tiempo real en las colecciones.
+| Acción | Sintaxis |
+| --- | --- |
+| Observa cambios en tiempo real en las colecciones. | `db.users.watch()` |
 
 ```javascript
 // Observar cambios en la colección
@@ -899,12 +825,12 @@ const changeStream = db.users.watch(pipeline)
 
 ## Enlaces Relevantes
 
-- <router-link to="/database">Hoja de Trucos de Base de Datos</router-link>
-- <router-link to="/mysql">Hoja de Trucos de MySQL</router-link>
-- <router-link to="/postgresql">Hoja de Trucos de PostgreSQL</router-link>
-- <router-link to="/redis">Hoja de Trucos de Redis</router-link>
-- <router-link to="/sqlite">Hoja de Trucos de SQLite</router-link>
-- <router-link to="/python">Hoja de Trucos de Python</router-link>
-- <router-link to="/javascript">Hoja de Trucos de JavaScript</router-link>
-- <router-link to="/docker">Hoja de Trucos de Docker</router-link>
-- <router-link to="/devops">Hoja de Trucos de DevOps</router-link>
+- [Hoja de Trucos de Base de Datos](./database.md)
+- [Hoja de Trucos de MySQL](./mysql.md)
+- [Hoja de Trucos de PostgreSQL](./postgresql.md)
+- [Hoja de Trucos de Redis](./redis.md)
+- [Hoja de Trucos de SQLite](./sqlite.md)
+- [Hoja de Trucos de Python](./python.md)
+- [Hoja de Trucos de JavaScript](./javascript.md)
+- [Hoja de Trucos de Docker](./docker.md)
+- [Hoja de Trucos de DevOps](./devops.md)

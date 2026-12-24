@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Folha de Cola Hydra | LabEx'
 description: 'Aprenda a quebrar senhas com Hydra usando esta folha de cola abrangente. Referência rápida para ataques de força bruta, auditoria de senhas, testes de segurança, protocolos de autenticação e ferramentas de pentest.'
 pdfUrl: '/cheatsheets/pdf/hydra-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Folha de Dicas Hydra
-</base-title>
+# Folha de Dicas Hydra
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/pt/learn/hydra">Aprenda Hydra com Laboratórios Práticos</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Aprenda cracking de senhas com Hydra e testes de penetração através de laboratórios práticos e cenários do mundo real. O LabEx oferece cursos abrangentes sobre Hydra cobrindo ataques a protocolos, exploração de formulários web, otimização de desempenho e uso ético. Domine técnicas de força bruta para testes de segurança autorizados e avaliações de vulnerabilidade.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Aprenda Hydra com Laboratórios Práticos](https://labex.io/pt/learn/hydra)
+>
+> Aprenda cracking de senhas com Hydra e testes de penetração através de laboratórios práticos e cenários do mundo real. O LabEx oferece cursos abrangentes sobre Hydra cobrindo ataques a protocolos, exploração de formulários web, otimização de desempenho e uso ético. Domine técnicas de força bruta para testes de segurança autorizados e avaliações de vulnerabilidade.
 
 ## Sintaxe Básica e Instalação
 
@@ -49,20 +41,16 @@ hydra -L users.txt -P passwords.txt target.com ssh
 hydra -l admin -p password123 192.168.1.100 ftp
 ```
 
-<BaseQuiz id="hydra-syntax-1" correct="B">
-  <template #question>
-    Qual é a diferença entre <code>-l</code> e <code>-L</code> no Hydra?
-  </template>
-  
-  <BaseQuizOption value="A"><code>-l</code> é para senhas, <code>-L</code> é para nomes de usuário</BaseQuizOption>
-  <BaseQuizOption value="B" correct><code>-l</code> especifica um nome de usuário único, <code>-L</code> especifica um arquivo de lista de nomes de usuário</BaseQuizOption>
-  <BaseQuizOption value="C">Não há diferença</BaseQuizOption>
-  <BaseQuizOption value="D"><code>-l</code> é minúsculo, <code>-L</code> é maiúsculo</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    A opção <code>-l</code> é usada para um nome de usuário único, enquanto <code>-L</code> é usada para um arquivo contendo uma lista de nomes de usuário. Da mesma forma, <code>-p</code> é para uma senha única e <code>-P</code> é para um arquivo de lista de senhas.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz hydra-syntax-1
+Qual é a diferença entre `-l` e `-L` no Hydra?
+
+- [ ] `-l` é para senhas, `-L` é para nomes de usuário
+- [x] `-l` especifica um nome de usuário único, `-L` especifica um arquivo de lista de nomes de usuário
+- [ ] Não há diferença
+- [ ] `-l` é minúsculo, `-L` é maiúsculo
+
+A opção `-l` é usada para um nome de usuário único, enquanto `-L` é usada para um arquivo contendo uma lista de nomes de usuário. Da mesma forma, `-p` é para uma senha única e `-P` é para um arquivo de lista de senhas.
+:::
 
 ### Opções Principais: `-l`, `-L`, `-p`, `-P`
 
@@ -93,20 +81,16 @@ hydra -l admin -P passwords.txt target.com ssh -b json
 hydra -l admin -P passwords.txt target.com ssh -V
 ```
 
-<BaseQuiz id="hydra-output-1" correct="A">
-  <template #question>
-    O que o comando <code>hydra -V</code> faz?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Ativa a saída detalhada mostrando o progresso</BaseQuizOption>
-  <BaseQuizOption value="B">Valida o arquivo da wordlist</BaseQuizOption>
-  <BaseQuizOption value="C">Mostra a versão do Hydra</BaseQuizOption>
-  <BaseQuizOption value="D">Executa apenas no modo detalhado</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    O flag <code>-V</code> ativa o modo detalhado, que mostra a saída detalhada, incluindo cada tentativa de login, facilitando o monitoramento do progresso e a depuração de problemas durante os ataques de senha.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz hydra-output-1
+O que o comando `hydra -V` faz?
+
+- [x] Ativa a saída detalhada mostrando o progresso
+- [ ] Valida o arquivo da wordlist
+- [ ] Mostra a versão do Hydra
+- [ ] Executa apenas no modo detalhado
+
+O flag `-V` ativa o modo detalhado, que mostra a saída detalhada, incluindo cada tentativa de login, facilitando o monitoramento do progresso e a depuração de problemas durante os ataques de senha.
+:::
 
 ## Ataques Específicos de Protocolo
 
@@ -125,20 +109,16 @@ hydra -l admin -P passwords.txt 192.168.1.100 -s 2222 ssh
 hydra -l root -P passwords.txt -t 6 ssh://192.168.1.100
 ```
 
-<BaseQuiz id="hydra-ssh-1" correct="C">
-  <template #question>
-    O que a flag <code>-s</code> faz no Hydra?
-  </template>
-  
-  <BaseQuizOption value="A">Define o tipo de serviço</BaseQuizOption>
-  <BaseQuizOption value="B">Ativa o modo furtivo (stealth)</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Especifica um número de porta personalizado</BaseQuizOption>
-  <BaseQuizOption value="D">Define o número de threads</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    A flag <code>-s</code> especifica um número de porta personalizado quando o serviço está rodando em uma porta não padrão. Por exemplo, <code>-s 2222</code> visa o SSH na porta 2222 em vez da porta padrão 22.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz hydra-ssh-1
+O que a flag `-s` faz no Hydra?
+
+- [ ] Define o tipo de serviço
+- [ ] Ativa o modo furtivo (stealth)
+- [x] Especifica um número de porta personalizado
+- [ ] Define o número de threads
+
+A flag `-s` especifica um número de porta personalizado quando o serviço está rodando em uma porta não padrão. Por exemplo, `-s 2222` visa o SSH na porta 2222 em vez da porta padrão 22.
+:::
 
 ### FTP: `hydra alvo ftp`
 
@@ -527,11 +507,11 @@ nice -n 19 hydra -l admin -P passwords.txt target.com ssh
 
 ## Links Relevantes
 
-- <router-link to="/kali">Folha de Dicas Kali Linux</router-link>
-- <router-link to="/cybersecurity">Folha de Dicas de Cibersegurança</router-link>
-- <router-link to="/nmap">Folha de Dicas Nmap</router-link>
-- <router-link to="/wireshark">Folha de Dicas Wireshark</router-link>
-- <router-link to="/comptia">Folha de Dicas CompTIA</router-link>
-- <router-link to="/linux">Folha de Dicas Linux</router-link>
-- <router-link to="/shell">Folha de Dicas Shell</router-link>
-- <router-link to="/devops">Folha de Dicas DevOps</router-link>
+- [Folha de Dicas Kali Linux](./kali.md)
+- [Folha de Dicas de Cibersegurança](./cybersecurity.md)
+- [Folha de Dicas Nmap](./nmap.md)
+- [Folha de Dicas Wireshark](./wireshark.md)
+- [Folha de Dicas CompTIA](./comptia.md)
+- [Folha de Dicas Linux](./linux.md)
+- [Folha de Dicas Shell](./shell.md)
+- [Folha de Dicas DevOps](./devops.md)

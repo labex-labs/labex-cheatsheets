@@ -1,65 +1,46 @@
 ---
+reference: syntax
 title: 'SQLite チートシート | LabEx'
 description: 'この包括的なチートシートで SQLite データベースを学習。SQLite SQL 構文、トランザクション、トリガー、ビュー、およびアプリケーション向けの軽量データベース管理のクイックリファレンス。'
 pdfUrl: '/cheatsheets/pdf/sqlite-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-SQLite チートシート
-</base-title>
+# SQLite チートシート
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ja/learn/sqlite">ハンズオンラボで SQLite を学ぶ</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-ハンズオンラボと実世界のシナリオを通じて、SQLite データベース管理を学びます。LabEx は、必須の SQL 操作、データ操作、クエリ最適化、データベース設計、パフォーマンスチューニングを網羅した包括的な SQLite コースを提供します。軽量データベース開発と効率的なデータ管理を習得しましょう。
-</base-disclaimer-content>
-</base-disclaimer>
+> [ハンズオンラボで SQLite を学ぶ](https://labex.io/ja/learn/sqlite)
+>
+> ハンズオンラボと実世界のシナリオを通じて、SQLite データベース管理を学びます。LabEx は、必須の SQL 操作、データ操作、クエリ最適化、データベース設計、パフォーマンスチューニングを網羅した包括的な SQLite コースを提供します。軽量データベース開発と効率的なデータ管理を習得しましょう。
 
 ## データベースの作成と接続
 
 ### データベースの作成：`sqlite3 database.db`
 
-新しい SQLite データベースファイルを作成します。
-
-```bash
-# データベースの作成または開く
-sqlite3 mydata.db
-# インメモリデータベースの作成（一時的）
-sqlite3 :memory:
-# コマンドによるデータベースの作成
-.open mydata.db
-# すべてのデータベースを表示
-.databases
-# すべてのテーブルのスキーマを表示
-.schema
-# テーブルリストの表示
-.tables
-# SQLiteの終了
-.exit
-# 代替終了コマンド
-.quit
-```
+| 操作 | 構文 |
+| --- | --- |
+| データベースの作成または開く | `sqlite3 mydata.db` |
+| インメモリデータベースの作成（一時的） | `sqlite3 :memory:` |
+| コマンドによるデータベースの作成 | `.open mydata.db` |
+| すべてのデータベースを表示 | `.databases` |
+| すべてのテーブルのスキーマを表示 | `.schema` |
+| テーブルリストの表示 | `.tables` |
+| SQLiteの終了 | `.exit` |
+| 代替終了コマンド | `.quit` |
 
 ### データベース情報：`.databases`
 
-アタッチされているすべてのデータベースとそのファイルを一覧表示します。
+<!-- quick: .databases -->
 
-```sql
--- 別のデータベースのアタッチ
-ATTACH DATABASE 'backup.db' AS backup;
--- アタッチされたデータベースからのクエリ
-SELECT * FROM backup.users;
--- データベースのデタッチ
-DETACH DATABASE backup;
-```
+| 操作 | 構文 |
+| --- | --- |
+| 別のデータベースのアタッチ | `ATTACH DATABASE 'backup.db' AS backup;` |
+| アタッチされたデータベースからのクエリ | `SELECT * FROM backup.users;` |
+| データベースのデタッチ | `DETACH DATABASE backup;` |
 
 ### SQLite の終了：`.exit` または `.quit`
 
-SQLite コマンドラインインターフェースを閉じます。
+| 操作 | 構文 |
+| --- | --- |
+| SQLite コマンドラインインターフェースを閉じます。 | `.quit` |
 
 ```bash
 .exit
@@ -68,7 +49,11 @@ SQLite コマンドラインインターフェースを閉じます。
 
 ### データベースのバックアップ：`.backup`
 
-現在のデータベースのバックアップを作成します。
+| 操作 | 構文 |
+| --- | --- |
+| ファイルへのバックアップ | `.backup backup.db` |
+| バックアップからの復元 | `.restore backup.db` |
+| SQLスクリプトのインポート | `.read backup.sql` |
 
 ```bash
 # ファイルへのバックアップ
@@ -86,7 +71,9 @@ SQLite コマンドラインインターフェースを閉じます。
 
 ### テーブルの作成：`CREATE TABLE`
 
-制約と列を指定して、データベース内に新しいテーブルを作成します。
+| 操作 | 構文 |
+| --- | --- |
+| 制約と列を指定して、データベース内に新しいテーブルを作成します。 | `CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT);` |
 
 ```sql
 -- 基本的なテーブル作成
@@ -107,24 +94,22 @@ CREATE TABLE orders (
 );
 ```
 
-<BaseQuiz id="sqlite-create-table-1" correct="A">
-  <template #question>
-    SQLite で<code>INTEGER PRIMARY KEY AUTOINCREMENT</code>は何をしますか？
-  </template>
-  
-  <BaseQuizOption value="A" correct>自動インクリメントされる整数主キーを作成する</BaseQuizOption>
-  <BaseQuizOption value="B">テキスト主キーを作成する</BaseQuizOption>
-  <BaseQuizOption value="C">外部キー制約を作成する</BaseQuizOption>
-  <BaseQuizOption value="D">一意なインデックスを作成する</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>INTEGER PRIMARY KEY AUTOINCREMENT</code>は、新しい行ごとに自動的にインクリメントされ、主キーとして機能する整数列を作成します。これにより、各行に一意の識別子が保証されます。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz sqlite-create-table-1
+SQLite で`INTEGER PRIMARY KEY AUTOINCREMENT`は何をしますか？
+
+- [x] 自動インクリメントされる整数主キーを作成する
+- [ ] テキスト主キーを作成する
+- [ ] 外部キー制約を作成する
+- [ ] 一意なインデックスを作成する
+
+`INTEGER PRIMARY KEY AUTOINCREMENT`は、新しい行ごとに自動的にインクリメントされ、主キーとして機能する整数列を作成します。これにより、各行に一意の識別子が保証されます。
+:::
 
 ### データ型：`INTEGER`, `TEXT`, `REAL`, `BLOB`
 
-SQLite は動的型付けを使用し、柔軟なデータ格納のためにストレージクラスを提供します。
+| 操作 | 構文 |
+| --- | --- |
+| SQLite は動的型付けを使用し、柔軟なデータ格納のためにストレージクラスを提供します。 | `SELECT typeof(42), typeof('text');` |
 
 ```sql
 -- 一般的なデータ型
@@ -140,7 +125,9 @@ CREATE TABLE products (
 
 ### 制約：`PRIMARY KEY`, `NOT NULL`, `UNIQUE`
 
-データ整合性とテーブル間の関係を強制するために制約を定義します。
+| 操作 | 構文 |
+| --- | --- |
+| データ整合性とテーブル間の関係を強制するために制約を定義します。 | `CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT NOT NULL);` |
 
 ```sql
 CREATE TABLE employees (
@@ -156,7 +143,10 @@ CREATE TABLE employees (
 
 ### データの挿入：`INSERT INTO`
 
-単一行または複数行でテーブルに新しいレコードを追加します。
+| 操作 | 構文 |
+| --- | --- |
+| 単一レコードの挿入 | `INSERT INTO users (name, email, age) VALUES ('John Doe', 'john@email.com', 30);` |
+| すべての列を指定した挿入 | `INSERT INTO users VALUES (NULL, 'Alice Brown', 'alice@email.com', 28, datetime('now'));` |
 
 ```sql
 -- 単一レコードの挿入
@@ -175,41 +165,29 @@ INSERT INTO users VALUES
 
 ### データの更新：`UPDATE SET`
 
-条件に基づいて既存のレコードを変更します。
+| 操作 | 構文 |
+| --- | --- |
+| 単一列の更新 | `UPDATE users SET age = 31 WHERE name = 'John Doe';` |
+| 複数列の更新 | `UPDATE users SET email = 'newemail@example.com', age = age + 1 WHERE id = 1;` |
+| サブクエリを使用した更新 | `UPDATE products SET price = price * 1.1 WHERE category = 'Electronics';` |
 
-```sql
--- 単一列の更新
-UPDATE users SET age = 31 WHERE name = 'John Doe';
+:::quiz sqlite-update-1
+UPDATE ステートメントで WHERE 句を忘れた場合、どうなりますか？
 
--- 複数列の更新
-UPDATE users SET
-    email = 'newemail@example.com',
-    age = age + 1
-WHERE id = 1;
+- [ ] 更新は失敗する
+- [ ] 最初の行のみが更新される
+- [ ] 何も起こらない
+- [x] テーブル内のすべての行が更新される
 
--- サブクエリを使用した更新
-UPDATE products SET price = price * 1.1
-WHERE category = 'Electronics';
-```
-
-<BaseQuiz id="sqlite-update-1" correct="D">
-  <template #question>
-    UPDATE ステートメントで WHERE 句を忘れた場合、どうなりますか？
-  </template>
-  
-  <BaseQuizOption value="A">更新は失敗する</BaseQuizOption>
-  <BaseQuizOption value="B">最初の行のみが更新される</BaseQuizOption>
-  <BaseQuizOption value="C">何も起こらない</BaseQuizOption>
-  <BaseQuizOption value="D" correct>テーブル内のすべての行が更新される</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    WHERE 句がない場合、UPDATE ステートメントはテーブル内のすべての行を変更します。意図しないデータを変更するのを避けるため、常に WHERE 句を使用して更新する行を指定する必要があります。
-  </BaseQuizAnswer>
-</BaseQuiz>
+WHERE 句がない場合、UPDATE ステートメントはテーブル内のすべての行を変更します。意図しないデータを変更するのを避けるため、常に WHERE 句を使用して更新する行を指定する必要があります。
+:::
 
 ### データの削除：`DELETE FROM`
 
-指定された条件に基づいてテーブルからレコードを削除します。
+| 操作 | 構文 |
+| --- | --- |
+| すべてのレコードの削除（テーブル構造は保持） | `DELETE FROM users;` |
+| サブクエリを使用した削除 | `DELETE FROM orders WHERE user_id IN (SELECT id FROM users WHERE active = 0);` |
 
 ```sql
 -- 特定のレコードの削除
@@ -225,71 +203,51 @@ WHERE user_id IN (SELECT id FROM users WHERE active = 0);
 
 ### Upsert: `INSERT OR REPLACE`
 
-競合に基づいて新しいレコードを挿入するか、既存のレコードを更新します。
+| 操作 | 構文 |
+| --- | --- |
+| 競合時の挿入または置換 | `INSERT OR REPLACE INTO users (id, name, email) VALUES (1, 'Updated Name', 'updated@email.com');` |
+| 重複時の挿入または無視 | `INSERT OR IGNORE INTO users (name, email) VALUES ('Duplicate', 'existing@email.com');` |
 
-```sql
--- 競合時の挿入または置換
-INSERT OR REPLACE INTO users (id, name, email)
-VALUES (1, 'Updated Name', 'updated@email.com');
+:::quiz sqlite-upsert-1
+`INSERT OR REPLACE`と`INSERT OR IGNORE`の違いは何ですか？
 
--- 重複時の挿入または無視
-INSERT OR IGNORE INTO users (name, email)
-VALUES ('Duplicate', 'existing@email.com');
-```
+- [x] REPLACE は既存の行を更新し、IGNORE は重複をスキップする
+- [ ] 違いはない
+- [ ] REPLACE は行を削除し、IGNORE は更新する
+- [ ] REPLACE はテーブルで機能し、IGNORE はビューで機能する
 
-<BaseQuiz id="sqlite-upsert-1" correct="A">
-  <template #question>
-    <code>INSERT OR REPLACE</code>と<code>INSERT OR IGNORE</code>の違いは何ですか？
-  </template>
-  
-  <BaseQuizOption value="A" correct>REPLACE は既存の行を更新し、IGNORE は重複をスキップする</BaseQuizOption>
-  <BaseQuizOption value="B">違いはない</BaseQuizOption>
-  <BaseQuizOption value="C">REPLACE は行を削除し、IGNORE は更新する</BaseQuizOption>
-  <BaseQuizOption value="D">REPLACE はテーブルで機能し、IGNORE はビューで機能する</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>INSERT OR REPLACE</code>は、競合（例：重複する主キー）がある場合に既存の行を置き換えます。<code>INSERT OR IGNORE</code>は、競合がある場合に挿入を単にスキップし、既存の行は変更されません。
-  </BaseQuizAnswer>
-</BaseQuiz>
+`INSERT OR REPLACE`は、競合（例：重複する主キー）がある場合に既存の行を置き換えます。`INSERT OR IGNORE`は、競合がある場合に挿入を単にスキップし、既存の行は変更されません。
+:::
 
 ## データクエリと選択
 
 ### 基本的なクエリ：`SELECT`
 
-さまざまなオプションを使用して SELECT ステートメントでテーブルからデータをクエリします。
+<!-- quick: SELECT * FROM users LIMIT 10; -->
 
-```sql
--- すべての列を選択
-SELECT * FROM users;
+| 操作 | 構文 |
+| --- | --- |
+| すべての列を選択 | `SELECT * FROM users;` |
+| 特定の列を選択 | `SELECT name, email FROM users;` |
+| エイリアス付きの選択 | `SELECT name AS full_name, age AS years_old FROM users;` |
+| 一意な値の選択 | `SELECT DISTINCT department FROM employees;` |
 
--- 特定の列を選択
-SELECT name, email FROM users;
+:::quiz sqlite-select-1
+`SELECT DISTINCT`は何をしますか？
 
--- エイリアス付きの選択
-SELECT name AS full_name, age AS years_old FROM users;
+- [ ] すべての行を選択する
+- [x] 重複を削除して一意の値のみを返す
+- [ ] 最初の行のみを選択する
+- [ ] 結果を並べ替える
 
--- 一意な値の選択
-SELECT DISTINCT department FROM employees;
-```
-
-<BaseQuiz id="sqlite-select-1" correct="B">
-  <template #question>
-    <code>SELECT DISTINCT</code>は何をしますか？
-  </template>
-  
-  <BaseQuizOption value="A">すべての行を選択する</BaseQuizOption>
-  <BaseQuizOption value="B" correct>重複を削除して一意の値のみを返す</BaseQuizOption>
-  <BaseQuizOption value="C">最初の行のみを選択する</BaseQuizOption>
-  <BaseQuizOption value="D">結果を並べ替える</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>SELECT DISTINCT</code>は、結果セットから重複する行を排除し、一意の値のみを返します。これは、列内のすべての一意の値を確認したい場合に役立ちます。
-  </BaseQuizAnswer>
-</BaseQuiz>
+`SELECT DISTINCT`は、結果セットから重複する行を排除し、一意の値のみを返します。これは、列内のすべての一意の値を確認したい場合に役立ちます。
+:::
 
 ### フィルタリング：`WHERE`
 
-さまざまな条件と比較演算子を使用して行をフィルタリングします。
+| 操作 | 構文 |
+| --- | --- |
+| さまざまな条件と比較演算子を使用して行をフィルタリングします。 | `SELECT * FROM users WHERE age >= 18;` |
 
 ```sql
 -- 単純な条件
@@ -307,28 +265,22 @@ SELECT * FROM users WHERE name GLOB 'J*';
 
 ### 並べ替えと制限：`ORDER BY` / `LIMIT`
 
-結果を並べ替え、返される行数を制限して、データ管理を改善します。
-
-```sql
--- 昇順ソート（デフォルト）
-SELECT * FROM users ORDER BY age;
-
--- 降順ソート
-SELECT * FROM users ORDER BY age DESC;
-
--- 複数ソート列
-SELECT * FROM users ORDER BY department, salary DESC;
-
--- 結果の制限
-SELECT * FROM users LIMIT 10;
-
--- オフセット付きの制限（ページネーション）
-SELECT * FROM users LIMIT 10 OFFSET 20;
-```
+| 操作 | 構文 |
+| --- | --- |
+| 昇順ソート（デフォルト） | `SELECT * FROM users ORDER BY age;` |
+| 降順ソート | `SELECT * FROM users ORDER BY age DESC;` |
+| 複数ソート列 | `SELECT * FROM users ORDER BY department, salary DESC;` |
+| 結果の制限 | `SELECT * FROM users LIMIT 10;` |
+| オフセット付きの制限（ページネーション） | `SELECT * FROM users LIMIT 10 OFFSET 20;` |
 
 ### 集計関数：`COUNT`, `SUM`, `AVG`
 
-行のグループに対して計算を実行し、統計分析を行います。
+<!-- quick: SELECT COUNT(*) FROM users; -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 合計と平均 | `SELECT SUM(salary), AVG(salary) FROM employees;` |
+| 最小値と最大値 | `SELECT MIN(age), MAX(age) FROM users;` |
 
 ```sql
 -- レコードのカウント
@@ -346,29 +298,18 @@ SELECT MIN(age), MAX(age) FROM users;
 
 ### グループ化：`GROUP BY` / `HAVING`
 
-指定された基準で行をグループ化し、サマリーレポートのためにグループをフィルタリングします。
-
-```sql
--- 単一列でのグループ化
-SELECT department, COUNT(*)
-FROM employees
-GROUP BY department;
-
--- 複数列でのグループ化
-SELECT department, job_title, AVG(salary)
-FROM employees
-GROUP BY department, job_title;
-
--- HAVING を使用したグループのフィルタリング
-SELECT department, AVG(salary) as avg_salary
-FROM employees
-GROUP BY department
-HAVING avg_salary > 60000;
-```
+| 操作 | 構文 |
+| --- | --- |
+| 単一列でのグループ化 | `SELECT department, COUNT(*) FROM employees GROUP BY department;` |
+| 複数列でのグループ化 | `SELECT department, job_title, AVG(salary) FROM employees GROUP BY department, job_title;` |
+| HAVING を使用したグループのフィルタリング | `SELECT department, AVG(salary) as avg_salary FROM employees GROUP BY department HAVING avg_salary > 60000;` |
 
 ### サブクエリ
 
-ネストされたクエリを使用して、複雑なデータ取得と条件付きロジックを実現します。
+| 操作 | 構文 |
+| --- | --- |
+| WHERE 句内のサブクエリ | `SELECT name FROM users WHERE age > (SELECT AVG(age) FROM users);` |
+| EXISTS サブクエリ | `SELECT * FROM users u WHERE EXISTS ( SELECT 1 FROM orders o WHERE o.user_id = u.id );` |
 
 ```sql
 -- WHERE 句内のサブクエリ
@@ -391,7 +332,9 @@ WHERE EXISTS (
 
 ### ジョイン：`INNER`, `LEFT`, `RIGHT`
 
-リレーショナルクエリのために、さまざまな結合タイプを使用して複数のテーブルからのデータを結合します。
+| 操作 | 構文 |
+| --- | --- |
+| リレーショナルクエリのために、さまざまな結合タイプを使用して複数のテーブルからのデータを結合します。 | `SELECT u.name, o.id FROM users u JOIN orders o ON o.user_id = u.id;` |
 
 ```sql
 -- 内部結合
@@ -413,44 +356,22 @@ LEFT JOIN employees e2 ON e1.manager_id = e2.id;
 
 ### セット演算：`UNION` / `INTERSECT`
 
-セット演算を使用して複数のクエリの結果を結合します。
-
-```sql
--- Union（結果の結合）
-SELECT name FROM customers
-UNION
-SELECT name FROM suppliers;
-
--- Intersect（共通の結果）
-SELECT email FROM users
-INTERSECT
-SELECT email FROM newsletter_subscribers;
-
--- Except（差分）
-SELECT email FROM users
-EXCEPT
-SELECT email FROM unsubscribed;
-```
+| 操作 | 構文 |
+| --- | --- |
+| Union（結果の結合） | `SELECT name FROM customers UNION SELECT name FROM suppliers;` |
+| Intersect（共通の結果） | `SELECT email FROM users INTERSECT SELECT email FROM newsletter_subscribers;` |
+| Except（差分） | `SELECT email FROM users EXCEPT SELECT email FROM unsubscribed;` |
 
 ## インデックスとパフォーマンス
 
 ### インデックスの作成：`CREATE INDEX`
 
-クエリの高速化とパフォーマンス向上のために、列にインデックスを作成します。
-
-```sql
--- 単一列インデックス
-CREATE INDEX idx_user_email ON users(email);
-
--- 複数列インデックス
-CREATE INDEX idx_order_user_date ON orders(user_id, order_date);
-
--- 一意インデックス
-CREATE UNIQUE INDEX idx_product_sku ON products(sku);
-
--- 複合インデックス（条件付き）
-CREATE INDEX idx_active_users ON users(name) WHERE active = 1;
-```
+| 操作 | 構文 |
+| --- | --- |
+| 単一列インデックス | `CREATE INDEX idx_user_email ON users(email);` |
+| 複数列インデックス | `CREATE INDEX idx_order_user_date ON orders(user_id, order_date);` |
+| 一意インデックス | `CREATE UNIQUE INDEX idx_product_sku ON products(sku);` |
+| 複合インデックス（条件付き） | `CREATE INDEX idx_active_users ON users(name) WHERE active = 1;` |
 
 ### クエリ分析：`EXPLAIN QUERY PLAN`
 
@@ -481,27 +402,22 @@ PRAGMA integrity_check;
 
 ### パフォーマンス設定：`PRAGMA`
 
-プラグマステートメントを使用して、最適化と構成のために SQLite の設定を構成します。
-
-```sql
--- パフォーマンス向上のためのジャーナルモード設定
-PRAGMA journal_mode = WAL;
-
--- 同期モードの設定
-PRAGMA synchronous = NORMAL;
-
--- 外部キー制約の有効化
-PRAGMA foreign_keys = ON;
-
--- キャッシュサイズの指定（ページ単位）
-PRAGMA cache_size = 10000;
-```
+| 操作 | 構文 |
+| --- | --- |
+| パフォーマンス向上のためのジャーナルモード設定 | `PRAGMA journal_mode = WAL;` |
+| 同期モードの設定 | `PRAGMA synchronous = NORMAL;` |
+| 外部キー制約の有効化 | `PRAGMA foreign_keys = ON;` |
+| キャッシュサイズの指定（ページ単位） | `PRAGMA cache_size = 10000;` |
 
 ## ビューとトリガー
 
 ### ビュー: `CREATE VIEW`
 
-保存されたクエリを表す仮想テーブルを作成し、再利用可能なデータアクセスを可能にします。
+| 操作 | 構文 |
+| --- | --- |
+| 単純なビューの作成 | `CREATE VIEW active_users AS SELECT id, name, email FROM users WHERE active = 1;` |
+| ビューのクエリ | `SELECT * FROM active_users WHERE name LIKE 'J%';` |
+| ビューの削除 | `DROP VIEW IF EXISTS order_summary;` |
 
 ```sql
 -- 単純なビューの作成
@@ -529,7 +445,9 @@ DROP VIEW IF EXISTS order_summary;
 
 ### ビューの使用
 
-通常のテーブルのようにビューをクエリして、データアクセスを簡素化します。
+| 操作 | 構文 |
+| --- | --- |
+| 通常のテーブルのようにビューをクエリして、データアクセスを簡素化します。 | `CREATE VIEW names AS SELECT name FROM users;` |
 
 ```sql
 SELECT * FROM active_users;
@@ -538,7 +456,9 @@ SELECT * FROM order_summary WHERE total_spent > 1000;
 
 ### トリガー: `CREATE TRIGGER`
 
-データベースイベントに応答してコードを自動的に実行します。
+| 操作 | 構文 |
+| --- | --- |
+| データベースイベントに応答してコードを自動的に実行します。 | `SELECT name FROM sqlite_schema WHERE type = 'trigger';` |
 
 ```sql
 -- INSERT 時のトリガー
@@ -564,7 +484,11 @@ DROP TRIGGER IF EXISTS update_user_count;
 
 ### 日付と時刻の関数
 
-組み込みの SQLite 関数を使用して、日付と時刻の操作を処理します。
+<!-- quick: SELECT date('now'); -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 組み込みの SQLite 関数を使用して、日付と時刻の操作を処理します。 | `SELECT date('now');` |
 
 ```sql
 -- 現在の日付/時刻
@@ -584,7 +508,9 @@ SELECT strftime('%w', 'now'); -- 曜日
 
 ### 文字列関数
 
-さまざまな文字列操作でテキストデータを操作します。
+| 操作 | 構文 |
+| --- | --- |
+| さまざまな文字列操作でテキストデータを操作します。 | `SELECT upper(name) FROM users;` |
 
 ```sql
 -- 文字列操作
@@ -603,7 +529,9 @@ SELECT replace(phone, '-', '') FROM users;
 
 ### 数値関数
 
-数学的な操作と計算を実行します。
+| 操作 | 構文 |
+| --- | --- |
+| 数学的な操作と計算を実行します。 | `SELECT round(3.14159, 2);` |
 
 ```sql
 -- 数学関数
@@ -619,7 +547,9 @@ GROUP BY department;
 
 ### 条件付きロジック：`CASE`
 
-SQL クエリ内で条件付きロジックを実装します。
+| 操作 | 構文 |
+| --- | --- |
+| SQL クエリ内で条件付きロジックを実装します。 | `SELECT coalesce(name, 'Guest') FROM users;` |
 
 ```sql
 -- 単純な CASE ステートメント
@@ -641,7 +571,9 @@ WHERE CASE WHEN category = 'Electronics' THEN price < 1000
 
 ### トランザクション制御
 
-SQLite トランザクションは完全に ACID 準拠であり、信頼性の高いデータ操作を保証します。
+| 操作 | 構文 |
+| --- | --- |
+| SQLite トランザクションは完全に ACID 準拠であり、信頼性の高いデータ操作を保証します。 | `BEGIN TRANSACTION;` |
 
 ```sql
 -- 基本的なトランザクション
@@ -666,27 +598,23 @@ COMMIT;
 
 ### ロックと並行性
 
-データ整合性のためにデータベースロックと並行アクセスを管理します。
-
-```sql
--- ロック状態の確認
-PRAGMA locking_mode;
-
--- より良い並行性のための WAL モードの設定
-PRAGMA journal_mode = WAL;
-
--- ロック待機のためのビジータイムアウト
-PRAGMA busy_timeout = 5000;
-
--- 現在のデータベース接続の確認
-.databases
-```
+| 操作 | 構文 |
+| --- | --- |
+| ロック状態の確認 | `PRAGMA locking_mode;` |
+| より良い並行性のための WAL モードの設定 | `PRAGMA journal_mode = WAL;` |
+| ロック待機のためのビジータイムアウト | `PRAGMA busy_timeout = 5000;` |
+| 現在のデータベース接続の確認 | `.databases` |
 
 ## SQLite コマンドラインツール
 
 ### データベースコマンド：`.help`
 
-利用可能なドットコマンドの SQLite コマンドラインヘルプとドキュメントにアクセスします。
+<!-- quick: .tables -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 利用可能なすべてのコマンドを表示 | `.help` |
+| 現在の設定を表示 | `.show` |
 
 ```bash
 # 利用可能なすべてのコマンドを表示
@@ -700,7 +628,9 @@ PRAGMA busy_timeout = 5000;
 
 ### インポート/エクスポート：`.import` / `.export`
 
-SQLite と外部ファイル間でさまざまな形式でデータを転送します。
+| 操作 | 構文 |
+| --- | --- |
+| SQLite と外部ファイル間でさまざまな形式でデータを転送します。 | `.import --csv data.csv users` |
 
 ```bash
 # CSVファイルのインポート
@@ -716,7 +646,13 @@ SELECT * FROM users;
 
 ### スキーマ管理：`.schema` / `.tables`
 
-開発およびデバッグのために、データベース構造とテーブル定義を調べます。
+<!-- quick: .schema users -->
+
+| 操作 | 構文 |
+| --- | --- |
+| すべてのテーブルを表示 | `.tables` |
+| 特定のテーブルのスキーマを表示 | `.schema users` |
+| すべてのスキーマを表示 | `.schema` |
 
 ```bash
 # すべてのテーブルを表示
@@ -733,7 +669,11 @@ PRAGMA table_info(users);
 
 ### 出力フォーマット：`.mode`
 
-コマンドラインインターフェースでのクエリ結果の表示方法を制御します。
+| 操作 | 構文 |
+| --- | --- |
+| 列幅の設定 | `.width 10 15 20` |
+| ファイルからSQLを読み込む | `.read script.sql` |
+| データベースファイルの変更 | `.open another_database.db` |
 
 ```bash
 # さまざまな出力モード
@@ -763,7 +703,11 @@ SELECT * FROM users;
 
 ### データベース設定：`PRAGMA`
 
-最適化と構成のためにプラグマステートメントを通じて SQLite の動作を制御します。
+| 操作 | 構文 |
+| --- | --- |
+| 外部キー制約の有効化 | `PRAGMA foreign_keys = ON;` |
+| セキュア削除モードの設定 | `PRAGMA secure_delete = ON;` |
+| 整合性のチェック | `PRAGMA foreign_key_check;` |
 
 ```sql
 -- データベース情報
@@ -788,24 +732,21 @@ PRAGMA foreign_key_check;
 
 ### セキュリティ設定
 
-セキュリティ関連のデータベースオプションと制約を構成します。
-
-```sql
--- 外部キー制約の有効化
-PRAGMA foreign_keys = ON;
-
--- セキュア削除モード
-PRAGMA secure_delete = ON;
-
--- 整合性のチェック
-PRAGMA integrity_check;
-```
+| 操作 | 構文 |
+| --- | --- |
+| 外部キー制約の有効化 | `PRAGMA foreign_keys = ON;` |
+| セキュア削除モード | `PRAGMA secure_delete = ON;` |
+| 整合性のチェック | `PRAGMA integrity_check;` |
 
 ## インストールとセットアップ
 
 ### ダウンロードとインストール
 
-オペレーティングシステム用に SQLite ツールをダウンロードし、コマンドラインインターフェースをセットアップします。
+| 操作 | 構文 |
+| --- | --- |
+| Ubuntu/Debian | `sudo apt-get install sqlite3` |
+| macOS (Homebrewを使用) | `brew install sqlite` |
+| インストールの確認 | `sqlite3 --version` |
 
 ```bash
 # sqlite.orgからダウンロード
@@ -824,7 +765,9 @@ sqlite3 --version
 
 ### 最初のデータベースの作成
 
-SQLite データベースファイルを作成し、簡単なコマンドを使用してデータ操作を開始します。
+| 操作 | 構文 |
+| --- | --- |
+| SQLite データベースファイルを作成し、簡単なコマンドを使用してデータ操作を開始します。 | `sqlite3 myapp.db` |
 
 ```bash
 # 新しいデータベースの作成
@@ -843,7 +786,9 @@ VALUES ('John Doe', 'john@example.com');
 
 ### プログラミング言語との統合
 
-組み込みライブラリまたはサードパーティライブラリを通じて、さまざまなプログラミング言語で SQLite を使用します。
+| 操作 | 構文 |
+| --- | --- |
+| 組み込みライブラリまたはサードパーティライブラリを通じて、さまざまなプログラミング言語で SQLite を使用します。 | `sqlite3.connect("myapp.db")` |
 
 ```python
 # Python（組み込み sqlite3 モジュール）
@@ -870,11 +815,11 @@ $stmt = $pdo->query('SELECT * FROM users');
 
 ## 関連リンク
 
-- <router-link to="/database">データベース チートシート</router-link>
-- <router-link to="/mysql">MySQL チートシート</router-link>
-- <router-link to="/postgresql">PostgreSQL チートシート</router-link>
-- <router-link to="/mongodb">MongoDB チートシート</router-link>
-- <router-link to="/redis">Redis チートシート</router-link>
-- <router-link to="/python">Python チートシート</router-link>
-- <router-link to="/javascript">JavaScript チートシート</router-link>
-- <router-link to="/devops">DevOps チートシート</router-link>
+- [データベース チートシート](./database.md)
+- [MySQL チートシート](./mysql.md)
+- [PostgreSQL チートシート](./postgresql.md)
+- [MongoDB チートシート](./mongodb.md)
+- [Redis チートシート](./redis.md)
+- [Python チートシート](./python.md)
+- [JavaScript チートシート](./javascript.md)
+- [DevOps チートシート](./devops.md)

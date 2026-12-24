@@ -1,84 +1,57 @@
 ---
+reference: syntax
 title: 'SQL Commands Cheat Sheet | LabEx'
-description: 'SQL commands cheat sheet for database work. Quick reference for CREATE, SELECT, INSERT, UPDATE, DELETE, JOIN, GROUP BY, indexes, transactions, users, backups, and SQL best practices.'
+description: 'Select, filter and join rows in SQL. The examples use a users table and an orders table linked by orders.user_id.'
 pdfUrl: '/cheatsheets/pdf/database-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-SQL Commands Cheat Sheet
-</base-title>
+# SQL Commands Cheat Sheet
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/learn/database">Practice SQL Commands with Hands-On Labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Use this SQL commands cheat sheet as a practical reference for database creation, table design, data queries, joins, aggregations, indexes, transactions, user permissions, backups, and query optimization across relational database systems.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Practice SQL Commands with Hands-On Labs](https://labex.io/learn/database)
+>
+> Use this SQL commands cheat sheet as a practical reference for database creation, table design, data queries, joins, aggregations, indexes, transactions, user permissions, backups, and query optimization across relational database systems.
 
 ## Database Creation & Management
 
 ### Create Database: `CREATE DATABASE`
 
-Create a new database for storing your data.
+| Task | Syntax |
+| --- | --- |
+| Create a new database | `CREATE DATABASE company_db;` |
+| Create database with character set | `CREATE DATABASE company_db CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;` |
+| Use the database | `USE company_db;` |
 
-```sql
--- Create a new database
-CREATE DATABASE company_db;
--- Create database with character set
-CREATE DATABASE company_db
-CHARACTER SET utf8mb4
-COLLATE utf8mb4_general_ci;
--- Use the database
-USE company_db;
-```
+:::quiz database-create-1
+What does `CREATE DATABASE company_db` do?
 
-<BaseQuiz id="database-create-1" correct="A">
-  <template #question>
-    What does <code>CREATE DATABASE company_db</code> do?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Creates a new empty database named company_db</BaseQuizOption>
-  <BaseQuizOption value="B">Creates a table in the database</BaseQuizOption>
-  <BaseQuizOption value="C">Deletes the database</BaseQuizOption>
-  <BaseQuizOption value="D">Backs up the database</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>CREATE DATABASE</code> creates a new, empty database. After creation, you need to use <code>USE</code> to select it and then create tables within it.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [x] Creates a new empty database named company_db
+- [ ] Creates a table in the database
+- [ ] Deletes the database
+- [ ] Backs up the database
+
+`CREATE DATABASE` creates a new, empty database. After creation, you need to use `USE` to select it and then create tables within it.
+:::
 
 ### Show Databases: `SHOW DATABASES`
 
-List all available databases on the server.
-
-```sql
--- List all databases
-SHOW DATABASES;
--- Show database information
-SELECT SCHEMA_NAME FROM
-INFORMATION_SCHEMA.SCHEMATA;
--- Show current database
-SELECT DATABASE();
-```
+| Task | Syntax |
+| --- | --- |
+| List all databases | `SHOW DATABASES;` |
+| Show database information | `SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA;` |
+| Show current database | `SELECT DATABASE();` |
 
 ### Drop Database: `DROP DATABASE`
 
-Delete an entire database permanently.
-
-```sql
--- Drop database (be careful!)
-DROP DATABASE old_company_db;
--- Drop database if it exists
-DROP DATABASE IF EXISTS old_company_db;
-```
+| Task | Syntax |
+| --- | --- |
+| Drop database (be careful!) | `DROP DATABASE old_company_db;` |
+| Drop database if it exists | `DROP DATABASE IF EXISTS old_company_db;` |
 
 ### Backup Database: `mysqldump`
 
-Create backup copies of your database.
+| Task | Syntax |
+| --- | --- |
+| Create backup copies of your database. | `mysqldump -u root -p mydb > backup.sql` |
 
 ```sql
 -- Command line backup
@@ -89,37 +62,26 @@ mysql -u username -p database_name < backup.sql
 
 ### Database Users: `CREATE USER`
 
-Manage database user accounts and permissions.
-
-```sql
--- Create new user
-CREATE USER 'newuser'@'localhost' IDENTIFIED BY
-'password';
--- Grant privileges
-GRANT SELECT, INSERT ON company_db.* TO
-'newuser'@'localhost';
--- Show user privileges
-SHOW GRANTS FOR 'newuser'@'localhost';
-```
+| Task | Syntax |
+| --- | --- |
+| Create new user | `CREATE USER 'newuser'@'localhost' IDENTIFIED BY 'password';` |
+| Grant privileges | `GRANT SELECT, INSERT ON company_db.* TO 'newuser'@'localhost';` |
+| Show user privileges | `SHOW GRANTS FOR 'newuser'@'localhost';` |
 
 ### Database Information: `INFORMATION_SCHEMA`
 
-Query database metadata and structure information.
-
-```sql
--- Show all tables
-SELECT TABLE_NAME FROM
-INFORMATION_SCHEMA.TABLES
-WHERE TABLE_SCHEMA = 'company_db';
--- Show table columns
-DESCRIBE employees;
-```
+| Task | Syntax |
+| --- | --- |
+| Show all tables | `SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = 'company_db';` |
+| Show table columns | `DESCRIBE employees;` |
 
 ## Table Structure & Info
 
 ### Create Table: `CREATE TABLE`
 
-Define new tables with columns and data types.
+| Task | Syntax |
+| --- | --- |
+| Define new tables with columns and data types. | `CREATE TABLE users (id INT PRIMARY KEY, name VARCHAR(80));` |
 
 ```sql
 -- Basic table creation
@@ -139,58 +101,40 @@ SHOW COLUMNS FROM employees;
 
 ### Alter Table: `ALTER TABLE`
 
-Modify existing table structure and columns.
+| Task | Syntax |
+| --- | --- |
+| Add new column | `ALTER TABLE employees ADD COLUMN phone VARCHAR(15);` |
+| Modify column type | `ALTER TABLE employees MODIFY COLUMN salary DECIMAL(12,2);` |
+| Drop column | `ALTER TABLE employees DROP COLUMN phone;` |
+| Rename table | `RENAME TABLE employees TO staff;` |
 
-```sql
--- Add new column
-ALTER TABLE employees ADD
-COLUMN phone VARCHAR(15);
--- Modify column type
-ALTER TABLE employees MODIFY
-COLUMN salary DECIMAL(12,2);
--- Drop column
-ALTER TABLE employees DROP
-COLUMN phone;
--- Rename table
-RENAME TABLE employees TO staff;
-```
+:::quiz database-alter-1
+What does `ALTER TABLE employees ADD COLUMN phone VARCHAR(15)` do?
 
-<BaseQuiz id="database-alter-1" correct="C">
-  <template #question>
-    What does <code>ALTER TABLE employees ADD COLUMN phone VARCHAR(15)</code> do?
-  </template>
-  
-  <BaseQuizOption value="A">Deletes the phone column</BaseQuizOption>
-  <BaseQuizOption value="B">Modifies the phone column</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Adds a new column named phone to the employees table</BaseQuizOption>
-  <BaseQuizOption value="D">Renames the table</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>ALTER TABLE ... ADD COLUMN</code> adds a new column to an existing table. The new column will be added with the specified data type and will be NULL for existing rows unless you specify a default value.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Deletes the phone column
+- [ ] Modifies the phone column
+- [x] Adds a new column named phone to the employees table
+- [ ] Renames the table
+
+`ALTER TABLE ... ADD COLUMN` adds a new column to an existing table. The new column will be added with the specified data type and will be NULL for existing rows unless you specify a default value.
+:::
 
 ### Table Information: `SHOW`
 
-Get detailed information about tables and their properties.
-
-```sql
--- Show all tables
-SHOW TABLES;
--- Show table structure
-SHOW CREATE TABLE employees;
--- Show table status
-SHOW TABLE STATUS LIKE
-'employees';
--- Count rows in table
-SELECT COUNT(*) FROM employees;
-```
+| Task | Syntax |
+| --- | --- |
+| Show all tables | `SHOW TABLES;` |
+| Show table structure | `SHOW CREATE TABLE employees;` |
+| Show table status | `SHOW TABLE STATUS LIKE 'employees';` |
+| Count rows in table | `SELECT COUNT(*) FROM employees;` |
 
 ## Data Manipulation & CRUD Operations
 
 ### Insert Data: `INSERT INTO`
 
-Add new records to your tables.
+| Task | Syntax |
+| --- | --- |
+| Add new records to your tables. | `INSERT INTO users (id, name) VALUES (1, 'Ada');` |
 
 ```sql
 -- Insert single record
@@ -212,7 +156,10 @@ SELECT * FROM employees WHERE department =
 
 ### Update Data: `UPDATE`
 
-Modify existing records in tables.
+| Task | Syntax |
+| --- | --- |
+| Update single record | `UPDATE employees SET salary = 85000.00, department = 'Senior Engineering' WHERE id = 1;` |
+| Update with JOIN | `UPDATE employees e JOIN departments d ON e.department = d.name SET e.salary = e.salary + d.bonus;` |
 
 ```sql
 -- Update single record
@@ -231,7 +178,10 @@ SET e.salary = e.salary + d.bonus;
 
 ### Delete Data: `DELETE FROM`
 
-Remove records from tables.
+| Task | Syntax |
+| --- | --- |
+| Delete specific records | `DELETE FROM employees WHERE department = 'Temporary';` |
+| Truncate table (faster for all records) | `TRUNCATE TABLE temp_employees;` |
 
 ```sql
 -- Delete specific records
@@ -246,7 +196,9 @@ TRUNCATE TABLE temp_employees;
 
 ### Replace Data: `REPLACE INTO`
 
-Insert or update records based on primary key.
+| Task | Syntax |
+| --- | --- |
+| Insert or update records based on primary key. | `REPLACE INTO users (id, name) VALUES (1, 'Ada');` |
 
 ```sql
 -- Replace record (insert or update)
@@ -263,114 +215,76 @@ ON DUPLICATE KEY UPDATE salary = VALUES(salary);
 
 ### Basic SELECT: `SELECT`
 
-Retrieve data from database tables.
+<!-- quick: SELECT id, name FROM users; -->
 
-```sql
--- Select all columns
-SELECT * FROM employees;
--- Select specific columns
-SELECT name, email, salary FROM employees;
--- Select with alias
-SELECT name AS employee_name, salary AS
-annual_salary
-FROM employees;
--- Select distinct values
-SELECT DISTINCT department FROM employees;
-```
+| Task | Syntax |
+| --- | --- |
+| Select all columns | `SELECT * FROM employees;` |
+| Select specific columns | `SELECT name, email, salary FROM employees;` |
+| Select with alias | `SELECT name AS employee_name, salary AS annual_salary FROM employees;` |
+| Select distinct values | `SELECT DISTINCT department FROM employees;` |
 
 ### Filtering Data: `WHERE`
 
-Apply conditions to filter query results.
+<!-- quick: SELECT * FROM users WHERE id = 1; -->
 
-```sql
--- Basic conditions
-SELECT * FROM employees WHERE salary > 70000;
--- Multiple conditions
-SELECT * FROM employees
-WHERE department = 'Engineering' AND salary > 75000;
--- Pattern matching
-SELECT * FROM employees WHERE name LIKE 'John%';
-```
+| Task | Syntax |
+| --- | --- |
+| Basic conditions | `SELECT * FROM employees WHERE salary > 70000;` |
+| Multiple conditions | `SELECT * FROM employees WHERE department = 'Engineering' AND salary > 75000;` |
+| Pattern matching | `SELECT * FROM employees WHERE name LIKE 'John%';` |
+| Range queries | `SELECT * FROM employees WHERE hire_date BETWEEN '2023-01-01' AND '2023-12-31';` |
 
-<BaseQuiz id="database-where-1" correct="C">
-  <template #question>
-    What does <code>LIKE 'John%'</code> match in a WHERE clause?
-  </template>
-  
-  <BaseQuizOption value="A">Only exact matches to "John"</BaseQuizOption>
-  <BaseQuizOption value="B">Values ending with "John"</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Values starting with "John"</BaseQuizOption>
-  <BaseQuizOption value="D">Values containing "John" anywhere</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>%</code> wildcard in SQL matches any sequence of characters. <code>LIKE 'John%'</code> matches any value that starts with "John", such as "John", "Johnny", "Johnson", etc.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz database-where-1
+What does `LIKE 'John%'` match in a WHERE clause?
 
-```sql
--- Range queries
-SELECT * FROM employees
-WHERE hire_date BETWEEN '2023-01-01' AND '2023-12-
-31';
-```
+- [ ] Only exact matches to "John"
+- [ ] Values ending with "John"
+- [x] Values starting with "John"
+- [ ] Values containing "John" anywhere
+
+The `%` wildcard in SQL matches any sequence of characters. `LIKE 'John%'` matches any value that starts with "John", such as "John", "Johnny", "Johnson", etc.
+:::
 
 ### Sorting Data: `ORDER BY`
 
-Sort query results in ascending or descending order.
+<!-- quick: SELECT * FROM users ORDER BY name; -->
 
-```sql
--- Sort by single column
-SELECT * FROM employees ORDER BY salary DESC;
--- Sort by multiple columns
-SELECT * FROM employees
-ORDER BY department ASC, salary DESC;
--- Sort with LIMIT
-SELECT * FROM employees
-ORDER BY hire_date DESC LIMIT 10;
-```
+| Task | Syntax |
+| --- | --- |
+| Sort by single column | `SELECT * FROM employees ORDER BY salary DESC;` |
+| Sort by multiple columns | `SELECT * FROM employees ORDER BY department ASC, salary DESC;` |
+| Sort with LIMIT | `SELECT * FROM employees ORDER BY hire_date DESC LIMIT 10;` |
 
 ### Limiting Results: `LIMIT`
 
-Control the number of records returned.
+<!-- quick: SELECT * FROM users LIMIT 10; -->
 
-```sql
--- Limit number of results
-SELECT * FROM employees LIMIT 5;
--- Pagination with OFFSET
-SELECT * FROM employees
-ORDER BY id LIMIT 10 OFFSET 20;
--- Top N results
-SELECT * FROM employees
-ORDER BY salary DESC LIMIT 5;
-```
+| Task | Syntax |
+| --- | --- |
+| Limit number of results | `SELECT * FROM employees LIMIT 5;` |
+| Pagination with OFFSET | `SELECT * FROM employees ORDER BY id LIMIT 10 OFFSET 20;` |
+| Top N results | `SELECT * FROM employees ORDER BY salary DESC LIMIT 5;` |
 
 ## Advanced Querying
 
 ### Aggregate Functions: `COUNT`, `SUM`, `AVG`
 
-Perform calculations on groups of data.
+<!-- quick: SELECT COUNT(*) FROM users; -->
 
-```sql
--- Count records
-SELECT COUNT(*) FROM employees;
--- Sum and average
-SELECT SUM(salary) as total_payroll, AVG(salary) as
-avg_salary
-FROM employees;
--- Group statistics
-SELECT department, COUNT(*) as employee_count,
-AVG(salary) as avg_salary
-FROM employees GROUP BY department;
--- Having clause for group filtering
-SELECT department, COUNT(*) as count
-FROM employees
-GROUP BY department
-HAVING COUNT(*) > 5;
-```
+| Task | Syntax |
+| --- | --- |
+| Count records | `SELECT COUNT(*) FROM employees;` |
+| Sum and average | `SELECT SUM(salary) as total_payroll, AVG(salary) as avg_salary FROM employees;` |
+| Group statistics | `SELECT department, COUNT(*) as employee_count, AVG(salary) as avg_salary FROM employees GROUP BY department;` |
+| Having clause for group filtering | `SELECT department, COUNT(*) as count FROM employees GROUP BY department HAVING COUNT(*) > 5;` |
 
 ### Subqueries: Nested Queries
 
-Use queries within other queries for complex operations.
+| Task | Syntax |
+| --- | --- |
+| Subquery in WHERE clause | `SELECT * FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);` |
+| Subquery with IN | `SELECT * FROM employees WHERE department IN ( SELECT name FROM departments WHERE budget > 100000 );` |
 
 ```sql
 -- Subquery in WHERE clause
@@ -392,7 +306,12 @@ WHERE salary > (
 
 ### Table Joins: `JOIN`
 
-Combine data from multiple tables.
+<!-- quick: SELECT u.name FROM users u JOIN orders o ON u.id = o.user_id; -->
+
+| Task | Syntax |
+| --- | --- |
+| Inner join | `SELECT e.name, e.salary, d.department_name FROM employees e INNER JOIN departments d ON e.department = d.id;` |
+| Left join | `SELECT e.name, d.department_name FROM employees e LEFT JOIN departments d ON e.department = d.id;` |
 
 ```sql
 -- Inner join
@@ -412,49 +331,26 @@ LEFT JOIN projects p ON e.id = p.employee_id;
 
 ### Window Functions: Advanced Analytics
 
-Perform calculations across related rows.
-
-```sql
--- Row numbering
-SELECT name, salary,
-    ROW_NUMBER() OVER (ORDER BY salary DESC) as rank
-FROM employees;
--- Running totals
-SELECT name, salary,
-    SUM(salary) OVER (ORDER BY hire_date) as
-running_total
-FROM employees;
--- Partition by groups
-SELECT name, department, salary,
-    AVG(salary) OVER (PARTITION BY department) as
-dept_avg
-FROM employees;
-```
+| Task | Syntax |
+| --- | --- |
+| Row numbering | `SELECT name, salary, ROW_NUMBER() OVER (ORDER BY salary DESC) as rank FROM employees;` |
+| Running totals | `SELECT name, salary, SUM(salary) OVER (ORDER BY hire_date) as running_total FROM employees;` |
+| Partition by groups | `SELECT name, department, salary, AVG(salary) OVER (PARTITION BY department) as dept_avg FROM employees;` |
 
 ## Database Constraints & Integrity
 
 ### Primary Keys: `PRIMARY KEY`
 
-Ensure unique identification for each record.
-
-```sql
--- Single column primary key
-CREATE TABLE employees (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100)
-);
--- Composite primary key
-CREATE TABLE order_items (
-    order_id INT,
-    product_id INT,
-    quantity INT,
-    PRIMARY KEY (order_id, product_id)
-);
-```
+| Task | Syntax |
+| --- | --- |
+| Single column primary key | `CREATE TABLE employees ( id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) );` |
+| Composite primary key | `CREATE TABLE order_items ( order_id INT, product_id INT, quantity INT, PRIMARY KEY (order_id, product_id) );` |
 
 ### Foreign Keys: `FOREIGN KEY`
 
-Maintain referential integrity between tables.
+| Task | Syntax |
+| --- | --- |
+| Maintain referential integrity between tables. | `FOREIGN KEY (user_id) REFERENCES users(id)` |
 
 ```sql
 -- Add foreign key constraint
@@ -472,99 +368,60 @@ departments(id);
 
 ### Unique Constraints: `UNIQUE`
 
-Prevent duplicate values in columns.
-
-```sql
--- Unique constraint on single column
-ALTER TABLE employees
-ADD CONSTRAINT unique_email UNIQUE (email);
--- Composite unique constraint
-ALTER TABLE employees
-ADD CONSTRAINT unique_name_dept UNIQUE (name,
-department);
-```
+| Task | Syntax |
+| --- | --- |
+| Unique constraint on single column | `ALTER TABLE employees ADD CONSTRAINT unique_email UNIQUE (email);` |
+| Composite unique constraint | `ALTER TABLE employees ADD CONSTRAINT unique_name_dept UNIQUE (name, department);` |
 
 ### Check Constraints: `CHECK`
 
-Enforce business rules and data validation.
-
-```sql
--- Simple check constraint
-ALTER TABLE employees
-ADD CONSTRAINT check_salary CHECK (salary > 0);
--- Complex check constraint
-ALTER TABLE employees
-ADD CONSTRAINT check_age
-CHECK (YEAR(CURDATE()) - YEAR(birth_date) >= 18);
-```
+| Task | Syntax |
+| --- | --- |
+| Simple check constraint | `ALTER TABLE employees ADD CONSTRAINT check_salary CHECK (salary > 0);` |
+| Complex check constraint | `ALTER TABLE employees ADD CONSTRAINT check_age CHECK (YEAR(CURDATE()) - YEAR(birth_date) >= 18);` |
 
 ## Database Performance & Optimization
 
 ### Indexes: `CREATE INDEX`
 
-Speed up data retrieval with database indexes.
-
-```sql
--- Create index on single column
-CREATE INDEX idx_employee_name ON
-employees(name);
--- Composite index
-CREATE INDEX idx_dept_salary ON
-employees(department, salary);
--- Unique index
-CREATE UNIQUE INDEX idx_employee_email ON
-employees(email);
--- Show table indexes
-SHOW INDEX FROM employees;
-```
+| Task | Syntax |
+| --- | --- |
+| Create index on single column | `CREATE INDEX idx_employee_name ON employees(name);` |
+| Composite index | `CREATE INDEX idx_dept_salary ON employees(department, salary);` |
+| Unique index | `CREATE UNIQUE INDEX idx_employee_email ON employees(email);` |
+| Show table indexes | `SHOW INDEX FROM employees;` |
 
 ### Query Optimization: `EXPLAIN`
 
-Analyze and optimize query performance.
-
-```sql
--- Analyze query execution plan
-EXPLAIN SELECT * FROM employees WHERE salary >
-75000;
--- Detailed analysis
-EXPLAIN ANALYZE SELECT e.name, d.department_name
-FROM employees e
-JOIN departments d ON e.department = d.id;
-```
+| Task | Syntax |
+| --- | --- |
+| Analyze query execution plan | `EXPLAIN SELECT * FROM employees WHERE salary > 75000;` |
+| Detailed analysis | `EXPLAIN ANALYZE SELECT e.name, d.department_name FROM employees e JOIN departments d ON e.department = d.id;` |
 
 ### Performance Monitoring
 
-Monitor database performance and identify bottlenecks.
-
-```sql
--- Show running processes
-SHOW PROCESSLIST;
--- Show database status
-SHOW STATUS LIKE 'Slow_queries';
--- Query cache information
-SHOW STATUS LIKE 'Qcache%';
-```
+| Task | Syntax |
+| --- | --- |
+| Show running processes | `SHOW PROCESSLIST;` |
+| Show database status | `SHOW STATUS LIKE 'Slow_queries';` |
+| Query cache information | `SHOW STATUS LIKE 'Qcache%';` |
 
 ### Database Maintenance
 
-Regular maintenance tasks for optimal performance.
-
-```sql
--- Table optimization
-OPTIMIZE TABLE employees;
--- Analyze table statistics
-ANALYZE TABLE employees;
--- Check table integrity
-CHECK TABLE employees;
--- Repair table if needed
-REPAIR TABLE employees;
-```
+| Task | Syntax |
+| --- | --- |
+| Table optimization | `OPTIMIZE TABLE employees;` |
+| Analyze table statistics | `ANALYZE TABLE employees;` |
+| Check table integrity | `CHECK TABLE employees;` |
+| Repair table if needed | `REPAIR TABLE employees;` |
 
 ## Data Import/Export
 
 ### Import Data: `LOAD DATA`
 
-Import data from external files into database tables.
+| Task | Syntax |
+| --- | --- |
+| Import data from external files into database tables. | `LOAD DATA LOCAL INFILE 'data.csv' INTO TABLE users FIELDS TERMINATED BY ',';` |
 
 ```sql
 -- Import from CSV file
@@ -580,7 +437,9 @@ INTO TABLE employees (name, email, salary);
 
 ### Export Data: `SELECT INTO`
 
-Export query results to external files.
+| Task | Syntax |
+| --- | --- |
+| Export query results to external files. | `SELECT * FROM users INTO OUTFILE '/tmp/users.csv' FIELDS TERMINATED BY ',';` |
 
 ```sql
 -- Export to CSV file
@@ -596,22 +455,17 @@ database_name table_name
 
 ### Data Migration: Between Databases
 
-Move data between different database systems.
-
-```sql
--- Create table from existing structure
-CREATE TABLE employees_backup LIKE employees;
--- Copy data between tables
-INSERT INTO employees_backup SELECT * FROM
-employees;
--- Migrate with conditions
-INSERT INTO new_employees
-SELECT * FROM old_employees WHERE active = 1;
-```
+| Task | Syntax |
+| --- | --- |
+| Create table from existing structure | `CREATE TABLE employees_backup LIKE employees;` |
+| Copy data between tables | `INSERT INTO employees_backup SELECT * FROM employees;` |
+| Migrate with conditions | `INSERT INTO new_employees SELECT * FROM old_employees WHERE active = 1;` |
 
 ### Bulk Operations
 
-Handle large-scale data operations efficiently.
+| Task | Syntax |
+| --- | --- |
+| Handle large-scale data operations efficiently. | `INSERT INTO users (id, name) VALUES (1, 'Ada'), (2, 'Sam');` |
 
 ```sql
 -- Bulk insert with INSERT IGNORE
@@ -627,40 +481,27 @@ department = 'Sales';
 
 ### User Management: `CREATE USER`
 
-Create and manage database user accounts.
-
-```sql
--- Create user with password
-CREATE USER 'app_user'@'localhost' IDENTIFIED BY
-'secure_password';
--- Create user for specific host
-CREATE USER 'remote_user'@'192.168.1.%' IDENTIFIED
-BY 'password';
--- Drop user
-DROP USER 'old_user'@'localhost';
-```
+| Task | Syntax |
+| --- | --- |
+| Create user with password | `CREATE USER 'app_user'@'localhost' IDENTIFIED BY 'secure_password';` |
+| Create user for specific host | `CREATE USER 'remote_user'@'192.168.1.%' IDENTIFIED BY 'password';` |
+| Drop user | `DROP USER 'old_user'@'localhost';` |
 
 ### Permissions: `GRANT` & `REVOKE`
 
-Control access to database objects and operations.
-
-```sql
--- Grant specific privileges
-GRANT SELECT, INSERT ON company_db.employees TO
-'app_user'@'localhost';
--- Grant all privileges
-GRANT ALL PRIVILEGES ON company_db.* TO
-'admin_user'@'localhost';
--- Revoke privileges
-REVOKE INSERT ON company_db.employees FROM
-'app_user'@'localhost';
--- Show user grants
-SHOW GRANTS FOR 'app_user'@'localhost';
-```
+| Task | Syntax |
+| --- | --- |
+| Grant specific privileges | `GRANT SELECT, INSERT ON company_db.employees TO 'app_user'@'localhost';` |
+| Grant all privileges | `GRANT ALL PRIVILEGES ON company_db.* TO 'admin_user'@'localhost';` |
+| Revoke privileges | `REVOKE INSERT ON company_db.employees FROM 'app_user'@'localhost';` |
+| Show user grants | `SHOW GRANTS FOR 'app_user'@'localhost';` |
 
 ### Database Roles
 
-Organize permissions using database roles.
+| Task | Syntax |
+| --- | --- |
+| Create role (MySQL 8.0+) | `CREATE ROLE 'app_read_role', 'app_write_role';` |
+| Assign role to user | `GRANT 'app_read_role' TO 'readonly_user'@'localhost';` |
 
 ```sql
 -- Create role (MySQL 8.0+)
@@ -675,7 +516,9 @@ GRANT 'app_read_role' TO 'readonly_user'@'localhost';
 
 ### SQL Injection Prevention
 
-Protect against common security vulnerabilities.
+| Task | Syntax |
+| --- | --- |
+| Protect against common security vulnerabilities. | `SELECT * FROM users WHERE id = ?;` |
 
 ```sql
 -- Use prepared statements (application level)
@@ -690,7 +533,9 @@ Protect against common security vulnerabilities.
 
 ### MySQL Installation
 
-Popular open-source relational database.
+| Task | Syntax |
+| --- | --- |
+| Popular open-source relational database. | `sudo apt install mysql-server` |
 
 ```bash
 # Ubuntu/Debian
@@ -705,7 +550,9 @@ sudo mysql_secure_installation
 
 ### PostgreSQL Installation
 
-Advanced open-source relational database.
+| Task | Syntax |
+| --- | --- |
+| Advanced open-source relational database. | `sudo apt install postgresql` |
 
 ```bash
 # Ubuntu/Debian
@@ -722,7 +569,10 @@ PASSWORD 'mypassword';
 
 ### SQLite Setup
 
-Lightweight file-based database.
+| Task | Syntax |
+| --- | --- |
+| Install SQLite | `sudo apt install sqlite3` |
+| Create database file | `sqlite3 mydatabase.db` |
 
 ```bash
 # Install SQLite
@@ -740,7 +590,9 @@ sqlite3 mydatabase.db
 
 ### MySQL Configuration
 
-Key MySQL configuration parameters.
+| Task | Syntax |
+| --- | --- |
+| Key MySQL configuration parameters. | `SHOW VARIABLES LIKE 'max_connections';` |
 
 ```sql
 -- my.cnf configuration file
@@ -757,7 +609,10 @@ SHOW STATUS LIKE 'Connections';
 
 ### Connection Management
 
-Manage database connections and pooling.
+| Task | Syntax |
+| --- | --- |
+| Show current connections | `SHOW PROCESSLIST;` |
+| Kill specific connection | `KILL CONNECTION 123;` |
 
 ```sql
 -- Show current connections
@@ -771,7 +626,9 @@ SET SESSION interactive_timeout = 600;
 
 ### Backup Configuration
 
-Set up automated database backups.
+| Task | Syntax |
+| --- | --- |
+| Set up automated database backups. | `mysqldump --single-transaction -u root -p mydb > backup.sql` |
 
 ```bash
 # Automated backup script
@@ -785,7 +642,9 @@ backup_$DATE.sql
 
 ### Monitoring & Logging
 
-Monitor database activity and performance.
+| Task | Syntax |
+| --- | --- |
+| Monitor database activity and performance. | `SHOW PROCESSLIST;` |
 
 ```sql
 -- Point-in-time recovery setup
@@ -806,7 +665,10 @@ GROUP BY table_schema;
 
 ### Query Writing Best Practices
 
-Write clean, efficient, and readable SQL queries.
+| Task | Syntax |
+| --- | --- |
+| Use meaningful table aliases | `SELECT e.name, d.department_name FROM employees e JOIN departments d ON e.dept_id = d.id;` |
+| Specify column names instead of SELECT * | `SELECT name, email, salary FROM employees;` |
 
 ```sql
 -- Use meaningful table aliases
@@ -826,28 +688,19 @@ CURRENT_TIMESTAMP
 
 ### Performance Optimization Tips
 
-Optimize queries for better database performance.
-
-```sql
--- Use indexes on frequently queried columns
-CREATE INDEX idx_employee_dept ON
-employees(department);
--- Limit result sets when possible
-SELECT name FROM employees WHERE active = 1 LIMIT
-100;
--- Use EXISTS instead of IN for subqueries
-SELECT * FROM customers c
-WHERE EXISTS (SELECT 1 FROM orders o WHERE
-o.customer_id = c.id);
-```
+| Task | Syntax |
+| --- | --- |
+| Use indexes on frequently queried columns | `CREATE INDEX idx_employee_dept ON employees(department);` |
+| Limit result sets when possible | `SELECT name FROM employees WHERE active = 1 LIMIT 100;` |
+| Use EXISTS instead of IN for subqueries | `SELECT * FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id);` |
 
 ## Relevant Links
 
-- <router-link to="/mysql">MySQL Cheat Sheet</router-link>
-- <router-link to="/postgresql">PostgreSQL Cheat Sheet</router-link>
-- <router-link to="/sqlite">SQLite Cheat Sheet</router-link>
-- <router-link to="/mongodb">MongoDB Cheat Sheet</router-link>
-- <router-link to="/redis">Redis Cheat Sheet</router-link>
-- <router-link to="/python">Python Cheat Sheet</router-link>
-- <router-link to="/javascript">JavaScript Cheat Sheet</router-link>
-- <router-link to="/devops">DevOps Cheat Sheet</router-link>
+- [MySQL Cheat Sheet](./mysql.md)
+- [PostgreSQL Cheat Sheet](./postgresql.md)
+- [SQLite Cheat Sheet](./sqlite.md)
+- [MongoDB Cheat Sheet](./mongodb.md)
+- [Redis Cheat Sheet](./redis.md)
+- [Python Cheat Sheet](./python.md)
+- [JavaScript Cheat Sheet](./javascript.md)
+- [DevOps Cheat Sheet](./devops.md)

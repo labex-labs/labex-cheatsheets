@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Nmap Commands Cheat Sheet | LabEx'
 description: 'Nmap commands cheat sheet for network scanning. Quick reference for host discovery, port scans, service detection, OS detection, NSE scripts, output formats, and security auditing.'
 pdfUrl: '/cheatsheets/pdf/nmap-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Nmap Commands Cheat Sheet
-</base-title>
+# Nmap Commands Cheat Sheet
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/learn/nmap">Practice Nmap Commands with Hands-On Labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Use this Nmap commands cheat sheet as a quick reference for network discovery, TCP and UDP port scans, service/version detection, OS fingerprinting, timing controls, NSE scripts, vulnerability checks, output formats, and practical security auditing workflows.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Practice Nmap Commands with Hands-On Labs](https://labex.io/learn/nmap)
+>
+> Use this Nmap commands cheat sheet as a quick reference for network discovery, TCP and UDP port scans, service/version detection, OS fingerprinting, timing controls, NSE scripts, vulnerability checks, output formats, and practical security auditing workflows.
 
 ## Installation & Setup
 
@@ -85,20 +77,16 @@ nmap 192.168.1.1 192.168.1.5
 192.168.1.10
 ```
 
-<BaseQuiz id="nmap-scan-1" correct="A">
-  <template #question>
-    What does a basic <code>nmap 192.168.1.1</code> scan do by default?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Scans the 1000 most common TCP ports</BaseQuizOption>
-  <BaseQuizOption value="B">Scans all 65535 ports</BaseQuizOption>
-  <BaseQuizOption value="C">Only performs host discovery</BaseQuizOption>
-  <BaseQuizOption value="D">Scans only port 80</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    By default, Nmap scans the 1000 most common TCP ports. To scan all ports, use <code>-p-</code>, or specify specific ports with <code>-p 80,443,22</code>.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-scan-1
+What does a basic `nmap 192.168.1.1` scan do by default?
+
+- [x] Scans the 1000 most common TCP ports
+- [ ] Scans all 65535 ports
+- [ ] Only performs host discovery
+- [ ] Scans only port 80
+
+By default, Nmap scans the 1000 most common TCP ports. To scan all ports, use `-p-`, or specify specific ports with `-p 80,443,22`.
+:::
 
 ### Network Range Scan
 
@@ -143,20 +131,16 @@ nmap -Pn 192.168.1.1
 nmap -PE 192.168.1.0/24
 ```
 
-<BaseQuiz id="nmap-ping-1" correct="A">
-  <template #question>
-    What does <code>nmap -sn</code> do?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Performs host discovery only, without port scanning</BaseQuizOption>
-  <BaseQuizOption value="B">Scans all ports on the target</BaseQuizOption>
-  <BaseQuizOption value="C">Performs a stealth scan</BaseQuizOption>
-  <BaseQuizOption value="D">Scans UDP ports only</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>-sn</code> flag tells Nmap to perform host discovery (ping scan) only, without scanning ports. This is useful for quickly identifying which hosts are online on a network.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-ping-1
+What does `nmap -sn` do?
+
+- [x] Performs host discovery only, without port scanning
+- [ ] Scans all ports on the target
+- [ ] Performs a stealth scan
+- [ ] Scans UDP ports only
+
+The `-sn` flag tells Nmap to perform host discovery (ping scan) only, without scanning ports. This is useful for quickly identifying which hosts are online on a network.
+:::
 
 ### TCP Ping Techniques
 
@@ -180,20 +164,18 @@ Use UDP packets for host discovery.
 nmap -PU53,67,68,137 192.168.1.0/24
 ```
 
-<BaseQuiz id="nmap-udp-1" correct="B">
-  <template #question>
-    Why might you use UDP ping instead of ICMP ping?
-  </template>
-  
-  <BaseQuizOption value="A">UDP ping is always faster</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Some networks block ICMP but allow UDP packets</BaseQuizOption>
-  <BaseQuizOption value="C">UDP ping scans ports automatically</BaseQuizOption>
-  <BaseQuizOption value="D">UDP ping works only on local networks</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    UDP ping can be useful when ICMP is blocked by firewalls. Many networks allow UDP packets to common ports (like DNS port 53) even when ICMP is filtered, making UDP ping effective for host discovery.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-udp-1
+Why might you use UDP ping instead of ICMP ping?
+
+- [ ] UDP ping is always faster
+- [x] Some networks block ICMP but allow UDP packets
+- [ ] UDP ping scans ports automatically
+- [ ] UDP ping works only on local networks
+
+UDP ping can be useful when ICMP is blocked by firewalls. Many networks allow UDP packets to common ports (like DNS port 53) even when ICMP is filtered, making UDP ping effective for host discovery.
+:::
+
+```bash
 # UDP ping to default ports
 nmap -PU 192.168.1.0/24
 ```
@@ -699,11 +681,11 @@ nmap --host-timeout 10m 192.168.1.0/24
 
 ## Relevant Links
 
-- <router-link to="/wireshark">Wireshark Cheat Sheet</router-link>
-- <router-link to="/kali">Kali Commands Cheat Sheet</router-link>
-- <router-link to="/cybersecurity">Cybersecurity Cheat Sheet</router-link>
-- <router-link to="/linux">Ubuntu Commands Cheat Sheet</router-link>
-- <router-link to="/shell">Bash Commands Cheat Sheet</router-link>
-- <router-link to="/network">Network Cheat Sheet</router-link>
-- <router-link to="/devops">DevOps Cheat Sheet</router-link>
-- <router-link to="/docker">Docker Commands Cheat Sheet</router-link>
+- [Wireshark Cheat Sheet](./wireshark.md)
+- [Kali Commands Cheat Sheet](./kali.md)
+- [Cybersecurity Cheat Sheet](./cybersecurity.md)
+- [Ubuntu Commands Cheat Sheet](./linux.md)
+- [Bash Commands Cheat Sheet](./shell.md)
+- [Network Cheat Sheet](./linux.md#network-operations)
+- [DevOps Cheat Sheet](./devops.md)
+- [Docker Commands Cheat Sheet](./docker.md)

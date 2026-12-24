@@ -1,605 +1,401 @@
 ---
+reference: commands
 title: 'Aide-mémoire des commandes Git | LabEx'
-description: 'Aide-mémoire des commandes Git pour le contrôle de version. Référence rapide pour git init, clone, add, commit, branch, merge, rebase, remote, stash, log, reset et les workflows GitHub.'
+description: 'Vérifiez vos modifications avant un commit, comparez les branches et consultez l’historique. Retirez un fichier de l’index sans perdre vos modifications.'
 pdfUrl: '/cheatsheets/pdf/git-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Aide-mémoire des commandes Git
-</base-title>
+# Aide-mémoire des commandes Git
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/fr/learn/git">Pratiquer les commandes Git avec des labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Utilisez cet aide-mémoire des commandes Git comme référence rapide pour les tâches courantes de contrôle de version. Il couvre la configuration de dépôt, le staging, les commits, les branches, les merges, les rebases, les remotes, les stashes, l’historique, les commandes d’annulation et les workflows GitHub.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Pratiquer les commandes Git avec des labs](https://labex.io/fr/learn/git)
+>
+> Utilisez cet aide-mémoire des commandes Git comme référence rapide pour les tâches courantes de contrôle de version. Il couvre la configuration de dépôt, le staging, les commits, les branches, les merges, les rebases, les remotes, les stashes, l’historique, les commandes d’annulation et les workflows GitHub.
 
 ## Configuration et Initialisation du Dépôt
 
 ### Initialiser le Dépôt : `git init`
 
-Créer un nouveau dépôt Git dans le répertoire courant.
-
-```bash
-# Initialiser un nouveau dépôt
-git init
-# Initialiser dans un nouveau répertoire
-git init project-name
-# Initialiser un dépôt "bare" (sans répertoire de travail)
-git init --bare
-# Utiliser un répertoire de modèles personnalisé
-git init --template=path
-```
+| Commande | Action |
+| --- | --- |
+| `git init` | Initialiser un nouveau dépôt |
+| `git init project-name` | Initialiser dans un nouveau répertoire |
+| `git init --bare` | Initialiser un dépôt "bare" (sans répertoire de travail) |
+| `git init --template=path` | Utiliser un répertoire de modèles personnalisé |
 
 ### Cloner un Dépôt : `git clone`
 
-Créer une copie locale d'un dépôt distant.
-
-```bash
-# Cloner via HTTPS
-git clone https://github.com/user/repo.git
-# Cloner via SSH
-git clone git@github.com:user/repo.git
-# Cloner avec un nom personnalisé
-git clone repo.git local-name
-# Clonage superficiel (dernier commit seulement)
-git clone --depth 1 repo.git
-```
+| Commande | Action |
+| --- | --- |
+| `git clone https://github.com/user/repo.git` | Cloner via HTTPS |
+| `git clone git@github.com:user/repo.git` | Cloner via SSH |
+| `git clone repo.git local-name` | Cloner avec un nom personnalisé |
+| `git clone --depth 1 repo.git` | Clonage superficiel (dernier commit seulement) |
 
 ### Configuration Globale : `git config`
 
-Configurer les informations utilisateur et les préférences globalement.
-
-```bash
-git config --global user.name "Your Name"
-git config --global user.email "your.email@example.com"
-git config --global init.defaultBranch main
-# Afficher tous les paramètres de configuration
-git config --list
-```
+| Commande | Action |
+| --- | --- |
+| `git config --global user.name "Your Name"` | Nom de l’auteur |
+| `git config --global user.email "your.email@example.com"` | E-mail de l’auteur |
+| `git config --global init.defaultBranch main` | Branche par défaut |
+| `git config --list` | Afficher tous les paramètres de configuration |
 
 ### Configuration Locale : `git config --local`
 
-Configurer les paramètres spécifiques au dépôt.
-
-```bash
-# Définir pour le dépôt courant seulement
-git config user.name "Project Name"
-# Email spécifique au projet
-git config user.email "project@example.com"
-```
+| Commande | Action |
+| --- | --- |
+| `git config user.name "Project Name"` | Définir pour le dépôt courant seulement |
+| `git config user.email "project@example.com"` | Email spécifique au projet |
 
 ### Gestion des Distants : `git remote`
 
-Gérer les connexions aux dépôts distants.
-
-```bash
-# Ajouter un distant
-git remote add origin https://github.com/user/repo.git
-# Lister tous les distants avec URLs
-git remote -v
-# Afficher les informations détaillées du distant
-git remote show origin
-# Renommer un distant
-git remote rename origin upstream
-# Supprimer un distant
-git remote remove upstream
-```
+| Commande | Action |
+| --- | --- |
+| `git remote add origin https://github.com/user/repo.git` | Ajouter un distant |
+| `git remote -v` | Lister tous les distants avec URLs |
+| `git remote show origin` | Afficher les informations détaillées du distant |
+| `git remote rename origin upstream` | Renommer un distant |
+| `git remote remove upstream` | Supprimer un distant |
 
 ### Stockage des Identifiants : `git config credential`
 
-Stocker les identifiants d'authentification pour éviter les connexions répétées.
-
-```bash
-# Mettre en cache pendant 15 minutes
-git config --global credential.helper cache
-# Stocker de manière permanente
-git config --global credential.helper store
-# Mettre en cache pendant 1 heure
-git config --global credential.helper 'cache --timeout=3600'
-```
+| Commande | Action |
+| --- | --- |
+| `git config --global credential.helper cache` | Mettre en cache pendant 15 minutes |
+| `git config --global credential.helper store` | Stockage en clair |
+| `git config --global credential.helper 'cache --timeout=3600'` | Mettre en cache pendant 1 heure |
 
 ## Informations et Statut du Dépôt
 
 ### Vérifier le Statut : `git status`
 
-Afficher l'état actuel du répertoire de travail et de la zone de staging.
+<!-- quick: git status -sb -->
 
-```bash
-# Informations de statut complètes
-git status
-# Format de statut court
-git status -s
-# Format lisible par machine
-git status --porcelain
-# Afficher également les fichiers ignorés
-git status --ignored
-```
+| Commande | Action |
+| --- | --- |
+| `git status` | Informations de statut complètes |
+| `git status -s` | Format de statut court |
+| `git status --porcelain` | Format lisible par machine |
+| `git status --ignored` | Afficher également les fichiers ignorés |
 
 ### Voir les Différences : `git diff`
 
-Afficher les changements entre différents états du dépôt.
+<!-- quick: git diff -->
 
-```bash
-# Changements dans le répertoire de travail vs staging
-git diff
-# Changements dans staging vs dernier commit
-git diff --staged
-# Tous les changements non validés
-git diff HEAD
-# Changements dans un fichier spécifique
-git diff file.txt
-```
+| Commande | Action |
+| --- | --- |
+| `git diff` | Changements dans le répertoire de travail vs staging |
+| `git diff --staged` | Changements dans staging vs dernier commit |
+| `git diff HEAD` | Tous les changements non validés |
+| `git diff file.txt` | Changements dans un fichier spécifique |
 
 ### Voir l'Historique : `git log`
 
-Afficher l'historique des commits et la chronologie du dépôt.
+<!-- quick: git log --oneline -10 -->
 
-```bash
-# Historique complet des commits
-git log
-# Format condensé sur une seule ligne
-git log --oneline
-# Afficher les 5 derniers commits
-git log -5
-# Graphique visuel des branches
-git log --graph --all
-```
+| Commande | Action |
+| --- | --- |
+| `git log` | Historique complet des commits |
+| `git log --oneline` | Format condensé sur une seule ligne |
+| `git log -5` | Afficher les 5 derniers commits |
+| `git log --graph --all` | Graphique visuel des branches |
 
 ## Mise en Staging et Validation (Commit)
 
 ### Mettre en Staging les Fichiers : `git add`
 
-Ajouter des changements à la zone de staging pour le prochain commit.
-
-```bash
-# Mettre en staging un fichier spécifique
-git add file.txt
-# Mettre en staging tous les changements dans le répertoire courant
-git add .
-# Mettre en staging tous les changements (y compris les suppressions)
-git add -A
-# Mettre en staging tous les fichiers JavaScript
-git add *.js
-# Staging interactif (mode patch)
-git add -p
-```
+| Commande | Action |
+| --- | --- |
+| `git add file.txt` | Mettre en staging un fichier spécifique |
+| `git add .` | Mettre en staging tous les changements dans le répertoire courant |
+| `git add -A` | Mettre en staging tous les changements (y compris les suppressions) |
+| `git add *.js` | Mettre en staging tous les fichiers JavaScript |
+| `git add -p` | Staging interactif (mode patch) |
 
 ### Valider les Changements : `git commit`
 
-Sauvegarder les changements mis en staging dans le dépôt avec un message descriptif.
+| Commande | Action |
+| --- | --- |
+| `git commit -m "Add user authentication"` | Commit avec message |
+| `git commit -a -m "Update docs"` | Mettre en staging et valider les fichiers modifiés |
+| `git commit --amend` | Modifier le dernier commit |
+| `git commit --no-edit --amend` | Modifier sans changer le message |
 
-```bash
-# Commit avec message
-git commit -m "Add user authentication"
-# Mettre en staging et valider les fichiers modifiés
-git commit -a -m "Update docs"
-# Modifier le dernier commit
-git commit --amend
-# Modifier sans changer le message
-git commit --no-edit --amend
-```
+:::quiz git-commit-1
+Que fait `git commit -m "message"` ?
 
-<BaseQuiz id="git-commit-1" correct="A">
-  <template #question>
-    Que fait <code>git commit -m "message"</code> ?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Crée un nouveau commit avec le message spécifié</BaseQuizOption>
-  <BaseQuizOption value="B">Met en staging tous les changements dans le répertoire de travail</BaseQuizOption>
-  <BaseQuizOption value="C">Pousse les changements vers le dépôt distant</BaseQuizOption>
-  <BaseQuizOption value="D">Crée une nouvelle branche</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    La commande <code>git commit -m</code> crée un nouveau commit avec les changements mis en staging et les sauvegarde dans l'historique du dépôt avec le message fourni. Elle ne pousse pas vers le distant et ne crée pas de branches.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [x] Crée un nouveau commit avec le message spécifié
+- [ ] Met en staging tous les changements dans le répertoire de travail
+- [ ] Pousse les changements vers le dépôt distant
+- [ ] Crée une nouvelle branche
+
+La commande `git commit -m` crée un nouveau commit avec les changements mis en staging et les sauvegarde dans l'historique du dépôt avec le message fourni. Elle ne pousse pas vers le distant et ne crée pas de branches.
+:::
 
 ### Retirer du Staging : `git reset`
 
-Retirer des fichiers de la zone de staging ou annuler des commits.
+<!-- quick: git restore --staged README.md -->
 
-```bash
-# Retirer du staging un fichier spécifique
-git reset file.txt
-# Retirer du staging tous les fichiers
-git reset
-# Annuler le dernier commit, garder les changements en staging
-git reset --soft HEAD~1
-# Annuler le dernier commit, jeter les changements
-git reset --hard HEAD~1
-```
+| Commande | Action |
+| --- | --- |
+| `git reset file.txt` | Retirer du staging un fichier spécifique |
+| `git reset` | Retirer du staging tous les fichiers |
+| `git reset --soft HEAD~1` | Annuler le dernier commit, garder les changements en staging |
+| `git reset --hard HEAD~1` | Annuler le dernier commit, jeter les changements |
 
 ### Jeter les Changements : `git checkout` / `git restore`
 
-Rétablir les changements du répertoire de travail à l'état validé le plus récent.
-
-```bash
-# Jeter les changements dans un fichier (ancienne syntaxe)
-git checkout -- file.txt
-# Jeter les changements dans un fichier (nouvelle syntaxe)
-git restore file.txt
-# Retirer du staging un fichier (nouvelle syntaxe)
-git restore --staged file.txt
-# Jeter tous les changements non validés
-git checkout .
-```
+| Commande | Action |
+| --- | --- |
+| `git checkout -- file.txt` | Jeter les changements dans un fichier (ancienne syntaxe) |
+| `git restore file.txt` | Jeter les changements dans un fichier (nouvelle syntaxe) |
+| `git restore --staged file.txt` | Retirer du staging un fichier (nouvelle syntaxe) |
+| `git checkout .` | Jeter tous les changements non validés |
 
 ## Opérations sur les Branches
 
 ### Lister les Branches : `git branch`
 
-Visualiser et gérer les branches du dépôt.
+<!-- quick: git branch -a -->
 
-```bash
-# Lister les branches locales
-git branch
-# Lister toutes les branches (locales et distantes)
-git branch -a
-# Lister uniquement les branches distantes
-git branch -r
-# Afficher le dernier commit sur chaque branche
-git branch -v
-```
+| Commande | Action |
+| --- | --- |
+| `git branch` | Lister les branches locales |
+| `git branch -a` | Lister toutes les branches (locales et distantes) |
+| `git branch -r` | Lister uniquement les branches distantes |
+| `git branch -v` | Afficher le dernier commit sur chaque branche |
 
 ### Créer et Changer : `git checkout` / `git switch`
 
-Créer de nouvelles branches et basculer entre elles.
+<!-- quick: git switch -c feature/login -->
 
-```bash
-# Créer et basculer vers une nouvelle branche
-git checkout -b feature-branch
-# Créer et basculer (nouvelle syntaxe)
-git switch -c feature-branch
-# Basculer vers une branche existante
-git checkout main
-# Basculer vers une branche existante (nouvelle syntaxe)
-git switch main
-```
+| Commande | Action |
+| --- | --- |
+| `git checkout -b feature-branch` | Créer et basculer vers une nouvelle branche |
+| `git switch -c feature-branch` | Créer et basculer (nouvelle syntaxe) |
+| `git checkout main` | Basculer vers une branche existante |
+| `git switch main` | Basculer vers une branche existante (nouvelle syntaxe) |
 
-<BaseQuiz id="git-branch-1" correct="B">
-  <template #question>
-    Que fait <code>git checkout -b feature-branch</code> ?
-  </template>
-  
-  <BaseQuizOption value="A">Supprime la branche feature-branch</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Crée une nouvelle branche appelée feature-branch et bascule dessus</BaseQuizOption>
-  <BaseQuizOption value="C">Fusionne feature-branch dans la branche courante</BaseQuizOption>
-  <BaseQuizOption value="D">Affiche l'historique des commits de feature-branch</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Le drapeau <code>-b</code> crée une nouvelle branche, et <code>checkout</code> bascule dessus. Cette commande combine les deux opérations : créer la branche et basculer immédiatement dessus.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz git-branch-1
+Que fait `git checkout -b feature-branch` ?
+
+- [ ] Supprime la branche feature-branch
+- [x] Crée une nouvelle branche appelée feature-branch et bascule dessus
+- [ ] Fusionne feature-branch dans la branche courante
+- [ ] Affiche l'historique des commits de feature-branch
+
+Le drapeau `-b` crée une nouvelle branche, et `checkout` bascule dessus. Cette commande combine les deux opérations : créer la branche et basculer immédiatement dessus.
+:::
 
 ### Fusionner les Branches : `git merge`
 
-Combiner les changements provenant de différentes branches.
-
-```bash
-# Fusionner feature-branch dans la branche courante
-git merge feature-branch
-# Fusion forcée (sans fast-forward)
-git merge --no-ff feature-branch
-# Compacter les commits avant la fusion
-git merge --squash feature-branch
-```
+| Commande | Action |
+| --- | --- |
+| `git merge feature-branch` | Fusionner feature-branch dans la branche courante |
+| `git merge --no-ff feature-branch` | Fusion forcée (sans fast-forward) |
+| `git merge --squash feature-branch` | Compacter les commits avant la fusion |
 
 ### Supprimer les Branches : `git branch -d`
 
-Supprimer les branches qui ne sont plus nécessaires.
-
-```bash
-# Supprimer une branche fusionnée
-git branch -d feature-branch
-# Supprimer de force une branche non fusionnée
-git branch -D feature-branch
-# Supprimer une branche distante
-git push origin --delete feature-branch
-```
+| Commande | Action |
+| --- | --- |
+| `git branch -d feature-branch` | Supprimer une branche fusionnée |
+| `git branch -D feature-branch` | Supprimer de force une branche non fusionnée |
+| `git push origin --delete feature-branch` | Supprimer une branche distante |
 
 ## Opérations sur les Dépôts Distants
 
 ### Récupérer les Mises à Jour : `git fetch`
 
-Télécharger les changements du dépôt distant sans les fusionner.
+<!-- quick: git fetch origin -->
 
-```bash
-# Récupérer depuis le distant par défaut
-git fetch
-# Récupérer depuis un distant spécifique
-git fetch origin
-# Récupérer depuis tous les distants
-git fetch --all
-# Récupérer une branche spécifique
-git fetch origin main
-```
+| Commande | Action |
+| --- | --- |
+| `git fetch` | Récupérer depuis le distant par défaut |
+| `git fetch origin` | Récupérer depuis un distant spécifique |
+| `git fetch --all` | Récupérer depuis tous les distants |
+| `git fetch origin main` | Récupérer une branche spécifique |
 
 ### Tirer les Changements : `git pull`
 
-Télécharger et fusionner les changements du dépôt distant.
+| Commande | Action |
+| --- | --- |
+| `git pull` | Tirer depuis la branche de suivi |
+| `git pull origin main` | Tirer depuis une branche distante spécifique |
+| `git pull --rebase` | Tirer avec rebase au lieu de merge |
+| `git pull --ff-only` | Fast-forward seulement, pas de commits de fusion |
 
-```bash
-# Tirer depuis la branche de suivi
-git pull
-# Tirer depuis une branche distante spécifique
-git pull origin main
-# Tirer avec rebase au lieu de merge
-git pull --rebase
-# Fast-forward seulement, pas de commits de fusion
-git pull --ff-only
-```
+:::quiz git-pull-1
+Quelle est la différence entre `git fetch` et `git pull` ?
 
-<BaseQuiz id="git-pull-1" correct="C">
-  <template #question>
-    Quelle est la différence entre <code>git fetch</code> et <code>git pull</code> ?
-  </template>
-  
-  <BaseQuizOption value="A">Il n'y a pas de différence ; ils font la même chose</BaseQuizOption>
-  <BaseQuizOption value="B">git fetch pousse les changements, git pull télécharge les changements</BaseQuizOption>
-  <BaseQuizOption value="C" correct>git fetch télécharge les changements sans fusionner, git pull télécharge et fusionne les changements</BaseQuizOption>
-  <BaseQuizOption value="D">git fetch fonctionne avec les dépôts locaux, git pull fonctionne avec les dépôts distants</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>git fetch</code> télécharge les changements depuis le dépôt distant mais ne les fusionne pas dans votre branche courante. <code>git pull</code> effectue les deux opérations : il récupère les changements puis les fusionne dans votre branche courante.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Il n'y a pas de différence ; ils font la même chose
+- [ ] git fetch pousse les changements, git pull télécharge les changements
+- [x] git fetch télécharge les changements sans fusionner, git pull télécharge et fusionne les changements
+- [ ] git fetch fonctionne avec les dépôts locaux, git pull fonctionne avec les dépôts distants
+
+`git fetch` télécharge les changements depuis le dépôt distant mais ne les fusionne pas dans votre branche courante. `git pull` effectue les deux opérations : il récupère les changements puis les fusionne dans votre branche courante.
+:::
 
 ### Pousser les Changements : `git push`
 
-Téléverser les commits locaux vers le dépôt distant.
+| Commande | Action |
+| --- | --- |
+| `git push` | Pousser vers la branche de suivi |
+| `git push origin main` | Pousser vers une branche distante spécifique |
+| `git push -u origin feature` | Pousser et définir le suivi amont (upstream) |
+| `git push --force-with-lease` | Pousser de force en toute sécurité |
 
-```bash
-# Pousser vers la branche de suivi
-git push
-# Pousser vers une branche distante spécifique
-git push origin main
-# Pousser et définir le suivi amont (upstream)
-git push -u origin feature
-# Pousser de force en toute sécurité
-git push --force-with-lease
-```
+:::quiz git-push-1
+Que fait `git push -u origin feature` ?
 
-<BaseQuiz id="git-push-1" correct="D">
-  <template #question>
-    Que fait <code>git push -u origin feature</code> ?
-  </template>
-  
-  <BaseQuizOption value="A">Supprime la branche feature du distant</BaseQuizOption>
-  <BaseQuizOption value="B">Tire les changements depuis la branche feature</BaseQuizOption>
-  <BaseQuizOption value="C">Fusionne la branche feature dans main</BaseQuizOption>
-  <BaseQuizOption value="D" correct>Pousse la branche feature vers origin et configure le suivi</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Le drapeau <code>-u</code> (ou <code>--set-upstream</code>) pousse la branche vers le dépôt distant et configure le suivi, afin que les futures commandes <code>git push</code> et <code>git pull</code> sachent quelle branche distante utiliser.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Supprime la branche feature du distant
+- [ ] Tire les changements depuis la branche feature
+- [ ] Fusionne la branche feature dans main
+- [x] Pousse la branche feature vers origin et configure le suivi
+
+Le drapeau `-u` (ou `--set-upstream`) pousse la branche vers le dépôt distant et configure le suivi, afin que les futures commandes `git push` et `git pull` sachent quelle branche distante utiliser.
+:::
 
 ### Suivre les Branches Distantes : `git branch --track`
 
-Configurer le suivi entre les branches locales et distantes.
-
-```bash
-# Configurer le suivi
-git branch --set-upstream-to=origin/main main
-# Suivre une branche distante
-git checkout -b local-branch origin/remote-branch
-```
+| Commande | Action |
+| --- | --- |
+| `git branch --set-upstream-to=origin/main main` | Configurer le suivi |
+| `git checkout -b local-branch origin/remote-branch` | Suivre une branche distante |
 
 ## Stashing et Stockage Temporaire
 
 ### Stasher les Changements : `git stash`
 
-Sauvegarder temporairement les changements non validés pour une utilisation ultérieure.
-
-```bash
-# Stasher les changements courants
-git stash
-# Stasher avec un message
-git stash save "Work in progress on feature X"
-# Inclure les fichiers non suivis
-git stash -u
-# Stasher uniquement les changements non mis en staging
-git stash --keep-index
-```
+| Commande | Action |
+| --- | --- |
+| `git stash` | Stasher les changements courants |
+| `git stash save "Work in progress on feature X"` | Stasher avec un message |
+| `git stash -u` | Inclure les fichiers non suivis |
+| `git stash --keep-index` | Stasher uniquement les changements non mis en staging |
 
 ### Lister les Stashes : `git stash list`
 
-Visualiser tous les stashes sauvegardés.
+<!-- quick: git stash list -->
 
-```bash
-# Afficher tous les stashes
-git stash list
-# Afficher les changements dans le dernier stash
-git stash show
-# Afficher les changements dans un stash spécifique
-git stash show stash@{1}
-```
+| Commande | Action |
+| --- | --- |
+| `git stash list` | Afficher tous les stashes |
+| `git stash show` | Afficher les changements dans le dernier stash |
+| `git stash show stash@{1}` | Afficher les changements dans un stash spécifique |
 
 ### Appliquer les Stashes : `git stash apply`
 
-Restaurer les changements précédemment stashés.
+| Commande | Action |
+| --- | --- |
+| `git stash apply` | Appliquer le dernier stash |
+| `git stash apply stash@{1}` | Appliquer un stash spécifique |
+| `git stash pop` | Appliquer et supprimer le dernier stash |
+| `git stash drop` | Supprimer le dernier stash |
+| `git stash branch new-branch stash@{1}` | Créer une branche à partir d'un stash |
+| `git stash clear` | Supprimer tous les stashes |
 
-```bash
-# Appliquer le dernier stash
-git stash apply
-# Appliquer un stash spécifique
-git stash apply stash@{1}
-# Appliquer et supprimer le dernier stash
-git stash pop
-# Supprimer le dernier stash
-git stash drop
-# Créer une branche à partir d'un stash
-git stash branch new-branch stash@{1}
-# Supprimer tous les stashes
-git stash clear
-```
+:::quiz git-stash-1
+Quelle est la différence entre `git stash apply` et `git stash pop` ?
 
-<BaseQuiz id="git-stash-1" correct="B">
-  <template #question>
-    Quelle est la différence entre <code>git stash apply</code> et <code>git stash pop</code> ?
-  </template>
-  
-  <BaseQuizOption value="A">git stash apply supprime le stash, git stash pop le conserve</BaseQuizOption>
-  <BaseQuizOption value="B" correct>git stash apply conserve le stash, git stash pop le supprime après application</BaseQuizOption>
-  <BaseQuizOption value="C">git stash apply fonctionne avec les dépôts distants, git stash pop fonctionne localement</BaseQuizOption>
-  <BaseQuizOption value="D">Il n'y a pas de différence ; ils font la même chose</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>git stash apply</code> restaure les changements stashés mais conserve le stash dans la liste. <code>git stash pop</code> applique le stash puis le supprime de la liste des stashes, ce qui est utile lorsque vous n'avez plus besoin du stash.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] git stash apply supprime le stash, git stash pop le conserve
+- [x] git stash apply conserve le stash, git stash pop le supprime après application
+- [ ] git stash apply fonctionne avec les dépôts distants, git stash pop fonctionne localement
+- [ ] Il n'y a pas de différence ; ils font la même chose
+
+`git stash apply` restaure les changements stashés mais conserve le stash dans la liste. `git stash pop` applique le stash puis le supprime de la liste des stashes, ce qui est utile lorsque vous n'avez plus besoin du stash.
+:::
 
 ## Analyse de l'Historique et du Log
 
 ### Voir l'Historique des Commits : `git log`
 
-Explorer l'historique du dépôt avec diverses options de formatage.
-
-```bash
-# Historique visuel des branches
-git log --oneline --graph --all
-# Commits par un auteur spécifique
-git log --author="John Doe"
-# Commits récents
-git log --since="2 weeks ago"
-# Rechercher dans les messages de commit
-git log --grep="bug fix"
-```
+| Commande | Action |
+| --- | --- |
+| `git log --oneline --graph --all` | Historique visuel des branches |
+| `git log --author="John Doe"` | Commits par un auteur spécifique |
+| `git log --since="2 weeks ago"` | Commits récents |
+| `git log --grep="bug fix"` | Rechercher dans les messages de commit |
 
 ### Blâme et Annotation : `git blame`
 
-Voir qui a modifié chaque ligne d'un fichier en dernier.
-
-```bash
-# Afficher l'auteur ligne par ligne
-git blame file.txt
-# Blâmer des lignes spécifiques
-git blame -L 10,20 file.txt
-# Alternative à blame
-git annotate file.txt
-```
+| Commande | Action |
+| --- | --- |
+| `git blame file.txt` | Afficher l'auteur ligne par ligne |
+| `git blame -L 10,20 file.txt` | Blâmer des lignes spécifiques |
+| `git annotate file.txt` | Alternative à blame |
 
 ### Rechercher dans le Dépôt : `git grep`
 
-Rechercher des motifs de texte à travers l'historique du dépôt.
-
-```bash
-# Rechercher du texte dans les fichiers suivis
-git grep "function"
-# Rechercher avec les numéros de ligne
-git grep -n "TODO"
-# Rechercher dans les fichiers en staging
-git grep --cached "bug"
-```
+| Commande | Action |
+| --- | --- |
+| `git grep "function"` | Rechercher du texte dans les fichiers suivis |
+| `git grep -n "TODO"` | Rechercher avec les numéros de ligne |
+| `git grep --cached "bug"` | Rechercher dans les fichiers en staging |
 
 ### Détails du Commit : `git show`
 
-Afficher des informations détaillées sur des commits spécifiques.
-
-```bash
-# Afficher les détails du dernier commit
-git show
-# Afficher le commit précédent
-git show HEAD~1
-# Afficher un commit spécifique par hash
-git show abc123
-# Afficher le commit avec les statistiques de fichiers
-git show --stat
-```
+| Commande | Action |
+| --- | --- |
+| `git show` | Afficher les détails du dernier commit |
+| `git show HEAD~1` | Afficher le commit précédent |
+| `git show abc123` | Afficher un commit spécifique par hash |
+| `git show --stat` | Afficher le commit avec les statistiques de fichiers |
 
 ## Annuler les Changements et Éditer l'Historique
 
 ### Revert des Commits : `git revert`
 
-Créer de nouveaux commits qui annulent les changements précédents en toute sécurité.
-
-```bash
-# Revert du dernier commit
-git revert HEAD
-# Revert d'un commit spécifique
-git revert abc123
-# Revert d'une plage de commits
-git revert HEAD~3..HEAD
-# Revert sans commit automatique
-git revert --no-commit abc123
-```
+| Commande | Action |
+| --- | --- |
+| `git revert HEAD` | Revert du dernier commit |
+| `git revert abc123` | Revert d'un commit spécifique |
+| `git revert HEAD~3..HEAD` | Revert d'une plage de commits |
+| `git revert --no-commit abc123` | Revert sans commit automatique |
 
 ### Réinitialiser l'Historique : `git reset`
 
-Déplacer le pointeur de branche et modifier éventuellement le répertoire de travail.
-
-```bash
-# Annuler le commit, garder les changements en staging
-git reset --soft HEAD~1
-# Annuler le commit et le staging
-git reset --mixed HEAD~1
-# Annuler le commit, le staging et le répertoire de travail
-git reset --hard HEAD~1
-```
+| Commande | Action |
+| --- | --- |
+| `git reset --soft HEAD~1` | Annuler le commit, garder les changements en staging |
+| `git reset --mixed HEAD~1` | Annuler le commit et le staging |
+| `git reset --hard HEAD~1` | Annuler le commit, le staging et le répertoire de travail |
 
 ### Rebase Interactif : `git rebase -i`
 
-Éditer, réordonner ou compacter interactivement des commits.
-
-```bash
-# Rebase interactif des 3 derniers commits
-git rebase -i HEAD~3
-# Rebase de la branche courante sur main
-git rebase -i main
-# Continuer après résolution des conflits
-git rebase --continue
-# Annuler l'opération de rebase
-git rebase --abort
-```
+| Commande | Action |
+| --- | --- |
+| `git rebase -i HEAD~3` | Rebase interactif des 3 derniers commits |
+| `git rebase -i main` | Rebase de la branche courante sur main |
+| `git rebase --continue` | Continuer après résolution des conflits |
+| `git rebase --abort` | Annuler l'opération de rebase |
 
 ### Cherry-pick : `git cherry-pick`
 
-Appliquer des commits spécifiques provenant d'autres branches.
-
-```bash
-# Appliquer un commit spécifique à la branche courante
-git cherry-pick abc123
-# Appliquer une plage de commits
-git cherry-pick abc123..def456
-# Cherry-pick sans valider
-git cherry-pick -n abc123
-```
+| Commande | Action |
+| --- | --- |
+| `git cherry-pick abc123` | Appliquer un commit spécifique à la branche courante |
+| `git cherry-pick abc123..def456` | Appliquer une plage de commits |
+| `git cherry-pick -n abc123` | Cherry-pick sans valider |
 
 ## Résolution des Conflits
 
 ### Conflits de Fusion : Processus de Résolution
 
-Étapes pour résoudre les conflits lors des opérations de fusion.
-
-```bash
-# Vérifier les fichiers en conflit
-git status
-# Marquer le conflit comme résolu
-git add resolved-file.txt
-# Terminer la fusion
-git commit
-# Annuler la fusion et revenir à l'état précédent
-git merge --abort
-```
+| Commande | Action |
+| --- | --- |
+| `git status` | Vérifier les fichiers en conflit |
+| `git add resolved-file.txt` | Marquer le conflit comme résolu |
+| `git commit` | Terminer la fusion |
+| `git merge --abort` | Annuler la fusion et revenir à l'état précédent |
 
 ### Outils de Fusion : `git mergetool`
 
-Lancer des outils externes pour aider à résoudre visuellement les conflits.
-
-```bash
-# Lancer l'outil de fusion par défaut
-git mergetool
-# Définir l'outil de fusion par défaut
-git config --global merge.tool vimdiff
-# Utiliser un outil spécifique pour cette fusion
-git mergetool --tool=meld
-```
+| Commande | Action |
+| --- | --- |
+| `git mergetool` | Lancer l'outil de fusion par défaut |
+| `git config --global merge.tool vimdiff` | Définir l'outil de fusion par défaut |
+| `git mergetool --tool=meld` | Utiliser un outil spécifique pour cette fusion |
 
 ### Marqueurs de Conflit : Comprendre le Format
 
@@ -622,171 +418,110 @@ git commit
 
 ### Outils de Diff : `git difftool`
 
-Utiliser des outils de diff externes pour une meilleure visualisation des conflits.
-
-```bash
-# Lancer l'outil de diff pour les changements
-git difftool
-# Définir l'outil de diff par défaut
-git config --global diff.tool vimdiff
-```
+| Commande | Action |
+| --- | --- |
+| `git difftool` | Lancer l'outil de diff pour les changements |
+| `git config --global diff.tool vimdiff` | Définir l'outil de diff par défaut |
 
 ## Étiquetage et Versions (Tagging)
 
 ### Créer des Étiquettes : `git tag`
 
-Marquer des commits spécifiques avec des étiquettes de version.
-
-```bash
-# Créer une étiquette légère (lightweight)
-git tag v1.0
-# Créer une étiquette annotée
-git tag -a v1.0 -m "Version 1.0 release"
-# Étiqueter un commit spécifique
-git tag -a v1.0 abc123
-# Créer une étiquette signée
-git tag -s v1.0
-```
+| Commande | Action |
+| --- | --- |
+| `git tag v1.0` | Créer une étiquette légère (lightweight) |
+| `git tag -a v1.0 -m "Version 1.0 release"` | Créer une étiquette annotée |
+| `git tag -a v1.0 abc123` | Étiqueter un commit spécifique |
+| `git tag -s v1.0` | Créer une étiquette signée |
 
 ### Lister et Afficher les Étiquettes : `git tag -l`
 
-Visualiser les étiquettes existantes et leurs informations.
-
-```bash
-# Lister toutes les étiquettes
-git tag
-# Lister les étiquettes correspondant à un motif
-git tag -l "v1.*"
-# Afficher les détails de l'étiquette
-git show v1.0
-```
+| Commande | Action |
+| --- | --- |
+| `git tag` | Lister toutes les étiquettes |
+| `git tag -l "v1.*"` | Lister les étiquettes correspondant à un motif |
+| `git show v1.0` | Afficher les détails de l'étiquette |
 
 ### Pousser les Étiquettes : `git push --tags`
 
-Partager les étiquettes avec les dépôts distants.
-
-```bash
-# Pousser une étiquette spécifique
-git push origin v1.0
-# Pousser toutes les étiquettes
-git push --tags
-# Pousser toutes les étiquettes vers un distant spécifique
-git push origin --tags
-```
+| Commande | Action |
+| --- | --- |
+| `git push origin v1.0` | Pousser une étiquette spécifique |
+| `git push --tags` | Pousser toutes les étiquettes |
+| `git push origin --tags` | Pousser toutes les étiquettes vers un distant spécifique |
 
 ### Supprimer les Étiquettes : `git tag -d`
 
-Supprimer les étiquettes des dépôts locaux et distants.
-
-```bash
-# Supprimer l'étiquette locale
-git tag -d v1.0
-# Supprimer l'étiquette distante
-git push origin --delete tag v1.0
-# Syntaxe de suppression alternative
-git push origin :refs/tags/v1.0
-```
+| Commande | Action |
+| --- | --- |
+| `git tag -d v1.0` | Supprimer l'étiquette locale |
+| `git push origin --delete tag v1.0` | Supprimer l'étiquette distante |
+| `git push origin :refs/tags/v1.0` | Syntaxe de suppression alternative |
 
 ## Configuration et Alias Git
 
 ### Afficher la Configuration : `git config --list`
 
-Afficher les paramètres de configuration Git actuels.
-
-```bash
-# Afficher tous les paramètres de configuration
-git config --list
-# Afficher uniquement les paramètres globaux
-git config --global --list
-# Afficher les paramètres spécifiques au dépôt
-git config --local --list
-# Afficher un paramètre spécifique
-git config user.name
-```
+| Commande | Action |
+| --- | --- |
+| `git config --list` | Afficher tous les paramètres de configuration |
+| `git config --global --list` | Afficher uniquement les paramètres globaux |
+| `git config --local --list` | Afficher les paramètres spécifiques au dépôt |
+| `git config user.name` | Afficher un paramètre spécifique |
 
 ### Créer des Alias : `git config alias`
 
-Configurer des raccourcis pour les commandes fréquemment utilisées.
-
-```bash
-# git st = git status
-git config --global alias.st status
-# git co = git checkout
-git config --global alias.co checkout
-# git br = git branch
-git config --global alias.br branch
-# git ci = git commit
-git config --global alias.ci commit
-```
+| Commande | Action |
+| --- | --- |
+| `git config --global alias.st status` | git st = git status |
+| `git config --global alias.co checkout` | git co = git checkout |
+| `git config --global alias.br branch` | git br = git branch |
+| `git config --global alias.ci commit` | git ci = git commit |
 
 ### Alias Avancés : Commandes Complexes
 
-Créer des alias pour des combinaisons de commandes complexes.
-
-```bash
-git config --global alias.lg "log --oneline --graph --all"
-git config --global alias.unstage "reset HEAD --"
-git config --global alias.last "log -1 HEAD"
-git config --global alias.visual "!gitk"
-```
+| Commande | Action |
+| --- | --- |
+| `git config --global alias.lg "log --oneline --graph --all"` | git lg |
+| `git config --global alias.unstage "reset HEAD --"` | git unstage |
+| `git config --global alias.last "log -1 HEAD"` | git last |
+| `git config --global alias.visual "!gitk"` | git visual |
 
 ### Configuration de l'Éditeur : `git config core.editor`
 
-Définir l'éditeur de texte préféré pour les messages de commit et les conflits.
-
-```bash
-# VS Code
-git config --global core.editor "code --wait"
-# Vim
-git config --global core.editor "vim"
-# Nano
-git config --global core.editor "nano"
-```
+| Commande | Action |
+| --- | --- |
+| `git config --global core.editor "code --wait"` | VS Code |
+| `git config --global core.editor "vim"` | Vim |
+| `git config --global core.editor "nano"` | Nano |
 
 ## Performance et Optimisation
 
 ### Maintenance du Dépôt : `git gc`
 
-Optimiser les performances et le stockage du dépôt.
-
-```bash
-# Collecte des déchets standard
-git gc
-# Optimisation plus approfondie
-git gc --aggressive
-# Exécuter seulement si nécessaire
-git gc --auto
-# Vérifier l'intégrité du dépôt
-git fsck
-```
+| Commande | Action |
+| --- | --- |
+| `git gc` | Collecte des déchets standard |
+| `git gc --aggressive` | Optimisation plus approfondie |
+| `git gc --auto` | Exécuter seulement si nécessaire |
+| `git fsck` | Vérifier l'intégrité du dépôt |
 
 ### Gestion des Fichiers Volumineux : `git lfs`
 
-Gérer efficacement les fichiers binaires volumineux avec Git LFS.
-
-```bash
-# Installer LFS dans le dépôt
-git lfs install
-# Suivre les fichiers PDF avec LFS
-git lfs track "*.pdf"
-# Lister les fichiers suivis par LFS
-git lfs ls-files
-# Migrer les fichiers existants
-git lfs migrate import --include="*.zip"
-```
+| Commande | Action |
+| --- | --- |
+| `git lfs install` | Installer LFS dans le dépôt |
+| `git lfs track "*.pdf"` | Suivre les fichiers PDF avec LFS |
+| `git lfs ls-files` | Lister les fichiers suivis par LFS |
+| `git lfs migrate import --include="*.zip"` | Migrer les fichiers existants |
 
 ### Clonages Superficiels : Réduire la Taille du Dépôt
 
-Cloner des dépôts avec un historique limité pour des opérations plus rapides.
-
-```bash
-# Dernier commit seulement
-git clone --depth 1 https://github.com/user/repo.git
-# 10 derniers commits
-git clone --depth 10 repo.git
-# Convertir un clone superficiel en clone complet
-git fetch --unshallow
-```
+| Commande | Action |
+| --- | --- |
+| `git clone --depth 1 https://github.com/user/repo.git` | Dernier commit seulement |
+| `git clone --depth 10 repo.git` | 10 derniers commits |
+| `git fetch --unshallow` | Convertir un clone superficiel en clone complet |
 
 ### Checkout Épars : Travailler avec des Sous-répertoires
 
@@ -803,98 +538,70 @@ git read-tree -m -u HEAD
 
 ### Gestionnaires de Paquets : `apt`, `yum`, `brew`
 
-Installer Git en utilisant les gestionnaires de paquets du système.
-
-```bash
-# Ubuntu/Debian
-sudo apt install git
-# CentOS/RHEL
-sudo yum install git
-# macOS avec Homebrew
-brew install git
-# Windows avec winget
-winget install Git.Git
-```
+| Commande | Action |
+| --- | --- |
+| `sudo apt install git` | Ubuntu/Debian |
+| `sudo yum install git` | CentOS/RHEL |
+| `brew install git` | macOS avec Homebrew |
+| `winget install Git.Git` | Windows avec winget |
 
 ### Téléchargement et Installation : Installateurs Officiels
 
-Utiliser les installateurs officiels Git pour votre plateforme.
+| Commande | Action |
+| --- | --- |
+| `git --version` | Vérifier l'installation |
+| `which git` | Afficher le chemin de l'exécutable git |
 
-```bash
-# Télécharger depuis https://git-scm.com/downloads
-# Vérifier l'installation
-git --version
-# Afficher le chemin de l'exécutable git
-which git
-```
+Télécharger depuis [git-scm.com](https://git-scm.com/downloads)
 
 ### Configuration Initiale : Configuration Utilisateur
 
-Configurer Git avec votre identité pour les commits.
-
-```bash
-git config --global user.name "Your Full Name"
-git config --global user.email "your.email@example.com"
-git config --global init.defaultBranch main
-# Définir le comportement de pull
-git config --global pull.rebase false
-```
+| Commande | Action |
+| --- | --- |
+| `git config --global user.name "Your Full Name"` | Nom de l’auteur |
+| `git config --global user.email "your.email@example.com"` | E-mail de l’auteur |
+| `git config --global init.defaultBranch main` | Branche par défaut |
+| `git config --global pull.rebase false` | Définir le comportement de pull |
 
 ## Flux de Travail Git et Bonnes Pratiques
 
 ### Flux de Travail des Branches de Fonctionnalités (Feature Branch Workflow)
 
-Flux de travail standard pour le développement de fonctionnalités avec des branches isolées.
-
-```bash
-# Commencer depuis la branche main
-git checkout main
-# Obtenir les derniers changements
-git pull origin main
-# Créer la branche de fonctionnalité
-git checkout -b feature/user-auth
-# ... faire des changements et des commits ...
-# Pousser la branche de fonctionnalité
-git push -u origin feature/user-auth
-# ... créer une pull request ...
-```
+| Commande | Action |
+| --- | --- |
+| `git checkout main` | Commencer depuis la branche main |
+| `git pull origin main` | Obtenir les derniers changements |
+| `git checkout -b feature/user-auth` | Créer la branche de fonctionnalité |
+| `git push -u origin feature/user-auth` | Pousser la branche de fonctionnalité |
 
 ### Git Flow : Modèle de Branchement Structuré
 
-Approche systématique avec des branches dédiées à différents objectifs.
-
-```bash
-# Initialiser Git Flow
-git flow init
-# Démarrer une fonctionnalité
-git flow feature start new-feature
-# Terminer une fonctionnalité
-git flow feature finish new-feature
-# Démarrer une branche de version
-git flow release start 1.0.0
-```
+| Commande | Action |
+| --- | --- |
+| `git flow init` | Initialiser Git Flow |
+| `git flow feature start new-feature` | Démarrer une fonctionnalité |
+| `git flow feature finish new-feature` | Terminer une fonctionnalité |
+| `git flow release start 1.0.0` | Démarrer une branche de version |
 
 ### Conventions de Messages de Commit
 
-Suivre le format de commit conventionnel pour un historique de projet clair.
+| Commande | Action |
+| --- | --- |
+| `git commit -m "feat(auth): add user login functionality"` | feat |
+| `git commit -m "fix(api): resolve null pointer exception"` | fix |
+| `git commit -m "docs(readme): update installation instructions"` | docs |
+| `git commit -m "refactor(utils): simplify date formatting"` | refactor |
 
-```bash
-# Format : <type>(<scope>): <sujet>
-git commit -m "feat(auth): add user login functionality"
-git commit -m "fix(api): resolve null pointer exception"
-git commit -m "docs(readme): update installation instructions"
-git commit -m "refactor(utils): simplify date formatting"
-```
+`<type>(<scope>): <subject>`
 
 ### Commits Atomiques : Meilleures Pratiques
 
-Créer des commits ciblés, à objectif unique, pour un meilleur historique.
+| Commande | Action |
+| --- | --- |
+| `git add -p` | Stager interactivement |
+| `git commit -m "Add validation to email field"` | Changement spécifique |
 
 ```bash
-# Stager interactivement
-git add -p
-# Changement spécifique
-git commit -m "Add validation to email field"
 # À éviter : git commit -m "Fix stuff" # Trop vague
 # Bon :  git commit -m "Fix email validation regex pattern"
 ```
@@ -903,65 +610,44 @@ git commit -m "Add validation to email field"
 
 ### Reflog : Outil de Récupération
 
-Utiliser le journal de référence de Git pour récupérer des commits perdus.
-
-```bash
-# Afficher le journal de référence
-git reflog
-# Afficher les mouvements de HEAD
-git reflog show HEAD
-# Récupérer un commit perdu
-git checkout abc123
-# Créer une branche à partir d'un commit perdu
-git branch recovery-branch abc123
-```
+| Commande | Action |
+| --- | --- |
+| `git reflog` | Afficher le journal de référence |
+| `git reflog show HEAD` | Afficher les mouvements de HEAD |
+| `git checkout abc123` | Récupérer un commit perdu |
+| `git branch recovery-branch abc123` | Créer une branche à partir d'un commit perdu |
 
 ### Dépôt Corrompu : Réparation
 
-Corriger la corruption du dépôt et les problèmes d'intégrité.
-
-```bash
-# Vérifier l'intégrité du dépôt
-git fsck --full
-# Nettoyage agressif
-git gc --aggressive --prune=now
-# Reconstruire l'index si corrompu
-rm .git/index; git reset
-```
+| Commande | Action |
+| --- | --- |
+| `git fsck --full` | Vérifier l'intégrité du dépôt |
+| `git fsck --unreachable` | Chercher les objets inaccessibles |
+| `git ls-files --stage` | Examiner l’index |
 
 ### Problèmes d'Authentification
 
-Résoudre les problèmes courants d'authentification et de permissions.
-
-```bash
-# Utiliser un jeton (token)
-git remote set-url origin https://token@github.com/user/repo.git
-# Ajouter la clé SSH à l'agent
-ssh-add ~/.ssh/id_rsa
-# Gestionnaire d'identifiants Windows
-git config --global credential.helper manager-core
-```
+| Commande | Action |
+| --- | --- |
+| `git remote set-url origin https://github.com/user/repo.git` | Définir l’URL HTTPS du dépôt distant |
+| `ssh-add ~/.ssh/id_rsa` | Ajouter la clé SSH à l'agent |
+| `git config --global credential.helper manager-core` | Gestionnaire d'identifiants Windows |
 
 ### Problèmes de Performance : Débogage
 
-Identifier et résoudre les problèmes de performance du dépôt.
-
-```bash
-# Afficher la taille du dépôt
-git count-objects -vH
-# Compter le nombre total de commits
-git log --oneline | wc -l
-# Compter le nombre de branches
-git for-each-ref --format='%(refname:short)' | wc -l
-```
+| Commande | Action |
+| --- | --- |
+| `git count-objects -vH` | Afficher la taille du dépôt |
+| `git log --oneline \| wc -l` | Compter le nombre total de commits |
+| `git for-each-ref --format='%(refname:short)' \| wc -l` | Compter le nombre de branches |
 
 ## Liens Pertinents
 
-- <router-link to="/linux">Trombinoscope Linux</router-link>
-- <router-link to="/shell">Trombinoscope Shell</router-link>
-- <router-link to="/devops">Trombinoscope DevOps</router-link>
-- <router-link to="/docker">Trombinoscope Docker</router-link>
-- <router-link to="/kubernetes">Trombinoscope Kubernetes</router-link>
-- <router-link to="/ansible">Trombinoscope Ansible</router-link>
-- <router-link to="/python">Trombinoscope Python</router-link>
-- <router-link to="/javascript">Trombinoscope JavaScript</router-link>
+- [Trombinoscope Linux](./linux.md)
+- [Trombinoscope Shell](./shell.md)
+- [Trombinoscope DevOps](./devops.md)
+- [Trombinoscope Docker](./docker.md)
+- [Trombinoscope Kubernetes](./kubernetes.md)
+- [Trombinoscope Ansible](./ansible.md)
+- [Trombinoscope Python](./python.md)
+- [Trombinoscope JavaScript](./javascript.md)

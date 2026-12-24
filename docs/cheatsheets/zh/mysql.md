@@ -1,89 +1,63 @@
 ---
+reference: syntax
 title: 'MySQL 速查表 | LabEx'
-description: '使用此综合速查表学习 MySQL 数据库管理。快速参考 SQL 查询、连接、索引、事务、存储过程和数据库管理。'
+description: '列出数据库、查看表结构，用 EXPLAIN 检查查询计划。先选择数据库，再把 users 换成实际表名。'
 pdfUrl: '/cheatsheets/pdf/mysql-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-MySQL 速查表
-</base-title>
+# MySQL 速查表
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/zh/learn/mysql">通过实践实验室学习 MySQL</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-通过实践实验室和真实场景学习 MySQL 数据库管理。LabEx 提供全面的 MySQL 课程，涵盖基本的 SQL 操作、数据库管理、性能优化和高级查询技术。掌握世界上最流行的关系数据库系统之一。
-</base-disclaimer-content>
-</base-disclaimer>
+> [通过实践实验室学习 MySQL](https://labex.io/zh/learn/mysql)
+>
+> 通过实践实验室和真实场景学习 MySQL 数据库管理。LabEx 提供全面的 MySQL 课程，涵盖基本的 SQL 操作、数据库管理、性能优化和高级查询技术。掌握世界上最流行的关系数据库系统之一。
 
 ## 数据库连接与管理
 
 ### 连接到服务器：`mysql -u username -p`
 
-使用命令行连接到 MySQL 服务器。
-
-```bash
-# 使用用户名和密码提示符连接
-mysql -u root -p
-# 连接到特定数据库
-mysql -u username -p database_name
-# 连接到远程服务器
-mysql -h hostname -u username -p
-# 使用端口规范连接
-mysql -h hostname -P 3306 -u username -p database_name
-```
+| 操作 | 语法 |
+| --- | --- |
+| 使用用户名和密码提示符连接 | `mysql -u root -p` |
+| 连接到特定数据库 | `mysql -u username -p database_name` |
+| 连接到远程服务器 | `mysql -h hostname -u username -p` |
+| 使用端口规范连接 | `mysql -h hostname -P 3306 -u username -p database_name` |
 
 ### 数据库操作：`CREATE` / `DROP` / `USE`
 
-管理服务器上的数据库。
+<!-- quick: SHOW DATABASES; -->
 
-```sql
-# 创建新数据库
-CREATE DATABASE company_db;
-# 列出所有数据库
-SHOW DATABASES;
-# 选择要使用的数据库
-USE company_db;
-# 删除数据库（永久删除）
-DROP DATABASE old_database;
-```
+| 操作 | 语法 |
+| --- | --- |
+| 创建新数据库 | `CREATE DATABASE company_db;` |
+| 列出所有数据库 | `SHOW DATABASES;` |
+| 选择要使用的数据库 | `USE company_db;` |
+| 删除数据库（永久删除） | `DROP DATABASE old_database;` |
 
-<BaseQuiz id="mysql-database-1" correct="C">
-  <template #question>
-    <code>USE database_name</code> 的作用是什么？
-  </template>
-  
-  <BaseQuizOption value="A">创建一个新数据库</BaseQuizOption>
-  <BaseQuizOption value="B">删除数据库</BaseQuizOption>
-  <BaseQuizOption value="C" correct>选择数据库以供后续操作使用</BaseQuizOption>
-  <BaseQuizOption value="D">显示数据库中的所有表</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>USE</code> 语句选择一个数据库，使其成为所有后续 SQL 语句的活动数据库。这等同于使用 <code>mysql -u user -p database_name</code> 连接时选择数据库。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz mysql-database-1
+`USE database_name` 的作用是什么？
+
+- [ ] 创建一个新数据库
+- [ ] 删除数据库
+- [x] 选择数据库以供后续操作使用
+- [ ] 显示数据库中的所有表
+
+`USE` 语句选择一个数据库，使其成为所有后续 SQL 语句的活动数据库。这等同于使用 `mysql -u user -p database_name` 连接时选择数据库。
+:::
 
 ### 导出数据：`mysqldump`
 
-将数据库数据备份到 SQL 文件。
-
-```bash
-# 导出整个数据库
-mysqldump -u username -p database_name > backup.sql
-# 导出特定表
-mysqldump -u username -p database_name table_name > table_backup.sql
-# 仅导出结构
-mysqldump -u username -p --no-data database_name > structure.sql
-# 包含存储过程和触发器的完整数据库备份
-mysqldump -u username -p --routines --triggers database_name > backup.sql
-```
+| 操作 | 语法 |
+| --- | --- |
+| 导出整个数据库 | `mysqldump -u username -p database_name > backup.sql` |
+| 导出特定表 | `mysqldump -u username -p database_name table_name > table_backup.sql` |
+| 仅导出结构 | `mysqldump -u username -p --no-data database_name > structure.sql` |
+| 包含存储过程和触发器的完整数据库备份 | `mysqldump -u username -p --routines --triggers database_name > backup.sql` |
 
 ### 导入数据：`mysql < file.sql`
 
-将 SQL 文件导入到 MySQL 数据库中。
+| 操作 | 语法 |
+| --- | --- |
+| 将 SQL 文件导入到 MySQL 数据库中。 | `mysql -u root -p mydb < backup.sql` |
 
 ```bash
 # 将 SQL 文件导入到数据库
@@ -94,37 +68,30 @@ mysql -u username -p < full_backup.sql
 
 ### 用户管理：`CREATE USER` / `GRANT`
 
-管理数据库用户和权限。
-
-```sql
-# 创建新用户
-CREATE USER 'newuser'@'localhost' IDENTIFIED BY 'password';
-# 授予所有权限
-GRANT ALL PRIVILEGES ON database_name.* TO 'user'@'localhost';
-# 授予特定权限
-GRANT SELECT, INSERT, UPDATE ON table_name TO 'user'@'localhost';
-# 应用权限更改
-FLUSH PRIVILEGES;
-```
+| 操作 | 语法 |
+| --- | --- |
+| 创建新用户 | `CREATE USER 'newuser'@'localhost' IDENTIFIED BY 'password';` |
+| 授予所有权限 | `GRANT ALL PRIVILEGES ON database_name.* TO 'user'@'localhost';` |
+| 授予特定权限 | `GRANT SELECT, INSERT, UPDATE ON table_name TO 'user'@'localhost';` |
+| 应用权限更改 | `FLUSH PRIVILEGES;` |
 
 ### 显示服务器信息：`SHOW STATUS` / `SHOW VARIABLES`
 
-显示服务器配置和状态。
+<!-- quick: SELECT VERSION(); -->
 
-```sql
-# 显示服务器状态
-SHOW STATUS;
-# 显示配置变量
-SHOW VARIABLES;
-# 显示当前进程
-SHOW PROCESSLIST;
-```
+| 操作 | 语法 |
+| --- | --- |
+| 显示服务器状态 | `SHOW STATUS;` |
+| 显示配置变量 | `SHOW VARIABLES;` |
+| 显示当前进程 | `SHOW PROCESSLIST;` |
 
 ## 表结构与模式
 
 ### 创建表：`CREATE TABLE`
 
-使用指定的列和数据类型创建新表。
+| 操作 | 语法 |
+| --- | --- |
+| 使用指定的列和数据类型创建新表。 | `CREATE TABLE users (id INT PRIMARY KEY, name VARCHAR(80));` |
 
 ```sql
 # 创建包含各种数据类型的表
@@ -146,39 +113,32 @@ CREATE TABLE orders (
 
 ### 表信息：`DESCRIBE` / `SHOW`
 
-查看表结构和数据库内容。
+<!-- quick: DESCRIBE users; -->
 
-```sql
-# 显示表结构
-DESCRIBE users;
-# 替代语法
-SHOW COLUMNS FROM users;
-# 列出所有表
-SHOW TABLES;
-# 显示表的 CREATE 语句
-SHOW CREATE TABLE users;
-```
+| 操作 | 语法 |
+| --- | --- |
+| 显示表结构 | `DESCRIBE users;` |
+| 替代语法 | `SHOW COLUMNS FROM users;` |
+| 列出所有表 | `SHOW TABLES;` |
+| 显示表的 CREATE 语句 | `SHOW CREATE TABLE users;` |
 
 ### 修改表：`ALTER TABLE`
 
-更改现有表结构，添加或删除列。
-
-```sql
-# 添加新列
-ALTER TABLE users ADD COLUMN phone VARCHAR(20);
-# 删除列
-ALTER TABLE users DROP COLUMN age;
-# 修改列类型
-ALTER TABLE users MODIFY COLUMN username VARCHAR(100);
-# 重命名列
-ALTER TABLE users CHANGE old_name new_name VARCHAR(50);
-```
+| 操作 | 语法 |
+| --- | --- |
+| 添加新列 | `ALTER TABLE users ADD COLUMN phone VARCHAR(20);` |
+| 删除列 | `ALTER TABLE users DROP COLUMN age;` |
+| 修改列类型 | `ALTER TABLE users MODIFY COLUMN username VARCHAR(100);` |
+| 重命名列 | `ALTER TABLE users CHANGE old_name new_name VARCHAR(50);` |
 
 ## 数据操作与 CRUD 操作
 
 ### 插入数据：`INSERT INTO`
 
-向表中添加新记录。
+| 操作 | 语法 |
+| --- | --- |
+| 插入单条记录 | `INSERT INTO users (username, email, age) VALUES ('john_doe', 'john@email.com', 25);` |
+| 从另一个表插入 | `INSERT INTO users_backup SELECT * FROM users;` |
 
 ```sql
 # 插入单条记录
@@ -192,38 +152,32 @@ INSERT INTO users (username, email, age) VALUES
 INSERT INTO users_backup SELECT * FROM users;
 ```
 
-<BaseQuiz id="mysql-insert-1" correct="A">
-  <template #question>
-    插入单条记录的正确语法是什么？
-  </template>
-  
-  <BaseQuizOption value="A" correct><code>INSERT INTO table_name (column1, column2) VALUES (value1, value2);</code></BaseQuizOption>
-  <BaseQuizOption value="B"><code>INSERT table_name VALUES (value1, value2);</code></BaseQuizOption>
-  <BaseQuizOption value="C"><code>ADD INTO table_name (column1, column2) VALUES (value1, value2);</code></BaseQuizOption>
-  <BaseQuizOption value="D"><code>INSERT table_name (column1, column2) = (value1, value2);</code></BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    正确的语法是 <code>INSERT INTO table_name (columns) VALUES (values)</code>。需要 <code>INTO</code> 关键字，并且必须同时指定列名和对应的值。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz mysql-insert-1
+插入单条记录的正确语法是什么？
+
+- [x] `INSERT INTO table_name (column1, column2) VALUES (value1, value2);`
+- [ ] `INSERT table_name VALUES (value1, value2);`
+- [ ] `ADD INTO table_name (column1, column2) VALUES (value1, value2);`
+- [ ] `INSERT table_name (column1, column2) = (value1, value2);`
+
+正确的语法是 `INSERT INTO table_name (columns) VALUES (values)`。需要 `INTO` 关键字，并且必须同时指定列名和对应的值。
+:::
 
 ### 更新数据：`UPDATE`
 
-修改表中的现有记录。
-
-```sql
-# 更新特定记录
-UPDATE users SET age = 26 WHERE username = 'john_doe';
-# 更新多列
-UPDATE users SET age = 31, email = 'alice_new@email.com'
-WHERE username = 'alice';
-# 带计算的更新
-UPDATE products SET price = price * 1.1 WHERE category = 'electronics';
-```
+| 操作 | 语法 |
+| --- | --- |
+| 更新特定记录 | `UPDATE users SET age = 26 WHERE username = 'john_doe';` |
+| 更新多列 | `UPDATE users SET age = 31, email = 'alice_new@email.com' WHERE username = 'alice';` |
+| 带计算的更新 | `UPDATE products SET price = price * 1.1 WHERE category = 'electronics';` |
 
 ### 删除数据：`DELETE` / `TRUNCATE`
 
-从表中删除记录。
+| 操作 | 语法 |
+| --- | --- |
+| 删除所有记录（保留结构） | `DELETE FROM users;` |
+| 删除所有记录（更快，重置 AUTO_INCREMENT） | `TRUNCATE TABLE users;` |
+| 带 JOIN 的删除 | `DELETE u FROM users u JOIN inactive_accounts i ON u.id = i.user_id;` |
 
 ```sql
 # 删除特定记录
@@ -239,7 +193,9 @@ JOIN inactive_accounts i ON u.id = i.user_id;
 
 ### 替换数据：`REPLACE` / `INSERT ... ON DUPLICATE KEY`
 
-处理插入期间的重复键情况。
+| 操作 | 语法 |
+| --- | --- |
+| 处理插入期间的重复键情况。 | `REPLACE INTO users (id, name) VALUES (1, 'Ada');` |
 
 ```sql
 # 替换现有记录或插入新记录
@@ -255,84 +211,62 @@ ON DUPLICATE KEY UPDATE email = VALUES(email);
 
 ### 基本 SELECT: `SELECT * FROM`
 
-检索具有各种条件的数据。
+<!-- quick: SELECT * FROM users LIMIT 10; -->
 
-```sql
-# 选择所有列
-SELECT * FROM users;
-# 选择特定列
-SELECT username, email FROM users;
-# 带 WHERE 条件的选择
-SELECT * FROM users WHERE age > 25;
-# 带多条件的选择
-SELECT * FROM users WHERE age > 20 AND email LIKE '%gmail.com';
-```
+| 操作 | 语法 |
+| --- | --- |
+| 选择所有列 | `SELECT * FROM users;` |
+| 选择特定列 | `SELECT username, email FROM users;` |
+| 带 WHERE 条件的选择 | `SELECT * FROM users WHERE age > 25;` |
+| 带多条件的选择 | `SELECT * FROM users WHERE age > 20 AND email LIKE '%gmail.com';` |
 
-<BaseQuiz id="mysql-select-1" correct="D">
-  <template #question>
-    <code>SELECT * FROM users</code> 返回什么？
-  </template>
-  
-  <BaseQuizOption value="A">仅返回 users 表的第一行</BaseQuizOption>
-  <BaseQuizOption value="B">仅返回 username 列</BaseQuizOption>
-  <BaseQuizOption value="C">表结构</BaseQuizOption>
-  <BaseQuizOption value="D" correct>users 表中的所有列和所有行</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>*</code> 通配符选择所有列，在没有 WHERE 子句的情况下，它返回所有行。这对于查看所有数据很有用，但在处理大表时应谨慎使用。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz mysql-select-1
+`SELECT * FROM users` 返回什么？
+
+- [ ] 仅返回 users 表的第一行
+- [ ] 仅返回 username 列
+- [ ] 表结构
+- [x] users 表中的所有列和所有行
+
+`*` 通配符选择所有列，在没有 WHERE 子句的情况下，它返回所有行。这对于查看所有数据很有用，但在处理大表时应谨慎使用。
+:::
 
 ### 排序与限制：`ORDER BY` / `LIMIT`
 
-控制返回结果的顺序和数量。
-
-```sql
-# 排序结果
-SELECT * FROM users ORDER BY age DESC;
-# 按多列排序
-SELECT * FROM users ORDER BY age DESC, username ASC;
-# 限制结果数量
-SELECT * FROM users LIMIT 10;
-# 分页（跳过前 10 条，取接下来的 10 条）
-SELECT * FROM users LIMIT 10 OFFSET 10;
-```
+| 操作 | 语法 |
+| --- | --- |
+| 排序结果 | `SELECT * FROM users ORDER BY age DESC;` |
+| 按多列排序 | `SELECT * FROM users ORDER BY age DESC, username ASC;` |
+| 限制结果数量 | `SELECT * FROM users LIMIT 10;` |
+| 分页（跳过前 10 条，取接下来的 10 条） | `SELECT * FROM users LIMIT 10 OFFSET 10;` |
 
 ### 筛选：`WHERE` / `LIKE` / `IN`
 
-使用各种比较运算符过滤数据。
-
-```sql
-# 模式匹配
-SELECT * FROM users WHERE username LIKE 'john%';
-# 多个值
-SELECT * FROM users WHERE age IN (25, 30, 35);
-# 范围过滤
-SELECT * FROM users WHERE age BETWEEN 20 AND 30;
-# NULL 检查
-SELECT * FROM users WHERE email IS NOT NULL;
-```
+| 操作 | 语法 |
+| --- | --- |
+| 模式匹配 | `SELECT * FROM users WHERE username LIKE 'john%';` |
+| 多个值 | `SELECT * FROM users WHERE age IN (25, 30, 35);` |
+| 范围过滤 | `SELECT * FROM users WHERE age BETWEEN 20 AND 30;` |
+| NULL 检查 | `SELECT * FROM users WHERE email IS NOT NULL;` |
 
 ### 分组：`GROUP BY` / `HAVING`
 
-对数据进行分组并应用聚合函数。
+<!-- quick: SELECT city, COUNT(*) FROM users GROUP BY city; -->
 
-```sql
-# 按列分组
-SELECT age, COUNT(*) FROM users GROUP BY age;
-# 带分组条件的
-SELECT age, COUNT(*) as count FROM users
-GROUP BY age HAVING count > 1;
-# 多分组列
-SELECT age, gender, COUNT(*) FROM users
-GROUP BY age, gender;
-```
+| 操作 | 语法 |
+| --- | --- |
+| 按列分组 | `SELECT age, COUNT(*) FROM users GROUP BY age;` |
+| 带分组条件的 | `SELECT age, COUNT(*) as count FROM users GROUP BY age HAVING count > 1;` |
+| 多分组列 | `SELECT age, gender, COUNT(*) FROM users GROUP BY age, gender;` |
 
 ## 高级查询
 
 ### JOIN 操作：`INNER` / `LEFT` / `RIGHT`
 
-合并来自多个表的数据。
+| 操作 | 语法 |
+| --- | --- |
+| 内连接（仅匹配的记录） | `SELECT u.username, o.order_date FROM users u INNER JOIN orders o ON u.id = o.user_id;` |
+| 左连接（所有用户，匹配的订单） | `SELECT u.username, o.order_date FROM users u LEFT JOIN orders o ON u.id = o.user_id;` |
 
 ```sql
 # 内连接（仅匹配的记录）
@@ -350,41 +284,31 @@ JOIN orders o ON u.id = o.user_id
 JOIN products p ON o.product_id = p.id;
 ```
 
-<BaseQuiz id="mysql-join-1" correct="B">
-  <template #question>
-    INNER JOIN 和 LEFT JOIN 有什么区别？
-  </template>
-  
-  <BaseQuizOption value="A">没有区别</BaseQuizOption>
-  <BaseQuizOption value="B" correct>INNER JOIN 只返回匹配的行，LEFT JOIN 返回左表中的所有行</BaseQuizOption>
-  <BaseQuizOption value="C">INNER JOIN 速度更快</BaseQuizOption>
-  <BaseQuizOption value="D">LEFT JOIN 只适用于两个表</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    INNER JOIN 只返回两个表中都有匹配的行。LEFT JOIN 返回左表中的所有行以及右表中匹配的行，对于不匹配的右表行则显示 NULL 值。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz mysql-join-1
+INNER JOIN 和 LEFT JOIN 有什么区别？
+
+- [ ] 没有区别
+- [x] INNER JOIN 只返回匹配的行，LEFT JOIN 返回左表中的所有行
+- [ ] INNER JOIN 速度更快
+- [ ] LEFT JOIN 只适用于两个表
+
+INNER JOIN 只返回两个表中都有匹配的行。LEFT JOIN 返回左表中的所有行以及右表中匹配的行，对于不匹配的右表行则显示 NULL 值。
+:::
 
 ### 子查询：`SELECT` within `SELECT`
 
-使用嵌套查询来检索复杂数据。
-
-```sql
-# WHERE 子查询
-SELECT * FROM users
-WHERE id IN (SELECT user_id FROM orders WHERE total > 100);
-# 相关子查询
-SELECT username FROM users u1
-WHERE age > (SELECT AVG(age) FROM users u2);
-# SELECT 子查询
-SELECT username,
-(SELECT COUNT(*) FROM orders WHERE user_id = users.id) as order_count
-FROM users;
-```
+| 操作 | 语法 |
+| --- | --- |
+| WHERE 子查询 | `SELECT * FROM users WHERE id IN (SELECT user_id FROM orders WHERE total > 100);` |
+| 相关子查询 | `SELECT username FROM users u1 WHERE age > (SELECT AVG(age) FROM users u2);` |
+| SELECT 子查询 | `SELECT username, (SELECT COUNT(*) FROM orders WHERE user_id = users.id) as order_count FROM users;` |
 
 ### 聚合函数：`COUNT` / `SUM` / `AVG`
 
-从数据中计算统计信息和摘要。
+| 操作 | 语法 |
+| --- | --- |
+| 带分组的聚合 | `SELECT department, AVG(salary) FROM employees GROUP BY department;` |
+| 多重聚合 | `SELECT COUNT(*) as total_users, AVG(age) as avg_age, MAX(created_at) as latest_signup FROM users;` |
 
 ```sql
 # 基本聚合
@@ -404,43 +328,31 @@ FROM users;
 
 ### 窗口函数：`OVER` / `PARTITION BY`
 
-在行集上执行计算。
-
-```sql
-# 排名函数
-SELECT username, age,
-RANK() OVER (ORDER BY age DESC) as age_rank
-FROM users;
-# 按组分区
-SELECT username, department, salary,
-AVG(salary) OVER (PARTITION BY department) as dept_avg
-FROM employees;
-# 运行总计
-SELECT order_date, total,
-SUM(total) OVER (ORDER BY order_date) as running_total
-FROM orders;
-```
+| 操作 | 语法 |
+| --- | --- |
+| 排名函数 | `SELECT username, age, RANK() OVER (ORDER BY age DESC) as age_rank FROM users;` |
+| 按组分区 | `SELECT username, department, salary, AVG(salary) OVER (PARTITION BY department) as dept_avg FROM employees;` |
+| 运行总计 | `SELECT order_date, total, SUM(total) OVER (ORDER BY order_date) as running_total FROM orders;` |
 
 ## 索引与性能
 
 ### 创建索引：`CREATE INDEX`
 
-使用数据库索引提高查询性能。
-
-```sql
-# 创建普通索引
-CREATE INDEX idx_username ON users(username);
-# 创建复合索引
-CREATE INDEX idx_user_age ON users(username, age);
-# 创建唯一索引
-CREATE UNIQUE INDEX idx_email ON users(email);
-# 显示表上的索引
-SHOW INDEXES FROM users;
-```
+| 操作 | 语法 |
+| --- | --- |
+| 创建普通索引 | `CREATE INDEX idx_username ON users(username);` |
+| 创建复合索引 | `CREATE INDEX idx_user_age ON users(username, age);` |
+| 创建唯一索引 | `CREATE UNIQUE INDEX idx_email ON users(email);` |
+| 显示表上的索引 | `SHOW INDEXES FROM users;` |
 
 ### 查询分析：`EXPLAIN`
 
-分析查询执行计划和性能。
+<!-- quick: EXPLAIN SELECT * FROM users WHERE id = 1; -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 显示查询执行计划 | `EXPLAIN SELECT * FROM users WHERE age > 25;` |
+| 详细分析 | `EXPLAIN FORMAT=JSON SELECT u.*, o.total FROM users u JOIN orders o ON u.id = o.user_id;` |
 
 ```sql
 # 显示查询执行计划
@@ -455,7 +367,11 @@ SET profiling = 1;
 
 ### 优化查询：最佳实践
 
-编写高效 SQL 查询的技术。
+| 操作 | 语法 |
+| --- | --- |
+| 使用特定列而不是 * | `SELECT username, email FROM users WHERE id = 1;` |
+| 对大数据集使用 LIMIT | `SELECT * FROM logs ORDER BY created_at DESC LIMIT 1000;` |
+| 使用正确的 WHERE 条件 | `SELECT * FROM orders WHERE user_id = 123 AND status = 'pending';` |
 
 ```sql
 # 使用特定列而不是 *
@@ -469,24 +385,20 @@ SELECT * FROM orders WHERE user_id = 123 AND status = 'pending';
 
 ### 表维护：`OPTIMIZE` / `ANALYZE`
 
-维护表性能和统计信息。
-
-```sql
-# 优化表存储
-OPTIMIZE TABLE users;
-# 更新表统计信息
-ANALYZE TABLE users;
-# 检查表完整性
-CHECK TABLE users;
-# 需要时修复表
-REPAIR TABLE users;
-```
+| 操作 | 语法 |
+| --- | --- |
+| 优化表存储 | `OPTIMIZE TABLE users;` |
+| 更新表统计信息 | `ANALYZE TABLE users;` |
+| 检查表完整性 | `CHECK TABLE users;` |
+| 需要时修复表 | `REPAIR TABLE users;` |
 
 ## 数据导入/导出
 
 ### 加载数据：`LOAD DATA INFILE`
 
-从 CSV 和文本文件导入数据。
+| 操作 | 语法 |
+| --- | --- |
+| 从 CSV 和文本文件导入数据。 | `LOAD DATA LOCAL INFILE 'data.csv' INTO TABLE users FIELDS TERMINATED BY ',';` |
 
 ```sql
 # 加载 CSV 文件
@@ -503,7 +415,9 @@ INTO TABLE users (username, email, age);
 
 ### 导出数据：`SELECT INTO OUTFILE`
 
-将查询结果导出到文件。
+| 操作 | 语法 |
+| --- | --- |
+| 将查询结果导出到文件。 | `SELECT * FROM users INTO OUTFILE '/tmp/users.csv' FIELDS TERMINATED BY ',';` |
 
 ```sql
 # 导出到 CSV 文件
@@ -517,7 +431,11 @@ LINES TERMINATED BY '\n';
 
 ### 备份与恢复：`mysqldump` / `mysql`
 
-创建和恢复数据库备份。
+| 操作 | 语法 |
+| --- | --- |
+| 备份特定表 | `mysqldump -u username -p database_name table1 table2 > tables_backup.sql` |
+| 从远程服务器导出 | `mysqldump -h remote_host -u username -p database_name > remote_backup.sql` |
+| 服务器之间直接复制数据 | `mysqldump -h source_host -u user -p db_name \| mysql -h dest_host -u user -p db_name` |
 
 ```bash
 # 备份特定表
@@ -536,7 +454,12 @@ mysqldump -h source_host -u user -p db_name | mysql -h dest_host -u user -p db_n
 
 ### 常见数据类型：数字、文本、日期
 
-为列选择适当的数据类型。
+| 操作 | 语法 |
+| --- | --- |
+| 数值类型 | `INT, BIGINT, DECIMAL(10,2), FLOAT, DOUBLE` |
+| 字符串类型 | `VARCHAR(255), TEXT, CHAR(10), MEDIUMTEXT, LONGTEXT` |
+| 日期和时间类型 | `DATE, TIME, DATETIME, TIMESTAMP, YEAR` |
+| 布尔和二进制 | `BOOLEAN, BLOB, VARBINARY` |
 
 ```sql
 # 数值类型
@@ -559,7 +482,10 @@ CREATE TABLE products (
 
 ### 字符串函数：`CONCAT` / `SUBSTRING` / `LENGTH`
 
-使用内置字符串函数操作文本数据。
+| 操作 | 语法 |
+| --- | --- |
+| 字符串连接 | `SELECT CONCAT(first_name, ' ', last_name) as full_name FROM users;` |
+| 模式匹配和替换 | `SELECT REPLACE(phone, '-', '.') FROM users WHERE phone LIKE '___-___-____';` |
 
 ```sql
 # 字符串连接
@@ -573,7 +499,10 @@ SELECT REPLACE(phone, '-', '.') FROM users WHERE phone LIKE '___-___-____';
 
 ### 日期函数：`NOW()` / `DATE_ADD` / `DATEDIFF`
 
-有效地处理日期和时间。
+| 操作 | 语法 |
+| --- | --- |
+| 当前日期和时间 | `SELECT NOW(), CURDATE(), CURTIME();` |
+| 日期格式化 | `SELECT DATE_FORMAT(created_at, '%Y-%m-%d %H:%i') as formatted_date FROM orders;` |
 
 ```sql
 # 当前日期和时间
@@ -587,22 +516,22 @@ SELECT DATE_FORMAT(created_at, '%Y-%m-%d %H:%i') as formatted_date FROM orders;
 
 ### 数值函数：`ROUND` / `ABS` / `RAND`
 
-对数值数据执行数学运算。
-
-```sql
-# 数学函数
-SELECT ROUND(price, 2), ABS(profit_loss), SQRT(area) FROM products;
-# 随机和统计
-SELECT RAND(), FLOOR(price), CEIL(rating) FROM products;
-# 数值聚合
-SELECT AVG(price), STDDEV(price), VARIANCE(price) FROM products;
-```
+| 操作 | 语法 |
+| --- | --- |
+| 数学函数 | `SELECT ROUND(price, 2), ABS(profit_loss), SQRT(area) FROM products;` |
+| 随机和统计 | `SELECT RAND(), FLOOR(price), CEIL(rating) FROM products;` |
+| 数值聚合 | `SELECT AVG(price), STDDEV(price), VARIANCE(price) FROM products;` |
 
 ## 事务管理
 
 ### 事务控制：`BEGIN` / `COMMIT` / `ROLLBACK`
 
-管理数据库事务以确保数据一致性。
+| 操作 | 语法 |
+| --- | --- |
+| 开始事务 | `BEGIN;` |
+| 或 | `START TRANSACTION;` |
+| 提交更改 | `COMMIT;` |
+| 或发生错误时回滚 | `ROLLBACK;` |
 
 ```sql
 # 开始事务
@@ -620,7 +549,9 @@ ROLLBACK;
 
 ### 事务隔离级别：`SET TRANSACTION ISOLATION`
 
-控制事务之间如何相互作用。
+| 操作 | 语法 |
+| --- | --- |
+| 控制事务之间如何相互作用。 | `SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;` |
 
 ```sql
 # 设置隔离级别
@@ -633,7 +564,9 @@ SELECT @@transaction_isolation;
 
 ### 锁定：`LOCK TABLES` / `SELECT FOR UPDATE`
 
-控制对数据的并发访问。
+| 操作 | 语法 |
+| --- | --- |
+| 控制对数据的并发访问。 | `SELECT * FROM users WHERE id = 1 FOR UPDATE;` |
 
 ```sql
 # 锁定表以进行独占访问
@@ -650,7 +583,9 @@ COMMIT;
 
 ### 保存点：`SAVEPOINT` / `ROLLBACK TO`
 
-在事务内部创建回滚点。
+| 操作 | 语法 |
+| --- | --- |
+| 在事务内部创建回滚点。 | `SAVEPOINT before_edit;` |
 
 ```sql
 BEGIN;
@@ -668,7 +603,9 @@ COMMIT;
 
 ### 公用表表达式 (CTEs): `WITH`
 
-创建临时结果集以用于复杂查询。
+| 操作 | 语法 |
+| --- | --- |
+| 创建临时结果集以用于复杂查询。 | `WITH active AS (SELECT * FROM users WHERE active = 1) SELECT * FROM active;` |
 
 ```sql
 # 简单 CTE
@@ -686,7 +623,9 @@ WHERE uo.total_spent > 1000;
 
 ### 存储过程：`CREATE PROCEDURE`
 
-创建可重用的数据库过程。
+| 操作 | 语法 |
+| --- | --- |
+| 创建可重用的数据库过程。 | `CREATE PROCEDURE list_users() SELECT * FROM users;` |
 
 ```sql
 # 创建存储过程
@@ -705,7 +644,9 @@ CALL GetUserOrders(123);
 
 ### 触发器：`CREATE TRIGGER`
 
-对数据库事件做出响应自动执行代码。
+| 操作 | 语法 |
+| --- | --- |
+| 对数据库事件做出响应自动执行代码。 | `SHOW TRIGGERS;` |
 
 ```sql
 # 创建触发器以进行审计日志记录
@@ -722,7 +663,10 @@ SHOW TRIGGERS;
 
 ### 视图：`CREATE VIEW`
 
-基于查询结果创建虚拟表。
+| 操作 | 语法 |
+| --- | --- |
+| 像表一样使用视图 | `SELECT * FROM active_users WHERE username LIKE 'john%';` |
+| 删除视图 | `DROP VIEW active_users;` |
 
 ```sql
 # 创建视图
@@ -740,7 +684,11 @@ DROP VIEW active_users;
 
 ### 安装：包管理器
 
-使用系统包管理器安装 MySQL。
+| 操作 | 语法 |
+| --- | --- |
+| CentOS/RHEL | `sudo yum install mysql-server` |
+| macOS with Homebrew | `brew install mysql` |
+| 启动 MySQL 服务 | `sudo systemctl start mysql` |
 
 ```bash
 # Ubuntu/Debian
@@ -756,39 +704,29 @@ sudo systemctl start mysql
 
 ### Docker: `docker run mysql`
 
-在 Docker 容器中运行 MySQL 以进行开发。
-
-```bash
-# 运行 MySQL 容器
-docker run --name mysql-dev -e MYSQL_ROOT_PASSWORD=password -p 3306:3306 -d mysql:8.0
-# 连接到容器化的 MySQL
-docker exec -it mysql-dev mysql -u root -p
-# 在容器中创建数据库
-docker exec -it mysql-dev mysql -u root -p -e "CREATE DATABASE testdb;"
-```
+| 操作 | 语法 |
+| --- | --- |
+| 运行 MySQL 容器 | `docker run --name mysql-dev -e MYSQL_ROOT_PASSWORD=password -p 3306:3306 -d mysql:8.0` |
+| 连接到容器化的 MySQL | `docker exec -it mysql-dev mysql -u root -p` |
+| 在容器中创建数据库 | `docker exec -it mysql-dev mysql -u root -p -e "CREATE DATABASE testdb;"` |
 
 ### 初始设置与安全
 
-保护您的 MySQL 安装并验证设置。
-
-```bash
-# 运行安全脚本
-sudo mysql_secure_installation
-# 连接到 MySQL
-mysql -u root -p
-# 显示 MySQL 版本
-SELECT VERSION();
-# 检查连接状态
-STATUS;
-# 设置 root 密码
-ALTER USER 'root'@'localhost' IDENTIFIED BY 'new_password';
-```
+| 操作 | 语法 |
+| --- | --- |
+| 运行安全脚本 | `sudo mysql_secure_installation` |
+| 连接到 MySQL | `mysql -u root -p` |
+| 显示 MySQL 版本 | `SELECT VERSION();` |
+| 检查连接状态 | `STATUS;` |
+| 设置 root 密码 | `ALTER USER 'root'@'localhost' IDENTIFIED BY 'new_password';` |
 
 ## 配置与设置
 
 ### 配置文件：`my.cnf`
 
-修改 MySQL 服务器配置设置。
+| 操作 | 语法 |
+| --- | --- |
+| 修改 MySQL 服务器配置设置。 | `mysql --help` |
 
 ```ini
 # 常见配置文件位置
@@ -806,7 +744,9 @@ long_query_time = 2
 
 ### 运行时配置：`SET GLOBAL`
 
-在 MySQL 运行时更改设置。
+| 操作 | 语法 |
+| --- | --- |
+| 在 MySQL 运行时更改设置。 | `SHOW GLOBAL VARIABLES;` |
 
 ```bash
 # 设置全局变量
@@ -819,7 +759,9 @@ SHOW GLOBAL STATUS LIKE 'Slow_queries';
 
 ### 性能调优：内存与缓存
 
-优化 MySQL 性能设置。
+| 操作 | 语法 |
+| --- | --- |
+| 优化 MySQL 性能设置。 | `EXPLAIN SELECT * FROM users WHERE id = 1;` |
 
 ```sql
 # 显示内存使用情况
@@ -834,7 +776,9 @@ SET GLOBAL innodb_buffer_pool_size = 2147483648; -- 2GB
 
 ### 日志配置：错误与查询日志
 
-配置 MySQL 日志以进行监控和调试。
+| 操作 | 语法 |
+| --- | --- |
+| 配置 MySQL 日志以进行监控和调试。 | `SHOW VARIABLES LIKE 'slow_query_log';` |
 
 ```sql
 # 启用查询日志
@@ -849,11 +793,11 @@ SHOW VARIABLES LIKE '%log%';
 
 ## 相关链接
 
-- <router-link to="/database">数据库速查表</router-link>
-- <router-link to="/postgresql">PostgreSQL 速查表</router-link>
-- <router-link to="/sqlite">SQLite 速查表</router-link>
-- <router-link to="/mongodb">MongoDB 速查表</router-link>
-- <router-link to="/redis">Redis 速查表</router-link>
-- <router-link to="/python">Python 速查表</router-link>
-- <router-link to="/javascript">JavaScript 速查表</router-link>
-- <router-link to="/devops">DevOps 速查表</router-link>
+- [数据库速查表](./database.md)
+- [PostgreSQL 速查表](./postgresql.md)
+- [SQLite 速查表](./sqlite.md)
+- [MongoDB 速查表](./mongodb.md)
+- [Redis 速查表](./redis.md)
+- [Python 速查表](./python.md)
+- [JavaScript 速查表](./javascript.md)
+- [DevOps 速查表](./devops.md)

@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'Folha de Cola de Programação C | LabEx'
 description: 'Aprenda programação C com esta folha de cola abrangente. Referência rápida para sintaxe C, ponteiros, gerenciamento de memória, estruturas de dados e conceitos essenciais de programação de sistemas para desenvolvedores.'
 pdfUrl: '/cheatsheets/pdf/c-programming-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Folha de Dicas de Programação em C
-</base-title>
+# Folha de Dicas de Programação em C
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/pt/learn/c">Aprenda Programação C com Laboratórios Práticos</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Aprenda programação C através de laboratórios práticos e cenários do mundo real. O LabEx oferece cursos abrangentes de C que cobrem sintaxe essencial, gerenciamento de memória, ponteiros, estruturas de dados e técnicas avançadas. Domine os recursos poderosos do C para construir aplicações eficientes de nível de sistema e entender conceitos de programação de baixo nível.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Aprenda Programação C com Laboratórios Práticos](https://labex.io/pt/learn/c)
+>
+> Aprenda programação C através de laboratórios práticos e cenários do mundo real. O LabEx oferece cursos abrangentes de C que cobrem sintaxe essencial, gerenciamento de memória, ponteiros, estruturas de dados e técnicas avançadas. Domine os recursos poderosos do C para construir aplicações eficientes de nível de sistema e entender conceitos de programação de baixo nível.
 
 ## Sintaxe Básica e Estrutura
 
 ### Programa Hello World
 
-Estrutura básica de um programa em C.
+| Ação | Sintaxe |
+| --- | --- |
+| Estrutura básica de um programa em C. | `printf("Hello, World!\n");` |
 
 ```c
 #include <stdio.h>
@@ -35,7 +29,9 @@ int main() {
 
 ### Headers e Preprocessador
 
-Inclua bibliotecas e use diretivas de pré-processador.
+| Ação | Sintaxe |
+| --- | --- |
+| Inclua bibliotecas e use diretivas de pré-processador. | `#include <stdio.h>` |
 
 ```c
 #include <stdio.h>    // Entrada/saída padrão
@@ -48,7 +44,9 @@ Inclua bibliotecas e use diretivas de pré-processador.
 
 ### Comentários
 
-Comentários de linha única e de múltiplas linhas.
+| Ação | Sintaxe |
+| --- | --- |
+| Comentários de linha única e de múltiplas linhas. | `/* Comment */` |
 
 ```c
 // Comentário de linha única
@@ -63,7 +61,9 @@ se estende por várias linhas
 
 ### Função Main
 
-Ponto de entrada do programa com valores de retorno.
+| Ação | Sintaxe |
+| --- | --- |
+| Ponto de entrada do programa com valores de retorno. | `int main(void) { return 0; }` |
 
 ```c
 int main() {
@@ -77,24 +77,24 @@ int main(int argc, char *argv[]) {
 }
 ```
 
-<BaseQuiz id="c-main-1" correct="C">
-  <template #question>
-    O que <code>return 0</code> na função main indica?
-  </template>
-  
-  <BaseQuizOption value="A">O programa falhou</BaseQuizOption>
-  <BaseQuizOption value="B">O programa ainda está em execução</BaseQuizOption>
-  <BaseQuizOption value="C" correct>O programa foi executado com sucesso</BaseQuizOption>
-  <BaseQuizOption value="D">O programa não retornou nenhum valor</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Em C, <code>return 0</code> da função main indica a execução bem-sucedida do programa. Valores de retorno diferentes de zero geralmente indicam erros ou término anormal.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz c-main-1
+O que `return 0` na função main indica?
+
+- [ ] O programa falhou
+- [ ] O programa ainda está em execução
+- [x] O programa foi executado com sucesso
+- [ ] O programa não retornou nenhum valor
+
+Em C, `return 0` da função main indica a execução bem-sucedida do programa. Valores de retorno diferentes de zero geralmente indicam erros ou término anormal.
+:::
 
 ### Saída Básica
 
-Exibir texto e variáveis no console.
+<!-- quick: printf("%d\n", count); -->
+
+| Ação | Sintaxe |
+| --- | --- |
+| Exibir texto e variáveis no console. | `printf("%d\n", n);` |
 
 ```c
 printf("Hello\n");
@@ -105,7 +105,9 @@ printf("Nome: %s, Idade: %d\n", name, age);
 
 ### Entrada Básica
 
-Ler a entrada do usuário no console.
+| Ação | Sintaxe |
+| --- | --- |
+| Ler a entrada do usuário no console. | `if (scanf("%d", &n) == 1) { printf("%d\n", n); }` |
 
 ```c
 int age;
@@ -120,7 +122,9 @@ fgets(name, sizeof(name), stdin);
 
 ### Tipos Primitivos
 
-Tipos de dados básicos para armazenar diferentes tipos de valores.
+| Ação | Sintaxe |
+| --- | --- |
+| Tipos de dados básicos para armazenar diferentes tipos de valores. | `double price = 9.5;` |
 
 ```c
 // Tipos inteiros
@@ -138,7 +142,11 @@ int is_valid = 1;  // 1 para verdadeiro, 0 para falso
 
 ### Arrays e Strings
 
-Arrays e manipulação de strings em C.
+<!-- quick: int ids[] = {1, 2, 3}; -->
+
+| Ação | Sintaxe |
+| --- | --- |
+| Arrays e manipulação de strings em C. | `char name[] = "Alice";` |
 
 ```c
 // Arrays
@@ -153,24 +161,22 @@ int len = strlen(name);
 int size = sizeof(buffer);
 ```
 
-<BaseQuiz id="c-arrays-1" correct="C">
-  <template #question>
-    Como as strings são representadas em C?
-  </template>
-  
-  <BaseQuizOption value="A">Como um tipo string especial</BaseQuizOption>
-  <BaseQuizOption value="B">Como inteiros</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Como arrays de caracteres</BaseQuizOption>
-  <BaseQuizOption value="D">Apenas como ponteiros</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Em C, strings são representadas como arrays de caracteres (<code>char</code>). A string é terminada por um caractere nulo (<code>\0</code>), que marca o fim da string.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz c-arrays-1
+Como as strings são representadas em C?
+
+- [ ] Como um tipo string especial
+- [ ] Como inteiros
+- [x] Como arrays de caracteres
+- [ ] Apenas como ponteiros
+
+Em C, strings são representadas como arrays de caracteres (`char`). A string é terminada por um caractere nulo (`\0`), que marca o fim da string.
+:::
 
 ### Constantes e Modificadores
 
-Valores imutáveis e modificadores de armazenamento.
+| Ação | Sintaxe |
+| --- | --- |
+| Valores imutáveis e modificadores de armazenamento. | `const int limit = 10;` |
 
 ```c
 // Constantes
@@ -190,7 +196,9 @@ register int fast_var;    // Dica de registrador
 
 ### Declarações Condicionais
 
-Tomar decisões com base em condições.
+| Ação | Sintaxe |
+| --- | --- |
+| Tomar decisões com base em condições. | `if (n > 0) { puts("positive"); }` |
 
 ```c
 // Declaração if-else
@@ -218,7 +226,11 @@ switch (grade) {
 
 ### Laços For
 
-Iterar com laços baseados em contador.
+<!-- quick: for (int i = 0; i < 5; ++i) {} -->
+
+| Ação | Sintaxe |
+| --- | --- |
+| Iterar com laços baseados em contador. | `for (int i = 0; i < 5; ++i) { printf("%d\n", i); }` |
 
 ```c
 // Laço for tradicional
@@ -239,24 +251,22 @@ for (int i = 0; i < 3; i++) {
 }
 ```
 
-<BaseQuiz id="c-for-loop-1" correct="A">
-  <template #question>
-    O que <code>sizeof(numbers) / sizeof(numbers[0])</code> calcula?
-  </template>
-  
-  <BaseQuizOption value="A" correct>O número de elementos no array</BaseQuizOption>
-  <BaseQuizOption value="B">O tamanho total da memória do array</BaseQuizOption>
-  <BaseQuizOption value="C">O índice do último elemento</BaseQuizOption>
-  <BaseQuizOption value="D">O tamanho de um elemento</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Esta expressão calcula o comprimento do array dividindo o tamanho total do array pelo tamanho de um elemento. Este é um idioma C comum, pois os arrays não armazenam seu comprimento.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz c-for-loop-1
+O que `sizeof(numbers) / sizeof(numbers[0])` calcula?
+
+- [x] O número de elementos no array
+- [ ] O tamanho total da memória do array
+- [ ] O índice do último elemento
+- [ ] O tamanho de um elemento
+
+Esta expressão calcula o comprimento do array dividindo o tamanho total do array pelo tamanho de um elemento. Este é um idioma C comum, pois os arrays não armazenam seu comprimento.
+:::
 
 ### Laços While
 
-Iteração baseada em condição.
+| Ação | Sintaxe |
+| --- | --- |
+| Iteração baseada em condição. | `while (n > 0) { --n; }` |
 
 ```c
 // Laço While
@@ -275,7 +285,9 @@ do {
 
 ### Controle de Laço
 
-Instruções `break` e `continue`.
+| Ação | Sintaxe |
+| --- | --- |
+| Instruções break e continue. | `if (done) break;` |
 
 ```c
 for (int i = 0; i < 10; i++) {
@@ -300,7 +312,9 @@ for (int i = 0; i < 3; i++) {
 
 ### Declaração e Definição de Função
 
-Criar blocos de código reutilizáveis.
+| Ação | Sintaxe |
+| --- | --- |
+| Criar blocos de código reutilizáveis. | `int add(int a, int b) { return a + b; }` |
 
 ```c
 // Declaração de função (protótipo)
@@ -320,7 +334,9 @@ printMessage("Hello, functions!");
 
 ### Passagem de Arrays para Funções
 
-Funções que trabalham com arrays.
+| Ação | Sintaxe |
+| --- | --- |
+| Funções que trabalham com arrays. | `void print_array(const int a[], size_t n);` |
 
 ```c
 // Array como parâmetro (ponteiro)
@@ -340,7 +356,9 @@ void doubleValues(int arr[], int size) {
 
 ### Funções Recursivas
 
-Funções que chamam a si mesmas.
+| Ação | Sintaxe |
+| --- | --- |
+| Funções que chamam a si mesmas. | `int fact(int n) { return n < 2 ? 1 : n * fact(n - 1); }` |
 
 ```c
 // Cálculo de fatorial
@@ -361,7 +379,9 @@ int fibonacci(int n) {
 
 ### Ponteiros de Função
 
-Ponteiros para funções para comportamento dinâmico.
+| Ação | Sintaxe |
+| --- | --- |
+| Ponteiros para funções para comportamento dinâmico. | `int (*op)(int, int) = add;` |
 
 ```c
 // Declaração de ponteiro de função
@@ -378,7 +398,11 @@ result = operations[0](10, 5);
 
 ### Noções Básicas de Ponteiros
 
-Declarar e usar ponteiros para acessar endereços de memória.
+<!-- quick: int *ptr = &count; -->
+
+| Ação | Sintaxe |
+| --- | --- |
+| Declarar e usar ponteiros para acessar endereços de memória. | `int *p = &n;` |
 
 ```c
 int x = 10;
@@ -396,7 +420,9 @@ int *null_ptr = NULL;
 
 ### Arrays e Ponteiros
 
-Relação entre arrays e ponteiros.
+| Ação | Sintaxe |
+| --- | --- |
+| Relação entre arrays e ponteiros. | `int *first = &values[0];` |
 
 ```c
 int arr[5] = {1, 2, 3, 4, 5};
@@ -413,7 +439,9 @@ for (int i = 0; i < 5; i++) {
 
 ### Alocação Dinâmica de Memória
 
-Alocar e desalocar memória em tempo de execução.
+| Ação | Sintaxe |
+| --- | --- |
+| Alocar e desalocar memória em tempo de execução. | `int *p = malloc(n * sizeof *p);` |
 
 ```c
 #include <stdlib.h>
@@ -436,7 +464,9 @@ if (arr != NULL) {
 
 ### Ponteiros de String
 
-Trabalhando com strings e ponteiros de caractere.
+| Ação | Sintaxe |
+| --- | --- |
+| Trabalhando com strings e ponteiros de caractere. | `const char *s = "Hello";` |
 
 ```c
 // Literais de string e ponteiros
@@ -456,7 +486,9 @@ free(str3);
 
 ### Definição de Estrutura
 
-Definir tipos de dados personalizados com múltiplos campos.
+| Ação | Sintaxe |
+| --- | --- |
+| Definir tipos de dados personalizados com múltiplos campos. | `struct Point { int x, y; };` |
 
 ```c
 // Definição de estrutura
@@ -480,7 +512,9 @@ printf("Estudante: %s, Idade: %d\n", student1.name, student1.age);
 
 ### Estruturas Aninhadas
 
-Estruturas contendo outras estruturas.
+| Ação | Sintaxe |
+| --- | --- |
+| Estruturas contendo outras estruturas. | `struct Line { struct Point start, end; };` |
 
 ```c
 typedef struct {
@@ -504,7 +538,9 @@ printf("Nascido em: %d/%d/%d\n",
 
 ### Ponteiros para Estruturas
 
-Usar ponteiros para acessar e modificar estruturas.
+| Ação | Sintaxe |
+| --- | --- |
+| Usar ponteiros para acessar e modificar estruturas. | `point->x = 10;` |
 
 ```c
 Student *student_ptr = &student1;
@@ -526,7 +562,9 @@ if (new_student != NULL) {
 
 ### Unions e Enums
 
-Métodos alternativos de organização de dados.
+| Ação | Sintaxe |
+| --- | --- |
+| Métodos alternativos de organização de dados. | `enum Color { RED, GREEN, BLUE };` |
 
 ```c
 // Union - espaço de memória compartilhado
@@ -551,7 +589,9 @@ printf("Hoje é dia %d\n", today);
 
 ### Leitura de Arquivos
 
-Ler dados de arquivos de texto.
+| Ação | Sintaxe |
+| --- | --- |
+| Ler dados de arquivos de texto. | `FILE *file = fopen("data.txt", "r");` |
 
 ```c
 #include <stdio.h>
@@ -582,7 +622,9 @@ fclose(numbers);
 
 ### Verificação de Erros
 
-Lidar com operações de arquivo com segurança.
+| Ação | Sintaxe |
+| --- | --- |
+| Lidar com operações de arquivo com segurança. | `if (!file) { perror("fopen"); return 1; }` |
 
 ```c
 FILE *file = fopen("data.txt", "r");
@@ -604,7 +646,9 @@ fclose(file);
 
 ### Escrita em Arquivos
 
-Escrever dados em arquivos de texto.
+| Ação | Sintaxe |
+| --- | --- |
+| Escrever dados em arquivos de texto. | `fprintf(file, "%s\n", text);` |
 
 ```c
 // Escrever no arquivo
@@ -631,7 +675,9 @@ fclose(numfile);
 
 ### Operações de Arquivo Binário
 
-Ler e escrever dados binários de forma eficiente.
+| Ação | Sintaxe |
+| --- | --- |
+| Ler e escrever dados binários de forma eficiente. | `fread(buffer, 1, sizeof buffer, file);` |
 
 ```c
 // Escrever dados binários
@@ -654,7 +700,11 @@ fclose(readbin);
 
 ### Funções de String
 
-Operações comuns de string da biblioteca string.h.
+<!-- quick: size_t n = strlen(text); -->
+
+| Ação | Sintaxe |
+| --- | --- |
+| Operações comuns de string da biblioteca string.h. | `size_t len = strlen(text);` |
 
 ```c
 #include <string.h>
@@ -680,7 +730,9 @@ if (result == 0) {
 
 ### Pesquisa de String
 
-Encontrar substrings e caracteres dentro de strings.
+| Ação | Sintaxe |
+| --- | --- |
+| Encontrar substrings e caracteres dentro de strings. | `const char *hit = strstr(text, "abc");` |
 
 ```c
 char text[] = "The quick brown fox";
@@ -702,7 +754,9 @@ if (ptr != NULL) {
 
 ### Conversão de String
 
-Converter strings para números e vice-versa.
+| Ação | Sintaxe |
+| --- | --- |
+| Converter strings para números e vice-versa. | `long value = strtol(text, &end, 10);` |
 
 ```c
 #include <stdlib.h>
@@ -724,7 +778,9 @@ printf("String: %s\n", buffer);
 
 ### Processamento Personalizado de String
 
-Técnicas manuais de manipulação de string.
+| Ação | Sintaxe |
+| --- | --- |
+| Técnicas manuais de manipulação de string. | `for (char *p = text; *p; ++p) { putchar(*p); }` |
 
 ```c
 // Contar caracteres na string
@@ -751,43 +807,32 @@ void reverseString(char *str) {
 
 ### Compilação GCC
 
-GNU Compiler Collection para C.
+<!-- quick: gcc -Wall -Wextra main.c -o app -->
 
-```bash
-# Compilação básica
-gcc -o program main.c
-# Com informações de depuração
-gcc -g -o program main.c
-# Níveis de otimização
-gcc -O2 -o program main.c
-# Múltiplos arquivos fonte
-gcc -o program main.c utils.c math.c
-# Incluir diretórios adicionais
-gcc -I/usr/local/include -o program main.c
-# Ligar bibliotecas
-gcc -o program main.c -lm -lpthread
-```
+| Ação | Sintaxe |
+| --- | --- |
+| Compilação básica | `gcc -o program main.c` |
+| Com informações de depuração | `gcc -g -o program main.c` |
+| Níveis de otimização | `gcc -O2 -o program main.c` |
+| Múltiplos arquivos fonte | `gcc -o program main.c utils.c math.c` |
+| Incluir diretórios adicionais | `gcc -I/usr/local/include -o program main.c` |
+| Ligar bibliotecas | `gcc -o program main.c -lm -lpthread` |
 
 ### Padrões C
 
-Compilar com versões específicas do padrão C.
-
-```bash
-# Padrão C90/C89 (ANSI C)
-gcc -std=c89 -o program main.c
-# Padrão C99
-gcc -std=c99 -o program main.c
-# Padrão C11 (recomendado)
-gcc -std=c11 -o program main.c
-# Padrão C18 (mais recente)
-gcc -std=c18 -o program main.c
-# Habilitar todos os avisos
-gcc -Wall -Wextra -std=c11 -o program main.c
-```
+| Ação | Sintaxe |
+| --- | --- |
+| Padrão C90/C89 (ANSI C) | `gcc -std=c89 -o program main.c` |
+| Padrão C99 | `gcc -std=c99 -o program main.c` |
+| Padrão C11 (recomendado) | `gcc -std=c11 -o program main.c` |
+| Padrão C18 (mais recente) | `gcc -std=c18 -o program main.c` |
+| Habilitar todos os avisos | `gcc -Wall -Wextra -std=c11 -o program main.c` |
 
 ### Noções Básicas de Makefile
 
-Automatizar a compilação com a utilidade make.
+| Ação | Sintaxe |
+| --- | --- |
+| Automatizar a compilação com a utilidade make. | `make` |
 
 ```makefile
 # Makefile Simples
@@ -806,7 +851,9 @@ rm -f $(TARGET)
 
 ### Convenções de Nomenclatura
 
-Nomenclatura consistente torna o código mais legível.
+| Ação | Sintaxe |
+| --- | --- |
+| Nomenclatura consistente torna o código mais legível. | `const int MAX_SIZE = 100;` |
 
 ```c
 // Variáveis e funções: snake_case
@@ -828,7 +875,9 @@ void process_data(int *input_array, int array_size);
 
 ### Segurança de Memória
 
-Prevenir bugs comuns relacionados à memória.
+| Ação | Sintaxe |
+| --- | --- |
+| Prevenir bugs comuns relacionados à memória. | `free(p);` |
 
 ```c
 // Sempre inicializar variáveis
@@ -852,7 +901,9 @@ for (int i = 0; i < array_size; i++) {
 
 ### Dicas de Desempenho
 
-Escrever código C eficiente.
+| Ação | Sintaxe |
+| --- | --- |
+| Escrever código C eficiente. | `gcc -O2 main.c -o app` |
 
 ```c
 // Usar tipos de dados apropriados
@@ -873,7 +924,9 @@ int *dynamic_array = malloc(100 * sizeof(int));
 
 ### Organização do Código
 
-Estruturar o código para manutenção.
+| Ação | Sintaxe |
+| --- | --- |
+| Estruturar o código para manutenção. | `#include "utils.h"` |
 
 ```c
 // Arquivo de cabeçalho (utils.h)
@@ -897,11 +950,11 @@ double calculate_area(double radius) {
 
 ## Links Relevantes
 
-- <router-link to="/cpp">Folha de Dicas de C++</router-link>
-- <router-link to="/java">Folha de Dicas de Java</router-link>
-- <router-link to="/python">Folha de Dicas de Python</router-link>
-- <router-link to="/javascript">Folha de Dicas de JavaScript</router-link>
-- <router-link to="/golang">Folha de Dicas de Golang</router-link>
-- <router-link to="/linux">Folha de Dicas de Linux</router-link>
-- <router-link to="/shell">Folha de Dicas de Shell</router-link>
-- <router-link to="/devops">Folha de Dicas de DevOps</router-link>
+- [Folha de Dicas de C++](./cpp.md)
+- [Folha de Dicas de Java](./java.md)
+- [Folha de Dicas de Python](./python.md)
+- [Folha de Dicas de JavaScript](./javascript.md)
+- [Folha de Dicas de Golang](./golang.md)
+- [Folha de Dicas de Linux](./linux.md)
+- [Folha de Dicas de Shell](./shell.md)
+- [Folha de Dicas de DevOps](./devops.md)

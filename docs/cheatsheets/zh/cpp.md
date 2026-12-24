@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'C++ 速查表 | LabEx'
-description: '使用这份全面的 C++ 速查表学习 C++ 编程。快速参考 C++ 语法、OOP、STL、模板、内存管理和现代 C++ 特性，专为软件开发人员设计。'
+description: '查阅 vector 的初始化、遍历与排序写法。编译示例使用 C++17，排序函数 std::sort 需要引入 algorithm。'
 pdfUrl: '/cheatsheets/pdf/cpp-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-C++ 速查表
-</base-title>
+# C++ 速查表
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/zh/learn/cpp">通过动手实验学习 C++</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-通过动手实验和真实场景学习 C++ 编程。LabEx 提供全面的 C++ 课程，涵盖基本语法、面向对象编程、STL 容器、内存管理和高级技术。掌握 C++ 的强大功能，以构建高性能应用程序和系统软件。
-</base-disclaimer-content>
-</base-disclaimer>
+> [通过动手实验学习 C++](https://labex.io/zh/learn/cpp)
+>
+> 通过动手实验和真实场景学习 C++ 编程。LabEx 提供全面的 C++ 课程，涵盖基本语法、面向对象编程、STL 容器、内存管理和高级技术。掌握 C++ 的强大功能，以构建高性能应用程序和系统软件。
 
 ## 基本语法与结构
 
 ### Hello World 程序
 
-C++ 程序的结构基础。
+| 操作 | 语法 |
+| --- | --- |
+| C++ 程序的结构基础。 | `std::cout << "Hello, World!\n";` |
 
 ```cpp
 #include <iostream>
@@ -36,7 +30,9 @@ int main() {
 
 ### 头文件与命名空间
 
-包含库和管理命名空间。
+| 操作 | 语法 |
+| --- | --- |
+| 包含库和管理命名空间。 | `#include <iostream>` |
 
 ```cpp
 #include <iostream>  // 输入/输出流
@@ -51,7 +47,9 @@ using namespace std;
 
 ### 注释
 
-单行和多行注释。
+| 操作 | 语法 |
+| --- | --- |
+| 单行和多行注释。 | `// Comment` |
 
 ```cpp
 // 单行注释
@@ -65,7 +63,9 @@ using namespace std;
 
 ### 主函数
 
-程序的入口点及返回值。
+| 操作 | 语法 |
+| --- | --- |
+| 程序的入口点及返回值。 | `int main() { return 0; }` |
 
 ```cpp
 int main() {
@@ -79,24 +79,24 @@ int main(int argc, char* argv[]) {
 }
 ```
 
-<BaseQuiz id="cpp-main-1" correct="B">
-  <template #question>
-    C 和 C++ 的输出语句有什么区别？
-  </template>
-  
-  <BaseQuizOption value="A">没有区别</BaseQuizOption>
-  <BaseQuizOption value="B" correct>C 使用 printf()，C++ 使用带 << 运算符的 cout</BaseQuizOption>
-  <BaseQuizOption value="C">C++ 不支持输出</BaseQuizOption>
-  <BaseQuizOption value="D">C 使用 cout，C++ 使用 printf</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    C 使用 stdio.h 中的 <code>printf()</code>，而 C++ 使用 iostream 中的 <code>cout</code> 和流插入运算符 <code><<</code>。C++ 也支持 <code>printf</code> 以保持兼容性。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cpp-main-1
+C 和 C++ 的输出语句有什么区别？
+
+- [ ] 没有区别
+- [x] C 使用 printf()，C++ 使用带 << 运算符的 cout
+- [ ] C++ 不支持输出
+- [ ] C 使用 cout，C++ 使用 printf
+
+C 使用 stdio.h 中的 `printf()`，而 C++ 使用 iostream 中的 `cout` 和流插入运算符 `<<`。C++ 也支持 `printf` 以保持兼容性。
+:::
 
 ### 基本输出
 
-向控制台显示文本和变量。
+<!-- quick: std::cout << "Hello\n"; -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 向控制台显示文本和变量。 | `std::cout << value << '\n';` |
 
 ```cpp
 cout << "Hello" << endl;
@@ -107,7 +107,9 @@ cout << "Name: " << name << ", Age: " << age << endl;
 
 ### 基本输入
 
-从控制台读取用户输入。
+| 操作 | 语法 |
+| --- | --- |
+| 从控制台读取用户输入。 | `std::getline(std::cin, name);` |
 
 ```cpp
 int age;
@@ -122,7 +124,9 @@ getline(cin, name);
 
 ### 基本类型
 
-用于存储不同种类值的基本数据类型。
+| 操作 | 语法 |
+| --- | --- |
+| 用于存储不同种类值的基本数据类型。 | `bool active = true;` |
 
 ```cpp
 // 整数类型
@@ -140,7 +144,9 @@ bool is_valid = true;
 
 ### 字符串与数组
 
-文本和集合数据类型。
+| 操作 | 语法 |
+| --- | --- |
+| 文本和集合数据类型。 | `std::string name = "Alice";` |
 
 ```cpp
 // 字符串
@@ -154,24 +160,24 @@ vector<int> dynamic_array = {10, 20, 30};
 vector<string> names(5); // 大小为 5，空字符串
 ```
 
-<BaseQuiz id="cpp-vector-1" correct="B">
-  <template #question>
-    <code>vector</code> 相较于普通数组在 C++ 中的主要优势是什么？
-  </template>
-  
-  <BaseQuizOption value="A">Vector 速度更快</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Vector 可以动态调整大小，而数组大小固定</BaseQuizOption>
-  <BaseQuizOption value="C">Vector 使用更少的内存</BaseQuizOption>
-  <BaseQuizOption value="D">没有优势</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>vector</code> 是一个动态数组，可以在运行时增长或收缩，与在编译时确定固定大小的常规数组不同。这使得 vector 在许多用例中更具灵活性。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cpp-vector-1
+`vector` 相较于普通数组在 C++ 中的主要优势是什么？
+
+- [ ] Vector 速度更快
+- [x] Vector 可以动态调整大小，而数组大小固定
+- [ ] Vector 使用更少的内存
+- [ ] 没有优势
+
+`vector` 是一个动态数组，可以在运行时增长或收缩，与在编译时确定固定大小的常规数组不同。这使得 vector 在许多用例中更具灵活性。
+:::
 
 ### 常量与 Auto
 
-不可变值和自动类型推导。
+<!-- quick: const auto count = 3; -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 不可变值和自动类型推导。 | `constexpr auto limit = 10;` |
 
 ```cpp
 // 常量
@@ -190,7 +196,9 @@ using real = double;
 
 ### 条件语句
 
-根据条件做出决策。
+| 操作 | 语法 |
+| --- | --- |
+| 根据条件做出决策。 | `if (n > 0) { std::cout << n; }` |
 
 ```cpp
 // If-else 语句
@@ -218,7 +226,11 @@ switch (grade) {
 
 ### For 循环
 
-使用基于计数器的循环进行迭代。
+<!-- quick: for (auto id : ids) {} -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 使用基于计数器的循环进行迭代。 | `for (const auto& item : items) { std::cout << item; }` |
 
 ```cpp
 // 传统 for 循环
@@ -236,24 +248,22 @@ for (auto& item : container) {
 }
 ```
 
-<BaseQuiz id="cpp-range-for-1" correct="B">
-  <template #question>
-    C++ 中的基于范围的 for 循环是什么？
-  </template>
-  
-  <BaseQuizOption value="A">只适用于数组的循环</BaseQuizOption>
-  <BaseQuizOption value="B" correct>自动遍历容器中所有元素的循环</BaseQuizOption>
-  <BaseQuizOption value="C">永远运行的循环</BaseQuizOption>
-  <BaseQuizOption value="D">需要手动管理索引的循环</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    基于范围的 for 循环（C++11 引入）会自动遍历容器（如 vector、数组、字符串）中的所有元素，而无需手动管理索引。语法是 <code>for (auto item : container)</code>。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cpp-range-for-1
+C++ 中的基于范围的 for 循环是什么？
+
+- [ ] 只适用于数组的循环
+- [x] 自动遍历容器中所有元素的循环
+- [ ] 永远运行的循环
+- [ ] 需要手动管理索引的循环
+
+基于范围的 for 循环（C++11 引入）会自动遍历容器（如 vector、数组、字符串）中的所有元素，而无需手动管理索引。语法是 `for (auto item : container)`。
+:::
 
 ### While 循环
 
-基于条件的迭代。
+| 操作 | 语法 |
+| --- | --- |
+| 基于条件的迭代。 | `while (n > 0) { --n; }` |
 
 ```cpp
 // While 循环
@@ -272,7 +282,9 @@ do {
 
 ### 循环控制
 
-Break 和 continue 语句。
+| 操作 | 语法 |
+| --- | --- |
+| Break 和 continue 语句。 | `if (done) break;` |
 
 ```cpp
 for (int i = 0; i < 10; i++) {
@@ -297,7 +309,9 @@ for (int i = 0; i < 3; i++) {
 
 ### 函数声明与定义
 
-创建可重用代码块。
+| 操作 | 语法 |
+| --- | --- |
+| 创建可重用代码块。 | `int add(int a, int b) { return a + b; }` |
 
 ```cpp
 // 函数声明 (原型)
@@ -317,7 +331,9 @@ printMessage("Hello, functions!");
 
 ### 函数重载
 
-多个同名函数。
+| 操作 | 语法 |
+| --- | --- |
+| 多个同名函数。 | `double add(double a, double b) { return a + b; }` |
 
 ```cpp
 // 不同参数类型
@@ -335,7 +351,9 @@ int multiply(int a, int b, int c) {
 
 ### 默认参数
 
-为函数参数提供默认值。
+| 操作 | 语法 |
+| --- | --- |
+| 为函数参数提供默认值。 | `void greet(std::string name = "World");` |
 
 ```cpp
 void greet(string name, string greeting = "Hello") {
@@ -348,7 +366,9 @@ greet("Bob", "Good morning"); // 使用自定义的问候语
 
 ### 按引用传递
 
-通过函数参数修改变量。
+| 操作 | 语法 |
+| --- | --- |
+| 通过函数参数修改变量。 | `void increment(int& n) { ++n; }` |
 
 ```cpp
 // 按值传递 (复制)
@@ -369,7 +389,9 @@ void processLargeData(const vector<int>& data) {
 
 ### 类定义
 
-定义具有属性和方法的自定义数据类型。
+| 操作 | 语法 |
+| --- | --- |
+| 定义具有属性和方法的自定义数据类型。 | `class Point { public: int x, y; };` |
 
 ```cpp
 class Rectangle {
@@ -400,7 +422,9 @@ public:
 
 ### 对象创建与使用
 
-实例化和使用类对象。
+| 操作 | 语法 |
+| --- | --- |
+| 实例化和使用类对象。 | `Point point{1, 2};` |
 
 ```cpp
 // 创建对象
@@ -417,7 +441,9 @@ delete rect3; // 清理内存
 
 ### 继承
 
-从基类创建派生类。
+| 操作 | 语法 |
+| --- | --- |
+| 从基类创建派生类。 | `class Dog : public Animal {};` |
 
 ```cpp
 class Shape {
@@ -444,7 +470,9 @@ public:
 
 ### 多态性
 
-使用基类指针访问派生对象。
+| 操作 | 语法 |
+| --- | --- |
+| 使用基类指针访问派生对象。 | `virtual void draw() const = 0;` |
 
 ```cpp
 // 虚函数和多态性
@@ -461,7 +489,9 @@ for (Shape* shape : shapes) {
 
 ### 动态内存分配
 
-在运行时分配和释放内存。
+| 操作 | 语法 |
+| --- | --- |
+| 在运行时分配和释放内存。 | `auto data = std::make_unique<int[]>(n);` |
 
 ```cpp
 // 单个对象
@@ -484,7 +514,9 @@ if (large_array == nullptr) {
 
 ### 智能指针 (C++11+)
 
-使用 RAII 进行自动内存管理。
+| 操作 | 语法 |
+| --- | --- |
+| 使用 RAII 进行自动内存管理。 | `auto ptr = std::make_shared<int>(42);` |
 
 ```cpp
 #include <memory>
@@ -499,7 +531,9 @@ cout << sptr1.use_count() << endl; // 引用计数
 
 ### 引用与指针
 
-间接访问对象的两种方式。
+| 操作 | 语法 |
+| --- | --- |
+| 间接访问对象的两种方式。 | `int& ref = value;` |
 
 ```cpp
 int x = 10;
@@ -518,7 +552,9 @@ const int* const ptr3 = &x; // 两者都不能改变
 
 ### 栈与堆
 
-内存分配策略。
+| 操作 | 语法 |
+| --- | --- |
+| 内存分配策略。 | `auto heap = std::make_unique<int>(42);` |
 
 ```cpp
 // 栈分配 (自动)
@@ -537,7 +573,11 @@ delete[] heap_array;
 
 ### 容器：Vector 与 String
 
-动态数组和字符串操作。
+<!-- quick: std::vector<int> ids{3, 1, 2}; -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 动态数组和字符串操作。 | `std::vector<int> ids{1, 2, 3};` |
 
 ```cpp
 #include <vector>
@@ -558,7 +598,9 @@ text.replace(6, 5, "C++"); // 将 "World" 替换为 "C++"
 
 ### 容器：Map 与 Set
 
-用于键值对和唯一元素的关联容器。
+| 操作 | 语法 |
+| --- | --- |
+| 用于键值对和唯一元素的关联容器。 | `std::map<std::string, int> scores;` |
 
 ```cpp
 #include <map>
@@ -577,7 +619,11 @@ unique_nums.erase(1);
 
 ### 算法
 
-用于常见操作的 STL 算法。
+<!-- quick: std::sort(ids.begin(), ids.end()); -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 用于常见操作的 STL 算法。 | `std::sort(ids.begin(), ids.end());` |
 
 ```cpp
 #include <algorithm>
@@ -599,7 +645,9 @@ int count = count_if(nums.begin(), nums.end(),
 
 ### 迭代器
 
-高效地遍历容器。
+| 操作 | 语法 |
+| --- | --- |
+| 高效地遍历容器。 | `auto it = ids.begin();` |
 
 ```cpp
 vector<string> words = {"hello", "world", "cpp"};
@@ -620,7 +668,9 @@ for (const auto& word : words) {
 
 ### 文件输入：读取文件
 
-从文本文件读取数据。
+| 操作 | 语法 |
+| --- | --- |
+| 从文本文件读取数据。 | `std::ifstream in("data.txt");` |
 
 ```cpp
 #include <fstream>
@@ -648,7 +698,9 @@ if (!file.good()) {
 
 ### 字符串流处理
 
-将字符串作为流进行解析和操作。
+| 操作 | 语法 |
+| --- | --- |
+| 将字符串作为流进行解析和操作。 | `std::istringstream in(text);` |
 
 ```cpp
 #include <sstream>
@@ -669,7 +721,9 @@ string back_to_str = to_string(num);
 
 ### 文件输出：写入文件
 
-将数据写入文本文件。
+| 操作 | 语法 |
+| --- | --- |
+| 将数据写入文本文件。 | `std::ofstream out("data.txt");` |
 
 ```cpp
 // 写入文件
@@ -692,7 +746,9 @@ for (int num : numbers) {
 
 ### 流格式化
 
-控制输出格式和精度。
+| 操作 | 语法 |
+| --- | --- |
+| 控制输出格式和精度。 | `std::cout << std::fixed << std::setprecision(2) << price;` |
 
 ```cpp
 #include <iomanip>
@@ -707,7 +763,9 @@ cout << hex << 255 << endl;                    // 十六进制：ff
 
 ### Try-Catch 块
 
-处理执行期间可能发生的异常。
+| 操作 | 语法 |
+| --- | --- |
+| 处理执行期间可能发生的异常。 | `try { run(); } catch (const std::exception& e) { log(e.what()); }` |
 
 ```cpp
 try {
@@ -733,7 +791,9 @@ try {
 
 ### 抛出自定义异常
 
-创建并抛出自己的异常。
+| 操作 | 语法 |
+| --- | --- |
+| 创建并抛出自己的异常。 | `throw std::invalid_argument("Invalid input");` |
 
 ```cpp
 // 自定义异常类
@@ -761,7 +821,9 @@ try {
 
 ### RAII 模式
 
-用于安全资源管理的资源获取即初始化。
+| 操作 | 语法 |
+| --- | --- |
+| 用于安全资源管理的资源获取即初始化。 | `std::lock_guard<std::mutex> lock(mutex);` |
 
 ```cpp
 // 智能指针的 RAII
@@ -793,7 +855,9 @@ public:
 
 ### 断言与调试
 
-调试和验证程序假设。
+| 操作 | 语法 |
+| --- | --- |
+| 调试和验证程序假设。 | `assert(n > 0);` |
 
 ```cpp
 #include <cassert>
@@ -818,43 +882,32 @@ DBG_PRINT("Starting function");
 
 ### GCC/G++ 编译
 
-用于 C++ 的 GNU 编译器集合。
+<!-- quick: g++ -std=c++17 main.cpp -o app -->
 
-```bash
-# 基本编译
-g++ -o program main.cpp
-# 包含调试信息
-g++ -g -o program main.cpp
-# 优化级别
-g++ -O2 -o program main.cpp
-# 多个源文件
-g++ -o program main.cpp utils.cpp math.cpp
-# 包含附加目录
-g++ -I/usr/local/include -o program main.cpp
-# 链接库
-g++ -o program main.cpp -lm -lpthread
-```
+| 操作 | 语法 |
+| --- | --- |
+| 基本编译 | `g++ -o program main.cpp` |
+| 包含调试信息 | `g++ -g -o program main.cpp` |
+| 优化级别 | `g++ -O2 -o program main.cpp` |
+| 多个源文件 | `g++ -o program main.cpp utils.cpp math.cpp` |
+| 包含附加目录 | `g++ -I/usr/local/include -o program main.cpp` |
+| 链接库 | `g++ -o program main.cpp -lm -lpthread` |
 
 ### 现代 C++ 标准
 
-使用特定 C++ 标准版本进行编译。
-
-```bash
-# C++11 标准
-g++ -std=c++11 -o program main.cpp
-# C++14 标准
-g++ -std=c++14 -o program main.cpp
-# C++17 标准 (推荐)
-g++ -std=c++17 -o program main.cpp
-# C++20 标准 (最新)
-g++ -std=c++20 -o program main.cpp
-# 启用所有警告
-g++ -Wall -Wextra -std=c++17 -o program main.cpp
-```
+| 操作 | 语法 |
+| --- | --- |
+| C++11 标准 | `g++ -std=c++11 -o program main.cpp` |
+| C++14 标准 | `g++ -std=c++14 -o program main.cpp` |
+| C++17 标准 (推荐) | `g++ -std=c++17 -o program main.cpp` |
+| C++20 标准 (最新) | `g++ -std=c++20 -o program main.cpp` |
+| 启用所有警告 | `g++ -Wall -Wextra -std=c++17 -o program main.cpp` |
 
 ### Makefile 基础
 
-使用 make 工具自动化编译。
+| 操作 | 语法 |
+| --- | --- |
+| 使用 make 工具自动化编译。 | `make` |
 
 ```makefile
 # 简单的 Makefile
@@ -873,7 +926,9 @@ rm -f $(TARGET)
 
 ### 命名约定
 
-一致的命名使代码更具可读性。
+| 操作 | 语法 |
+| --- | --- |
+| 一致的命名使代码更具可读性。 | `constexpr int MaxSize = 100;` |
 
 ```cpp
 // 变量和函数：snake_case 或 camelCase
@@ -898,7 +953,9 @@ public:
 
 ### 内存安全
 
-防止常见的内存相关错误。
+| 操作 | 语法 |
+| --- | --- |
+| 防止常见的内存相关错误。 | `auto ptr = std::make_unique<int>(0);` |
 
 ```cpp
 // 使用智能指针代替原始指针
@@ -919,7 +976,9 @@ if (ptr != nullptr) {
 
 ### 性能提示
 
-编写高效的 C++ 代码。
+| 操作 | 语法 |
+| --- | --- |
+| 编写高效的 C++ 代码。 | `items.reserve(100);` |
 
 ```cpp
 // 按 const 引用传递大对象
@@ -941,7 +1000,9 @@ words.push_back(string("World")); // 构造后复制
 
 ### 代码组织
 
-构建可维护的代码结构。
+| 操作 | 语法 |
+| --- | --- |
+| 构建可维护的代码结构。 | `#include "utils.hpp"` |
 
 ```cpp
 // 头文件 (utils.h)
@@ -965,11 +1026,11 @@ double getRadius() const { return radius; }
 
 ## 相关链接
 
-- <router-link to="/c-programming">C 编程速查表</router-link>
-- <router-link to="/java">Java 速查表</router-link>
-- <router-link to="/python">Python 速查表</router-link>
-- <router-link to="/javascript">JavaScript 速查表</router-link>
-- <router-link to="/golang">Golang 速查表</router-link>
-- <router-link to="/linux">Linux 速查表</router-link>
-- <router-link to="/shell">Shell 速查表</router-link>
-- <router-link to="/devops">DevOps 速查表</router-link>
+- [C 编程速查表](./c-programming.md)
+- [Java 速查表](./java.md)
+- [Python 速查表](./python.md)
+- [JavaScript 速查表](./javascript.md)
+- [Golang 速查表](./golang.md)
+- [Linux 速查表](./linux.md)
+- [Shell 速查表](./shell.md)
+- [DevOps 速查表](./devops.md)

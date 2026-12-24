@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'Web 開発チートシート | LabEx'
 description: 'この包括的なチートシートで Web 開発を学ぶ。HTML、CSS、JavaScript、API、レスポンシブデザイン、パフォーマンス最適化、フルスタック開発の必須事項を素早く参照。'
 pdfUrl: '/cheatsheets/pdf/web-development-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Web 開発チートシート
-</base-title>
+# Web 開発チートシート
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ja/learn/web-development">LabEx でハンズオンラボで Web 開発を学ぶ</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-ハンズオンラボと現実世界のシナリオを通じて Web 開発を学びましょう。LabEx は、不可欠な HTML、CSS、JavaScript、DOM 操作、レスポンシブデザインを網羅した包括的な Web 開発コースを提供します。最新の Web 開発ワークフローのために、インタラクティブでレスポンシブなウェブサイトの構築を習得します。
-</base-disclaimer-content>
-</base-disclaimer>
+> [LabEx でハンズオンラボで Web 開発を学ぶ](https://labex.io/ja/learn/web-development)
+>
+> ハンズオンラボと現実世界のシナリオを通じて Web 開発を学びましょう。LabEx は、不可欠な HTML、CSS、JavaScript、DOM 操作、レスポンシブデザインを網羅した包括的な Web 開発コースを提供します。最新の Web 開発ワークフローのために、インタラクティブでレスポンシブなウェブサイトの構築を習得します。
 
 ## HTML の基本とドキュメント構造
 
 ### 基本的な HTML 構造：`<!DOCTYPE html>`
 
-すべての Web ページの基盤を作成します。
+| 操作 | 構文 |
+| --- | --- |
+| すべての Web ページの基盤を作成します。 | `<!doctype html>` |
 
 ```html
 <!DOCTYPE html>
@@ -43,7 +37,11 @@ Web 開発チートシート
 
 ### セマンティック要素：`<header>` / `<main>` / `<footer>`
 
-構造のために意味のある HTML5 セマンティック要素を使用します。
+<!-- quick: <main>Content</main> -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 構造のために意味のある HTML5 セマンティック要素を使用します。 | `<main><article>Text</article></main>` |
 
 ```html
 <header>
@@ -65,24 +63,22 @@ Web 開発チートシート
 </footer>
 ```
 
-<BaseQuiz id="webdev-semantic-1" correct="B">
-  <template #question>
-    <code>header</code>、<code>main</code>、<code>footer</code> のようなセマンティック HTML 要素を使用する主な利点は何ですか？
-  </template>
-  
-  <BaseQuizOption value="A">ページがより速くロードされる</BaseQuizOption>
-  <BaseQuizOption value="B" correct>アクセシビリティと SEO を構造の意味付けによって向上させる</BaseQuizOption>
-  <BaseQuizOption value="C">ページを自動的にスタイル設定する</BaseQuizOption>
-  <BaseQuizOption value="D">JavaScript が動作するために必要である</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    セマンティック HTML 要素はドキュメント構造に意味を与え、スクリーンリーダー、検索エンジン、開発者がコンテンツの構成を理解しやすくします。これにより、アクセシビリティと SEO が向上します。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz webdev-semantic-1
+`header`、`main`、`footer` のようなセマンティック HTML 要素を使用する主な利点は何ですか？
+
+- [ ] ページがより速くロードされる
+- [x] アクセシビリティと SEO を構造の意味付けによって向上させる
+- [ ] ページを自動的にスタイル設定する
+- [ ] JavaScript が動作するために必要である
+
+セマンティック HTML 要素はドキュメント構造に意味を与え、スクリーンリーダー、検索エンジン、開発者がコンテンツの構成を理解しやすくします。これにより、アクセシビリティと SEO が向上します。
+:::
 
 ### テキスト要素：`<h1>` から `<h6>` / `<p>`
 
-適切な見出し階層と段落でコンテンツを構成します。
+| 操作 | 構文 |
+| --- | --- |
+| 適切な見出し階層と段落でコンテンツを構成します。 | `<h1>Title</h1><p>Body</p>` |
 
 ```html
 <h1>Main Title</h1>
@@ -96,7 +92,9 @@ Web 開発チートシート
 
 ### リスト：`<ul>` / `<ol>` / `<li>`
 
-情報の整理されたリストを作成します。
+| 操作 | 構文 |
+| --- | --- |
+| 情報の整理されたリストを作成します。 | `<ul><li>Item</li></ul>` |
 
 ```html
 <!-- Unordered list -->
@@ -116,7 +114,9 @@ Web 開発チートシート
 
 ### 画像とメディア：`<img>` / `<video>` / `<audio>`
 
-適切な属性を使用してマルチメディアコンテンツを埋め込みます。
+| 操作 | 構文 |
+| --- | --- |
+| 適切な属性を使用してマルチメディアコンテンツを埋め込みます。 | `<img src="logo.svg" alt="LabEx">` |
 
 ```html
 <!-- Image with alt text -->
@@ -136,7 +136,9 @@ Web 開発チートシート
 
 ### テーブル：`<table>` / `<tr>` / `<td>`
 
-適切な構造で表形式のデータを表示します。
+| 操作 | 構文 |
+| --- | --- |
+| 適切な構造で表形式のデータを表示します。 | `<table><tr><td>Value</td></tr></table>` |
 
 ```html
 <table>
@@ -161,7 +163,9 @@ Web 開発チートシート
 
 ### フォームの構造：`<form>`
 
-ユーザー入力コントロールのコンテナを作成します。
+| 操作 | 構文 |
+| --- | --- |
+| ユーザー入力コントロールのコンテナを作成します。 | `<form method="post"><button>Submit</button></form>` |
 
 ```html
 <form action="/submit" method="POST">
@@ -177,7 +181,11 @@ Web 開発チートシート
 
 ### 入力タイプ：`type="text"` / `type="email"`
 
-異なるデータに対して適切な入力タイプを使用します。
+<!-- quick: <input type="email" required> -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 異なるデータに対して適切な入力タイプを使用します。 | `<input type="email" required>` |
 
 ```html
 <input type="text" placeholder="Enter your name" />
@@ -192,7 +200,9 @@ Web 開発チートシート
 
 ### フォームコントロール：`<select>` / `<textarea>`
 
-ユーザーが情報を入力するためのさまざまな方法を提供します。
+| 操作 | 構文 |
+| --- | --- |
+| ユーザーが情報を入力するためのさまざまな方法を提供します。 | `<select><option>First</option></select>` |
 
 ```html
 <select name="country" id="country">
@@ -213,7 +223,9 @@ Web 開発チートシート
 
 ### CSS セレクタ：`element` / `.class` / `#id`
 
-異なるセレクタタイプを使用して HTML 要素をターゲットにしてスタイルを設定します。
+| 操作 | 構文 |
+| --- | --- |
+| 異なるセレクタタイプを使用して HTML 要素をターゲットにしてスタイルを設定します。 | `.item { color: teal; }` |
 
 ```css
 /* Element selector */
@@ -242,7 +254,9 @@ h1 {
 
 ### ボックスモデル：`margin` / `padding` / `border`
 
-CSS ボックスモデルを使用して、間隔とレイアウトを制御します。
+| 操作 | 構文 |
+| --- | --- |
+| CSS ボックスモデルを使用して、間隔とレイアウトを制御します。 | `.box { box-sizing: border-box; padding: 1rem; }` |
 
 ```css
 .box {
@@ -261,24 +275,24 @@ CSS ボックスモデルを使用して、間隔とレイアウトを制御し�
 }
 ```
 
-<BaseQuiz id="webdev-boxmodel-1" correct="B">
-  <template #question>
-    CSS の <code>margin</code>と<code>padding</code> の違いは何ですか？
-  </template>
-  
-  <BaseQuizOption value="A">違いはありません</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Margin は要素の外側のスペース、padding は要素の内側のスペースです</BaseQuizOption>
-  <BaseQuizOption value="C">Margin は水平方向の間隔、padding は垂直方向の間隔に使用されます</BaseQuizOption>
-  <BaseQuizOption value="D">Margin は境界線用、padding はコンテンツ用です</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Margin は要素の境界線の外側にスペースを作成し（要素間）、padding は要素のコンテンツと境界線の間にスペースを作成します。どちらも間隔に影響しますが、領域が異なります。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz webdev-boxmodel-1
+CSS の `margin`と`padding` の違いは何ですか？
+
+- [ ] 違いはありません
+- [x] Margin は要素の外側のスペース、padding は要素の内側のスペースです
+- [ ] Margin は水平方向の間隔、padding は垂直方向の間隔に使用されます
+- [ ] Margin は境界線用、padding はコンテンツ用です
+
+Margin は要素の境界線の外側にスペースを作成し（要素間）、padding は要素のコンテンツと境界線の間にスペースを作成します。どちらも間隔に影響しますが、領域が異なります。
+:::
 
 ### Flexbox: `display: flex`
 
-柔軟でレスポンシブなレイアウトを簡単に作成します。
+<!-- quick: display: flex; gap: 1rem; -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 柔軟でレスポンシブなレイアウトを簡単に作成します。 | `.row { display: flex; gap: 1rem; }` |
 
 ```css
 .container {
@@ -299,24 +313,24 @@ CSS ボックスモデルを使用して、間隔とレイアウトを制御し�
 }
 ```
 
-<BaseQuiz id="webdev-flexbox-1" correct="A">
-  <template #question>
-    Flexbox で<code>justify-content: center</code>は何をしますか？
-  </template>
-  
-  <BaseQuizOption value="A" correct>フレックスアイテムを主軸に沿って中央揃えにします（デフォルトでは水平方向）</BaseQuizOption>
-  <BaseQuizOption value="B">アイテムを垂直方向に中央揃えにします</BaseQuizOption>
-  <BaseQuizOption value="C">アイテムを均等に配置します</BaseQuizOption>
-  <BaseQuizOption value="D">アイテムをストレッチしてスペースを埋めます</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>justify-content</code>は主軸（デフォルトでは水平方向）に沿った配置を制御します。<code>center</code>はすべてのフレックスアイテムをコンテナ内で中央に配置します。交差軸（垂直方向）の配置を制御するには <code>align-items</code> を使用します。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz webdev-flexbox-1
+Flexbox で`justify-content: center`は何をしますか？
+
+- [x] フレックスアイテムを主軸に沿って中央揃えにします（デフォルトでは水平方向）
+- [ ] アイテムを垂直方向に中央揃えにします
+- [ ] アイテムを均等に配置します
+- [ ] アイテムをストレッチしてスペースを埋めます
+
+`justify-content`は主軸（デフォルトでは水平方向）に沿った配置を制御します。`center`はすべてのフレックスアイテムをコンテナ内で中央に配置します。交差軸（垂直方向）の配置を制御するには `align-items` を使用します。
+:::
 
 ### Grid レイアウト：`display: grid`
 
-複雑な二次元レイアウトを作成します。
+<!-- quick: display: grid; place-items: center; -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 複雑な二次元レイアウトを作成します。 | `.grid { display: grid; grid-template-columns: repeat(2, 1fr); }` |
 
 ```css
 .grid-container {
@@ -344,7 +358,9 @@ CSS ボックスモデルを使用して、間隔とレイアウトを制御し�
 
 ### 変数：`let` / `const` / `var`
 
-異なる変数宣言を使用してデータを格納および操作します。
+| 操作 | 構文 |
+| --- | --- |
+| 異なる変数宣言を使用してデータを格納および操作します。 | `const count = 3` |
 
 ```javascript
 // Modern variable declarations
@@ -366,7 +382,9 @@ let user = {
 
 ### 関数：`function` / アロー関数
 
-異なる関数構文を使用して、再利用可能なコードブロックを作成します。
+| 操作 | 構文 |
+| --- | --- |
+| 異なる関数構文を使用して、再利用可能なコードブロックを作成します。 | `const double = x => x * 2` |
 
 ```javascript
 // Function declaration
@@ -391,7 +409,9 @@ function createUser(name, age = 18) {
 
 ### 条件ロジック：`if` / `else` / `switch`
 
-条件文を使用してプログラムの流れを制御します。
+| 操作 | 構文 |
+| --- | --- |
+| 条件文を使用してプログラムの流れを制御します。 | `const label = active ? 'On' : 'Off'` |
 
 ```javascript
 // If/else statement
@@ -421,7 +441,9 @@ switch (day) {
 
 ### ループ：`for` / `while` / Array メソッド
 
-データを反復処理し、操作を繰り返します。
+| 操作 | 構文 |
+| --- | --- |
+| データを反復処理し、操作を繰り返します。 | `for (const item of items) console.log(item)` |
 
 ```javascript
 // For loop
@@ -446,7 +468,11 @@ const sum = numbers.reduce((total, num) => total + num, 0)
 
 ### 要素の選択：`querySelector` / `getElementById`
 
-JavaScript で HTML 要素を見つけてアクセスします。
+<!-- quick: document.querySelector('main') -->
+
+| 操作 | 構文 |
+| --- | --- |
+| JavaScript で HTML 要素を見つけてアクセスします。 | `document.querySelector('main')` |
 
 ```javascript
 // Select single elements
@@ -466,7 +492,9 @@ if (button) {
 
 ### コンテンツの変更：`innerHTML` / `textContent`
 
-HTML 要素の内容と属性を変更します。
+| 操作 | 構文 |
+| --- | --- |
+| HTML 要素の内容と属性を変更します。 | `element.textContent = 'Ready'` |
 
 ```javascript
 // Change text content
@@ -485,7 +513,9 @@ button.classList.toggle('highlighted')
 
 ### イベント処理：`addEventListener`
 
-ユーザーの操作やブラウザイベントに応答します。
+| 操作 | 構文 |
+| --- | --- |
+| ユーザーの操作やブラウザイベントに応答します。 | `button.addEventListener('click', handleClick)` |
 
 ```javascript
 // Click event
@@ -510,7 +540,9 @@ document.addEventListener('keydown', function (e) {
 
 ### 要素の作成：`createElement` / `appendChild`
 
-新しい HTML 要素を動的に作成し、追加します。
+| 操作 | 構文 |
+| --- | --- |
+| 新しい HTML 要素を動的に作成し、追加します。 | `list.appendChild(document.createElement('li'))` |
 
 ```javascript
 // Create new element
@@ -534,7 +566,9 @@ oldElement.remove()
 
 ### ビューポートメタタグ：`viewport`
 
-レスポンシブデザインのために適切なビューポートを設定します。
+| 操作 | 構文 |
+| --- | --- |
+| レスポンシブデザインのために適切なビューポートを設定します。 | `<meta name="viewport" content="width=device-width, initial-scale=1">` |
 
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -558,7 +592,9 @@ img {
 
 ### メディアクエリ：`@media`
 
-画面サイズやデバイス機能に基づいて異なるスタイルを適用します。
+| 操作 | 構文 |
+| --- | --- |
+| 画面サイズやデバイス機能に基づいて異なるスタイルを適用します。 | `@media (max-width: 40rem) { .grid { display: block; } }` |
 
 ```css
 /* Mobile first approach */
@@ -585,7 +621,9 @@ img {
 
 ### 柔軟な単位：`rem` / `em` / `%` / `vw` / `vh`
 
-スケーラブルでレスポンシブなデザインのために相対的な単位を使用します。
+| 操作 | 構文 |
+| --- | --- |
+| スケーラブルでレスポンシブなデザインのために相対的な単位を使用します。 | `main { width: min(90vw, 60rem); }` |
 
 ```css
 /* Relative to root font-size */
@@ -612,7 +650,9 @@ p {
 
 ### レスポンシブタイポグラフィ：`clamp()`
 
-画面サイズに合わせてスケーリングする流動的なタイポグラフィを作成します。
+| 操作 | 構文 |
+| --- | --- |
+| 画面サイズに合わせてスケーリングする流動的なタイポグラフィを作成します。 | `h1 { font-size: clamp(2rem, 5vw, 4rem); }` |
 
 ```css
 /* Fluid typography */
@@ -638,7 +678,11 @@ h1 {
 
 ### コンソールメソッド：`console.log()` / `console.error()`
 
-コンソール出力を利用してコードをデバッグおよび監視します。
+<!-- quick: console.table(data) -->
+
+| 操作 | 構文 |
+| --- | --- |
+| コンソール出力を利用してコードをデバッグおよび監視します。 | `console.table(items)` |
 
 ```javascript
 // Basic logging
@@ -659,7 +703,9 @@ console.groupEnd()
 
 ### デバッグ技術：`debugger` / ブレークポイント
 
-コードの実行を一時停止して、変数やプログラムの状態を検査します。
+| 操作 | 構文 |
+| --- | --- |
+| コードの実行を一時停止して、変数やプログラムの状態を検査します。 | `debugger` |
 
 ```javascript
 function calculateTotal(items) {
@@ -683,7 +729,9 @@ try {
 
 ### ブラウザ DevTools: Elements / Console / Network
 
-HTML の検査、JavaScript のデバッグ、ネットワークリクエストの監視にブラウザツールを使用します。
+| 操作 | 構文 |
+| --- | --- |
+| HTML の検査、JavaScript のデバッグ、ネットワークリクエストの監視にブラウザツールを使用します。 | `Elements / Console / Network` |
 
 ```javascript
 // Inspect elements in console
@@ -713,7 +761,7 @@ console.timeEnd('operation')
 
 ## 関連リンク
 
-- <router-link to="/html">HTML チートシート</router-link>
-- <router-link to="/css">CSS チートシート</router-link>
-- <router-link to="/javascript">JavaScript チートシート</router-link>
-- <router-link to="/react">React チートシート</router-link>
+- [HTML チートシート](./html.md)
+- [CSS チートシート](./css.md)
+- [JavaScript チートシート](./javascript.md)
+- [React チートシート](./react.md)

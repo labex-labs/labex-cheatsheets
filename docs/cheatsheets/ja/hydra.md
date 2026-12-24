@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Hydra チートシート | LabEx'
 description: 'Hydra パスワードクラッキングを学ぶための包括的なチートシート。ブルートフォース攻撃、パスワード監査、セキュリティテスト、認証プロトコル、ペネトレーションテストツールのクイックリファレンス。'
 pdfUrl: '/cheatsheets/pdf/hydra-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Hydra チートシート
-</base-title>
+# Hydra チートシート
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ja/learn/hydra">ハンズオンラボで Hydra を学ぶ</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-LabEx では、プロトコル攻撃、Web フォームの悪用、パフォーマンス最適化、倫理的な使用法を網羅した包括的な Hydra コースを提供しています。ハンズオンラボと現実世界のシナリオを通じて、Hydra のパスワードクラッキングとペネトレーションテストを学びましょう。正規のセキュリティテストと脆弱性評価のために、ブルートフォース技術を習得してください。
-</base-disclaimer-content>
-</base-disclaimer>
+> [ハンズオンラボで Hydra を学ぶ](https://labex.io/ja/learn/hydra)
+>
+> LabEx では、プロトコル攻撃、Web フォームの悪用、パフォーマンス最適化、倫理的な使用法を網羅した包括的な Hydra コースを提供しています。ハンズオンラボと現実世界のシナリオを通じて、Hydra のパスワードクラッキングとペネトレーションテストを学びましょう。正規のセキュリティテストと脆弱性評価のために、ブルートフォース技術を習得してください。
 
 ## 基本構文とインストール
 
@@ -49,20 +41,16 @@ hydra -L users.txt -P passwords.txt target.com ssh
 hydra -l admin -p password123 192.168.1.100 ftp
 ```
 
-<BaseQuiz id="hydra-syntax-1" correct="B">
-  <template #question>
-    Hydra の <code>-l</code>と<code>-L</code> の違いは何ですか？
-  </template>
-  
-  <BaseQuizOption value="A"><code>-l</code>はパスワード用、<code>-L</code> はユーザー名用です</BaseQuizOption>
-  <BaseQuizOption value="B" correct><code>-l</code>は単一のユーザー名を指定し、<code>-L</code> はユーザー名のリストファイル指定です</BaseQuizOption>
-  <BaseQuizOption value="C">違いはありません</BaseQuizOption>
-  <BaseQuizOption value="D"><code>-l</code>は小文字、<code>-L</code> は大文字です</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-l</code>オプションは単一のユーザー名に使用され、<code>-L</code>はユーザー名のリストを含むファイルに使用されます。同様に、<code>-p</code>は単一のパスワード、<code>-P</code> はパスワードリストファイルに使用されます。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz hydra-syntax-1
+Hydra の `-l`と`-L` の違いは何ですか？
+
+- [ ] `-l`はパスワード用、`-L` はユーザー名用です
+- [x] `-l`は単一のユーザー名を指定し、`-L` はユーザー名のリストファイル指定です
+- [ ] 違いはありません
+- [ ] `-l`は小文字、`-L` は大文字です
+
+`-l`オプションは単一のユーザー名に使用され、`-L`はユーザー名のリストを含むファイルに使用されます。同様に、`-p`は単一のパスワード、`-P` はパスワードリストファイルに使用されます。
+:::
 
 ### コアオプション：`-l`, `-L`, `-p`, `-P`
 
@@ -93,20 +81,16 @@ hydra -l admin -P passwords.txt target.com ssh -b json
 hydra -l admin -P passwords.txt target.com ssh -V
 ```
 
-<BaseQuiz id="hydra-output-1" correct="A">
-  <template #question>
-    <code>hydra -V</code>は何をしますか？
-  </template>
-  
-  <BaseQuizOption value="A" correct>詳細な進捗を表示する詳細出力を有効にします</BaseQuizOption>
-  <BaseQuizOption value="B">ワードリストファイルを検証します</BaseQuizOption>
-  <BaseQuizOption value="C">Hydra のバージョンを表示します</BaseQuizOption>
-  <BaseQuizOption value="D">詳細モードでのみ実行します</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-V</code> フラグは詳細モードを有効にし、各ログイン試行を含む詳細な出力を表示するため、パスワード攻撃中の進捗監視やデバッグが容易になります。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz hydra-output-1
+`hydra -V`は何をしますか？
+
+- [x] 詳細な進捗を表示する詳細出力を有効にします
+- [ ] ワードリストファイルを検証します
+- [ ] Hydra のバージョンを表示します
+- [ ] 詳細モードでのみ実行します
+
+`-V` フラグは詳細モードを有効にし、各ログイン試行を含む詳細な出力を表示するため、パスワード攻撃中の進捗監視やデバッグが容易になります。
+:::
 
 ## プロトコル固有の攻撃
 
@@ -125,20 +109,16 @@ hydra -l admin -P passwords.txt 192.168.1.100 -s 2222 ssh
 hydra -l root -P passwords.txt -t 6 ssh://192.168.1.100
 ```
 
-<BaseQuiz id="hydra-ssh-1" correct="C">
-  <template #question>
-    Hydra の <code>-s</code> フラグは何をしますか？
-  </template>
-  
-  <BaseQuizOption value="A">サービスタイプを設定します</BaseQuizOption>
-  <BaseQuizOption value="B">ステルスモードを有効にします</BaseQuizOption>
-  <BaseQuizOption value="C" correct>カスタムポート番号を指定します</BaseQuizOption>
-  <BaseQuizOption value="D">スレッド数を設定します</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-s</code> フラグは、サービスが標準ポート以外で実行されている場合にカスタムポート番号を指定します。例えば、<code>-s 2222</code>はデフォルトのポート 22 ではなくポート 2222 の SSH をターゲットにします。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz hydra-ssh-1
+Hydra の `-s` フラグは何をしますか？
+
+- [ ] サービスタイプを設定します
+- [ ] ステルスモードを有効にします
+- [x] カスタムポート番号を指定します
+- [ ] スレッド数を設定します
+
+`-s` フラグは、サービスが標準ポート以外で実行されている場合にカスタムポート番号を指定します。例えば、`-s 2222`はデフォルトのポート 22 ではなくポート 2222 の SSH をターゲットにします。
+:::
 
 ### FTP: `hydra target ftp`
 
@@ -527,11 +507,11 @@ nice -n 19 hydra -l admin -P passwords.txt target.com ssh
 
 ## 関連リンク
 
-- <router-link to="/kali">Kali Linux チートシート</router-link>
-- <router-link to="/cybersecurity">サイバーセキュリティチートシート</router-link>
-- <router-link to="/nmap">Nmap チートシート</router-link>
-- <router-link to="/wireshark">Wireshark チートシート</router-link>
-- <router-link to="/comptia">CompTIA チートシート</router-link>
-- <router-link to="/linux">Linux チートシート</router-link>
-- <router-link to="/shell">シェルチートシート</router-link>
-- <router-link to="/devops">DevOps チートシート</router-link>
+- [Kali Linux チートシート](./kali.md)
+- [サイバーセキュリティチートシート](./cybersecurity.md)
+- [Nmap チートシート](./nmap.md)
+- [Wireshark チートシート](./wireshark.md)
+- [CompTIA チートシート](./comptia.md)
+- [Linux チートシート](./linux.md)
+- [シェルチートシート](./shell.md)
+- [DevOps チートシート](./devops.md)

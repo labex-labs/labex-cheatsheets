@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'データサイエンス チートシート | LabEx'
 description: 'この包括的なチートシートでデータサイエンスを学ぶ。データ分析、機械学習、統計、可視化、Python ライブラリ、データサイエンスワークフローのクイックリファレンス。'
 pdfUrl: '/cheatsheets/pdf/data-science-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-データサイエンス チートシート
-</base-title>
+# データサイエンス チートシート
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ja/learn/datascience">ハンズオンラボでデータサイエンスを学ぶ</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-ハンズオンラボと現実世界のシナリオを通じてデータサイエンスを学びましょう。LabEx は、必須の Python ライブラリ、データ操作、統計分析、機械学習、データ視覚化を網羅した包括的なデータサイエンスコースを提供します。データ収集、クリーニング、分析、モデルデプロイメントの技術を習得します。
-</base-disclaimer-content>
-</base-disclaimer>
+> [ハンズオンラボでデータサイエンスを学ぶ](https://labex.io/ja/learn/datascience)
+>
+> ハンズオンラボと現実世界のシナリオを通じてデータサイエンスを学びましょう。LabEx は、必須の Python ライブラリ、データ操作、統計分析、機械学習、データ視覚化を網羅した包括的なデータサイエンスコースを提供します。データ収集、クリーニング、分析、モデルデプロイメントの技術を習得します。
 
 ## 必須の Python ライブラリ
 
 ### コアデータサイエンススタック
 
-NumPy、Pandas、Matplotlib、Seaborn、scikit-learn などの主要なライブラリは、データサイエンスワークフローの基盤を形成します。
+| 操作 | 構文 |
+| --- | --- |
+| 主要ライブラリをインストール | `pip install numpy pandas matplotlib seaborn scikit-learn` |
 
 ```python
 # データサイエンスの必須インポート
@@ -39,7 +33,11 @@ classification_report
 
 ### NumPy: `import numpy as np`
 
-Python による数値計算のための基本的なパッケージ。
+<!-- quick: np.mean(values) -->
+
+| 操作 | 構文 |
+| --- | --- |
+| Python による数値計算のための基本的なパッケージ。 | `np.array([1, 2, 3])` |
 
 ```python
 # 配列の作成
@@ -55,7 +53,12 @@ np.random.normal(0, 1, 100)  # ランダムな正規分布
 
 ### Pandas: `import pandas as pd`
 
-データ操作と分析のためのライブラリ。
+<!-- quick: df.head() -->
+
+| 操作 | 構文 |
+| --- | --- |
+| DataFrame の作成 | `df = pd.DataFrame({'A': [1, 2, 3], 'B': [4, 5, 6]})` |
+| データの読み込み | `df = pd.read_csv('data.csv')` |
 
 ```python
 # DataFrame の作成
@@ -71,24 +74,24 @@ df.groupby('column').mean()
 df.fillna(df.mean())  # 欠損値の処理
 ```
 
-<BaseQuiz id="datascience-pandas-1" correct="C">
-  <template #question>
-    Pandas で <code>df.head()</code> は何を返しますか？
-  </template>
-  
-  <BaseQuizOption value="A">DataFrame の最後の 5 行</BaseQuizOption>
-  <BaseQuizOption value="B">DataFrame の要約</BaseQuizOption>
-  <BaseQuizOption value="C" correct>DataFrame の最初の 5 行</BaseQuizOption>
-  <BaseQuizOption value="D">DataFrame のすべての行</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>df.head()</code>はデフォルトで DataFrame の最初の 5 行を表示します。<code>df.head(10)</code> のように異なる数値を指定して最初の 10 行を表示することもできます。データを素早く確認するのに役立ちます。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz datascience-pandas-1
+Pandas で `df.head()` は何を返しますか？
+
+- [ ] DataFrame の最後の 5 行
+- [ ] DataFrame の要約
+- [x] DataFrame の最初の 5 行
+- [ ] DataFrame のすべての行
+
+`df.head()`はデフォルトで DataFrame の最初の 5 行を表示します。`df.head(10)` のように異なる数値を指定して最初の 10 行を表示することもできます。データを素早く確認するのに役立ちます。
+:::
 
 ### Matplotlib & Seaborn: 視覚化
 
-統計的な視覚化とプロットを作成します。
+<!-- quick: plt.plot(x, y) -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 統計的な視覚化とプロットを作成します。 | `sns.scatterplot(data=df, x="x", y="y")` |
 
 ```python
 # Matplotlib の基本
@@ -117,7 +120,9 @@ sns.pairplot(df)
 
 ### 2. データ収集とインポート
 
-さまざまなソースと形式からデータを収集します。
+| 操作 | 構文 |
+| --- | --- |
+| さまざまなソースと形式からデータを収集します。 | `df = pd.read_csv("data.csv")` |
 
 ```python
 # 複数のデータソース
@@ -134,7 +139,9 @@ m/data')
 
 ### 3. データ探索（EDA）
 
-データの構造、パターン、品質を理解します。
+| 操作 | 構文 |
+| --- | --- |
+| データの構造、パターン、品質を理解します。 | `df.describe(include="all")` |
 
 ```python
 # 探索的データ分析 (EDA)
@@ -156,7 +163,11 @@ sns.heatmap(df.corr(), annot=True)
 
 ### 欠損値の処理
 
-データを分析する前に、クリーニングと準備が必要です。これには、欠損値の処理、重複の削除、変数の正規化が含まれます。データクリーニングは、データサイエンスプロセスの中で最も時間のかかる、しかし最も重要な側面であることがよくあります。
+<!-- quick: df.isna().sum() -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 欠損値を数える | `df.isna().sum()` |
 
 ```python
 # 欠損値の特定
@@ -173,24 +184,22 @@ imputer = SimpleImputer(strategy='median')
 df_filled = pd.DataFrame(imputer.fit_transform(df))
 ```
 
-<BaseQuiz id="datascience-missing-1" correct="B">
-  <template #question>
-    <code>method='forward'</code> による前方補完は何に使用されますか？
-  </template>
-  
-  <BaseQuizOption value="A">欠損値を平均値で埋める</BaseQuizOption>
-  <BaseQuizOption value="B" correct>欠損値を直前の非 null 値で埋める</BaseQuizOption>
-  <BaseQuizOption value="C">欠損値をランダムな値で埋める</BaseQuizOption>
-  <BaseQuizOption value="D">欠損値を削除する</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    前方補完は、直前の有効な観測値を前方に伝播させて欠損値を埋めます。新しいデータが利用可能になるまで以前の値を維持したい時系列データに役立ちます。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz datascience-missing-1
+`method='forward'` による前方補完は何に使用されますか？
+
+- [ ] 欠損値を平均値で埋める
+- [x] 欠損値を直前の非 null 値で埋める
+- [ ] 欠損値をランダムな値で埋める
+- [ ] 欠損値を削除する
+
+前方補完は、直前の有効な観測値を前方に伝播させて欠損値を埋めます。新しいデータが利用可能になるまで以前の値を維持したい時系列データに役立ちます。
+:::
 
 ### データ変換
 
-データの正規化（データを[0, 1]などの標準範囲にスケーリングすること）は、特徴量の大きさの違いによるバイアスを避けるのに役立ちます。
+| 操作 | 構文 |
+| --- | --- |
+| 特徴量を標準化 | `StandardScaler().fit_transform(X_train)` |
 
 ```python
 # スケーリングと正規化
@@ -209,24 +218,22 @@ le = LabelEncoder()
 df['encoded'] = le.fit_transform(df['category'])
 ```
 
-<BaseQuiz id="datascience-scaling-1" correct="C">
-  <template #question>
-    StandardScaler と MinMaxScaler の違いは何ですか？
-  </template>
-  
-  <BaseQuizOption value="A">違いはない</BaseQuizOption>
-  <BaseQuizOption value="B">StandardScaler は [0,1] にスケーリングし、MinMaxScaler は平均=0、標準偏差=1 にスケーリングする</BaseQuizOption>
-  <BaseQuizOption value="C" correct>StandardScaler は平均=0、標準偏差=1 に正規化し、MinMaxScaler は [0,1] の範囲にスケーリングする</BaseQuizOption>
-  <BaseQuizOption value="D">StandardScaler の方が速い</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    StandardScaler はデータを平均 0、標準偏差 1 に変換します（z スコア正規化）。MinMaxScaler はデータを固定範囲、通常は [0, 1] にスケーリングします。どちらも有用ですが、シナリオが異なります。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz datascience-scaling-1
+StandardScaler と MinMaxScaler の違いは何ですか？
+
+- [ ] 違いはない
+- [ ] StandardScaler は [0,1] にスケーリングし、MinMaxScaler は平均=0、標準偏差=1 にスケーリングする
+- [x] StandardScaler は平均=0、標準偏差=1 に正規化し、MinMaxScaler は [0,1] の範囲にスケーリングする
+- [ ] StandardScaler の方が速い
+
+StandardScaler はデータを平均 0、標準偏差 1 に変換します（z スコア正規化）。MinMaxScaler はデータを固定範囲、通常は [0, 1] にスケーリングします。どちらも有用ですが、シナリオが異なります。
+:::
 
 ### 外れ値の検出と処理
 
-分析を歪める可能性のある極端な値を特定し、処理します。
+| 操作 | 構文 |
+| --- | --- |
+| 分析を歪める可能性のある極端な値を特定し、処理します。 | `df["value"].quantile([0.25, 0.75])` |
 
 ```python
 # 統計的外れ値の検出
@@ -246,7 +253,9 @@ df_no_outliers = df[z_scores < 3]
 
 ### 特徴量エンジニアリング
 
-モデルのパフォーマンスを向上させるために新しい変数を生成します。
+| 操作 | 構文 |
+| --- | --- |
+| モデルのパフォーマンスを向上させるために新しい変数を生成します。 | `pd.get_dummies(df, columns=["category"])` |
 
 ```python
 # 新しい特徴量の作成
@@ -267,7 +276,11 @@ df['age_group'] = pd.cut(df['age'], bins=[0, 18, 35, 50, 100],
 
 ### 記述統計量
 
-これらの中心傾向の尺度は、データを要約し、その分布に関する洞察を提供します。これらは、あらゆるデータセットを理解するための基礎となります。平均値は、データセット内のすべての値の平均です。外れ値に非常に敏感です。
+<!-- quick: df.describe() -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 数値列の要約統計量を表示 | `df.describe()` |
 
 ```python
 # 中心傾向
@@ -287,7 +300,10 @@ percentiles = df['column'].quantile([0.25, 0.5, 0.75, 0.95])
 
 ### 仮説検定
 
-統計的仮説を検定し、仮定を検証します。
+| 操作 | 構文 |
+| --- | --- |
+| 平均を比較するための t 検定 | `from scipy.stats import ttest_ind, ttest_1samp` |
+| 1 標本の t 検定 | `t_stat, p_value = ttest_1samp(data, population_mean)` |
 
 ```python
 # 平均を比較するための t 検定
@@ -306,7 +322,11 @@ chi2_contingency(contingency_table)
 
 ### 相関分析
 
-変数間の関係を理解します。
+<!-- quick: df.corr(numeric_only=True) -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 変数間の関係を理解します。 | `df.corr(numeric_only=True)` |
 
 ```python
 # 相関行列
@@ -325,7 +345,9 @@ correlation, p_value = pearsonr(df['var1'], df['var2'])
 
 ### ANOVA と回帰
 
-分散と変数間の関係を分析します。
+| 操作 | 構文 |
+| --- | --- |
+| 分散と変数間の関係を分析します。 | `stats.f_oneway(group_a, group_b, group_c)` |
 
 ```python
 # 一元配置分散分析 (One-way ANOVA)
@@ -347,7 +369,9 @@ r2 = r2_score(y, y_pred)
 
 ### 教師あり学習 - 分類
 
-決定木：意思決定とそれらの可能な結果の木のようなモデル。各ノードは属性に対するテストを表し、各ブランチは結果を表します。分類タスクによく使用されます。
+| 操作 | 構文 |
+| --- | --- |
+| ランダムフォレストを学習 | `RandomForestClassifier(random_state=42).fit(X_train, y_train)` |
 
 ```python
 # 訓練 - テスト分割
@@ -371,7 +395,9 @@ rf.fit(X_train, y_train)
 
 ### 教師あり学習 - 回帰
 
-連続する目的変数を予測します。
+| 操作 | 構文 |
+| --- | --- |
+| 連続する目的変数を予測します。 | `LinearRegression().fit(X_train, y_train)` |
 
 ```python
 # 線形回帰
@@ -393,7 +419,9 @@ lasso.fit(X_train, y_train)
 
 ### 教師なし学習
 
-ラベル付けされた結果なしでデータ内のパターンを発見します。
+| 操作 | 構文 |
+| --- | --- |
+| ラベル付けされた結果なしでデータ内のパターンを発見します。 | `KMeans(n_clusters=3, random_state=42).fit_predict(X)` |
 
 ```python
 # K 平均法クラスタリング
@@ -413,7 +441,9 @@ dendrogram(linkage_matrix)
 
 ### モデル評価
 
-適切なメトリクスを使用してモデルのパフォーマンスを評価します。
+| 操作 | 構文 |
+| --- | --- |
+| 適切なメトリクスを使用してモデルのパフォーマンスを評価します。 | `classification_report(y_test, y_pred)` |
 
 ```python
 # 分類メトリクス
@@ -439,7 +469,9 @@ rmse = np.sqrt(mse)
 
 ### 探索的視覚化
 
-データの分布と関係性を理解します。
+| 操作 | 構文 |
+| --- | --- |
+| データの分布と関係性を理解します。 | `df.hist(figsize=(10, 6))` |
 
 ```python
 # 分布プロット
@@ -462,7 +494,9 @@ sns.barplot(data=df, x='category', y='value')
 
 ### 高度な視覚化
 
-包括的なダッシュボードとレポートを作成します。
+| 操作 | 構文 |
+| --- | --- |
+| 包括的なダッシュボードとレポートを作成します。 | `sns.heatmap(df.corr(numeric_only=True), annot=True)` |
 
 ```python
 # 複数のビューのためのサブプロット
@@ -481,7 +515,9 @@ fig.show()
 
 ### 統計プロット
 
-統計的な関係とモデルの結果を視覚化します。
+| 操作 | 構文 |
+| --- | --- |
+| 統計的な関係とモデルの結果を視覚化します。 | `sns.boxplot(data=df, x="group", y="value")` |
 
 ```python
 # 相関のためのペアプロット
@@ -505,7 +541,9 @@ plt.plot(fpr, tpr, label=f'ROC 曲線 (AUC = {roc_auc:.2f})')
 
 ### カスタマイズとスタイリング
 
-プロフェッショナルな視覚化のフォーマット設定。
+| 操作 | 構文 |
+| --- | --- |
+| プロフェッショナルな視覚化のフォーマット設定。 | `plt.tight_layout()` |
 
 ```python
 # スタイルと色の設定
@@ -529,7 +567,9 @@ bbox_inches='tight')
 
 ### モデルの永続化
 
-学習済みモデルを保存し、本番環境での使用のためにロードします。
+| 操作 | 構文 |
+| --- | --- |
+| 学習済みモデルを保存し、本番環境での使用のためにロードします。 | `joblib.dump(model, "model.joblib")` |
 
 ```python
 # pickle を使用したモデルの保存
@@ -552,7 +592,9 @@ model_name = f'model_{timestamp}.pkl'
 
 ### 交差検証とハイパーパラメータチューニング
 
-モデルのパフォーマンスを最適化し、過学習を防ぎます。
+| 操作 | 構文 |
+| --- | --- |
+| モデルのパフォーマンスを最適化し、過学習を防ぎます。 | `cross_val_score(model, X, y, cv=5)` |
 
 ```python
 # 交差検証
@@ -577,7 +619,9 @@ best_model = grid_search.best_estimator_
 
 ### パフォーマンス監視
 
-重要な概念やコマンドにすぐにアクセスできることは、ワークフローにおいて大きな違いを生みます。初心者で足場を固めている場合でも、経験豊富な実務家が信頼できるリファレンスを探している場合でも、チートシートは非常に貴重な仲間となります。
+| 操作 | 構文 |
+| --- | --- |
+| 予測時間を測定 | `timeit.timeit(lambda: model.predict(X_test), number=1)` |
 
 ```python
 # モデルパフォーマンスの追跡
@@ -589,8 +633,7 @@ print(f"推論時間：{inference_time:.4f}秒")
 # メモリ使用量の監視
 import psutil
 process = psutil.Process()
-memory_usage = process.memory_info().rss / 1024 /
-1024  # MB
+memory_usage = process.memory_info().rss / 1024 / 1024  # MB
 print(f"メモリ使用量：{memory_usage:.2f} MB")
 # 特徴量の重要度分析
 feature_importance = model.feature_importances_
@@ -602,7 +645,9 @@ importance_df = pd.DataFrame({
 
 ### モデルのドキュメント化
 
-モデルの仮定、パフォーマンス、使用方法を文書化します。
+| 操作 | 構文 |
+| --- | --- |
+| モデルの仮定、パフォーマンス、使用方法を文書化します。 | `model.get_params()` |
 
 ```python
 # モデルレポートの作成
@@ -630,7 +675,9 @@ with open('model_metadata.json', 'w') as f:
 
 ### コードの整理
 
-再現性と共同作業のためにプロジェクトを構成します。
+| 操作 | 構文 |
+| --- | --- |
+| 再現性と共同作業のためにプロジェクトを構成します。 | `def load_data(path): return pd.read_csv(path)` |
 
 ```python
 # プロジェクト構造
@@ -655,15 +702,15 @@ science project setup"
 
 ### 環境管理
 
-システム間で再現可能な環境を保証します。
+| 操作 | 構文 |
+| --- | --- |
+| 仮想環境を作成 | `python -m venv ds_env` |
 
 ```bash
 # 仮想環境の作成
 python -m venv ds_env
-source ds_env/bin/activate  #
-Linux/Mac
-# ds_env\Scripts\activate   #
-Windows
+source ds_env/bin/activate  # Linux/Mac
+# ds_env\Scripts\activate   # Windows
 # requirements.txtファイル
 pip freeze > requirements.txt
 # Conda環境
@@ -677,7 +724,9 @@ jupyter
 
 ### データ品質チェック
 
-パイプライン全体でデータの整合性を検証します。
+| 操作 | 構文 |
+| --- | --- |
+| パイプライン全体でデータの整合性を検証します。 | `df.duplicated().sum()` |
 
 ```python
 # データ検証関数
@@ -706,11 +755,11 @@ def data_quality_report(df):
 
 ## 関連リンク
 
-- <router-link to="/python">Python チートシート</router-link>
-- <router-link to="/pandas">Pandas チートシート</router-link>
-- <router-link to="/numpy">NumPy チートシート</router-link>
-- <router-link to="/matplotlib">Matplotlib チートシート</router-link>
-- <router-link to="/sklearn">Scikit-learn チートシート</router-link>
-- <router-link to="/database">データベース チートシート</router-link>
-- <router-link to="/javascript">JavaScript チートシート</router-link>
-- <router-link to="/devops">DevOps チートシート</router-link>
+- [Python チートシート](./python.md)
+- [Pandas チートシート](./pandas.md)
+- [NumPy チートシート](./numpy.md)
+- [Matplotlib チートシート](./matplotlib.md)
+- [Scikit-learn チートシート](./sklearn.md)
+- [データベース チートシート](./database.md)
+- [JavaScript チートシート](./javascript.md)
+- [DevOps チートシート](./devops.md)

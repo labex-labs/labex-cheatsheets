@@ -1,829 +1,533 @@
 ---
+reference: commands
 title: 'Aide-mémoire des commandes Ubuntu | LabEx'
-description: 'Aide-mémoire des commandes Ubuntu pour l’administration Linux. Référence rapide pour informations système, fichiers, permissions, apt, services, utilisateurs, réseau, disques, processus, logs et mises à jour de sécurité.'
+description: 'Trouvez des fichiers sous Ubuntu, vérifiez l’espace disque et la mémoire, puis consultez les processus actifs et les journaux système.'
 pdfUrl: '/cheatsheets/pdf/linux-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Aide-mémoire des commandes Ubuntu
-</base-title>
+# Aide-mémoire des commandes Ubuntu
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://linux-commands.labex.io/">Explorer plus de commandes Ubuntu et Linux</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Utilisez cet aide-mémoire des commandes Ubuntu comme référence pratique d’administration Linux. Il couvre informations système, fichiers, permissions, utilisateurs, paquets apt, services systemd, processus, réseau, stockage, logs, bases du pare-feu et mises à jour de sécurité.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Explorer plus de commandes Ubuntu et Linux](https://linux-commands.labex.io/)
+>
+> Utilisez cet aide-mémoire des commandes Ubuntu comme référence pratique d’administration Linux. Il couvre informations système, fichiers, permissions, utilisateurs, paquets apt, services systemd, processus, réseau, stockage, logs, bases du pare-feu et mises à jour de sécurité.
 
 ## Informations et État du Système
 
 ### Informations Système : `uname`
 
-Afficher les informations système, y compris le noyau et l'architecture.
+<!-- quick: uname -a -->
 
-```bash
-# Afficher le nom du noyau
-uname
-# Afficher toutes les informations système
-uname -a
-# Afficher la version du noyau
-uname -r
-# Afficher l'architecture
-uname -m
-# Afficher le système d'exploitation
-uname -o
-```
+| Commande | Action |
+| --- | --- |
+| `uname` | Afficher le nom du noyau |
+| `uname -a` | Afficher toutes les informations système |
+| `uname -r` | Afficher la version du noyau |
+| `uname -m` | Afficher l'architecture |
+| `uname -o` | Afficher le système d'exploitation |
 
 ### Informations Matérielles : `lscpu`, `lsblk`
 
-Visualiser les spécifications matérielles détaillées et les périphériques de bloc.
-
-```bash
-# Informations CPU
-lscpu
-# Périphériques de bloc (disques, partitions)
-lsblk
-# Informations mémoire
-free -h
-# Utilisation du disque par système de fichiers
-df -h
-```
+| Commande | Action |
+| --- | --- |
+| `lscpu` | Informations CPU |
+| `lsblk` | Périphériques de bloc (disques, partitions) |
+| `free -h` | Informations mémoire |
+| `df -h` | Utilisation du disque par système de fichiers |
 
 ### Temps de Fonctionnement du Système : `uptime`
 
-Afficher le temps de fonctionnement du système et les moyennes de charge.
+<!-- quick: uptime -->
 
-```bash
-# Temps de fonctionnement et charges du système
-uptime
-# Informations de temps de fonctionnement plus détaillées
-uptime -p
-# Afficher le temps de fonctionnement depuis une date spécifique
-uptime -s
-```
+| Commande | Action |
+| --- | --- |
+| `uptime` | Temps de fonctionnement et charges du système |
+| `uptime -p` | Informations de temps de fonctionnement plus détaillées |
+| `uptime -s` | Afficher le temps de fonctionnement depuis une date spécifique |
 
 ### Utilisateurs Actuels : `who`, `w`
 
-Afficher les utilisateurs actuellement connectés et leurs activités.
-
-```bash
-# Afficher les utilisateurs connectés
-who
-# Informations détaillées sur l'utilisateur avec activités
-w
-# Afficher le nom d'utilisateur actuel
-whoami
-# Afficher l'historique de connexion
-last
-```
+| Commande | Action |
+| --- | --- |
+| `who` | Afficher les utilisateurs connectés |
+| `w` | Informations détaillées sur l'utilisateur avec activités |
+| `whoami` | Afficher le nom d'utilisateur actuel |
+| `last` | Afficher l'historique de connexion |
 
 ### Variables d'Environnement : `env`
 
-Afficher et gérer les variables d'environnement.
-
-```bash
-# Afficher toutes les variables d'environnement
-env
-# Afficher une variable spécifique
-echo $HOME
-# Définir une variable d'environnement
-export PATH=$PATH:/nouveau/chemin
-# Afficher la variable PATH
-echo $PATH
-```
+| Commande | Action |
+| --- | --- |
+| `env` | Afficher toutes les variables d'environnement |
+| `echo $HOME` | Afficher une variable spécifique |
+| `export PATH=$PATH:/nouveau/chemin` | Définir une variable d'environnement |
+| `echo $PATH` | Afficher la variable PATH |
 
 ### Date et Heure : `date`, `timedatectl`
 
-Afficher et définir la date et l'heure du système.
-
-```bash
-# Date et heure actuelles
-date
-# Définir l'heure du système (en tant que root)
-date MMddhhmmyyyy
-# Informations sur le fuseau horaire
-timedatectl
-# Définir le fuseau horaire
-timedatectl set-timezone America/New_York
-```
+| Commande | Action |
+| --- | --- |
+| `date` | Date et heure actuelles |
+| `date MMddhhmmyyyy` | Définir l'heure du système (en tant que root) |
+| `timedatectl` | Informations sur le fuseau horaire |
+| `timedatectl set-timezone America/New_York` | Définir le fuseau horaire |
 
 ## Opérations sur les Fichiers et Répertoires
 
 ### Lister les Fichiers : `ls`
 
-Afficher les fichiers et répertoires avec diverses options de formatage.
+<!-- quick: ls -lah -->
 
-```bash
-# Lister les fichiers dans le répertoire courant
-ls
-# Liste détaillée avec permissions
-ls -l
-# Afficher les fichiers cachés
-ls -la
-# Tailles de fichiers lisibles par l'homme
-ls -lh
-# Trier par heure de modification
-ls -lt
-```
+| Commande | Action |
+| --- | --- |
+| `ls` | Lister les fichiers dans le répertoire courant |
+| `ls -l` | Liste détaillée avec permissions |
+| `ls -la` | Afficher les fichiers cachés |
+| `ls -lh` | Tailles de fichiers lisibles par l'homme |
+| `ls -lt` | Trier par heure de modification |
 
 ### Naviguer dans les Répertoires : `cd`, `pwd`
 
-Changer de répertoire et afficher l'emplacement actuel.
+| Commande | Action |
+| --- | --- |
+| `cd` | Aller au répertoire personnel |
+| `cd /chemin/vers/repertoire` | Aller à un répertoire spécifique |
+| `cd ..` | Monter d'un niveau |
+| `pwd` | Afficher le répertoire courant |
+| `cd -` | Aller au répertoire précédent |
 
-```bash
-# Aller au répertoire personnel
-cd
-# Aller à un répertoire spécifique
-cd /chemin/vers/repertoire
-# Monter d'un niveau
-cd ..
-# Afficher le répertoire courant
-pwd
-# Aller au répertoire précédent
-cd -
-```
+:::quiz linux-cd-pwd-1
+Quelle commande affiche le répertoire de travail actuel ?
 
-<BaseQuiz id="linux-cd-pwd-1" correct="B">
-  <template #question>
-    Quelle commande affiche le répertoire de travail actuel ?
-  </template>
-  
-  <BaseQuizOption value="A">cd</BaseQuizOption>
-  <BaseQuizOption value="B" correct>pwd</BaseQuizOption>
-  <BaseQuizOption value="C">ls</BaseQuizOption>
-  <BaseQuizOption value="D">whoami</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    La commande <code>pwd</code> (print working directory) affiche le chemin complet du répertoire courant dans lequel vous vous trouvez.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] cd
+- [x] pwd
+- [ ] ls
+- [ ] whoami
+
+La commande `pwd` (print working directory) affiche le chemin complet du répertoire courant dans lequel vous vous trouvez.
+:::
 
 ### Créer et Supprimer : `mkdir`, `rmdir`, `rm`
 
-Créer et supprimer des fichiers et des répertoires.
-
-```bash
-# Créer un répertoire
-mkdir nouveau_rep
-# Créer des répertoires imbriqués
-mkdir -p chemin/vers/rep/imbrique
-# Supprimer un répertoire vide
-rmdir nom_rep
-# Supprimer un fichier
-rm nom_fichier
-# Supprimer un répertoire récursivement
-rm -rf nom_rep
-```
+| Commande | Action |
+| --- | --- |
+| `mkdir nouveau_rep` | Créer un répertoire |
+| `mkdir -p chemin/vers/rep/imbrique` | Créer des répertoires imbriqués |
+| `rmdir nom_rep` | Supprimer un répertoire vide |
+| `rm nom_fichier` | Supprimer un fichier |
+| `rm -rf nom_rep` | Supprimer un répertoire récursivement |
 
 ### Voir le Contenu des Fichiers : `cat`, `less`, `head`, `tail`
 
-Afficher le contenu des fichiers en utilisant diverses méthodes et pagination.
-
-```bash
-# Afficher le fichier entier
-cat nom_fichier
-# Voir le fichier avec pagination
-less nom_fichier
-# Afficher les 10 premières lignes
-head nom_fichier
-# Afficher les 10 dernières lignes
-tail nom_fichier
-# Suivre les changements de fichier en temps réel
-tail -f journal.log
-```
+| Commande | Action |
+| --- | --- |
+| `cat nom_fichier` | Afficher le fichier entier |
+| `less nom_fichier` | Voir le fichier avec pagination |
+| `head nom_fichier` | Afficher les 10 premières lignes |
+| `tail nom_fichier` | Afficher les 10 dernières lignes |
+| `tail -f journal.log` | Suivre les changements de fichier en temps réel |
 
 ### Copier et Déplacer : `cp`, `mv`
 
-Copier et déplacer des fichiers et des répertoires.
-
-```bash
-# Copier un fichier
-cp source.txt destination.txt
-# Copier un répertoire récursivement
-cp -r repertoire_source/ repertoire_destination/
-# Déplacer/renommer un fichier
-mv ancien_nom.txt nouveau_nom.txt
-# Déplacer vers un répertoire différent
-mv fichier.txt /chemin/vers/destination/
-# Copier en préservant les attributs
-cp -p fichier.txt sauvegarde.txt
-```
+| Commande | Action |
+| --- | --- |
+| `cp source.txt destination.txt` | Copier un fichier |
+| `cp -r repertoire_source/ repertoire_destination/` | Copier un répertoire récursivement |
+| `mv ancien_nom.txt nouveau_nom.txt` | Déplacer/renommer un fichier |
+| `mv fichier.txt /chemin/vers/destination/` | Déplacer vers un répertoire différent |
+| `cp -p fichier.txt sauvegarde.txt` | Copier en préservant les attributs |
 
 ### Trouver des Fichiers : `find`, `locate`
 
-Rechercher des fichiers et des répertoires par nom, type ou propriétés.
+<!-- quick: find . -name '*.log' -->
 
-```bash
-# Trouver par nom
-find /chemin -name "nom_fichier"
-# Trouver les fichiers modifiés dans les 7 derniers jours
-find /chemin -mtime -7
-# Trouver par type de fichier
-find /chemin -type f -name "*.txt"
-# Localiser les fichiers rapidement (nécessite updatedb)
-locate nom_fichier
-# Trouver et exécuter une commande
-find /chemin -name "*.log" -exec rm {} \;
-```
+| Commande | Action |
+| --- | --- |
+| `find /chemin -name "nom_fichier"` | Trouver par nom |
+| `find /chemin -mtime -7` | Trouver les fichiers modifiés dans les 7 derniers jours |
+| `find /chemin -type f -name "*.txt"` | Trouver par type de fichier |
+| `locate nom_fichier` | Localiser les fichiers rapidement (nécessite updatedb) |
+| `find /chemin -name "*.log" -exec rm {} \;` | Trouver et exécuter une commande |
 
 ### Permissions des Fichiers : `chmod`, `chown`
 
-Modifier les permissions et la propriété des fichiers.
+| Commande | Action |
+| --- | --- |
+| `chmod 755 nom_fichier` | Changer les permissions (numérique) |
+| `chmod +x script.sh` | Ajouter la permission d'exécution |
+| `chown utilisateur:groupe nom_fichier` | Changer la propriété |
+| `chown -R utilisateur:groupe repertoire/` | Changer la propriété récursivement |
+| `ls -l nom_fichier` | Voir les permissions du fichier |
 
-```bash
-# Changer les permissions (numérique)
-chmod 755 nom_fichier
-# Ajouter la permission d'exécution
-chmod +x script.sh
-# Changer la propriété
-chown utilisateur:groupe nom_fichier
-# Changer la propriété récursivement
-chown -R utilisateur:groupe repertoire/
-# Voir les permissions du fichier
-ls -l nom_fichier
-```
+:::quiz linux-chmod-1
+Que définit `chmod 755 nom_fichier` comme permissions ?
 
-<BaseQuiz id="linux-chmod-1" correct="C">
-  <template #question>
-    Que définit <code>chmod 755 nom_fichier</code> comme permissions ?
-  </template>
-  
-  <BaseQuizOption value="A">Lecture, écriture, exécution pour le propriétaire ; lecture pour le groupe et les autres</BaseQuizOption>
-  <BaseQuizOption value="B">Lecture, écriture pour le propriétaire ; lecture, exécution pour le groupe et les autres</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Lecture, écriture, exécution pour le propriétaire ; lecture, exécution pour le groupe et les autres</BaseQuizOption>
-  <BaseQuizOption value="D">Lecture, écriture pour le propriétaire ; lecture pour le groupe et les autres</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>chmod 755</code> définit : propriétaire = 7 (rwx), groupe = 5 (r-x), autres = 5 (r-x). C'est un ensemble de permissions courant pour les fichiers exécutables et les répertoires.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Lecture, écriture, exécution pour le propriétaire ; lecture pour le groupe et les autres
+- [ ] Lecture, écriture pour le propriétaire ; lecture, exécution pour le groupe et les autres
+- [x] Lecture, écriture, exécution pour le propriétaire ; lecture, exécution pour le groupe et les autres
+- [ ] Lecture, écriture pour le propriétaire ; lecture pour le groupe et les autres
+
+`chmod 755` définit : propriétaire = 7 (rwx), groupe = 5 (r-x), autres = 5 (r-x). C'est un ensemble de permissions courant pour les fichiers exécutables et les répertoires.
+:::
 
 ## Gestion des Processus
 
 ### Liste des Processus : `ps`
 
-Afficher les processus en cours d'exécution et leurs détails.
+<!-- quick: ps aux -->
 
-```bash
-# Afficher les processus utilisateur
-ps
-# Afficher tous les processus avec détails
-ps aux
-# Afficher l'arborescence des processus
-ps -ef --forest
-# Afficher les processus par utilisateur
-ps -u nom_utilisateur
-```
+| Commande | Action |
+| --- | --- |
+| `ps` | Afficher les processus utilisateur |
+| `ps aux` | Afficher tous les processus avec détails |
+| `ps -ef --forest` | Afficher l'arborescence des processus |
+| `ps -u nom_utilisateur` | Afficher les processus par utilisateur |
 
 ### Tuer les Processus : `kill`, `killall`
 
-Terminer les processus par PID ou par nom.
+| Commande | Action |
+| --- | --- |
+| `top` | Moniteur de processus en temps réel |
+| `kill 1234` | Tuer le processus par PID |
+| `kill -9 1234` | Tuer le processus de force |
+| `killall nom_processus` | Tuer par nom de processus |
+| `kill -l` | Lister tous les signaux |
+| `kill -HUP 1234` | Envoyer un signal spécifique |
 
-```bash
-# Moniteur de processus en temps réel
-top
-# Tuer le processus par PID
-kill 1234
-# Tuer le processus de force
-kill -9 1234
-# Tuer par nom de processus
-killall nom_processus
-# Lister tous les signaux
-kill -l
-# Envoyer un signal spécifique
-kill -HUP 1234
-```
+:::quiz linux-kill-1
+Quel signal `kill -9` envoie-t-il à un processus ?
 
-<BaseQuiz id="linux-kill-1" correct="D">
-  <template #question>
-    Quel signal <code>kill -9</code> envoie-t-il à un processus ?
-  </template>
-  
-  <BaseQuizOption value="A">SIGTERM (terminer gracieusement)</BaseQuizOption>
-  <BaseQuizOption value="B">SIGHUP (raccrocher)</BaseQuizOption>
-  <BaseQuizOption value="C">SIGINT (interruption)</BaseQuizOption>
-  <BaseQuizOption value="D" correct>SIGKILL (tuer de force, ne peut être ignoré)</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>kill -9</code> envoie SIGKILL, qui termine un processus de force immédiatement. Ce signal ne peut être intercepté ou ignoré par le processus, ce qui le rend utile pour tuer les processus qui ne répondent pas.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] SIGTERM (terminer gracieusement)
+- [ ] SIGHUP (raccrocher)
+- [ ] SIGINT (interruption)
+- [x] SIGKILL (tuer de force, ne peut être ignoré)
+
+`kill -9` envoie SIGKILL, qui termine un processus de force immédiatement. Ce signal ne peut être intercepté ou ignoré par le processus, ce qui le rend utile pour tuer les processus qui ne répondent pas.
+:::
 
 ### Tâches d'Arrière-plan : `jobs`, `bg`, `fg`
 
-Gérer les processus d'arrière-plan et de premier plan.
-
-```bash
-# Lister les tâches actives
-jobs
-# Envoyer la tâche à l'arrière-plan
-bg %1
-# Ramener la tâche au premier plan
-fg %1
-# Exécuter la commande en arrière-plan
-commande &
-# Détacher du terminal
-nohup commande &
-```
+| Commande | Action |
+| --- | --- |
+| `jobs` | Lister les tâches actives |
+| `bg %1` | Envoyer la tâche à l'arrière-plan |
+| `fg %1` | Ramener la tâche au premier plan |
+| `commande &` | Exécuter la commande en arrière-plan |
+| `nohup commande &` | Détacher du terminal |
 
 ### Moniteur Système : `htop`, `systemctl`
 
-Surveiller les ressources système et gérer les services.
-
-```bash
-# Visionneuse de processus améliorée (si installée)
-htop
-# Vérifier l'état du service
-systemctl status nom_service
-# Démarrer le service
-systemctl start nom_service
-# Activer le service au démarrage
-systemctl enable nom_service
-# Voir les journaux système
-journalctl -f
-```
+| Commande | Action |
+| --- | --- |
+| `htop` | Visionneuse de processus améliorée (si installée) |
+| `systemctl status nom_service` | Vérifier l'état du service |
+| `systemctl start nom_service` | Démarrer le service |
+| `systemctl enable nom_service` | Activer le service au démarrage |
+| `journalctl -f` | Voir les journaux système |
 
 ## Opérations Réseau
 
 ### Configuration Réseau : `ip`, `ifconfig`
 
-Afficher et configurer les interfaces réseau.
-
-```bash
-# Afficher les interfaces réseau
-ip addr show
-# Afficher la table de routage
-ip route show
-# Configurer l'interface (temporaire)
-ip addr add 192.168.1.10/24 dev eth0
-# Mettre l'interface en marche/arrêt
-ip link set eth0 up
-# Configuration d'interface héritée
-ifconfig
-```
+| Commande | Action |
+| --- | --- |
+| `ip addr show` | Afficher les interfaces réseau |
+| `ip route show` | Afficher la table de routage |
+| `ip addr add 192.168.1.10/24 dev eth0` | Configurer l'interface (temporaire) |
+| `ip link set eth0 up` | Mettre l'interface en marche/arrêt |
+| `ifconfig` | Configuration d'interface héritée |
 
 ### Test Réseau : `ping`, `traceroute`
 
-Tester la connectivité réseau et tracer les chemins des paquets.
+| Commande | Action |
+| --- | --- |
+| `ping google.com` | Tester la connectivité |
+| `ping -c 4 192.168.1.1` | Ping avec limite de compte |
+| `traceroute google.com` | Tracer la route vers la destination |
+| `mtr google.com` | MTR - outil de diagnostic réseau |
 
-```bash
-# Tester la connectivité
-ping google.com
-# Ping avec limite de compte
-ping -c 4 192.168.1.1
-# Tracer la route vers la destination
-traceroute google.com
-# MTR - outil de diagnostic réseau
-mtr google.com
-```
+:::quiz linux-ping-1
+Que fait la commande `ping -c 4` ?
 
-<BaseQuiz id="linux-ping-1" correct="B">
-  <template #question>
-    Que fait la commande <code>ping -c 4</code> ?
-  </template>
-  
-  <BaseQuizOption value="A">Ping avec un délai d'attente de 4 secondes</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Envoie 4 paquets ping et s'arrête</BaseQuizOption>
-  <BaseQuizOption value="C">Ping 4 hôtes différents</BaseQuizOption>
-  <BaseQuizOption value="D">Attend 4 secondes entre les pings</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    L'option <code>-c</code> spécifie le nombre de paquets à envoyer. <code>ping -c 4</code> enverra exactement 4 paquets de requête ICMP et s'arrêtera ensuite, affichant les résultats.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Ping avec un délai d'attente de 4 secondes
+- [x] Envoie 4 paquets ping et s'arrête
+- [ ] Ping 4 hôtes différents
+- [ ] Attend 4 secondes entre les pings
+
+L'option `-c` spécifie le nombre de paquets à envoyer. `ping -c 4` enverra exactement 4 paquets de requête ICMP et s'arrêtera ensuite, affichant les résultats.
+:::
 
 ### Analyse des Ports et Connexions : `netstat`, `ss`
 
-Afficher les connexions réseau et les ports en écoute.
-
-```bash
-# Afficher toutes les connexions
-netstat -tuln
-# Afficher les ports en écoute
-netstat -tuln | grep LISTEN
-# Remplacement moderne de netstat
-ss -tuln
-# Afficher les processus utilisant les ports
-netstat -tulnp
-# Vérifier un port spécifique
-netstat -tuln | grep :80
-```
+| Commande | Action |
+| --- | --- |
+| `netstat -tuln` | Afficher toutes les connexions |
+| `netstat -tuln \| grep LISTEN` | Afficher les ports en écoute |
+| `ss -tuln` | Remplacement moderne de netstat |
+| `netstat -tulnp` | Afficher les processus utilisant les ports |
+| `netstat -tuln \| grep :80` | Vérifier un port spécifique |
 
 ### Transfert de Fichiers : `scp`, `rsync`
 
-Transférer des fichiers en toute sécurité entre systèmes.
-
-```bash
-# Copier un fichier vers un hôte distant
-scp fichier.txt utilisateur@hote:/chemin/
-# Copier depuis un hôte distant
-scp utilisateur@hote:/chemin/fichier.txt ./
-# Synchroniser les répertoires
-rsync -avz repertoire_local/ utilisateur@hote:/repertoire_distant/
-# Rsync avec progression
-rsync -avz --progress src/ dest/
-```
+| Commande | Action |
+| --- | --- |
+| `scp fichier.txt utilisateur@hote:/chemin/` | Copier un fichier vers un hôte distant |
+| `scp utilisateur@hote:/chemin/fichier.txt ./` | Copier depuis un hôte distant |
+| `rsync -avz repertoire_local/ utilisateur@hote:/repertoire_distant/` | Synchroniser les répertoires |
+| `rsync -avz --progress src/ dest/` | Rsync avec progression |
 
 ## Traitement de Texte et Recherche
 
 ### Recherche de Texte : `grep`
 
-Rechercher des motifs dans les fichiers et la sortie des commandes.
+| Commande | Action |
+| --- | --- |
+| `grep "motif" nom_fichier` | Rechercher un motif dans un fichier |
+| `grep -i "motif" nom_fichier` | Recherche insensible à la casse |
+| `grep -r "motif" /chemin/` | Recherche récursive dans les répertoires |
+| `grep -n "motif" nom_fichier` | Afficher les numéros de ligne |
+| `grep -c "motif" nom_fichier` | Compter les lignes correspondantes |
 
-```bash
-# Rechercher un motif dans un fichier
-grep "motif" nom_fichier
-# Recherche insensible à la casse
-grep -i "motif" nom_fichier
-# Recherche récursive dans les répertoires
-grep -r "motif" /chemin/
-# Afficher les numéros de ligne
-grep -n "motif" nom_fichier
-# Compter les lignes correspondantes
-grep -c "motif" nom_fichier
-```
+:::quiz linux-grep-1
+Quelle option `grep` effectue une recherche insensible à la casse ?
 
-<BaseQuiz id="linux-grep-1" correct="A">
-  <template #question>
-    Quelle option <code>grep</code> effectue une recherche insensible à la casse ?
-  </template>
-  
-  <BaseQuizOption value="A" correct>-i</BaseQuizOption>
-  <BaseQuizOption value="B">-c</BaseQuizOption>
-  <BaseQuizOption value="C">-n</BaseQuizOption>
-  <BaseQuizOption value="D">-r</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    L'option <code>-i</code> rend grep insensible à la casse, il correspondra donc aux lettres majuscules et minuscules. Par exemple, <code>grep -i "erreur" fichier.txt</code> correspondra à "Erreur", "ERREUR" et "erreur".
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [x] -i
+- [ ] -c
+- [ ] -n
+- [ ] -r
+
+L'option `-i` rend grep insensible à la casse, il correspondra donc aux lettres majuscules et minuscules. Par exemple, `grep -i "erreur" fichier.txt` correspondra à "Erreur", "ERREUR" et "erreur".
+:::
 
 ### Manipulation de Texte : `sed`, `awk`
 
-Modifier et traiter le texte à l'aide d'éditeurs de flux et d'analyseurs de motifs.
-
-```bash
-# Remplacer le texte dans le fichier
-sed 's/ancien/nouveau/g' nom_fichier
-# Supprimer les lignes contenant un motif
-sed '/motif/d' nom_fichier
-# Afficher des champs spécifiques
-awk '{print $1, $3}' nom_fichier
-# Sommer les valeurs dans une colonne
-awk '{sum += $1} END {print sum}' nom_fichier
-```
+| Commande | Action |
+| --- | --- |
+| `sed 's/ancien/nouveau/g' nom_fichier` | Remplacer le texte dans le fichier |
+| `sed '/motif/d' nom_fichier` | Supprimer les lignes contenant un motif |
+| `awk '{print $1, $3}' nom_fichier` | Afficher des champs spécifiques |
+| `awk '{sum += $1} END {print sum}' nom_fichier` | Sommer les valeurs dans une colonne |
 
 ### Trier et Compter : `sort`, `uniq`, `wc`
 
-Trier les données, supprimer les doublons et compter les lignes, les mots ou les caractères.
-
-```bash
-# Trier le contenu du fichier
-sort nom_fichier
-# Trier numériquement
-sort -n nombres.txt
-# Supprimer les lignes dupliquées
-uniq nom_fichier
-# Trier et supprimer les doublons
-sort nom_fichier | uniq
-# Compter les lignes, les mots, les caractères
-wc nom_fichier
-# Compter uniquement les lignes
-wc -l nom_fichier
-```
+| Commande | Action |
+| --- | --- |
+| `sort nom_fichier` | Trier le contenu du fichier |
+| `sort -n nombres.txt` | Trier numériquement |
+| `uniq nom_fichier` | Supprimer les lignes dupliquées |
+| `sort nom_fichier \| uniq` | Trier et supprimer les doublons |
+| `wc nom_fichier` | Compter les lignes, les mots, les caractères |
+| `wc -l nom_fichier` | Compter uniquement les lignes |
 
 ### Couper et Coller : `cut`, `paste`
 
-Extraire des colonnes spécifiques et combiner des fichiers.
-
-```bash
-# Extraire la première colonne
-cut -d',' -f1 fichier.csv
-# Extraire une plage de caractères
-cut -c1-10 nom_fichier
-# Combiner les fichiers côte à côte
-paste fichier1.txt fichier2.txt
-# Utiliser un délimiteur personnalisé
-cut -d':' -f1,3 /etc/passwd
-```
+| Commande | Action |
+| --- | --- |
+| `cut -d',' -f1 fichier.csv` | Extraire la première colonne |
+| `cut -c1-10 nom_fichier` | Extraire une plage de caractères |
+| `paste fichier1.txt fichier2.txt` | Combiner les fichiers côte à côte |
+| `cut -d':' -f1,3 /etc/passwd` | Utiliser un délimiteur personnalisé |
 
 ## Archive et Compression
 
 ### Créer des Archives : `tar`
 
-Créer et extraire des archives compressées.
-
-```bash
-# Créer une archive tar
-tar -cf archive.tar fichiers/
-# Créer une archive compressée
-tar -czf archive.tar.gz fichiers/
-# Extraire l'archive
-tar -xf archive.tar
-# Extraire l'archive compressée
-tar -xzf archive.tar.gz
-# Lister le contenu de l'archive
-tar -tf archive.tar
-```
+| Commande | Action |
+| --- | --- |
+| `tar -cf archive.tar fichiers/` | Créer une archive tar |
+| `tar -czf archive.tar.gz fichiers/` | Créer une archive compressée |
+| `tar -xf archive.tar` | Extraire l'archive |
+| `tar -xzf archive.tar.gz` | Extraire l'archive compressée |
+| `tar -tf archive.tar` | Lister le contenu de l'archive |
 
 ### Compression : `gzip`, `zip`
 
-Compresser et décompresser des fichiers à l'aide de divers algorithmes.
-
-```bash
-# Compresser un fichier avec gzip
-gzip nom_fichier
-# Décompresser un fichier gzip
-gunzip nom_fichier.gz
-# Créer une archive zip
-zip archive.zip fichier1 fichier2
-# Extraire une archive zip
-unzip archive.zip
-# Lister le contenu zip
-unzip -l archive.zip
-```
+| Commande | Action |
+| --- | --- |
+| `gzip nom_fichier` | Compresser un fichier avec gzip |
+| `gunzip nom_fichier.gz` | Décompresser un fichier gzip |
+| `zip archive.zip fichier1 fichier2` | Créer une archive zip |
+| `unzip archive.zip` | Extraire une archive zip |
+| `unzip -l archive.zip` | Lister le contenu zip |
 
 ### Archives Avancées : Options `tar`
 
-Opérations tar avancées pour la sauvegarde et la restauration.
-
-```bash
-# Créer une archive avec compression
-tar -czvf sauvegarde.tar.gz /home/utilisateur/
-# Extraire vers un répertoire spécifique
-tar -xzf archive.tar.gz -C /destination/
-# Ajouter des fichiers à une archive existante
-tar -rf archive.tar nouveau_fichier.txt
-# Mettre à jour l'archive avec des fichiers plus récents
-tar -uf archive.tar fichiers/
-```
+| Commande | Action |
+| --- | --- |
+| `tar -czvf sauvegarde.tar.gz /home/utilisateur/` | Créer une archive avec compression |
+| `tar -xzf archive.tar.gz -C /destination/` | Extraire vers un répertoire spécifique |
+| `tar -rf archive.tar nouveau_fichier.txt` | Ajouter des fichiers à une archive existante |
+| `tar -uf archive.tar fichiers/` | Mettre à jour l'archive avec des fichiers plus récents |
 
 ### Espace Disque : `du`
 
-Analyser l'utilisation du disque et la taille des répertoires.
+<!-- quick: df -h -->
 
-```bash
-# Afficher les tailles des répertoires
-du -h /chemin/
-# Résumé de la taille totale
-du -sh /chemin/
-# Afficher les tailles de tous les sous-répertoires
-du -h --max-depth=1 /chemin/
-# Répertoires les plus volumineux en premier
-du -h | sort -hr | head -10
-```
+| Commande | Action |
+| --- | --- |
+| `du -h /chemin/` | Afficher les tailles des répertoires |
+| `du -sh /chemin/` | Résumé de la taille totale |
+| `du -h --max-depth=1 /chemin/` | Afficher les tailles de tous les sous-répertoires |
+| `du -h \| sort -hr \| head -10` | Répertoires les plus volumineux en premier |
 
 ## Surveillance et Performance du Système
 
 ### Utilisation de la Mémoire : `free`, `vmstat`
 
-Surveiller l'utilisation de la mémoire et les statistiques de mémoire virtuelle.
+<!-- quick: free -h -->
 
-```bash
-# Résumé de l'utilisation de la mémoire
-free -h
-# Statistiques mémoire détaillées
-cat /proc/meminfo
-# Statistiques de mémoire virtuelle
-vmstat
-# Utilisation de la mémoire toutes les 2 secondes
-vmstat 2
-# Afficher l'utilisation de l'espace d'échange (swap)
-swapon --show
-```
+| Commande | Action |
+| --- | --- |
+| `free -h` | Résumé de l'utilisation de la mémoire |
+| `cat /proc/meminfo` | Statistiques mémoire détaillées |
+| `vmstat` | Statistiques de mémoire virtuelle |
+| `vmstat 2` | Utilisation de la mémoire toutes les 2 secondes |
+| `swapon --show` | Afficher l'utilisation de l'espace d'échange (swap) |
 
 ### E/S Disque : `iostat`, `iotop`
 
-Surveiller les performances d'entrée/sortie du disque et identifier les goulots d'étranglement.
-
-```bash
-# Statistiques d'E/S (nécessite sysstat)
-iostat
-# Statistiques d'E/S toutes les 2 secondes
-iostat 2
-# Surveiller les E/S de disque par processus
-iotop
-# Afficher l'utilisation des E/S pour un périphérique spécifique
-iostat -x /dev/sda
-```
+| Commande | Action |
+| --- | --- |
+| `iostat` | Statistiques d'E/S (nécessite sysstat) |
+| `iostat 2` | Statistiques d'E/S toutes les 2 secondes |
+| `iotop` | Surveiller les E/S de disque par processus |
+| `iostat -x /dev/sda` | Afficher l'utilisation des E/S pour un périphérique spécifique |
 
 ### Charge Système : `top`, `htop`
 
-Surveiller la charge système, l'utilisation du CPU et les processus en cours d'exécution.
-
-```bash
-# Moniteur de processus en temps réel
-top
-# Visionneuse de processus améliorée
-htop
-# Afficher les moyennes de charge
-uptime
-# Afficher les informations CPU
-lscpu
-# Surveiller un processus spécifique
-top -p PID
-```
+| Commande | Action |
+| --- | --- |
+| `top` | Moniteur de processus en temps réel |
+| `htop` | Visionneuse de processus améliorée |
+| `uptime` | Afficher les moyennes de charge |
+| `lscpu` | Afficher les informations CPU |
+| `top -p PID` | Surveiller un processus spécifique |
 
 ### Fichiers Journaux : `journalctl`, `dmesg`
 
-Visualiser et analyser les journaux système pour le dépannage.
+<!-- quick: journalctl -n 50 -->
 
-```bash
-# Voir les journaux système
-journalctl
-# Suivre les journaux en temps réel
-journalctl -f
-# Voir les journaux pour un service spécifique
-journalctl -u nom_service
-# Messages du noyau
-dmesg
-# Messages du dernier démarrage
-dmesg | tail
-```
+| Commande | Action |
+| --- | --- |
+| `journalctl` | Voir les journaux système |
+| `journalctl -f` | Suivre les journaux en temps réel |
+| `journalctl -u nom_service` | Voir les journaux pour un service spécifique |
+| `dmesg` | Messages du noyau |
+| `dmesg \| tail` | Messages du dernier démarrage |
 
 ## Gestion des Utilisateurs et des Permissions
 
 ### Opérations Utilisateur : `useradd`, `usermod`, `userdel`
 
-Créer, modifier et supprimer des comptes utilisateurs.
-
-```bash
-# Ajouter un nouvel utilisateur
-useradd nom_utilisateur
-# Ajouter un utilisateur avec répertoire personnel
-useradd -m nom_utilisateur
-# Modifier le compte utilisateur
-usermod -aG groupe_nom nom_utilisateur
-# Supprimer un compte utilisateur
-userdel nom_utilisateur
-# Supprimer un utilisateur avec son répertoire personnel
-userdel -r nom_utilisateur
-```
+| Commande | Action |
+| --- | --- |
+| `useradd nom_utilisateur` | Ajouter un nouvel utilisateur |
+| `useradd -m nom_utilisateur` | Ajouter un utilisateur avec répertoire personnel |
+| `usermod -aG groupe_nom nom_utilisateur` | Modifier le compte utilisateur |
+| `userdel nom_utilisateur` | Supprimer un compte utilisateur |
+| `userdel -r nom_utilisateur` | Supprimer un utilisateur avec son répertoire personnel |
 
 ### Gestion des Groupes : `groupadd`, `groups`
 
-Créer et gérer des groupes d'utilisateurs.
-
-```bash
-# Créer un nouveau groupe
-groupadd nom_groupe
-# Afficher les groupes de l'utilisateur
-groups nom_utilisateur
-# Afficher tous les groupes
-cat /etc/group
-# Ajouter un utilisateur à un groupe
-usermod -aG groupe_nom nom_utilisateur
-# Changer le groupe principal de l'utilisateur
-usermod -g groupe_nom nom_utilisateur
-```
+| Commande | Action |
+| --- | --- |
+| `groupadd nom_groupe` | Créer un nouveau groupe |
+| `groups nom_utilisateur` | Afficher les groupes de l'utilisateur |
+| `cat /etc/group` | Afficher tous les groupes |
+| `usermod -aG groupe_nom nom_utilisateur` | Ajouter un utilisateur à un groupe |
+| `usermod -g groupe_nom nom_utilisateur` | Changer le groupe principal de l'utilisateur |
 
 ### Changer d'Utilisateur : `su`, `sudo`
 
-Changer d'utilisateur et exécuter des commandes avec des privilèges élevés.
-
-```bash
-# Changer pour l'utilisateur root
-su -
-# Changer pour un utilisateur spécifique
-su - nom_utilisateur
-# Exécuter une commande en tant que root
-sudo commande
-# Exécuter une commande en tant qu'utilisateur spécifique
-sudo -u nom_utilisateur commande
-# Éditer le fichier sudoers
-visudo
-```
+| Commande | Action |
+| --- | --- |
+| `su -` | Changer pour l'utilisateur root |
+| `su - nom_utilisateur` | Changer pour un utilisateur spécifique |
+| `sudo commande` | Exécuter une commande en tant que root |
+| `sudo -u nom_utilisateur commande` | Exécuter une commande en tant qu'utilisateur spécifique |
+| `visudo` | Éditer le fichier sudoers |
 
 ### Gestion des Mots de Passe : `passwd`, `chage`
 
-Gérer les mots de passe des utilisateurs et les politiques de compte.
-
-```bash
-# Changer son propre mot de passe
-passwd
-# Changer le mot de passe d'un autre utilisateur (en tant que root)
-passwd nom_utilisateur
-# Afficher les informations d'expiration du mot de passe
-chage -l nom_utilisateur
-# Définir l'expiration du mot de passe à 90 jours
-chage -M 90 nom_utilisateur
-# Forcer le changement de mot de passe à la prochaine connexion
-passwd -e nom_utilisateur
-```
+| Commande | Action |
+| --- | --- |
+| `passwd` | Changer son propre mot de passe |
+| `passwd nom_utilisateur` | Changer le mot de passe d'un autre utilisateur (en tant que root) |
+| `chage -l nom_utilisateur` | Afficher les informations d'expiration du mot de passe |
+| `chage -M 90 nom_utilisateur` | Définir l'expiration du mot de passe à 90 jours |
+| `passwd -e nom_utilisateur` | Forcer le changement de mot de passe à la prochaine connexion |
 
 ## Gestion des Paquets
 
 ### APT (Debian/Ubuntu) : `apt`, `apt-get`
 
-Gérer les paquets sur les systèmes basés sur Debian.
-
-```bash
-# Mettre à jour la liste des paquets
-apt update
-# Mettre à niveau tous les paquets
-apt upgrade
-# Installer un paquet
-apt install nom_paquet
-# Supprimer un paquet
-apt remove nom_paquet
-# Rechercher des paquets
-apt search nom_paquet
-# Afficher les informations sur le paquet
-apt show nom_paquet
-```
+| Commande | Action |
+| --- | --- |
+| `apt update` | Mettre à jour la liste des paquets |
+| `apt upgrade` | Mettre à niveau tous les paquets |
+| `apt install nom_paquet` | Installer un paquet |
+| `apt remove nom_paquet` | Supprimer un paquet |
+| `apt search nom_paquet` | Rechercher des paquets |
+| `apt show nom_paquet` | Afficher les informations sur le paquet |
 
 ### YUM/DNF (RHEL/Fedora) : `yum`, `dnf`
 
-Gérer les paquets sur les systèmes basés sur Red Hat.
-
-```bash
-# Installer un paquet
-yum install nom_paquet
-# Mettre à jour tous les paquets
-yum update
-# Supprimer un paquet
-yum remove nom_paquet
-# Rechercher des paquets
-yum search nom_paquet
-# Lister les paquets installés
-yum list installed
-```
+| Commande | Action |
+| --- | --- |
+| `yum install nom_paquet` | Installer un paquet |
+| `yum update` | Mettre à jour tous les paquets |
+| `yum remove nom_paquet` | Supprimer un paquet |
+| `yum search nom_paquet` | Rechercher des paquets |
+| `yum list installed` | Lister les paquets installés |
 
 ### Paquets Snap : `snap`
 
-Installer et gérer les paquets snap sur différentes distributions.
-
-```bash
-# Installer un paquet snap
-snap install nom_paquet
-# Lister les snaps installés
-snap list
-# Mettre à jour les paquets snap
-snap refresh
-# Supprimer un paquet snap
-snap remove nom_paquet
-# Rechercher des paquets snap
-snap find nom_paquet
-```
+| Commande | Action |
+| --- | --- |
+| `snap install nom_paquet` | Installer un paquet snap |
+| `snap list` | Lister les snaps installés |
+| `snap refresh` | Mettre à jour les paquets snap |
+| `snap remove nom_paquet` | Supprimer un paquet snap |
+| `snap find nom_paquet` | Rechercher des paquets snap |
 
 ### Paquets Flatpak : `flatpak`
 
-Gérer les applications Flatpak pour les logiciels sandboxed.
-
-```bash
-# Installer flatpak
-flatpak install nom_paquet
-# Lister les flatpaks installés
-flatpak list
-# Mettre à jour les paquets flatpak
-flatpak update
-# Désinstaller flatpak
-flatpak uninstall nom_paquet
-# Rechercher des paquets flatpak
-flatpak search nom_paquet
-```
+| Commande | Action |
+| --- | --- |
+| `flatpak install nom_paquet` | Installer flatpak |
+| `flatpak list` | Lister les flatpaks installés |
+| `flatpak update` | Mettre à jour les paquets flatpak |
+| `flatpak uninstall nom_paquet` | Désinstaller flatpak |
+| `flatpak search nom_paquet` | Rechercher des paquets flatpak |
 
 ## Shell et Scripting
 
 ### Historique des Commandes : `history`
 
-Accéder et gérer l'historique de la ligne de commande.
-
-```bash
-# Afficher l'historique des commandes
-history
-# Afficher les 10 dernières commandes
-history 10
-# Exécuter la commande précédente
-!!
-# Exécuter une commande par son numéro
-!123
-# Rechercher dans l'historique interactivement
-Ctrl+R
-```
+| Commande | Action |
+| --- | --- |
+| `history` | Afficher l'historique des commandes |
+| `history 10` | Afficher les 10 dernières commandes |
+| `!!` | Exécuter la commande précédente |
+| `!123` | Exécuter une commande par son numéro |
+| `Ctrl+R` | Rechercher dans l'historique interactivement |
 
 ### Alias et Fonctions : `alias`
 
-Créer des raccourcis pour les commandes fréquemment utilisées.
-
-```bash
-# Créer un alias
-alias ll='ls -la'
-# Afficher tous les alias
-alias
-# Supprimer un alias
-unalias ll
-# Rendre l'alias permanent (ajouter à .bashrc)
-echo "alias ll='ls -la'" >> ~/.bashrc
-```
+| Commande | Action |
+| --- | --- |
+| `alias ll='ls -la'` | Créer un alias |
+| `alias` | Afficher tous les alias |
+| `unalias ll` | Supprimer un alias |
+| `echo "alias ll='ls -la'" >> ~/.bashrc` | Rendre l'alias permanent (ajouter à .bashrc) |
 
 ### Redirection d'Entrée/Sortie
 
-Rediriger l'entrée et la sortie des commandes vers des fichiers ou d'autres commandes.
+| Commande | Action |
+| --- | --- |
+| `commande > sortie.txt` | Rediriger la sortie vers un fichier |
+| `commande >> sortie.txt` | Ajouter la sortie à un fichier |
+| `commande &> sortie.txt` | Rediriger stdout et stderr |
+| `commande1 \| commande2` | Transmettre la sortie à une autre commande |
 
 ```bash
 # Rediriger la sortie vers un fichier
@@ -840,41 +544,30 @@ commande1 | commande2
 
 ### Configuration de l'Environnement : `.bashrc`, `.profile`
 
-Configurer l'environnement du shell et les scripts de démarrage.
-
-```bash
-# Éditer la configuration bash
-nano ~/.bashrc
-# Recharger la configuration
-source ~/.bashrc
-# Définir une variable d'environnement
-export VARIABLE=valeur
-# Ajouter au PATH
-export PATH=$PATH:/nouveau/chemin
-# Afficher les variables d'environnement
-printenv
-```
+| Commande | Action |
+| --- | --- |
+| `nano ~/.bashrc` | Éditer la configuration bash |
+| `source ~/.bashrc` | Recharger la configuration |
+| `export VARIABLE=valeur` | Définir une variable d'environnement |
+| `export PATH=$PATH:/nouveau/chemin` | Ajouter au PATH |
+| `printenv` | Afficher les variables d'environnement |
 
 ## Installation et Configuration du Système
 
 ### Options de Distribution : Ubuntu, CentOS, Debian
 
-Choisir et installer des distributions Linux pour différents cas d'utilisation.
-
-```bash
-# Ubuntu Server
-wget ubuntu-server.iso
-# CentOS Stream
-wget centos-stream.iso
-# Debian Stable
-wget debian.iso
-# Vérifier l'intégrité de l'ISO
-sha256sum linux.iso
-```
+| Commande | Action |
+| --- | --- |
+| `wget ubuntu-server.iso` | Ubuntu Server |
+| `wget centos-stream.iso` | CentOS Stream |
+| `wget debian.iso` | Debian Stable |
+| `sha256sum linux.iso` | Vérifier l'intégrité de l'ISO |
 
 ### Démarrage et Installation : USB, Réseau
 
-Créer des supports de démarrage et effectuer l'installation du système.
+| Commande | Action |
+| --- | --- |
+| `dd if=linux.iso of=/dev/sdX bs=4M` | Créer une clé USB amorçable (Linux) |
 
 ```bash
 # Créer une clé USB amorçable (Linux)
@@ -887,7 +580,9 @@ dd if=linux.iso of=/dev/sdX bs=4M
 
 ### Configuration Initiale : Utilisateurs, Réseau, SSH
 
-Configurer la configuration de base du système après l'installation.
+| Commande | Action |
+| --- | --- |
+| `hostnamectl set-hostname nouveau_nom` | Définir le nom d'hôte |
 
 ```bash
 # Définir le nom d'hôte
@@ -906,75 +601,53 @@ ufw allow ssh
 
 ### Configuration du Pare-feu : `ufw`, `iptables`
 
-Configurer les règles de pare-feu pour protéger le système contre les menaces réseau.
-
-```bash
-# Activer le pare-feu UFW
-ufw enable
-# Autoriser un port spécifique
-ufw allow 22/tcp
-# Autoriser un service par son nom
-ufw allow ssh
-# Refuser l'accès
-ufw deny 23
-# Afficher l'état du pare-feu
-ufw status verbose
-# Règles avancées avec iptables
-iptables -L
-```
+| Commande | Action |
+| --- | --- |
+| `ufw enable` | Activer le pare-feu UFW |
+| `ufw allow 22/tcp` | Autoriser un port spécifique |
+| `ufw allow ssh` | Autoriser un service par son nom |
+| `ufw deny 23` | Refuser l'accès |
+| `ufw status verbose` | Afficher l'état du pare-feu |
+| `iptables -L` | Règles avancées avec iptables |
 
 ### Intégrité des Fichiers : `checksums`
 
-Vérifier l'intégrité des fichiers et détecter les modifications non autorisées.
-
-```bash
-# Générer un checksum MD5
-md5sum nom_fichier
-# Générer un checksum SHA256
-sha256sum nom_fichier
-# Vérifier le checksum
-sha256sum -c checksums.txt
-# Créer un fichier de checksum
-sha256sum *.txt > checksums.txt
-```
+| Commande | Action |
+| --- | --- |
+| `md5sum nom_fichier` | Générer un checksum MD5 |
+| `sha256sum nom_fichier` | Générer un checksum SHA256 |
+| `sha256sum -c checksums.txt` | Vérifier le checksum |
+| `sha256sum *.txt > checksums.txt` | Créer un fichier de checksum |
 
 ### Mises à Jour du Système : Correctifs de Sécurité
 
-Maintenir le système sécurisé avec des mises à jour régulières et des correctifs de sécurité.
-
-```bash
-# Mises à jour de sécurité Ubuntu
-apt update && apt upgrade
-# Mises à jour de sécurité automatiques
-unattended-upgrades
-# Mises à jour CentOS/RHEL
-yum update --security
-# Lister les mises à jour disponibles
-apt list --upgradable
-```
+| Commande | Action |
+| --- | --- |
+| `apt update && apt upgrade` | Mises à jour de sécurité Ubuntu |
+| `unattended-upgrades` | Mises à jour de sécurité automatiques |
+| `yum update --security` | Mises à jour CentOS/RHEL |
+| `apt list --upgradable` | Lister les mises à jour disponibles |
 
 ### Surveillance des Journaux : Événements de Sécurité
 
-Surveiller les journaux système pour les événements de sécurité et les anomalies.
-
-```bash
-# Surveiller les journaux d'authentification
-tail -f /var/log/auth.log
-# Vérifier les tentatives de connexion échouées
-grep "Failed password" /var/log/auth.log
-# Surveiller les journaux système
-tail -f /var/log/syslog
-# Voir l'historique de connexion
-last
-# Vérifier les activités suspectes
-journalctl -p err
-```
+| Commande | Action |
+| --- | --- |
+| `tail -f /var/log/auth.log` | Surveiller les journaux d'authentification |
+| `grep "Failed password" /var/log/auth.log` | Vérifier les tentatives de connexion échouées |
+| `tail -f /var/log/syslog` | Surveiller les journaux système |
+| `last` | Voir l'historique de connexion |
+| `journalctl -p err` | Vérifier les activités suspectes |
 
 ## Dépannage et Récupération
 
 ### Problèmes de Démarrage : Récupération GRUB
 
-Récupérer les problèmes de chargeur de démarrage et de noyau.
+| Commande | Action |
+| --- | --- |
+| `mount /dev/sda1 /mnt` | Monter le système de fichiers racine |
+| `chroot /mnt` | Chroot dans le système |
+| `grub-install /dev/sda` | Réinstaller GRUB |
+| `update-grub` | Mettre à jour la configuration GRUB |
 
 ```bash
 # Démarrer en mode de secours
@@ -991,60 +664,41 @@ update-grub
 
 ### Réparation du Système de Fichiers : `fsck`
 
-Vérifier et réparer la corruption du système de fichiers.
-
-```bash
-# Vérifier le système de fichiers
-fsck /dev/sda1
-# Vérification forcée du système de fichiers
-fsck -f /dev/sda1
-# Réparation automatique
-fsck -y /dev/sda1
-# Vérifier tous les systèmes de fichiers montés
-fsck -A
-```
+| Commande | Action |
+| --- | --- |
+| `fsck /dev/sda1` | Vérifier le système de fichiers |
+| `fsck -f /dev/sda1` | Vérification forcée du système de fichiers |
+| `fsck -y /dev/sda1` | Réparation automatique |
+| `fsck -A` | Vérifier tous les systèmes de fichiers montés |
 
 ### Problèmes de Service : `systemctl`
 
-Diagnostiquer et corriger les problèmes liés aux services.
-
-```bash
-# Vérifier l'état du service
-systemctl status nom_service
-# Voir les journaux du service
-journalctl -u nom_service
-# Redémarrer le service en échec
-systemctl restart nom_service
-# Activer le service au démarrage
-systemctl enable nom_service
-# Lister les services en échec
-systemctl --failed
-```
+| Commande | Action |
+| --- | --- |
+| `systemctl status nom_service` | Vérifier l'état du service |
+| `journalctl -u nom_service` | Voir les journaux du service |
+| `systemctl restart nom_service` | Redémarrer le service en échec |
+| `systemctl enable nom_service` | Activer le service au démarrage |
+| `systemctl --failed` | Lister les services en échec |
 
 ### Problèmes de Performance : Analyse des Ressources
 
-Identifier et résoudre les goulots d'étranglement de performance du système.
-
-```bash
-# Vérifier l'espace disque
-df -h
-# Surveiller l'utilisation des E/S
-iotop
-# Vérifier l'utilisation de la mémoire
-free -h
-# Identifier l'utilisation du CPU
-top
-# Lister les fichiers ouverts
-lsof
-```
+| Commande | Action |
+| --- | --- |
+| `df -h` | Vérifier l'espace disque |
+| `iotop` | Surveiller l'utilisation des E/S |
+| `free -h` | Vérifier l'utilisation de la mémoire |
+| `top` | Identifier l'utilisation du CPU |
+| `lsof` | Lister les fichiers ouverts |
 
 ## Liens Pertinents
 
-- <router-link to="/shell">Feuille de triche Shell</router-link>
-- <router-link to="/rhel">Feuille de triche Red Hat Enterprise Linux</router-link>
-- <router-link to="/docker">Feuille de triche Docker</router-link>
-- <router-link to="/kubernetes">Feuille de triche Kubernetes</router-link>
-- <router-link to="/git">Feuille de triche Git</router-link>
-- <router-link to="/ansible">Feuille de triche Ansible</router-link>
-- <router-link to="/devops">Feuille de triche DevOps</router-link>
-- <router-link to="/cybersecurity">Feuille de triche Cybersécurité</router-link>
+- [Feuille de triche Shell](./shell.md)
+- [Aide-mémoire tmux](./tmux.md)
+- [Feuille de triche Red Hat Enterprise Linux](./rhel.md)
+- [Feuille de triche Docker](./docker.md)
+- [Feuille de triche Kubernetes](./kubernetes.md)
+- [Feuille de triche Git](./git.md)
+- [Feuille de triche Ansible](./ansible.md)
+- [Feuille de triche DevOps](./devops.md)
+- [Feuille de triche Cybersécurité](./cybersecurity.md)

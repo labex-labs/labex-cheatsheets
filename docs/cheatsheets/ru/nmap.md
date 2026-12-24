@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Шпаргалка по командам Nmap | LabEx'
 description: 'Шпаргалка по командам Nmap для сетевого сканирования. Быстрый справочник по обнаружению хостов, сканированию портов, определению сервисов, ОС, NSE-скриптам, форматам вывода и аудиту безопасности.'
 pdfUrl: '/cheatsheets/pdf/nmap-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Шпаргалка по командам Nmap
-</base-title>
+# Шпаргалка по командам Nmap
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ru/learn/nmap">Практикуйте команды Nmap в лабораториях</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Используйте эту шпаргалку по командам Nmap как быстрый справочник по обнаружению сети, TCP и UDP сканам, определению сервисов/версий, fingerprinting ОС, настройкам времени, NSE-скриптам, проверкам уязвимостей, форматам вывода и практическому аудиту.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Практикуйте команды Nmap в лабораториях](https://labex.io/ru/learn/nmap)
+>
+> Используйте эту шпаргалку по командам Nmap как быстрый справочник по обнаружению сети, TCP и UDP сканам, определению сервисов/версий, fingerprinting ОС, настройкам времени, NSE-скриптам, проверкам уязвимостей, форматам вывода и практическому аудиту.
 
 ## Установка и настройка
 
@@ -85,20 +77,16 @@ nmap 192.168.1.1 192.168.1.5
 192.168.1.10
 ```
 
-<BaseQuiz id="nmap-scan-1" correct="A">
-  <template #question>
-    Что делает по умолчанию базовое сканирование <code>nmap 192.168.1.1</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Сканирует 1000 наиболее распространенных TCP-портов</BaseQuizOption>
-  <BaseQuizOption value="B">Сканирует все 65535 портов</BaseQuizOption>
-  <BaseQuizOption value="C">Выполняет только обнаружение хостов</BaseQuizOption>
-  <BaseQuizOption value="D">Сканирует только порт 80</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    По умолчанию Nmap сканирует 1000 наиболее распространенных TCP-портов. Чтобы сканировать все порты, используйте <code>-p-</code> или укажите конкретные порты с помощью <code>-p 80,443,22</code>.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-scan-1
+Что делает по умолчанию базовое сканирование `nmap 192.168.1.1`?
+
+- [x] Сканирует 1000 наиболее распространенных TCP-портов
+- [ ] Сканирует все 65535 портов
+- [ ] Выполняет только обнаружение хостов
+- [ ] Сканирует только порт 80
+
+По умолчанию Nmap сканирует 1000 наиболее распространенных TCP-портов. Чтобы сканировать все порты, используйте `-p-` или укажите конкретные порты с помощью `-p 80,443,22`.
+:::
 
 ### Сканирование диапазона сети
 
@@ -143,20 +131,16 @@ nmap -Pn 192.168.1.1
 nmap -PE 192.168.1.0/24
 ```
 
-<BaseQuiz id="nmap-ping-1" correct="A">
-  <template #question>
-    Что делает <code>nmap -sn</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Выполняет только обнаружение хостов, без сканирования портов</BaseQuizOption>
-  <BaseQuizOption value="B">Сканирует все порты на цели</BaseQuizOption>
-  <BaseQuizOption value="C">Выполняет скрытое сканирование</BaseQuizOption>
-  <BaseQuizOption value="D">Сканирует только UDP-порты</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Флаг <code>-sn</code> указывает Nmap выполнять только обнаружение хостов (ping-сканирование), без сканирования портов. Это полезно для быстрого определения того, какие хосты активны в сети.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-ping-1
+Что делает `nmap -sn`?
+
+- [x] Выполняет только обнаружение хостов, без сканирования портов
+- [ ] Сканирует все порты на цели
+- [ ] Выполняет скрытое сканирование
+- [ ] Сканирует только UDP-порты
+
+Флаг `-sn` указывает Nmap выполнять только обнаружение хостов (ping-сканирование), без сканирования портов. Это полезно для быстрого определения того, какие хосты активны в сети.
+:::
 
 ### Методы TCP Ping
 
@@ -180,20 +164,18 @@ nmap -PS22,80,443 192.168.1.0/24
 nmap -PU53,67,68,137 192.168.1.0/24
 ```
 
-<BaseQuiz id="nmap-udp-1" correct="B">
-  <template #question>
-    Почему вы можете использовать UDP ping вместо ICMP ping?
-  </template>
-  
-  <BaseQuizOption value="A">UDP ping всегда быстрее</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Некоторые сети блокируют ICMP, но разрешают UDP-пакеты</BaseQuizOption>
-  <BaseQuizOption value="C">UDP ping автоматически сканирует порты</BaseQuizOption>
-  <BaseQuizOption value="D">UDP ping работает только в локальных сетях</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    UDP ping может быть полезен, когда ICMP заблокирован брандмауэрами. Многие сети разрешают UDP-пакеты на общие порты (например, порт DNS 53), даже если ICMP фильтруется, что делает UDP ping эффективным для обнаружения хостов.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-udp-1
+Почему вы можете использовать UDP ping вместо ICMP ping?
+
+- [ ] UDP ping всегда быстрее
+- [x] Некоторые сети блокируют ICMP, но разрешают UDP-пакеты
+- [ ] UDP ping автоматически сканирует порты
+- [ ] UDP ping работает только в локальных сетях
+
+UDP ping может быть полезен, когда ICMP заблокирован брандмауэрами. Многие сети разрешают UDP-пакеты на общие порты (например, порт DNS 53), даже если ICMP фильтруется, что делает UDP ping эффективным для обнаружения хостов.
+:::
+
+```bash
 # UDP ping на порты по умолчанию
 nmap -PU 192.168.1.0/24
 ```
@@ -699,11 +681,11 @@ nmap --host-timeout 10m 192.168.1.0/24
 
 ## Связанные ссылки
 
-- <router-link to="/wireshark">Шпаргалка по Wireshark</router-link>
-- <router-link to="/kali">Шпаргалка по Kali Linux</router-link>
-- <router-link to="/cybersecurity">Шпаргалка по кибербезопасности</router-link>
-- <router-link to="/linux">Шпаргалка по Linux</router-link>
-- <router-link to="/shell">Шпаргалка по Shell</router-link>
-- <router-link to="/network">Шпаргалка по сети</router-link>
-- <router-link to="/devops">Шпаргалка по DevOps</router-link>
-- <router-link to="/docker">Шпаргалка по Docker</router-link>
+- [Шпаргалка по Wireshark](./wireshark.md)
+- [Шпаргалка по Kali Linux](./kali.md)
+- [Шпаргалка по кибербезопасности](./cybersecurity.md)
+- [Шпаргалка по Linux](./linux.md)
+- [Шпаргалка по Shell](./shell.md)
+- [Шпаргалка по сети](./linux.md#Сетевые-операции)
+- [Шпаргалка по DevOps](./devops.md)
+- [Шпаргалка по Docker](./docker.md)

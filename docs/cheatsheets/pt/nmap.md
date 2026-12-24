@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Folha de consulta de comandos Nmap | LabEx'
 description: 'Folha de consulta de comandos Nmap para varredura de rede. Referência rápida para descoberta de hosts, varreduras de portas, detecção de serviços, detecção de SO, scripts NSE, formatos de saída e auditoria de segurança.'
 pdfUrl: '/cheatsheets/pdf/nmap-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Folha de consulta de comandos Nmap
-</base-title>
+# Folha de consulta de comandos Nmap
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/pt/learn/nmap">Pratique comandos Nmap com laboratórios práticos</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Use esta folha de consulta de comandos Nmap como referência rápida para descoberta de rede, varreduras TCP e UDP, detecção de serviço/versão, fingerprinting de SO, controles de tempo, scripts NSE, verificações de vulnerabilidade, formatos de saída e auditorias práticas.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Pratique comandos Nmap com laboratórios práticos](https://labex.io/pt/learn/nmap)
+>
+> Use esta folha de consulta de comandos Nmap como referência rápida para descoberta de rede, varreduras TCP e UDP, detecção de serviço/versão, fingerprinting de SO, controles de tempo, scripts NSE, verificações de vulnerabilidade, formatos de saída e auditorias práticas.
 
 ## Instalação e Configuração
 
@@ -85,20 +77,16 @@ nmap 192.168.1.1 192.168.1.5
 192.168.1.10
 ```
 
-<BaseQuiz id="nmap-scan-1" correct="A">
-  <template #question>
-    O que uma varredura básica <code>nmap 192.168.1.1</code> faz por padrão?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Varre as 1000 portas TCP mais comuns</BaseQuizOption>
-  <BaseQuizOption value="B">Varre todas as 65535 portas</BaseQuizOption>
-  <BaseQuizOption value="C">Apenas realiza descoberta de host</BaseQuizOption>
-  <BaseQuizOption value="D">Varre apenas a porta 80</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Por padrão, o Nmap varre as 1000 portas TCP mais comuns. Para varrer todas as portas, use <code>-p-</code>, ou especifique portas específicas com <code>-p 80,443,22</code>.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-scan-1
+O que uma varredura básica `nmap 192.168.1.1` faz por padrão?
+
+- [x] Varre as 1000 portas TCP mais comuns
+- [ ] Varre todas as 65535 portas
+- [ ] Apenas realiza descoberta de host
+- [ ] Varre apenas a porta 80
+
+Por padrão, o Nmap varre as 1000 portas TCP mais comuns. Para varrer todas as portas, use `-p-`, ou especifique portas específicas com `-p 80,443,22`.
+:::
 
 ### Varredura de Intervalo de Rede
 
@@ -143,20 +131,16 @@ nmap -Pn 192.168.1.1
 nmap -PE 192.168.1.0/24
 ```
 
-<BaseQuiz id="nmap-ping-1" correct="A">
-  <template #question>
-    O que <code>nmap -sn</code> faz?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Realiza apenas a descoberta de host, sem varredura de porta</BaseQuizOption>
-  <BaseQuizOption value="B">Varre todas as portas no alvo</BaseQuizOption>
-  <BaseQuizOption value="C">Realiza uma varredura furtiva (stealth scan)</BaseQuizOption>
-  <BaseQuizOption value="D">Varre apenas portas UDP</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    O flag <code>-sn</code> diz ao Nmap para realizar apenas a descoberta de host (varredura ping), sem varrer portas. Isso é útil para identificar rapidamente quais hosts estão online em uma rede.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-ping-1
+O que `nmap -sn` faz?
+
+- [x] Realiza apenas a descoberta de host, sem varredura de porta
+- [ ] Varre todas as portas no alvo
+- [ ] Realiza uma varredura furtiva (stealth scan)
+- [ ] Varre apenas portas UDP
+
+O flag `-sn` diz ao Nmap para realizar apenas a descoberta de host (varredura ping), sem varrer portas. Isso é útil para identificar rapidamente quais hosts estão online em uma rede.
+:::
 
 ### Técnicas de Ping TCP
 
@@ -180,20 +164,18 @@ Use pacotes UDP para descoberta de host.
 nmap -PU53,67,68,137 192.168.1.0/24
 ```
 
-<BaseQuiz id="nmap-udp-1" correct="B">
-  <template #question>
-    Por que você usaria o ping UDP em vez do ping ICMP?
-  </template>
-  
-  <BaseQuizOption value="A">O ping UDP é sempre mais rápido</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Algumas redes bloqueiam ICMP, mas permitem pacotes UDP</BaseQuizOption>
-  <BaseQuizOption value="C">O ping UDP varre portas automaticamente</BaseQuizOption>
-  <BaseQuizOption value="D">O ping UDP funciona apenas em redes locais</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    O ping UDP pode ser útil quando o ICMP é bloqueado por firewalls. Muitas redes permitem pacotes UDP para portas comuns (como a porta 53 do DNS) mesmo quando o ICMP é filtrado, tornando o ping UDP eficaz para descoberta de host.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-udp-1
+Por que você usaria o ping UDP em vez do ping ICMP?
+
+- [ ] O ping UDP é sempre mais rápido
+- [x] Algumas redes bloqueiam ICMP, mas permitem pacotes UDP
+- [ ] O ping UDP varre portas automaticamente
+- [ ] O ping UDP funciona apenas em redes locais
+
+O ping UDP pode ser útil quando o ICMP é bloqueado por firewalls. Muitas redes permitem pacotes UDP para portas comuns (como a porta 53 do DNS) mesmo quando o ICMP é filtrado, tornando o ping UDP eficaz para descoberta de host.
+:::
+
+```bash
 # Ping UDP para portas padrão
 nmap -PU 192.168.1.0/24
 ```
@@ -699,11 +681,11 @@ nmap --host-timeout 10m 192.168.1.0/24
 
 ## Links Relevantes
 
-- <router-link to="/wireshark">Folha de Dicas Wireshark</router-link>
-- <router-link to="/kali">Folha de Dicas Kali Linux</router-link>
-- <router-link to="/cybersecurity">Folha de Dicas de Cibersegurança</router-link>
-- <router-link to="/linux">Folha de Dicas Linux</router-link>
-- <router-link to="/shell">Folha de Dicas Shell</router-link>
-- <router-link to="/network">Folha de Dicas de Rede</router-link>
-- <router-link to="/devops">Folha de Dicas DevOps</router-link>
-- <router-link to="/docker">Folha de Dicas Docker</router-link>
+- [Folha de Dicas Wireshark](./wireshark.md)
+- [Folha de Dicas Kali Linux](./kali.md)
+- [Folha de Dicas de Cibersegurança](./cybersecurity.md)
+- [Folha de Dicas Linux](./linux.md)
+- [Folha de Dicas Shell](./shell.md)
+- [Folha de Dicas de Rede](./linux.md#operacoes-de-rede)
+- [Folha de Dicas DevOps](./devops.md)
+- [Folha de Dicas Docker](./docker.md)

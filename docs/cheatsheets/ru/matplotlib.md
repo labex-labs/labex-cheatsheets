@@ -1,29 +1,25 @@
 ---
+reference: syntax
 title: 'Шпаргалка Matplotlib | LabEx'
 description: 'Изучите визуализацию данных Matplotlib с помощью этой исчерпывающей шпаргалки. Краткий справочник по построению графиков, диаграмм, подграфиков, настройке и визуализации данных на Python.'
 pdfUrl: '/cheatsheets/pdf/matplotlib-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Matplotlib Cheat Sheet
-</base-title>
+# Matplotlib Cheat Sheet
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ru/learn/matplotlib">Изучить Matplotlib с практическими лабораториями</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Изучите визуализацию данных Matplotlib с помощью практических лабораторий и сценариев из реального мира. LabEx предлагает комплексные курсы по Matplotlib, охватывающие основные функции построения графиков, методы настройки, макеты подграфиков и расширенные типы визуализации. Освойте создание эффективных визуализаций данных для рабочих процессов науки о данных на Python.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Изучить Matplotlib с практическими лабораториями](https://labex.io/ru/learn/matplotlib)
+>
+> Изучите визуализацию данных Matplotlib с помощью практических лабораторий и сценариев из реального мира. LabEx предлагает комплексные курсы по Matplotlib, охватывающие основные функции построения графиков, методы настройки, макеты подграфиков и расширенные типы визуализации. Освойте создание эффективных визуализаций данных для рабочих процессов науки о данных на Python.
 
 ## Базовое построение графиков и типы диаграмм
 
 ### Линейный график: `plt.plot()`
 
-Создание линейных диаграмм для визуализации непрерывных данных.
+<!-- quick: plt.plot(x, y) -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Создание линейных диаграмм для визуализации непрерывных данных. | `plt.plot(x, y)` |
 
 ```python
 import matplotlib.pyplot as plt
@@ -44,24 +40,24 @@ plt.legend()
 plt.plot(x, y, 'r--', linewidth=2, marker='o')
 ```
 
-<BaseQuiz id="matplotlib-plot-1" correct="C">
-  <template #question>
-    Что делает <code>plt.show()</code> в Matplotlib?
-  </template>
-  
-  <BaseQuizOption value="A">Сохраняет график в файл</BaseQuizOption>
-  <BaseQuizOption value="B">Закрывает окно графика</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Отображает график в окне</BaseQuizOption>
-  <BaseQuizOption value="D">Очищает график</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>plt.show()</code> отображает график в интерактивном окне. Необходимо вызвать эту функцию, чтобы увидеть визуализацию. Без нее график не будет отображен.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz matplotlib-plot-1
+Что делает `plt.show()` в Matplotlib?
+
+- [ ] Сохраняет график в файл
+- [ ] Закрывает окно графика
+- [x] Отображает график в окне
+- [ ] Очищает график
+
+`plt.show()` отображает график в интерактивном окне. Необходимо вызвать эту функцию, чтобы увидеть визуализацию. Без нее график не будет отображен.
+:::
 
 ### Точечная диаграмма: `plt.scatter()`
 
-Отображение взаимосвязей между двумя переменными.
+<!-- quick: plt.scatter(x, y) -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Отображение взаимосвязей между двумя переменными. | `plt.scatter(x, y)` |
 
 ```python
 # Базовая точечная диаграмма
@@ -74,24 +70,24 @@ plt.scatter(x, y, c=colors, s=sizes, alpha=0.6)
 plt.colorbar()  # Добавить цветовую шкалу
 ```
 
-<BaseQuiz id="matplotlib-scatter-1" correct="D">
-  <template #question>
-    Что контролирует параметр <code>alpha</code> в графиках matplotlib?
-  </template>
-  
-  <BaseQuizOption value="A">Цвет графика</BaseQuizOption>
-  <BaseQuizOption value="B">Размер графика</BaseQuizOption>
-  <BaseQuizOption value="C">Положение графика</BaseQuizOption>
-  <BaseQuizOption value="D" correct>Прозрачность/непрозрачность элементов графика</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Параметр <code>alpha</code> контролирует прозрачность, со значениями от 0 (полностью прозрачный) до 1 (полностью непрозрачный). Он полезен для создания перекрывающихся визуализаций, где вы хотите видеть сквозь элементы.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz matplotlib-scatter-1
+Что контролирует параметр `alpha` в графиках matplotlib?
+
+- [ ] Цвет графика
+- [ ] Размер графика
+- [ ] Положение графика
+- [x] Прозрачность/непрозрачность элементов графика
+
+Параметр `alpha` контролирует прозрачность, со значениями от 0 (полностью прозрачный) до 1 (полностью непрозрачный). Он полезен для создания перекрывающихся визуализаций, где вы хотите видеть сквозь элементы.
+:::
 
 ### Столбчатая диаграмма: `plt.bar()` / `plt.barh()`
 
-Создание вертикальных или горизонтальных столбчатых диаграмм.
+<!-- quick: plt.bar(labels, values) -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Создание вертикальных или горизонтальных столбчатых диаграмм. | `plt.bar(labels, values)` |
 
 ```python
 # Вертикальные столбцы
@@ -110,7 +106,12 @@ plt.bar(x + 0.2, [15, 25, 35, 20], 0.4, label='Группа 2')
 
 ### Гистограмма: `plt.hist()`
 
-Отображение распределения непрерывных данных.
+<!-- quick: plt.hist(values, bins=20) -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Настроенная гистограмма | `plt.hist(data, bins=50, alpha=0.7, color='skyblue', edgecolor='black')` |
+| Несколько гистограмм | `plt.hist([data1, data2], bins=30, alpha=0.7, label=['Данные 1', 'Данные 2'])` |
 
 ```python
 # Базовая гистограмма
@@ -126,7 +127,9 @@ plt.hist([data1, data2], bins=30, alpha=0.7, label=['Данные 1', 'Данн�
 
 ### Круговая диаграмма: `plt.pie()`
 
-Отображение пропорциональных данных в виде круговой диаграммы.
+| Действие | Синтаксис |
+| --- | --- |
+| Отображение пропорциональных данных в виде круговой диаграммы. | `plt.pie(values, labels=labels, autopct="%1.1f%%")` |
 
 ```python
 # Базовая круговая диаграмма
@@ -142,7 +145,9 @@ plt.pie(sizes, labels=labels, autopct='%1.1f%%',
 
 ### Ящичковая диаграмма: `plt.boxplot()`
 
-Визуализация распределения данных и выбросов.
+| Действие | Синтаксис |
+| --- | --- |
+| Визуализация распределения данных и выбросов. | `plt.boxplot(data)` |
 
 ```python
 # Одна ящичковая диаграмма
@@ -158,7 +163,11 @@ plt.boxplot(data, labels=['Группа 1', 'Группа 2', 'Группа 3', 
 
 ### Метки и заголовки: `plt.xlabel()` / `plt.title()`
 
-Добавление описательного текста для ясности и контекста ваших графиков.
+<!-- quick: plt.title('Results') -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Добавление описательного текста для ясности и контекста ваших графиков. | `plt.title('Results')` |
 
 ```python
 # Базовые метки и заголовок
@@ -177,7 +186,9 @@ plt.grid(True, alpha=0.3)
 
 ### Цвета и стили: `color` / `linestyle` / `marker`
 
-Настройка визуального оформления элементов графика.
+| Действие | Синтаксис |
+| --- | --- |
+| Настройка визуального оформления элементов графика. | `plt.plot(x, y, color="teal", linestyle="--")` |
 
 ```python
 # Варианты цвета
@@ -196,7 +207,10 @@ plt.plot(x, y, marker='o', markersize=8, markerfacecolor='red')
 
 ### Легенды и аннотации: `plt.legend()` / `plt.annotate()`
 
-Добавление легенд и аннотаций для объяснения элементов графика.
+| Действие | Синтаксис |
+| --- | --- |
+| Настройка положения легенды | `plt.legend(loc='upper right', fontsize=10, frameon=False)` |
+| Аннотации | `plt.annotate('Важная точка', xy=(2, 4), xytext=(3, 6), arrowprops=dict(arrowstyle='->', color='red'))` |
 
 ```python
 # Базовая легенда
@@ -212,26 +226,25 @@ plt.annotate('Важная точка', xy=(2, 4), xytext=(3, 6),
             arrowprops=dict(arrowstyle='->', color='red'))
 ```
 
-<BaseQuiz id="matplotlib-legend-1" correct="B">
-  <template #question>
-    Что требуется для отображения меток с помощью <code>plt.legend()</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Ничего, она работает автоматически</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Каждому графику должен быть задан параметр <code>label</code></BaseQuizOption>
-  <BaseQuizOption value="C">Легенда должна быть создана до построения графика</BaseQuizOption>
-  <BaseQuizOption value="D">Метки должны быть заданы вручную в легенде</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Чтобы отобразить легенду, необходимо установить параметр <code>label</code> при создании каждого графика (например, <code>plt.plot(x, y, label='Набор данных 1')</code>). Затем вызов <code>plt.legend()</code> отобразит все метки.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz matplotlib-legend-1
+Что требуется для отображения меток с помощью `plt.legend()`?
+
+- [ ] Ничего, она работает автоматически
+- [x] Каждому графику должен быть задан параметр `label`
+- [ ] Легенда должна быть создана до построения графика
+- [ ] Метки должны быть заданы вручную в легенде
+
+Чтобы отобразить легенду, необходимо установить параметр `label` при создании каждого графика (например, `plt.plot(x, y, label='Набор данных 1')`). Затем вызов `plt.legend()` отобразит все метки.
+:::
 
 ## Управление осями и макетом
 
 ### Пределы осей: `plt.xlim()` / `plt.ylim()`
 
-Управление диапазоном значений, отображаемых на каждой оси.
+| Действие | Синтаксис |
+| --- | --- |
+| Автоматическая настройка пределов с запасом | `plt.margins(x=0.1, y=0.1)` |
+| Инвертировать ось | `plt.gca().invert_yaxis()  # Инвертировать ось Y` |
 
 ```python
 # Установка пределов осей
@@ -247,7 +260,10 @@ plt.gca().invert_yaxis()  # Инвертировать ось Y
 
 ### Тики и метки: `plt.xticks()` / `plt.yticks()`
 
-Настройка отметок тиков на осях и их меток.
+| Действие | Синтаксис |
+| --- | --- |
+| Пользовательские метки тиков | `plt.xticks([0, 1, 2, 3], ['Янв', 'Фев', 'Мар', 'Апр'])` |
+| Поворот меток тиков | `plt.xticks(rotation=45)` |
 
 ```python
 # Пользовательские позиции тиков
@@ -267,22 +283,19 @@ plt.yticks([])
 
 ### Соотношение сторон: `plt.axis()`
 
-Управление соотношением сторон и внешним видом осей.
-
-```python
-# Равное соотношение сторон
-plt.axis('equal')
-# Квадратный график
-plt.axis('square')
-# Отключить ось
-plt.axis('off')
-# Пользовательское соотношение сторон
-plt.gca().set_aspect('equal', adjustable='box')
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Равное соотношение сторон | `plt.axis('equal')` |
+| Квадратный график | `plt.axis('square')` |
+| Отключить ось | `plt.axis('off')` |
+| Пользовательское соотношение сторон | `plt.gca().set_aspect('equal', adjustable='box')` |
 
 ### Размер фигуры: `plt.figure()`
 
-Управление общим размером и разрешением ваших графиков.
+| Действие | Синтаксис |
+| --- | --- |
+| Установка размера фигуры (ширина, высота в дюймах) | `plt.figure(figsize=(10, 6))` |
+| Высокое DPI для лучшего качества | `plt.figure(figsize=(8, 6), dpi=300)` |
 
 ```python
 # Установка размера фигуры (ширина, высота в дюймах)
@@ -300,22 +313,18 @@ plt.plot(x, y2)
 
 ### Плотное расположение: `plt.tight_layout()`
 
-Автоматическая настройка интервалов подграфиков для лучшего внешнего вида.
-
-```python
-# Предотвращение перекрытия элементов
-plt.tight_layout()
-
-# Ручная настройка интервалов
-plt.subplots_adjust(left=0.1, right=0.9, top=0.9, bottom=0.1)
-
-# Отступы вокруг подграфиков
-plt.tight_layout(pad=3.0)
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Предотвращение перекрытия элементов | `plt.tight_layout()` |
+| Ручная настройка интервалов | `plt.subplots_adjust(left=0.1, right=0.9, top=0.9, bottom=0.1)` |
+| Отступы вокруг подграфиков | `plt.tight_layout(pad=3.0)` |
 
 ### Таблицы стилей: `plt.style.use()`
 
-Применение предопределенных стилей для согласованного внешнего вида графиков.
+| Действие | Синтаксис |
+| --- | --- |
+| Доступные стили | `print(plt.style.available)` |
+| Сброс к значению по умолчанию | `plt.style.use('default')` |
 
 ```python
 # Доступные стили
@@ -334,7 +343,11 @@ plt.style.use('default')
 
 ### Базовые подграфики: `plt.subplot()` / `plt.subplots()`
 
-Создание нескольких графиков на одной фигуре.
+<!-- quick: fig, ax = plt.subplots() -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Создание нескольких графиков на одной фигуре. | `fig, ax = plt.subplots()` |
 
 ```python
 # Создание сетки подграфиков 2x2
@@ -355,7 +368,9 @@ plt.scatter(x, y)
 
 ### Общие оси: `sharex` / `sharey`
 
-Связывание осей между подграфиками для согласованного масштабирования.
+| Действие | Синтаксис |
+| --- | --- |
+| Связывание осей между подграфиками для согласованного масштабирования. | `fig, axes = plt.subplots(2, 1, sharex=True)` |
 
 ```python
 # Общая ось X для подграфиков
@@ -369,7 +384,9 @@ fig, axes = plt.subplots(2, 2, sharex=True, sharey=True)
 
 ### GridSpec: Расширенные макеты
 
-Создание сложных расположений подграфиков с изменяющимся размером.
+| Действие | Синтаксис |
+| --- | --- |
+| Создание сложных расположений подграфиков с изменяющимся размером. | `gs = gridspec.GridSpec(3, 3)` |
 
 ```python
 import matplotlib.gridspec as gridspec
@@ -388,7 +405,9 @@ ax5 = fig.add_subplot(gs[-1, 1])   # Нижний средний
 
 ### Интервал подграфиков: `hspace` / `wspace`
 
-Управление интервалом между подграфиками.
+| Действие | Синтаксис |
+| --- | --- |
+| Управление интервалом между подграфиками. | `fig.subplots_adjust(wspace=0.3, hspace=0.3)` |
 
 ```python
 # Настройка интервала при создании подграфиков
@@ -403,7 +422,9 @@ plt.tight_layout()
 
 ### Тепловые карты: `plt.imshow()` / `plt.pcolormesh()`
 
-Визуализация 2D-данных в виде матриц, закодированных цветом.
+| Действие | Синтаксис |
+| --- | --- |
+| Визуализация 2D-данных в виде матриц, закодированных цветом. | `plt.imshow(data, cmap="viridis")` |
 
 ```python
 # Базовая тепловая карта
@@ -422,7 +443,9 @@ plt.colorbar()
 
 ### Контурные графики: `plt.contour()` / `plt.contourf()`
 
-Отображение кривых уровня и заполненных контурных областей.
+| Действие | Синтаксис |
+| --- | --- |
+| Отображение кривых уровня и заполненных контурных областей. | `plt.contourf(X, Y, Z, levels=10)` |
 
 ```python
 # Линии контура
@@ -440,7 +463,11 @@ plt.colorbar()
 
 ### 3D Графики: `mplot3d`
 
-Создание трехмерных визуализаций.
+| Действие | Синтаксис |
+| --- | --- |
+| 3D точечная диаграмма | `ax.scatter(x, y, z)` |
+| 3D поверхностный график | `ax.plot_surface(X, Y, Z, cmap='viridis')` |
+| 3D линейный график | `ax.plot(x, y, z)` |
 
 ```python
 from mpl_toolkits.mplot3d import Axes3D
@@ -460,7 +487,9 @@ ax.plot(x, y, z)
 
 ### Полосы погрешностей: `plt.errorbar()`
 
-Отображение данных с измерениями неопределенности.
+| Действие | Синтаксис |
+| --- | --- |
+| Отображение данных с измерениями неопределенности. | `plt.errorbar(x, y, yerr=errors, fmt="o")` |
 
 ```python
 # Базовые полосы погрешностей
@@ -477,7 +506,9 @@ plt.errorbar(x, y, yerr=[yerr_lower, yerr_upper], fmt='s-')
 
 ### Заполнение между: `plt.fill_between()`
 
-Затенение областей между кривыми или вокруг линий.
+| Действие | Синтаксис |
+| --- | --- |
+| Затенение областей между кривыми или вокруг линий. | `plt.fill_between(x, lower, upper, alpha=0.3)` |
 
 ```python
 # Заполнение между двумя кривыми
@@ -492,7 +523,9 @@ plt.fill_between(x, y-yerr, y+yerr, alpha=0.2, color='gray')
 
 ### Скрипичные диаграммы: Альтернатива ящичковым диаграммам
 
-Отображение формы распределения вместе с квартилями.
+| Действие | Синтаксис |
+| --- | --- |
+| Отображение формы распределения вместе с квартилями. | `plt.violinplot(data)` |
 
 ```python
 # Использование pyplot
@@ -508,7 +541,9 @@ for pc in parts['bodies']:
 
 ### Интерактивный бэкенд: `%matplotlib widget`
 
-Включение интерактивных графиков в Jupyter notebook.
+| Действие | Синтаксис |
+| --- | --- |
+| Включение интерактивных графиков в Jupyter notebook. | `%matplotlib widget` |
 
 ```python
 # В Jupyter notebook
@@ -520,7 +555,9 @@ for pc in parts['bodies']:
 
 ### Обработка событий: Мышь и клавиатура
 
-Реагирование на взаимодействие пользователя с графиками.
+| Действие | Синтаксис |
+| --- | --- |
+| Реагирование на взаимодействие пользователя с графиками. | `fig.canvas.mpl_connect("button_press_event", on_click)` |
 
 ```python
 # Интерактивное масштабирование, панорамирование и наведение
@@ -536,7 +573,9 @@ plt.show()
 
 ### Анимации: `matplotlib.animation`
 
-Создание анимированных графиков для временных рядов или изменяющихся данных.
+| Действие | Синтаксис |
+| --- | --- |
+| Создание анимированных графиков для временных рядов или изменяющихся данных. | `ani = FuncAnimation(fig, update, frames=100)` |
 
 ```python
 from matplotlib.animation import FuncAnimation
@@ -563,7 +602,11 @@ plt.show()
 
 ### Сохранить фигуру: `plt.savefig()`
 
-Экспорт графиков в файлы изображений с различными опциями.
+| Действие | Синтаксис |
+| --- | --- |
+| Базовое сохранение | `plt.savefig('my_plot.png')` |
+| Сохранение высокого качества | `plt.savefig('plot.png', dpi=300, bbox_inches='tight')` |
+| Прозрачный фон | `plt.savefig('plot.png', transparent=True)` |
 
 ```python
 # Базовое сохранение
@@ -583,7 +626,10 @@ plt.savefig('plot.png', transparent=True)
 
 ### Качество фигуры: DPI и размер
 
-Управление разрешением и размерами сохраненных графиков.
+| Действие | Синтаксис |
+| --- | --- |
+| Высокий DPI для публикаций | `plt.savefig('plot.png', dpi=600)` |
+| Обрезка пустого пространства | `plt.savefig('plot.png', bbox_inches='tight', pad_inches=0.1)` |
 
 ```python
 # Высокий DPI для публикаций
@@ -599,7 +645,9 @@ plt.savefig('plot.png', bbox_inches='tight', pad_inches=0.1)
 
 ### Пакетный экспорт и управление памятью
 
-Обработка нескольких графиков и эффективное использование памяти.
+| Действие | Синтаксис |
+| --- | --- |
+| Обработка нескольких графиков и эффективное использование памяти. | `plt.close(fig)` |
 
 ```python
 # Закрыть фигуры для освобождения памяти
@@ -623,7 +671,9 @@ for i, data in enumerate(datasets):
 
 ### RC Параметры: `plt.rcParams`
 
-Установка стилей по умолчанию и поведения для всех графиков.
+| Действие | Синтаксис |
+| --- | --- |
+| Установка стилей по умолчанию и поведения для всех графиков. | `plt.rcParams["font.size"] = 12` |
 
 ```python
 # Общие rc параметры
@@ -640,7 +690,9 @@ plt.rcParams.update(original_params)  # Восстановить
 
 ### Управление цветом: Цветовые карты и палитры
 
-Эффективная работа с цветами и цветовыми картами.
+| Действие | Синтаксис |
+| --- | --- |
+| Эффективная работа с цветами и цветовыми картами. | `plt.get_cmap("viridis")` |
 
 ```python
 # Список доступных цветовых карт
@@ -658,7 +710,10 @@ custom_cmap = LinearSegmentedColormap.from_list('custom', ['red', 'yellow', 'blu
 
 ### Оптимизация производительности
 
-Улучшение построения графиков для больших наборов данных.
+| Действие | Синтаксис |
+| --- | --- |
+| Использование blitting для анимаций | `ani = FuncAnimation(fig, animate, blit=True)` |
+| Растеризация сложных графиков | `plt.plot(x, y, rasterized=True)` |
 
 ```python
 # Использование blitting для анимаций
@@ -675,7 +730,9 @@ plt.plot(large_data[indices])
 
 ### Использование памяти: Эффективное построение графиков
 
-Управление памятью при создании множества графиков или больших визуализаций.
+| Действие | Синтаксис |
+| --- | --- |
+| Управление памятью при создании множества графиков или больших визуализаций. | `plt.close("all")` |
 
 ```python
 # Очистка осей вместо создания новых фигур
@@ -699,7 +756,9 @@ for i, data in enumerate(data_generator()):
 
 ### Интеграция с Pandas: Прямое построение графиков
 
-Использование методов DataFrame для построения графиков.
+| Действие | Синтаксис |
+| --- | --- |
+| Использование методов DataFrame для построения графиков. | `df.plot(x="date", y="sales")` |
 
 ```python
 import pandas as pd
@@ -718,7 +777,9 @@ plt.show()
 
 ### Интеграция с NumPy: Визуализация массивов
 
-Эффективное построение графиков массивов NumPy и математических функций.
+| Действие | Синтаксис |
+| --- | --- |
+| Эффективное построение графиков массивов NumPy и математических функций. | `plt.plot(x, np.sin(x))` |
 
 ```python
 # Визуализация 2D массива
@@ -737,7 +798,9 @@ plt.hist(data, bins=50, density=True, alpha=0.7)
 
 ### Интеграция с Seaborn: Улучшенная стилизация
 
-Объединение Matplotlib с Seaborn для лучшей эстетики по умолчанию.
+| Действие | Синтаксис |
+| --- | --- |
+| Объединение Matplotlib с Seaborn для лучшей эстетики по умолчанию. | `sns.set_theme()` |
 
 ```python
 import seaborn as sns
@@ -755,7 +818,9 @@ plt.plot(x, y, ax=axes[0,1])  # Чистый matplotlib
 
 ### Интеграция с Jupyter: Встроенное построение графиков
 
-Оптимизация Matplotlib для сред Jupyter notebook.
+| Действие | Синтаксис |
+| --- | --- |
+| Оптимизация Matplotlib для сред Jupyter notebook. | `%matplotlib inline` |
 
 ```python
 # Магические команды для Jupyter
@@ -774,43 +839,28 @@ plt.rcParams['figure.dpi'] = 100
 
 ### Pip: `pip install matplotlib`
 
-Стандартный установщик пакетов Python для Matplotlib.
-
-```bash
-# Установка Matplotlib
-pip install matplotlib
-
-# Обновление до последней версии
-pip install matplotlib --upgrade
-
-# Установка с дополнительными бэкендами
-pip install matplotlib[qt5]
-
-# Показать информацию о пакете
-pip show matplotlib
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Установка Matplotlib | `pip install matplotlib` |
+| Обновление до последней версии | `pip install matplotlib --upgrade` |
+| Установка с дополнительными бэкендами | `pip install matplotlib[qt5]` |
+| Показать информацию о пакете | `pip show matplotlib` |
 
 ### Conda: `conda install matplotlib`
 
-Менеджер пакетов для сред Anaconda/Miniconda.
-
-```bash
-# Установка в текущей среде
-conda install matplotlib
-
-# Обновление matplotlib
-conda update matplotlib
-
-# Создание среды с matplotlib
-conda create -n dataviz matplotlib numpy pandas
-
-# Показать информацию о matplotlib
-conda list matplotlib
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Установка в текущей среде | `conda install matplotlib` |
+| Обновление matplotlib | `conda update matplotlib` |
+| Создание среды с matplotlib | `conda create -n dataviz matplotlib numpy pandas` |
+| Показать информацию о matplotlib | `conda list matplotlib` |
 
 ### Конфигурация бэкенда
 
-Настройка бэкендов отображения для различных сред.
+| Действие | Синтаксис |
+| --- | --- |
+| Для безголовых серверов | `matplotlib.use('Agg')` |
+| Импортировать после установки бэкенда | `import matplotlib.pyplot as plt` |
 
 ```python
 # Проверить доступные бэкенды
@@ -830,8 +880,8 @@ import matplotlib.pyplot as plt
 
 ## Связанные ссылки
 
-- <router-link to="/python">Python Cheat Sheet</router-link>
-- <router-link to="/numpy">NumPy Cheat Sheet</router-link>
-- <router-link to="/pandas">Pandas Cheat Sheet</router-link>
-- <router-link to="/sklearn">scikit-learn Cheat Sheet</router-link>
-- <router-link to="/datascience">Data Science Cheat Sheet</router-link>
+- [Python Cheat Sheet](./python.md)
+- [NumPy Cheat Sheet](./numpy.md)
+- [Pandas Cheat Sheet](./pandas.md)
+- [scikit-learn Cheat Sheet](./sklearn.md)
+- [Data Science Cheat Sheet](./datascience.md)

@@ -1,109 +1,77 @@
 ---
+reference: commands
 title: 'Шпаргалка Ansible | LabEx'
 description: 'Изучите автоматизацию Ansible с помощью этой подробной шпаргалки. Краткий справочник по плейбукам Ansible, модулям, управлению инвентаризацией, настройке конфигурации и автоматизации инфраструктуры.'
 pdfUrl: '/cheatsheets/pdf/ansible-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Шпаргалка по Ansible
-</base-title>
+# Шпаргалка по Ansible
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ru/learn/ansible">Изучите Ansible с практическими лабораторными работами</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Изучите автоматизацию инфраструктуры с помощью Ansible посредством практических лабораторных работ и сценариев из реального мира. LabEx предлагает комплексные курсы по Ansible, охватывающие создание основных плейбуков, управление инвентаризацией, использование модулей и организацию ролей. Освойте управление конфигурацией и автоматизацию инфраструктуры для рабочих процессов DevOps.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Изучите Ansible с практическими лабораторными работами](https://labex.io/ru/learn/ansible)
+>
+> Изучите автоматизацию инфраструктуры с помощью Ansible посредством практических лабораторных работ и сценариев из реального мира. LabEx предлагает комплексные курсы по Ansible, охватывающие создание основных плейбуков, управление инвентаризацией, использование модулей и организацию ролей. Освойте управление конфигурацией и автоматизацию инфраструктуры для рабочих процессов DevOps.
 
 ## Установка и Настройка
 
 ### Ubuntu/Debian: `apt install ansible`
 
-Установка Ansible в системах Linux на базе Debian.
-
-```bash
-# Добавить репозиторий Ansible
-sudo apt-add-repository ppa:ansible/ansible
-# Обновить списки пакетов
-sudo apt-get update
-# Установить Ansible
-sudo apt-get install ansible
-# Проверить установку
-ansible --version
-```
+| Команда | Действие |
+| --- | --- |
+| `sudo apt-add-repository ppa:ansible/ansible` | Добавить репозиторий Ansible |
+| `sudo apt-get update` | Обновить списки пакетов |
+| `sudo apt-get install ansible` | Установить Ansible |
+| `ansible --version` | Проверить установку |
 
 ### CentOS/RHEL: `yum install ansible`
 
-Установка Ansible в системах на базе Red Hat.
-
-```bash
-# Установить репозиторий EPEL
-sudo yum install epel-release -y
-# Установить Ansible
-sudo yum install ansible -y
-# Проверить установку
-ansible --version
-```
+| Команда | Действие |
+| --- | --- |
+| `sudo yum install epel-release -y` | Установить репозиторий EPEL |
+| `sudo yum install ansible -y` | Установить Ansible |
+| `ansible --version` | Проверить установку |
 
 ### macOS: `brew install ansible`
 
-Установка Ansible на macOS с помощью Homebrew.
-
-```bash
-# Установить с помощью Homebrew
-brew install ansible
-# Проверить установку
-ansible --version
-```
+| Команда | Действие |
+| --- | --- |
+| `brew install ansible` | Установить с помощью Homebrew |
+| `ansible --version` | Проверить установку |
 
 ### Конфигурация: `/etc/ansible/ansible.cfg`
 
-Настройка настроек и значений по умолчанию для Ansible.
+<!-- quick: ansible-config dump --only-changed -->
 
-```bash
-# Просмотреть текущую конфигурацию
-ansible-config list
-# Просмотреть действующую конфигурацию
-ansible-config view
-# Пользовательский конфигурационный файл
-export ANSIBLE_CONFIG=/path/to/ansible.cfg
-```
+| Команда | Действие |
+| --- | --- |
+| `ansible-config list` | Просмотреть текущую конфигурацию |
+| `ansible-config view` | Просмотреть действующую конфигурацию |
+| `export ANSIBLE_CONFIG=/path/to/ansible.cfg` | Пользовательский конфигурационный файл |
 
 ### Настройка SSH: Аутентификация по ключу
 
-Ansible использует SSH для связи между узлами.
-
-```bash
-# Сгенерировать SSH-ключ
-ssh-keygen -t rsa -b 4096
-# Скопировать открытый ключ на удаленные хосты
-ssh-copy-id user@hostname
-# Проверить SSH-соединение
-ssh user@hostname
-```
+| Команда | Действие |
+| --- | --- |
+| `ssh-keygen -t rsa -b 4096` | Сгенерировать SSH-ключ |
+| `ssh-copy-id user@hostname` | Скопировать открытый ключ на удаленные хосты |
+| `ssh user@hostname` | Проверить SSH-соединение |
 
 ### Настройка Окружения
 
-Настройка переменных окружения и путей для Ansible.
-
-```bash
-# Установить расположение файла инвентаризации
-export ANSIBLE_INVENTORY=/path/to/inventory
-# Отключить проверку ключа хоста
-export ANSIBLE_HOST_KEY_CHECKING=False
-# Установить удаленного пользователя
-export ANSIBLE_REMOTE_USER=ubuntu
-```
+| Команда | Действие |
+| --- | --- |
+| `export ANSIBLE_INVENTORY=/path/to/inventory` | Установить расположение файла инвентаризации |
+| `export ANSIBLE_HOST_KEY_CHECKING=False` | Отключить проверку ключа хоста |
+| `export ANSIBLE_REMOTE_USER=ubuntu` | Установить удаленного пользователя |
 
 ## Управление Инвентаризацией
 
 ### Базовая Инвентаризация: `/etc/ansible/hosts`
 
-Группы хостов можно создавать, указывая имя группы в квадратных скобках.
+<!-- quick: ansible-inventory --graph -->
+
+| Команда | Действие |
+| --- | --- |
+| `ansible-inventory --graph` | Группы хостов можно создавать, указывая имя группы в квадратных скобках. |
 
 ```ini
 # Базовый файл хостов (формат INI)
@@ -120,7 +88,9 @@ ansible_ssh_private_key_file=~/.ssh/id_rsa
 
 ### Формат Инвентаризации YAML
 
-Файлы инвентаризации могут быть в формате INI или YAML.
+| Команда | Действие |
+| --- | --- |
+| `ansible-inventory -i inventory.yml --graph` | Файлы инвентаризации могут быть в формате INI или YAML. |
 
 ```yaml
 # inventory.yml
@@ -139,7 +109,9 @@ all:
 
 ### Переменные Хоста и Группы
 
-Определение переменных, специфичных для хоста, и конфигурации группы.
+| Команда | Действие |
+| --- | --- |
+| `ansible-inventory --host web1` | Определение переменных, специфичных для хоста, и конфигурации группы. |
 
 ```ini
 # Инвентаризация с переменными
@@ -159,84 +131,58 @@ ansible-inventory --graph
 
 ### Базовая Структура Команды
 
-Базовая структура команды Ansible: `ansible <hosts> -m <module> -a "<arguments>"`
+| Команда | Действие |
+| --- | --- |
+| `ansible all -m ping` | Проверить подключение |
+| `ansible webservers -m ping` | Проверить конкретную группу |
+| `ansible all -m command -a "uptime"` | Выполнить команду на всех хостах |
+| `ansible all -m command -a "systemctl status nginx" --become` | Выполнить с привилегиями sudo |
 
-```bash
-# Проверить подключение
-ansible all -m ping
-# Проверить конкретную группу
-ansible webservers -m ping
-# Выполнить команду на всех хостах
-ansible all -m command -a "uptime"
-# Выполнить с привилегиями sudo
-ansible all -m command -a "systemctl status nginx" --become
-```
+:::quiz ansible-command-1
+Что делает команда `ansible all -m ping`?
 
-<BaseQuiz id="ansible-command-1" correct="C">
-  <template #question>
-    Что делает команда <code>ansible all -m ping</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Проверяет сетевое подключение с помощью ICMP ping</BaseQuizOption>
-  <BaseQuizOption value="B">Устанавливает пакет ping на всех хостах</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Проверяет подключение Ansible ко всем хостам в инвентаризации</BaseQuizOption>
-  <BaseQuizOption value="D">Проверяет, находятся ли хосты в сети</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Модуль <code>ping</code> в Ansible не использует ICMP. Это тестовый модуль, который проверяет, может ли Ansible подключаться к хостам, выполнять Python и возвращать результаты. Он используется для проверки подключения и конфигурации.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Проверяет сетевое подключение с помощью ICMP ping
+- [ ] Устанавливает пакет ping на всех хостах
+- [x] Проверяет подключение Ansible ко всем хостам в инвентаризации
+- [ ] Проверяет, находятся ли хосты в сети
+
+Модуль `ping` в Ansible не использует ICMP. Это тестовый модуль, который проверяет, может ли Ansible подключаться к хостам, выполнять Python и возвращать результаты. Он используется для проверки подключения и конфигурации.
+:::
 
 ### Операции с Файлами
 
-Создание каталогов, файлов и символических ссылок на хостах.
-
-```bash
-# Создать каталог
-ansible all -m file -a "path=/tmp/test state=directory mode=0755"
-# Создать файл
-ansible all -m file -a "path=/tmp/test.txt state=touch"
-# Удалить файл/каталог
-ansible all -m file -a "path=/tmp/test state=absent"
-# Создать символическую ссылку
-ansible all -m file -a "src=/etc/nginx dest=/tmp/nginx state=link"
-```
+| Команда | Действие |
+| --- | --- |
+| `ansible all -m file -a "path=/tmp/test state=directory mode=0755"` | Создать каталог |
+| `ansible all -m file -a "path=/tmp/test.txt state=touch"` | Создать файл |
+| `ansible all -m file -a "path=/tmp/test state=absent"` | Удалить файл/каталог |
+| `ansible all -m file -a "src=/etc/nginx dest=/tmp/nginx state=link"` | Создать символическую ссылку |
 
 ### Управление Пакетами
 
-Установка, обновление и удаление пакетов в различных системах.
-
-```bash
-# Установить пакет (apt)
-ansible webservers -m apt -a "name=nginx state=present" --become
-# Установить пакет (yum)
-ansible webservers -m yum -a "name=httpd state=present" --become
-# Обновить все пакеты
-ansible all -m apt -a "upgrade=dist" --become
-# Удалить пакет
-ansible all -m apt -a "name=apache2 state=absent" --become
-```
+| Команда | Действие |
+| --- | --- |
+| `ansible webservers -m apt -a "name=nginx state=present" --become` | Установить пакет (apt) |
+| `ansible webservers -m yum -a "name=httpd state=present" --become` | Установить пакет (yum) |
+| `ansible all -m apt -a "upgrade=dist" --become` | Обновить все пакеты |
+| `ansible all -m apt -a "name=apache2 state=absent" --become` | Удалить пакет |
 
 ### Управление Службами
 
-Запуск, остановка и управление системными службами.
-
-```bash
-# Запустить службу
-ansible webservers -m service -a "name=nginx state=started" --become
-# Остановить службу
-ansible webservers -m service -a "name=apache2 state=stopped" --become
-# Перезапустить службу
-ansible webservers -m service -a "name=ssh state=restarted" --become
-# Включить службу при загрузке
-ansible all -m service -a "name=nginx enabled=yes" --become
-```
+| Команда | Действие |
+| --- | --- |
+| `ansible webservers -m service -a "name=nginx state=started" --become` | Запустить службу |
+| `ansible webservers -m service -a "name=apache2 state=stopped" --become` | Остановить службу |
+| `ansible webservers -m service -a "name=ssh state=restarted" --become` | Перезапустить службу |
+| `ansible all -m service -a "name=nginx enabled=yes" --become` | Включить службу при загрузке |
 
 ## Плейбуки и Задачи
 
 ### Базовая Структура Плейбука
 
-YAML-файлы, определяющие, какие задачи должны быть выполнены и на каких хостах.
+| Команда | Действие |
+| --- | --- |
+| `ansible-playbook --syntax-check site.yml` | YAML-файлы, определяющие, какие задачи должны быть выполнены и на каких хостах. |
 
 ```yaml
 ---
@@ -261,39 +207,32 @@ YAML-файлы, определяющие, какие задачи должны 
 
 ### Запуск Плейбуков
 
-Запуск плейбуков с различными опциями и конфигурациями.
+<!-- quick: ansible-playbook site.yml --list-tasks -->
 
-```bash
-# Запустить плейбук
-ansible-playbook site.yml
-# Запустить с указанной инвентаризацией
-ansible-playbook -i inventory.yml site.yml
-# Сухой запуск (режим проверки)
-ansible-playbook site.yml --check
-# Запустить на определенных хостах
-ansible-playbook site.yml --limit webservers
-# Запустить с дополнительными переменными
-ansible-playbook site.yml --extra-vars "nginx_port=8080"
-```
+| Команда | Действие |
+| --- | --- |
+| `ansible-playbook site.yml` | Запустить плейбук |
+| `ansible-playbook -i inventory.yml site.yml` | Запустить с указанной инвентаризацией |
+| `ansible-playbook site.yml --check` | Сухой запуск (режим проверки) |
+| `ansible-playbook site.yml --limit webservers` | Запустить на определенных хостах |
+| `ansible-playbook site.yml --extra-vars "nginx_port=8080"` | Запустить с дополнительными переменными |
 
-<BaseQuiz id="ansible-playbook-1" correct="B">
-  <template #question>
-    Что делает команда <code>ansible-playbook site.yml --check</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Запускает плейбук дважды</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Запускает плейбук в режиме проверки (сухой запуск) без внесения изменений</BaseQuizOption>
-  <BaseQuizOption value="C">Проверяет синтаксис плейбука</BaseQuizOption>
-  <BaseQuizOption value="D">Запускает только первую задачу</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Флаг <code>--check</code> запускает Ansible в режиме проверки (сухой запуск), который имитирует то, что произойдет, не внося фактических изменений. Это полезно для тестирования плейбуков перед их применением.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz ansible-playbook-1
+Что делает команда `ansible-playbook site.yml --check`?
+
+- [ ] Запускает плейбук дважды
+- [x] Запускает плейбук в режиме проверки (сухой запуск) без внесения изменений
+- [ ] Проверяет синтаксис плейбука
+- [ ] Запускает только первую задачу
+
+Флаг `--check` запускает Ansible в режиме проверки (сухой запуск), который имитирует то, что произойдет, не внося фактических изменений. Это полезно для тестирования плейбуков перед их применением.
+:::
 
 ### Опции Задач и Условные Операторы
 
-Добавление условий, циклов и обработки ошибок к задачам.
+| Команда | Действие |
+| --- | --- |
+| `when: ansible_facts['os_family'] == 'Debian'` | Добавление условий, циклов и обработки ошибок к задачам. |
 
 ```yaml
 tasks:
@@ -320,7 +259,9 @@ tasks:
 
 ### Обработчики (Handlers) и Уведомления
 
-Определение обработчиков, которые выполняются при получении уведомления от задач.
+| Команда | Действие |
+| --- | --- |
+| `notify: Restart nginx` | Определение обработчиков, которые выполняются при получении уведомления от задач. |
 
 ```yaml
 tasks:
@@ -337,26 +278,24 @@ handlers:
       state: restarted
 ```
 
-<BaseQuiz id="ansible-handlers-1" correct="C">
-  <template #question>
-    Когда выполняются обработчики Ansible?
-  </template>
-  
-  <BaseQuizOption value="A">Немедленно после определения</BaseQuizOption>
-  <BaseQuizOption value="B">В начале плейбука</BaseQuizOption>
-  <BaseQuizOption value="C" correct>В конце плейбука, только если получено уведомление от задачи</BaseQuizOption>
-  <BaseQuizOption value="D">Каждый раз, когда выполняется задача</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Обработчики выполняются в конце плейбука, и только если они были уведомлены задачей, которая внесла изменения. Это гарантирует, что службы перезапускаются только при фактическом изменении конфигурационных файлов.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz ansible-handlers-1
+Когда выполняются обработчики Ansible?
+
+- [ ] Немедленно после определения
+- [ ] В начале плейбука
+- [x] В конце плейбука, только если получено уведомление от задачи
+- [ ] Каждый раз, когда выполняется задача
+
+Обработчики выполняются в конце плейбука, и только если они были уведомлены задачей, которая внесла изменения. Это гарантирует, что службы перезапускаются только при фактическом изменении конфигурационных файлов.
+:::
 
 ## Переменные и Шаблоны
 
 ### Определение Переменных
 
-Определение переменных на разных уровнях и в разных областях видимости.
+| Команда | Действие |
+| --- | --- |
+| `vars: { http_port: 8080 }` | Определение переменных на разных уровнях и в разных областях видимости. |
 
 ```yaml
 # В плейбуке
@@ -378,7 +317,9 @@ ansible-playbook site.yml -e "env=production"
 
 ### Шаблоны Jinja2
 
-Создание динамических конфигурационных файлов с использованием шаблонов.
+| Команда | Действие |
+| --- | --- |
+| `{{ inventory_hostname }}` | Создание динамических конфигурационных файлов с использованием шаблонов. |
 
 ```jinja2
 # Файл шаблона: nginx.conf.j2
@@ -403,7 +344,10 @@ server {
 
 ### Факты и Системная Информация
 
-Сбор и использование системных фактов в плейбуках.
+| Команда | Действие |
+| --- | --- |
+| `ansible all -m setup` | Собрать факты вручную |
+| `ansible all -m setup -a "filter=ansible_eth*"` | Собрать определенные факты |
 
 ```bash
 # Собрать факты вручную
@@ -426,26 +370,21 @@ ansible all -m setup -a "filter=ansible_eth*"
 
 ### Хранилище (Vault) и Управление Секретами
 
-Шифрование конфиденциальных данных с помощью Ansible Vault.
-
-```bash
-# Создать зашифрованный файл
-ansible-vault create secrets.yml
-# Редактировать зашифрованный файл
-ansible-vault edit secrets.yml
-# Зашифровать существующий файл
-ansible-vault encrypt passwords.yml
-# Запустить плейбук с хранилищем
-ansible-playbook site.yml --ask-vault-pass
-# Использовать файл пароля хранилища
-ansible-playbook site.yml --vault-password-file .vault_pass
-```
+| Команда | Действие |
+| --- | --- |
+| `ansible-vault create secrets.yml` | Создать зашифрованный файл |
+| `ansible-vault edit secrets.yml` | Редактировать зашифрованный файл |
+| `ansible-vault encrypt passwords.yml` | Зашифровать существующий файл |
+| `ansible-playbook site.yml --ask-vault-pass` | Запустить плейбук с хранилищем |
+| `ansible-playbook site.yml --vault-password-file .vault_pass` | Использовать файл пароля хранилища |
 
 ## Роли и Организация
 
 ### Структура Роли
 
-Организация плейбуков в многократно используемые роли.
+| Команда | Действие |
+| --- | --- |
+| `ansible-galaxy init webserver` | Создать структуру роли |
 
 ```bash
 # Создать структуру роли
@@ -471,7 +410,9 @@ webserver/
 
 ### Использование Ролей в Плейбуках
 
-Применение ролей к хостам в ваших плейбуках.
+| Команда | Действие |
+| --- | --- |
+| `roles: [common, web]` | Применение ролей к хостам в ваших плейбуках. |
 
 ```yaml
 ---
@@ -492,24 +433,23 @@ webserver/
 
 ### Ansible Galaxy
 
-Загрузка и управление ролями сообщества из Ansible Galaxy.
+<!-- quick: ansible-galaxy role list -->
 
-```bash
-# Установить роль из Galaxy
-ansible-galaxy install geerlingguy.nginx
-# Установить определенную версию
-ansible-galaxy install geerlingguy.nginx,2.8.0
-# Установить из файла требований
-ansible-galaxy install -r requirements.yml
-# Показать установленные роли
-ansible-galaxy list
-# Удалить роль
-ansible-galaxy remove geerlingguy.nginx
-```
+| Команда | Действие |
+| --- | --- |
+| `ansible-galaxy install geerlingguy.nginx` | Установить роль из Galaxy |
+| `ansible-galaxy install geerlingguy.nginx,2.8.0` | Установить определенную версию |
+| `ansible-galaxy install -r requirements.yml` | Установить из файла требований |
+| `ansible-galaxy list` | Показать установленные роли |
+| `ansible-galaxy remove geerlingguy.nginx` | Удалить роль |
 
 ### Коллекции
 
-Работа с коллекциями Ansible для расширенной функциональности.
+<!-- quick: ansible-galaxy collection list -->
+
+| Команда | Действие |
+| --- | --- |
+| `ansible-galaxy collection install community.general` | Установить коллекцию |
 
 ```bash
 # Установить коллекцию
@@ -531,7 +471,9 @@ tasks:
 
 ### Отладка Задач
 
-Отладка и устранение неполадок при выполнении плейбуков.
+| Команда | Действие |
+| --- | --- |
+| `ansible.builtin.debug: { var: inventory_hostname }` | Отладка и устранение неполадок при выполнении плейбуков. |
 
 ```yaml
 # Добавить отладочные задачи
@@ -551,7 +493,9 @@ ansible-playbook site.yml -vvv  # Максимальная детализаци�
 
 ### Обработка Ошибок
 
-Обработка ошибок и сбоев с помощью резервных механизмов.
+| Команда | Действие |
+| --- | --- |
+| `failed_when: result.rc != 0` | Обработка ошибок и сбоев с помощью резервных механизмов. |
 
 ```yaml
 - name: Задача, которая может завершиться неудачей
@@ -571,24 +515,21 @@ ansible-playbook site.yml -vvv  # Максимальная детализаци�
 
 ### Тестирование и Валидация
 
-Тестирование плейбуков и проверка конфигураций.
+<!-- quick: ansible-playbook site.yml --syntax-check -->
 
-```bash
-# Проверить синтаксис
-ansible-playbook site.yml --syntax-check
-# Показать задачи
-ansible-playbook site.yml --list-tasks
-# Показать хосты
-ansible-playbook site.yml --list-hosts
-# Пошаговое выполнение
-ansible-playbook site.yml --step
-# Тест в режиме проверки
-ansible-playbook site.yml --check --diff
-```
+| Команда | Действие |
+| --- | --- |
+| `ansible-playbook site.yml --syntax-check` | Проверить синтаксис |
+| `ansible-playbook site.yml --list-tasks` | Показать задачи |
+| `ansible-playbook site.yml --list-hosts` | Показать хосты |
+| `ansible-playbook site.yml --step` | Пошаговое выполнение |
+| `ansible-playbook site.yml --check --diff` | Тест в режиме проверки |
 
 ### Производительность и Оптимизация
 
-Оптимизация производительности и выполнения плейбуков.
+| Команда | Действие |
+| --- | --- |
+| `ansible-playbook -f 10 site.yml` | Оптимизация производительности и выполнения плейбуков. |
 
 ```yaml
 # Выполнять задачи параллельно
@@ -611,7 +552,11 @@ ansible-playbook site.yml --check --diff
 
 ### Рекомендации по Безопасности
 
-Обеспечение безопасности инфраструктуры и операций Ansible.
+| Команда | Действие |
+| --- | --- |
+| `ansible-vault create group_vars/all/vault.yml` | Использовать Ansible Vault для секретов |
+| `host_key_checking = False` | Осторожно отключать проверку ключа хоста |
+| `ansible-playbook site.yml --limit production` | Ограничить область действия плейбука |
 
 ```bash
 # Использовать Ansible Vault для секретов
@@ -627,7 +572,9 @@ ansible-playbook site.yml --limit production
 
 ### Организация Кода
 
-Эффективная структура проектов Ansible.
+| Команда | Действие |
+| --- | --- |
+| `ansible-galaxy role init web` | Эффективная структура проектов Ansible. |
 
 ```bash
 # Рекомендуемая структура каталогов
@@ -650,7 +597,10 @@ ansible-project/
 
 ### Контроль Версий и Тестирование
 
-Управление кодом Ansible с помощью надлежащего контроля версий.
+| Команда | Действие |
+| --- | --- |
+| `ansible-playbook -i staging site.yml` | Тестировать на staging перед production |
+| `ansible-playbook site.yml --tags "nginx,ssl"` | Использовать теги для выборочного выполнения |
 
 ```bash
 # Использовать Git для контроля версий
@@ -667,7 +617,9 @@ ansible-playbook site.yml --tags "nginx,ssl"
 
 ### Конфигурация Ansible
 
-Настройка поведения Ansible с помощью конфигурационных опций.
+| Команда | Действие |
+| --- | --- |
+| `ansible-config dump --only-changed` | Настройка поведения Ansible с помощью конфигурационных опций. |
 
 ```ini
 # ansible.cfg
@@ -685,7 +637,9 @@ pipelining = True
 
 ### Плагины Обратного Вызова (Callback Plugins)
 
-Улучшение вывода и логирования с помощью плагинов обратного вызова.
+| Команда | Действие |
+| --- | --- |
+| `ansible-doc -t callback -l` | Улучшение вывода и логирования с помощью плагинов обратного вызова. |
 
 ```ini
 # Включение плагинов обратного вызова в ansible.cfg
@@ -700,7 +654,9 @@ task_output_limit = 20
 
 ### Фильтры и Поисковые Запросы (Lookup Plugins)
 
-Использование фильтров Jinja2 и плагинов поиска для манипулирования данными.
+| Команда | Действие |
+| --- | --- |
+| `{{ servers \| join(', ') }}` | Использование фильтров Jinja2 и плагинов поиска для манипулирования данными. |
 
 ```jinja2
 # Общие фильтры в шаблонах
@@ -723,22 +679,17 @@ task_output_limit = 20
 
 ### Динамические Инвентаризации
 
-Использование динамических инвентаризаций для облачных сред и контейнеров.
-
-```bash
-# Динамическая инвентаризация AWS EC2
-ansible-playbook -i ec2.py site.yml
-# Динамическая инвентаризация Docker
-ansible-playbook -i docker.yml site.yml
-# Пользовательский скрипт инвентаризации
-ansible-playbook -i ./dynamic_inventory.py site.yml
-```
+| Команда | Действие |
+| --- | --- |
+| `ansible-playbook -i ec2.py site.yml` | Динамическая инвентаризация AWS EC2 |
+| `ansible-playbook -i docker.yml site.yml` | Динамическая инвентаризация Docker |
+| `ansible-playbook -i ./dynamic_inventory.py site.yml` | Пользовательский скрипт инвентаризации |
 
 ## Соответствующие Ссылки
 
-- <router-link to="/linux">Шпаргалка по Linux</router-link>
-- <router-link to="/shell">Шпаргалка по Shell</router-link>
-- <router-link to="/devops">Шпаргалка по DevOps</router-link>
-- <router-link to="/docker">Шпаргалка по Docker</router-link>
-- <router-link to="/kubernetes">Шпаргалка по Kubernetes</router-link>
-- <router-link to="/python">Шпаргалка по Python</router-link>
+- [Шпаргалка по Linux](./linux.md)
+- [Шпаргалка по Shell](./shell.md)
+- [Шпаргалка по DevOps](./devops.md)
+- [Шпаргалка по Docker](./docker.md)
+- [Шпаргалка по Kubernetes](./kubernetes.md)
+- [Шпаргалка по Python](./python.md)

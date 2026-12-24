@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Fiche Récapitulative Hydra | LabEx'
 description: "Apprenez le cassage de mots de passe avec Hydra grâce à cette fiche complète. Référence rapide pour les attaques par force brute, l'audit de mots de passe, les tests de sécurité, les protocoles d'authentification et les outils de pentesting."
 pdfUrl: '/cheatsheets/pdf/hydra-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Feuille de triche Hydra
-</base-title>
+# Feuille de triche Hydra
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/fr/learn/hydra">Apprenez Hydra avec des Labs Pratiques</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Apprenez le cassage de mots de passe et les tests d'intrusion avec Hydra grâce à des laboratoires pratiques et des scénarios du monde réel. LabEx propose des cours complets sur Hydra couvrant les attaques de protocoles, l'exploitation de formulaires web, l'optimisation des performances et l'utilisation éthique. Maîtrisez les techniques de force brute pour les tests de sécurité autorisés et les évaluations de vulnérabilités.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Apprenez Hydra avec des Labs Pratiques](https://labex.io/fr/learn/hydra)
+>
+> Apprenez le cassage de mots de passe et les tests d'intrusion avec Hydra grâce à des laboratoires pratiques et des scénarios du monde réel. LabEx propose des cours complets sur Hydra couvrant les attaques de protocoles, l'exploitation de formulaires web, l'optimisation des performances et l'utilisation éthique. Maîtrisez les techniques de force brute pour les tests de sécurité autorisés et les évaluations de vulnérabilités.
 
 ## Syntaxe de Base et Installation
 
@@ -49,20 +41,16 @@ hydra -L users.txt -P passwords.txt target.com ssh
 hydra -l admin -p password123 192.168.1.100 ftp
 ```
 
-<BaseQuiz id="hydra-syntax-1" correct="B">
-  <template #question>
-    Quelle est la différence entre <code>-l</code> et <code>-L</code> dans Hydra ?
-  </template>
-  
-  <BaseQuizOption value="A"><code>-l</code> est pour les mots de passe, <code>-L</code> est pour les noms d'utilisateur</BaseQuizOption>
-  <BaseQuizOption value="B" correct><code>-l</code> spécifie un nom d'utilisateur unique, <code>-L</code> spécifie un fichier de liste de noms d'utilisateur</BaseQuizOption>
-  <BaseQuizOption value="C">Il n'y a pas de différence</BaseQuizOption>
-  <BaseQuizOption value="D"><code>-l</code> est en minuscule, <code>-L</code> est en majuscule</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    L'option <code>-l</code> est utilisée pour un nom d'utilisateur unique, tandis que <code>-L</code> est utilisée pour un fichier contenant une liste de noms d'utilisateur. De même, <code>-p</code> est pour un mot de passe unique et <code>-P</code> est pour un fichier de liste de mots de passe.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz hydra-syntax-1
+Quelle est la différence entre `-l` et `-L` dans Hydra ?
+
+- [ ] `-l` est pour les mots de passe, `-L` est pour les noms d'utilisateur
+- [x] `-l` spécifie un nom d'utilisateur unique, `-L` spécifie un fichier de liste de noms d'utilisateur
+- [ ] Il n'y a pas de différence
+- [ ] `-l` est en minuscule, `-L` est en majuscule
+
+L'option `-l` est utilisée pour un nom d'utilisateur unique, tandis que `-L` est utilisée pour un fichier contenant une liste de noms d'utilisateur. De même, `-p` est pour un mot de passe unique et `-P` est pour un fichier de liste de mots de passe.
+:::
 
 ### Options Principales : `-l`, `-L`, `-p`, `-P`
 
@@ -93,20 +81,16 @@ hydra -l admin -P passwords.txt target.com ssh -b json
 hydra -l admin -P passwords.txt target.com ssh -V
 ```
 
-<BaseQuiz id="hydra-output-1" correct="A">
-  <template #question>
-    Que fait <code>hydra -V</code> ?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Active la sortie verbeuse montrant la progression détaillée</BaseQuizOption>
-  <BaseQuizOption value="B">Valide le fichier de liste de mots</BaseQuizOption>
-  <BaseQuizOption value="C">Affiche la version d'Hydra</BaseQuizOption>
-  <BaseQuizOption value="D">S'exécute uniquement en mode verbeux</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Le drapeau <code>-V</code> active le mode verbeux, qui affiche une sortie détaillée incluant chaque tentative de connexion, facilitant la surveillance de la progression et le débogage des problèmes lors des attaques par mot de passe.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz hydra-output-1
+Que fait `hydra -V` ?
+
+- [x] Active la sortie verbeuse montrant la progression détaillée
+- [ ] Valide le fichier de liste de mots
+- [ ] Affiche la version d'Hydra
+- [ ] S'exécute uniquement en mode verbeux
+
+Le drapeau `-V` active le mode verbeux, qui affiche une sortie détaillée incluant chaque tentative de connexion, facilitant la surveillance de la progression et le débogage des problèmes lors des attaques par mot de passe.
+:::
 
 ## Attaques Spécifiques aux Protocoles
 
@@ -125,20 +109,16 @@ hydra -l admin -P passwords.txt 192.168.1.100 -s 2222 ssh
 hydra -l root -P passwords.txt -t 6 ssh://192.168.1.100
 ```
 
-<BaseQuiz id="hydra-ssh-1" correct="C">
-  <template #question>
-    Que fait l'indicateur <code>-s</code> dans Hydra ?
-  </template>
-  
-  <BaseQuizOption value="A">Définit le type de service</BaseQuizOption>
-  <BaseQuizOption value="B">Active le mode furtif</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Spécifie un numéro de port personnalisé</BaseQuizOption>
-  <BaseQuizOption value="D">Définit le nombre de threads</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    L'indicateur <code>-s</code> spécifie un numéro de port personnalisé lorsque le service s'exécute sur un port non standard. Par exemple, <code>-s 2222</code> cible SSH sur le port 2222 au lieu du port par défaut 22.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz hydra-ssh-1
+Que fait l'indicateur `-s` dans Hydra ?
+
+- [ ] Définit le type de service
+- [ ] Active le mode furtif
+- [x] Spécifie un numéro de port personnalisé
+- [ ] Définit le nombre de threads
+
+L'indicateur `-s` spécifie un numéro de port personnalisé lorsque le service s'exécute sur un port non standard. Par exemple, `-s 2222` cible SSH sur le port 2222 au lieu du port par défaut 22.
+:::
 
 ### FTP : `hydra cible ftp`
 
@@ -527,11 +507,11 @@ nice -n 19 hydra -l admin -P passwords.txt target.com ssh
 
 ## Liens Pertinents
 
-- <router-link to="/kali">Feuille de triche Kali Linux</router-link>
-- <router-link to="/cybersecurity">Feuille de triche Cybersécurité</router-link>
-- <router-link to="/nmap">Feuille de triche Nmap</router-link>
-- <router-link to="/wireshark">Feuille de triche Wireshark</router-link>
-- <router-link to="/comptia">Feuille de triche CompTIA</router-link>
-- <router-link to="/linux">Feuille de triche Linux</router-link>
-- <router-link to="/shell">Feuille de triche Shell</router-link>
-- <router-link to="/devops">Feuille de triche DevOps</router-link>
+- [Feuille de triche Kali Linux](./kali.md)
+- [Feuille de triche Cybersécurité](./cybersecurity.md)
+- [Feuille de triche Nmap](./nmap.md)
+- [Feuille de triche Wireshark](./wireshark.md)
+- [Feuille de triche CompTIA](./comptia.md)
+- [Feuille de triche Linux](./linux.md)
+- [Feuille de triche Shell](./shell.md)
+- [Feuille de triche DevOps](./devops.md)

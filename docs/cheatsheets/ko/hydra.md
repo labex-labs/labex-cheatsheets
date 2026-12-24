@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Hydra 치트 시트 | LabEx'
 description: '포괄적인 치트 시트로 Hydra 비밀번호 크래킹을 학습하세요. 무차별 대입 공격, 비밀번호 감사, 보안 테스트, 인증 프로토콜 및 침투 테스트 도구에 대한 빠른 참조 자료입니다.'
 pdfUrl: '/cheatsheets/pdf/hydra-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Hydra 치트 시트
-</base-title>
+# Hydra 치트 시트
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ko/learn/hydra">핸즈온 랩으로 Hydra 학습하기</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-핸즈온 랩과 실제 시나리오를 통해 Hydra 암호 크래킹 및 침투 테스트를 학습하세요. LabEx 는 프로토콜 공격, 웹 양식 악용, 성능 최적화 및 윤리적 사용을 다루는 포괄적인 Hydra 과정을 제공합니다. 승인된 보안 테스트 및 취약성 평가를 위한 무차별 대입 기술을 마스터하세요.
-</base-disclaimer-content>
-</base-disclaimer>
+> [핸즈온 랩으로 Hydra 학습하기](https://labex.io/ko/learn/hydra)
+>
+> 핸즈온 랩과 실제 시나리오를 통해 Hydra 암호 크래킹 및 침투 테스트를 학습하세요. LabEx 는 프로토콜 공격, 웹 양식 악용, 성능 최적화 및 윤리적 사용을 다루는 포괄적인 Hydra 과정을 제공합니다. 승인된 보안 테스트 및 취약성 평가를 위한 무차별 대입 기술을 마스터하세요.
 
 ## 기본 구문 및 설치
 
@@ -49,20 +41,16 @@ hydra -L users.txt -P passwords.txt target.com ssh
 hydra -l admin -p password123 192.168.1.100 ftp
 ```
 
-<BaseQuiz id="hydra-syntax-1" correct="B">
-  <template #question>
-    Hydra 에서 <code>-l</code> 과 <code>-L</code> 의 차이점은 무엇입니까?
-  </template>
-  
-  <BaseQuizOption value="A"><code>-l</code> 은 암호용이고, <code>-L</code> 은 사용자 이름용입니다</BaseQuizOption>
-  <BaseQuizOption value="B" correct><code>-l</code> 은 단일 사용자 이름을 지정하고, <code>-L</code> 은 사용자 이름 목록 파일을 지정합니다</BaseQuizOption>
-  <BaseQuizOption value="C">차이점이 없습니다</BaseQuizOption>
-  <BaseQuizOption value="D"><code>-l</code> 은 소문자이고, <code>-L</code> 은 대문자입니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-l</code> 옵션은 단일 사용자 이름에 사용되며, <code>-L</code> 은 사용자 이름 목록이 포함된 파일을 지정하는 데 사용됩니다. 마찬가지로 <code>-p</code> 는 단일 암호에 사용되고 <code>-P</code> 는 암호 목록 파일에 사용됩니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz hydra-syntax-1
+Hydra 에서 `-l` 과 `-L` 의 차이점은 무엇입니까?
+
+- [ ] `-l` 은 암호용이고, `-L` 은 사용자 이름용입니다
+- [x] `-l` 은 단일 사용자 이름을 지정하고, `-L` 은 사용자 이름 목록 파일을 지정합니다
+- [ ] 차이점이 없습니다
+- [ ] `-l` 은 소문자이고, `-L` 은 대문자입니다
+
+`-l` 옵션은 단일 사용자 이름에 사용되며, `-L` 은 사용자 이름 목록이 포함된 파일을 지정하는 데 사용됩니다. 마찬가지로 `-p` 는 단일 암호에 사용되고 `-P` 는 암호 목록 파일에 사용됩니다.
+:::
 
 ### 핵심 옵션: `-l`, `-L`, `-p`, `-P`
 
@@ -93,20 +81,16 @@ hydra -l admin -P passwords.txt target.com ssh -b json
 hydra -l admin -P passwords.txt target.com ssh -V
 ```
 
-<BaseQuiz id="hydra-output-1" correct="A">
-  <template #question>
-    <code>hydra -V</code>는 무엇을 합니까?
-  </template>
-  
-  <BaseQuizOption value="A" correct>자세한 진행 상황을 보여주는 자세한 출력을 활성화합니다</BaseQuizOption>
-  <BaseQuizOption value="B">단어 목록 파일을 확인합니다</BaseQuizOption>
-  <BaseQuizOption value="C">Hydra 버전을 표시합니다</BaseQuizOption>
-  <BaseQuizOption value="D">자세한 모드로만 실행됩니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-V</code> 플래그는 자세한 모드를 활성화하여 각 로그인 시도를 포함한 상세 출력을 표시하므로 암호 공격 중 진행 상황을 모니터링하고 문제를 디버깅하기가 더 쉽습니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz hydra-output-1
+`hydra -V`는 무엇을 합니까?
+
+- [x] 자세한 진행 상황을 보여주는 자세한 출력을 활성화합니다
+- [ ] 단어 목록 파일을 확인합니다
+- [ ] Hydra 버전을 표시합니다
+- [ ] 자세한 모드로만 실행됩니다
+
+`-V` 플래그는 자세한 모드를 활성화하여 각 로그인 시도를 포함한 상세 출력을 표시하므로 암호 공격 중 진행 상황을 모니터링하고 문제를 디버깅하기가 더 쉽습니다.
+:::
 
 ## 프로토콜별 공격
 
@@ -125,20 +109,16 @@ hydra -l admin -P passwords.txt 192.168.1.100 -s 2222 ssh
 hydra -l root -P passwords.txt -t 6 ssh://192.168.1.100
 ```
 
-<BaseQuiz id="hydra-ssh-1" correct="C">
-  <template #question>
-    Hydra 에서 <code>-s</code> 플래그는 무엇을 합니까?
-  </template>
-  
-  <BaseQuizOption value="A">서비스 유형을 설정합니다</BaseQuizOption>
-  <BaseQuizOption value="B">스텔스 모드를 활성화합니다</BaseQuizOption>
-  <BaseQuizOption value="C" correct>사용자 지정 포트 번호를 지정합니다</BaseQuizOption>
-  <BaseQuizOption value="D">스레드 수를 설정합니다</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-s</code> 플래그는 서비스가 표준 포트 22 가 아닌 다른 포트에서 실행될 때 사용자 지정 포트 번호를 지정합니다. 예를 들어, <code>-s 2222</code>는 포트 2222 의 SSH 를 대상으로 합니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz hydra-ssh-1
+Hydra 에서 `-s` 플래그는 무엇을 합니까?
+
+- [ ] 서비스 유형을 설정합니다
+- [ ] 스텔스 모드를 활성화합니다
+- [x] 사용자 지정 포트 번호를 지정합니다
+- [ ] 스레드 수를 설정합니다
+
+`-s` 플래그는 서비스가 표준 포트 22 가 아닌 다른 포트에서 실행될 때 사용자 지정 포트 번호를 지정합니다. 예를 들어, `-s 2222`는 포트 2222 의 SSH 를 대상으로 합니다.
+:::
 
 ### FTP: `hydra 대상 ftp`
 
@@ -527,11 +507,11 @@ nice -n 19 hydra -l admin -P passwords.txt target.com ssh
 
 ## 관련 링크
 
-- <router-link to="/kali">Kali Linux 치트 시트</router-link>
-- <router-link to="/cybersecurity">사이버 보안 치트 시트</router-link>
-- <router-link to="/nmap">Nmap 치트 시트</router-link>
-- <router-link to="/wireshark">Wireshark 치트 시트</router-link>
-- <router-link to="/comptia">CompTIA 치트 시트</router-link>
-- <router-link to="/linux">Linux 치트 시트</router-link>
-- <router-link to="/shell">Shell 치트 시트</router-link>
-- <router-link to="/devops">DevOps 치트 시트</router-link>
+- [Kali Linux 치트 시트](./kali.md)
+- [사이버 보안 치트 시트](./cybersecurity.md)
+- [Nmap 치트 시트](./nmap.md)
+- [Wireshark 치트 시트](./wireshark.md)
+- [CompTIA 치트 시트](./comptia.md)
+- [Linux 치트 시트](./linux.md)
+- [Shell 치트 시트](./shell.md)
+- [DevOps 치트 시트](./devops.md)

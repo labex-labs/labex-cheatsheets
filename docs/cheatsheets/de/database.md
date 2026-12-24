@@ -1,84 +1,57 @@
 ---
+reference: syntax
 title: 'SQL Befehle Spickzettel | LabEx'
 description: 'SQL Befehle Spickzettel für Datenbankarbeit. Schnelle Referenz für CREATE, SELECT, INSERT, UPDATE, DELETE, JOIN, GROUP BY, Indizes, Transaktionen, Benutzer, Backups und SQL Best Practices.'
 pdfUrl: '/cheatsheets/pdf/database-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-SQL Befehle Spickzettel
-</base-title>
+# SQL Befehle Spickzettel
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/de/learn/database">SQL-Befehle mit praktischen Labs üben</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Nutzen Sie diesen SQL Befehle Spickzettel als praktische Referenz für Datenbankerstellung, Tabellendesign, Abfragen, Joins, Aggregationen, Indizes, Transaktionen, Benutzerrechte, Backups und Abfrageoptimierung in relationalen Datenbanksystemen.
-</base-disclaimer-content>
-</base-disclaimer>
+> [SQL-Befehle mit praktischen Labs üben](https://labex.io/de/learn/database)
+>
+> Nutzen Sie diesen SQL Befehle Spickzettel als praktische Referenz für Datenbankerstellung, Tabellendesign, Abfragen, Joins, Aggregationen, Indizes, Transaktionen, Benutzerrechte, Backups und Abfrageoptimierung in relationalen Datenbanksystemen.
 
 ## Datenbankerstellung & -verwaltung
 
 ### Datenbank erstellen: `CREATE DATABASE`
 
-Erstellt eine neue Datenbank zur Speicherung Ihrer Daten.
+| Aufgabe | Syntax |
+| --- | --- |
+| Neue Datenbank erstellen | `CREATE DATABASE company_db;` |
+| Datenbank mit Zeichensatz erstellen | `CREATE DATABASE company_db CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;` |
+| Datenbank verwenden | `USE company_db;` |
 
-```sql
--- Neue Datenbank erstellen
-CREATE DATABASE company_db;
--- Datenbank mit Zeichensatz erstellen
-CREATE DATABASE company_db
-CHARACTER SET utf8mb4
-COLLATE utf8mb4_general_ci;
--- Datenbank verwenden
-USE company_db;
-```
+:::quiz database-create-1
+Was bewirkt `CREATE DATABASE company_db`?
 
-<BaseQuiz id="database-create-1" correct="A">
-  <template #question>
-    Was bewirkt <code>CREATE DATABASE company_db</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Erstellt eine neue, leere Datenbank namens company_db</BaseQuizOption>
-  <BaseQuizOption value="B">Erstellt eine Tabelle in der Datenbank</BaseQuizOption>
-  <BaseQuizOption value="C">Löscht die Datenbank</BaseQuizOption>
-  <BaseQuizOption value="D">Sichert die Datenbank</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>CREATE DATABASE</code> erstellt eine neue, leere Datenbank. Nach der Erstellung müssen Sie <code>USE</code> verwenden, um sie auszuwählen, und dann Tabellen darin erstellen.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [x] Erstellt eine neue, leere Datenbank namens company_db
+- [ ] Erstellt eine Tabelle in der Datenbank
+- [ ] Löscht die Datenbank
+- [ ] Sichert die Datenbank
+
+`CREATE DATABASE` erstellt eine neue, leere Datenbank. Nach der Erstellung müssen Sie `USE` verwenden, um sie auszuwählen, und dann Tabellen darin erstellen.
+:::
 
 ### Datenbanken anzeigen: `SHOW DATABASES`
 
-Listet alle verfügbaren Datenbanken auf dem Server auf.
-
-```sql
--- Alle Datenbanken auflisten
-SHOW DATABASES;
--- Datenbankinformationen anzeigen
-SELECT SCHEMA_NAME FROM
-INFORMATION_SCHEMA.SCHEMATA;
--- Aktuelle Datenbank anzeigen
-SELECT DATABASE();
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Alle Datenbanken auflisten | `SHOW DATABASES;` |
+| Datenbankinformationen anzeigen | `SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA;` |
+| Aktuelle Datenbank anzeigen | `SELECT DATABASE();` |
 
 ### Datenbank löschen: `DROP DATABASE`
 
-Löscht eine gesamte Datenbank dauerhaft.
-
-```sql
--- Datenbank löschen (Vorsicht!)
-DROP DATABASE old_company_db;
--- Datenbank löschen, falls sie existiert
-DROP DATABASE IF EXISTS old_company_db;
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Datenbank löschen (Vorsicht!) | `DROP DATABASE old_company_db;` |
+| Datenbank löschen, falls sie existiert | `DROP DATABASE IF EXISTS old_company_db;` |
 
 ### Datenbank sichern: `mysqldump`
 
-Erstellt Sicherungskopien Ihrer Datenbank.
+| Aufgabe | Syntax |
+| --- | --- |
+| Erstellt Sicherungskopien Ihrer Datenbank. | `mysqldump -u root -p mydb > backup.sql` |
 
 ```sql
 -- Kommandozeilen-Sicherung
@@ -89,37 +62,26 @@ mysql -u username -p database_name < backup.sql
 
 ### Datenbankbenutzer: `CREATE USER`
 
-Verwaltet Datenbankbenutzerkonten und Berechtigungen.
-
-```sql
--- Neuen Benutzer erstellen
-CREATE USER 'newuser'@'localhost' IDENTIFIED BY
-'password';
--- Berechtigungen erteilen
-GRANT SELECT, INSERT ON company_db.* TO
-'newuser'@'localhost';
--- Benutzerberechtigungen anzeigen
-SHOW GRANTS FOR 'newuser'@'localhost';
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Neuen Benutzer erstellen | `CREATE USER 'newuser'@'localhost' IDENTIFIED BY 'password';` |
+| Berechtigungen erteilen | `GRANT SELECT, INSERT ON company_db.* TO 'newuser'@'localhost';` |
+| Benutzerberechtigungen anzeigen | `SHOW GRANTS FOR 'newuser'@'localhost';` |
 
 ### Datenbankinformationen: `INFORMATION_SCHEMA`
 
-Fragt Metadaten und Strukturinformationen der Datenbank ab.
-
-```sql
--- Alle Tabellen anzeigen
-SELECT TABLE_NAME FROM
-INFORMATION_SCHEMA.TABLES
-WHERE TABLE_SCHEMA = 'company_db';
--- Tabellenspalten anzeigen
-DESCRIBE employees;
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Alle Tabellen anzeigen | `SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = 'company_db';` |
+| Tabellenspalten anzeigen | `DESCRIBE employees;` |
 
 ## Tabellenstruktur & Infos
 
 ### Tabelle erstellen: `CREATE TABLE`
 
-Definiert neue Tabellen mit Spalten und Datentypen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Definiert neue Tabellen mit Spalten und Datentypen. | `CREATE TABLE users (id INT PRIMARY KEY, name VARCHAR(80));` |
 
 ```sql
 -- Grundlegende Tabellenerstellung
@@ -139,58 +101,40 @@ SHOW COLUMNS FROM employees;
 
 ### Tabelle ändern: `ALTER TABLE`
 
-Modifiziert die vorhandene Tabellenstruktur und Spalten.
+| Aufgabe | Syntax |
+| --- | --- |
+| Neue Spalte hinzufügen | `ALTER TABLE employees ADD COLUMN phone VARCHAR(15);` |
+| Spaltentyp ändern | `ALTER TABLE employees MODIFY COLUMN salary DECIMAL(12,2);` |
+| Spalte löschen | `ALTER TABLE employees DROP COLUMN phone;` |
+| Tabelle umbenennen | `RENAME TABLE employees TO staff;` |
 
-```sql
--- Neue Spalte hinzufügen
-ALTER TABLE employees ADD
-COLUMN phone VARCHAR(15);
--- Spaltentyp ändern
-ALTER TABLE employees MODIFY
-COLUMN salary DECIMAL(12,2);
--- Spalte löschen
-ALTER TABLE employees DROP
-COLUMN phone;
--- Tabelle umbenennen
-RENAME TABLE employees TO staff;
-```
+:::quiz database-alter-1
+Was bewirkt `ALTER TABLE employees ADD COLUMN phone VARCHAR(15)`?
 
-<BaseQuiz id="database-alter-1" correct="C">
-  <template #question>
-    Was bewirkt <code>ALTER TABLE employees ADD COLUMN phone VARCHAR(15)</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Löscht die Spalte phone</BaseQuizOption>
-  <BaseQuizOption value="B">Modifiziert die Spalte phone</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Fügt der Tabelle employees eine neue Spalte namens phone hinzu</BaseQuizOption>
-  <BaseQuizOption value="D">Benennt die Tabelle um</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>ALTER TABLE ... ADD COLUMN</code> fügt einer bestehenden Tabelle eine neue Spalte hinzu. Die neue Spalte wird mit dem angegebenen Datentyp hinzugefügt und ist für vorhandene Zeilen NULL, sofern kein Standardwert angegeben wird.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Löscht die Spalte phone
+- [ ] Modifiziert die Spalte phone
+- [x] Fügt der Tabelle employees eine neue Spalte namens phone hinzu
+- [ ] Benennt die Tabelle um
+
+`ALTER TABLE ... ADD COLUMN` fügt einer bestehenden Tabelle eine neue Spalte hinzu. Die neue Spalte wird mit dem angegebenen Datentyp hinzugefügt und ist für vorhandene Zeilen NULL, sofern kein Standardwert angegeben wird.
+:::
 
 ### Tabelleninformationen: `SHOW`
 
-Ruft detaillierte Informationen über Tabellen und deren Eigenschaften ab.
-
-```sql
--- Alle Tabellen anzeigen
-SHOW TABLES;
--- Tabellenstruktur anzeigen
-SHOW CREATE TABLE employees;
--- Tabellenstatus anzeigen
-SHOW TABLE STATUS LIKE
-'employees';
--- Zeilen in Tabelle zählen
-SELECT COUNT(*) FROM employees;
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Alle Tabellen anzeigen | `SHOW TABLES;` |
+| Tabellenstruktur anzeigen | `SHOW CREATE TABLE employees;` |
+| Tabellenstatus anzeigen | `SHOW TABLE STATUS LIKE 'employees';` |
+| Zeilen in Tabelle zählen | `SELECT COUNT(*) FROM employees;` |
 
 ## Datenmanipulation & CRUD-Operationen
 
 ### Daten einfügen: `INSERT INTO`
 
-Fügt neue Datensätze in Ihre Tabellen ein.
+| Aufgabe | Syntax |
+| --- | --- |
+| Fügt neue Datensätze in Ihre Tabellen ein. | `INSERT INTO users (id, name) VALUES (1, 'Ada');` |
 
 ```sql
 -- Einzelnen Datensatz einfügen
@@ -212,7 +156,10 @@ SELECT * FROM employees WHERE department =
 
 ### Daten aktualisieren: `UPDATE`
 
-Modifiziert vorhandene Datensätze in Tabellen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Einzelnen Datensatz aktualisieren | `UPDATE employees SET salary = 85000.00, department = 'Senior Engineering' WHERE id = 1;` |
+| Aktualisieren mit JOIN | `UPDATE employees e JOIN departments d ON e.department = d.name SET e.salary = e.salary + d.bonus;` |
 
 ```sql
 -- Einzelnen Datensatz aktualisieren
@@ -231,7 +178,10 @@ SET e.salary = e.salary + d.bonus;
 
 ### Daten löschen: `DELETE FROM`
 
-Entfernt Datensätze aus Tabellen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Spezifische Datensätze löschen | `DELETE FROM employees WHERE department = 'Temporary';` |
+| Tabelle leeren (schneller für alle Datensätze) | `TRUNCATE TABLE temp_employees;` |
 
 ```sql
 -- Spezifische Datensätze löschen
@@ -246,7 +196,9 @@ TRUNCATE TABLE temp_employees;
 
 ### Daten ersetzen: `REPLACE INTO`
 
-Fügt Datensätze ein oder aktualisiert sie basierend auf dem Primärschlüssel.
+| Aufgabe | Syntax |
+| --- | --- |
+| Fügt Datensätze ein oder aktualisiert sie basierend auf dem Primärschlüssel. | `REPLACE INTO users (id, name) VALUES (1, 'Ada');` |
 
 ```sql
 -- Datensatz ersetzen (einfügen oder aktualisieren)
@@ -263,114 +215,76 @@ ON DUPLICATE KEY UPDATE salary = VALUES(salary);
 
 ### Basis-SELECT: `SELECT`
 
-Ruft Daten aus Datenbanktabellen ab.
+<!-- quick: SELECT id, name FROM users; -->
 
-```sql
--- Alle Spalten auswählen
-SELECT * FROM employees;
--- Spezifische Spalten auswählen
-SELECT name, email, salary FROM employees;
--- Auswahl mit Alias
-SELECT name AS employee_name, salary AS
-annual_salary
-FROM employees;
--- Eindeutige Werte auswählen
-SELECT DISTINCT department FROM employees;
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Alle Spalten auswählen | `SELECT * FROM employees;` |
+| Spezifische Spalten auswählen | `SELECT name, email, salary FROM employees;` |
+| Auswahl mit Alias | `SELECT name AS employee_name, salary AS annual_salary FROM employees;` |
+| Eindeutige Werte auswählen | `SELECT DISTINCT department FROM employees;` |
 
 ### Daten filtern: `WHERE`
 
-Wendet Bedingungen an, um Abfrageergebnisse zu filtern.
+<!-- quick: SELECT * FROM users WHERE id = 1; -->
 
-```sql
--- Grundlegende Bedingungen
-SELECT * FROM employees WHERE salary > 70000;
--- Mehrere Bedingungen
-SELECT * FROM employees
-WHERE department = 'Engineering' AND salary > 75000;
--- Musterabgleich
-SELECT * FROM employees WHERE name LIKE 'John%';
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Grundlegende Bedingungen | `SELECT * FROM employees WHERE salary > 70000;` |
+| Mehrere Bedingungen | `SELECT * FROM employees WHERE department = 'Engineering' AND salary > 75000;` |
+| Musterabgleich | `SELECT * FROM employees WHERE name LIKE 'John%';` |
+| Bereichsabfragen | `SELECT * FROM employees WHERE hire_date BETWEEN '2023-01-01' AND '2023-12-31';` |
 
-<BaseQuiz id="database-where-1" correct="C">
-  <template #question>
-    Was entspricht <code>LIKE 'John%'</code> in einer WHERE-Klausel?
-  </template>
-  
-  <BaseQuizOption value="A">Nur exakte Übereinstimmungen mit "John"</BaseQuizOption>
-  <BaseQuizOption value="B">Werte, die mit "John" enden</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Werte, die mit "John" beginnen</BaseQuizOption>
-  <BaseQuizOption value="D">Werte, die irgendwo "John" enthalten</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Das <code>%</code>-Platzhalterzeichen in SQL steht für eine beliebige Zeichenfolge. <code>LIKE 'John%'</code> passt auf jeden Wert, der mit "John" beginnt, wie z.B. "John", "Johnny", "Johnson" usw.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz database-where-1
+Was entspricht `LIKE 'John%'` in einer WHERE-Klausel?
 
-```sql
--- Bereichsabfragen
-SELECT * FROM employees
-WHERE hire_date BETWEEN '2023-01-01' AND '2023-12-
-31';
-```
+- [ ] Nur exakte Übereinstimmungen mit "John"
+- [ ] Werte, die mit "John" enden
+- [x] Werte, die mit "John" beginnen
+- [ ] Werte, die irgendwo "John" enthalten
+
+Das `%`-Platzhalterzeichen in SQL steht für eine beliebige Zeichenfolge. `LIKE 'John%'` passt auf jeden Wert, der mit "John" beginnt, wie z.B. "John", "Johnny", "Johnson" usw.
+:::
 
 ### Daten sortieren: `ORDER BY`
 
-Sortiert Abfrageergebnisse in aufsteigender oder absteigender Reihenfolge.
+<!-- quick: SELECT * FROM users ORDER BY name; -->
 
-```sql
--- Nach einer einzelnen Spalte sortieren
-SELECT * FROM employees ORDER BY salary DESC;
--- Nach mehreren Spalten sortieren
-SELECT * FROM employees
-ORDER BY department ASC, salary DESC;
--- Sortieren mit LIMIT
-SELECT * FROM employees
-ORDER BY hire_date DESC LIMIT 10;
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Nach einer einzelnen Spalte sortieren | `SELECT * FROM employees ORDER BY salary DESC;` |
+| Nach mehreren Spalten sortieren | `SELECT * FROM employees ORDER BY department ASC, salary DESC;` |
+| Sortieren mit LIMIT | `SELECT * FROM employees ORDER BY hire_date DESC LIMIT 10;` |
 
 ### Ergebnisse begrenzen: `LIMIT`
 
-Steuert die Anzahl der zurückgegebenen Datensätze.
+<!-- quick: SELECT * FROM users LIMIT 10; -->
 
-```sql
--- Anzahl der Ergebnisse begrenzen
-SELECT * FROM employees LIMIT 5;
--- Paginierung mit OFFSET
-SELECT * FROM employees
-ORDER BY id LIMIT 10 OFFSET 20;
--- Top N Ergebnisse
-SELECT * FROM employees
-ORDER BY salary DESC LIMIT 5;
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Anzahl der Ergebnisse begrenzen | `SELECT * FROM employees LIMIT 5;` |
+| Paginierung mit OFFSET | `SELECT * FROM employees ORDER BY id LIMIT 10 OFFSET 20;` |
+| Top N Ergebnisse | `SELECT * FROM employees ORDER BY salary DESC LIMIT 5;` |
 
 ## Erweiterte Abfragen
 
 ### Aggregatfunktionen: `COUNT`, `SUM`, `AVG`
 
-Führt Berechnungen für Datengruppen durch.
+<!-- quick: SELECT COUNT(*) FROM users; -->
 
-```sql
--- Datensätze zählen
-SELECT COUNT(*) FROM employees;
--- Summe und Durchschnitt
-SELECT SUM(salary) as total_payroll, AVG(salary) as
-avg_salary
-FROM employees;
--- Gruppenstatistiken
-SELECT department, COUNT(*) as employee_count,
-AVG(salary) as avg_salary
-FROM employees GROUP BY department;
--- Having-Klausel zur Gruppenfilterung
-SELECT department, COUNT(*) as count
-FROM employees
-GROUP BY department
-HAVING COUNT(*) > 5;
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Datensätze zählen | `SELECT COUNT(*) FROM employees;` |
+| Summe und Durchschnitt | `SELECT SUM(salary) as total_payroll, AVG(salary) as avg_salary FROM employees;` |
+| Gruppenstatistiken | `SELECT department, COUNT(*) as employee_count, AVG(salary) as avg_salary FROM employees GROUP BY department;` |
+| Having-Klausel zur Gruppenfilterung | `SELECT department, COUNT(*) as count FROM employees GROUP BY department HAVING COUNT(*) > 5;` |
 
 ### Unterabfragen: Geschachtelte Abfragen
 
-Verwendet Abfragen innerhalb anderer Abfragen für komplexe Operationen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Unterabfrage in der WHERE-Klausel | `SELECT * FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);` |
+| Unterabfrage mit IN | `SELECT * FROM employees WHERE department IN ( SELECT name FROM departments WHERE budget > 100000 );` |
 
 ```sql
 -- Unterabfrage in der WHERE-Klausel
@@ -392,7 +306,12 @@ WHERE salary > (
 
 ### Tabellen-Joins: `JOIN`
 
-Kombiniert Daten aus mehreren Tabellen.
+<!-- quick: SELECT u.name FROM users u JOIN orders o ON u.id = o.user_id; -->
+
+| Aufgabe | Syntax |
+| --- | --- |
+| Inner Join | `SELECT e.name, e.salary, d.department_name FROM employees e INNER JOIN departments d ON e.department = d.id;` |
+| Left Join | `SELECT e.name, d.department_name FROM employees e LEFT JOIN departments d ON e.department = d.id;` |
 
 ```sql
 -- Inner Join
@@ -412,49 +331,26 @@ LEFT JOIN projects p ON e.id = p.employee_id;
 
 ### Fensterfunktionen: Erweiterte Analysen
 
-Führt Berechnungen über zusammengehörige Zeilen durch.
-
-```sql
--- Zeilennummerierung
-SELECT name, salary,
-    ROW_NUMBER() OVER (ORDER BY salary DESC) as rank
-FROM employees;
--- Laufende Summen
-SELECT name, salary,
-    SUM(salary) OVER (ORDER BY hire_date) as
-running_total
-FROM employees;
--- Partitionierung nach Gruppen
-SELECT name, department, salary,
-    AVG(salary) OVER (PARTITION BY department) as
-dept_avg
-FROM employees;
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Zeilennummerierung | `SELECT name, salary, ROW_NUMBER() OVER (ORDER BY salary DESC) as rank FROM employees;` |
+| Laufende Summen | `SELECT name, salary, SUM(salary) OVER (ORDER BY hire_date) as running_total FROM employees;` |
+| Partitionierung nach Gruppen | `SELECT name, department, salary, AVG(salary) OVER (PARTITION BY department) as dept_avg FROM employees;` |
 
 ## Datenbank-Constraints & Integrität
 
 ### Primärschlüssel: `PRIMARY KEY`
 
-Stellt die eindeutige Identifizierung jedes Datensatzes sicher.
-
-```sql
--- Primärschlüssel mit einer Spalte
-CREATE TABLE employees (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100)
-);
--- Zusammengesetzter Primärschlüssel
-CREATE TABLE order_items (
-    order_id INT,
-    product_id INT,
-    quantity INT,
-    PRIMARY KEY (order_id, product_id)
-);
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Primärschlüssel mit einer Spalte | `CREATE TABLE employees ( id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) );` |
+| Zusammengesetzter Primärschlüssel | `CREATE TABLE order_items ( order_id INT, product_id INT, quantity INT, PRIMARY KEY (order_id, product_id) );` |
 
 ### Fremdschlüssel: `FOREIGN KEY`
 
-Erhält die referentielle Integrität zwischen Tabellen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Erhält die referentielle Integrität zwischen Tabellen. | `FOREIGN KEY (user_id) REFERENCES users(id)` |
 
 ```sql
 -- Fremdschlüssel-Constraint hinzufügen
@@ -472,99 +368,60 @@ departments(id);
 
 ### Eindeutigkeits-Constraints: `UNIQUE`
 
-Verhindert doppelte Werte in Spalten.
-
-```sql
--- Eindeutigkeits-Constraint für eine einzelne Spalte
-ALTER TABLE employees
-ADD CONSTRAINT unique_email UNIQUE (email);
--- Zusammengesetzter Eindeutigkeits-Constraint
-ALTER TABLE employees
-ADD CONSTRAINT unique_name_dept UNIQUE (name,
-department);
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Eindeutigkeits-Constraint für eine einzelne Spalte | `ALTER TABLE employees ADD CONSTRAINT unique_email UNIQUE (email);` |
+| Zusammengesetzter Eindeutigkeits-Constraint | `ALTER TABLE employees ADD CONSTRAINT unique_name_dept UNIQUE (name, department);` |
 
 ### Check-Constraints: `CHECK`
 
-Erzwingt Geschäftsregeln und Datenvalidierung.
-
-```sql
--- Einfacher Check-Constraint
-ALTER TABLE employees
-ADD CONSTRAINT check_salary CHECK (salary > 0);
--- Komplexer Check-Constraint
-ALTER TABLE employees
-ADD CONSTRAINT check_age
-CHECK (YEAR(CURDATE()) - YEAR(birth_date) >= 18);
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Einfacher Check-Constraint | `ALTER TABLE employees ADD CONSTRAINT check_salary CHECK (salary > 0);` |
+| Komplexer Check-Constraint | `ALTER TABLE employees ADD CONSTRAINT check_age CHECK (YEAR(CURDATE()) - YEAR(birth_date) >= 18);` |
 
 ## Datenbankleistung & Optimierung
 
 ### Indizes: `CREATE INDEX`
 
-Beschleunigt den Datenabruf durch Datenbankindizes.
-
-```sql
--- Index für eine einzelne Spalte erstellen
-CREATE INDEX idx_employee_name ON
-employees(name);
--- Zusammengesetzter Index
-CREATE INDEX idx_dept_salary ON
-employees(department, salary);
--- Eindeutiger Index
-CREATE UNIQUE INDEX idx_employee_email ON
-employees(email);
--- Tabellenindizes anzeigen
-SHOW INDEX FROM employees;
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Index für eine einzelne Spalte erstellen | `CREATE INDEX idx_employee_name ON employees(name);` |
+| Zusammengesetzter Index | `CREATE INDEX idx_dept_salary ON employees(department, salary);` |
+| Eindeutiger Index | `CREATE UNIQUE INDEX idx_employee_email ON employees(email);` |
+| Tabellenindizes anzeigen | `SHOW INDEX FROM employees;` |
 
 ### Abfrageoptimierung: `EXPLAIN`
 
-Analysiert und optimiert die Abfrageleistung.
-
-```sql
--- Analyse des Abfrageausführungsplans
-EXPLAIN SELECT * FROM employees WHERE salary >
-75000;
--- Detaillierte Analyse
-EXPLAIN ANALYZE SELECT e.name, d.department_name
-FROM employees e
-JOIN departments d ON e.department = d.id;
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Analyse des Abfrageausführungsplans | `EXPLAIN SELECT * FROM employees WHERE salary > 75000;` |
+| Detaillierte Analyse | `EXPLAIN ANALYZE SELECT e.name, d.department_name FROM employees e JOIN departments d ON e.department = d.id;` |
 
 ### Leistungsüberwachung
 
-Überwacht die Datenbankleistung und identifiziert Engpässe.
-
-```sql
--- Laufende Prozesse anzeigen
-SHOW PROCESSLIST;
--- Datenbankstatus anzeigen
-SHOW STATUS LIKE 'Slow_queries';
--- Informationen zum Abfrage-Cache
-SHOW STATUS LIKE 'Qcache%';
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Laufende Prozesse anzeigen | `SHOW PROCESSLIST;` |
+| Datenbankstatus anzeigen | `SHOW STATUS LIKE 'Slow_queries';` |
+| Informationen zum Abfrage-Cache | `SHOW STATUS LIKE 'Qcache%';` |
 
 ### Datenbankwartung
 
-Regelmäßige Wartungsaufgaben für optimale Leistung.
-
-```sql
--- Tabellenoptimierung
-OPTIMIZE TABLE employees;
--- Tabellenstatistiken analysieren
-ANALYZE TABLE employees;
--- Tabellenintegrität prüfen
-CHECK TABLE employees;
--- Tabelle bei Bedarf reparieren
-REPAIR TABLE employees;
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Tabellenoptimierung | `OPTIMIZE TABLE employees;` |
+| Tabellenstatistiken analysieren | `ANALYZE TABLE employees;` |
+| Tabellenintegrität prüfen | `CHECK TABLE employees;` |
+| Tabelle bei Bedarf reparieren | `REPAIR TABLE employees;` |
 
 ## Datenimport/Export
 
 ### Daten importieren: `LOAD DATA`
 
-Importiert Daten aus externen Dateien in Datenbanktabellen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Importiert Daten aus externen Dateien in Datenbanktabellen. | `LOAD DATA LOCAL INFILE 'data.csv' INTO TABLE users FIELDS TERMINATED BY ',';` |
 
 ```sql
 -- Aus CSV-Datei importieren
@@ -580,7 +437,9 @@ INTO TABLE employees (name, email, salary);
 
 ### Daten exportieren: `SELECT INTO`
 
-Exportiert Abfrageergebnisse in externe Dateien.
+| Aufgabe | Syntax |
+| --- | --- |
+| Exportiert Abfrageergebnisse in externe Dateien. | `SELECT * FROM users INTO OUTFILE '/tmp/users.csv' FIELDS TERMINATED BY ',';` |
 
 ```sql
 -- Export in CSV-Datei
@@ -596,22 +455,17 @@ database_name table_name
 
 ### Datenmigration: Zwischen Datenbanken
 
-Verschiebt Daten zwischen verschiedenen Datenbanksystemen.
-
-```sql
--- Tabelle aus bestehender Struktur erstellen
-CREATE TABLE employees_backup LIKE employees;
--- Daten zwischen Tabellen kopieren
-INSERT INTO employees_backup SELECT * FROM
-employees;
--- Migration mit Bedingungen
-INSERT INTO new_employees
-SELECT * FROM old_employees WHERE active = 1;
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Tabelle aus bestehender Struktur erstellen | `CREATE TABLE employees_backup LIKE employees;` |
+| Daten zwischen Tabellen kopieren | `INSERT INTO employees_backup SELECT * FROM employees;` |
+| Migration mit Bedingungen | `INSERT INTO new_employees SELECT * FROM old_employees WHERE active = 1;` |
 
 ### Massenoperationen
 
-Effiziente Handhabung von groß angelegten Datenoperationen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Effiziente Handhabung von groß angelegten Datenoperationen. | `INSERT INTO users (id, name) VALUES (1, 'Ada'), (2, 'Sam');` |
 
 ```sql
 -- Masseneinfügung mit INSERT IGNORE
@@ -627,40 +481,27 @@ department = 'Sales';
 
 ### Benutzerverwaltung: `CREATE USER`
 
-Erstellt und verwaltet Datenbankbenutzerkonten.
-
-```sql
--- Benutzer mit Passwort erstellen
-CREATE USER 'app_user'@'localhost' IDENTIFIED BY
-'secure_password';
--- Benutzer für spezifischen Host erstellen
-CREATE USER 'remote_user'@'192.168.1.%' IDENTIFIED
-BY 'password';
--- Benutzer löschen
-DROP USER 'old_user'@'localhost';
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Benutzer mit Passwort erstellen | `CREATE USER 'app_user'@'localhost' IDENTIFIED BY 'secure_password';` |
+| Benutzer für spezifischen Host erstellen | `CREATE USER 'remote_user'@'192.168.1.%' IDENTIFIED BY 'password';` |
+| Benutzer löschen | `DROP USER 'old_user'@'localhost';` |
 
 ### Berechtigungen: `GRANT` & `REVOKE`
 
-Steuert den Zugriff auf Datenbankobjekte und Operationen.
-
-```sql
--- Spezifische Berechtigungen erteilen
-GRANT SELECT, INSERT ON company_db.employees TO
-'app_user'@'localhost';
--- Alle Berechtigungen erteilen
-GRANT ALL PRIVILEGES ON company_db.* TO
-'admin_user'@'localhost';
--- Berechtigungen entziehen
-REVOKE INSERT ON company_db.employees FROM
-'app_user'@'localhost';
--- Benutzerberechtigungen anzeigen
-SHOW GRANTS FOR 'app_user'@'localhost';
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Spezifische Berechtigungen erteilen | `GRANT SELECT, INSERT ON company_db.employees TO 'app_user'@'localhost';` |
+| Alle Berechtigungen erteilen | `GRANT ALL PRIVILEGES ON company_db.* TO 'admin_user'@'localhost';` |
+| Berechtigungen entziehen | `REVOKE INSERT ON company_db.employees FROM 'app_user'@'localhost';` |
+| Benutzerberechtigungen anzeigen | `SHOW GRANTS FOR 'app_user'@'localhost';` |
 
 ### Datenbankrollen
 
-Organisiert Berechtigungen mithilfe von Datenbankrollen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Rolle erstellen (MySQL 8.0+) | `CREATE ROLE 'app_read_role', 'app_write_role';` |
+| Rolle dem Benutzer zuweisen | `GRANT 'app_read_role' TO 'readonly_user'@'localhost';` |
 
 ```sql
 -- Rolle erstellen (MySQL 8.0+)
@@ -675,7 +516,9 @@ GRANT 'app_read_role' TO 'readonly_user'@'localhost';
 
 ### Schutz vor SQL-Injection
 
-Schutz vor gängigen Sicherheitslücken.
+| Aufgabe | Syntax |
+| --- | --- |
+| Schutz vor gängigen Sicherheitslücken. | `SELECT * FROM users WHERE id = ?;` |
 
 ```sql
 -- Prepared Statements verwenden (Anwendungsebene)
@@ -690,7 +533,9 @@ Schutz vor gängigen Sicherheitslücken.
 
 ### MySQL-Installation
 
-Beliebte Open-Source relationale Datenbank.
+| Aufgabe | Syntax |
+| --- | --- |
+| Beliebte Open-Source relationale Datenbank. | `sudo apt install mysql-server` |
 
 ```bash
 # Ubuntu/Debian
@@ -705,7 +550,9 @@ sudo mysql_secure_installation
 
 ### PostgreSQL-Installation
 
-Fortschrittliche Open-Source relationale Datenbank.
+| Aufgabe | Syntax |
+| --- | --- |
+| Fortschrittliche Open-Source relationale Datenbank. | `sudo apt install postgresql` |
 
 ```bash
 # Ubuntu/Debian
@@ -722,7 +569,10 @@ PASSWORD 'mypassword';
 
 ### SQLite-Einrichtung
 
-Leichtgewichtige, dateibasierte Datenbank.
+| Aufgabe | Syntax |
+| --- | --- |
+| SQLite installieren | `sudo apt install sqlite3` |
+| Datenbankdatei erstellen | `sqlite3 mydatabase.db` |
 
 ```bash
 # SQLite installieren
@@ -740,7 +590,9 @@ sqlite3 mydatabase.db
 
 ### MySQL-Konfiguration
 
-Wichtige MySQL-Konfigurationsparameter.
+| Aufgabe | Syntax |
+| --- | --- |
+| Wichtige MySQL-Konfigurationsparameter. | `SHOW VARIABLES LIKE 'max_connections';` |
 
 ```sql
 -- my.cnf Konfigurationsdatei
@@ -757,7 +609,10 @@ SHOW STATUS LIKE 'Connections';
 
 ### Verbindungsverwaltung
 
-Verbindungen und Pooling verwalten.
+| Aufgabe | Syntax |
+| --- | --- |
+| Aktuelle Verbindungen anzeigen | `SHOW PROCESSLIST;` |
+| Spezifische Verbindung beenden | `KILL CONNECTION 123;` |
 
 ```sql
 -- Aktuelle Verbindungen anzeigen
@@ -771,7 +626,9 @@ SET SESSION interactive_timeout = 600;
 
 ### Backup-Konfiguration
 
-Einrichtung automatisierter Datenbank-Backups.
+| Aufgabe | Syntax |
+| --- | --- |
+| Einrichtung automatisierter Datenbank-Backups. | `mysqldump --single-transaction -u root -p mydb > backup.sql` |
 
 ```bash
 # Automatisiertes Backup-Skript
@@ -785,7 +642,9 @@ backup_$DATE.sql
 
 ### Überwachung & Protokollierung
 
-Überwachung der Datenbankaktivität und Leistung.
+| Aufgabe | Syntax |
+| --- | --- |
+| Überwachung der Datenbankaktivität und Leistung. | `SHOW PROCESSLIST;` |
 
 ```sql
 -- Point-in-Time Recovery Einrichtung
@@ -806,7 +665,10 @@ GROUP BY table_schema;
 
 ### Best Practices für das Schreiben von Abfragen
 
-Schreiben Sie saubere, effiziente und lesbare SQL-Abfragen.
+| Aufgabe | Syntax |
+| --- | --- |
+| Aussagekräftige Tabellenaliase verwenden | `SELECT e.name, d.department_name FROM employees e JOIN departments d ON e.dept_id = d.id;` |
+| Spaltennamen anstelle von SELECT * angeben | `SELECT name, email, salary FROM employees;` |
 
 ```sql
 -- Aussagekräftige Tabellenaliase verwenden
@@ -826,28 +688,19 @@ CURRENT_TIMESTAMP
 
 ### Tipps zur Leistungsoptimierung
 
-Optimieren Sie Abfragen für eine bessere Datenbankleistung.
-
-```sql
--- Indizes für häufig abgefragte Spalten verwenden
-CREATE INDEX idx_employee_dept ON
-employees(department);
--- Ergebnissets begrenzen, wenn möglich
-SELECT name FROM employees WHERE active = 1 LIMIT
-100;
--- EXISTS anstelle von IN für Unterabfragen verwenden
-SELECT * FROM customers c
-WHERE EXISTS (SELECT 1 FROM orders o WHERE
-o.customer_id = c.id);
-```
+| Aufgabe | Syntax |
+| --- | --- |
+| Indizes für häufig abgefragte Spalten verwenden | `CREATE INDEX idx_employee_dept ON employees(department);` |
+| Ergebnissets begrenzen, wenn möglich | `SELECT name FROM employees WHERE active = 1 LIMIT 100;` |
+| EXISTS anstelle von IN für Unterabfragen verwenden | `SELECT * FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id);` |
 
 ## Relevante Links
 
-- <router-link to="/mysql">MySQL Spickzettel</router-link>
-- <router-link to="/postgresql">PostgreSQL Spickzettel</router-link>
-- <router-link to="/sqlite">SQLite Spickzettel</router-link>
-- <router-link to="/mongodb">MongoDB Spickzettel</router-link>
-- <router-link to="/redis">Redis Spickzettel</router-link>
-- <router-link to="/python">Python Spickzettel</router-link>
-- <router-link to="/javascript">JavaScript Spickzettel</router-link>
-- <router-link to="/devops">DevOps Spickzettel</router-link>
+- [MySQL Spickzettel](./mysql.md)
+- [PostgreSQL Spickzettel](./postgresql.md)
+- [SQLite Spickzettel](./sqlite.md)
+- [MongoDB Spickzettel](./mongodb.md)
+- [Redis Spickzettel](./redis.md)
+- [Python Spickzettel](./python.md)
+- [JavaScript Spickzettel](./javascript.md)
+- [DevOps Spickzettel](./devops.md)

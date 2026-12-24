@@ -1,29 +1,28 @@
 ---
+reference: syntax
 title: 'Шпаргалка по NumPy | LabEx'
 description: 'Изучите численные вычисления NumPy с помощью этой исчерпывающей шпаргалки. Краткий справочник по массивам, линейной алгебре, математическим операциям, широковещанию (broadcasting) и научным вычислениям на Python.'
 pdfUrl: '/cheatsheets/pdf/numpy-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Шпаргалка по NumPy
-</base-title>
+# Шпаргалка по NumPy
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ru/learn/numpy">Изучите NumPy с практическими лабораториями</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Изучите числовые вычисления NumPy с помощью практических лабораторий и сценариев из реального мира. LabEx предлагает комплексные курсы по NumPy, охватывающие основные операции с массивами, математические функции, линейную алгебру и оптимизацию производительности. Освойте эффективные числовые вычисления и манипуляции с массивами для рабочих процессов науки о данных.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Изучите NumPy с практическими лабораториями](https://labex.io/ru/learn/numpy)
+>
+> Изучите числовые вычисления NumPy с помощью практических лабораторий и сценариев из реального мира. LabEx предлагает комплексные курсы по NumPy, охватывающие основные операции с массивами, математические функции, линейную алгебру и оптимизацию производительности. Освойте эффективные числовые вычисления и манипуляции с массивами для рабочих процессов науки о данных.
 
 ## Создание и инициализация массивов
 
 ### Из списков: `np.array()`
 
-Создание массивов из списков Python или вложенных списков.
+<!-- quick: np.array([1, 2, 3]) -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| 1D массив из списка | `arr = np.array([1, 2, 3, 4])` |
+| 2D массив из вложенных списков | `arr2d = np.array([[1, 2], [3, 4]])` |
+| Указание типа данных | `arr = np.array([1, 2, 3], dtype=float)` |
+| Массив строк | `arr_str = np.array(['a', 'b', 'c'])` |
 
 ```python
 import numpy as np
@@ -38,24 +37,25 @@ arr = np.array([1, 2, 3], dtype=float)
 arr_str = np.array(['a', 'b', 'c'])
 ```
 
-<BaseQuiz id="numpy-array-1" correct="C">
-  <template #question>
-    What is the main advantage of NumPy arrays over Python lists?
-  </template>
-  
-  <BaseQuizOption value="A">They can store strings</BaseQuizOption>
-  <BaseQuizOption value="B">They are easier to create</BaseQuizOption>
-  <BaseQuizOption value="C" correct>They are faster and more memory-efficient for numerical operations</BaseQuizOption>
-  <BaseQuizOption value="D">They can store mixed data types</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    NumPy arrays are optimized for numerical computations, providing faster operations and more efficient memory usage compared to Python lists, especially for large datasets and mathematical operations.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz numpy-array-1
+What is the main advantage of NumPy arrays over Python lists?
+
+- [ ] They can store strings
+- [ ] They are easier to create
+- [x] They are faster and more memory-efficient for numerical operations
+- [ ] They can store mixed data types
+
+NumPy arrays are optimized for numerical computations, providing faster operations and more efficient memory usage compared to Python lists, especially for large datasets and mathematical operations.
+:::
 
 ### Нули и единицы: `np.zeros()` / `np.ones()`
 
-Создание массивов, заполненных нулями или единицами.
+<!-- quick: np.zeros((2, 3)) -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Массив единиц | `ones = np.ones((2, 3))` |
+| Указание типа данных | `zeros_int = np.zeros(5, dtype=int)` |
 
 ```python
 # Массив нулей
@@ -69,18 +69,19 @@ zeros_int = np.zeros(5, dtype=int)
 
 ### Единичная матрица: `np.eye()` / `np.identity()`
 
-Создание единичных матриц для операций линейной алгебры.
-
-```python
-# Единичная матрица 3x3
-identity = np.eye(3)
-# Альтернативный метод
-identity2 = np.identity(4)
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Единичная матрица 3x3 | `identity = np.eye(3)` |
+| Альтернативный метод | `identity2 = np.identity(4)` |
 
 ### Массивы диапазона: `np.arange()` / `np.linspace()`
 
-Создание массивов с равномерно расположенными значениями.
+<!-- quick: np.arange(0, 10, 2) -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Равномерно расположенные значения | `arr = np.linspace(0, 1, 5)  # 5 значений от 0 до 1` |
+| Включая конечную точку | `arr = np.linspace(0, 10, 11)` |
 
 ```python
 # Похоже на Python range
@@ -94,69 +95,47 @@ arr = np.linspace(0, 10, 11)
 
 ### Случайные массивы: `np.random`
 
-Генерация массивов со случайными значениями.
-
-```python
-# Случайные значения от 0 до 1
-rand = np.random.random((2, 3))
-# Случайные целые числа
-rand_int = np.random.randint(0, 10, size=(3, 3))
-# Нормальное распределение
-normal = np.random.normal(0, 1, size=5)
-# Установка начального числа (seed) для воспроизводимости
-np.random.seed(42)
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Случайные значения от 0 до 1 | `rand = np.random.random((2, 3))` |
+| Случайные целые числа | `rand_int = np.random.randint(0, 10, size=(3, 3))` |
+| Нормальное распределение | `normal = np.random.normal(0, 1, size=5)` |
+| Установка начального числа (seed) для воспроизводимости | `np.random.seed(42)` |
 
 ### Специальные массивы: `np.full()` / `np.empty()`
 
-Создание массивов с определенными значениями или неинициализированных.
-
-```python
-# Заполнение определенным значением
-full_arr = np.full((2, 3), 7)
-# Пустой массив (неинициализированный)
-empty_arr = np.empty((2, 2))
-# По форме существующего массива
-like_arr = np.zeros_like(arr)
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Заполнение определенным значением | `full_arr = np.full((2, 3), 7)` |
+| Пустой массив (неинициализированный) | `empty_arr = np.empty((2, 2))` |
+| По форме существующего массива | `like_arr = np.zeros_like(arr)` |
 
 ## Свойства и структура массива
 
 ### Основные свойства: `shape` / `size` / `ndim`
 
-Получение фундаментальной информации о размерностях и размере массива.
-
-```python
-# Размерности массива (кортеж)
-arr.shape
-# Общее количество элементов
-arr.size
-# Количество измерений
-arr.ndim
-# Тип данных элементов
-arr.dtype
-# Размер каждого элемента в байтах
-arr.itemsize
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Размерности массива (кортеж) | `arr.shape` |
+| Общее количество элементов | `arr.size` |
+| Количество измерений | `arr.ndim` |
+| Тип данных элементов | `arr.dtype` |
+| Размер каждого элемента в байтах | `arr.itemsize` |
 
 ### Информация о массиве: Использование памяти
 
-Получение подробной информации об использовании памяти и структуре массива.
-
-```python
-# Использование памяти в байтах
-arr.nbytes
-# Информация о массиве (для отладки)
-arr.flags
-# Проверка, владеет ли массив своими данными
-arr.owndata
-# Базовый объект (если массив является представлением/view)
-arr.base
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Использование памяти в байтах | `arr.nbytes` |
+| Информация о массиве (для отладки) | `arr.flags` |
+| Проверка, владеет ли массив своими данными | `arr.owndata` |
+| Базовый объект (если массив является представлением/view) | `arr.base` |
 
 ### Типы данных: `astype()`
 
-Эффективное преобразование между различными типами данных.
+| Действие | Синтаксис |
+| --- | --- |
+| Эффективное преобразование между различными типами данных. | `arr.astype(np.float64)` |
 
 ```python
 # Преобразование в другой тип
@@ -172,7 +151,9 @@ arr.astype(np.int16)
 
 ### Базовое индексирование: `arr[index]`
 
-Доступ к отдельным элементам и срезам.
+| Действие | Синтаксис |
+| --- | --- |
+| Доступ к отдельным элементам и срезам. | `arr[1:4]` |
 
 ```python
 # Отдельный элемент
@@ -189,7 +170,11 @@ arr[::-1]  # Обратный массив
 
 ### Булево индексирование: `arr[condition]`
 
-Фильтрация массивов на основе условий.
+<!-- quick: a[a > 0] -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Фильтрация массивов на основе условий. | `a[a > 0]` |
 
 ```python
 # Простое условие
@@ -202,24 +187,23 @@ mask = arr > 3
 filtered = arr[mask]
 ```
 
-<BaseQuiz id="numpy-boolean-1" correct="C">
-  <template #question>
-    What does boolean indexing <code>arr[arr > 5]</code> return?
-  </template>
-  
-  <BaseQuizOption value="A">A boolean array</BaseQuizOption>
-  <BaseQuizOption value="B">The original array</BaseQuizOption>
-  <BaseQuizOption value="C" correct>An array with only elements greater than 5</BaseQuizOption>
-  <BaseQuizOption value="D">An error</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Boolean indexing filters the array, returning only elements where the condition is true. <code>arr[arr > 5]</code> returns a new array containing only values greater than 5.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz numpy-boolean-1
+What does boolean indexing `arr[arr > 5]` return?
+
+- [ ] A boolean array
+- [ ] The original array
+- [x] An array with only elements greater than 5
+- [ ] An error
+
+Boolean indexing filters the array, returning only elements where the condition is true. `arr[arr > 5]` returns a new array containing only values greater than 5.
+:::
 
 ### Расширенное индексирование: Fancy Indexing
 
-Использование массивов индексов для доступа к нескольким элементам.
+| Действие | Синтаксис |
+| --- | --- |
+| 2D индексирование | `arr2d[[0, 1], [1, 2]]  # Элементы (0,1) и (1,2)` |
+| Комбинация с нарезкой | `arr2d[1:, [0, 2]]` |
 
 ```python
 # Индексирование с массивом индексов
@@ -233,22 +217,21 @@ arr2d[1:, [0, 2]]
 
 ### Функция Where: `np.where()`
 
-Условный выбор и замена элементов.
-
-```python
-# Найти индексы, где условие истинно
-indices = np.where(arr > 5)
-# Условная замена
-result = np.where(arr > 5, arr, 0)  # Заменить значения >5 на 0
-# Множественные условия
-result = np.where(arr > 5, 'high', 'low')
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Найти индексы, где условие истинно | `indices = np.where(arr > 5)` |
+| Условная замена | `result = np.where(arr > 5, arr, 0)  # Заменить значения >5 на 0` |
+| Множественные условия | `result = np.where(arr > 5, 'high', 'low')` |
 
 ## Манипуляции и изменение формы массива
 
 ### Изменение формы: `reshape()` / `resize()` / `flatten()`
 
-Изменение размерностей массива с сохранением данных.
+<!-- quick: np.arange(6).reshape(2, 3) -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Изменение размерностей массива с сохранением данных. | `np.arange(6).reshape(2, 3)` |
 
 ```python
 # Изменение формы (создает представление, если возможно)
@@ -261,39 +244,34 @@ arr.flatten()  # Возвращает копию
 arr.ravel()  # Возвращает представление, если возможно
 ```
 
-<BaseQuiz id="numpy-reshape-1" correct="B">
-  <template #question>
-    What does <code>-1</code> mean in <code>arr.reshape(-1, 1)</code>?
-  </template>
-  
-  <BaseQuizOption value="A">It creates an error</BaseQuizOption>
-  <BaseQuizOption value="B" correct>It infers the dimension automatically based on array size</BaseQuizOption>
-  <BaseQuizOption value="C">It creates a 1D array</BaseQuizOption>
-  <BaseQuizOption value="D">It reverses the array</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Using <code>-1</code> in reshape tells NumPy to automatically calculate that dimension based on the array's total size and the other specified dimensions. This is useful when you know one dimension but want NumPy to figure out the other.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz numpy-reshape-1
+What does `-1` mean in `arr.reshape(-1, 1)`?
 
-<BaseQuiz id="numpy-reshape-1" correct="B">
-  <template #question>
-    What does <code>-1</code> mean in <code>arr.reshape(-1, 1)</code>?
-  </template>
-  
-  <BaseQuizOption value="A">It creates an error</BaseQuizOption>
-  <BaseQuizOption value="B" correct>NumPy infers the dimension automatically</BaseQuizOption>
-  <BaseQuizOption value="C">It removes that dimension</BaseQuizOption>
-  <BaseQuizOption value="D">It sets the dimension to 1</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Using <code>-1</code> in reshape tells NumPy to automatically calculate that dimension based on the array's total size and the other specified dimensions. This is useful when you know one dimension but want NumPy to figure out the other.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] It creates an error
+- [x] It infers the dimension automatically based on array size
+- [ ] It creates a 1D array
+- [ ] It reverses the array
+
+Using `-1` in reshape tells NumPy to automatically calculate that dimension based on the array's total size and the other specified dimensions. This is useful when you know one dimension but want NumPy to figure out the other.
+:::
+
+:::quiz numpy-reshape-1
+What does `-1` mean in `arr.reshape(-1, 1)`?
+
+- [ ] It creates an error
+- [x] NumPy infers the dimension automatically
+- [ ] It removes that dimension
+- [ ] It sets the dimension to 1
+
+Using `-1` in reshape tells NumPy to automatically calculate that dimension based on the array's total size and the other specified dimensions. This is useful when you know one dimension but want NumPy to figure out the other.
+:::
 
 ### Транспонирование: `T` / `transpose()`
 
-Обмен осями массива для операций линейной алгебры.
+| Действие | Синтаксис |
+| --- | --- |
+| Простое транспонирование | `arr2d.T` |
+| Для более высоких размерностей | `arr3d.transpose(2, 0, 1)` |
 
 ```python
 # Простое транспонирование
@@ -307,7 +285,11 @@ arr3d.transpose(2, 0, 1)
 
 ### Добавление/удаление элементов
 
-Изменение размера массива путем добавления или удаления элементов.
+| Действие | Синтаксис |
+| --- | --- |
+| Добавить элементы | `np.append(arr, [4, 5])` |
+| Вставить на определенную позицию | `np.insert(arr, 1, 99)` |
+| Удалить элементы | `np.delete(arr, [1, 3])` |
 
 ```python
 # Добавить элементы
@@ -323,7 +305,9 @@ np.tile(arr, 2)
 
 ### Объединение массивов: `concatenate()` / `stack()`
 
-Соединение нескольких массивов вместе.
+| Действие | Синтаксис |
+| --- | --- |
+| Соединение нескольких массивов вместе. | `np.concatenate([a, b], axis=0)` |
 
 ```python
 # Объединение вдоль существующей оси
@@ -339,7 +323,9 @@ np.dstack([arr1, arr2])  # По глубине
 
 ### Основная арифметика: `+`, `-`, `*`, `/`
 
-Поэлементные арифметические операции над массивами.
+| Действие | Синтаксис |
+| --- | --- |
+| Поэлементные арифметические операции над массивами. | `np.add(a, b)` |
 
 ```python
 # Поэлементные операции
@@ -353,7 +339,9 @@ arr1 % 3  # Операция по модулю
 
 ### Универсальные функции (ufuncs)
 
-Применение математических функций к элементам.
+| Действие | Синтаксис |
+| --- | --- |
+| Применение математических функций к элементам. | `np.sqrt(arr)` |
 
 ```python
 # Тригонометрические функции
@@ -371,7 +359,11 @@ np.power(arr, 3)
 
 ### Функции агрегации
 
-Вычисление сводной статистики по размерностям массива.
+<!-- quick: np.mean(a, axis=0) -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Вычисление сводной статистики по размерностям массива. | `np.mean(a, axis=0)` |
 
 ```python
 # Основная статистика
@@ -388,7 +380,9 @@ np.mean(arr2d, axis=1)  # Среднее по столбцам
 
 ### Операции сравнения
 
-Поэлементные сравнения, возвращающие булевы массивы.
+| Действие | Синтаксис |
+| --- | --- |
+| Поэлементные сравнения, возвращающие булевы массивы. | `np.equal(a, b)` |
 
 ```python
 # Операторы сравнения
@@ -407,7 +401,10 @@ np.all(arr > 0)
 
 ### Матричные операции: `np.dot()` / `@`
 
-Выполнение матричного умножения и скалярных произведений.
+| Действие | Синтаксис |
+| --- | --- |
+| Поэлементное умножение | `A * B` |
+| Матричная степень | `np.linalg.matrix_power(A, 3)` |
 
 ```python
 # Матричное умножение
@@ -421,50 +418,38 @@ np.linalg.matrix_power(A, 3)
 
 ### Разложения: `np.linalg`
 
-Разложения матриц для расширенных вычислений.
-
-```python
-# Собственные значения и собственные векторы
-eigenvals, eigenvecs = np.linalg.eig(A)
-# Сингулярное разложение (SVD)
-U, s, Vt = np.linalg.svd(A)
-# QR-разложение
-Q, R = np.linalg.qr(A)
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Собственные значения и собственные векторы | `eigenvals, eigenvecs = np.linalg.eig(A)` |
+| Сингулярное разложение (SVD) | `U, s, Vt = np.linalg.svd(A)` |
+| QR-разложение | `Q, R = np.linalg.qr(A)` |
 
 ### Свойства матрицы
 
-Вычисление важных характеристик матрицы.
-
-```python
-# Определитель
-np.linalg.det(A)
-# Обратная матрица
-np.linalg.inv(A)
-# Псевдообратная матрица
-np.linalg.pinv(A)
-# Ранг матрицы
-np.linalg.matrix_rank(A)
-# След (сумма диагонали)
-np.trace(A)
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Определитель | `np.linalg.det(A)` |
+| Обратная матрица | `np.linalg.inv(A)` |
+| Псевдообратная матрица | `np.linalg.pinv(A)` |
+| Ранг матрицы | `np.linalg.matrix_rank(A)` |
+| След (сумма диагонали) | `np.trace(A)` |
 
 ### Решение линейных систем: `np.linalg.solve()`
 
-Решение систем линейных уравнений.
-
-```python
-# Решить Ax = b
-x = np.linalg.solve(A, b)
-# Решение методом наименьших квадратов
-x = np.linalg.lstsq(A, b, rcond=None)[0]
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Решить Ax = b | `x = np.linalg.solve(A, b)` |
+| Решение методом наименьших квадратов | `x = np.linalg.lstsq(A, b, rcond=None)[0]` |
 
 ## Ввод/вывод массивов
 
 ### Бинарный формат NumPy: `np.save()` / `np.load()`
 
-Эффективный бинарный формат для массивов NumPy.
+| Действие | Синтаксис |
+| --- | --- |
+| Сохранить один массив | `np.save('array.npy', arr)` |
+| Загрузить массив | `loaded_arr = np.load('array.npy')` |
+| Сохранить несколько массивов | `np.savez('arrays.npz', a=arr1, b=arr2)` |
 
 ```python
 # Сохранить один массив
@@ -480,47 +465,33 @@ arr1_loaded = data['a']
 
 ### Текстовые файлы: `np.loadtxt()` / `np.savetxt()`
 
-Чтение и запись массивов в виде текстовых файлов.
-
-```python
-# Загрузить из CSV/текстового файла
-arr = np.loadtxt('data.csv', delimiter=',')
-# Пропустить строку заголовка
-arr = np.loadtxt('data.csv', delimiter=',', skiprows=1)
-# Сохранить в текстовый файл
-np.savetxt('output.csv', arr, delimiter=',', fmt='%.2f')
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Загрузить из CSV/текстового файла | `arr = np.loadtxt('data.csv', delimiter=',')` |
+| Пропустить строку заголовка | `arr = np.loadtxt('data.csv', delimiter=',', skiprows=1)` |
+| Сохранить в текстовый файл | `np.savetxt('output.csv', arr, delimiter=',', fmt='%.2f')` |
 
 ### CSV со структурированными данными: `np.genfromtxt()`
 
-Расширенное чтение текстовых файлов с обработкой пропущенных данных.
-
-```python
-# Обработка пропущенных значений
-arr = np.genfromtxt('data.csv', delimiter=',',
-                    missing_values='N/A', filling_values=0)
-# Именованные столбцы
-data = np.genfromtxt('data.csv', delimiter=',',
-                     names=True, dtype=None)
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Обработка пропущенных значений | `arr = np.genfromtxt('data.csv', delimiter=',', missing_values='N/A', filling_values=0)` |
+| Именованные столбцы | `data = np.genfromtxt('data.csv', delimiter=',', names=True, dtype=None)` |
 
 ### Отображение памяти: `np.memmap()`
 
-Работа с массивами, слишком большими для размещения в памяти.
-
-```python
-# Создание массива с отображением памяти
-mmap_arr = np.memmap('large_array.dat', dtype='float32',
-                     mode='w+', shape=(1000000,))
-# Доступ как к обычному массиву, но хранится на диске
-mmap_arr[0:10] = np.random.random(10)
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Создание массива с отображением памяти | `mmap_arr = np.memmap('large_array.dat', dtype='float32', mode='w+', shape=(1000000,))` |
+| Доступ как к обычному массиву, но хранится на диске | `mmap_arr[0:10] = np.random.random(10)` |
 
 ## Производительность и вещание (Broadcasting)
 
 ### Правила вещания (Broadcasting)
 
-Понимание того, как NumPy обрабатывает операции над массивами разной формы.
+| Действие | Синтаксис |
+| --- | --- |
+| Понимание того, как NumPy обрабатывает операции над массивами разной формы. | `arr + np.array([1, 2, 3])` |
 
 ```python
 # Примеры вещания
@@ -534,7 +505,9 @@ arr * 2  # Умножает все элементы на 2
 
 ### Векторизованные операции
 
-Использование встроенных функций NumPy вместо циклов Python.
+| Действие | Синтаксис |
+| --- | --- |
+| Использование встроенных функций NumPy вместо циклов Python. | `arr * 2` |
 
 ```python
 # Вместо циклов используйте векторизованные операции
@@ -553,7 +526,9 @@ result = vec_func(arr)
 
 ### Оптимизация памяти
 
-Методы для эффективного использования памяти с большими массивами.
+| Действие | Синтаксис |
+| --- | --- |
+| Методы для эффективного использования памяти с большими массивами. | `arr.astype(np.float32)` |
 
 ```python
 # Использование подходящих типов данных
@@ -568,7 +543,9 @@ view.base is arr  # True для представления
 
 ### Советы по производительности
 
-Лучшие практики для быстрого кода NumPy.
+| Действие | Синтаксис |
+| --- | --- |
+| Лучшие практики для быстрого кода NumPy. | `np.sum(arr, axis=0)` |
 
 ```python
 # Используйте операции на месте, когда это возможно
@@ -584,37 +561,27 @@ result = ((arr + 1) * 2) ** 2
 
 ### Базовые случайные числа: `np.random`
 
-Генерация случайных чисел из различных распределений.
-
-```python
-# Случайные числа с плавающей точкой [0, 1)
-np.random.random(5)
-# Случайные целые числа
-np.random.randint(0, 10, size=5)
-# Нормальное распределение
-np.random.normal(mu=0, sigma=1, size=5)
-# Равномерное распределение
-np.random.uniform(-1, 1, size=5)
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Случайные числа с плавающей точкой [0, 1) | `np.random.random(5)` |
+| Случайные целые числа | `np.random.randint(0, 10, size=5)` |
+| Нормальное распределение | `np.random.normal(mu=0, sigma=1, size=5)` |
+| Равномерное распределение | `np.random.uniform(-1, 1, size=5)` |
 
 ### Выборка: `choice()` / `shuffle()`
 
-Выборка из существующих данных или перестановка массивов.
-
-```python
-# Случайный выбор из массива
-np.random.choice(arr, size=3)
-# Без замены
-np.random.choice(arr, size=3, replace=False)
-# Перемешать массив на месте
-np.random.shuffle(arr)
-# Случайная перестановка
-np.random.permutation(arr)
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Случайный выбор из массива | `np.random.choice(arr, size=3)` |
+| Без замены | `np.random.choice(arr, size=3, replace=False)` |
+| Перемешать массив на месте | `np.random.shuffle(arr)` |
+| Случайная перестановка | `np.random.permutation(arr)` |
 
 ### Начальные числа (Seeds) и Генераторы
 
-Управление случайностью для воспроизводимых результатов.
+| Действие | Синтаксис |
+| --- | --- |
+| Управление случайностью для воспроизводимых результатов. | `rng = np.random.default_rng(42)` |
 
 ```python
 # Установка начального числа для воспроизводимости
@@ -630,7 +597,9 @@ rng.normal(0, 1, size=5)
 
 ### Описательная статистика
 
-Основные статистические меры центральной тенденции и разброса.
+| Действие | Синтаксис |
+| --- | --- |
+| Основные статистические меры центральной тенденции и разброса. | `np.mean(arr)` |
 
 ```python
 # Центральная тенденция
@@ -647,95 +616,65 @@ np.quantile(arr, [0.25, 0.5, 0.75])
 
 ### Корреляция и ковариация
 
-Измерение взаимосвязей между переменными.
-
-```python
-# Коэффициент корреляции
-np.corrcoef(x, y)
-# Ковариация
-np.cov(x, y)
-# Кросс-корреляция
-np.correlate(x, y, mode='full')
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Коэффициент корреляции | `np.corrcoef(x, y)` |
+| Ковариация | `np.cov(x, y)` |
+| Кросс-корреляция | `np.correlate(x, y, mode='full')` |
 
 ### Гистограмма и биннинг
 
-Анализ распределения данных и создание интервалов (бинов).
-
-```python
-# Гистограмма
-counts, bins = np.histogram(arr, bins=10)
-# 2D гистограмма
-H, xedges, yedges = np.histogram2d(x, y, bins=10)
-# Дигитализация (присвоение индексов интервалов)
-bin_indices = np.digitize(arr, bins)
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Гистограмма | `counts, bins = np.histogram(arr, bins=10)` |
+| 2D гистограмма | `H, xedges, yedges = np.histogram2d(x, y, bins=10)` |
+| Дигитализация (присвоение индексов интервалов) | `bin_indices = np.digitize(arr, bins)` |
 
 ### Специальные статистические функции
 
-Расширенные статистические вычисления.
-
-```python
-# Взвешенная статистика
-np.average(arr, weights=weights)
-# Уникальные значения и их количество
-unique_vals, counts = np.unique(arr, return_counts=True)
-# Bincount (для целочисленных массивов)
-np.bincount(int_arr)
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Взвешенная статистика | `np.average(arr, weights=weights)` |
+| Уникальные значения и их количество | `unique_vals, counts = np.unique(arr, return_counts=True)` |
+| Bincount (для целочисленных массивов) | `np.bincount(int_arr)` |
 
 ## Установка и настройка NumPy
 
 ### Pip: `pip install numpy`
 
-Стандартный установщик пакетов Python.
-
-```bash
-# Установить NumPy
-pip install numpy
-# Обновить до последней версии
-pip install numpy --upgrade
-# Установить конкретную версию
-pip install numpy==1.21.0
-# Показать информацию о пакете
-pip show numpy
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Установить NumPy | `pip install numpy` |
+| Обновить до последней версии | `pip install numpy --upgrade` |
+| Установить конкретную версию | `pip install numpy==1.21.0` |
+| Показать информацию о пакете | `pip show numpy` |
 
 ### Conda: `conda install numpy`
 
-Менеджер пакетов для сред Anaconda/Miniconda.
-
-```bash
-# Установить NumPy в текущей среде
-conda install numpy
-# Обновить NumPy
-conda update numpy
-# Установить из conda-forge
-conda install -c conda-forge numpy
-# Создать среду с NumPy
-conda create -n myenv numpy
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Установить NumPy в текущей среде | `conda install numpy` |
+| Обновить NumPy | `conda update numpy` |
+| Установить из conda-forge | `conda install -c conda-forge numpy` |
+| Создать среду с NumPy | `conda create -n myenv numpy` |
 
 ### Проверка установки и импорт
 
-Проверка установки NumPy и стандартный импорт.
-
-```python
-# Стандартный импорт
-import numpy as np
-# Проверить версию
-print(np.__version__)
-# Проверить информацию о сборке
-np.show_config()
-# Настроить параметры вывода
-np.set_printoptions(precision=2, suppress=True)
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Стандартный импорт | `import numpy as np` |
+| Проверить версию | `print(np.__version__)` |
+| Проверить информацию о сборке | `np.show_config()` |
+| Настроить параметры вывода | `np.set_printoptions(precision=2, suppress=True)` |
 
 ## Расширенные возможности
 
 ### Структурированные массивы
 
-Массивы с именованными полями для сложных структур данных.
+| Действие | Синтаксис |
+| --- | --- |
+| Определить структурированный тип данных | `dt = np.dtype([('name', 'U10'), ('age', 'i4'), ('weight', 'f4')])` |
+| Создать структурированный массив | `people = np.array([('Alice', 25, 55.0), ('Bob', 30, 70.5)], dtype=dt)` |
 
 ```python
 # Определить структурированный тип данных
@@ -749,51 +688,34 @@ people['age']
 
 ### Маскированные массивы: `np.ma`
 
-Обработка массивов с отсутствующими или недействительными данными.
-
-```python
-# Создать маскированный массив
-masked_arr = np.ma.array([1, 2, 3, 4, 5], mask=[0, 0, 1, 0, 0])
-# Операции игнорируют маскированные значения
-np.ma.mean(masked_arr)
-# Заполнить маскированные значения
-filled = masked_arr.filled(0)
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Создать маскированный массив | `masked_arr = np.ma.array([1, 2, 3, 4, 5], mask=[0, 0, 1, 0, 0])` |
+| Операции игнорируют маскированные значения | `np.ma.mean(masked_arr)` |
+| Заполнить маскированные значения | `filled = masked_arr.filled(0)` |
 
 ### Полиномы: `np.poly1d`
 
-Работа с полиномиальными выражениями и операциями.
-
-```python
-# Создать полином (коэффициенты в порядке убывания степени)
-p = np.poly1d([1, -2, 1])  # x² - 2x + 1
-# Оценить полином
-p(5)  # Оценить при x=5
-# Найти корни
-np.roots([1, -2, 1])
-# Полиномиальная подгонка
-coeff = np.polyfit(x, y, degree=2)
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Создать полином (коэффициенты в порядке убывания степени) | `p = np.poly1d([1, -2, 1])  # x² - 2x + 1` |
+| Оценить полином | `p(5)  # Оценить при x=5` |
+| Найти корни | `np.roots([1, -2, 1])` |
+| Полиномиальная подгонка | `coeff = np.polyfit(x, y, degree=2)` |
 
 ### Быстрое преобразование Фурье: `np.fft`
 
-Анализ частотной области и обработка сигналов.
-
-```python
-# 1D БПФ
-fft_result = np.fft.fft(signal)
-# Частоты
-freqs = np.fft.fftfreq(len(signal))
-# Обратное БПФ
-reconstructed = np.fft.ifft(fft_result)
-# 2D БПФ для изображений
-fft2d = np.fft.fft2(image)
-```
+| Действие | Синтаксис |
+| --- | --- |
+| 1D БПФ | `fft_result = np.fft.fft(signal)` |
+| Частоты | `freqs = np.fft.fftfreq(len(signal))` |
+| Обратное БПФ | `reconstructed = np.fft.ifft(fft_result)` |
+| 2D БПФ для изображений | `fft2d = np.fft.fft2(image)` |
 
 ## Связанные ссылки
 
-- <router-link to="/python">Шпаргалка по Python</router-link>
-- <router-link to="/pandas">Шпаргалка по Pandas</router-link>
-- <router-link to="/matplotlib">Шпаргалка по Matplotlib</router-link>
-- <router-link to="/sklearn">Шпаргалка по scikit-learn</router-link>
-- <router-link to="/datascience">Шпаргалка по науке о данных</router-link>
+- [Шпаргалка по Python](./python.md)
+- [Шпаргалка по Pandas](./pandas.md)
+- [Шпаргалка по Matplotlib](./matplotlib.md)
+- [Шпаргалка по scikit-learn](./sklearn.md)
+- [Шпаргалка по науке о данных](./datascience.md)

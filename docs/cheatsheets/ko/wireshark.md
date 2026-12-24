@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: '와이어샤크 치트 시트 | LabEx'
 description: '이 포괄적인 치트 시트로 와이어샤크 네트워크 분석을 배우세요. 패킷 캡처, 네트워크 프로토콜 분석, 트래픽 검사, 문제 해결 및 네트워크 보안 모니터링을 위한 빠른 참조 가이드입니다.'
 pdfUrl: '/cheatsheets/pdf/wireshark-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Wireshark 치트 시트
-</base-title>
+# Wireshark 치트 시트
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ko/learn/wireshark">핸즈온 실습으로 Wireshark 배우기</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-핸즈온 실습과 실제 시나리오를 통해 Wireshark 네트워크 패킷 분석을 학습하세요. LabEx 는 필수 패킷 캡처, 디스플레이 필터, 프로토콜 분석, 네트워크 문제 해결 및 보안 모니터링을 다루는 포괄적인 Wireshark 과정을 제공합니다. 네트워크 트래픽 분석 및 패킷 검사 기술을 마스터하세요.
-</base-disclaimer-content>
-</base-disclaimer>
+> [핸즈온 실습으로 Wireshark 배우기](https://labex.io/ko/learn/wireshark)
+>
+> 핸즈온 실습과 실제 시나리오를 통해 Wireshark 네트워크 패킷 분석을 학습하세요. LabEx 는 필수 패킷 캡처, 디스플레이 필터, 프로토콜 분석, 네트워크 문제 해결 및 보안 모니터링을 다루는 포괄적인 Wireshark 과정을 제공합니다. 네트워크 트래픽 분석 및 패킷 검사 기술을 마스터하세요.
 
 ## 캡처 필터 & 트래픽 캡처
 
@@ -36,20 +28,16 @@ dst host 192.168.1.100
 net 192.168.1.0/24
 ```
 
-<BaseQuiz id="wireshark-filter-1" correct="A">
-  <template #question>
-    Wireshark 에서 <code>host 192.168.1.100</code> 필터는 무엇을 필터링합니까?
-  </template>
-  
-  <BaseQuizOption value="A" correct>192.168.1.100 으로 들어오거나 나가는 모든 트래픽</BaseQuizOption>
-  <BaseQuizOption value="B">192.168.1.100 에서 나가는 트래픽만</BaseQuizOption>
-  <BaseQuizOption value="C">192.168.1.100 으로 들어오는 트래픽만</BaseQuizOption>
-  <BaseQuizOption value="D">192.168.1.100 포트의 트래픽</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>host</code> 필터는 지정된 IP 주소가 소스 또는 목적지인 모든 트래픽을 캡처합니다. 소스 전용 필터링은 <code>src host</code>를, 목적지 전용 필터링은 <code>dst host</code>를 사용합니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz wireshark-filter-1
+Wireshark 에서 `host 192.168.1.100` 필터는 무엇을 필터링합니까?
+
+- [x] 192.168.1.100 으로 들어오거나 나가는 모든 트래픽
+- [ ] 192.168.1.100 에서 나가는 트래픽만
+- [ ] 192.168.1.100 으로 들어오는 트래픽만
+- [ ] 192.168.1.100 포트의 트래픽
+
+`host` 필터는 지정된 IP 주소가 소스 또는 목적지인 모든 트래픽을 캡처합니다. 소스 전용 필터링은 `src host`를, 목적지 전용 필터링은 `dst host`를 사용합니다.
+:::
 
 ### 포트 필터링
 
@@ -68,20 +56,16 @@ port 53
 portrange 1000-2000
 ```
 
-<BaseQuiz id="wireshark-port-1" correct="D">
-  <template #question>
-    Wireshark 에서 <code>port 80</code> 필터는 무엇을 필터링합니까?
-  </template>
-  
-  <BaseQuizOption value="A">HTTP 요청만</BaseQuizOption>
-  <BaseQuizOption value="B">HTTP 응답만</BaseQuizOption>
-  <BaseQuizOption value="C">TCP 패킷만</BaseQuizOption>
-  <BaseQuizOption value="D" correct>포트 80 의 모든 트래픽 (소스 및 목적지 모두)</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>port</code> 필터는 포트 80 이 소스 포트 또는 목적지 포트인 모든 트래픽을 캡처합니다. 이는 HTTP 요청 및 응답뿐만 아니라 포트 80 을 사용하는 모든 트래픽을 포함합니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz wireshark-port-1
+Wireshark 에서 `port 80` 필터는 무엇을 필터링합니까?
+
+- [ ] HTTP 요청만
+- [ ] HTTP 응답만
+- [ ] TCP 패킷만
+- [x] 포트 80 의 모든 트래픽 (소스 및 목적지 모두)
+
+`port` 필터는 포트 80 이 소스 포트 또는 목적지 포트인 모든 트래픽을 캡처합니다. 이는 HTTP 요청 및 응답뿐만 아니라 포트 80 을 사용하는 모든 트래픽을 포함합니다.
+:::
 
 ### 프로토콜 필터링
 
@@ -113,20 +97,16 @@ host 192.168.1.100 and host 192.168.1.200
 port 80 or port 443
 ```
 
-<BaseQuiz id="wireshark-advanced-1" correct="B">
-  <template #question>
-    <code>tcp and not port 22</code> 필터는 무엇을 캡처합니까?
-  </template>
-  
-  <BaseQuizOption value="A">SSH 트래픽만</BaseQuizOption>
-  <BaseQuizOption value="B" correct>SSH (포트 22) 를 제외한 모든 TCP 트래픽</BaseQuizOption>
-  <BaseQuizOption value="C">포트 22 의 UDP 트래픽</BaseQuizOption>
-  <BaseQuizOption value="D">모든 네트워크 트래픽</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    이 필터는 모든 TCP 트래픽을 캡처하지만 포트 22(SSH) 는 제외합니다. <code>and not</code> 연산자는 지정된 포트를 제외하면서 나머지 모든 TCP 트래픽을 유지합니다.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz wireshark-advanced-1
+`tcp and not port 22` 필터는 무엇을 캡처합니까?
+
+- [ ] SSH 트래픽만
+- [x] SSH (포트 22) 를 제외한 모든 TCP 트래픽
+- [ ] 포트 22 의 UDP 트래픽
+- [ ] 모든 네트워크 트래픽
+
+이 필터는 모든 TCP 트래픽을 캡처하지만 포트 22(SSH) 는 제외합니다. `and not` 연산자는 지정된 포트를 제외하면서 나머지 모든 TCP 트래픽을 유지합니다.
+:::
 
 ### 인터페이스 선택
 
@@ -766,11 +746,11 @@ bootp.option.dhcp == 1 or bootp.option.dhcp == 2
 
 ## 관련 링크
 
-- <router-link to="/nmap">Nmap 치트 시트</router-link>
-- <router-link to="/cybersecurity">사이버 보안 치트 시트</router-link>
-- <router-link to="/kali">Kali Linux 치트 시트</router-link>
-- <router-link to="/linux">Linux 치트 시트</router-link>
-- <router-link to="/shell">Shell 치트 시트</router-link>
-- <router-link to="/network">네트워크 치트 시트</router-link>
-- <router-link to="/devops">DevOps 치트 시트</router-link>
-- <router-link to="/docker">Docker 치트 시트</router-link>
+- [Nmap 치트 시트](./nmap.md)
+- [사이버 보안 치트 시트](./cybersecurity.md)
+- [Kali Linux 치트 시트](./kali.md)
+- [Linux 치트 시트](./linux.md)
+- [Shell 치트 시트](./shell.md)
+- [네트워크 치트 시트](./linux.md#네트워크-작업)
+- [DevOps 치트 시트](./devops.md)
+- [Docker 치트 시트](./docker.md)

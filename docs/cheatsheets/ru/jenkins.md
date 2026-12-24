@@ -1,29 +1,23 @@
 ---
+reference: commands
 title: 'Шпаргалка по Jenkins | LabEx'
 description: 'Изучите CI/CD Jenkins с помощью этой исчерпывающей шпаргалки. Краткий справочник по конвейерам Jenkins, заданиям, плагинам, автоматизации, непрерывной интеграции и рабочим процессам DevOps.'
 pdfUrl: '/cheatsheets/pdf/jenkins-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Шпаргалка по Jenkins
-</base-title>
+# Шпаргалка по Jenkins
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ru/learn/jenkins">Изучите Jenkins с практическими лабораторными работами</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Изучите автоматизацию CI/CD с помощью Jenkins через практические лабораторные работы и сценарии из реального мира. LabEx предлагает комплексные курсы по Jenkins, охватывающие основные операции, создание конвейеров, управление плагинами, автоматизацию сборки и продвинутые методы. Освойте Jenkins для создания эффективных конвейеров непрерывной интеграции и развертывания для современной разработки программного обеспечения.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Изучите Jenkins с практическими лабораторными работами](https://labex.io/ru/learn/jenkins)
+>
+> Изучите автоматизацию CI/CD с помощью Jenkins через практические лабораторные работы и сценарии из реального мира. LabEx предлагает комплексные курсы по Jenkins, охватывающие основные операции, создание конвейеров, управление плагинами, автоматизацию сборки и продвинутые методы. Освойте Jenkins для создания эффективных конвейеров непрерывной интеграции и развертывания для современной разработки программного обеспечения.
 
 ## Установка и Настройка
 
 ### Установка на Linux
 
-Установка Jenkins в системах Ubuntu/Debian.
+| Команда | Действие |
+| --- | --- |
+| `systemctl status jenkins` | Установка Jenkins в системах Ubuntu/Debian. |
 
 ```bash
 # Обновить менеджер пакетов и установить Java
@@ -46,7 +40,11 @@ sudo systemctl enable jenkins
 
 ### Windows и macOS
 
-Установка Jenkins с помощью установщиков или менеджеров пакетов.
+| Команда | Действие |
+| --- | --- |
+| `choco install jenkins` | Или использовать Chocolatey |
+| `brew install jenkins-lts` | macOS: Использовать Homebrew |
+| `brew services start jenkins-lts` | Запустить службу Jenkins |
 
 ```bash
 # Windows: Загрузить установщик Jenkins с jenkins.io
@@ -62,7 +60,10 @@ brew services start jenkins-lts
 
 ### Настройка после установки
 
-Первоначальная конфигурация и разблокировка Jenkins.
+| Команда | Действие |
+| --- | --- |
+| `sudo cat /var/lib/jenkins/secrets/initialAdminPassword` | Получить начальный пароль администратора |
+| `docker exec jenkins_container cat /var/jenkins_home/secrets/initialAdminPassword` | Или для установок Docker |
 
 ```bash
 # Получить начальный пароль администратора
@@ -77,7 +78,10 @@ docker exec jenkins_container cat /var/jenkins_home/secrets/initialAdminPassword
 
 ### Первоначальная настройка
 
-Завершение мастера настройки и создание учетной записи администратора.
+| Команда | Действие |
+| --- | --- |
+| `sudo systemctl status jenkins` | Проверить, что Jenkins запущен |
+| `sudo journalctl -u jenkins.service` | Проверить логи Jenkins при необходимости |
 
 ```bash
 # После разблокировки Jenkins:
@@ -95,18 +99,14 @@ sudo journalctl -u jenkins.service
 
 ### Доступ к Jenkins: Веб-интерфейс и Настройка CLI
 
-Доступ к Jenkins через браузер и настройка инструментов CLI.
+<!-- quick: http://localhost:8080 -->
 
-```bash
-# Доступ к веб-интерфейсу Jenkins
-http://localhost:8080
-# Скачать Jenkins CLI
-wget http://localhost:8080/jnlpJars/jenkins-cli.jar
-# Проверить соединение CLI
-java -jar jenkins-cli.jar -s http://localhost:8080 help
-# Показать доступные команды
-java -jar jenkins-cli.jar -s http://localhost:8080 help
-```
+| Команда | Действие |
+| --- | --- |
+| `http://localhost:8080` | Доступ к веб-интерфейсу Jenkins |
+| `wget http://localhost:8080/jnlpJars/jenkins-cli.jar` | Скачать Jenkins CLI |
+| `java -jar jenkins-cli.jar -s http://localhost:8080 help` | Проверить соединение CLI |
+| `java -jar jenkins-cli.jar -s http://localhost:8080 help` | Показать доступные команды |
 
 ### Создание Задания: `create-job` / Веб-интерфейс
 
@@ -125,52 +125,40 @@ java -jar jenkins-cli.jar -auth user:token create-job my-job < job-config.xml
 
 ### Список Заданий: `list-jobs`
 
-Просмотр всех настроенных заданий в Jenkins.
-
-```bash
-# Показать все задания
-java -jar jenkins-cli.jar -auth user:token list-jobs
-# Показать задания, соответствующие шаблону
-java -jar jenkins-cli.jar -auth user:token list-jobs "*test*"
-# Получить конфигурацию задания
-java -jar jenkins-cli.jar -auth user:token get-job my-job > job-config.xml
-```
+| Команда | Действие |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth user:token list-jobs` | Показать все задания |
+| `java -jar jenkins-cli.jar -auth user:token list-jobs "*test*"` | Показать задания, соответствующие шаблону |
+| `java -jar jenkins-cli.jar -auth user:token get-job my-job > job-config.xml` | Получить конфигурацию задания |
 
 ## Управление Заданиями
 
 ### Сборка Заданий: `build`
 
-Запуск и управление сборками заданий.
+| Команда | Действие |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth user:token build my-job` | Собрать задание |
+| `java -jar jenkins-cli.jar -auth user:token build my-job -p PARAM=value` | Собрать с параметрами |
+| `java -jar jenkins-cli.jar -auth user:token build my-job -s -v` | Собрать и дождаться завершения |
+| `java -jar jenkins-cli.jar -auth user:token build my-job -f` | Собрать и следить за выводом консоли |
 
-```bash
-# Собрать задание
-java -jar jenkins-cli.jar -auth user:token build my-job
-# Собрать с параметрами
-java -jar jenkins-cli.jar -auth user:token build my-job -p PARAM=value
-# Собрать и дождаться завершения
-java -jar jenkins-cli.jar -auth user:token build my-job -s -v
-# Собрать и следить за выводом консоли
-java -jar jenkins-cli.jar -auth user:token build my-job -f
-```
+:::quiz jenkins-build-1
+Что делает флаг `-s` в команде `jenkins-cli.jar build my-job -s`?
 
-<BaseQuiz id="jenkins-build-1" correct="B">
-  <template #question>
-    Что делает флаг <code>-s</code> в команде <code>jenkins-cli.jar build my-job -s</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Пропускает сборку</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Ожидает завершения сборки (синхронно)</BaseQuizOption>
-  <BaseQuizOption value="C">Показывает статус сборки</BaseQuizOption>
-  <BaseQuizOption value="D">Останавливает сборку</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Флаг <code>-s</code> делает команду сборки синхронной, то есть она ждет завершения сборки перед возвратом. Без него команда возвращается немедленно после запуска сборки.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Пропускает сборку
+- [x] Ожидает завершения сборки (синхронно)
+- [ ] Показывает статус сборки
+- [ ] Останавливает сборку
+
+Флаг `-s` делает команду сборки синхронной, то есть она ждет завершения сборки перед возвратом. Без него команда возвращается немедленно после запуска сборки.
+:::
 
 ### Управление Заданиями: `enable-job` / `disable-job`
 
-Включение или отключение заданий.
+| Команда | Действие |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth user:token enable-job my-job` | Включить задание |
+| `java -jar jenkins-cli.jar -auth user:token disable-job my-job` | Отключить задание |
 
 ```bash
 # Включить задание
@@ -182,20 +170,16 @@ java -jar jenkins-cli.jar -auth user:token disable-job my-job
 # Искать кнопку "Disable/Enable" (Отключить/Включить)
 ```
 
-<BaseQuiz id="jenkins-job-control-1" correct="B">
-  <template #question>
-    Что происходит, когда вы отключаете задание Jenkins?
-  </template>
-  
-  <BaseQuizOption value="A">Задание удаляется навсегда</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Конфигурация задания сохраняется, но оно не будет запускаться автоматически</BaseQuizOption>
-  <BaseQuizOption value="C">Задание перемещается в другую папку</BaseQuizOption>
-  <BaseQuizOption value="D">Удаляется вся история сборок</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Отключение задания предотвращает его автоматический запуск (запланированные сборки, триггеры и т. д.), но сохраняет конфигурацию задания и историю сборок. Вы можете включить его позже.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz jenkins-job-control-1
+Что происходит, когда вы отключаете задание Jenkins?
+
+- [ ] Задание удаляется навсегда
+- [x] Конфигурация задания сохраняется, но оно не будет запускаться автоматически
+- [ ] Задание перемещается в другую папку
+- [ ] Удаляется вся история сборок
+
+Отключение задания предотвращает его автоматический запуск (запланированные сборки, триггеры и т. д.), но сохраняет конфигурацию задания и историю сборок. Вы можете включить его позже.
+:::
 
 ### Удаление Задания: `delete-job`
 
@@ -212,37 +196,30 @@ done
 
 ### Вывод Консоли: `console`
 
-Просмотр логов сборки и вывода консоли.
+| Команда | Действие |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth user:token console my-job` | Посмотреть вывод консоли последней сборки |
+| `java -jar jenkins-cli.jar -auth user:token console my-job 15` | Посмотреть вывод консоли для конкретного номера сборки |
+| `java -jar jenkins-cli.jar -auth user:token console my-job -f` | Следить за выводом консоли в реальном времени |
 
-```bash
-# Посмотреть вывод консоли последней сборки
-java -jar jenkins-cli.jar -auth user:token console my-job
-# Посмотреть вывод консоли для конкретного номера сборки
-java -jar jenkins-cli.jar -auth user:token console my-job 15
-# Следить за выводом консоли в реальном времени
-java -jar jenkins-cli.jar -auth user:token console my-job -f
-```
+:::quiz jenkins-console-1
+Что делает флаг `-f` в команде `jenkins-cli.jar console my-job -f`?
 
-<BaseQuiz id="jenkins-console-1" correct="C">
-  <template #question>
-    Что делает флаг <code>-f</code> в команде <code>jenkins-cli.jar console my-job -f</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Принудительно останавливает сборку</BaseQuizOption>
-  <BaseQuizOption value="B">Показывает только неудачные сборки</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Следит за выводом консоли в реальном времени</BaseQuizOption>
-  <BaseQuizOption value="D">Форматирует вывод как JSON</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Флаг <code>-f</code> отслеживает вывод консоли в реальном времени, аналогично <code>tail -f</code> в Linux. Это полезно для мониторинга сборок по мере их выполнения.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Принудительно останавливает сборку
+- [ ] Показывает только неудачные сборки
+- [x] Следит за выводом консоли в реальном времени
+- [ ] Форматирует вывод как JSON
+
+Флаг `-f` отслеживает вывод консоли в реальном времени, аналогично `tail -f` в Linux. Это полезно для мониторинга сборок по мере их выполнения.
+:::
 
 ## Управление Конвейерами (Pipeline)
 
 ### Создание Конвейера
 
-Создание и настройка конвейеров Jenkins.
+| Команда | Действие |
+| --- | --- |
+| `Jenkinsfile` | Создание и настройка конвейеров Jenkins. |
 
 ```groovy
 // Базовый Jenkinsfile (Декларативный конвейер)
@@ -276,7 +253,11 @@ pipeline {
 
 ### Синтаксис Конвейера
 
-Общий синтаксис и директивы конвейера.
+<!-- quick: agent any -->
+
+| Команда | Действие |
+| --- | --- |
+| `agent any` | Общий синтаксис и директивы конвейера. |
 
 ```groovy
 // Синтаксис Скриптового Конвейера (Scripted Pipeline)
@@ -315,7 +296,9 @@ stages {
 
 ### Настройка Конвейера
 
-Расширенная настройка конвейеров и опции.
+| Команда | Действие |
+| --- | --- |
+| `Jenkinsfile` | Расширенная настройка конвейеров и опции. |
 
 ```groovy
 // Конвейер с действиями после сборки (post-build actions)
@@ -349,7 +332,11 @@ pipeline {
 
 ### Триггеры Конвейера
 
-Настройка автоматических триггеров конвейера.
+<!-- quick: triggers { cron('H 2 * * *') } -->
+
+| Команда | Действие |
+| --- | --- |
+| `triggers { cron('H 2 * * *') }` | Настройка автоматических триггеров конвейера. |
 
 ```groovy
 // Конвейер с триггерами
@@ -382,7 +369,11 @@ pipeline {
 
 ### Установка Плагина: CLI
 
-Установка плагинов с помощью интерфейса командной строки.
+| Команда | Действие |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth user:token install-plugin git` | Установить плагин через CLI (требуется перезапуск) |
+| `java -jar jenkins-cli.jar -auth user:token list-plugins` | Показать установленные плагины |
+| `jenkins-plugin-cli --plugins git maven-plugin docker-plugin` | Использовать инструмент jenkins-plugin-cli |
 
 ```bash
 # Установить плагин через CLI (требуется перезапуск)
@@ -407,7 +398,9 @@ jenkins-plugin-cli --plugins git maven-plugin docker-plugin
 
 ### Основные Плагины
 
-Часто используемые плагины Jenkins для различных целей.
+| Команда | Действие |
+| --- | --- |
+| `Pipeline` | Часто используемые плагины Jenkins для различных целей. |
 
 ```bash
 # Плагины Сборки и SCM
@@ -433,18 +426,18 @@ sonarqube           # Анализ качества кода
 
 Управление плагинами через веб-интерфейс Jenkins.
 
-```bash
-# Доступ к Менеджеру Плагинов:
-# 1. Перейти в Manage Jenkins (Управление Jenkins)
-# 2. Нажать "Manage Plugins" (Управление плагинами)
-# 3. Использовать вкладки Available/Installed/Updates (Доступные/Установленные/Обновления)
-# 4. Поиск плагинов
-# 5. Выбрать и установить
-# 6. Перезапустить Jenkins, если требуется
-# Процесс обновления плагина:
-# 1. Проверить вкладку "Updates" (Обновления)
-# 2. Выбрать плагины для обновления
-# 3. Нажать "Download now and install after restart" (Скачать сейчас и установить после перезапуска)
+```notes
+# Доступ к Менеджеру Плагинов
+1. Перейти в Manage Jenkins (Управление Jenkins)
+2. Нажать "Manage Plugins" (Управление плагинами)
+3. Использовать вкладки Available/Installed/Updates (Доступные/Установленные/Обновления)
+4. Поиск плагинов
+5. Выбрать и установить
+6. Перезапустить Jenkins, если требуется
+# Процесс обновления плагина
+1. Проверить вкладку "Updates" (Обновления)
+2. Выбрать плагины для обновления
+3. Нажать "Download now and install after restart" (Скачать сейчас и установить после перезапуска)
 ```
 
 ## Управление Пользователями и Безопасность
@@ -453,38 +446,36 @@ sonarqube           # Анализ качества кода
 
 Создание и управление пользователями Jenkins.
 
-```bash
-# Включить безопасность Jenkins:
-# 1. Manage Jenkins → Configure Global Security
-# 2. Включить "Jenkins' own user database" (Собственная база данных пользователей Jenkins)
-# 3. Разрешить пользователям регистрироваться (первоначальная настройка)
-# 4. Установить стратегию авторизации
-# Создание пользователя через CLI (требует соответствующих разрешений)
-# Пользователи обычно создаются через веб-интерфейс:
-# 1. Manage Jenkins → Manage Users
-# 2. Нажать "Create User" (Создать пользователя)
-# 3. Заполнить данные пользователя
-# 4. Назначить роли/разрешения
+```notes
+# Включить безопасность Jenkins
+1. Manage Jenkins → Configure Global Security
+2. Включить "Jenkins' own user database" (Собственная база данных пользователей Jenkins)
+3. Разрешить пользователям регистрироваться (первоначальная настройка)
+4. Установить стратегию авторизации
+# Пользователи обычно создаются через веб-интерфейс
+1. Manage Jenkins → Manage Users
+2. Нажать "Create User" (Создать пользователя)
+3. Заполнить данные пользователя
+4. Назначить роли/разрешения
 ```
 
 ### Аутентификация и Авторизация
 
 Настройка областей безопасности (security realms) и стратегий авторизации.
 
-```bash
-# Варианты настройки безопасности:
-# 1. Security Realm (область безопасности - как пользователи проходят аутентификацию):
-#    - Jenkins' own user database
-#    - LDAP
-#    - Active Directory
-#    - Matrix-based security
-#    - Role-based authorization
-# 2. Authorization Strategy (стратегия авторизации):
-#    - Anyone can do anything
-#    - Legacy mode
-#    - Logged-in users can do anything
-#    - Matrix-based security
-#    - Project-based Matrix Authorization
+```notes
+# 1. Security Realm (область безопасности - как пользователи проходят аутентификацию)
+- Jenkins' own user database
+- LDAP
+- Active Directory
+- Matrix-based security
+- Role-based authorization
+# 2. Authorization Strategy (стратегия авторизации)
+- Anyone can do anything
+- Legacy mode
+- Logged-in users can do anything
+- Matrix-based security
+- Project-based Matrix Authorization
 ```
 
 ### API Токены
@@ -535,7 +526,10 @@ withCredentials([usernamePassword(
 
 ### Статус Сборки и Логи
 
-Мониторинг статуса сборки и доступ к подробным логам.
+| Команда | Действие |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth user:token console my-job` | Проверить статус сборки |
+| `java -jar jenkins-cli.jar -auth user:token get-job my-job` | Получить информацию о сборке |
 
 ```bash
 # Проверить статус сборки
@@ -552,7 +546,10 @@ java -jar jenkins-cli.jar -auth user:token get-job my-job
 
 ### Информация о Системе
 
-Получение системной информации Jenkins и диагностических данных.
+| Команда | Действие |
+| --- | --- |
+| `java -jar jenkins-cli.jar -auth user:token version` | Системная информация |
+| `java -jar jenkins-cli.jar -auth user:token list-computers` | Информация о узлах (агентах) |
 
 ```bash
 # Системная информация
@@ -569,7 +566,9 @@ println System.getProperty("java.version")
 
 ### Анализ Логирования
 
-Доступ и анализ системных логов Jenkins.
+| Команда | Действие |
+| --- | --- |
+| `journalctl -u jenkins -n 50` | Доступ и анализ системных логов Jenkins. |
 
 ```bash
 # Расположение системных логов
@@ -589,19 +588,19 @@ sudo cat /var/lib/jenkins/jenkins.log  # Файл лога Jenkins
 
 Мониторинг производительности и использования ресурсов Jenkins.
 
-```bash
+```notes
 # Встроенный мониторинг
-# Manage Jenkins → Load Statistics
-# Показывает утилизацию исполнителей с течением времени
+Manage Jenkins → Load Statistics
+Показывает утилизацию исполнителей с течением времени
 # Мониторинг JVM
-# Manage Jenkins → Manage Nodes → Master
-# Показывает использование памяти, ЦП и системные свойства
+Manage Jenkins → Manage Nodes → Master
+Показывает использование памяти, ЦП и системные свойства
 # Тренды сборок
-# Установить плагин "Build History Metrics"
-# Просмотр трендов продолжительности сборок и показателей успеха
+Установить плагин "Build History Metrics"
+Просмотр трендов продолжительности сборок и показателей успеха
 # Мониторинг использования диска
-# Установить плагин "Disk Usage"
-# Мониторинг места на диске для рабочих областей и артефактов сборок
+Установить плагин "Disk Usage"
+Мониторинг места на диске для рабочих областей и артефактов сборок
 ```
 
 ## Конфигурация и Настройки Jenkins
@@ -610,27 +609,31 @@ sudo cat /var/lib/jenkins/jenkins.log  # Файл лога Jenkins
 
 Настройка глобальных настроек Jenkins и инструментов.
 
-```bash
+```notes
 # Глобальная Конфигурация Инструментов
-# Manage Jenkins → Global Tool Configuration
-# Настройка:
-# - Установки JDK
-# - Установки Git
-# - Установки Maven
-# - Установки Docker
+Manage Jenkins → Global Tool Configuration
+Настройка:
+- Установки JDK
+- Установки Git
+- Установки Maven
+- Установки Docker
 # Системная Конфигурация
-# Manage Jenkins → Configure System
-# Установка:
-# - URL Jenkins
-# - Системное сообщение
-# - # исполнителей (executors)
-# - Quiet period (период ожидания)
-# - Ограничения опроса SCM
+Manage Jenkins → Configure System
+Установка:
+- URL Jenkins
+- Системное сообщение
+- # исполнителей (executors)
+- Quiet period (период ожидания)
+- Ограничения опроса SCM
 ```
 
 ### Переменные Окружения
 
-Настройка переменных окружения и системных свойств Jenkins.
+<!-- quick: echo "${env.BUILD_NUMBER}" -->
+
+| Команда | Действие |
+| --- | --- |
+| `echo "${env.BUILD_NUMBER}"` | Настройка переменных окружения и системных свойств Jenkins. |
 
 ```bash
 # Встроенные переменные окружения
@@ -648,7 +651,9 @@ NODE_NAME            # Имя узла
 
 ### Jenkins Configuration as Code (JCasC)
 
-Управление конфигурацией Jenkins с помощью плагина JCasC.
+| Команда | Действие |
+| --- | --- |
+| `jenkins.yaml` | Управление конфигурацией Jenkins с помощью плагина JCasC. |
 
 ```yaml
 # Файл конфигурации JCasC (jenkins.yaml)
@@ -672,46 +677,46 @@ export CASC_JENKINS_CONFIG=/path/to/jenkins.yaml
 
 Поддержание безопасности экземпляра Jenkins для продакшена.
 
-```bash
-# Рекомендации по безопасности:
-# 1. Включить безопасность и аутентификацию
-# 2. Использовать авторизацию на основе матрицы
-# 3. Регулярные обновления безопасности
-# 4. Ограничение разрешений пользователей
-# 5. Использование API токенов вместо паролей
-# Защита конфигурации Jenkins:
-# - Отключить CLI через remoting
-# - Использовать HTTPS с действительными сертификатами
-# - Регулярное резервное копирование JENKINS_HOME
-# - Мониторинг уведомлений о безопасности
-# - Использование плагинов учетных данных для секретов
+```notes
+# Рекомендации по безопасности
+1. Включить безопасность и аутентификацию
+2. Использовать авторизацию на основе матрицы
+3. Регулярные обновления безопасности
+4. Ограничение разрешений пользователей
+5. Использование API токенов вместо паролей
+# Защита конфигурации Jenkins
+- Отключить CLI через remoting
+- Использовать HTTPS с действительными сертификатами
+- Регулярное резервное копирование JENKINS_HOME
+- Мониторинг уведомлений о безопасности
+- Использование плагинов учетных данных для секретов
 ```
 
 ### Оптимизация Производительности
 
 Оптимизация Jenkins для лучшей производительности и масштабируемости.
 
-```bash
-# Советы по производительности:
-# 1. Использовать распределенные сборки с агентами
-# 2. Оптимизировать скрипты сборки и зависимости
-# 3. Автоматическая очистка старых сборок
-# 4. Использовать библиотеки конвейеров для повторного использования
-# 5. Мониторинг дискового пространства и использования памяти
-# Оптимизация сборки:
-# - Использовать инкрементальные сборки, где это возможно
-# - Параллельное выполнение стадий
-# - Кэширование артефактов
-# - Очистка рабочей области
-# - Тонкая настройка выделения ресурсов
+```notes
+# Советы по производительности
+1. Использовать распределенные сборки с агентами
+2. Оптимизировать скрипты сборки и зависимости
+3. Автоматическая очистка старых сборок
+4. Использовать библиотеки конвейеров для повторного использования
+5. Мониторинг дискового пространства и использования памяти
+# Оптимизация сборки
+- Использовать инкрементальные сборки, где это возможно
+- Параллельное выполнение стадий
+- Кэширование артефактов
+- Очистка рабочей области
+- Тонкая настройка выделения ресурсов
 ```
 
 ## Соответствующие Ссылки
 
-- <router-link to="/devops">Шпаргалка по DevOps</router-link>
-- <router-link to="/docker">Шпаргалка по Docker</router-link>
-- <router-link to="/kubernetes">Шпаргалка по Kubernetes</router-link>
-- <router-link to="/ansible">Шпаргалка по Ansible</router-link>
-- <router-link to="/git">Шпаргалка по Git</router-link>
-- <router-link to="/linux">Шпаргалка по Linux</router-link>
-- <router-link to="/shell">Шпаргалка по Shell</router-link>
+- [Шпаргалка по DevOps](./devops.md)
+- [Шпаргалка по Docker](./docker.md)
+- [Шпаргалка по Kubernetes](./kubernetes.md)
+- [Шпаргалка по Ansible](./ansible.md)
+- [Шпаргалка по Git](./git.md)
+- [Шпаргалка по Linux](./linux.md)
+- [Шпаргалка по Shell](./shell.md)

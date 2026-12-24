@@ -1,117 +1,85 @@
 ---
+reference: commands
 title: 'Шпаргалка по Red Hat Enterprise Linux | LabEx'
 description: 'Изучите администрирование Red Hat Enterprise Linux (RHEL) с помощью этой комплексной шпаргалки. Быстрый справочник по командам RHEL, управлению системой, SELinux, управлению пакетами и администрированию корпоративного Linux.'
 pdfUrl: '/cheatsheets/pdf/red-hat-linux-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Шпаргалка по Red Hat Enterprise Linux
-</base-title>
+# Шпаргалка по Red Hat Enterprise Linux
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ru/learn/rhel">Изучите Red Hat Enterprise Linux с практическими лабораториями</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Изучите Red Hat Enterprise Linux с помощью практических лабораторий и сценариев реального мира. LabEx предлагает комплексные курсы по RHEL, охватывающие основные аспекты системного администрирования, управления пакетами, управления службами, сетевой конфигурации, управления хранилищем и безопасности. Освойте методы работы с корпоративными системами Linux и управления ими.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Изучите Red Hat Enterprise Linux с практическими лабораториями](https://labex.io/ru/learn/rhel)
+>
+> Изучите Red Hat Enterprise Linux с помощью практических лабораторий и сценариев реального мира. LabEx предлагает комплексные курсы по RHEL, охватывающие основные аспекты системного администрирования, управления пакетами, управления службами, сетевой конфигурации, управления хранилищем и безопасности. Освойте методы работы с корпоративными системами Linux и управления ими.
 
 ## Информация о системе и мониторинг
 
 ### Версия системы: `cat /etc/redhat-release`
 
-Отображение информации о версии и выпуске RHEL.
+<!-- quick: cat /etc/redhat-release -->
 
-```bash
-# Показать версию RHEL
-cat /etc/redhat-release
-# Альтернативный метод
-cat /etc/os-release
-# Показать версию ядра
-uname -r
-# Показать архитектуру системы
-uname -m
-```
+| Команда | Действие |
+| --- | --- |
+| `cat /etc/redhat-release` | Показать версию RHEL |
+| `cat /etc/os-release` | Альтернативный метод |
+| `uname -r` | Показать версию ядра |
+| `uname -m` | Показать архитектуру системы |
 
 ### Производительность системы: `top` / `htop`
 
-Отображение запущенных процессов и использования системных ресурсов.
-
-```bash
-# Монитор процессов в реальном времени
-top
-# Улучшенный просмотрщик процессов (если установлен)
-htop
-# Показать дерево процессов
-pstree
-# Показать все процессы
-ps aux
-```
+| Команда | Действие |
+| --- | --- |
+| `top` | Монитор процессов в реальном времени |
+| `htop` | Улучшенный просмотрщик процессов (если установлен) |
+| `pstree` | Показать дерево процессов |
+| `ps aux` | Показать все процессы |
 
 ### Информация о памяти: `free` / `cat /proc/meminfo`
 
-Отображение использования и доступности памяти.
+<!-- quick: free -h -->
 
-```bash
-# Показать использование памяти в удобочитаемом формате
-free -h
-# Показать подробную информацию о памяти
-cat /proc/meminfo
-# Показать использование подкачки (swap)
-swapon --show
-```
+| Команда | Действие |
+| --- | --- |
+| `free -h` | Показать использование памяти в удобочитаемом формате |
+| `cat /proc/meminfo` | Показать подробную информацию о памяти |
+| `swapon --show` | Показать использование подкачки (swap) |
 
 ### Использование диска: `df` / `du`
 
-Мониторинг использования файловой системы и каталогов.
+<!-- quick: df -h -->
 
-```bash
-# Показать использование файловой системы
-df -h
-# Показать размеры каталогов
-du -sh /var/log/*
-# Показать самые большие каталоги
-du -h --max-depth=1 / | sort -hr
-```
+| Команда | Действие |
+| --- | --- |
+| `df -h` | Показать использование файловой системы |
+| `du -sh /var/log/*` | Показать размеры каталогов |
+| `du -h --max-depth=1 / \| sort -hr` | Показать самые большие каталоги |
 
 ### Время работы системы: `uptime` / `who`
 
-Проверка времени работы системы и вошедших пользователей.
-
-```bash
-# Показать время работы системы и нагрузку
-uptime
-# Показать вошедших пользователей
-who
-# Показать текущего пользователя
-whoami
-# Показать последние входы
-last
-```
+| Команда | Действие |
+| --- | --- |
+| `uptime` | Показать время работы системы и нагрузку |
+| `who` | Показать вошедших пользователей |
+| `whoami` | Показать текущего пользователя |
+| `last` | Показать последние входы |
 
 ### Информация об оборудовании: `lscpu` / `lsblk`
 
-Отображение аппаратных компонентов и конфигурации.
-
-```bash
-# Показать информацию о ЦП
-lscpu
-# Показать блочные устройства
-lsblk
-# Показать устройства PCI
-lspci
-# Показать устройства USB
-lsusb
-```
+| Команда | Действие |
+| --- | --- |
+| `lscpu` | Показать информацию о ЦП |
+| `lsblk` | Показать блочные устройства |
+| `lspci` | Показать устройства PCI |
+| `lsusb` | Показать устройства USB |
 
 ## Управление пакетами
 
 ### Установка пакетов: `dnf install` / `yum install`
 
-Установка программных пакетов и зависимостей.
+| Команда | Действие |
+| --- | --- |
+| `sudo dnf install package-name` | Установить пакет (RHEL 8+) |
+| `sudo yum install package-name` | Установить пакет (RHEL 7) |
+| `sudo rpm -i package.rpm` | Установить локальный RPM-файл |
 
 ```bash
 # Установить пакет (RHEL 8+)
@@ -125,252 +93,173 @@ sudo dnf install --enablerepo=repo-
 name package
 ```
 
-<BaseQuiz id="rhel-package-1" correct="A">
-  <template #question>
-    В чем разница между <code>dnf</code> и <code>yum</code> в RHEL?
-  </template>
-  
-  <BaseQuizOption value="A" correct>dnf — это более новый менеджер пакетов для RHEL 8+, yum используется в RHEL 7</BaseQuizOption>
-  <BaseQuizOption value="B">dnf предназначен для пакетов разработки, yum — для продакшена</BaseQuizOption>
-  <BaseQuizOption value="C">Разницы нет, это одно и то же</BaseQuizOption>
-  <BaseQuizOption value="D">dnf устарел, всегда следует использовать yum</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    DNF (Dandified YUM) — это версия YUM следующего поколения и менеджер пакетов по умолчанию в RHEL 8 и более поздних версиях. YUM по-прежнему используется в RHEL 7. DNF обеспечивает лучшую производительность и разрешение зависимостей.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz rhel-package-1
+В чем разница между `dnf` и `yum` в RHEL?
+
+- [x] dnf — это более новый менеджер пакетов для RHEL 8+, yum используется в RHEL 7
+- [ ] dnf предназначен для пакетов разработки, yum — для продакшена
+- [ ] Разницы нет, это одно и то же
+- [ ] dnf устарел, всегда следует использовать yum
+
+DNF (Dandified YUM) — это версия YUM следующего поколения и менеджер пакетов по умолчанию в RHEL 8 и более поздних версиях. YUM по-прежнему используется в RHEL 7. DNF обеспечивает лучшую производительность и разрешение зависимостей.
+:::
 
 ### Обновление пакетов: `dnf update` / `yum update`
 
-Обновление пакетов до последних версий.
-
-```bash
-# Обновить все пакеты
-sudo dnf update
-# Обновить конкретный пакет
-sudo dnf update package-name
-# Проверить наличие доступных обновлений
-dnf check-update
-# Обновить только исправления безопасности
-sudo dnf update --security
-```
+| Команда | Действие |
+| --- | --- |
+| `sudo dnf update` | Обновить все пакеты |
+| `sudo dnf update package-name` | Обновить конкретный пакет |
+| `dnf check-update` | Проверить наличие доступных обновлений |
+| `sudo dnf update --security` | Обновить только исправления безопасности |
 
 ### Информация о пакетах: `dnf info` / `rpm -q`
 
-Запрос информации о пакете и зависимостях.
+<!-- quick: dnf info bash -->
 
-```bash
-# Показать информацию о пакете
-dnf info package-name
-# Список установленных пакетов
-rpm -qa
-# Поиск пакетов
-dnf search keyword
-# Показать зависимости пакета
-dnf deplist package-name
-```
+| Команда | Действие |
+| --- | --- |
+| `dnf info package-name` | Показать информацию о пакете |
+| `rpm -qa` | Список установленных пакетов |
+| `dnf search keyword` | Поиск пакетов |
+| `dnf deplist package-name` | Показать зависимости пакета |
 
 ## Операции с файлами и каталогами
 
 ### Навигация: `cd` / `pwd` / `ls`
 
-Навигация по файловой системе и перечисление содержимого.
-
-```bash
-# Сменить каталог
-cd /path/to/directory
-# Показать текущий каталог
-pwd
-# Список файлов и каталогов
-ls -la
-# Список с размерами файлов
-ls -lh
-# Показать скрытые файлы
-ls -a
-```
+| Команда | Действие |
+| --- | --- |
+| `cd /path/to/directory` | Сменить каталог |
+| `pwd` | Показать текущий каталог |
+| `ls -la` | Список файлов и каталогов |
+| `ls -lh` | Список с размерами файлов |
+| `ls -a` | Показать скрытые файлы |
 
 ### Операции с файлами: `cp` / `mv` / `rm`
 
-Копирование, перемещение и удаление файлов и каталогов.
+| Команда | Действие |
+| --- | --- |
+| `cp source.txt destination.txt` | Скопировать файл |
+| `cp -r /source/dir/ /dest/dir/` | Рекурсивно скопировать каталог |
+| `mv oldname.txt newname.txt` | Переместить/переименовать файл |
+| `rm filename.txt` | Удалить файл |
+| `rm -rf directory/` | Рекурсивно удалить каталог |
 
-```bash
-# Скопировать файл
-cp source.txt destination.txt
-# Рекурсивно скопировать каталог
-cp -r /source/dir/ /dest/dir/
-# Переместить/переименовать файл
-mv oldname.txt newname.txt
-# Удалить файл
-rm filename.txt
-# Рекурсивно удалить каталог
-rm -rf directory/
-```
+:::quiz rhel-file-ops-1
+Что делает `cp -r`?
 
-<BaseQuiz id="rhel-file-ops-1" correct="B">
-  <template #question>
-    Что делает <code>cp -r</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Копирует только файлы</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Рекурсивно копирует каталоги, включая все подкаталоги и файлы</BaseQuizOption>
-  <BaseQuizOption value="C">Удаляет файлы</BaseQuizOption>
-  <BaseQuizOption value="D">Переименовывает файлы</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Флаг <code>-r</code> (рекурсивный) позволяет <code>cp</code> копировать каталоги и их содержимое, включая все подкаталоги и файлы внутри них. Без <code>-r</code> команда <code>cp</code> не может копировать каталоги.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Копирует только файлы
+- [x] Рекурсивно копирует каталоги, включая все подкаталоги и файлы
+- [ ] Удаляет файлы
+- [ ] Переименовывает файлы
+
+Флаг `-r` (рекурсивный) позволяет `cp` копировать каталоги и их содержимое, включая все подкаталоги и файлы внутри них. Без `-r` команда `cp` не может копировать каталоги.
+:::
 
 ### Содержимое файла: `cat` / `less` / `head` / `tail`
 
-Просмотр и изучение содержимого файлов.
+| Команда | Действие |
+| --- | --- |
+| `cat filename.txt` | Отобразить содержимое файла |
+| `less filename.txt` | Просмотр файла постранично |
+| `head filename.txt` | Показать первые 10 строк |
+| `tail filename.txt` | Показать последние 10 строк |
+| `tail -f /var/log/messages` | Следить за файлом журнала в реальном времени |
 
-```bash
-# Отобразить содержимое файла
-cat filename.txt
-# Просмотр файла постранично
-less filename.txt
-# Показать первые 10 строк
-head filename.txt
-# Показать последние 10 строк
-tail filename.txt
-# Следить за файлом журнала в реальном времени
-tail -f /var/log/messages
-```
+:::quiz rhel-tail-1
+Что делает `tail -f /var/log/messages`?
 
-<BaseQuiz id="rhel-tail-1" correct="C">
-  <template #question>
-    Что делает <code>tail -f /var/log/messages</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Показывает только первые 10 строк</BaseQuizOption>
-  <BaseQuizOption value="B">Удаляет файл журнала</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Отображает последние 10 строк и отслеживает новые записи в реальном времени</BaseQuizOption>
-  <BaseQuizOption value="D">Архивирует файл журнала</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Флаг <code>-f</code> заставляет <code>tail</code> следить за файлом, отображая новые записи журнала по мере их записи. Это важно для мониторинга журналов в реальном времени и устранения неполадок.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Показывает только первые 10 строк
+- [ ] Удаляет файл журнала
+- [x] Отображает последние 10 строк и отслеживает новые записи в реальном времени
+- [ ] Архивирует файл журнала
+
+Флаг `-f` заставляет `tail` следить за файлом, отображая новые записи журнала по мере их записи. Это важно для мониторинга журналов в реальном времени и устранения неполадок.
+:::
 
 ### Разрешения файлов: `chmod` / `chown` / `chgrp`
 
-Управление разрешениями и владельцем файлов.
-
-```bash
-# Изменить разрешения файла
-chmod 755 script.sh
-# Изменить владельца файла
-sudo chown user:group filename.txt
-# Изменить владельца группы
-sudo chgrp newgroup filename.txt
-# Рекурсивное изменение разрешений
-sudo chmod -R 644 /path/to/directory/
-```
+| Команда | Действие |
+| --- | --- |
+| `chmod 755 script.sh` | Изменить разрешения файла |
+| `sudo chown user:group filename.txt` | Изменить владельца файла |
+| `sudo chgrp newgroup filename.txt` | Изменить владельца группы |
+| `sudo chmod -R 644 /path/to/directory/` | Рекурсивное изменение разрешений |
 
 ### Поиск файлов: `find` / `locate` / `grep`
 
-Поиск файлов и содержимого внутри файлов.
-
-```bash
-# Найти файлы по имени
-find /path -name "*.txt"
-# Найти файлы по размеру
-find /path -size +100M
-# Поиск текста в файлах
-grep "pattern" filename.txt
-# Рекурсивный поиск текста
-grep -r "pattern" /path/to/directory/
-```
+| Команда | Действие |
+| --- | --- |
+| `find /path -name "*.txt"` | Найти файлы по имени |
+| `find /path -size +100M` | Найти файлы по размеру |
+| `grep "pattern" filename.txt` | Поиск текста в файлах |
+| `grep -r "pattern" /path/to/directory/` | Рекурсивный поиск текста |
 
 ### Архив и сжатие: `tar` / `gzip`
 
-Создание и извлечение сжатых архивов.
-
-```bash
-# Создать tar-архив
-tar -czf archive.tar.gz /path/to/directory/
-# Извлечь tar-архив
-tar -xzf archive.tar.gz
-# Создать zip-архив
-zip -r archive.zip /path/to/directory/
-# Извлечь zip-архив
-unzip archive.zip
-```
+| Команда | Действие |
+| --- | --- |
+| `tar -czf archive.tar.gz /path/to/directory/` | Создать tar-архив |
+| `tar -xzf archive.tar.gz` | Извлечь tar-архив |
+| `zip -r archive.zip /path/to/directory/` | Создать zip-архив |
+| `unzip archive.zip` | Извлечь zip-архив |
 
 ## Управление службами
 
 ### Управление службами: `systemctl`
 
-Управление системными службами с помощью systemd.
-
-```bash
-# Запустить службу
-sudo systemctl start service-name
-# Остановить службу
-sudo systemctl stop service-name
-# Перезапустить службу
-sudo systemctl restart service-name
-# Проверить статус службы
-systemctl status service-name
-# Включить службу при загрузке
-sudo systemctl enable service-name
-# Отключить службу при загрузке
-sudo systemctl disable service-name
-```
+| Команда | Действие |
+| --- | --- |
+| `sudo systemctl start service-name` | Запустить службу |
+| `sudo systemctl stop service-name` | Остановить службу |
+| `sudo systemctl restart service-name` | Перезапустить службу |
+| `systemctl status service-name` | Проверить статус службы |
+| `sudo systemctl enable service-name` | Включить службу при загрузке |
+| `sudo systemctl disable service-name` | Отключить службу при загрузке |
 
 ### Информация о службах: `systemctl list-units`
 
-Перечисление и запрос системных служб.
+<!-- quick: systemctl status sshd -->
 
-```bash
-# Список всех активных служб
-systemctl list-units --type=service
-# Список всех включенных служб
-systemctl list-unit-files --type=service --state=enabled
-# Показать зависимости службы
-systemctl list-dependencies service-name
-```
+| Команда | Действие |
+| --- | --- |
+| `systemctl list-units --type=service` | Список всех активных служб |
+| `systemctl list-unit-files --type=service --state=enabled` | Список всех включенных служб |
+| `systemctl list-dependencies service-name` | Показать зависимости службы |
 
 ### Системные журналы: `journalctl`
 
-Просмотр и анализ системных журналов с помощью journald.
+<!-- quick: journalctl -b -p err -->
 
-```bash
-# Просмотреть все журналы
-journalctl
-# Просмотреть журналы для определенной службы
-journalctl -u service-name
-# Следить за журналами в реальном времени
-journalctl -f
-# Просмотреть журналы с последней загрузки
-journalctl -b
-# Просмотреть журналы по диапазону дат
-journalctl --since "2024-01-01" --until "2024-01-31"
-```
+| Команда | Действие |
+| --- | --- |
+| `journalctl` | Просмотреть все журналы |
+| `journalctl -u service-name` | Просмотреть журналы для определенной службы |
+| `journalctl -f` | Следить за журналами в реальном времени |
+| `journalctl -b` | Просмотреть журналы с последней загрузки |
+| `journalctl --since "2024-01-01" --until "2024-01-31"` | Просмотреть журналы по диапазону дат |
 
 ### Управление процессами: `ps` / `kill` / `killall`
 
-Мониторинг и управление запущенными процессами.
-
-```bash
-# Показать запущенные процессы
-ps aux
-# Убить процесс по PID
-kill 1234
-# Убить процесс по имени
-killall process-name
-# Принудительно убить процесс
-kill -9 1234
-# Показать иерархию процессов
-pstree
-```
+| Команда | Действие |
+| --- | --- |
+| `ps aux` | Показать запущенные процессы |
+| `kill 1234` | Убить процесс по PID |
+| `killall process-name` | Убить процесс по имени |
+| `kill -9 1234` | Принудительно убить процесс |
+| `pstree` | Показать иерархию процессов |
 
 ## Управление пользователями и группами
 
 ### Управление пользователями: `useradd` / `usermod` / `userdel`
 
-Создание, изменение и удаление учетных записей пользователей.
+| Команда | Действие |
+| --- | --- |
+| `sudo useradd -m username` | Добавить нового пользователя |
+| `sudo passwd username` | Установить пароль пользователя |
+| `sudo userdel -r username` | Удалить учетную запись пользователя |
+| `sudo usermod -L username` | Заблокировать учетную запись пользователя |
 
 ```bash
 # Добавить нового пользователя
@@ -388,7 +277,11 @@ sudo usermod -L username
 
 ### Управление группами: `groupadd` / `groupmod` / `groupdel`
 
-Создание, изменение и удаление групп.
+| Команда | Действие |
+| --- | --- |
+| `sudo groupadd groupname` | Добавить новую группу |
+| `sudo groupdel groupname` | Удалить группу |
+| `groups username` | Показать группы пользователя |
 
 ```bash
 # Добавить новую группу
@@ -407,41 +300,31 @@ groups username
 
 ### Управление доступом: `su` / `sudo`
 
-Смена пользователей и выполнение команд с повышенными привилегиями.
-
-```bash
-# Сменить на пользователя root
-su -
-# Сменить на указанного пользователя
-su - username
-# Выполнить команду как root
-sudo command
-# Редактировать файл sudoers
-sudo visudo
-# Проверить разрешения sudo
-sudo -l
-```
+| Команда | Действие |
+| --- | --- |
+| `su -` | Сменить на пользователя root |
+| `su - username` | Сменить на указанного пользователя |
+| `sudo command` | Выполнить команду как root |
+| `sudo visudo` | Редактировать файл sudoers |
+| `sudo -l` | Проверить разрешения sudo |
 
 ## Сетевая конфигурация
 
 ### Информация о сети: `ip` / `nmcli`
 
-Отображение информации и конфигурации сетевых интерфейсов.
-
-```bash
-# Показать сетевые интерфейсы
-ip addr show
-# Показать таблицу маршрутизации
-ip route show
-# Показать соединения Network Manager
-nmcli connection show
-# Показать статус устройства
-nmcli device status
-```
+| Команда | Действие |
+| --- | --- |
+| `ip addr show` | Показать сетевые интерфейсы |
+| `ip route show` | Показать таблицу маршрутизации |
+| `nmcli connection show` | Показать соединения Network Manager |
+| `nmcli device status` | Показать статус устройства |
 
 ### Сетевая конфигурация: `nmtui` / `nmcli`
 
-Настройка сетевых параметров с помощью NetworkManager.
+| Команда | Действие |
+| --- | --- |
+| `sudo nmtui` | Сетевая конфигурация в текстовом режиме |
+| `sudo nmcli connection up "eth0"` | Активировать соединение |
 
 ```bash
 # Сетевая конфигурация в текстовом режиме
@@ -458,116 +341,77 @@ sudo nmcli connection up "eth0"
 
 ### Тестирование сети: `ping` / `curl` / `wget`
 
-Проверка сетевого подключения и загрузка файлов.
-
-```bash
-# Проверить связность
-ping google.com
-# Проверить конкретный порт
-telnet hostname 80
-# Скачать файл
-wget http://example.com/file.txt
-# Тестирование HTTP-запросов
-curl -I http://example.com
-```
+| Команда | Действие |
+| --- | --- |
+| `ping google.com` | Проверить связность |
+| `telnet hostname 80` | Проверить конкретный порт |
+| `wget http://example.com/file.txt` | Скачать файл |
+| `curl -I http://example.com` | Тестирование HTTP-запросов |
 
 ### Управление брандмауэром: `firewall-cmd`
 
-Настройка правил брандмауэра с помощью firewalld.
-
-```bash
-# Показать статус брандмауэра
-sudo firewall-cmd --state
-# Список активных зон
-sudo firewall-cmd --get-active-zones
-# Добавить службу в брандмауэр
-sudo firewall-cmd --permanent --add-service=http
-# Перезагрузить правила брандмауэра
-sudo firewall-cmd --reload
-```
+| Команда | Действие |
+| --- | --- |
+| `sudo firewall-cmd --state` | Показать статус брандмауэра |
+| `sudo firewall-cmd --get-active-zones` | Список активных зон |
+| `sudo firewall-cmd --permanent --add-service=http` | Добавить службу в брандмауэр |
+| `sudo firewall-cmd --reload` | Перезагрузить правила брандмауэра |
 
 ## Управление хранилищем
 
 ### Управление дисками: `fdisk` / `parted`
 
-Создание и управление разделами дисков.
-
-```bash
-# Список разделов диска
-sudo fdisk -l
-# Интерактивный редактор разделов
-sudo fdisk /dev/sda
-# Создать таблицу разделов
-sudo parted /dev/sda mklabel gpt
-# Создать новый раздел
-sudo parted /dev/sda mkpart primary ext4 1MiB 100GiB
-```
+| Команда | Действие |
+| --- | --- |
+| `sudo fdisk -l` | Список разделов диска |
+| `sudo fdisk /dev/sda` | Интерактивный редактор разделов |
+| `sudo parted /dev/sda mklabel gpt` | Создать таблицу разделов |
+| `sudo parted /dev/sda mkpart primary ext4 1MiB 100GiB` | Создать новый раздел |
 
 ### Управление файловыми системами: `mkfs` / `mount`
 
-Создание файловых систем и монтирование устройств хранения.
-
-```bash
-# Создать файловую систему ext4
-sudo mkfs.ext4 /dev/sda1
-# Смонтировать файловую систему
-sudo mount /dev/sda1 /mnt/data
-# Размонтировать файловую систему
-sudo umount /mnt/data
-# Проверить файловую систему
-sudo fsck /dev/sda1
-```
+| Команда | Действие |
+| --- | --- |
+| `sudo mkfs.ext4 /dev/sda1` | Создать файловую систему ext4 |
+| `sudo mount /dev/sda1 /mnt/data` | Смонтировать файловую систему |
+| `sudo umount /mnt/data` | Размонтировать файловую систему |
+| `sudo fsck /dev/sda1` | Проверить файловую систему |
 
 ### Управление LVM: `pvcreate` / `vgcreate` / `lvcreate`
 
-Управление логическим менеджером томов (LVM) для хранения данных.
-
-```bash
-# Создать физический том
-sudo pvcreate /dev/sdb
-# Создать группу томов
-sudo vgcreate vg_data /dev/sdb
-# Создать логический том
-sudo lvcreate -L 10G -n lv_data vg_data
-# Расширить логический том
-sudo lvextend -L +5G /dev/vg_data/lv_data
-```
+| Команда | Действие |
+| --- | --- |
+| `sudo pvcreate /dev/sdb` | Создать физический том |
+| `sudo vgcreate vg_data /dev/sdb` | Создать группу томов |
+| `sudo lvcreate -L 10G -n lv_data vg_data` | Создать логический том |
+| `sudo lvextend -L +5G /dev/vg_data/lv_data` | Расширить логический том |
 
 ### Конфигурация монтирования: `/etc/fstab`
 
-Настройка постоянных точек монтирования.
-
-```bash
-# Редактировать файл fstab
-sudo vi /etc/fstab
-# Проверить записи fstab
-sudo mount -a
-# Показать смонтированные файловые системы
-mount | column -t
-```
+| Команда | Действие |
+| --- | --- |
+| `sudo vi /etc/fstab` | Редактировать файл fstab |
+| `sudo mount -a` | Проверить записи fstab |
+| `mount \| column -t` | Показать смонтированные файловые системы |
 
 ## Безопасность и SELinux
 
 ### Управление SELinux: `getenforce` / `setenforce`
 
-Управление принудительным применением и политиками SELinux.
-
-```bash
-# Проверить статус SELinux
-getenforce
-# Установить SELinux в режим Permissive (разрешающий)
-sudo setenforce 0
-# Установить SELinux в режим Enforcing (принудительный)
-sudo setenforce 1
-# Проверить контекст SELinux
-ls -Z filename
-# Изменить контекст SELinux
-sudo chcon -t httpd_exec_t /path/to/file
-```
+| Команда | Действие |
+| --- | --- |
+| `getenforce` | Проверить статус SELinux |
+| `sudo setenforce 0` | Установить SELinux в режим Permissive (разрешающий) |
+| `sudo setenforce 1` | Установить SELinux в режим Enforcing (принудительный) |
+| `ls -Z filename` | Проверить контекст SELinux |
+| `sudo chcon -t httpd_exec_t /path/to/file` | Изменить контекст SELinux |
 
 ### Инструменты SELinux: `sealert` / `ausearch`
 
-Анализ отказов SELinux и журналов аудита.
+| Команда | Действие |
+| --- | --- |
+| `sudo sealert -a /var/log/audit/audit.log` | Проверить оповещения SELinux |
+| `sudo ausearch -m avc -ts recent` | Поиск в журналах аудита |
 
 ```bash
 # Проверить оповещения SELinux
@@ -580,101 +424,67 @@ sudo audit2allow -M mypolicy < /var/log/audit/audit.log
 
 ### Конфигурация SSH: `/etc/ssh/sshd_config`
 
-Настройка демона SSH для безопасного удаленного доступа.
-
-```bash
-# Редактировать конфигурацию SSH
-sudo vi /etc/ssh/sshd_config
-# Перезапустить службу SSH
-sudo systemctl restart sshd
-# Проверить SSH-соединение
-ssh user@hostname
-# Скопировать SSH-ключ
-ssh-copy-id user@hostname
-```
+| Команда | Действие |
+| --- | --- |
+| `sudo vi /etc/ssh/sshd_config` | Редактировать конфигурацию SSH |
+| `sudo systemctl restart sshd` | Перезапустить службу SSH |
+| `ssh user@hostname` | Проверить SSH-соединение |
+| `ssh-copy-id user@hostname` | Скопировать SSH-ключ |
 
 ### Обновления системы: `dnf update`
 
-Поддержание безопасности системы с помощью регулярных обновлений.
-
-```bash
-# Обновить все пакеты
-sudo dnf update
-# Обновить только исправления безопасности
-sudo dnf update --security
-# Проверить наличие доступных обновлений
-dnf check-update --security
-# Включить автоматические обновления
-sudo systemctl enable dnf-automatic.timer
-```
+| Команда | Действие |
+| --- | --- |
+| `sudo dnf update` | Обновить все пакеты |
+| `sudo dnf update --security` | Обновить только исправления безопасности |
+| `dnf check-update --security` | Проверить наличие доступных обновлений |
+| `sudo systemctl enable dnf-automatic.timer` | Включить автоматические обновления |
 
 ## Мониторинг производительности
 
 ### Мониторинг системы: `iostat` / `vmstat`
 
-Мониторинг производительности системы и использования ресурсов.
-
-```bash
-# Показать статистику ввода-вывода
-iostat -x 1
-# Показать статистику виртуальной памяти
-vmstat 1
-# Показать сетевую статистику
-ss -tuln
-# Показать дисковый ввод-вывод
-iotop
-```
+| Команда | Действие |
+| --- | --- |
+| `iostat -x 1` | Показать статистику ввода-вывода |
+| `vmstat 1` | Показать статистику виртуальной памяти |
+| `ss -tuln` | Показать сетевую статистику |
+| `iotop` | Показать дисковый ввод-вывод |
 
 ### Использование ресурсов: `sar` / `top`
 
-Анализ исторических и текущих метрик системы.
-
-```bash
-# Отчет о системной активности
-sar -u 1 3
-# Отчет об использовании памяти
-sar -r
-# Отчет о сетевой активности
-sar -n DEV
-# Мониторинг средней нагрузки
-uptime
-```
+| Команда | Действие |
+| --- | --- |
+| `sar -u 1 3` | Отчет о системной активности |
+| `sar -r` | Отчет об использовании памяти |
+| `sar -n DEV` | Отчет о сетевой активности |
+| `uptime` | Мониторинг средней нагрузки |
 
 ### Анализ процессов: `strace` / `lsof`
 
-Отладка процессов и доступа к файлам.
-
-```bash
-# Трассировка системных вызовов
-strace -p 1234
-# Список открытых файлов
-lsof
-# Показать файлы, открытые процессом
-lsof -p 1234
-# Показать сетевые соединения
-lsof -i
-```
+| Команда | Действие |
+| --- | --- |
+| `strace -p 1234` | Трассировка системных вызовов |
+| `lsof` | Список открытых файлов |
+| `lsof -p 1234` | Показать файлы, открытые процессом |
+| `lsof -i` | Показать сетевые соединения |
 
 ### Настройка производительности: `tuned`
 
-Оптимизация производительности системы для конкретных рабочих нагрузок.
-
-```bash
-# Список доступных профилей
-tuned-adm list
-# Показать активный профиль
-tuned-adm active
-# Установить профиль производительности
-sudo tuned-adm profile throughput-performance
-# Создать пользовательский профиль
-sudo tuned-adm profile_mode
-```
+| Команда | Действие |
+| --- | --- |
+| `tuned-adm list` | Список доступных профилей |
+| `tuned-adm active` | Показать активный профиль |
+| `sudo tuned-adm profile throughput-performance` | Установить профиль производительности |
+| `sudo tuned-adm profile_mode` | Создать пользовательский профиль |
 
 ## Установка и настройка RHEL
 
 ### Регистрация системы: `subscription-manager`
 
-Регистрация системы на портале Red Hat Customer Portal.
+| Команда | Действие |
+| --- | --- |
+| `subscription-manager status` | Регистрация системы на портале Red Hat Customer Portal. |
 
 ```bash
 # Зарегистрировать систему
@@ -693,7 +503,9 @@ subscription-manager status
 
 ### Управление репозиториями: `dnf config-manager`
 
-Управление репозиториями программного обеспечения.
+| Команда | Действие |
+| --- | --- |
+| `dnf repolist` | Управление репозиториями программного обеспечения. |
 
 ```bash
 # Список включенных репозиториев
@@ -711,7 +523,10 @@ repo https://example.com/repo
 
 ### Конфигурация системы: `hostnamectl` / `timedatectl`
 
-Настройка основных параметров системы.
+| Команда | Действие |
+| --- | --- |
+| `hostnamectl` | Показать системную информацию |
+| `timedatectl` | Показать настройки времени |
 
 ```bash
 # Установить имя хоста
@@ -730,84 +545,56 @@ timedatectl
 
 ### Системные журналы: `/var/log/`
 
-Изучение системных файлов журналов на предмет проблем.
-
-```bash
-# Просмотр системных сообщений
-sudo tail -f /var/log/messages
-# Просмотр журналов аутентификации
-sudo tail -f /var/log/secure
-# Просмотр журналов загрузки
-sudo journalctl -b
-# Просмотр сообщений ядра
-dmesg | tail
-```
+| Команда | Действие |
+| --- | --- |
+| `sudo tail -f /var/log/messages` | Просмотр системных сообщений |
+| `sudo tail -f /var/log/secure` | Просмотр журналов аутентификации |
+| `sudo journalctl -b` | Просмотр журналов загрузки |
+| `dmesg \| tail` | Просмотр сообщений ядра |
 
 ### Диагностика оборудования: `dmidecode` / `lshw`
 
-Изучение информации об оборудовании и его состояния.
-
-```bash
-# Показать информацию об оборудовании
-sudo dmidecode -t system
-# Список аппаратных компонентов
-sudo lshw -short
-# Проверить информацию о памяти
-sudo dmidecode -t memory
-# Показать информацию о ЦП
-lscpu
-```
+| Команда | Действие |
+| --- | --- |
+| `sudo dmidecode -t system` | Показать информацию об оборудовании |
+| `sudo lshw -short` | Список аппаратных компонентов |
+| `sudo dmidecode -t memory` | Проверить информацию о памяти |
+| `lscpu` | Показать информацию о ЦП |
 
 ### Устранение сетевых проблем: `netstat` / `ss`
 
-Сетевые диагностические инструменты и утилиты.
-
-```bash
-# Показать сетевые соединения
-ss -tuln
-# Показать таблицу маршрутизации
-ip route show
-# Проверить разрешение DNS
-nslookup google.com
-# Трассировка сетевого пути
-traceroute google.com
-```
+| Команда | Действие |
+| --- | --- |
+| `ss -tuln` | Показать сетевые соединения |
+| `ip route show` | Показать таблицу маршрутизации |
+| `nslookup google.com` | Проверить разрешение DNS |
+| `traceroute google.com` | Трассировка сетевого пути |
 
 ### Восстановление и спасение: `systemctl rescue`
 
-Процедуры восстановления системы и экстренные случаи.
-
-```bash
-# Войти в режим восстановления
-sudo systemctl rescue
-# Войти в аварийный режим
-sudo systemctl emergency
-# Сбросить неудачные службы
-sudo systemctl reset-failed
-# Перенастроить загрузчик
-sudo grub2-mkconfig -o /boot/grub2/grub.cfg
-```
+| Команда | Действие |
+| --- | --- |
+| `sudo systemctl rescue` | Войти в режим восстановления |
+| `sudo systemctl emergency` | Войти в аварийный режим |
+| `sudo systemctl reset-failed` | Сбросить неудачные службы |
+| `sudo grub2-mkconfig -o /boot/grub2/grub.cfg` | Перенастроить загрузчик |
 
 ## Автоматизация и скриптинг
 
 ### Задания Cron: `crontab`
 
-Планирование автоматизированных задач и обслуживания.
-
-```bash
-# Редактировать crontab пользователя
-crontab -e
-# Список crontab пользователя
-crontab -l
-# Удалить crontab пользователя
-crontab -r
-# Пример: Запускать скрипт ежедневно в 2 часа ночи
-0 2 * * * /path/to/script.sh
-```
+| Команда | Действие |
+| --- | --- |
+| `crontab -e` | Редактировать crontab пользователя |
+| `crontab -l` | Список crontab пользователя |
+| `crontab -r` | Удалить crontab пользователя |
+| `0 2 * * * /path/to/script.sh` | Пример: Запускать скрипт ежедневно в 2 часа ночи |
 
 ### Скриптинг Shell: `bash`
 
-Создание и выполнение сценариев оболочки для автоматизации.
+| Команда | Действие |
+| --- | --- |
+| `bash -n script.sh` | Создание и выполнение сценариев оболочки для автоматизации. |
 
 ```bash
 #!/bin/bash
@@ -819,22 +606,19 @@ echo "Backup completed: backup_$DATE.tar.gz"
 
 ### Переменные окружения: `export` / `env`
 
-Управление переменными окружения и настройками оболочки.
-
-```bash
-# Установить переменную окружения
-export MY_VAR="value"
-# Показать все переменные окружения
-env
-# Показать конкретную переменную
-echo $PATH
-# Добавить в PATH
-export PATH=$PATH:/new/directory
-```
+| Команда | Действие |
+| --- | --- |
+| `export MY_VAR="value"` | Установить переменную окружения |
+| `env` | Показать все переменные окружения |
+| `echo $PATH` | Показать конкретную переменную |
+| `export PATH=$PATH:/new/directory` | Добавить в PATH |
 
 ### Системная автоматизация: `systemd timers`
 
-Создание запланированных задач на основе systemd.
+| Команда | Действие |
+| --- | --- |
+| `sudo vi /etc/systemd/system/backup.timer` | Создать файл юнита таймера |
+| `systemctl list-timers` | Список активных таймеров |
 
 ```bash
 # Создать файл юнита таймера
@@ -848,11 +632,11 @@ systemctl list-timers
 
 ## Соответствующие ссылки
 
-- <router-link to="/linux">Шпаргалка по Linux</router-link>
-- <router-link to="/shell">Шпаргалка по Shell</router-link>
-- <router-link to="/git">Шпаргалка по Git</router-link>
-- <router-link to="/docker">Шпаргалка по Docker</router-link>
-- <router-link to="/kubernetes">Шпаргалка по Kubernetes</router-link>
-- <router-link to="/ansible">Шпаргалка по Ansible</router-link>
-- <router-link to="/devops">Шпаргалка по DevOps</router-link>
-- <router-link to="/cybersecurity">Шпаргалка по кибербезопасности</router-link>
+- [Шпаргалка по Linux](./linux.md)
+- [Шпаргалка по Shell](./shell.md)
+- [Шпаргалка по Git](./git.md)
+- [Шпаргалка по Docker](./docker.md)
+- [Шпаргалка по Kubernetes](./kubernetes.md)
+- [Шпаргалка по Ansible](./ansible.md)
+- [Шпаргалка по DevOps](./devops.md)
+- [Шпаргалка по кибербезопасности](./cybersecurity.md)

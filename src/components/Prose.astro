@@ -1,0 +1,7 @@
+---
+import type { ReferenceKind } from '../lib/reference'
+interface Props { reference?: ReferenceKind }
+---
+<div class:list={['prose prose-slate max-w-none dark:prose-invert prose-a:font-medium prose-a:underline-offset-4 prose-thead:leading-6 prose-td:font-mono', { references: Astro.props.reference }]}>
+  <slot />
+</div>

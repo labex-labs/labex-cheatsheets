@@ -1,11 +1,17 @@
 {
   "sidebar": {
-    "introduction": "简介",
-    "cheatsheet": "速查表",
-    "gettingStarted": "入门指南"
+    "all": "全部速查表",
+    "categories": {
+      "linux": "Linux 与 Shell",
+      "devops": "DevOps 与 Git",
+      "programming": "编程语言",
+      "databases": "数据库",
+      "web": "Web 开发",
+      "data": "数据科学",
+      "cybersecurity": "网络安全"
+    }
   },
   "navbar": {
-    "repositoryLink": "Python 速查表仓库",
     "cheatsheets": "速查表",
     "login": "登录"
   },
@@ -16,7 +22,6 @@
   },
   "common": {
     "language": "语言",
-    "practiceInLabexVm": "在 LabEx VM 中练习",
     "downloadPdf": "下载 PDF",
     "previousPage": "上一页",
     "nextPage": "下一页",
@@ -30,7 +35,11 @@
       "ru": "Русский",
       "ko": "한국어",
       "pt": "Português"
-    }
+    },
+    "contents": "本页目录",
+    "practice": "在 LabEx 练习",
+    "share": "分享",
+    "breadcrumb": "面包屑导航"
   },
   "error404": {
     "title": "404 未找到",
@@ -41,51 +50,13 @@
   },
   "home": {
     "title": "LabEx 速查表",
-    "description": "LabEx 速查表提供全面的技术参考指南，涵盖 Linux、DevOps、网络安全、数据库、数据科学、Docker、Kubernetes、Python、Git、Java、Go、C++ 以及更多技术。可下载 PDF 版本以便离线访问。",
-    "cardLinks": {
-      "linux": "Linux",
-      "linuxDesc": "全面的 Linux 命令参考和系统管理指南。",
-      "devops": "DevOps",
-      "devopsDesc": "DevOps 工具、实践和自动化技术要点。",
-      "cybersecurity": "网络安全",
-      "cybersecurityDesc": "保护系统的安全工具、技术和最佳实践。",
-      "viewOnGithub": "在 GitHub 上查看",
-      "viewOnGithubDesc": "如果您觉得这个项目有用，请在 GitHub 上点个星标。"
-    }
-  },
-  "navigation": {
-    "cheatsheet": {
-      "basics": "基础",
-      "built-in-functions": "内置函数",
-      "control-flow": "控制流",
-      "functions": "函数",
-      "lists-and-tuples": "列表和元组",
-      "dictionaries": "字典",
-      "sets": "集合",
-      "comprehensions": "推导式",
-      "manipulating-strings": "字符串操作",
-      "string-formatting": "字符串格式化",
-      "regular-expressions": "正则表达式",
-      "file-directory-path": "文件和目录路径",
-      "reading-and-writing-files": "读写文件",
-      "json-yaml": "JSON 和 YAML",
-      "exception-handling": "异常处理",
-      "debugging": "调试",
-      "args-and-kwargs": "Args 和 kwargs",
-      "decorators": "装饰器",
-      "context-manager": "上下文管理器",
-      "oop-basics": "面向对象编程",
-      "dataclasses": "数据类",
-      "setup-py": "setup.py",
-      "main": "主程序：顶层脚本",
-      "virtual-environments": "虚拟环境"
-    }
+    "description": "按主题或命令搜索 LabEx 开发者速查表。查阅 Linux、Git、Docker、SQL 等常用操作，复制代码示例，或下载 PDF 离线使用。",
+    "intro": "查命令、复制示例，或下载 PDF 离线查阅。",
+    "viewOnGithub": "在 GitHub 上查看"
   },
   "codeBlock": {
     "copy": "复制",
-    "copied": "已复制",
-    "expand": "展开",
-    "collapse": "折叠"
+    "copied": "已复制"
   },
   "quiz": {
     "label": "测验",
@@ -101,9 +72,54 @@
     "loginRefreshDesc": "登录后请刷新当前页面以继续",
     "refresh": "刷新"
   },
-  "meta": {
-    "title": "LabEx 速查表",
-    "description": "技术参考指南，涵盖 Linux、DevOps、网络安全、数据库、数据科学、Docker、Kubernetes、Python、Git、Java、Go、C++ 等技术。可下载 PDF 版本以便离线访问。",
-    "keywords": "labex 速查表，技术速查表，linux 速查表，devops 速查表，网络安全速查表，数据库速查表，docker 速查表，kubernetes 速查表，python 速查表，git 速查表，编程参考指南"
+  "footer": {
+    "learn": "学习",
+    "playgrounds": "在线环境",
+    "paths": "学习路径",
+    "resources": "资源与支持",
+    "challenges": "挑战",
+    "pythonLab": "在线 Python",
+    "gitLab": "在线 Git",
+    "blog": "博客",
+    "teams": "团队版",
+    "pricing": "定价",
+    "terminal": "在线 Linux 终端",
+    "kali": "在线 Kali Linux",
+    "dockerLab": "在线 Docker",
+    "kubernetesLab": "在线 Kubernetes",
+    "security": "网络安全",
+    "allPaths": "全部学习路径",
+    "labs": "免费实验",
+    "tutorials": "教程",
+    "exercises": "练习",
+    "flashcards": "闪卡",
+    "forum": "论坛",
+    "support": "帮助中心",
+    "heading": "",
+    "accent": "动手实验",
+    "suffix": "学习 Linux、DevOps 和网络安全",
+    "explore": "探索 LabEx"
+  },
+  "tools": {
+    "quick": "常用速查",
+    "search": "搜索",
+    "find": "搜索主题或命令",
+    "nothing": "没有找到结果，试试其他关键词。",
+    "error": "搜索加载失败，请重新打开。",
+    "close": "关闭",
+    "theme": "深色模式",
+    "reader": "阅读模式",
+    "exit": "退出阅读模式",
+    "smaller": "缩小字号",
+    "larger": "放大字号",
+    "top": "返回顶部",
+    "link": "链接已复制",
+    "failed": "复制失败",
+    "section": "跳转到章节",
+    "skip": "跳到正文",
+    "task": "操作",
+    "example": "示例",
+    "copyLink": "复制链接",
+    "print": "打印"
   }
 }

@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Wireshark Cheat Sheet | LabEx'
 description: 'Learn Wireshark network analysis with this comprehensive cheat sheet. Quick reference for packet capture, network protocol analysis, traffic inspection, troubleshooting, and network security monitoring.'
 pdfUrl: '/cheatsheets/pdf/wireshark-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Wireshark Cheat Sheet
-</base-title>
+# Wireshark Cheat Sheet
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/learn/wireshark">Learn Wireshark with Hands-On Labs</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Learn Wireshark network packet analysis through hands-on labs and real-world scenarios. LabEx provides comprehensive Wireshark courses covering essential packet capture, display filters, protocol analysis, network troubleshooting, and security monitoring. Master network traffic analysis and packet inspection techniques.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Learn Wireshark with Hands-On Labs](https://labex.io/learn/wireshark)
+>
+> Learn Wireshark network packet analysis through hands-on labs and real-world scenarios. LabEx provides comprehensive Wireshark courses covering essential packet capture, display filters, protocol analysis, network troubleshooting, and security monitoring. Master network traffic analysis and packet inspection techniques.
 
 ## Capture Filters & Traffic Capture
 
@@ -36,20 +28,16 @@ dst host 192.168.1.100
 net 192.168.1.0/24
 ```
 
-<BaseQuiz id="wireshark-filter-1" correct="A">
-  <template #question>
-    What does <code>host 192.168.1.100</code> filter in Wireshark?
-  </template>
-  
-  <BaseQuizOption value="A" correct>All traffic to or from 192.168.1.100</BaseQuizOption>
-  <BaseQuizOption value="B">Only traffic from 192.168.1.100</BaseQuizOption>
-  <BaseQuizOption value="C">Only traffic to 192.168.1.100</BaseQuizOption>
-  <BaseQuizOption value="D">Traffic on port 192.168.1.100</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>host</code> filter captures all traffic where the specified IP address is either the source or destination. Use <code>src host</code> for source-only or <code>dst host</code> for destination-only filtering.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz wireshark-filter-1
+What does `host 192.168.1.100` filter in Wireshark?
+
+- [x] All traffic to or from 192.168.1.100
+- [ ] Only traffic from 192.168.1.100
+- [ ] Only traffic to 192.168.1.100
+- [ ] Traffic on port 192.168.1.100
+
+The `host` filter captures all traffic where the specified IP address is either the source or destination. Use `src host` for source-only or `dst host` for destination-only filtering.
+:::
 
 ### Port Filtering
 
@@ -68,20 +56,16 @@ port 53
 portrange 1000-2000
 ```
 
-<BaseQuiz id="wireshark-port-1" correct="D">
-  <template #question>
-    What does <code>port 80</code> filter in Wireshark?
-  </template>
-  
-  <BaseQuizOption value="A">Only HTTP requests</BaseQuizOption>
-  <BaseQuizOption value="B">Only HTTP responses</BaseQuizOption>
-  <BaseQuizOption value="C">Only TCP packets</BaseQuizOption>
-  <BaseQuizOption value="D" correct>All traffic on port 80 (both source and destination)</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>port</code> filter captures all traffic where port 80 is either the source or destination port. This includes both HTTP requests and responses, as well as any other traffic using port 80.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz wireshark-port-1
+What does `port 80` filter in Wireshark?
+
+- [ ] Only HTTP requests
+- [ ] Only HTTP responses
+- [ ] Only TCP packets
+- [x] All traffic on port 80 (both source and destination)
+
+The `port` filter captures all traffic where port 80 is either the source or destination port. This includes both HTTP requests and responses, as well as any other traffic using port 80.
+:::
 
 ### Protocol Filtering
 
@@ -113,20 +97,16 @@ host 192.168.1.100 and host 192.168.1.200
 port 80 or port 443
 ```
 
-<BaseQuiz id="wireshark-advanced-1" correct="B">
-  <template #question>
-    What does <code>tcp and not port 22</code> filter capture?
-  </template>
-  
-  <BaseQuizOption value="A">Only SSH traffic</BaseQuizOption>
-  <BaseQuizOption value="B" correct>All TCP traffic except SSH (port 22)</BaseQuizOption>
-  <BaseQuizOption value="C">UDP traffic on port 22</BaseQuizOption>
-  <BaseQuizOption value="D">All network traffic</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    This filter captures all TCP traffic but excludes packets on port 22 (SSH). The <code>and not</code> operator excludes the specified port while keeping all other TCP traffic.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz wireshark-advanced-1
+What does `tcp and not port 22` filter capture?
+
+- [ ] Only SSH traffic
+- [x] All TCP traffic except SSH (port 22)
+- [ ] UDP traffic on port 22
+- [ ] All network traffic
+
+This filter captures all TCP traffic but excludes packets on port 22 (SSH). The `and not` operator excludes the specified port while keeping all other TCP traffic.
+:::
 
 ### Interface Selection
 
@@ -767,11 +747,11 @@ bootp.option.dhcp == 1 or bootp.option.dhcp == 2
 
 ## Relevant Links
 
-- <router-link to="/nmap">Nmap Cheat Sheet</router-link>
-- <router-link to="/cybersecurity">Cybersecurity Cheat Sheet</router-link>
-- <router-link to="/kali">Kali Linux Cheat Sheet</router-link>
-- <router-link to="/linux">Linux Cheat Sheet</router-link>
-- <router-link to="/shell">Shell Cheat Sheet</router-link>
-- <router-link to="/network">Network Cheat Sheet</router-link>
-- <router-link to="/devops">DevOps Cheat Sheet</router-link>
-- <router-link to="/docker">Docker Cheat Sheet</router-link>
+- [Nmap Cheat Sheet](./nmap.md)
+- [Cybersecurity Cheat Sheet](./cybersecurity.md)
+- [Kali Linux Cheat Sheet](./kali.md)
+- [Linux Cheat Sheet](./linux.md)
+- [Shell Cheat Sheet](./shell.md)
+- [Network Cheat Sheet](./linux.md#network-operations)
+- [DevOps Cheat Sheet](./devops.md)
+- [Docker Cheat Sheet](./docker.md)

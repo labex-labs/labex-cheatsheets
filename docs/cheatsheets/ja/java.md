@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'Java チートシート | LabEx'
 description: 'この包括的なチートシートで Java プログラミングを学習。Java 構文、OOP、コレクション、ストリーム、Spring フレームワーク、エンタープライズ開発の必須事項を素早く参照できます。'
 pdfUrl: '/cheatsheets/pdf/java-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Java チートシート
-</base-title>
+# Java チートシート
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ja/learn/java">ハンズオンラボで Java を学ぶ</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-ハンズオンラボと実世界のシナリオを通じて Java プログラミングを学びましょう。LabEx は、必須の構文、オブジェクト指向プログラミング、コレクション、例外処理、ベストプラクティスを網羅した包括的な Java コースを提供します。Java 開発の基礎を習得し、堅牢なアプリケーションを構築します。
-</base-disclaimer-content>
-</base-disclaimer>
+> [ハンズオンラボで Java を学ぶ](https://labex.io/ja/learn/java)
+>
+> ハンズオンラボと実世界のシナリオを通じて Java プログラミングを学びましょう。LabEx は、必須の構文、オブジェクト指向プログラミング、コレクション、例外処理、ベストプラクティスを網羅した包括的な Java コースを提供します。Java 開発の基礎を習得し、堅牢なアプリケーションを構築します。
 
 ## プログラム構造と基本構文
 
 ### Hello World: 基本的なプログラム
 
-画面に "Hello, World!" を表示する最もシンプルな Java プログラム。
+| 操作 | 構文 |
+| --- | --- |
+| 画面に "Hello, World!" を表示する最もシンプルな Java プログラム。 | `System.out.println("Hello, World!");` |
 
 ```java
 public class HelloWorld {
@@ -35,7 +29,9 @@ public class HelloWorld {
 
 ### クラス宣言：`public class`
 
-クラスは、オブジェクトがサポートする動作/状態を記述するテンプレート/ブループリントです。
+| 操作 | 構文 |
+| --- | --- |
+| クラスは、オブジェクトがサポートする動作/状態を記述するテンプレート/ブループリントです。 | `public class MyClass { int value; }` |
 
 ```java
 public class MyClass {
@@ -50,7 +46,9 @@ public class MyClass {
 
 ### main メソッド：プログラムのエントリーポイント
 
-main メソッドは、Java プログラムの実行が開始される場所です。
+| 操作 | 構文 |
+| --- | --- |
+| main メソッドは、Java プログラムの実行が開始される場所です。 | `public static void main(String[] args) { }` |
 
 ```java
 public static void main(String[] args) {
@@ -59,24 +57,22 @@ public static void main(String[] args) {
 }
 ```
 
-<BaseQuiz id="java-main-1" correct="C">
-  <template #question>
-    Java における main メソッドの正しいシグネチャは何ですか？
-  </template>
-  
-  <BaseQuizOption value="A">public void main(String[] args)</BaseQuizOption>
-  <BaseQuizOption value="B">static void main(String[] args)</BaseQuizOption>
-  <BaseQuizOption value="C" correct>public static void main(String[] args)</BaseQuizOption>
-  <BaseQuizOption value="D">public static int main(String[] args)</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    main メソッドは <code>public static void main(String[] args)</code> である必要があります。<code>public</code> は JVM がアクセスできるようにし、<code>static</code> はクラスに属することを意味し、<code>void</code> は何も返さないことを意味し、<code>String[] args</code> はコマンドライン引数を受け取ります。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz java-main-1
+Java における main メソッドの正しいシグネチャは何ですか？
+
+- [ ] public void main(String[] args)
+- [ ] static void main(String[] args)
+- [x] public static void main(String[] args)
+- [ ] public static int main(String[] args)
+
+main メソッドは `public static void main(String[] args)` である必要があります。`public` は JVM がアクセスできるようにし、`static` はクラスに属することを意味し、`void` は何も返さないことを意味し、`String[] args` はコマンドライン引数を受け取ります。
+:::
 
 ### コメント：コードのドキュメント化
 
-コードをより理解しやすく、保守しやすくするために、単一行 (`//`) および複数行 (`/* */`) のコメントを使用します。
+| 操作 | 構文 |
+| --- | --- |
+| コードをより理解しやすく、保守しやすくするために、単一行 (//) および複数行 (/* */) のコメントを使用します。 | `// Comment` |
 
 ```java
 // 単一行コメント
@@ -89,7 +85,9 @@ System.out.println("Hello");
 
 ### ステートメントとセミコロン
 
-Java では、各ステートメントはセミコロンで終了する必要があります。
+| 操作 | 構文 |
+| --- | --- |
+| Java では、各ステートメントはセミコロンで終了する必要があります。 | `int total = 2 + 3;` |
 
 ```java
 int number = 10;
@@ -99,7 +97,9 @@ System.out.println(name);
 
 ### コードブロック：波括弧
 
-コードブロックは波括弧 `{}` で囲まれ、コードセクションの開始と終了を示します。
+| 操作 | 構文 |
+| --- | --- |
+| コードブロックは波括弧 {} で囲まれ、コードセクションの開始と終了を示します。 | `{ int local = 1; }` |
 
 ```java
 public class Example {
@@ -115,7 +115,9 @@ public class Example {
 
 ### プリミティブデータ型
 
-Java 言語に組み込まれている基本的なデータ型。
+| 操作 | 構文 |
+| --- | --- |
+| Java 言語に組み込まれている基本的なデータ型。 | `int count = 42;` |
 
 ```java
 // 整数型
@@ -135,7 +137,11 @@ boolean flag = true;        // true または false
 
 ### 変数の宣言と初期化
 
-変数の作成と値の代入。
+<!-- quick: int count = 0; -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 変数の作成と値の代入。 | `String name = "Alice";` |
 
 ```java
 // 宣言のみ
@@ -155,7 +161,11 @@ final double PI = 3.14159;
 
 ### 文字列操作
 
-文字列は文字のシーケンスを表し、不変（immutable）です。つまり、一度作成されると、その値を変更することはできません。
+<!-- quick: String name = "LabEx".trim(); -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 文字列は文字のシーケンスを表し、不変（immutable）です。つまり、一度作成されると、その値を変更することはできません。 | `String greeting = "Hello, " + name;` |
 
 ```java
 String greeting = "Hello";
@@ -171,26 +181,24 @@ boolean isEmpty = message.isEmpty();
 String uppercase = message.toUpperCase();
 ```
 
-<BaseQuiz id="java-string-1" correct="A">
-  <template #question>
-    Java の文字列が不変（immutable）であるとはどういう意味ですか？
-  </template>
-  
-  <BaseQuizOption value="A" correct>作成された後、文字列の値を変更することはできない</BaseQuizOption>
-  <BaseQuizOption value="B">文字列を作成できない</BaseQuizOption>
-  <BaseQuizOption value="C">文字列は数値のみを格納できる</BaseQuizOption>
-  <BaseQuizOption value="D">文字列は自動的に削除される</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    不変性とは、一度 String オブジェクトが作成されると、その値を変更できないことを意味します。<code>toUpperCase()</code> のような操作は、元のオブジェクトを変更するのではなく、新しい String オブジェクトを返します。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz java-string-1
+Java の文字列が不変（immutable）であるとはどういう意味ですか？
+
+- [x] 作成された後、文字列の値を変更することはできない
+- [ ] 文字列を作成できない
+- [ ] 文字列は数値のみを格納できる
+- [ ] 文字列は自動的に削除される
+
+不変性とは、一度 String オブジェクトが作成されると、その値を変更できないことを意味します。`toUpperCase()` のような操作は、元のオブジェクトを変更するのではなく、新しい String オブジェクトを返します。
+:::
 
 ## 制御フロー文
 
 ### 条件分岐：`if`, `else if`, `else`
 
-条件に基づいて異なるコードブロックを実行します。
+| 操作 | 構文 |
+| --- | --- |
+| 条件に基づいて異なるコードブロックを実行します。 | `if (n > 0) { System.out.println(n); }` |
 
 ```java
 int score = 85;
@@ -207,7 +215,9 @@ if (score >= 90) {
 
 ### Switch 文
 
-変数の値に基づいて多方向分岐を行います。
+| 操作 | 構文 |
+| --- | --- |
+| 変数の値に基づいて多方向分岐を行います。 | `switch (n) { case 1: break; default: break; }` |
 
 ```java
 int day = 3;
@@ -228,7 +238,11 @@ switch (day) {
 
 ### For ループ：回数指定の繰り返し
 
-特定の回数だけコードを繰り返します。
+<!-- quick: for (int i = 0; i < 5; i++) {} -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 特定の回数だけコードを繰り返します。 | `for (int i = 0; i < 5; i++) { System.out.println(i); }` |
 
 ```java
 // 標準の for ループ
@@ -243,24 +257,22 @@ for (int num : numbers) {
 }
 ```
 
-<BaseQuiz id="java-for-loop-1" correct="C">
-  <template #question>
-    拡張 for ループ (for-each) は何に使用されますか？
-  </template>
-  
-  <BaseQuizOption value="A">カウンター変数を使用して反復処理を行う</BaseQuizOption>
-  <BaseQuizOption value="B">無限ループ</BaseQuizOption>
-  <BaseQuizOption value="C" correct>インデックスなしで配列やコレクションを反復処理する</BaseQuizOption>
-  <BaseQuizOption value="D">ネストされたループのみ</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    拡張 for ループ (for-each) は、配列やコレクションの反復処理を簡素化し、インデックスを自動的に処理するため、コードの可読性が向上し、エラーが発生しにくくなります。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz java-for-loop-1
+拡張 for ループ (for-each) は何に使用されますか？
+
+- [ ] カウンター変数を使用して反復処理を行う
+- [ ] 無限ループ
+- [x] インデックスなしで配列やコレクションを反復処理する
+- [ ] ネストされたループのみ
+
+拡張 for ループ (for-each) は、配列やコレクションの反復処理を簡素化し、インデックスを自動的に処理するため、コードの可読性が向上し、エラーが発生しにくくなります。
+:::
 
 ### While および Do-While ループ
 
-条件が真である限りコードを繰り返します。
+| 操作 | 構文 |
+| --- | --- |
+| 条件が真である限りコードを繰り返します。 | `while (n > 0) { n--; }` |
 
 ```java
 // While ループ
@@ -278,26 +290,24 @@ do {
 } while (j < 3);
 ```
 
-<BaseQuiz id="java-while-1" correct="B">
-  <template #question>
-    <code>while</code> ループと <code>do-while</code> ループの主な違いは何ですか？
-  </template>
-  
-  <BaseQuizOption value="A">違いはない</BaseQuizOption>
-  <BaseQuizOption value="B" correct>do-while は少なくとも 1 回実行されるが、while はまったく実行されない場合がある</BaseQuizOption>
-  <BaseQuizOption value="C">while の方が高速である</BaseQuizOption>
-  <BaseQuizOption value="D">do-while は配列でのみ機能する</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>do-while</code> ループはループ本体の実行後に条件をチェックするため、常に少なくとも 1 回実行されます。<code>while</code> ループは最初に条件をチェックするため、条件が最初に偽であれば実行されません。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz java-while-1
+`while` ループと `do-while` ループの主な違いは何ですか？
+
+- [ ] 違いはない
+- [x] do-while は少なくとも 1 回実行されるが、while はまったく実行されない場合がある
+- [ ] while の方が高速である
+- [ ] do-while は配列でのみ機能する
+
+`do-while` ループはループ本体の実行後に条件をチェックするため、常に少なくとも 1 回実行されます。`while` ループは最初に条件をチェックするため、条件が最初に偽であれば実行されません。
+:::
 
 ## オブジェクト指向プログラミング
 
 ### クラスとオブジェクト
 
-オブジェクトには状態と動作があります。オブジェクトはクラスのインスタンスです。
+| 操作 | 構文 |
+| --- | --- |
+| オブジェクトには状態と動作があります。オブジェクトはクラスのインスタンスです。 | `User user = new User();` |
 
 ```java
 public class Car {
@@ -326,7 +336,9 @@ myCar.start();
 
 ### コンストラクタ
 
-オブジェクトを初期化するために使用される特別なメソッド。
+| 操作 | 構文 |
+| --- | --- |
+| オブジェクトを初期化するために使用される特別なメソッド。 | `User(String name) { this.name = name; }` |
 
 ```java
 public class Person {
@@ -349,7 +361,9 @@ public class Person {
 
 ### 継承：`extends`
 
-継承はコードの再利用を可能にし、クラス間に階層的な関係を作成します。
+| 操作 | 構文 |
+| --- | --- |
+| 継承はコードの再利用を可能にし、クラス間に階層的な関係を作成します。 | `class Dog extends Animal { }` |
 
 ```java
 public class Animal {
@@ -377,7 +391,9 @@ myDog.bark(); // 独自のメソッド
 
 ### アクセス修飾子
 
-クラス、メソッド、変数へのアクセスを制御する修飾子。
+| 操作 | 構文 |
+| --- | --- |
+| クラス、メソッド、変数へのアクセスを制御する修飾子。 | `private int count;` |
 
 ```java
 public class Example {
@@ -396,7 +412,9 @@ public class Example {
 
 ### メソッドの宣言
 
-メソッドは、ロジックが記述され、データが操作され、アクションが実行される動作の基本です。
+| 操作 | 構文 |
+| --- | --- |
+| メソッドは、ロジックが記述され、データが操作され、アクションが実行される動作の基本です。 | `int add(int a, int b) { return a + b; }` |
 
 ```java
 public class Calculator {
@@ -420,7 +438,9 @@ public class Calculator {
 
 ### メソッドのオーバーロード
 
-同じ名前でパラメータが異なる複数のメソッド。
+| 操作 | 構文 |
+| --- | --- |
+| 同じ名前でパラメータが異なる複数のメソッド。 | `double add(double a, double b) { return a + b; }` |
 
 ```java
 public class MathUtils {
@@ -440,7 +460,9 @@ public class MathUtils {
 
 ### メソッドパラメータと戻り値の型
 
-メソッドにデータを渡し、結果を返す。
+| 操作 | 構文 |
+| --- | --- |
+| メソッドにデータを渡し、結果を返す。 | `int square(int x) { return x * x; }` |
 
 ```java
 public class StringHelper {
@@ -464,7 +486,9 @@ public class StringHelper {
 
 ### 再帰メソッド
 
-問題を解決するために自身を呼び出すメソッド。
+| 操作 | 構文 |
+| --- | --- |
+| 問題を解決するために自身を呼び出すメソッド。 | `int fact(int n) { return n < 2 ? 1 : n * fact(n - 1); }` |
 
 ```java
 public class RecursiveExamples {
@@ -490,7 +514,11 @@ public class RecursiveExamples {
 
 ### 配列の宣言と初期化
 
-さまざまな型の配列を作成し、初期化します。
+<!-- quick: int[] ids = {1, 2, 3}; -->
+
+| 操作 | 構文 |
+| --- | --- |
+| さまざまな型の配列を作成し、初期化します。 | `int[] ids = {1, 2, 3};` |
 
 ```java
 // 配列の宣言と初期化
@@ -514,7 +542,9 @@ for (int i = 0; i < numbers.length; i++) {
 
 ### 多次元配列
 
-行列のようなデータ構造のための配列の配列。
+| 操作 | 構文 |
+| --- | --- |
+| 行列のようなデータ構造のための配列の配列。 | `int[][] grid = new int[2][3];` |
 
 ```java
 // 2 次元配列の宣言
@@ -538,7 +568,11 @@ for (int i = 0; i < matrix.length; i++) {
 
 ### ArrayList: 動的配列
 
-動的に増減できるサイズ変更可能な配列。
+<!-- quick: var items = new java.util.ArrayList<String>(); -->
+
+| 操作 | 構文 |
+| --- | --- |
+| 動的に増減できるサイズ変更可能な配列。 | `List<String> names = new ArrayList<>();` |
 
 ```java
 import java.util.ArrayList;
@@ -566,7 +600,9 @@ for (String item : list) {
 
 ### HashMap: キーと値のペア
 
-高速なルックアップのためにキーと値のペアとしてデータを格納します。
+| 操作 | 構文 |
+| --- | --- |
+| 高速なルックアップのためにキーと値のペアとしてデータを格納します。 | `Map<String, Integer> scores = new HashMap<>();` |
 
 ```java
 import java.util.HashMap;
@@ -592,7 +628,9 @@ if (ages.containsKey("Bob")) {
 
 ### Try-Catch ブロック
 
-プログラムのクラッシュを防ぐために例外を処理します。
+| 操作 | 構文 |
+| --- | --- |
+| プログラムのクラッシュを防ぐために例外を処理します。 | `try { run(); } catch (Exception e) { e.printStackTrace(); }` |
 
 ```java
 public class ExceptionExample {
@@ -612,7 +650,9 @@ public class ExceptionExample {
 
 ### 複数の Catch ブロック
 
-異なる種類の例外を個別に処理します。
+| 操作 | 構文 |
+| --- | --- |
+| 異なる種類の例外を個別に処理します。 | `catch (IOException \| SecurityException e) { log(e); }` |
 
 ```java
 public void processArray(String[] arr, int index) {
@@ -632,7 +672,9 @@ public void processArray(String[] arr, int index) {
 
 ### カスタム例外のスロー
 
-独自の例外を作成してスローします。
+| 操作 | 構文 |
+| --- | --- |
+| 独自の例外を作成してスローします。 | `throw new IllegalArgumentException("Invalid value");` |
 
 ```java
 public class AgeValidator {
@@ -659,7 +701,9 @@ public class AgeValidator {
 
 ### 一般的な例外タイプ
 
-Java プログラムで頻繁に発生する例外。
+| 操作 | 構文 |
+| --- | --- |
+| Java プログラムで頻繁に発生する例外。 | `NumberFormatException` |
 
 ```java
 // NullPointerException
@@ -681,7 +725,9 @@ int[] arr = {1, 2, 3};
 
 ### コンソール入力：Scanner クラス
 
-Scanner を使用してキーボードから入力を読み取ります。
+| 操作 | 構文 |
+| --- | --- |
+| Scanner を使用してキーボードから入力を読み取ります。 | `Scanner in = new Scanner(System.in);` |
 
 ```java
 import java.util.Scanner;
@@ -710,7 +756,11 @@ public class InputExample {
 
 ### コンソール出力：System.out
 
-さまざまな形式でコンソールに出力を表示します。
+<!-- quick: System.out.println("Hello"); -->
+
+| 操作 | 構文 |
+| --- | --- |
+| さまざまな形式でコンソールに出力を表示します。 | `System.out.printf("%s%n", name);` |
 
 ```java
 public class OutputExample {
@@ -735,7 +785,9 @@ public class OutputExample {
 
 ### ファイル読み取り：BufferedReader
 
-テキストファイルを一行ずつ効率的に読み取ります。
+| 操作 | 構文 |
+| --- | --- |
+| テキストファイルを一行ずつ効率的に読み取ります。 | `BufferedReader in = Files.newBufferedReader(path);` |
 
 ```java
 import java.io.*;
@@ -759,7 +811,9 @@ public class FileReadExample {
 
 ### ファイル書き込み：PrintWriter
 
-適切な例外処理でテキストデータをファイルに書き込みます。
+| 操作 | 構文 |
+| --- | --- |
+| 適切な例外処理でテキストデータをファイルに書き込みます。 | `try (PrintWriter out = new PrintWriter(file)) { out.println(text); }` |
 
 ```java
 import java.io.*;
@@ -787,7 +841,9 @@ public class FileWriteExample {
 
 ### JDK のインストール
 
-JDK (Java Development Kit) = JRE + 開発ツール。Java アプリケーションの開発に必要です。
+| 操作 | 構文 |
+| --- | --- |
+| JDK (Java Development Kit) = JRE + 開発ツール。Java アプリケーションの開発に必要です。 | `javac -version` |
 
 ```bash
 # Oracle または OpenJDK から JDK をダウンロード
@@ -803,25 +859,18 @@ javac -version
 
 ### Java プログラムのコンパイルと実行
 
-`javac` を使用して Java ソースコードをコンパイルし、`java` を使用してコンパイルされたプログラムを実行します。
-
-```bash
-# Java ソースファイルのコンパイル
-javac MyProgram.java
-
-# コンパイルされた Java プログラムの実行
-java MyProgram
-
-# クラスパスを指定してコンパイル
-javac -cp .:mylib.jar MyProgram.java
-
-# クラスパスを指定して実行
-java -cp .:mylib.jar MyProgram
-```
+| 操作 | 構文 |
+| --- | --- |
+| Java ソースファイルのコンパイル | `javac MyProgram.java` |
+| コンパイルされた Java プログラムの実行 | `java MyProgram` |
+| クラスパスを指定してコンパイル | `javac -cp .:mylib.jar MyProgram.java` |
+| クラスパスを指定して実行 | `java -cp .:mylib.jar MyProgram` |
 
 ### IDE のセットアップと開発
 
-Java 開発のための人気のある統合開発環境。
+| 操作 | 構文 |
+| --- | --- |
+| Java 開発のための人気のある統合開発環境。 | `java -version` |
 
 ```bash
 # 人気の Java IDE:
@@ -842,7 +891,9 @@ jar cf myapp.jar -C bin .
 
 ### 命名規則
 
-コードの可読性を高めるために、Java の命名標準に従います。
+| 操作 | 構文 |
+| --- | --- |
+| コードの可読性を高めるために、Java の命名標準に従います。 | `static final int MAX_SIZE = 100;` |
 
 ```java
 // クラス：PascalCase
@@ -867,7 +918,9 @@ package com.example.myapp;
 
 ### コードの整理
 
-保守性のために Java プログラムを構造化します。
+| 操作 | 構文 |
+| --- | --- |
+| 保守性のために Java プログラムを構造化します。 | `package com.example.app;` |
 
 ```java
 import java.util.ArrayList;
@@ -906,7 +959,9 @@ public class WellOrganizedClass {
 
 ### エラー防止
 
-バグを回避し、コード品質を向上させるための一般的なプラクティス。
+| 操作 | 構文 |
+| --- | --- |
+| バグを回避し、コード品質を向上させるための一般的なプラクティス。 | `Objects.requireNonNull(input);` |
 
 ```java
 public class BestPractices {
@@ -942,7 +997,9 @@ public class BestPractices {
 
 ### リソース管理
 
-メモリリークを防ぐためにリソースを適切に処理します。
+| 操作 | 構文 |
+| --- | --- |
+| メモリリークを防ぐためにリソースを適切に処理します。 | `try (var in = Files.newBufferedReader(path)) { return in.readLine(); }` |
 
 ```java
 import java.io.*;
@@ -983,11 +1040,11 @@ public class ResourceManagement {
 
 ## 関連リンク
 
-- <router-link to="/python">Python チートシート</router-link>
-- <router-link to="/javascript">JavaScript チートシート</router-link>
-- <router-link to="/cpp">C++ チートシート</router-link>
-- <router-link to="/golang">Go チートシート</router-link>
-- <router-link to="/web-development">Web 開発チートシート</router-link>
-- <router-link to="/devops">DevOps チートシート</router-link>
-- <router-link to="/docker">Docker チートシート</router-link>
-- <router-link to="/kubernetes">Kubernetes チートシート</router-link>
+- [Python チートシート](./python.md)
+- [JavaScript チートシート](./javascript.md)
+- [C++ チートシート](./cpp.md)
+- [Go チートシート](./golang.md)
+- [Web 開発チートシート](./web-development.md)
+- [DevOps チートシート](./devops.md)
+- [Docker チートシート](./docker.md)
+- [Kubernetes チートシート](./kubernetes.md)

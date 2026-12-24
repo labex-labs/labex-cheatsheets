@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Hydra 速查表 | LabEx'
 description: '使用此综合速查表学习 Hydra 密码破解。快速参考暴力破解攻击、密码审计、安全测试、身份验证协议和渗透测试工具。'
 pdfUrl: '/cheatsheets/pdf/hydra-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Hydra 速查表
-</base-title>
+# Hydra 速查表
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/zh/learn/hydra">通过实战实验学习 Hydra</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-通过实战实验和真实场景学习 Hydra 密码破解和渗透测试。LabEx 提供全面的 Hydra 课程，涵盖协议攻击、Web 表单利用、性能优化和道德使用。掌握暴力破解技术，用于授权的安全测试和漏洞评估。
-</base-disclaimer-content>
-</base-disclaimer>
+> [通过实战实验学习 Hydra](https://labex.io/zh/learn/hydra)
+>
+> 通过实战实验和真实场景学习 Hydra 密码破解和渗透测试。LabEx 提供全面的 Hydra 课程，涵盖协议攻击、Web 表单利用、性能优化和道德使用。掌握暴力破解技术，用于授权的安全测试和漏洞评估。
 
 ## 基本语法和安装
 
@@ -49,20 +41,16 @@ hydra -L users.txt -P passwords.txt target.com ssh
 hydra -l admin -p password123 192.168.1.100 ftp
 ```
 
-<BaseQuiz id="hydra-syntax-1" correct="B">
-  <template #question>
-    Hydra 中的 <code>-l</code> 和 <code>-L</code> 有什么区别？
-  </template>
-  
-  <BaseQuizOption value="A"><code>-l</code> 用于密码，<code>-L</code> 用于用户名</BaseQuizOption>
-  <BaseQuizOption value="B" correct><code>-l</code> 指定单个用户名，<code>-L</code> 指定用户名列表文件</BaseQuizOption>
-  <BaseQuizOption value="C">没有区别</BaseQuizOption>
-  <BaseQuizOption value="D"><code>-l</code> 是小写，<code>-L</code> 是大写</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-l</code> 选项用于单个用户名，而 <code>-L</code> 用于包含用户名列表的文件。类似地，<code>-p</code> 用于单个密码，<code>-P</code> 用于密码列表文件。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz hydra-syntax-1
+Hydra 中的 `-l` 和 `-L` 有什么区别？
+
+- [ ] `-l` 用于密码，`-L` 用于用户名
+- [x] `-l` 指定单个用户名，`-L` 指定用户名列表文件
+- [ ] 没有区别
+- [ ] `-l` 是小写，`-L` 是大写
+
+`-l` 选项用于单个用户名，而 `-L` 用于包含用户名列表的文件。类似地，`-p` 用于单个密码，`-P` 用于密码列表文件。
+:::
 
 ### 核心选项：`-l`, `-L`, `-p`, `-P`
 
@@ -93,20 +81,16 @@ hydra -l admin -P passwords.txt target.com ssh -b json
 hydra -l admin -P passwords.txt target.com ssh -V
 ```
 
-<BaseQuiz id="hydra-output-1" correct="A">
-  <template #question>
-    <code>hydra -V</code> 的作用是什么？
-  </template>
-  
-  <BaseQuizOption value="A" correct>启用详细输出，显示详细进度</BaseQuizOption>
-  <BaseQuizOption value="B">验证字典文件</BaseQuizOption>
-  <BaseQuizOption value="C">显示 Hydra 的版本</BaseQuizOption>
-  <BaseQuizOption value="D">仅以详细模式运行</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-V</code> 标志启用详细模式，它会显示详细的输出，包括每次登录尝试，使在密码攻击期间更容易监控进度和调试问题。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz hydra-output-1
+`hydra -V` 的作用是什么？
+
+- [x] 启用详细输出，显示详细进度
+- [ ] 验证字典文件
+- [ ] 显示 Hydra 的版本
+- [ ] 仅以详细模式运行
+
+`-V` 标志启用详细模式，它会显示详细的输出，包括每次登录尝试，使在密码攻击期间更容易监控进度和调试问题。
+:::
 
 ## 特定协议攻击
 
@@ -125,20 +109,16 @@ hydra -l admin -P passwords.txt 192.168.1.100 -s 2222 ssh
 hydra -l root -P passwords.txt -t 6 ssh://192.168.1.100
 ```
 
-<BaseQuiz id="hydra-ssh-1" correct="C">
-  <template #question>
-    Hydra 中的 <code>-s</code> 标志的作用是什么？
-  </template>
-  
-  <BaseQuizOption value="A">设置服务类型</BaseQuizOption>
-  <BaseQuizOption value="B">启用隐身模式</BaseQuizOption>
-  <BaseQuizOption value="C" correct>指定自定义端口号</BaseQuizOption>
-  <BaseQuizOption value="D">设置线程数</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    当服务运行在非标准端口上时，<code>-s</code> 标志用于指定自定义端口号。例如，<code>-s 2222</code> 针对端口 2222 上的 SSH，而不是默认端口 22。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz hydra-ssh-1
+Hydra 中的 `-s` 标志的作用是什么？
+
+- [ ] 设置服务类型
+- [ ] 启用隐身模式
+- [x] 指定自定义端口号
+- [ ] 设置线程数
+
+当服务运行在非标准端口上时，`-s` 标志用于指定自定义端口号。例如，`-s 2222` 针对端口 2222 上的 SSH，而不是默认端口 22。
+:::
 
 ### FTP: `hydra target ftp`
 
@@ -527,11 +507,11 @@ nice -n 19 hydra -l admin -P passwords.txt target.com ssh
 
 ## 相关链接
 
-- <router-link to="/kali">Kali Linux 速查表</router-link>
-- <router-link to="/cybersecurity">网络安全速查表</router-link>
-- <router-link to="/nmap">Nmap 速查表</router-link>
-- <router-link to="/wireshark">Wireshark 速查表</router-link>
-- <router-link to="/comptia">CompTIA 速查表</router-link>
-- <router-link to="/linux">Linux 速查表</router-link>
-- <router-link to="/shell">Shell 速查表</router-link>
-- <router-link to="/devops">DevOps 速查表</router-link>
+- [Kali Linux 速查表](./kali.md)
+- [网络安全速查表](./cybersecurity.md)
+- [Nmap 速查表](./nmap.md)
+- [Wireshark 速查表](./wireshark.md)
+- [CompTIA 速查表](./comptia.md)
+- [Linux 速查表](./linux.md)
+- [Shell 速查表](./shell.md)
+- [DevOps 速查表](./devops.md)

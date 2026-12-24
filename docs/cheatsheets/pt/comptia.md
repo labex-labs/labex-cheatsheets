@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Guia Rápido CompTIA | LabEx'
 description: 'Aprenda certificações de TI CompTIA com este guia rápido abrangente. Referência rápida para CompTIA A+, Network+, Security+, Linux+ e fundamentos de TI para preparação de exames de certificação.'
 pdfUrl: '/cheatsheets/pdf/comptia-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Folha de Dicas CompTIA
-</base-title>
+# Folha de Dicas CompTIA
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/pt/learn/comptia">Aprenda CompTIA com Laboratórios Práticos</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Aprenda certificações CompTIA através de laboratórios práticos e cenários do mundo real. O LabEx oferece cursos abrangentes da CompTIA cobrindo A+, Network+, Security+ e certificações especializadas. Domine os fundamentos de TI, redes, segurança e avance sua carreira em TI com credenciais reconhecidas pelo setor.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Aprenda CompTIA com Laboratórios Práticos](https://labex.io/pt/learn/comptia)
+>
+> Aprenda certificações CompTIA através de laboratórios práticos e cenários do mundo real. O LabEx oferece cursos abrangentes da CompTIA cobrindo A+, Network+, Security+ e certificações especializadas. Domine os fundamentos de TI, redes, segurança e avance sua carreira em TI com credenciais reconhecidas pelo setor.
 
 ## Visão Geral da Certificação CompTIA
 
@@ -25,7 +17,7 @@ Aprenda certificações CompTIA através de laboratórios práticos e cenários 
 
 Certificações fundamentais para o sucesso na carreira de TI.
 
-```text
+```notes
 # CompTIA A+ (220-1101, 220-1102)
 - Hardware e dispositivos móveis
 - Sistemas operacionais e software
@@ -47,26 +39,22 @@ Certificações fundamentais para o sucesso na carreira de TI.
 - Governança, risco e conformidade
 ```
 
-<BaseQuiz id="comptia-core-1" correct="B">
-  <template #question>
-    Qual certificação CompTIA foca em fundamentos de rede e solução de problemas?
-  </template>
-  
-  <BaseQuizOption value="A">CompTIA A+</BaseQuizOption>
-  <BaseQuizOption value="B" correct>CompTIA Network+</BaseQuizOption>
-  <BaseQuizOption value="C">CompTIA Security+</BaseQuizOption>
-  <BaseQuizOption value="D">CompTIA Linux+</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    CompTIA Network+ (N10-008) foca em fundamentos de rede, implementações, operações, segurança e solução de problemas. É projetada para administradores e técnicos de rede.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-core-1
+Qual certificação CompTIA foca em fundamentos de rede e solução de problemas?
+
+- [ ] CompTIA A+
+- [x] CompTIA Network+
+- [ ] CompTIA Security+
+- [ ] CompTIA Linux+
+
+CompTIA Network+ (N10-008) foca em fundamentos de rede, implementações, operações, segurança e solução de problemas. É projetada para administradores e técnicos de rede.
+:::
 
 ### Certificações Especializadas
 
 Credenciais de TI avançadas e especializadas.
 
-```text
+```notes
 # CompTIA PenTest+ (PT0-002)
 - Planejamento e escopo de testes de penetração
 - Coleta de informações e identificação de vulnerabilidades
@@ -112,7 +100,7 @@ Credenciais de TI avançadas e especializadas.
 
 Conhecimento essencial de hardware de computador e solução de problemas.
 
-```text
+```notes
 # Tipos e Recursos de CPU
 - Processadores Intel vs AMD
 - Tipos de soquete (LGA, PGA, BGA)
@@ -136,7 +124,7 @@ Conhecimento essencial de hardware de computador e solução de problemas.
 
 Smartphones, tablets e gerenciamento de dispositivos móveis.
 
-```text
+```notes
 # Tipos de Dispositivos Móveis
 - Arquitetura iOS vs Android
 - Fatores de forma de laptop vs tablet
@@ -160,7 +148,7 @@ Smartphones, tablets e gerenciamento de dispositivos móveis.
 
 Gerenciamento de Windows, macOS, Linux e SO móveis.
 
-```text
+```notes
 # Administração Windows
 - Edições Windows 10/11
 - Controle de Conta de Usuário (UAC)
@@ -186,7 +174,7 @@ Gerenciamento de Windows, macOS, Linux e SO móveis.
 
 Compreensão das camadas de rede e conhecimento de protocolos.
 
-```text
+```notes
 # Modelo OSI de 7 Camadas
 Camada 7: Aplicação (HTTP, HTTPS, FTP)
 Camada 6: Apresentação (SSL, TLS)
@@ -203,26 +191,22 @@ Camada 1: Física (Cabos, Hubs)
 - Protocolos ARP e ICMP
 ```
 
-<BaseQuiz id="comptia-osi-1" correct="C">
-  <template #question>
-    Em qual camada OSI o TCP opera?
-  </template>
-  
-  <BaseQuizOption value="A">Camada 3 (Rede)</BaseQuizOption>
-  <BaseQuizOption value="B">Camada 5 (Sessão)</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Camada 4 (Transporte)</BaseQuizOption>
-  <BaseQuizOption value="D">Camada 7 (Aplicação)</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    TCP (Transmission Control Protocol) opera na Camada 4 (Transporte) do modelo OSI. Esta camada é responsável pela transmissão de dados confiável, verificação de erros e controle de fluxo.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-osi-1
+Em qual camada OSI o TCP opera?
+
+- [ ] Camada 3 (Rede)
+- [ ] Camada 5 (Sessão)
+- [x] Camada 4 (Transporte)
+- [ ] Camada 7 (Aplicação)
+
+TCP (Transmission Control Protocol) opera na Camada 4 (Transporte) do modelo OSI. Esta camada é responsável pela transmissão de dados confiável, verificação de erros e controle de fluxo.
+:::
 
 ### Dispositivos de Rede
 
 Roteadores, switches e equipamentos de rede.
 
-```text
+```notes
 # Dispositivos de Camada 2
 - Switches e VLANs
 - Spanning Tree Protocol (STP)
@@ -239,7 +223,7 @@ Roteadores, switches e equipamentos de rede.
 
 Padrões Wi-Fi, segurança e solução de problemas.
 
-```text
+```notes
 # Padrões Wi-Fi
 802.11a: 5GHz, 54Mbps
 802.11b: 2.4GHz, 11Mbps
@@ -280,7 +264,7 @@ ipconfig/ifconfig       # Configuração de IP
 
 Tríade CIA e princípios básicos de segurança.
 
-```text
+```notes
 # Tríade CIA
 Confidencialidade: Privacidade e criptografia de dados
 Integridade: Precisão e autenticidade dos dados
@@ -294,26 +278,22 @@ Algo que você faz: Padrões de comportamento
 Lugar onde você está: Baseado em localização
 ```
 
-<BaseQuiz id="comptia-cia-1" correct="A">
-  <template #question>
-    O que a tríade CIA representa em cibersegurança?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Confidencialidade, Integridade e Disponibilidade - os três princípios centrais de segurança</BaseQuizOption>
-  <BaseQuizOption value="B">Uma agência governamental</BaseQuizOption>
-  <BaseQuizOption value="C">Três tipos de ataques</BaseQuizOption>
-  <BaseQuizOption value="D">Três métodos de autenticação</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    A tríade CIA representa os três princípios fundamentais da segurança da informação: Confidencialidade (proteger dados contra acesso não autorizado), Integridade (garantir a precisão e autenticidade dos dados) e Disponibilidade (garantir que sistemas e dados estejam acessíveis quando necessário).
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-cia-1
+O que a tríade CIA representa em cibersegurança?
+
+- [x] Confidencialidade, Integridade e Disponibilidade - os três princípios centrais de segurança
+- [ ] Uma agência governamental
+- [ ] Três tipos de ataques
+- [ ] Três métodos de autenticação
+
+A tríade CIA representa os três princípios fundamentais da segurança da informação: Confidencialidade (proteger dados contra acesso não autorizado), Integridade (garantir a precisão e autenticidade dos dados) e Disponibilidade (garantir que sistemas e dados estejam acessíveis quando necessário).
+:::
 
 ### Cenário de Ameaças
 
 Ataques comuns e atores de ameaças.
 
-```text
+```notes
 # Tipos de Ataque
 - Phishing e engenharia social
 - Malware (vírus, trojans, ransomware)
@@ -334,7 +314,7 @@ Ataques comuns e atores de ameaças.
 
 Métodos de criptografia e gerenciamento de chaves.
 
-```text
+```notes
 # Tipos de Criptografia
 Simétrica: AES, 3DES (chave única)
 Assimétrica: RSA, ECC (pares de chaves)
@@ -348,26 +328,22 @@ Assinaturas Digitais: Não repúdio
 - Infraestrutura de Chave Pública (PKI)
 ```
 
-<BaseQuiz id="comptia-crypto-1" correct="B">
-  <template #question>
-    Qual é a principal diferença entre criptografia simétrica e assimétrica?
-  </template>
-  
-  <BaseQuizOption value="A">Simétrica é mais rápida, assimétrica é mais lenta</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Simétrica usa uma chave para criptografar/descriptografar, assimétrica usa um par de chaves</BaseQuizOption>
-  <BaseQuizOption value="C">Simétrica é para e-mails, assimétrica é para arquivos</BaseQuizOption>
-  <BaseQuizOption value="D">Não há diferença</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    A criptografia simétrica usa a mesma chave para criptografia e descriptografia, tornando-a mais rápida, mas exigindo distribuição segura da chave. A criptografia assimétrica usa um par de chaves pública/privada, resolvendo o problema de distribuição de chaves, mas sendo computacionalmente mais cara.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz comptia-crypto-1
+Qual é a principal diferença entre criptografia simétrica e assimétrica?
+
+- [ ] Simétrica é mais rápida, assimétrica é mais lenta
+- [x] Simétrica usa uma chave para criptografar/descriptografar, assimétrica usa um par de chaves
+- [ ] Simétrica é para e-mails, assimétrica é para arquivos
+- [ ] Não há diferença
+
+A criptografia simétrica usa a mesma chave para criptografia e descriptografia, tornando-a mais rápida, mas exigindo distribuição segura da chave. A criptografia assimétrica usa um par de chaves pública/privada, resolvendo o problema de distribuição de chaves, mas sendo computacionalmente mais cara.
+:::
 
 ### Controle de Acesso
 
 Gerenciamento de identidade e modelos de autorização.
 
-```text
+```notes
 # Modelos de Controle de Acesso
 DAC: Controle de Acesso Discricionário
 MAC: Controle de Acesso Obrigatório
@@ -387,7 +363,7 @@ ABAC: Controle de Acesso Baseado em Atributos
 
 Crie uma abordagem estruturada para a preparação da certificação.
 
-```text
+```notes
 # Cronograma de Estudo
 Semana 1-2: Revisar objetivos do exame
 Semana 3-6: Estudo do material principal
@@ -407,7 +383,7 @@ Semana 11-12: Revisão final e exame
 
 Experiência prática para reforçar o conhecimento teórico.
 
-```text
+```notes
 # Ambientes de Laboratório
 - VMs VMware ou VirtualBox
 - Configuração de laboratório doméstico
@@ -425,7 +401,7 @@ Experiência prática para reforçar o conhecimento teórico.
 
 Técnicas de realização de testes para exames CompTIA.
 
-```text
+```notes
 # Tipos de Questões
 Múltipla escolha: Leia todas as opções
 Baseadas em desempenho (PBQs): Pratique simulações
@@ -443,7 +419,7 @@ Ponto de acesso (Hot spot): Conheça os layouts de interface
 
 Tópicos de alta frequência em todos os exames CompTIA.
 
-```text
+```notes
 # Áreas Frequentemente Testadas
 - Metodologias de solução de problemas
 - Melhores práticas de segurança
@@ -459,7 +435,7 @@ Tópicos de alta frequência em todos os exames CompTIA.
 
 Termos e abreviações comuns de rede.
 
-```text
+```notes
 # Protocolos e Padrões
 HTTP/HTTPS: Protocolos web
 FTP/SFTP: Transferência de arquivos
@@ -483,7 +459,7 @@ QoS: Qualidade de Serviço
 
 Terminologia de hardware e software de computador.
 
-```text
+```notes
 # Armazenamento e Memória
 HDD: Unidade de Disco Rígido
 SSD: Unidade de Estado Sólido
@@ -505,7 +481,7 @@ RJ45: Conector Ethernet
 
 Termos e conceitos de segurança da informação.
 
-```text
+```notes
 # Estruturas de Segurança
 CIA: Confidencialidade, Integridade, Disponibilidade
 AAA: Autenticação, Autorização, Contabilização
@@ -527,7 +503,7 @@ ISO 27001: Padrão de gerenciamento de segurança
 
 Terminologia de infraestrutura de TI moderna.
 
-```text
+```notes
 # Serviços de Nuvem
 IaaS: Infraestrutura como Serviço
 PaaS: Plataforma como Serviço
@@ -541,47 +517,27 @@ CDN: Rede de Entrega de Conteúdo
 
 ### Nível de Entrada (Entry Level)
 
-Certificação fundamental para funções de suporte de TI, cobrindo hardware, software e habilidades básicas de solução de problemas.
+**CompTIA A+**
 
-```text
-1. Nível de Entrada
-CompTIA A+
-Certificação fundamental para funções de suporte de TI, cobrindo
-hardware, software e habilidades básicas de solução de problemas.
-```
+Certificação fundamental para funções de suporte de TI, cobrindo hardware, software e habilidades básicas de solução de problemas.
 
 ### Infraestrutura
 
-Desenvolva experiência em administração de rede e servidor para funções de infraestrutura.
+**Network+ & Server+**
 
-```text
-2. Infraestrutura
-Network+ & Server+
-Desenvolva experiência em administração de rede e servidor para
-funções de infraestrutura.
-```
+Desenvolva experiência em administração de rede e servidor para funções de infraestrutura.
 
 ### Foco em Segurança
 
-Desenvolva conhecimento em cibersegurança para cargos de analista e administrador de segurança.
+**Security+ & CySA+**
 
-```text
-3. Foco em Segurança
-Security+ & CySA+
-Desenvolva conhecimento em cibersegurança para cargos de analista e
-administrador de segurança.
-```
+Desenvolva conhecimento em cibersegurança para cargos de analista e administrador de segurança.
 
 ### Especialização
 
-Especializações avançadas em testes de penetração e tecnologias de nuvem.
+**PenTest+ & Cloud+**
 
-```text
-4. Especialização
-PenTest+ & Cloud+
-Especializações avançadas em testes de penetração e tecnologias de
-nuvem.
-```
+Especializações avançadas em testes de penetração e tecnologias de nuvem.
 
 ## Números de Porta Comuns
 
@@ -589,7 +545,7 @@ nuvem.
 
 Portas padrão para serviços de rede comuns.
 
-```text
+```notes
 Porta 20/21: FTP (Protocolo de Transferência de Arquivos)
 Porta 22: SSH (Secure Shell)
 Porta 23: Telnet
@@ -610,7 +566,7 @@ Porta 995: POP3S (POP3 Seguro)
 
 Portas comuns de aplicativos e banco de dados.
 
-```text
+```notes
 # Banco de Dados e Aplicações
 Porta 1433: Microsoft SQL Server
 Porta 1521: Banco de Dados Oracle
@@ -635,20 +591,20 @@ Porta 989/990: FTPS (FTP Seguro)
 
 Metodologia padrão para resolução de problemas técnicos.
 
-```text
+```notes
 # Processo de 6 Etapas
-1. Identificar o problema
+# 1. Identificar o problema
    - Reunir informações
    - Questionar usuários sobre sintomas
    - Identificar mudanças no sistema
    - Duplicar o problema, se possível
 
-2. Estabelecer uma teoria de causa provável
+# 2. Estabelecer uma teoria de causa provável
    - Questionar o óbvio
    - Considerar múltiplas abordagens
    - Começar com soluções simples
 
-3. Testar a teoria para determinar a causa
+# 3. Testar a teoria para determinar a causa
    - Se a teoria for confirmada, prosseguir
    - Se não, estabelecer nova teoria
    - Escalar se necessário
@@ -658,19 +614,19 @@ Metodologia padrão para resolução de problemas técnicos.
 
 Etapas finais no processo de solução de problemas.
 
-```text
+```notes
 # Etapas Restantes
-4. Estabelecer plano de ação
+# 4. Estabelecer plano de ação
    - Determinar passos para resolver
    - Identificar efeitos potenciais
    - Implementar solução ou escalar
 
-5. Implementar a solução ou escalar
+# 5. Implementar a solução ou escalar
    - Aplicar a correção apropriada
    - Testar a solução completamente
    - Verificar funcionalidade total
 
-6. Documentar descobertas, ações e resultados
+# 6. Documentar descobertas, ações e resultados
    - Atualizar sistemas de tickets
    - Compartilhar lições aprendidas
    - Prevenir ocorrências futuras
@@ -682,7 +638,7 @@ Etapas finais no processo de solução de problemas.
 
 Cenários de simulação comuns e soluções.
 
-```text
+```notes
 # Solução de Problemas de Hardware
 - Identificar componentes defeituosos em montagens de PC
 - Configurar configurações de BIOS/UEFI
@@ -702,7 +658,7 @@ Cenários de simulação comuns e soluções.
 
 Configuração de rede e cenários de solução de problemas.
 
-```text
+```notes
 # Configuração de Rede
 - Configuração de VLAN e atribuição de portas
 - Configuração de ACL de roteador
@@ -722,7 +678,7 @@ Configuração de rede e cenários de solução de problemas.
 
 Implementação de segurança e resposta a incidentes.
 
-```text
+```notes
 # Configuração de Segurança
 - Criação de regras de firewall
 - Configuração de controle de acesso de usuário
@@ -742,7 +698,7 @@ Implementação de segurança e resposta a incidentes.
 
 Melhores práticas para questões baseadas em desempenho.
 
-```text
+```notes
 # Estratégias de Sucesso
 - Leia as instruções com atenção e completamente
 - Tire capturas de tela antes de fazer alterações
@@ -759,7 +715,7 @@ Melhores práticas para questões baseadas em desempenho.
 
 Etapas para agendar e se preparar para os exames CompTIA.
 
-```text
+```notes
 # Etapas de Registro
 1. Criar conta Pearson VUE
 2. Selecionar o exame de certificação
@@ -781,7 +737,7 @@ CompTIA CySA+: $392
 
 O que esperar e o que levar no dia do exame.
 
-```text
+```notes
 # Itens Necessários
 - Documento de identidade oficial com foto emitido pelo governo
 - E-mail/número de confirmação
@@ -802,7 +758,7 @@ O que esperar e o que levar no dia do exame.
 
 Educação continuada e renovação da certificação.
 
-```text
+```notes
 # Validade da Certificação
 A maioria das certificações CompTIA: 3 anos
 CompTIA A+: Permanente (sem expiração)
@@ -824,7 +780,7 @@ Cloud+: 30 CEUs ao longo de 3 anos
 
 Valor e reconhecimento das certificações CompTIA.
 
-```text
+```notes
 # Reconhecimento do Setor
 - Aprovado pelo DOD 8570 (Security+)
 - Requisitos de contratados do governo
@@ -837,11 +793,11 @@ Valor e reconhecimento das certificações CompTIA.
 
 ## Links Relevantes
 
-- <router-link to="/linux">Folha de Dicas Linux</router-link>
-- <router-link to="/cybersecurity">Folha de Dicas de Cibersegurança</router-link>
-- <router-link to="/network">Folha de Dicas de Rede</router-link>
-- <router-link to="/rhel">Folha de Dicas Red Hat Enterprise Linux</router-link>
-- <router-link to="/devops">Folha de Dicas DevOps</router-link>
-- <router-link to="/docker">Folha de Dicas Docker</router-link>
-- <router-link to="/kubernetes">Folha de Dicas Kubernetes</router-link>
-- <router-link to="/ansible">Folha de Dicas Ansible</router-link>
+- [Folha de Dicas Linux](./linux.md)
+- [Folha de Dicas de Cibersegurança](./cybersecurity.md)
+- [Folha de Dicas de Rede](./linux.md#operacoes-de-rede)
+- [Folha de Dicas Red Hat Enterprise Linux](./rhel.md)
+- [Folha de Dicas DevOps](./devops.md)
+- [Folha de Dicas Docker](./docker.md)
+- [Folha de Dicas Kubernetes](./kubernetes.md)
+- [Folha de Dicas Ansible](./ansible.md)

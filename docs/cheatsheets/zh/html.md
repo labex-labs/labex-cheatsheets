@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'HTML 速查表 | LabEx'
-description: '使用这份全面的速查表学习 HTML5。前端开发人员的 HTML 标签、语义化元素、表单、可访问性和现代 Web 开发标准的快速参考。'
+description: '查阅页面结构、链接、表单和图片的 HTML 写法。为图标按钮提供可访问名称，为有意义的图片补充替代文字。'
 pdfUrl: '/cheatsheets/pdf/html-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-HTML 速查表
-</base-title>
+# HTML 速查表
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/zh/learn/html">通过实践实验学习 HTML</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-通过实践实验和真实场景学习 HTML 网页结构。LabEx 提供全面的 HTML 课程，涵盖基本元素、语义化标记、表单、媒体集成和现代 HTML5 特性。掌握高效的网页结构和内容组织，以适应现代 Web 开发工作流程。
-</base-disclaimer-content>
-</base-disclaimer>
+> [通过实践实验学习 HTML](https://labex.io/zh/learn/html)
+>
+> 通过实践实验和真实场景学习 HTML 网页结构。LabEx 提供全面的 HTML 课程，涵盖基本元素、语义化标记、表单、媒体集成和现代 HTML5 特性。掌握高效的网页结构和内容组织，以适应现代 Web 开发工作流程。
 
 ## HTML 文档结构
 
 ### 基本 HTML 文档：`<!DOCTYPE html>`
 
-每个 HTML 文档都以文档类型声明开始，并遵循标准结构。
+| 操作 | 语法 |
+| --- | --- |
+| 每个 HTML 文档都以文档类型声明开始，并遵循标准结构。 | `<!doctype html>` |
 
 ```html
 <!DOCTYPE html>
@@ -39,41 +33,34 @@ HTML 速查表
 </html>
 ```
 
-<BaseQuiz id="html-doctype-1" correct="A">
-  <template #question>
-    <code><!DOCTYPE html></code> 的目的是什么？
-  </template>
-  
-  <BaseQuizOption value="A" correct>它声明了文档类型和 HTML 版本</BaseQuizOption>
-  <BaseQuizOption value="B">它创建了一个新的 HTML 元素</BaseQuizOption>
-  <BaseQuizOption value="C">它链接到一个外部样式表</BaseQuizOption>
-  <BaseQuizOption value="D">它设置了页面标题</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code><!DOCTYPE html></code> 声明告诉浏览器文档正在使用的 HTML 版本。对于 HTML5，这个简单的声明就足够了，并且应该是每个 HTML 文档的第一行。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-doctype-1
+`<!DOCTYPE html>` 的目的是什么？
+
+- [x] 它声明了文档类型和 HTML 版本
+- [ ] 它创建了一个新的 HTML 元素
+- [ ] 它链接到一个外部样式表
+- [ ] 它设置了页面标题
+
+`<!DOCTYPE html>` 声明告诉浏览器文档正在使用的 HTML 版本。对于 HTML5，这个简单的声明就足够了，并且应该是每个 HTML 文档的第一行。
+:::
 
 ### Head 元素：`<head>`
 
-head 部分包含有关文档的元数据。
+<!-- quick: <meta charset="utf-8"> -->
 
-```html
-<!-- 字符编码 -->
-<meta charset="UTF-8" />
-<!-- 用于响应式设计的视口 -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- 页面描述 -->
-<meta name="description" content="Page description" />
-<!-- 链接到 CSS -->
-<link rel="stylesheet" href="styles.css" />
-<!-- 链接到 favicon -->
-<link rel="icon" href="favicon.ico" />
-```
+| 操作 | 语法 |
+| --- | --- |
+| 字符编码 | `<meta charset="UTF-8" />` |
+| 用于响应式设计的视口 | `<meta name="viewport" content="width=device-width, initial-scale=1.0" />` |
+| 页面描述 | `<meta name="description" content="Page description" />` |
+| 链接到 CSS | `<link rel="stylesheet" href="styles.css" />` |
+| 链接到 favicon | `<link rel="icon" href="favicon.ico" />` |
 
 ### HTML 注释：`<!-- -->`
 
-注释不会显示，但有助于记录代码。
+| 操作 | 语法 |
+| --- | --- |
+| 注释不会显示，但有助于记录代码。 | `<!-- Note -->` |
 
 ```html
 <!-- 这是一个注释 -->
@@ -85,7 +72,9 @@ head 部分包含有关文档的元数据。
 
 ### HTML 元素解剖
 
-HTML 元素由开始标签、内容和结束标签组成。
+| 操作 | 语法 |
+| --- | --- |
+| HTML 元素由开始标签、内容和结束标签组成。 | `<a href="/docs">Docs</a>` |
 
 ```html
 <!-- 带内容的元素 -->
@@ -106,7 +95,9 @@ HTML 元素由开始标签、内容和结束标签组成。
 
 ### 标题：`h1` 到 `h6`
 
-定义内容层次结构和重要性。
+| 操作 | 语法 |
+| --- | --- |
+| 定义内容层次结构和重要性。 | `<h1>Page title</h1>` |
 
 ```html
 <h1>主标题</h1>
@@ -117,24 +108,22 @@ HTML 元素由开始标签、内容和结束标签组成。
 <h6>最小标题</h6>
 ```
 
-<BaseQuiz id="html-headings-1" correct="B">
-  <template #question>
-    正确的标题层级结构是怎样的？
-  </template>
-  
-  <BaseQuizOption value="A">h1 应该在页面上多次使用</BaseQuizOption>
-  <BaseQuizOption value="B" correct>h1 应作为主标题使用一次，然后是 h2、h3 等</BaseQuizOption>
-  <BaseQuizOption value="C">所有标题的重要性都相同</BaseQuizOption>
-  <BaseQuizOption value="D">h6 是最重要的标题</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    HTML 标题应遵循逻辑层次结构：使用一个 <code>h1</code> 作为主页面标题，然后使用 <code>h2</code> 表示主要部分，<code>h3</code> 表示子部分，依此类推。这有助于可访问性和 SEO。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-headings-1
+正确的标题层级结构是怎样的？
+
+- [ ] h1 应该在页面上多次使用
+- [x] h1 应作为主标题使用一次，然后是 h2、h3 等
+- [ ] 所有标题的重要性都相同
+- [ ] h6 是最重要的标题
+
+HTML 标题应遵循逻辑层次结构：使用一个 `h1` 作为主页面标题，然后使用 `h2` 表示主要部分，`h3` 表示子部分，依此类推。这有助于可访问性和 SEO。
+:::
 
 ### 段落：`p`
 
-最常见的文本内容块元素。
+| 操作 | 语法 |
+| --- | --- |
+| 最常见的文本内容块元素。 | `<p>Text</p>` |
 
 ```html
 <p>这是包含文本的段落。它可以包含多个句子，并且会自动换行。</p>
@@ -143,7 +132,9 @@ HTML 元素由开始标签、内容和结束标签组成。
 
 ### 文本格式化：`<strong>`, `<em>`, `<b>`, `<i>`
 
-用于行内文本强调和样式的元素。
+| 操作 | 语法 |
+| --- | --- |
+| 用于行内文本强调和样式的元素。 | `<strong>Important</strong> <em>Emphasis</em>` |
 
 ```html
 <strong>重要性强（粗体）</strong>
@@ -159,7 +150,9 @@ HTML 元素由开始标签、内容和结束标签组成。
 
 ### 换行和间距：`<br>`, `<hr>`, `<pre>`
 
-控制内容内的文本流和间距。
+| 操作 | 语法 |
+| --- | --- |
+| 控制内容内的文本流和间距。 | `<pre>Line 1<br>Line 2</pre>` |
 
 ```html
 <!-- 换行 -->
@@ -181,7 +174,9 @@ HTML 元素由开始标签、内容和结束标签组成。
 
 ### 无序列表：`<ul>`
 
-创建用于非顺序项目的项目符号列表。
+| 操作 | 语法 |
+| --- | --- |
+| 创建用于非顺序项目的项目符号列表。 | `<ul><li>Item</li></ul>` |
 
 ```html
 <ul>
@@ -203,7 +198,9 @@ HTML 元素由开始标签、内容和结束标签组成。
 
 ### 有序列表：`<ol>`
 
-创建用于顺序项目的编号列表。
+| 操作 | 语法 |
+| --- | --- |
+| 创建用于顺序项目的编号列表。 | `<ol><li>First</li></ol>` |
 
 ```html
 <ol>
@@ -225,7 +222,9 @@ HTML 元素由开始标签、内容和结束标签组成。
 
 ### 定义列表：`<dl>`
 
-创建术语及其描述的列表。
+| 操作 | 语法 |
+| --- | --- |
+| 创建术语及其描述的列表。 | `<dl><dt>Term</dt><dd>Definition</dd></dl>` |
 
 ```html
 <dl>
@@ -242,7 +241,11 @@ HTML 元素由开始标签、内容和结束标签组成。
 
 ### 链接和导航：`<a>`
 
-创建超链接和导航结构。
+<!-- quick: <a href="/docs">Docs</a> -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 创建超链接和导航结构。 | `<a href="#intro">Introduction</a>` |
 
 ```html
 <!-- 基本链接 -->
@@ -258,26 +261,24 @@ HTML 元素由开始标签、内容和结束标签组成。
 <h2 id="section1">第 1 节</h2>
 ```
 
-<BaseQuiz id="html-links-1" correct="B">
-  <template #question>
-    锚点标签中的 <code>target="_blank"</code> 有什么作用？
-  </template>
-  
-  <BaseQuizOption value="A">在同一窗口中打开链接</BaseQuizOption>
-  <BaseQuizOption value="B" correct>在新标签页或窗口中打开链接</BaseQuizOption>
-  <BaseQuizOption value="C">关闭当前窗口</BaseQuizOption>
-  <BaseQuizOption value="D">下载链接内容</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>target="_blank"</code> 属性会在新的浏览器标签页或窗口中打开链接的页面，使用户可以保持原始页面打开。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-links-1
+锚点标签中的 `target="_blank"` 有什么作用？
+
+- [ ] 在同一窗口中打开链接
+- [x] 在新标签页或窗口中打开链接
+- [ ] 关闭当前窗口
+- [ ] 下载链接内容
+
+`target="_blank"` 属性会在新的浏览器标签页或窗口中打开链接的页面，使用户可以保持原始页面打开。
+:::
 
 ## 表单和输入元素
 
 ### 基本表单结构：`<form>`
 
-用户输入收集的基础。
+| 操作 | 语法 |
+| --- | --- |
+| 用户输入收集的基础。 | `<form method="post"><button>Submit</button></form>` |
 
 ```html
 <form action="/submit" method="POST">
@@ -293,7 +294,11 @@ HTML 元素由开始标签、内容和结束标签组成。
 
 ### 输入类型：`<input>`
 
-用于不同数据收集需求的各种输入类型。
+<!-- quick: <input type="email" name="email"> -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 用于不同数据收集需求的各种输入类型。 | `<input type="email" name="email">` |
 
 ```html
 <!-- 文本输入 -->
@@ -313,7 +318,9 @@ HTML 元素由开始标签、内容和结束标签组成。
 
 ### 表单控件：`<checkbox>`, `<radio>`, `<select>`, `<textarea>`
 
-用于用户交互的其他表单元素。
+| 操作 | 语法 |
+| --- | --- |
+| 用于用户交互的其他表单元素。 | `<label><input type="checkbox" name="news"> News</label>` |
 
 ```html
 <!-- 复选框 -->
@@ -341,7 +348,9 @@ HTML 元素由开始标签、内容和结束标签组成。
 
 ### 表单验证：`required`, `min`, `max`, `pattern`
 
-内置的 HTML 表单验证属性。
+| 操作 | 语法 |
+| --- | --- |
+| 内置的 HTML 表单验证属性。 | `<input type="number" min="1" max="10" required>` |
 
 ```html
 <input type="text" required />
@@ -351,26 +360,26 @@ HTML 元素由开始标签、内容和结束标签组成。
 <input type="text" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" />
 ```
 
-<BaseQuiz id="html-validation-1" correct="A">
-  <template #question>
-    HTML 输入中的 <code>required</code> 属性有什么作用？
-  </template>
-  
-  <BaseQuizOption value="A" correct>如果字段为空，则阻止表单提交</BaseQuizOption>
-  <BaseQuizOption value="B">使字段只读</BaseQuizOption>
-  <BaseQuizOption value="C">隐藏字段</BaseQuizOption>
-  <BaseQuizOption value="D">设置默认值</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>required</code> 属性使输入字段成为必填项。如果提交表单时该字段为空，浏览器将阻止提交并显示验证消息。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-validation-1
+HTML 输入中的 `required` 属性有什么作用？
+
+- [x] 如果字段为空，则阻止表单提交
+- [ ] 使字段只读
+- [ ] 隐藏字段
+- [ ] 设置默认值
+
+`required` 属性使输入字段成为必填项。如果提交表单时该字段为空，浏览器将阻止提交并显示验证消息。
+:::
 
 ## 媒体元素
 
 ### 图像：`<img>`, `<picture>`
 
-显示具有各种属性和选项的图像。
+<!-- quick: <img src="map.png" alt="Site map"> -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 显示具有各种属性和选项的图像。 | `<img src="cat.jpg" alt="A sleeping cat">` |
 
 ```html
 <!-- 基本图像 -->
@@ -389,7 +398,9 @@ HTML 元素由开始标签、内容和结束标签组成。
 
 ### 音频：`<audio>`
 
-嵌入带有播放控件的音频内容。
+| 操作 | 语法 |
+| --- | --- |
+| 嵌入带有播放控件的音频内容。 | `<audio src="clip.ogg" controls></audio>` |
 
 ```html
 <!-- 基本音频 -->
@@ -406,7 +417,9 @@ HTML 元素由开始标签、内容和结束标签组成。
 
 ### 视频：`<video>`
 
-嵌入带有全面选项的视频内容。
+| 操作 | 语法 |
+| --- | --- |
+| 嵌入带有全面选项的视频内容。 | `<video src="clip.mp4" controls></video>` |
 
 ```html
 <!-- 基本视频 -->
@@ -424,7 +437,9 @@ HTML 元素由开始标签、内容和结束标签组成。
 
 ### 嵌入内容：`<iframe>`
 
-嵌入外部内容和应用程序。
+| 操作 | 语法 |
+| --- | --- |
+| 嵌入外部内容和应用程序。 | `<iframe src="/map" title="Map"></iframe>` |
 
 ```html
 <!-- 用于外部内容的 iFrame -->
@@ -443,7 +458,9 @@ HTML 元素由开始标签、内容和结束标签组成。
 
 ### 基本表格结构：`<table>`
 
-使用表格创建结构化数据展示。
+| 操作 | 语法 |
+| --- | --- |
+| 使用表格创建结构化数据展示。 | `<table><tr><th>Name</th><td>Sam</td></tr></table>` |
 
 ```html
 <table>
@@ -471,7 +488,9 @@ HTML 元素由开始标签、内容和结束标签组成。
 
 ### 高级表格特性：`rowspan`, `colspan`, `<caption>`
 
-通过跨越和分组增强表格功能。
+| 操作 | 语法 |
+| --- | --- |
+| 通过跨越和分组增强表格功能。 | `<th colspan="2">Total</th>` |
 
 ```html
 <table>
@@ -507,7 +526,9 @@ HTML 元素由开始标签、内容和结束标签组成。
 
 ### 页面结构元素：`<header>`, `<nav>`, `<main>`, `<footer>`
 
-定义页面的主要布局部分。
+| 操作 | 语法 |
+| --- | --- |
+| 定义页面的主要布局部分。 | `<main><h1>Overview</h1></main>` |
 
 ```html
 <!-- 页面头部 -->
@@ -541,7 +562,9 @@ HTML 元素由开始标签、内容和结束标签组成。
 
 ### 内容分组元素：`<section>`, `<article>`, `<div>`, `<figure>`
 
-组织和分组相关的内容部分。
+| 操作 | 语法 |
+| --- | --- |
+| 组织和分组相关的内容部分。 | `<article><h2>Title</h2><p>Text</p></article>` |
 
 ```html
 <!-- 通用部分 -->
@@ -572,28 +595,23 @@ HTML 元素由开始标签、内容和结束标签组成。
 
 ### 全局属性：`id`, `class`, `title`, `data-*`
 
-可用于任何 HTML 元素的属性。
-
-```html
-<!-- 用于唯一标识的 ID -->
-<div id="unique-element">内容</div>
-<!-- 用于样式和选择的 Class -->
-<p class="highlight important">文本</p>
-<!-- 用于工具提示的 Title -->
-<span title="这是一个工具提示">悬停我</span>
-<!-- 数据属性 -->
-<div data-user-id="123" data-role="admin">用户</div>
-<!-- 语言 -->
-<p lang="es">Hola mundo</p>
-<!-- 内容方向 -->
-<p dir="rtl">从右到左的文本</p>
-<!-- 隐藏的元素 -->
-<div hidden>这不会显示</div>
-```
+| 操作 | 语法 |
+| --- | --- |
+| 用于唯一标识的 ID | `<div id="unique-element">内容</div>` |
+| 用于样式和选择的 Class | `<p class="highlight important">文本</p>` |
+| 用于工具提示的 Title | `<span title="这是一个工具提示">悬停我</span>` |
+| 数据属性 | `<div data-user-id="123" data-role="admin">用户</div>` |
+| 语言 | `<p lang="es">Hola mundo</p>` |
+| 内容方向 | `<p dir="rtl">从右到左的文本</p>` |
+| 隐藏的元素 | `<div hidden>这不会显示</div>` |
 
 ### 可访问性属性：`alt`, `aria-*`, `tabindex`, `role`
 
-改善可访问性和用户体验的属性。
+<!-- quick: <button aria-label="Close">×</button> -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 改善可访问性和用户体验的属性。 | `<button aria-label="Close">×</button>` |
 
 ```html
 <!-- 图像的替代文本 -->
@@ -616,7 +634,9 @@ HTML 元素由开始标签、内容和结束标签组成。
 
 ### 新的输入特性：`color`, `search`, `file`, `datalist`
 
-HTML5 引入了新的输入类型和属性。
+| 操作 | 语法 |
+| --- | --- |
+| HTML5 引入了新的输入类型和属性。 | `<input type="color" name="accent">` |
 
 ```html
 <!-- 新的输入类型 -->
@@ -637,7 +657,9 @@ HTML5 引入了新的输入类型和属性。
 
 ### 画布和 SVG: `<canvas>`, `<svg>`
 
-HTML5 中的图形和绘图功能。
+| 操作 | 语法 |
+| --- | --- |
+| HTML5 中的图形和绘图功能。 | `<canvas id="chart" width="300" height="150"></canvas>` |
 
 ```html
 <!-- 用于动态图形的 Canvas -->
@@ -652,7 +674,11 @@ HTML5 中的图形和绘图功能。
 
 ### 详情和摘要：`<details>`, `<summary>`
 
-在没有 JavaScript 的情况下创建可折叠的内容部分。
+<!-- quick: <details><summary>Info</summary>…</details> -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 在没有 JavaScript 的情况下创建可折叠的内容部分。 | `<details><summary>More</summary>Text</details>` |
 
 ```html
 <details>
@@ -671,7 +697,9 @@ HTML5 中的图形和绘图功能。
 
 ### 对话框元素：`<dialog>`
 
-原生的对话框和模态功能。
+| 操作 | 语法 |
+| --- | --- |
+| 原生的对话框和模态功能。 | `<dialog id="info">Details</dialog>` |
 
 ```html
 <!-- 对话框元素 -->
@@ -692,7 +720,9 @@ HTML5 中的图形和绘图功能。
 
 ### HTML 最佳实践
 
-编写干净、可维护和可访问的 HTML。
+| 操作 | 语法 |
+| --- | --- |
+| 编写干净、可维护和可访问的 HTML。 | `<html lang="en">` |
 
 ```html
 <!-- 始终声明 doctype -->
@@ -715,7 +745,9 @@ HTML5 中的图形和绘图功能。
 
 ### HTML 验证和调试
 
-确保您的 HTML 有效且可访问。
+| 操作 | 语法 |
+| --- | --- |
+| 确保您的 HTML 有效且可访问。 | `<!doctype html>` |
 
 ```html
 <!-- 使用 W3C HTML 验证器 -->
@@ -742,7 +774,9 @@ HTML5 中的图形和绘图功能。
 
 ### 模板引擎：Handlebars, Mustache
 
-使用模板语言进行动态 HTML 生成。
+| 操作 | 语法 |
+| --- | --- |
+| 使用模板语言进行动态 HTML 生成。 | `<p>{{name}}</p>` |
 
 ```html
 <!-- Handlebars 模板 -->
@@ -763,7 +797,9 @@ HTML5 中的图形和绘图功能。
 
 ### Web Components: `<template>`, 自定义元素
 
-可重用的自定义 HTML 元素。
+| 操作 | 语法 |
+| --- | --- |
+| 可重用的自定义 HTML 元素。 | `<template id="row"><li></li></template>` |
 
 ```html
 <!-- 自定义元素定义 -->
@@ -787,7 +823,9 @@ HTML5 中的图形和绘图功能。
 
 ### 框架集成：React JSX, Vue 模板
 
-现代 JavaScript 框架中的 HTML。
+| 操作 | 语法 |
+| --- | --- |
+| 现代 JavaScript 框架中的 HTML。 | `<div className="item">{name}</div>` |
 
 ```html
 <!-- React JSX -->
@@ -808,11 +846,11 @@ function Component() { return (
 
 ## 相关链接
 
-- <router-link to="/css">CSS 速查表</router-link>
-- <router-link to="/javascript">JavaScript 速查表</router-link>
-- <router-link to="/web-development">Web 开发速查表</router-link>
-- <router-link to="/react">React 速查表</router-link>
-- <router-link to="/git">Git 速查表</router-link>
-- <router-link to="/linux">Linux 速查表</router-link>
-- <router-link to="/shell">Shell 速查表</router-link>
-- <router-link to="/docker">Docker 速查表</router-link>
+- [CSS 速查表](./css.md)
+- [JavaScript 速查表](./javascript.md)
+- [Web 开发速查表](./web-development.md)
+- [React 速查表](./react.md)
+- [Git 速查表](./git.md)
+- [Linux 速查表](./linux.md)
+- [Shell 速查表](./shell.md)
+- [Docker 速查表](./docker.md)

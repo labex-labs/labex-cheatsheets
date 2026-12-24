@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Cybersicherheit Spickzettel | LabEx'
 description: 'Lernen Sie Cybersicherheit mit diesem umfassenden Spickzettel. Schnelle Referenz für Sicherheitskonzepte, Bedrohungserkennung, Schwachstellenanalyse, Penetrationstests und Best Practices der Informationssicherheit.'
 pdfUrl: '/cheatsheets/pdf/cybersecurity-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Cybersecurity Spickzettel
-</base-title>
+# Cybersecurity Spickzettel
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/de/learn/cybersecurity">Cybersecurity mit Hands-On Labs lernen</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Lernen Sie Cybersicherheit durch praktische Labs und reale Szenarien. LabEx bietet umfassende Cybersicherheitskurse zu Bedrohungserkennung, Sicherheitsbewertung, Systemhärtung, Reaktion auf Sicherheitsvorfälle und Überwachungstechniken. Lernen Sie, Systeme und Daten mithilfe von Industriestandard-Tools und Best Practices vor Cyberbedrohungen zu schützen.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Cybersecurity mit Hands-On Labs lernen](https://labex.io/de/learn/cybersecurity)
+>
+> Lernen Sie Cybersicherheit durch praktische Labs und reale Szenarien. LabEx bietet umfassende Cybersicherheitskurse zu Bedrohungserkennung, Sicherheitsbewertung, Systemhärtung, Reaktion auf Sicherheitsvorfälle und Überwachungstechniken. Lernen Sie, Systeme und Daten mithilfe von Industriestandard-Tools und Best Practices vor Cyberbedrohungen zu schützen.
 
 ## Grundlagen der Systemsicherheit
 
@@ -53,20 +45,16 @@ chmod -R 755 directory/
 ls -la
 ```
 
-<BaseQuiz id="cybersecurity-chmod-1" correct="C">
-  <template #question>
-    Was bewirkt <code>chmod 644 file.txt</code> für Dateiberechtigungen?
-  </template>
-  
-  <BaseQuizOption value="A">Lesen, Schreiben, Ausführen für alle Benutzer</BaseQuizOption>
-  <BaseQuizOption value="B">Lesen, Schreiben, Ausführen für Besitzer; Lesen für andere</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Lesen, Schreiben für Besitzer; Lesen für Gruppe und andere</BaseQuizOption>
-  <BaseQuizOption value="D">Nur Lesen für alle Benutzer</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>chmod 644</code> setzt: Besitzer = 6 (rw-), Gruppe = 4 (r--), andere = 4 (r--). Dies ist eine übliche Berechtigungseinstellung für Dateien, die von allen gelesen, aber nur vom Besitzer beschrieben werden sollen.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-chmod-1
+Was bewirkt `chmod 644 file.txt` für Dateiberechtigungen?
+
+- [ ] Lesen, Schreiben, Ausführen für alle Benutzer
+- [ ] Lesen, Schreiben, Ausführen für Besitzer; Lesen für andere
+- [x] Lesen, Schreiben für Besitzer; Lesen für Gruppe und andere
+- [ ] Nur Lesen für alle Benutzer
+
+`chmod 644` setzt: Besitzer = 6 (rw-), Gruppe = 4 (r--), andere = 4 (r--). Dies ist eine übliche Berechtigungseinstellung für Dateien, die von allen gelesen, aber nur vom Besitzer beschrieben werden sollen.
+:::
 
 ### Netzwerksicherheitskonfiguration
 
@@ -82,20 +70,16 @@ netstat -tuln
 sudo ss -tuln
 ```
 
-<BaseQuiz id="cybersecurity-firewall-1" correct="B">
-  <template #question>
-    Was bewirkt <code>sudo ufw allow 22/tcp</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Blockiert Port 22</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Erlaubt TCP-Verkehr auf Port 22 (SSH)</BaseQuizOption>
-  <BaseQuizOption value="C">Aktiviert UDP auf Port 22</BaseQuizOption>
-  <BaseQuizOption value="D">Zeigt den Firewall-Status an</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>ufw allow 22/tcp</code> erstellt eine Firewall-Regel, die eingehende TCP-Verbindungen auf Port 22, dem Standard-SSH-Port, zulässt. Dies ist für den Fernzugriff auf Server unerlässlich.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-firewall-1
+Was bewirkt `sudo ufw allow 22/tcp`?
+
+- [ ] Blockiert Port 22
+- [x] Erlaubt TCP-Verkehr auf Port 22 (SSH)
+- [ ] Aktiviert UDP auf Port 22
+- [ ] Zeigt den Firewall-Status an
+
+`ufw allow 22/tcp` erstellt eine Firewall-Regel, die eingehende TCP-Verbindungen auf Port 22, dem Standard-SSH-Port, zulässt. Dies ist für den Fernzugriff auf Server unerlässlich.
+:::
 
 ### Systemaktualisierungen & Patches
 
@@ -137,20 +121,16 @@ sudo journalctl -f
 grep "Failed password" /var/log/auth.log
 ```
 
-<BaseQuiz id="cybersecurity-logs-1" correct="A">
-  <template #question>
-    Was bewirkt <code>tail -f /var/log/auth.log</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Verfolgt die Authentifizierungslogdatei in Echtzeit</BaseQuizOption>
-  <BaseQuizOption value="B">Zeigt nur fehlgeschlagene Anmeldeversuche an</BaseQuizOption>
-  <BaseQuizOption value="C">Löscht alte Protokolleinträge</BaseQuizOption>
-  <BaseQuizOption value="D">Archiviert die Protokolldatei</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Das Flag <code>-f</code> bewirkt, dass <code>tail</code> der Datei folgt und neue Protokolleinträge anzeigt, sobald sie geschrieben werden. Dies ist nützlich für die Echtzeitüberwachung von Authentifizierungsereignissen und Sicherheitsvorfällen.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-logs-1
+Was bewirkt `tail -f /var/log/auth.log`?
+
+- [x] Verfolgt die Authentifizierungslogdatei in Echtzeit
+- [ ] Zeigt nur fehlgeschlagene Anmeldeversuche an
+- [ ] Löscht alte Protokolleinträge
+- [ ] Archiviert die Protokolldatei
+
+Das Flag `-f` bewirkt, dass `tail` der Datei folgt und neue Protokolleinträge anzeigt, sobald sie geschrieben werden. Dies ist nützlich für die Echtzeitüberwachung von Authentifizierungsereignissen und Sicherheitsvorfällen.
+:::
 
 ## Passwortsicherheit & Authentifizierung
 
@@ -805,11 +785,11 @@ Aufbau einer sicherheitsbewussten Organisationskultur.
 
 ## Relevante Links
 
-- <router-link to="/linux">Linux Spickzettel</router-link>
-- <router-link to="/shell">Shell Spickzettel</router-link>
-- <router-link to="/kali">Kali Linux Spickzettel</router-link>
-- <router-link to="/nmap">Nmap Spickzettel</router-link>
-- <router-link to="/wireshark">Wireshark Spickzettel</router-link>
-- <router-link to="/hydra">Hydra Spickzettel</router-link>
-- <router-link to="/devops">DevOps Spickzettel</router-link>
-- <router-link to="/git">Git Spickzettel</router-link>
+- [Linux Spickzettel](./linux.md)
+- [Shell Spickzettel](./shell.md)
+- [Kali Linux Spickzettel](./kali.md)
+- [Nmap Spickzettel](./nmap.md)
+- [Wireshark Spickzettel](./wireshark.md)
+- [Hydra Spickzettel](./hydra.md)
+- [DevOps Spickzettel](./devops.md)
+- [Git Spickzettel](./git.md)

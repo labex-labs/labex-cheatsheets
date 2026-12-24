@@ -1,109 +1,77 @@
 ---
+reference: commands
 title: 'Guía Rápida de Ansible | LabEx'
 description: 'Aprenda automatización con Ansible con esta guía completa. Referencia rápida para playbooks, módulos, inventario, gestión de configuración y automatización de infraestructura.'
 pdfUrl: '/cheatsheets/pdf/ansible-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Hoja de Trucos de Ansible
-</base-title>
+# Hoja de Trucos de Ansible
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/es/learn/ansible">Aprenda Ansible con Laboratorios Prácticos</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Aprenda automatización de infraestructura con Ansible a través de laboratorios prácticos y escenarios del mundo real. LabEx ofrece cursos completos de Ansible que cubren la creación esencial de playbooks, gestión de inventario, uso de módulos y organización de roles. Domine la gestión de configuración y la automatización de infraestructura para flujos de trabajo DevOps.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Aprenda Ansible con Laboratorios Prácticos](https://labex.io/es/learn/ansible)
+>
+> Aprenda automatización de infraestructura con Ansible a través de laboratorios prácticos y escenarios del mundo real. LabEx ofrece cursos completos de Ansible que cubren la creación esencial de playbooks, gestión de inventario, uso de módulos y organización de roles. Domine la gestión de configuración y la automatización de infraestructura para flujos de trabajo DevOps.
 
 ## Instalación y Configuración
 
 ### Ubuntu/Debian: `apt install ansible`
 
-Instalar Ansible en sistemas Linux basados en Debian.
-
-```bash
-# Añadir repositorio de Ansible
-sudo apt-add-repository ppa:ansible/ansible
-# Actualizar listas de paquetes
-sudo apt-get update
-# Instalar Ansible
-sudo apt-get install ansible
-# Verificar instalación
-ansible --version
-```
+| Comando | Acción |
+| --- | --- |
+| `sudo apt-add-repository ppa:ansible/ansible` | Añadir repositorio de Ansible |
+| `sudo apt-get update` | Actualizar listas de paquetes |
+| `sudo apt-get install ansible` | Instalar Ansible |
+| `ansible --version` | Verificar instalación |
 
 ### CentOS/RHEL: `yum install ansible`
 
-Instalar Ansible en sistemas basados en Red Hat.
-
-```bash
-# Instalar repositorio EPEL
-sudo yum install epel-release -y
-# Instalar Ansible
-sudo yum install ansible -y
-# Verificar instalación
-ansible --version
-```
+| Comando | Acción |
+| --- | --- |
+| `sudo yum install epel-release -y` | Instalar repositorio EPEL |
+| `sudo yum install ansible -y` | Instalar Ansible |
+| `ansible --version` | Verificar instalación |
 
 ### macOS: `brew install ansible`
 
-Instalar Ansible en macOS usando Homebrew.
-
-```bash
-# Instalar usando Homebrew
-brew install ansible
-# Verificar instalación
-ansible --version
-```
+| Comando | Acción |
+| --- | --- |
+| `brew install ansible` | Instalar usando Homebrew |
+| `ansible --version` | Verificar instalación |
 
 ### Configuración: `/etc/ansible/ansible.cfg`
 
-Configurar ajustes y valores predeterminados de Ansible.
+<!-- quick: ansible-config dump --only-changed -->
 
-```bash
-# Ver configuración actual
-ansible-config list
-# Ver configuración efectiva
-ansible-config view
-# Archivo de configuración personalizado
-export ANSIBLE_CONFIG=/path/to/ansible.cfg
-```
+| Comando | Acción |
+| --- | --- |
+| `ansible-config list` | Ver configuración actual |
+| `ansible-config view` | Ver configuración efectiva |
+| `export ANSIBLE_CONFIG=/path/to/ansible.cfg` | Archivo de configuración personalizado |
 
 ### Configuración SSH: Autenticación basada en Claves
 
-Ansible utiliza SSH para comunicarse entre nodos.
-
-```bash
-# Generar clave SSH
-ssh-keygen -t rsa -b 4096
-# Copiar clave pública a hosts remotos
-ssh-copy-id user@hostname
-# Probar conexión SSH
-ssh user@hostname
-```
+| Comando | Acción |
+| --- | --- |
+| `ssh-keygen -t rsa -b 4096` | Generar clave SSH |
+| `ssh-copy-id user@hostname` | Copiar clave pública a hosts remotos |
+| `ssh user@hostname` | Probar conexión SSH |
 
 ### Configuración del Entorno
 
-Configurar variables de entorno y rutas del entorno Ansible.
-
-```bash
-# Establecer ubicación del archivo de inventario
-export ANSIBLE_INVENTORY=/path/to/inventory
-# Establecer verificación de claves de host
-export ANSIBLE_HOST_KEY_CHECKING=False
-# Establecer usuario remoto
-export ANSIBLE_REMOTE_USER=ubuntu
-```
+| Comando | Acción |
+| --- | --- |
+| `export ANSIBLE_INVENTORY=/path/to/inventory` | Establecer ubicación del archivo de inventario |
+| `export ANSIBLE_HOST_KEY_CHECKING=False` | Establecer verificación de claves de host |
+| `export ANSIBLE_REMOTE_USER=ubuntu` | Establecer usuario remoto |
 
 ## Gestión de Inventario
 
 ### Inventario Básico: `/etc/ansible/hosts`
 
-Los grupos de hosts se pueden crear dando un nombre de grupo entre corchetes.
+<!-- quick: ansible-inventory --graph -->
+
+| Comando | Acción |
+| --- | --- |
+| `ansible-inventory --graph` | Los grupos de hosts se pueden crear dando un nombre de grupo entre corchetes. |
 
 ```ini
 # Archivo de hosts básico (formato INI)
@@ -120,7 +88,9 @@ ansible_ssh_private_key_file=~/.ssh/id_rsa
 
 ### Formato de Inventario YAML
 
-Los archivos de inventario pueden estar en formato INI o YAML.
+| Comando | Acción |
+| --- | --- |
+| `ansible-inventory -i inventory.yml --graph` | Los archivos de inventario pueden estar en formato INI o YAML. |
 
 ```yaml
 # inventory.yml
@@ -139,7 +109,9 @@ all:
 
 ### Variables de Host y Grupos
 
-Definir variables específicas del host y configuraciones de grupo.
+| Comando | Acción |
+| --- | --- |
+| `ansible-inventory --host web1` | Definir variables específicas del host y configuraciones de grupo. |
 
 ```ini
 # Inventario con variables
@@ -159,84 +131,58 @@ ansible-inventory --graph
 
 ### Estructura Básica del Comando
 
-Estructura básica de un comando Ansible: `ansible <hosts> -m <module> -a "<arguments>"`
+| Comando | Acción |
+| --- | --- |
+| `ansible all -m ping` | Probar conectividad |
+| `ansible webservers -m ping` | Verificar grupo específico |
+| `ansible all -m command -a "uptime"` | Ejecutar comando en todos los hosts |
+| `ansible all -m command -a "systemctl status nginx" --become` | Ejecutar con privilegios sudo |
 
-```bash
-# Probar conectividad
-ansible all -m ping
-# Verificar grupo específico
-ansible webservers -m ping
-# Ejecutar comando en todos los hosts
-ansible all -m command -a "uptime"
-# Ejecutar con privilegios sudo
-ansible all -m command -a "systemctl status nginx" --become
-```
+:::quiz ansible-command-1
+¿Qué hace `ansible all -m ping`?
 
-<BaseQuiz id="ansible-command-1" correct="C">
-  <template #question>
-    ¿Qué hace <code>ansible all -m ping</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Prueba la conectividad de red usando ping ICMP</BaseQuizOption>
-  <BaseQuizOption value="B">Instala el paquete ping en todos los hosts</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Prueba la conectividad de Ansible a todos los hosts en el inventario</BaseQuizOption>
-  <BaseQuizOption value="D">Verifica si los hosts están en línea</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    El módulo <code>ping</code> en Ansible no utiliza ICMP. Es un módulo de prueba que verifica que Ansible puede conectarse a los hosts, ejecutar Python y devolver resultados. Se utiliza para verificar la conectividad y la configuración.
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [ ] Prueba la conectividad de red usando ping ICMP
+- [ ] Instala el paquete ping en todos los hosts
+- [x] Prueba la conectividad de Ansible a todos los hosts en el inventario
+- [ ] Verifica si los hosts están en línea
+
+El módulo `ping` en Ansible no utiliza ICMP. Es un módulo de prueba que verifica que Ansible puede conectarse a los hosts, ejecutar Python y devolver resultados. Se utiliza para verificar la conectividad y la configuración.
+:::
 
 ### Operaciones de Archivos
 
-Crear directorios, archivos y enlaces simbólicos en los hosts.
-
-```bash
-# Crear directorio
-ansible all -m file -a "path=/tmp/test state=directory mode=0755"
-# Crear archivo
-ansible all -m file -a "path=/tmp/test.txt state=touch"
-# Eliminar archivo/directorio
-ansible all -m file -a "path=/tmp/test state=absent"
-# Crear enlace simbólico
-ansible all -m file -a "src=/etc/nginx dest=/tmp/nginx state=link"
-```
+| Comando | Acción |
+| --- | --- |
+| `ansible all -m file -a "path=/tmp/test state=directory mode=0755"` | Crear directorio |
+| `ansible all -m file -a "path=/tmp/test.txt state=touch"` | Crear archivo |
+| `ansible all -m file -a "path=/tmp/test state=absent"` | Eliminar archivo/directorio |
+| `ansible all -m file -a "src=/etc/nginx dest=/tmp/nginx state=link"` | Crear enlace simbólico |
 
 ### Gestión de Paquetes
 
-Instalar, actualizar y eliminar paquetes en diferentes sistemas.
-
-```bash
-# Instalar paquete (apt)
-ansible webservers -m apt -a "name=nginx state=present" --become
-# Instalar paquete (yum)
-ansible webservers -m yum -a "name=httpd state=present" --become
-# Actualizar todos los paquetes
-ansible all -m apt -a "upgrade=dist" --become
-# Eliminar paquete
-ansible all -m apt -a "name=apache2 state=absent" --become
-```
+| Comando | Acción |
+| --- | --- |
+| `ansible webservers -m apt -a "name=nginx state=present" --become` | Instalar paquete (apt) |
+| `ansible webservers -m yum -a "name=httpd state=present" --become` | Instalar paquete (yum) |
+| `ansible all -m apt -a "upgrade=dist" --become` | Actualizar todos los paquetes |
+| `ansible all -m apt -a "name=apache2 state=absent" --become` | Eliminar paquete |
 
 ### Gestión de Servicios
 
-Iniciar, detener y gestionar servicios del sistema.
-
-```bash
-# Iniciar servicio
-ansible webservers -m service -a "name=nginx state=started" --become
-# Detener servicio
-ansible webservers -m service -a "name=apache2 state=stopped" --become
-# Reiniciar servicio
-ansible webservers -m service -a "name=ssh state=restarted" --become
-# Habilitar servicio al arranque
-ansible all -m service -a "name=nginx enabled=yes" --become
-```
+| Comando | Acción |
+| --- | --- |
+| `ansible webservers -m service -a "name=nginx state=started" --become` | Iniciar servicio |
+| `ansible webservers -m service -a "name=apache2 state=stopped" --become` | Detener servicio |
+| `ansible webservers -m service -a "name=ssh state=restarted" --become` | Reiniciar servicio |
+| `ansible all -m service -a "name=nginx enabled=yes" --become` | Habilitar servicio al arranque |
 
 ## Playbooks y Tareas
 
 ### Estructura Básica del Playbook
 
-Archivos YAML que definen qué tareas deben ejecutarse y en qué hosts.
+| Comando | Acción |
+| --- | --- |
+| `ansible-playbook --syntax-check site.yml` | Archivos YAML que definen qué tareas deben ejecutarse y en qué hosts. |
 
 ```yaml
 ---
@@ -261,39 +207,32 @@ Archivos YAML que definen qué tareas deben ejecutarse y en qué hosts.
 
 ### Ejecución de Playbooks
 
-Ejecutar playbooks con varias opciones y configuraciones.
+<!-- quick: ansible-playbook site.yml --list-tasks -->
 
-```bash
-# Ejecutar playbook
-ansible-playbook site.yml
-# Ejecutar con inventario específico
-ansible-playbook -i inventory.yml site.yml
-# Ejecución simulada (modo check)
-ansible-playbook site.yml --check
-# Ejecutar en hosts específicos
-ansible-playbook site.yml --limit webservers
-# Ejecutar con variables extra
-ansible-playbook site.yml --extra-vars "nginx_port=8080"
-```
+| Comando | Acción |
+| --- | --- |
+| `ansible-playbook site.yml` | Ejecutar playbook |
+| `ansible-playbook -i inventory.yml site.yml` | Ejecutar con inventario específico |
+| `ansible-playbook site.yml --check` | Ejecución simulada (modo check) |
+| `ansible-playbook site.yml --limit webservers` | Ejecutar en hosts específicos |
+| `ansible-playbook site.yml --extra-vars "nginx_port=8080"` | Ejecutar con variables extra |
 
-<BaseQuiz id="ansible-playbook-1" correct="B">
-  <template #question>
-    ¿Qué hace <code>ansible-playbook site.yml --check</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Ejecuta el playbook dos veces</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Ejecuta el playbook en modo de verificación (simulación) sin realizar cambios</BaseQuizOption>
-  <BaseQuizOption value="C">Verifica la sintaxis del playbook</BaseQuizOption>
-  <BaseQuizOption value="D">Ejecuta solo la primera tarea</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    La bandera <code>--check</code> ejecuta Ansible en modo de verificación (simulación), lo que simula lo que sucedería sin realizar cambios reales. Esto es útil para probar playbooks antes de aplicarlos.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz ansible-playbook-1
+¿Qué hace `ansible-playbook site.yml --check`?
+
+- [ ] Ejecuta el playbook dos veces
+- [x] Ejecuta el playbook en modo de verificación (simulación) sin realizar cambios
+- [ ] Verifica la sintaxis del playbook
+- [ ] Ejecuta solo la primera tarea
+
+La bandera `--check` ejecuta Ansible en modo de verificación (simulación), lo que simula lo que sucedería sin realizar cambios reales. Esto es útil para probar playbooks antes de aplicarlos.
+:::
 
 ### Opciones de Tarea y Condicionales
 
-Añadir condiciones, bucles y manejo de errores a las tareas.
+| Comando | Acción |
+| --- | --- |
+| `when: ansible_facts['os_family'] == 'Debian'` | Añadir condiciones, bucles y manejo de errores a las tareas. |
 
 ```yaml
 tasks:
@@ -320,7 +259,9 @@ tasks:
 
 ### Handlers y Notificaciones
 
-Definir _handlers_ que se ejecutan cuando son notificados por las tareas.
+| Comando | Acción |
+| --- | --- |
+| `notify: Restart nginx` | Definir _handlers_ que se ejecutan cuando son notificados por las tareas. |
 
 ```yaml
 tasks:
@@ -337,26 +278,24 @@ handlers:
       state: restarted
 ```
 
-<BaseQuiz id="ansible-handlers-1" correct="C">
-  <template #question>
-    ¿Cuándo se ejecutan los *handlers* de Ansible?
-  </template>
-  
-  <BaseQuizOption value="A">Inmediatamente después de ser definidos</BaseQuizOption>
-  <BaseQuizOption value="B">Al inicio del playbook</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Al final del playbook, solo si son notificados por una tarea</BaseQuizOption>
-  <BaseQuizOption value="D">Cada vez que se ejecuta una tarea</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Los *handlers* se ejecutan al final del playbook, y solo si son notificados por una tarea que ha cambiado algo. Esto asegura que los servicios solo se reinicien cuando los archivos de configuración se modifican realmente.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz ansible-handlers-1
+¿Cuándo se ejecutan los *handlers* de Ansible?
+
+- [ ] Inmediatamente después de ser definidos
+- [ ] Al inicio del playbook
+- [x] Al final del playbook, solo si son notificados por una tarea
+- [ ] Cada vez que se ejecuta una tarea
+
+Los *handlers* se ejecutan al final del playbook, y solo si son notificados por una tarea que ha cambiado algo. Esto asegura que los servicios solo se reinicien cuando los archivos de configuración se modifican realmente.
+:::
 
 ## Variables y Plantillas
 
 ### Definición de Variables
 
-Definir variables en diferentes niveles y alcances.
+| Comando | Acción |
+| --- | --- |
+| `vars: { http_port: 8080 }` | Definir variables en diferentes niveles y alcances. |
 
 ```yaml
 # En playbook
@@ -378,7 +317,9 @@ ansible-playbook site.yml -e "env=production"
 
 ### Plantillas Jinja2
 
-Crear archivos de configuración dinámicos usando plantillas.
+| Comando | Acción |
+| --- | --- |
+| `{{ inventory_hostname }}` | Crear archivos de configuración dinámicos usando plantillas. |
 
 ```jinja2
 # Archivo de plantilla: nginx.conf.j2
@@ -403,7 +344,10 @@ server {
 
 ### Facts y Información del Sistema
 
-Recopilar y usar _facts_ del sistema en playbooks.
+| Comando | Acción |
+| --- | --- |
+| `ansible all -m setup` | Recopilar facts manualmente |
+| `ansible all -m setup -a "filter=ansible_eth*"` | Recopilar facts específicos |
 
 ```bash
 # Recopilar facts manualmente
@@ -426,26 +370,21 @@ ansible all -m setup -a "filter=ansible_eth*"
 
 ### Vault y Gestión de Secretos
 
-Cifrar datos sensibles usando Ansible Vault.
-
-```bash
-# Crear archivo cifrado
-ansible-vault create secrets.yml
-# Editar archivo cifrado
-ansible-vault edit secrets.yml
-# Cifrar archivo existente
-ansible-vault encrypt passwords.yml
-# Ejecutar playbook con vault
-ansible-playbook site.yml --ask-vault-pass
-# Usar archivo de contraseña vault
-ansible-playbook site.yml --vault-password-file .vault_pass
-```
+| Comando | Acción |
+| --- | --- |
+| `ansible-vault create secrets.yml` | Crear archivo cifrado |
+| `ansible-vault edit secrets.yml` | Editar archivo cifrado |
+| `ansible-vault encrypt passwords.yml` | Cifrar archivo existente |
+| `ansible-playbook site.yml --ask-vault-pass` | Ejecutar playbook con vault |
+| `ansible-playbook site.yml --vault-password-file .vault_pass` | Usar archivo de contraseña vault |
 
 ## Roles y Organización
 
 ### Estructura de Roles
 
-Organizar playbooks en roles reutilizables.
+| Comando | Acción |
+| --- | --- |
+| `ansible-galaxy init webserver` | Crear estructura de rol |
 
 ```bash
 # Crear estructura de rol
@@ -471,7 +410,9 @@ webserver/
 
 ### Uso de Roles en Playbooks
 
-Aplicar roles a hosts en sus playbooks.
+| Comando | Acción |
+| --- | --- |
+| `roles: [common, web]` | Aplicar roles a hosts en sus playbooks. |
 
 ```yaml
 ---
@@ -492,24 +433,23 @@ Aplicar roles a hosts en sus playbooks.
 
 ### Ansible Galaxy
 
-Descargar y gestionar roles de la comunidad desde Ansible Galaxy.
+<!-- quick: ansible-galaxy role list -->
 
-```bash
-# Instalar rol desde Galaxy
-ansible-galaxy install geerlingguy.nginx
-# Instalar versión específica
-ansible-galaxy install geerlingguy.nginx,2.8.0
-# Instalar desde archivo requirements
-ansible-galaxy install -r requirements.yml
-# Listar roles instalados
-ansible-galaxy list
-# Eliminar rol
-ansible-galaxy remove geerlingguy.nginx
-```
+| Comando | Acción |
+| --- | --- |
+| `ansible-galaxy install geerlingguy.nginx` | Instalar rol desde Galaxy |
+| `ansible-galaxy install geerlingguy.nginx,2.8.0` | Instalar versión específica |
+| `ansible-galaxy install -r requirements.yml` | Instalar desde archivo requirements |
+| `ansible-galaxy list` | Listar roles instalados |
+| `ansible-galaxy remove geerlingguy.nginx` | Eliminar rol |
 
 ### Colecciones
 
-Trabajar con Colecciones de Ansible para funcionalidad extendida.
+<!-- quick: ansible-galaxy collection list -->
+
+| Comando | Acción |
+| --- | --- |
+| `ansible-galaxy collection install community.general` | Instalar colección |
 
 ```bash
 # Instalar colección
@@ -531,7 +471,9 @@ tasks:
 
 ### Depuración de Tareas
 
-Depurar y solucionar problemas en la ejecución de playbooks.
+| Comando | Acción |
+| --- | --- |
+| `ansible.builtin.debug: { var: inventory_hostname }` | Depurar y solucionar problemas en la ejecución de playbooks. |
 
 ```yaml
 # Añadir tareas de depuración
@@ -551,7 +493,9 @@ ansible-playbook site.yml -vvv  # Verbosity máxima
 
 ### Manejo de Errores
 
-Manejar errores y fallos con elegancia.
+| Comando | Acción |
+| --- | --- |
+| `failed_when: result.rc != 0` | Manejar errores y fallos con elegancia. |
 
 ```yaml
 - name: Tarea que podría fallar
@@ -571,24 +515,21 @@ Manejar errores y fallos con elegancia.
 
 ### Pruebas y Validación
 
-Probar playbooks y validar configuraciones.
+<!-- quick: ansible-playbook site.yml --syntax-check -->
 
-```bash
-# Verificar sintaxis
-ansible-playbook site.yml --syntax-check
-# Listar tareas
-ansible-playbook site.yml --list-tasks
-# Listar hosts
-ansible-playbook site.yml --list-hosts
-# Recorrer playbook paso a paso
-ansible-playbook site.yml --step
-# Probar con modo de verificación
-ansible-playbook site.yml --check --diff
-```
+| Comando | Acción |
+| --- | --- |
+| `ansible-playbook site.yml --syntax-check` | Verificar sintaxis |
+| `ansible-playbook site.yml --list-tasks` | Listar tareas |
+| `ansible-playbook site.yml --list-hosts` | Listar hosts |
+| `ansible-playbook site.yml --step` | Recorrer playbook paso a paso |
+| `ansible-playbook site.yml --check --diff` | Probar con modo de verificación |
 
 ### Rendimiento y Optimización
 
-Optimizar el rendimiento de la ejecución del playbook.
+| Comando | Acción |
+| --- | --- |
+| `ansible-playbook -f 10 site.yml` | Optimizar el rendimiento de la ejecución del playbook. |
 
 ```yaml
 # Ejecutar tareas en paralelo
@@ -611,7 +552,11 @@ Optimizar el rendimiento de la ejecución del playbook.
 
 ### Mejores Prácticas de Seguridad
 
-Asegurar su infraestructura y operaciones de Ansible.
+| Comando | Acción |
+| --- | --- |
+| `ansible-vault create group_vars/all/vault.yml` | Usar Ansible Vault para secretos |
+| `host_key_checking = False` | Deshabilitar la verificación de claves de host con cautela |
+| `ansible-playbook site.yml --limit production` | Limitar el alcance del playbook |
 
 ```bash
 # Usar Ansible Vault para secretos
@@ -627,7 +572,9 @@ ansible-playbook site.yml --limit production
 
 ### Organización del Código
 
-Estructurar sus proyectos Ansible de manera efectiva.
+| Comando | Acción |
+| --- | --- |
+| `ansible-galaxy role init web` | Estructurar sus proyectos Ansible de manera efectiva. |
 
 ```
 # Estructura de directorio recomendada
@@ -650,7 +597,10 @@ ansible-project/
 
 ### Control de Versiones y Pruebas
 
-Gestionar el código de Ansible con un control de versiones adecuado.
+| Comando | Acción |
+| --- | --- |
+| `ansible-playbook -i staging site.yml` | Probar en staging antes de producción |
+| `ansible-playbook site.yml --tags "nginx,ssl"` | Usar etiquetas (tags) para ejecución selectiva |
 
 ```bash
 # Usar Git para control de versiones
@@ -667,7 +617,9 @@ ansible-playbook site.yml --tags "nginx,ssl"
 
 ### Configuración de Ansible
 
-Personalizar el comportamiento de Ansible con opciones de configuración.
+| Comando | Acción |
+| --- | --- |
+| `ansible-config dump --only-changed` | Personalizar el comportamiento de Ansible con opciones de configuración. |
 
 ```ini
 # ansible.cfg
@@ -685,7 +637,9 @@ pipelining = True
 
 ### Plugins de Callback
 
-Mejorar la salida y el registro con plugins de _callback_.
+| Comando | Acción |
+| --- | --- |
+| `ansible-doc -t callback -l` | Mejorar la salida y el registro con plugins de _callback_. |
 
 ```ini
 # Habilitar plugins de callback en ansible.cfg
@@ -700,7 +654,9 @@ task_output_limit = 20
 
 ### Filtros y Plugins de Búsqueda (Lookup)
 
-Usar filtros Jinja2 y plugins de búsqueda para manipulación de datos.
+| Comando | Acción |
+| --- | --- |
+| `{{ servers \| join(', ') }}` | Usar filtros Jinja2 y plugins de búsqueda para manipulación de datos. |
 
 ```jinja2
 # Filtros comunes en plantillas
@@ -723,22 +679,17 @@ Usar filtros Jinja2 y plugins de búsqueda para manipulación de datos.
 
 ### Inventarios Dinámicos
 
-Usar inventarios dinámicos para entornos de nube y contenedores.
-
-```bash
-# Inventario dinámico AWS EC2
-ansible-playbook -i ec2.py site.yml
-# Inventario dinámico Docker
-ansible-playbook -i docker.yml site.yml
-# Script de inventario personalizado
-ansible-playbook -i ./dynamic_inventory.py site.yml
-```
+| Comando | Acción |
+| --- | --- |
+| `ansible-playbook -i ec2.py site.yml` | Inventario dinámico AWS EC2 |
+| `ansible-playbook -i docker.yml site.yml` | Inventario dinámico Docker |
+| `ansible-playbook -i ./dynamic_inventory.py site.yml` | Script de inventario personalizado |
 
 ## Enlaces Relevantes
 
-- <router-link to="/linux">Hoja de Trucos de Linux</router-link>
-- <router-link to="/shell">Hoja de Trucos de Shell</router-link>
-- <router-link to="/devops">Hoja de Trucos de DevOps</router-link>
-- <router-link to="/docker">Hoja de Trucos de Docker</router-link>
-- <router-link to="/kubernetes">Hoja de Trucos de Kubernetes</router-link>
-- <router-link to="/python">Hoja de Trucos de Python</router-link>
+- [Hoja de Trucos de Linux](./linux.md)
+- [Hoja de Trucos de Shell](./shell.md)
+- [Hoja de Trucos de DevOps](./devops.md)
+- [Hoja de Trucos de Docker](./docker.md)
+- [Hoja de Trucos de Kubernetes](./kubernetes.md)
+- [Hoja de Trucos de Python](./python.md)

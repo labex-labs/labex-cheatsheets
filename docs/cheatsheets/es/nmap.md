@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Hoja de trucos de comandos Nmap | LabEx'
 description: 'Hoja de trucos de comandos Nmap para escaneo de redes. Referencia rápida de descubrimiento de hosts, escaneos de puertos, detección de servicios, detección de SO, scripts NSE, formatos de salida y auditoría de seguridad.'
 pdfUrl: '/cheatsheets/pdf/nmap-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Hoja de trucos de comandos Nmap
-</base-title>
+# Hoja de trucos de comandos Nmap
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/es/learn/nmap">Practica comandos Nmap con laboratorios prácticos</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Use esta hoja de trucos de comandos Nmap como referencia rápida para descubrimiento de red, escaneos TCP y UDP, detección de servicios/versiones, fingerprinting de SO, controles de tiempo, scripts NSE, comprobaciones de vulnerabilidades, formatos de salida y flujos de auditoría.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Practica comandos Nmap con laboratorios prácticos](https://labex.io/es/learn/nmap)
+>
+> Use esta hoja de trucos de comandos Nmap como referencia rápida para descubrimiento de red, escaneos TCP y UDP, detección de servicios/versiones, fingerprinting de SO, controles de tiempo, scripts NSE, comprobaciones de vulnerabilidades, formatos de salida y flujos de auditoría.
 
 ## Instalación y Configuración
 
@@ -85,20 +77,16 @@ nmap 192.168.1.1 192.168.1.5
 192.168.1.10
 ```
 
-<BaseQuiz id="nmap-scan-1" correct="A">
-  <template #question>
-    ¿Qué hace un escaneo básico de <code>nmap 192.168.1.1</code> por defecto?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Escanea los 1000 puertos TCP más comunes</BaseQuizOption>
-  <BaseQuizOption value="B">Escanea los 65535 puertos</BaseQuizOption>
-  <BaseQuizOption value="C">Solo realiza descubrimiento de host</BaseQuizOption>
-  <BaseQuizOption value="D">Escanea solo el puerto 80</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Por defecto, Nmap escanea los 1000 puertos TCP más comunes. Para escanear todos los puertos, usa <code>-p-</code>, o especifica puertos concretos con <code>-p 80,443,22</code>.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-scan-1
+¿Qué hace un escaneo básico de `nmap 192.168.1.1` por defecto?
+
+- [x] Escanea los 1000 puertos TCP más comunes
+- [ ] Escanea los 65535 puertos
+- [ ] Solo realiza descubrimiento de host
+- [ ] Escanea solo el puerto 80
+
+Por defecto, Nmap escanea los 1000 puertos TCP más comunes. Para escanear todos los puertos, usa `-p-`, o especifica puertos concretos con `-p 80,443,22`.
+:::
 
 ### Escaneo de Rango de Red
 
@@ -143,20 +131,16 @@ nmap -Pn 192.168.1.1
 nmap -PE 192.168.1.0/24
 ```
 
-<BaseQuiz id="nmap-ping-1" correct="A">
-  <template #question>
-    ¿Qué hace <code>nmap -sn</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Realiza solo descubrimiento de host, sin escaneo de puertos</BaseQuizOption>
-  <BaseQuizOption value="B">Escanea todos los puertos del objetivo</BaseQuizOption>
-  <BaseQuizOption value="C">Realiza un escaneo sigiloso</BaseQuizOption>
-  <BaseQuizOption value="D">Escanea solo puertos UDP</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    El flag <code>-sn</code> le indica a Nmap que realice solo el descubrimiento de host (escaneo ping), sin escanear puertos. Esto es útil para identificar rápidamente qué hosts están en línea en una red.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-ping-1
+¿Qué hace `nmap -sn`?
+
+- [x] Realiza solo descubrimiento de host, sin escaneo de puertos
+- [ ] Escanea todos los puertos del objetivo
+- [ ] Realiza un escaneo sigiloso
+- [ ] Escanea solo puertos UDP
+
+El flag `-sn` le indica a Nmap que realice solo el descubrimiento de host (escaneo ping), sin escanear puertos. Esto es útil para identificar rápidamente qué hosts están en línea en una red.
+:::
 
 ### Técnicas de Ping TCP
 
@@ -180,20 +164,18 @@ Usa paquetes UDP para el descubrimiento de hosts.
 nmap -PU53,67,68,137 192.168.1.0/24
 ```
 
-<BaseQuiz id="nmap-udp-1" correct="B">
-  <template #question>
-    ¿Por qué podrías usar ping UDP en lugar de ping ICMP?
-  </template>
-  
-  <BaseQuizOption value="A">El ping UDP siempre es más rápido</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Algunas redes bloquean ICMP pero permiten paquetes UDP</BaseQuizOption>
-  <BaseQuizOption value="C">El ping UDP escanea puertos automáticamente</BaseQuizOption>
-  <BaseQuizOption value="D">El ping UDP solo funciona en redes locales</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    El ping UDP puede ser útil cuando los firewalls bloquean ICMP. Muchas redes permiten paquetes UDP a puertos comunes (como el puerto 53 de DNS) incluso cuando ICMP está filtrado, haciendo que el ping UDP sea efectivo para el descubrimiento de hosts.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz nmap-udp-1
+¿Por qué podrías usar ping UDP en lugar de ping ICMP?
+
+- [ ] El ping UDP siempre es más rápido
+- [x] Algunas redes bloquean ICMP pero permiten paquetes UDP
+- [ ] El ping UDP escanea puertos automáticamente
+- [ ] El ping UDP solo funciona en redes locales
+
+El ping UDP puede ser útil cuando los firewalls bloquean ICMP. Muchas redes permiten paquetes UDP a puertos comunes (como el puerto 53 de DNS) incluso cuando ICMP está filtrado, haciendo que el ping UDP sea efectivo para el descubrimiento de hosts.
+:::
+
+```bash
 # Ping UDP a puertos por defecto
 nmap -PU 192.168.1.0/24
 ```
@@ -699,11 +681,11 @@ nmap --host-timeout 10m 192.168.1.0/24
 
 ## Enlaces Relevantes
 
-- <router-link to="/wireshark">Hoja de Trucos de Wireshark</router-link>
-- <router-link to="/kali">Hoja de Trucos de Kali Linux</router-link>
-- <router-link to="/cybersecurity">Hoja de Trucos de Ciberseguridad</router-link>
-- <router-link to="/linux">Hoja de Trucos de Linux</router-link>
-- <router-link to="/shell">Hoja de Trucos de Shell</router-link>
-- <router-link to="/network">Hoja de Trucos de Redes</router-link>
-- <router-link to="/devops">Hoja de Trucos de DevOps</router-link>
-- <router-link to="/docker">Hoja de Trucos de Docker</router-link>
+- [Hoja de Trucos de Wireshark](./wireshark.md)
+- [Hoja de Trucos de Kali Linux](./kali.md)
+- [Hoja de Trucos de Ciberseguridad](./cybersecurity.md)
+- [Hoja de Trucos de Linux](./linux.md)
+- [Hoja de Trucos de Shell](./shell.md)
+- [Hoja de Trucos de Redes](./linux.md#operaciones-de-red)
+- [Hoja de Trucos de DevOps](./devops.md)
+- [Hoja de Trucos de Docker](./docker.md)

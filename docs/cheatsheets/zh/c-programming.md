@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'C 语言速查表 | LabEx'
-description: '使用本综合 C 语言速查表快速学习 C 编程。包含 C 语法、指针、内存管理、数据结构和系统编程要点的快速参考，专为开发者设计。'
+description: '查阅指针、数组和循环语法，编译时用 GCC 开启警告。使用 printf 需引入 stdio.h，使用 strlen 需引入 string.h。'
 pdfUrl: '/cheatsheets/pdf/c-programming-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-C 编程速查表
-</base-title>
+# C 编程速查表
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/zh/learn/c">通过实践实验室学习 C 编程</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-通过实践实验室和真实场景学习 C 编程。LabEx 提供全面的 C 课程，涵盖基本语法、内存管理、指针、数据结构和高级技术。掌握 C 的强大功能，以构建高效的系统级应用程序并理解底层编程概念。
-</base-disclaimer-content>
-</base-disclaimer>
+> [通过实践实验室学习 C 编程](https://labex.io/zh/learn/c)
+>
+> 通过实践实验室和真实场景学习 C 编程。LabEx 提供全面的 C 课程，涵盖基本语法、内存管理、指针、数据结构和高级技术。掌握 C 的强大功能，以构建高效的系统级应用程序并理解底层编程概念。
 
 ## 基本语法与结构
 
 ### Hello World 程序
 
-C 程序的结构基础。
+| 操作 | 语法 |
+| --- | --- |
+| C 程序的结构基础。 | `printf("Hello, World!\n");` |
 
 ```c
 #include <stdio.h>
@@ -35,7 +29,9 @@ int main() {
 
 ### 头文件与预处理器
 
-包含库和使用预处理器指令。
+| 操作 | 语法 |
+| --- | --- |
+| 包含库和使用预处理器指令。 | `#include <stdio.h>` |
 
 ```c
 #include <stdio.h>    // 标准输入/输出
@@ -48,7 +44,9 @@ int main() {
 
 ### 注释
 
-单行和多行注释。
+| 操作 | 语法 |
+| --- | --- |
+| 单行和多行注释。 | `/* Comment */` |
 
 ```c
 // 单行注释
@@ -62,7 +60,9 @@ int main() {
 
 ### Main 函数
 
-程序的入口点及返回值。
+| 操作 | 语法 |
+| --- | --- |
+| 程序的入口点及返回值。 | `int main(void) { return 0; }` |
 
 ```c
 int main() {
@@ -76,24 +76,24 @@ int main(int argc, char *argv[]) {
 }
 ```
 
-<BaseQuiz id="c-main-1" correct="C">
-  <template #question>
-    在 main 函数中 <code>return 0</code> 表示什么？
-  </template>
-  
-  <BaseQuizOption value="A">程序失败</BaseQuizOption>
-  <BaseQuizOption value="B">程序仍在运行</BaseQuizOption>
-  <BaseQuizOption value="C" correct>程序成功执行</BaseQuizOption>
-  <BaseQuizOption value="D">程序未返回值</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    在 C 语言中，从 main 函数 <code>return 0</code> 表示程序成功执行。非零返回值通常表示错误或异常终止。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz c-main-1
+在 main 函数中 `return 0` 表示什么？
+
+- [ ] 程序失败
+- [ ] 程序仍在运行
+- [x] 程序成功执行
+- [ ] 程序未返回值
+
+在 C 语言中，从 main 函数 `return 0` 表示程序成功执行。非零返回值通常表示错误或异常终止。
+:::
 
 ### 基本输出
 
-向控制台显示文本和变量。
+<!-- quick: printf("%d\n", count); -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 向控制台显示文本和变量。 | `printf("%d\n", n);` |
 
 ```c
 printf("Hello\n");
@@ -104,7 +104,9 @@ printf("Name: %s, Age: %d\n", name, age);
 
 ### 基本输入
 
-从控制台读取用户输入。
+| 操作 | 语法 |
+| --- | --- |
+| 从控制台读取用户输入。 | `if (scanf("%d", &n) == 1) { printf("%d\n", n); }` |
 
 ```c
 int age;
@@ -119,7 +121,9 @@ fgets(name, sizeof(name), stdin);
 
 ### 基本类型
 
-用于存储不同类型值的基本数据类型。
+| 操作 | 语法 |
+| --- | --- |
+| 用于存储不同类型值的基本数据类型。 | `double price = 9.5;` |
 
 ```c
 // 整数类型
@@ -137,7 +141,11 @@ int is_valid = 1;  // 1 表示 true, 0 表示 false
 
 ### 数组与字符串
 
-C 中的数组和字符串处理。
+<!-- quick: int ids[] = {1, 2, 3}; -->
+
+| 操作 | 语法 |
+| --- | --- |
+| C 中的数组和字符串处理。 | `char name[] = "Alice";` |
 
 ```c
 // 数组
@@ -152,24 +160,22 @@ int len = strlen(name);
 int size = sizeof(buffer);
 ```
 
-<BaseQuiz id="c-arrays-1" correct="C">
-  <template #question>
-    C 语言中字符串是如何表示的？
-  </template>
-  
-  <BaseQuizOption value="A">作为特殊的字符串类型</BaseQuizOption>
-  <BaseQuizOption value="B">作为整数</BaseQuizOption>
-  <BaseQuizOption value="C" correct>作为字符数组</BaseQuizOption>
-  <BaseQuizOption value="D">仅作为指针</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    在 C 语言中，字符串表示为字符数组 (<code>char</code>)。字符串以空字符 (<code>\0</code>) 结尾，该字符标记了字符串的末尾。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz c-arrays-1
+C 语言中字符串是如何表示的？
+
+- [ ] 作为特殊的字符串类型
+- [ ] 作为整数
+- [x] 作为字符数组
+- [ ] 仅作为指针
+
+在 C 语言中，字符串表示为字符数组 (`char`)。字符串以空字符 (`\0`) 结尾，该字符标记了字符串的末尾。
+:::
 
 ### 常量与修饰符
 
-不可变值和存储修饰符。
+| 操作 | 语法 |
+| --- | --- |
+| 不可变值和存储修饰符。 | `const int limit = 10;` |
 
 ```c
 // 常量
@@ -189,7 +195,9 @@ register int fast_var;    // 寄存器提示
 
 ### 条件语句
 
-基于条件做出决策。
+| 操作 | 语法 |
+| --- | --- |
+| 基于条件做出决策。 | `if (n > 0) { puts("positive"); }` |
 
 ```c
 // If-else 语句
@@ -217,7 +225,11 @@ switch (grade) {
 
 ### For 循环
 
-基于计数器的循环迭代。
+<!-- quick: for (int i = 0; i < 5; ++i) {} -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 基于计数器的循环迭代。 | `for (int i = 0; i < 5; ++i) { printf("%d\n", i); }` |
 
 ```c
 // 传统的 for 循环
@@ -238,24 +250,22 @@ for (int i = 0; i < 3; i++) {
 }
 ```
 
-<BaseQuiz id="c-for-loop-1" correct="A">
-  <template #question>
-    <code>sizeof(numbers) / sizeof(numbers[0])</code> 计算的是什么？
-  </template>
-  
-  <BaseQuizOption value="A" correct>数组中的元素数量</BaseQuizOption>
-  <BaseQuizOption value="B">数组的总内存大小</BaseQuizOption>
-  <BaseQuizOption value="C">最后一个元素的索引</BaseQuizOption>
-  <BaseQuizOption value="D">一个元素的大小</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    该表达式通过将数组的总大小除以一个元素的大小来计算数组的长度。这是 C 语言中的常见惯用法，因为数组本身不存储其长度。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz c-for-loop-1
+`sizeof(numbers) / sizeof(numbers[0])` 计算的是什么？
+
+- [x] 数组中的元素数量
+- [ ] 数组的总内存大小
+- [ ] 最后一个元素的索引
+- [ ] 一个元素的大小
+
+该表达式通过将数组的总大小除以一个元素的大小来计算数组的长度。这是 C 语言中的常见惯用法，因为数组本身不存储其长度。
+:::
 
 ### While 循环
 
-基于条件的迭代。
+| 操作 | 语法 |
+| --- | --- |
+| 基于条件的迭代。 | `while (n > 0) { --n; }` |
 
 ```c
 // While 循环
@@ -274,7 +284,9 @@ do {
 
 ### 循环控制
 
-Break 和 continue 语句。
+| 操作 | 语法 |
+| --- | --- |
+| Break 和 continue 语句。 | `if (done) break;` |
 
 ```c
 for (int i = 0; i < 10; i++) {
@@ -299,7 +311,9 @@ for (int i = 0; i < 3; i++) {
 
 ### 函数声明与定义
 
-创建可重用的代码块。
+| 操作 | 语法 |
+| --- | --- |
+| 创建可重用的代码块。 | `int add(int a, int b) { return a + b; }` |
 
 ```c
 // 函数声明 (原型)
@@ -319,7 +333,9 @@ printMessage("Hello, functions!");
 
 ### 向函数传递数组
 
-处理数组的函数。
+| 操作 | 语法 |
+| --- | --- |
+| 处理数组的函数。 | `void print_array(const int a[], size_t n);` |
 
 ```c
 // 数组作为参数 (指针)
@@ -339,7 +355,9 @@ void doubleValues(int arr[], int size) {
 
 ### 递归函数
 
-调用自身的函数。
+| 操作 | 语法 |
+| --- | --- |
+| 调用自身的函数。 | `int fact(int n) { return n < 2 ? 1 : n * fact(n - 1); }` |
 
 ```c
 // 阶乘计算
@@ -360,7 +378,9 @@ int fibonacci(int n) {
 
 ### 函数指针
 
-用于动态行为的函数指针。
+| 操作 | 语法 |
+| --- | --- |
+| 用于动态行为的函数指针。 | `int (*op)(int, int) = add;` |
 
 ```c
 // 函数指针声明
@@ -377,7 +397,11 @@ result = operations[0](10, 5);
 
 ### 指针基础
 
-声明和使用指针来访问内存地址。
+<!-- quick: int *ptr = &count; -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 声明和使用指针来访问内存地址。 | `int *p = &n;` |
 
 ```c
 int x = 10;
@@ -395,7 +419,9 @@ int *null_ptr = NULL;
 
 ### 数组与指针
 
-数组和指针之间的关系。
+| 操作 | 语法 |
+| --- | --- |
+| 数组和指针之间的关系。 | `int *first = &values[0];` |
 
 ```c
 int arr[5] = {1, 2, 3, 4, 5};
@@ -412,7 +438,9 @@ for (int i = 0; i < 5; i++) {
 
 ### 动态内存分配
 
-在运行时分配和释放内存。
+| 操作 | 语法 |
+| --- | --- |
+| 在运行时分配和释放内存。 | `int *p = malloc(n * sizeof *p);` |
 
 ```c
 #include <stdlib.h>
@@ -435,7 +463,9 @@ if (arr != NULL) {
 
 ### 字符串指针
 
-处理字符串和字符指针。
+| 操作 | 语法 |
+| --- | --- |
+| 处理字符串和字符指针。 | `const char *s = "Hello";` |
 
 ```c
 // 字符串字面量和指针
@@ -455,7 +485,9 @@ free(str3);
 
 ### 结构体定义
 
-定义具有多个字段的自定义数据类型。
+| 操作 | 语法 |
+| --- | --- |
+| 定义具有多个字段的自定义数据类型。 | `struct Point { int x, y; };` |
 
 ```c
 // 结构体定义
@@ -479,7 +511,9 @@ printf("Student: %s, Age: %d\n", student1.name, student1.age);
 
 ### 嵌套结构体
 
-包含其他结构的结构体。
+| 操作 | 语法 |
+| --- | --- |
+| 包含其他结构的结构体。 | `struct Line { struct Point start, end; };` |
 
 ```c
 typedef struct {
@@ -503,7 +537,9 @@ printf("Born: %d/%d/%d\n",
 
 ### 结构体指针
 
-使用指针访问和修改结构体。
+| 操作 | 语法 |
+| --- | --- |
+| 使用指针访问和修改结构体。 | `point->x = 10;` |
 
 ```c
 Student *student_ptr = &student1;
@@ -525,7 +561,9 @@ if (new_student != NULL) {
 
 ### 联合体和枚举
 
-替代的数据组织方法。
+| 操作 | 语法 |
+| --- | --- |
+| 替代的数据组织方法。 | `enum Color { RED, GREEN, BLUE };` |
 
 ```c
 // 联合体 - 共享内存空间
@@ -550,7 +588,9 @@ printf("Today is day %d\n", today);
 
 ### 文件读取
 
-从文本文件读取数据。
+| 操作 | 语法 |
+| --- | --- |
+| 从文本文件读取数据。 | `FILE *file = fopen("data.txt", "r");` |
 
 ```c
 #include <stdio.h>
@@ -581,7 +621,9 @@ fclose(numbers);
 
 ### 错误检查
 
-安全处理文件操作。
+| 操作 | 语法 |
+| --- | --- |
+| 安全处理文件操作。 | `if (!file) { perror("fopen"); return 1; }` |
 
 ```c
 FILE *file = fopen("data.txt", "r");
@@ -603,7 +645,9 @@ fclose(file);
 
 ### 文件写入
 
-向文本文件写入数据。
+| 操作 | 语法 |
+| --- | --- |
+| 向文本文件写入数据。 | `fprintf(file, "%s\n", text);` |
 
 ```c
 // 写入文件
@@ -630,7 +674,9 @@ fclose(numfile);
 
 ### 二进制文件操作
 
-高效地读写二进制数据。
+| 操作 | 语法 |
+| --- | --- |
+| 高效地读写二进制数据。 | `fread(buffer, 1, sizeof buffer, file);` |
 
 ```c
 // 写入二进制数据
@@ -653,7 +699,11 @@ fclose(readbin);
 
 ### 字符串函数
 
-来自 string.h 库的常见字符串操作。
+<!-- quick: size_t n = strlen(text); -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 来自 string.h 库的常见字符串操作。 | `size_t len = strlen(text);` |
 
 ```c
 #include <string.h>
@@ -679,7 +729,9 @@ if (result == 0) {
 
 ### 字符串搜索
 
-在字符串中查找子串和字符。
+| 操作 | 语法 |
+| --- | --- |
+| 在字符串中查找子串和字符。 | `const char *hit = strstr(text, "abc");` |
 
 ```c
 char text[] = "The quick brown fox";
@@ -701,7 +753,9 @@ if (ptr != NULL) {
 
 ### 字符串转换
 
-将字符串转换为数字，反之亦然。
+| 操作 | 语法 |
+| --- | --- |
+| 将字符串转换为数字，反之亦然。 | `long value = strtol(text, &end, 10);` |
 
 ```c
 #include <stdlib.h>
@@ -723,7 +777,9 @@ printf("String: %s\n", buffer);
 
 ### 自定义字符串处理
 
-手动字符串操作技术。
+| 操作 | 语法 |
+| --- | --- |
+| 手动字符串操作技术。 | `for (char *p = text; *p; ++p) { putchar(*p); }` |
 
 ```c
 // 计算字符串中特定字符的个数
@@ -750,43 +806,32 @@ void reverseString(char *str) {
 
 ### GCC 编译
 
-用于 C 语言的 GNU 编译器集合。
+<!-- quick: gcc -Wall -Wextra main.c -o app -->
 
-```bash
-# 基本编译
-gcc -o program main.c
-# 包含调试信息
-gcc -g -o program main.c
-# 优化级别
-gcc -O2 -o program main.c
-# 多个源文件
-gcc -o program main.c utils.c math.c
-# 包含附加目录
-gcc -I/usr/local/include -o program main.c
-# 链接库
-gcc -o program main.c -lm -lpthread
-```
+| 操作 | 语法 |
+| --- | --- |
+| 基本编译 | `gcc -o program main.c` |
+| 包含调试信息 | `gcc -g -o program main.c` |
+| 优化级别 | `gcc -O2 -o program main.c` |
+| 多个源文件 | `gcc -o program main.c utils.c math.c` |
+| 包含附加目录 | `gcc -I/usr/local/include -o program main.c` |
+| 链接库 | `gcc -o program main.c -lm -lpthread` |
 
 ### C 标准
 
-使用特定 C 标准版本进行编译。
-
-```bash
-# C90/C89 标准 (ANSI C)
-gcc -std=c89 -o program main.c
-# C99 标准
-gcc -std=c99 -o program main.c
-# C11 标准 (推荐)
-gcc -std=c11 -o program main.c
-# C18 标准 (最新)
-gcc -std=c18 -o program main.c
-# 启用所有警告
-gcc -Wall -Wextra -std=c11 -o program main.c
-```
+| 操作 | 语法 |
+| --- | --- |
+| C90/C89 标准 (ANSI C) | `gcc -std=c89 -o program main.c` |
+| C99 标准 | `gcc -std=c99 -o program main.c` |
+| C11 标准 (推荐) | `gcc -std=c11 -o program main.c` |
+| C18 标准 (最新) | `gcc -std=c18 -o program main.c` |
+| 启用所有警告 | `gcc -Wall -Wextra -std=c11 -o program main.c` |
 
 ### Makefile 基础
 
-使用 make 工具自动化编译过程。
+| 操作 | 语法 |
+| --- | --- |
+| 使用 make 工具自动化编译过程。 | `make` |
 
 ```makefile
 # 简单的 Makefile
@@ -805,7 +850,9 @@ rm -f $(TARGET)
 
 ### 命名约定
 
-一致的命名使代码更具可读性。
+| 操作 | 语法 |
+| --- | --- |
+| 一致的命名使代码更具可读性。 | `const int MAX_SIZE = 100;` |
 
 ```c
 // 变量和函数：snake_case (蛇形命名法)
@@ -827,7 +874,9 @@ void process_data(int *input_array, int array_size);
 
 ### 内存安全
 
-防止常见的内存相关错误。
+| 操作 | 语法 |
+| --- | --- |
+| 防止常见的内存相关错误。 | `free(p);` |
 
 ```c
 // 始终初始化变量
@@ -851,7 +900,9 @@ for (int i = 0; i < array_size; i++) {
 
 ### 性能提示
 
-编写高效的 C 代码。
+| 操作 | 语法 |
+| --- | --- |
+| 编写高效的 C 代码。 | `gcc -O2 main.c -o app` |
 
 ```c
 // 使用适当的数据类型
@@ -872,7 +923,9 @@ int *dynamic_array = malloc(100 * sizeof(int));
 
 ### 代码组织
 
-为可维护性组织代码。
+| 操作 | 语法 |
+| --- | --- |
+| 为可维护性组织代码。 | `#include "utils.h"` |
 
 ```c
 // 头文件 (utils.h)
@@ -896,11 +949,11 @@ double calculate_area(double radius) {
 
 ## 相关链接
 
-- <router-link to="/cpp">C++ 速查表</router-link>
-- <router-link to="/java">Java 速查表</router-link>
-- <router-link to="/python">Python 速查表</router-link>
-- <router-link to="/javascript">JavaScript 速查表</router-link>
-- <router-link to="/golang">Golang 速查表</router-link>
-- <router-link to="/linux">Linux 速查表</router-link>
-- <router-link to="/shell">Shell 速查表</router-link>
-- <router-link to="/devops">DevOps 速查表</router-link>
+- [C++ 速查表](./cpp.md)
+- [Java 速查表](./java.md)
+- [Python 速查表](./python.md)
+- [JavaScript 速查表](./javascript.md)
+- [Golang 速查表](./golang.md)
+- [Linux 速查表](./linux.md)
+- [Shell 速查表](./shell.md)
+- [DevOps 速查表](./devops.md)

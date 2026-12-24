@@ -1,42 +1,34 @@
 ---
+reference: commands
 title: 'Docker コマンドチートシート | LabEx'
-description: 'コンテナとイメージ向けの Docker コマンドチートシート。docker run、ps、exec、logs、build、pull、push、ボリューム、ネットワーク、Dockerfile、Docker Compose のクイックリファレンス。'
+description: 'コンテナを一覧表示し、シェルを開いてログの末尾 50 行を確認します。例の web はコンテナ名または ID に置き換えてください。'
 pdfUrl: '/cheatsheets/pdf/docker-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Docker コマンドチートシート
-</base-title>
+# Docker コマンドチートシート
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ja/learn/docker">ハンズオンラボで Docker コマンドを練習</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-この Docker コマンドチートシートを、Docker のインストール、コンテナ実行、イメージ管理、ログ確認、コマンド実行、Dockerfile 作成、ボリュームとネットワーク設定、Docker Compose 利用、ローカルリソース整理のクイックリファレンスとして使用してください。
-</base-disclaimer-content>
-</base-disclaimer>
+> [ハンズオンラボで Docker コマンドを練習](https://labex.io/ja/learn/docker)
+>
+> この Docker コマンドチートシートを、Docker のインストール、コンテナ実行、イメージ管理、ログ確認、コマンド実行、Dockerfile 作成、ボリュームとネットワーク設定、Docker Compose 利用、ローカルリソース整理のクイックリファレンスとして使用してください。
 
 ## インストールとセットアップ
 
 ### Linux インストール
 
-Ubuntu/DebianシステムにDockerをインストールします。
+| コマンド | 操作 |
+| --- | --- |
+| `sudo apt update` | パッケージマネージャーを更新 |
+| `sudo apt update && sudo apt install docker-ce` | Dockerをインストール |
 
 ```bash
 # パッケージマネージャーを更新
 sudo apt update
 # 必須パッケージをインストール
-sudo apt install apt-transport-https ca-certificates curl
-software-properties-common
+sudo apt install apt-transport-https ca-certificates curl software-properties-common
 # Dockerの公式GPGキーを追加
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg
-| sudo apt-key add -
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
 # Dockerリポジトリを追加
-sudo add-apt-repository "deb [arch=amd64]
-https://download.docker.com/linux/ubuntu bionic stable"
+sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic stable"
 # Dockerをインストール
 sudo apt update && sudo apt install docker-ce
 # Dockerサービスを開始
@@ -46,7 +38,9 @@ sudo systemctl enable docker
 
 ### Windows & macOS
 
-GUI ベースの管理のために Docker Desktop をインストールします。
+| コマンド | 操作 |
+| --- | --- |
+| `brew install --cask docker` | GUI ベースの管理のために Docker Desktop をインストールします。 |
 
 ```bash
 # Windows: docker.comからDocker Desktopをダウンロード
@@ -58,7 +52,9 @@ brew install --cask docker
 
 ### インストール後セットアップ
 
-非 root ユーザーでの Docker 利用を設定し、インストールを確認します。
+| コマンド | 操作 |
+| --- | --- |
+| `docker run hello-world` | 非 root ユーザーでの Docker 利用を設定し、インストールを確認します。 |
 
 ```bash
 # ユーザーをdockerグループに追加 (Linux)
@@ -71,7 +67,9 @@ docker run hello-world
 
 ### Docker Compose インストール
 
-マルチコンテナアプリケーションのために Docker Compose をインストールします。
+| コマンド | 操作 |
+| --- | --- |
+| `docker compose version` | マルチコンテナアプリケーションのために Docker Compose をインストールします。 |
 
 ```bash
 # Linux: curl経由でインストール
@@ -89,7 +87,11 @@ docker-compose --version
 
 ### システム情報：`docker version` / `docker system info`
 
-Docker のインストールと環境の詳細を確認します。
+<!-- quick: docker info -->
+
+| コマンド | 操作 |
+| --- | --- |
+| `docker info` | Docker のインストールと環境の詳細を確認します。 |
 
 ```bash
 # Dockerのバージョン情報を表示
@@ -104,7 +106,11 @@ docker <command> --help
 
 ### コンテナの実行：`docker run`
 
-イメージからコンテナを作成し、起動します。
+| コマンド | 操作 |
+| --- | --- |
+| `docker run -it ubuntu:latest bash` | コンテナを対話的に実行 |
+| `docker run -p 8080:80 nginx` | ポートマッピングを指定して実行 |
+| `docker run --rm hello-world` | 終了後に自動的に削除して実行 |
 
 ```bash
 # コンテナを対話的に実行
@@ -119,41 +125,37 @@ docker run -p 8080:80 nginx
 docker run --rm hello-world
 ```
 
-<BaseQuiz id="docker-run-1" correct="C">
-  <template #question>
-    <code>docker run -d</code>は何をしますか？
-  </template>
-  
-  <BaseQuizOption value="A">コンテナをデバッグモードで実行する</BaseQuizOption>
-  <BaseQuizOption value="B">停止したコンテナを削除する</BaseQuizOption>
-  <BaseQuizOption value="C" correct>コンテナをデタッチモード（バックグラウンド）で実行する</BaseQuizOption>
-  <BaseQuizOption value="D">デフォルト設定でコンテナを実行する</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-d</code> フラグはコンテナをデタッチモードで実行し、すぐにターミナル制御を返します。これは長時間実行されるサービスに便利です。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz docker-run-1
+`docker run -d`は何をしますか？
+
+- [ ] コンテナをデバッグモードで実行する
+- [ ] 停止したコンテナを削除する
+- [x] コンテナをデタッチモード（バックグラウンド）で実行する
+- [ ] デフォルト設定でコンテナを実行する
+
+`-d` フラグはコンテナをデタッチモードで実行し、すぐにターミナル制御を返します。これは長時間実行されるサービスに便利です。
+:::
 
 ### コンテナの一覧表示：`docker ps`
 
-実行中および停止中のコンテナを表示します。
+<!-- quick: docker ps -a -->
 
-```bash
-# 実行中のコンテナを一覧表示
-docker ps
-# すべてのコンテナ (停止中を含む) を一覧表示
-docker ps -a
-# コンテナIDのみを一覧表示
-docker ps -q
-# 最後に作成されたコンテナを表示
-docker ps -l
-```
+| コマンド | 操作 |
+| --- | --- |
+| `docker ps` | 実行中のコンテナを一覧表示 |
+| `docker ps -a` | すべてのコンテナ (停止中を含む) を一覧表示 |
+| `docker ps -q` | コンテナIDのみを一覧表示 |
+| `docker ps -l` | 最後に作成されたコンテナを表示 |
 
 ## コンテナ管理
 
 ### コンテナのライフサイクル：`start` / `stop` / `restart`
 
-コンテナの実行状態を制御します。
+| コマンド | 操作 |
+| --- | --- |
+| `docker stop container_name` | 実行中のコンテナを停止 |
+| `docker start container_name` | 停止中のコンテナを開始 |
+| `docker restart container_name` | コンテナを再起動 |
 
 ```bash
 # 実行中のコンテナを停止
@@ -169,131 +171,93 @@ docker unpause container_name
 
 ### コマンドの実行：`docker exec`
 
-実行中のコンテナ内でコマンドを実行します。
+<!-- quick: docker exec -it web sh -->
 
-```bash
-# 対話的なbashシェルを実行
-docker exec -it container_name bash
-# 単一のコマンドを実行
-docker exec container_name ls -la
-# 別のユーザーとして実行
-docker exec -u root container_name whoami
-# 特定のディレクトリで実行
-docker exec -w /app container_name pwd
-```
+| コマンド | 操作 |
+| --- | --- |
+| `docker exec -it container_name bash` | 対話的なbashシェルを実行 |
+| `docker exec container_name ls -la` | 単一のコマンドを実行 |
+| `docker exec -u root container_name whoami` | 別のユーザーとして実行 |
+| `docker exec -w /app container_name pwd` | 特定のディレクトリで実行 |
 
 ### コンテナの削除：`docker rm`
 
-システムからコンテナを削除します。
-
-```bash
-# 停止中のコンテナを削除
-docker rm container_name
-# 実行中のコンテナを強制削除
-docker rm -f container_name
-# 複数のコンテナを削除
-docker rm container1 container2
-# 停止中のすべてのコンテナを削除
-docker container prune
-```
+| コマンド | 操作 |
+| --- | --- |
+| `docker rm container_name` | 停止中のコンテナを削除 |
+| `docker rm -f container_name` | 実行中のコンテナを強制削除 |
+| `docker rm container1 container2` | 複数のコンテナを削除 |
+| `docker container prune` | 停止中のすべてのコンテナを削除 |
 
 ### コンテナログ：`docker logs`
 
-コンテナの出力を表示し、問題をデバッグします。
+<!-- quick: docker logs --tail 50 web -->
 
-```bash
-# コンテナのログを表示
-docker logs container_name
-# ログをリアルタイムで追跡
-docker logs -f container_name
-# 最近のログのみを表示
-docker logs --tail 50 container_name
-# タイムスタンプ付きでログを表示
-docker logs -t container_name
-```
+| コマンド | 操作 |
+| --- | --- |
+| `docker logs container_name` | コンテナのログを表示 |
+| `docker logs -f container_name` | ログをリアルタイムで追跡 |
+| `docker logs --tail 50 container_name` | 最近のログのみを表示 |
+| `docker logs -t container_name` | タイムスタンプ付きでログを表示 |
 
 ## イメージ管理
 
 ### イメージのビルド：`docker build`
 
-Dockerfile から Docker イメージを作成します。
+| コマンド | 操作 |
+| --- | --- |
+| `docker build .` | カレントディレクトリからイメージをビルド |
+| `docker build -t myapp:latest .` | イメージをビルドし、タグ付け |
+| `docker build --build-arg VERSION=1.0 -t myapp .` | ビルド引数を使用してビルド |
+| `docker build --no-cache -t myapp .` | キャッシュを使用せずにビルド |
 
-```bash
-# カレントディレクトリからイメージをビルド
-docker build .
-# イメージをビルドし、タグ付け
-docker build -t myapp:latest .
-# ビルド引数を使用してビルド
-docker build --build-arg VERSION=1.0 -t myapp .
-# キャッシュを使用せずにビルド
-docker build --no-cache -t myapp .
-```
+:::quiz docker-build-1
+`docker build -t myapp:latest .`は何をしますか？
 
-<BaseQuiz id="docker-build-1" correct="A">
-  <template #question>
-    <code>docker build -t myapp:latest .</code>は何をしますか？
-  </template>
-  
-  <BaseQuizOption value="A" correct>カレントディレクトリから「myapp:latest」というタグの Docker イメージをビルドする</BaseQuizOption>
-  <BaseQuizOption value="B">「myapp」という名前のコンテナを実行する</BaseQuizOption>
-  <BaseQuizOption value="C">Docker Hub から「myapp:latest」イメージをプルする</BaseQuizOption>
-  <BaseQuizOption value="D">「myapp:latest」イメージを削除する</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-t</code>フラグはイメージに「myapp:latest」というタグを付け、<code>.</code> はビルドコンテキスト（カレントディレクトリ）を指定します。このコマンドはカレントディレクトリの Dockerfile から新しいイメージをビルドします。
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [x] カレントディレクトリから「myapp:latest」というタグの Docker イメージをビルドする
+- [ ] 「myapp」という名前のコンテナを実行する
+- [ ] Docker Hub から「myapp:latest」イメージをプルする
+- [ ] 「myapp:latest」イメージを削除する
+
+`-t`フラグはイメージに「myapp:latest」というタグを付け、`.` はビルドコンテキスト（カレントディレクトリ）を指定します。このコマンドはカレントディレクトリの Dockerfile から新しいイメージをビルドします。
+:::
 
 ### イメージの検査：`docker images` / `docker inspect`
 
-Docker イメージを一覧表示し、検査します。
+<!-- quick: docker image ls -->
 
-```bash
-# すべてのローカルイメージを一覧表示
-docker images
-# 特定のフィルタでイメージを一覧表示
-docker images nginx
-# イメージの詳細を表示
-docker inspect image_name
-# イメージのビルド履歴を表示
-docker history image_name
-```
+| コマンド | 操作 |
+| --- | --- |
+| `docker images` | すべてのローカルイメージを一覧表示 |
+| `docker images nginx` | 特定のフィルタでイメージを一覧表示 |
+| `docker inspect image_name` | イメージの詳細を表示 |
+| `docker history image_name` | イメージのビルド履歴を表示 |
 
 ### レジストリ操作：`docker pull` / `docker push`
 
-イメージをレジストリからダウンロードしたり、アップロードしたりします。
-
-```bash
-# Docker Hubからイメージをプル
-docker pull nginx:latest
-# 特定のバージョンをプル
-docker pull ubuntu:20.04
-# イメージをレジストリにプッシュ
-docker push myusername/myapp:latest
-# プッシュ前にイメージにタグ付け
-docker tag myapp:latest myusername/myapp:v1.0
-```
+| コマンド | 操作 |
+| --- | --- |
+| `docker pull nginx:latest` | Docker Hubからイメージをプル |
+| `docker pull ubuntu:20.04` | 特定のバージョンをプル |
+| `docker push myusername/myapp:latest` | イメージをレジストリにプッシュ |
+| `docker tag myapp:latest myusername/myapp:v1.0` | プッシュ前にイメージにタグ付け |
 
 ### イメージのクリーンアップ：`docker rmi` / `docker image prune`
 
-未使用のイメージを削除してディスク容量を解放します。
-
-```bash
-# 特定のイメージを削除
-docker rmi image_name
-# 未使用のイメージを削除
-docker image prune
-# すべての未使用イメージを削除 (danglingでないものも含む)
-docker image prune -a
-# イメージを強制削除
-docker rmi -f image_name
-```
+| コマンド | 操作 |
+| --- | --- |
+| `docker rmi image_name` | 特定のイメージを削除 |
+| `docker image prune` | 未使用のイメージを削除 |
+| `docker image prune -a` | すべての未使用イメージを削除 (danglingでないものも含む) |
+| `docker rmi -f image_name` | イメージを強制削除 |
 
 ## Dockerfile の基本
 
 ### 必須の命令
 
-イメージビルドのための主要な Dockerfile コマンド。
+| コマンド | 操作 |
+| --- | --- |
+| `FROM node:22` | イメージビルドのための主要な Dockerfile コマンド。 |
 
 ```dockerfile
 # ベースイメージ
@@ -313,24 +277,22 @@ WORKDIR /app
 EXPOSE 8000
 ```
 
-<BaseQuiz id="dockerfile-1" correct="B">
-  <template #question>
-    Dockerfile における <code>FROM</code> 命令の目的は何ですか？
-  </template>
-  
-  <BaseQuizOption value="A">ホストからコンテナへファイルをコピーする</BaseQuizOption>
-  <BaseQuizOption value="B" correct>ビルドの基盤となるベースイメージを指定する</BaseQuizOption>
-  <BaseQuizOption value="C">環境変数を設定する</BaseQuizOption>
-  <BaseQuizOption value="D">コンテナ起動時に実行されるコマンドを定義する</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>FROM</code> 命令は Dockerfile の最初のコメント以外の命令でなければなりません。これは、イメージがビルドされる基盤となるベースイメージを指定し、コンテナの土台を提供します。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz dockerfile-1
+Dockerfile における `FROM` 命令の目的は何ですか？
+
+- [ ] ホストからコンテナへファイルをコピーする
+- [x] ビルドの基盤となるベースイメージを指定する
+- [ ] 環境変数を設定する
+- [ ] コンテナ起動時に実行されるコマンドを定義する
+
+`FROM` 命令は Dockerfile の最初のコメント以外の命令でなければなりません。これは、イメージがビルドされる基盤となるベースイメージを指定し、コンテナの土台を提供します。
+:::
 
 ### ランタイム設定
 
-コンテナの実行方法を設定します。
+| コマンド | 操作 |
+| --- | --- |
+| `CMD ["node", "server.js"]` | コンテナの実行方法を設定します。 |
 
 ```dockerfile
 # 環境変数を設定
@@ -353,54 +315,41 @@ HEALTHCHECK --interval=30s --timeout=3s \
 
 ### 基本的な Compose コマンド：`docker-compose up` / `docker-compose down`
 
-マルチコンテナアプリケーションを起動および停止します。
+<!-- quick: docker compose ps -->
 
-```bash
-# フォアグラウンドでサービスを起動
-docker-compose up
-# サービスをバックグラウンドで起動
-docker-compose up -d
-# サービスをビルドしてから起動
-docker-compose up --build
-# サービスを停止し、削除
-docker-compose down
-# ボリューム付きで停止・削除
-docker-compose down -v
-```
+| コマンド | 操作 |
+| --- | --- |
+| `docker-compose up` | フォアグラウンドでサービスを起動 |
+| `docker-compose up -d` | サービスをバックグラウンドで起動 |
+| `docker-compose up --build` | サービスをビルドしてから起動 |
+| `docker-compose down` | サービスを停止し、削除 |
+| `docker-compose down -v` | ボリューム付きで停止・削除 |
 
-<BaseQuiz id="docker-compose-1" correct="D">
-  <template #question>
-    <code>docker-compose up -d</code>は何をしますか？
-  </template>
-  
-  <BaseQuizOption value="A">すべての実行中コンテナを停止する</BaseQuizOption>
-  <BaseQuizOption value="B">コンテナを起動せずにイメージをビルドする</BaseQuizOption>
-  <BaseQuizOption value="C">すべてのサービスからのログを表示する</BaseQuizOption>
-  <BaseQuizOption value="D" correct>docker-compose.yml で定義されたすべてのサービスをデタッチモード（バックグラウンド）で起動する</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>-d</code> フラグはコンテナをデタッチモード（バックグラウンド）で実行します。<code>docker-compose up</code>は docker-compose.yml ファイルを読み取り、定義されたすべてのサービスを起動するため、マルチコンテナアプリケーションの管理が容易になります。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz docker-compose-1
+`docker-compose up -d`は何をしますか？
+
+- [ ] すべての実行中コンテナを停止する
+- [ ] コンテナを起動せずにイメージをビルドする
+- [ ] すべてのサービスからのログを表示する
+- [x] docker-compose.yml で定義されたすべてのサービスをデタッチモード（バックグラウンド）で起動する
+
+`-d` フラグはコンテナをデタッチモード（バックグラウンド）で実行します。`docker-compose up`は docker-compose.yml ファイルを読み取り、定義されたすべてのサービスを起動するため、マルチコンテナアプリケーションの管理が容易になります。
+:::
 
 ### サービス管理
 
-Compose アプリケーション内の個々のサービスを制御します。
-
-```bash
-# 実行中のサービスを一覧表示
-docker-compose ps
-# サービスログを表示
-docker-compose logs service_name
-# すべてのサービスのログを追跡
-docker-compose logs -f
-# 特定のサービスを再起動
-docker-compose restart service_name
-```
+| コマンド | 操作 |
+| --- | --- |
+| `docker-compose ps` | 実行中のサービスを一覧表示 |
+| `docker-compose logs service_name` | サービスログを表示 |
+| `docker-compose logs -f` | すべてのサービスのログを追跡 |
+| `docker-compose restart service_name` | 特定のサービスを再起動 |
 
 ### サンプルの docker-compose.yml
 
-マルチサービスアプリケーションの構成例。
+| コマンド | 操作 |
+| --- | --- |
+| `docker compose config` | マルチサービスアプリケーションの構成例。 |
 
 ```yaml
 version: '3.8'
@@ -433,91 +382,63 @@ volumes:
 
 ### コンテナネットワーキング
 
-コンテナを接続し、サービスを公開します。
-
-```bash
-# ネットワークを一覧表示
-docker network ls
-# カスタムネットワークを作成
-docker network create mynetwork
-# 特定のネットワーク上でコンテナを実行
-docker run --network mynetwork nginx
-# 実行中のコンテナをネットワークに接続
-docker network connect mynetwork container_name
-# ネットワークの詳細を検査
-docker network inspect mynetwork
-```
+| コマンド | 操作 |
+| --- | --- |
+| `docker network ls` | ネットワークを一覧表示 |
+| `docker network create mynetwork` | カスタムネットワークを作成 |
+| `docker run --network mynetwork nginx` | 特定のネットワーク上でコンテナを実行 |
+| `docker network connect mynetwork container_name` | 実行中のコンテナをネットワークに接続 |
+| `docker network inspect mynetwork` | ネットワークの詳細を検査 |
 
 ### ポートマッピング
 
-コンテナポートをホストシステムに公開します。
+| コマンド | 操作 |
+| --- | --- |
+| `docker run -p 8080:80 nginx` | 単一ポートのマッピング |
+| `docker run -p 8080:80 -p 8443:443 nginx` | 複数ポートのマッピング |
+| `docker run -p 127.0.0.1:8080:80 nginx` | 特定のホストインターフェースへのマッピング |
+| `docker run -P nginx` | イメージで定義されたすべてのポートを公開 |
 
-```bash
-# 単一ポートのマッピング
-docker run -p 8080:80 nginx
-```
+:::quiz docker-port-1
+`docker run -p 8080:80 nginx`において、ポート番号は何を意味しますか？
 
-<BaseQuiz id="docker-port-1" correct="A">
-  <template #question>
-    <code>docker run -p 8080:80 nginx</code>において、ポート番号は何を意味しますか？
-  </template>
-  
-  <BaseQuizOption value="A" correct>8080 はホストポート、80 はコンテナポート</BaseQuizOption>
-  <BaseQuizOption value="B">80 はホストポート、8080 はコンテナポート</BaseQuizOption>
-  <BaseQuizOption value="C">両方のポートがコンテナポートである</BaseQuizOption>
-  <BaseQuizOption value="D">両方のポートがホストポートである</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    形式は<code>-p host_port:container_port</code>です。ホストマシンのポート 8080 がコンテナ内のポート 80 にマッピングされ、コンテナ内で実行されている nginx ウェブサーバーに localhost:8080 経由でアクセスできるようになります。
-  </BaseQuizAnswer>
-</BaseQuiz>
+- [x] 8080 はホストポート、80 はコンテナポート
+- [ ] 80 はホストポート、8080 はコンテナポート
+- [ ] 両方のポートがコンテナポートである
+- [ ] 両方のポートがホストポートである
 
-```bash
-# 複数ポートのマッピング
-docker run -p 8080:80 -p 8443:443 nginx
-# 特定のホストインターフェースへのマッピング
-docker run -p 127.0.0.1:8080:80 nginx
-# イメージで定義されたすべてのポートを公開
-docker run -P nginx
-```
+形式は`-p host_port:container_port`です。ホストマシンのポート 8080 がコンテナ内のポート 80 にマッピングされ、コンテナ内で実行されている nginx ウェブサーバーに localhost:8080 経由でアクセスできるようになります。
+:::
 
 ### データボリューム：`docker volume`
 
-コンテナ間でデータを永続化し、共有します。
+<!-- quick: docker volume ls -->
 
-```bash
-# 名前付きボリュームを作成
-docker volume create myvolume
-# すべてのボリュームを一覧表示
-docker volume ls
-# ボリュームの詳細を検査
-docker volume inspect myvolume
-# ボリュームを削除
-docker volume rm myvolume
-# 未使用のボリュームを削除
-docker volume prune
-```
+| コマンド | 操作 |
+| --- | --- |
+| `docker volume create myvolume` | 名前付きボリュームを作成 |
+| `docker volume ls` | すべてのボリュームを一覧表示 |
+| `docker volume inspect myvolume` | ボリュームの詳細を検査 |
+| `docker volume rm myvolume` | ボリュームを削除 |
+| `docker volume prune` | 未使用のボリュームを削除 |
 
 ### ボリュームのマウント
 
-コンテナにボリュームやホストディレクトリをマウントします。
-
-```bash
-# 名前付きボリュームをマウント
-docker run -v myvolume:/data nginx
-# ホストディレクトリをマウント (バインドマウント)
-docker run -v /host/path:/container/path nginx
-# カレントディレクトリをマウント
-docker run -v $(pwd):/app nginx
-# 読み取り専用マウント
-docker run -v /host/path:/container/path:ro nginx
-```
+| コマンド | 操作 |
+| --- | --- |
+| `docker run -v myvolume:/data nginx` | 名前付きボリュームをマウント |
+| `docker run -v /host/path:/container/path nginx` | ホストディレクトリをマウント (バインドマウント) |
+| `docker run -v $(pwd):/app nginx` | カレントディレクトリをマウント |
+| `docker run -v /host/path:/container/path:ro nginx` | 読み取り専用マウント |
 
 ## コンテナの検査とデバッグ
 
 ### コンテナの詳細：`docker inspect`
 
-コンテナやイメージに関する詳細情報を取得します。
+| コマンド | 操作 |
+| --- | --- |
+| `docker inspect container_name` | コンテナの設定を検査 |
+| `docker inspect --format='{{.Mounts}}' container_name` | マウントされているボリュームを取得 |
 
 ```bash
 # コンテナの設定を検査
@@ -534,22 +455,22 @@ docker inspect --format='{{.Mounts}}' container_name
 
 ### リソース監視
 
-コンテナのリソース使用率とパフォーマンスを監視します。
+<!-- quick: docker stats --no-stream -->
 
-```bash
-# コンテナ内の実行中のプロセスを表示
-docker top container_name
-# ライブのリソース使用率統計を表示
-docker stats
-# 特定のコンテナの統計情報を表示
-docker stats container_name
-# リアルタイムでイベントを監視
-docker events
-```
+| コマンド | 操作 |
+| --- | --- |
+| `docker top container_name` | コンテナ内の実行中のプロセスを表示 |
+| `docker stats` | ライブのリソース使用率統計を表示 |
+| `docker stats container_name` | 特定のコンテナの統計情報を表示 |
+| `docker events` | リアルタイムでイベントを監視 |
 
 ### ファイル操作：`docker cp`
 
-コンテナとホストシステム間でファイルをコピーします。
+| コマンド | 操作 |
+| --- | --- |
+| `docker cp container_name:/path/to/file ./` | コンテナからホストへファイルをコピー |
+| `docker cp ./file container_name:/path/to/destination` | ホストからコンテナへファイルをコピー |
+| `docker cp -a ./directory container_name:/path/` | 権限を保持するためにアーカイブモードでコピー |
 
 ```bash
 # コンテナからホストへファイルをコピー
@@ -565,7 +486,11 @@ docker cp -a ./directory container_name:/path/
 
 ### トラブルシューティング
 
-コンテナの問題や接続の問題をデバッグします。
+| コマンド | 操作 |
+| --- | --- |
+| `docker exec container_name ps aux` | コンテナのプロセスを表示 |
+| `docker exec container_name ping google.com` | ネットワーク接続性をテスト |
+| `docker exec container_name df -h` | ディスク使用量を確認 |
 
 ```bash
 # コンテナの終了コードを確認
@@ -583,22 +508,19 @@ docker exec container_name df -h
 
 ### Docker Hub 操作：`docker login` / `docker search`
 
-Docker Hub で認証し、対話します。
-
-```bash
-# Docker Hubにログイン
-docker login
-# 特定のレジストリにログイン
-docker login registry.example.com
-# Docker Hubでイメージを検索
-docker search nginx
-# フィルタ付きで検索
-docker search --filter stars=100 nginx
-```
+| コマンド | 操作 |
+| --- | --- |
+| `docker login` | Docker Hubにログイン |
+| `docker login registry.example.com` | 特定のレジストリにログイン |
+| `docker search nginx` | Docker Hubでイメージを検索 |
+| `docker search --filter stars=100 nginx` | フィルタ付きで検索 |
 
 ### イメージのタグ付けと公開
 
-イメージを準備し、レジストリに公開します。
+| コマンド | 操作 |
+| --- | --- |
+| `docker push username/myapp:v1.0` | Docker Hubにプッシュ |
+| `docker push registry.example.com/myapp:latest` | プライベートレジストリにプッシュ |
 
 ```bash
 # レジストリ用にイメージにタグ付け
@@ -613,7 +535,10 @@ docker push registry.example.com/myapp:latest
 
 ### プライベートレジストリ
 
-プライベート Docker レジストリの操作。
+| コマンド | 操作 |
+| --- | --- |
+| `docker pull registry.company.com/myapp:latest` | プライベートレジストリからプル |
+| `docker run -d -p 5000:5000 --name registry registry:2` | ローカルレジストリを起動 |
 
 ```bash
 # プライベートレジストリからプル
@@ -627,86 +552,58 @@ docker push localhost:5000/myapp
 
 ### イメージセキュリティ
 
-イメージの整合性とセキュリティを確認します。
-
-```bash
-# Docker Content Trustを有効化
-export DOCKER_CONTENT_TRUST=1
-# イメージに署名してプッシュ
-docker push username/myapp:signed
-# イメージの署名を確認
-docker trust inspect username/myapp:signed
-# イメージの脆弱性をスキャン
-docker scan myapp:latest
-```
+| コマンド | 操作 |
+| --- | --- |
+| `export DOCKER_CONTENT_TRUST=1` | Docker Content Trustを有効化 |
+| `docker push username/myapp:signed` | イメージに署名してプッシュ |
+| `docker trust inspect username/myapp:signed` | イメージの署名を確認 |
+| `docker scan myapp:latest` | イメージの脆弱性をスキャン |
 
 ## システムクリーンアップとメンテナンス
 
 ### システムクリーンアップ：`docker system prune`
 
-未使用の Docker リソースを削除し、ディスク容量を解放します。
-
-```bash
-# 未使用のコンテナ、ネットワーク、イメージを削除
-docker system prune
-# 未使用のボリュームもクリーンアップに含める
-docker system prune -a --volumes
-# すべてを削除 (注意して使用)
-docker system prune -a -f
-# スペース使用量を表示
-docker system df
-```
+| コマンド | 操作 |
+| --- | --- |
+| `docker system prune` | 未使用のコンテナ、ネットワーク、イメージを削除 |
+| `docker system prune -a --volumes` | 未使用のボリュームもクリーンアップに含める |
+| `docker system prune -a -f` | すべてを削除 (注意して使用) |
+| `docker system df` | スペース使用量を表示 |
 
 ### ターゲットを絞ったクリーンアップ
 
-特定の種類の未使用リソースを削除します。
-
-```bash
-# 停止中のコンテナを削除
-docker container prune
-# 未使用のイメージを削除
-docker image prune -a
-# 未使用のボリュームを削除
-docker volume prune
-# 未使用のネットワークを削除
-docker network prune
-```
+| コマンド | 操作 |
+| --- | --- |
+| `docker container prune` | 停止中のコンテナを削除 |
+| `docker image prune -a` | 未使用のイメージを削除 |
+| `docker volume prune` | 未使用のボリュームを削除 |
+| `docker network prune` | 未使用のネットワークを削除 |
 
 ### バルク操作
 
-複数のコンテナ/イメージに対して操作を実行します。
-
-```bash
-# 実行中のすべてのコンテナを停止
-docker stop $(docker ps -q)
-# すべてのコンテナを削除
-docker rm $(docker ps -aq)
-# すべてのイメージを削除
-docker rmi $(docker images -q)
-# danglingイメージのみを削除
-docker rmi $(docker images -f "dangling=true" -q)
-```
+| コマンド | 操作 |
+| --- | --- |
+| `docker stop $(docker ps -q)` | 実行中のすべてのコンテナを停止 |
+| `docker rm $(docker ps -aq)` | すべてのコンテナを削除 |
+| `docker rmi $(docker images -q)` | すべてのイメージを削除 |
+| `docker rmi $(docker images -f "dangling=true" -q)` | danglingイメージのみを削除 |
 
 ### リソース制限
 
-コンテナのリソース消費を制御します。
-
-```bash
-# メモリ使用量を制限
-docker run --memory=512m nginx
-# CPU使用量を制限
-docker run --cpus="1.5" nginx
-# CPUとメモリの両方を制限
-docker run --memory=1g --cpus="2.0" nginx
-# 再起動ポリシーを設定
-docker run --restart=always nginx
-```
+| コマンド | 操作 |
+| --- | --- |
+| `docker run --memory=512m nginx` | メモリ使用量を制限 |
+| `docker run --cpus="1.5" nginx` | CPU使用量を制限 |
+| `docker run --memory=1g --cpus="2.0" nginx` | CPUとメモリの両方を制限 |
+| `docker run --restart=always nginx` | 再起動ポリシーを設定 |
 
 ## Docker の設定と設定
 
 ### デーモン設定
 
-本番環境向けに Docker デーモンを設定します。
+| コマンド | 操作 |
+| --- | --- |
+| `docker info` | 本番環境向けに Docker デーモンを設定します。 |
 
 ```bash
 # デーモン設定を編集
@@ -727,13 +624,14 @@ sudo systemctl restart docker
 
 ### 環境変数
 
-環境変数を使用して Docker クライアントの動作を設定します。
+| コマンド | 操作 |
+| --- | --- |
+| `printenv DOCKER_HOST` | 環境変数を使用して Docker クライアントの動作を設定します。 |
 
 ```bash
 # Dockerホストを設定
 export
-DOCKER_HOST=tcp://remote-
-docker:2376
+DOCKER_HOST=tcp://remote-docker:2376
 # TLS検証を有効化
 export DOCKER_TLS_VERIFY=1
 export
@@ -749,7 +647,9 @@ export DOCKER_BUILDKIT=1
 
 ### パフォーマンスチューニング
 
-パフォーマンス向上のために Docker を最適化します。
+| コマンド | 操作 |
+| --- | --- |
+| `docker stats --no-stream` | パフォーマンス向上のために Docker を最適化します。 |
 
 ```bash
 # 実験的機能を有効化
@@ -777,7 +677,9 @@ sudo tee
 
 ### セキュリティのベストプラクティス
 
-コンテナを安全に保ち、本番環境に対応させます。
+| コマンド | 操作 |
+| --- | --- |
+| `docker run --read-only --rm alpine echo hello` | コンテナを安全に保ち、本番環境に対応させます。 |
 
 ```dockerfile
 # Dockerfile内で非rootユーザーとして実行
@@ -792,7 +694,9 @@ docker run --read-only nginx
 
 ### パフォーマンスの最適化
 
-コンテナを高速化し、リソース効率を高めます。
+| コマンド | 操作 |
+| --- | --- |
+| `docker system df` | コンテナを高速化し、リソース効率を高めます。 |
 
 ```dockerfile
 # イメージサイズを削減するためにマルチステージビルドを使用
@@ -810,11 +714,11 @@ CMD ["node", "server.js"]
 
 ## 関連リンク
 
-- <router-link to="/kubernetes">Kubernetes チートシート</router-link>
-- <router-link to="/linux">Linux チートシート</router-link>
-- <router-link to="/shell">Shell チートシート</router-link>
-- <router-link to="/devops">DevOps チートシート</router-link>
-- <router-link to="/ansible">Ansible チートシート</router-link>
-- <router-link to="/git">Git チートシート</router-link>
-- <router-link to="/rhel">Red Hat Enterprise Linux チートシート</router-link>
-- <router-link to="/python">Python チートシート</router-link>
+- [Kubernetes チートシート](./kubernetes.md)
+- [Linux チートシート](./linux.md)
+- [Shell チートシート](./shell.md)
+- [DevOps チートシート](./devops.md)
+- [Ansible チートシート](./ansible.md)
+- [Git チートシート](./git.md)
+- [Red Hat Enterprise Linux チートシート](./rhel.md)
+- [Python チートシート](./python.md)

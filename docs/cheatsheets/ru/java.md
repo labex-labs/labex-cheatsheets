@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'Шпаргалка по Java | LabEx'
 description: 'Изучайте программирование на Java с помощью этой исчерпывающей шпаргалки. Быстрый справочник по синтаксису Java, ООП, коллекциям, потокам, фреймворку Spring и основам корпоративной разработки.'
 pdfUrl: '/cheatsheets/pdf/java-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Шпаргалка по Java
-</base-title>
+# Шпаргалка по Java
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ru/learn/java">Изучите Java с практическими лабораториями</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Изучите программирование на Java с помощью практических лабораторий и сценариев из реального мира. LabEx предлагает комплексные курсы по Java, охватывающие основной синтаксис, объектно-ориентированное программирование, коллекции, обработку исключений и лучшие практики. Освойте основы разработки на Java и создавайте надежные приложения.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Изучите Java с практическими лабораториями](https://labex.io/ru/learn/java)
+>
+> Изучите программирование на Java с помощью практических лабораторий и сценариев из реального мира. LabEx предлагает комплексные курсы по Java, охватывающие основной синтаксис, объектно-ориентированное программирование, коллекции, обработку исключений и лучшие практики. Освойте основы разработки на Java и создавайте надежные приложения.
 
 ## Структура программы и базовый синтаксис
 
 ### Hello World: Базовая программа
 
-Простейшая программа на Java, которая выводит "Hello, World!" на экран.
+| Действие | Синтаксис |
+| --- | --- |
+| Простейшая программа на Java, которая выводит "Hello, World!" на экран. | `System.out.println("Hello, World!");` |
 
 ```java
 public class HelloWorld {
@@ -35,7 +29,9 @@ public class HelloWorld {
 
 ### Объявление класса: `public class`
 
-Класс — это шаблон/проект, описывающий поведение/состояние, которое поддерживают объекты.
+| Действие | Синтаксис |
+| --- | --- |
+| Класс — это шаблон/проект, описывающий поведение/состояние, которое поддерживают объекты. | `public class MyClass { int value; }` |
 
 ```java
 public class MyClass {
@@ -50,7 +46,9 @@ public class MyClass {
 
 ### Метод Main: Точка входа программы
 
-Метод `main` — это место, где начинается выполнение программы на Java.
+| Действие | Синтаксис |
+| --- | --- |
+| Метод main — это место, где начинается выполнение программы на Java. | `public static void main(String[] args) { }` |
 
 ```java
 public static void main(String[] args) {
@@ -59,24 +57,22 @@ public static void main(String[] args) {
 }
 ```
 
-<BaseQuiz id="java-main-1" correct="C">
-  <template #question>
-    Какова правильная сигнатура метода main в Java?
-  </template>
-  
-  <BaseQuizOption value="A">public void main(String[] args)</BaseQuizOption>
-  <BaseQuizOption value="B">static void main(String[] args)</BaseQuizOption>
-  <BaseQuizOption value="C" correct>public static void main(String[] args)</BaseQuizOption>
-  <BaseQuizOption value="D">public static int main(String[] args)</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Метод main должен быть <code>public static void main(String[] args)</code>. <code>public</code> позволяет JVM получить к нему доступ, <code>static</code> означает, что он принадлежит классу, <code>void</code> означает, что он ничего не возвращает, а <code>String[] args</code> принимает аргументы командной строки.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz java-main-1
+Какова правильная сигнатура метода main в Java?
+
+- [ ] public void main(String[] args)
+- [ ] static void main(String[] args)
+- [x] public static void main(String[] args)
+- [ ] public static int main(String[] args)
+
+Метод main должен быть `public static void main(String[] args)`. `public` позволяет JVM получить к нему доступ, `static` означает, что он принадлежит классу, `void` означает, что он ничего не возвращает, а `String[] args` принимает аргументы командной строки.
+:::
 
 ### Комментарии: Документация кода
 
-Используйте однострочные (`//`) и многострочные (`/* */`) комментарии, чтобы сделать код более понятным и удобным для сопровождения.
+| Действие | Синтаксис |
+| --- | --- |
+| Используйте однострочные (//) и многострочные (/* */) комментарии, чтобы сделать код более понятным и удобным для сопровождения. | `// Comment` |
 
 ```java
 // Однострочный комментарий
@@ -89,7 +85,9 @@ System.out.println("Hello");
 
 ### Инструкции и точки с запятой
 
-Каждая инструкция в Java должна заканчиваться точкой с запятой.
+| Действие | Синтаксис |
+| --- | --- |
+| Каждая инструкция в Java должна заканчиваться точкой с запятой. | `int total = 2 + 3;` |
 
 ```java
 int number = 10;
@@ -99,7 +97,9 @@ System.out.println(name);
 
 ### Блоки кода: Фигурные скобки
 
-Блоки кода заключаются в фигурные скобки `{}`, обозначая начало и конец секций кода.
+| Действие | Синтаксис |
+| --- | --- |
+| Блоки кода заключаются в фигурные скобки {}, обозначая начало и конец секций кода. | `{ int local = 1; }` |
 
 ```java
 public class Example {
@@ -115,7 +115,9 @@ public class Example {
 
 ### Примитивные типы данных
 
-Основные типы данных, встроенные в язык Java.
+| Действие | Синтаксис |
+| --- | --- |
+| Основные типы данных, встроенные в язык Java. | `int count = 42;` |
 
 ```java
 // Целочисленные типы
@@ -135,7 +137,11 @@ boolean flag = true;        // true или false
 
 ### Объявление и инициализация переменных
 
-Создание переменных и присвоение им значений.
+<!-- quick: int count = 0; -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Создание переменных и присвоение им значений. | `String name = "Alice";` |
 
 ```java
 // Только объявление
@@ -155,7 +161,11 @@ final double PI = 3.14159;
 
 ### Операции со строками
 
-Строки представляют собой последовательности символов и являются неизменяемыми (immutable), что означает, что после создания их значение изменить нельзя.
+<!-- quick: String name = "LabEx".trim(); -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Строки представляют собой последовательности символов и являются неизменяемыми (immutable), что означает, что после создания их значение изменить нельзя. | `String greeting = "Hello, " + name;` |
 
 ```java
 String greeting = "Hello";
@@ -171,26 +181,24 @@ boolean isEmpty = message.isEmpty();
 String uppercase = message.toUpperCase();
 ```
 
-<BaseQuiz id="java-string-1" correct="A">
-  <template #question>
-    Что означает, что строки в Java являются неизменяемыми (immutable)?
-  </template>
-  
-  <BaseQuizOption value="A" correct>После создания значение строки изменить нельзя</BaseQuizOption>
-  <BaseQuizOption value="B">Строки не могут быть созданы</BaseQuizOption>
-  <BaseQuizOption value="C">Строки могут хранить только числа</BaseQuizOption>
-  <BaseQuizOption value="D">Строки удаляются автоматически</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Неизменяемость означает, что после создания объекта String его значение не может быть изменено. Операции вроде <code>toUpperCase()</code> возвращают новый объект String, а не изменяют исходный.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz java-string-1
+Что означает, что строки в Java являются неизменяемыми (immutable)?
+
+- [x] После создания значение строки изменить нельзя
+- [ ] Строки не могут быть созданы
+- [ ] Строки могут хранить только числа
+- [ ] Строки удаляются автоматически
+
+Неизменяемость означает, что после создания объекта String его значение не может быть изменено. Операции вроде `toUpperCase()` возвращают новый объект String, а не изменяют исходный.
+:::
 
 ## Операторы управления потоком
 
 ### Условные операторы: `if`, `else if`, `else`
 
-Выполняют различные блоки кода в зависимости от условий.
+| Действие | Синтаксис |
+| --- | --- |
+| Выполняют различные блоки кода в зависимости от условий. | `if (n > 0) { System.out.println(n); }` |
 
 ```java
 int score = 85;
@@ -207,7 +215,9 @@ if (score >= 90) {
 
 ### Оператор Switch
 
-Многопутевое ветвление на основе значений переменных.
+| Действие | Синтаксис |
+| --- | --- |
+| Многопутевое ветвление на основе значений переменных. | `switch (n) { case 1: break; default: break; }` |
 
 ```java
 int day = 3;
@@ -228,7 +238,11 @@ switch (day) {
 
 ### Цикл For: Повторение по счетчику
 
-Повторяет код определенное количество раз.
+<!-- quick: for (int i = 0; i < 5; i++) {} -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Повторяет код определенное количество раз. | `for (int i = 0; i < 5; i++) { System.out.println(i); }` |
 
 ```java
 // Стандартный цикл for
@@ -243,24 +257,22 @@ for (int num : numbers) {
 }
 ```
 
-<BaseQuiz id="java-for-loop-1" correct="C">
-  <template #question>
-    Для чего используется улучшенный цикл for (for-each)?
-  </template>
-  
-  <BaseQuizOption value="A">Для итерации с переменной-счетчиком</BaseQuizOption>
-  <BaseQuizOption value="B">Для бесконечных циклов</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Для итерации по массивам и коллекциям без индекса</BaseQuizOption>
-  <BaseQuizOption value="D">Только для вложенных циклов</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Улучшенный цикл for (for-each) упрощает итерацию по массивам и коллекциям, автоматически управляя индексом, что делает код более читаемым и менее подверженным ошибкам.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz java-for-loop-1
+Для чего используется улучшенный цикл for (for-each)?
+
+- [ ] Для итерации с переменной-счетчиком
+- [ ] Для бесконечных циклов
+- [x] Для итерации по массивам и коллекциям без индекса
+- [ ] Только для вложенных циклов
+
+Улучшенный цикл for (for-each) упрощает итерацию по массивам и коллекциям, автоматически управляя индексом, что делает код более читаемым и менее подверженным ошибкам.
+:::
 
 ### Циклы While и Do-While
 
-Повторяют код, пока условие истинно.
+| Действие | Синтаксис |
+| --- | --- |
+| Повторяют код, пока условие истинно. | `while (n > 0) { n--; }` |
 
 ```java
 // Цикл While
@@ -278,26 +290,24 @@ do {
 } while (j < 3);
 ```
 
-<BaseQuiz id="java-while-1" correct="B">
-  <template #question>
-    Каково ключевое различие между циклами <code>while</code> и <code>do-while</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Различий нет</BaseQuizOption>
-  <BaseQuizOption value="B" correct>do-while выполняется как минимум один раз, в то время как while может не выполниться ни разу</BaseQuizOption>
-  <BaseQuizOption value="C">while работает быстрее</BaseQuizOption>
-  <BaseQuizOption value="D">do-while работает только с массивами</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Цикл <code>do-while</code> проверяет условие после выполнения тела цикла, поэтому он всегда выполняется как минимум один раз. Цикл <code>while</code> проверяет условие сначала, поэтому он может не выполниться, если условие изначально ложно.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz java-while-1
+Каково ключевое различие между циклами `while` и `do-while`?
+
+- [ ] Различий нет
+- [x] do-while выполняется как минимум один раз, в то время как while может не выполниться ни разу
+- [ ] while работает быстрее
+- [ ] do-while работает только с массивами
+
+Цикл `do-while` проверяет условие после выполнения тела цикла, поэтому он всегда выполняется как минимум один раз. Цикл `while` проверяет условие сначала, поэтому он может не выполниться, если условие изначально ложно.
+:::
 
 ## Объектно-ориентированное программирование
 
 ### Классы и Объекты
 
-Объекты имеют состояние и поведение. Объект — это экземпляр класса.
+| Действие | Синтаксис |
+| --- | --- |
+| Объекты имеют состояние и поведение. Объект — это экземпляр класса. | `User user = new User();` |
 
 ```java
 public class Car {
@@ -326,7 +336,9 @@ myCar.start();
 
 ### Конструкторы
 
-Специальные методы, используемые для инициализации объектов.
+| Действие | Синтаксис |
+| --- | --- |
+| Специальные методы, используемые для инициализации объектов. | `User(String name) { this.name = name; }` |
 
 ```java
 public class Person {
@@ -349,7 +361,9 @@ public class Person {
 
 ### Наследование: `extends`
 
-Наследование позволяет повторно использовать код и создает иерархические отношения между классами.
+| Действие | Синтаксис |
+| --- | --- |
+| Наследование позволяет повторно использовать код и создает иерархические отношения между классами. | `class Dog extends Animal { }` |
 
 ```java
 public class Animal {
@@ -377,7 +391,9 @@ myDog.bark(); // Собственный метод
 
 ### Модификаторы доступа
 
-Модификаторы контролируют доступ к классам, методам и переменным.
+| Действие | Синтаксис |
+| --- | --- |
+| Модификаторы контролируют доступ к классам, методам и переменным. | `private int count;` |
 
 ```java
 public class Example {
@@ -396,7 +412,9 @@ public class Example {
 
 ### Объявление метода
 
-Метод — это, по сути, поведение, в котором пишется логика, обрабатываются данные и выполняются действия.
+| Действие | Синтаксис |
+| --- | --- |
+| Метод — это, по сути, поведение, в котором пишется логика, обрабатываются данные и выполняются действия. | `int add(int a, int b) { return a + b; }` |
 
 ```java
 public class Calculator {
@@ -420,7 +438,9 @@ public class Calculator {
 
 ### Перегрузка методов (Method Overloading)
 
-Несколько методов с одинаковым именем, но разными параметрами.
+| Действие | Синтаксис |
+| --- | --- |
+| Несколько методов с одинаковым именем, но разными параметрами. | `double add(double a, double b) { return a + b; }` |
 
 ```java
 public class MathUtils {
@@ -440,7 +460,9 @@ public class MathUtils {
 
 ### Параметры метода и возвращаемые типы
 
-Передача данных в методы и возврат результатов.
+| Действие | Синтаксис |
+| --- | --- |
+| Передача данных в методы и возврат результатов. | `int square(int x) { return x * x; }` |
 
 ```java
 public class StringHelper {
@@ -464,7 +486,9 @@ public class StringHelper {
 
 ### Рекурсивные методы
 
-Методы, которые вызывают сами себя для решения задач.
+| Действие | Синтаксис |
+| --- | --- |
+| Методы, которые вызывают сами себя для решения задач. | `int fact(int n) { return n < 2 ? 1 : n * fact(n - 1); }` |
 
 ```java
 public class RecursiveExamples {
@@ -490,7 +514,11 @@ public class RecursiveExamples {
 
 ### Объявление и инициализация массива
 
-Создание и инициализация массивов разных типов.
+<!-- quick: int[] ids = {1, 2, 3}; -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Создание и инициализация массивов разных типов. | `int[] ids = {1, 2, 3};` |
 
 ```java
 // Объявление и инициализация массива
@@ -514,7 +542,9 @@ for (int i = 0; i < numbers.length; i++) {
 
 ### Многомерные массивы
 
-Массивы массивов для структур данных, похожих на матрицы.
+| Действие | Синтаксис |
+| --- | --- |
+| Массивы массивов для структур данных, похожих на матрицы. | `int[][] grid = new int[2][3];` |
 
 ```java
 // Объявление 2D массива
@@ -538,7 +568,11 @@ for (int i = 0; i < matrix.length; i++) {
 
 ### ArrayList: Динамические массивы
 
-Массивы с изменяемым размером, которые могут динамически расти и сжиматься.
+<!-- quick: var items = new java.util.ArrayList<String>(); -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Массивы с изменяемым размером, которые могут динамически расти и сжиматься. | `List<String> names = new ArrayList<>();` |
 
 ```java
 import java.util.ArrayList;
@@ -566,7 +600,9 @@ for (String item : list) {
 
 ### HashMap: Пары ключ-значение
 
-Хранение данных в виде пар ключ-значение для быстрого поиска.
+| Действие | Синтаксис |
+| --- | --- |
+| Хранение данных в виде пар ключ-значение для быстрого поиска. | `Map<String, Integer> scores = new HashMap<>();` |
 
 ```java
 import java.util.HashMap;
@@ -592,7 +628,9 @@ if (ages.containsKey("Bob")) {
 
 ### Блоки Try-Catch
 
-Обработка исключений для предотвращения сбоев программы.
+| Действие | Синтаксис |
+| --- | --- |
+| Обработка исключений для предотвращения сбоев программы. | `try { run(); } catch (Exception e) { e.printStackTrace(); }` |
 
 ```java
 public class ExceptionExample {
@@ -612,7 +650,9 @@ public class ExceptionExample {
 
 ### Несколько блоков Catch
 
-Обработка различных типов исключений по отдельности.
+| Действие | Синтаксис |
+| --- | --- |
+| Обработка различных типов исключений по отдельности. | `catch (IOException \| SecurityException e) { log(e); }` |
 
 ```java
 public void processArray(String[] arr, int index) {
@@ -632,7 +672,9 @@ public void processArray(String[] arr, int index) {
 
 ### Генерация пользовательских исключений
 
-Создание и генерация собственных исключений.
+| Действие | Синтаксис |
+| --- | --- |
+| Создание и генерация собственных исключений. | `throw new IllegalArgumentException("Invalid value");` |
 
 ```java
 public class AgeValidator {
@@ -659,7 +701,9 @@ public class AgeValidator {
 
 ### Общие типы исключений
 
-Часто встречающиеся исключения в программах на Java.
+| Действие | Синтаксис |
+| --- | --- |
+| Часто встречающиеся исключения в программах на Java. | `NumberFormatException` |
 
 ```java
 // NullPointerException
@@ -681,7 +725,9 @@ int[] arr = {1, 2, 3};
 
 ### Ввод с консоли: Класс Scanner
 
-Чтение ввода с клавиатуры с помощью `Scanner`.
+| Действие | Синтаксис |
+| --- | --- |
+| Чтение ввода с клавиатуры с помощью Scanner. | `Scanner in = new Scanner(System.in);` |
 
 ```java
 import java.util.Scanner;
@@ -710,7 +756,11 @@ public class InputExample {
 
 ### Вывод на консоль: System.out
 
-Отображение вывода на консоли в различных форматах.
+<!-- quick: System.out.println("Hello"); -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Отображение вывода на консоли в различных форматах. | `System.out.printf("%s%n", name);` |
 
 ```java
 public class OutputExample {
@@ -735,7 +785,9 @@ public class OutputExample {
 
 ### Чтение файла: BufferedReader
 
-Эффективное чтение текстовых файлов построчно.
+| Действие | Синтаксис |
+| --- | --- |
+| Эффективное чтение текстовых файлов построчно. | `BufferedReader in = Files.newBufferedReader(path);` |
 
 ```java
 import java.io.*;
@@ -759,7 +811,9 @@ public class FileReadExample {
 
 ### Запись в файл: PrintWriter
 
-Запись текстовых данных в файлы с надлежащей обработкой исключений.
+| Действие | Синтаксис |
+| --- | --- |
+| Запись текстовых данных в файлы с надлежащей обработкой исключений. | `try (PrintWriter out = new PrintWriter(file)) { out.println(text); }` |
 
 ```java
 import java.io.*;
@@ -787,7 +841,9 @@ public class FileWriteExample {
 
 ### Установка JDK
 
-JDK (Java Development Kit) = JRE + Инструменты разработки. Необходим для разработки Java-приложений.
+| Действие | Синтаксис |
+| --- | --- |
+| JDK (Java Development Kit) = JRE + Инструменты разработки. Необходим для разработки Java-приложений. | `javac -version` |
 
 ```bash
 # Скачать JDK с Oracle или OpenJDK
@@ -803,25 +859,18 @@ javac -version
 
 ### Компиляция и запуск программ на Java
 
-Используйте `javac` для компиляции исходного кода Java и `java` для запуска скомпилированной программы.
-
-```bash
-# Скомпилировать исходный файл Java
-javac MyProgram.java
-
-# Запустить скомпилированную программу Java
-java MyProgram
-
-# Компиляция с указанием classpath
-javac -cp .:mylib.jar MyProgram.java
-
-# Запуск с указанием classpath
-java -cp .:mylib.jar MyProgram
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Скомпилировать исходный файл Java | `javac MyProgram.java` |
+| Запустить скомпилированную программу Java | `java MyProgram` |
+| Компиляция с указанием classpath | `javac -cp .:mylib.jar MyProgram.java` |
+| Запуск с указанием classpath | `java -cp .:mylib.jar MyProgram` |
 
 ### Настройка и разработка в IDE
 
-Популярные интегрированные среды разработки (IDE) для разработки на Java.
+| Действие | Синтаксис |
+| --- | --- |
+| Популярные интегрированные среды разработки (IDE) для разработки на Java. | `java -version` |
 
 ```bash
 # Популярные IDE для Java:
@@ -842,7 +891,9 @@ jar cf myapp.jar -C bin .
 
 ### Соглашения об именовании
 
-Следуйте стандартам именования Java для лучшей читаемости кода.
+| Действие | Синтаксис |
+| --- | --- |
+| Следуйте стандартам именования Java для лучшей читаемости кода. | `static final int MAX_SIZE = 100;` |
 
 ```java
 // Классы: PascalCase
@@ -867,7 +918,9 @@ package com.example.myapp;
 
 ### Организация кода
 
-Структурирование программ на Java для удобства сопровождения.
+| Действие | Синтаксис |
+| --- | --- |
+| Структурирование программ на Java для удобства сопровождения. | `package com.example.app;` |
 
 ```java
 import java.util.ArrayList;
@@ -906,7 +959,9 @@ public class WellOrganizedClass {
 
 ### Предотвращение ошибок
 
-Общие практики для избежания ошибок и повышения качества кода.
+| Действие | Синтаксис |
+| --- | --- |
+| Общие практики для избежания ошибок и повышения качества кода. | `Objects.requireNonNull(input);` |
 
 ```java
 public class BestPractices {
@@ -942,7 +997,9 @@ public class BestPractices {
 
 ### Управление ресурсами
 
-Надлежащая обработка ресурсов для предотвращения утечек памяти.
+| Действие | Синтаксис |
+| --- | --- |
+| Надлежащая обработка ресурсов для предотвращения утечек памяти. | `try (var in = Files.newBufferedReader(path)) { return in.readLine(); }` |
 
 ```java
 import java.io.*;
@@ -983,11 +1040,11 @@ public class ResourceManagement {
 
 ## Соответствующие ссылки
 
-- <router-link to="/python">Шпаргалка по Python</router-link>
-- <router-link to="/javascript">Шпаргалка по JavaScript</router-link>
-- <router-link to="/cpp">Шпаргалка по C++</router-link>
-- <router-link to="/golang">Шпаргалка по Go</router-link>
-- <router-link to="/web-development">Шпаргалка по веб-разработке</router-link>
-- <router-link to="/devops">Шпаргалка по DevOps</router-link>
-- <router-link to="/docker">Шпаргалка по Docker</router-link>
-- <router-link to="/kubernetes">Шпаргалка по Kubernetes</router-link>
+- [Шпаргалка по Python](./python.md)
+- [Шпаргалка по JavaScript](./javascript.md)
+- [Шпаргалка по C++](./cpp.md)
+- [Шпаргалка по Go](./golang.md)
+- [Шпаргалка по веб-разработке](./web-development.md)
+- [Шпаргалка по DevOps](./devops.md)
+- [Шпаргалка по Docker](./docker.md)
+- [Шпаргалка по Kubernetes](./kubernetes.md)

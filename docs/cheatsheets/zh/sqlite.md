@@ -1,65 +1,46 @@
 ---
+reference: syntax
 title: 'SQLite 速查表 | LabEx'
-description: '使用此综合速查表学习 SQLite 数据库。SQLite SQL 语法、事务、触发器、视图和轻量级应用数据库管理的快速参考。'
+description: '查看已打开的数据库、表结构和前几行数据。以点开头的命令需要在 SQLite 命令行中单独一行执行。'
 pdfUrl: '/cheatsheets/pdf/sqlite-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-SQLite 速查表
-</base-title>
+# SQLite 速查表
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/zh/learn/sqlite">通过实践实验室学习 SQLite</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-通过实践实验室和真实场景学习 SQLite 数据库管理。LabEx 提供全面的 SQLite 课程，涵盖基本的 SQL 操作、数据操作、查询优化、数据库设计和性能调优。掌握轻量级数据库开发和高效数据管理。
-</base-disclaimer-content>
-</base-disclaimer>
+> [通过实践实验室学习 SQLite](https://labex.io/zh/learn/sqlite)
+>
+> 通过实践实验室和真实场景学习 SQLite 数据库管理。LabEx 提供全面的 SQLite 课程，涵盖基本的 SQL 操作、数据操作、查询优化、数据库设计和性能调优。掌握轻量级数据库开发和高效数据管理。
 
 ## 数据库创建与连接
 
 ### 创建数据库：`sqlite3 database.db`
 
-创建一个新的 SQLite 数据库文件。
-
-```bash
-# 创建或打开一个数据库
-sqlite3 mydata.db
-# 创建内存数据库（临时）
-sqlite3 :memory:
-# 使用命令创建数据库
-.open mydata.db
-# 显示所有已连接的数据库
-.databases
-# 显示所有表的结构
-.schema
-# 显示表列表
-.tables
-# 退出 SQLite
-.exit
-# 替代退出命令
-.quit
-```
+| 操作 | 语法 |
+| --- | --- |
+| 创建或打开一个数据库 | `sqlite3 mydata.db` |
+| 创建内存数据库（临时） | `sqlite3 :memory:` |
+| 使用命令创建数据库 | `.open mydata.db` |
+| 显示所有已连接的数据库 | `.databases` |
+| 显示所有表的结构 | `.schema` |
+| 显示表列表 | `.tables` |
+| 退出 SQLite | `.exit` |
+| 替代退出命令 | `.quit` |
 
 ### 数据库信息：`.databases`
 
-列出所有已连接的数据库及其文件。
+<!-- quick: .databases -->
 
-```sql
--- 连接另一个数据库
-ATTACH DATABASE 'backup.db' AS backup;
--- 从已连接的数据库查询
-SELECT * FROM backup.users;
--- 断开连接
-DETACH DATABASE backup;
-```
+| 操作 | 语法 |
+| --- | --- |
+| 连接另一个数据库 | `ATTACH DATABASE 'backup.db' AS backup;` |
+| 从已连接的数据库查询 | `SELECT * FROM backup.users;` |
+| 断开连接 | `DETACH DATABASE backup;` |
 
 ### 退出 SQLite: `.exit` 或 `.quit`
 
-关闭 SQLite 命令行界面。
+| 操作 | 语法 |
+| --- | --- |
+| 关闭 SQLite 命令行界面。 | `.quit` |
 
 ```bash
 .exit
@@ -68,7 +49,11 @@ DETACH DATABASE backup;
 
 ### 备份数据库：`.backup`
 
-创建当前数据库的备份。
+| 操作 | 语法 |
+| --- | --- |
+| 备份到文件 | `.backup backup.db` |
+| 从备份恢复 | `.restore backup.db` |
+| 导入 SQL 脚本 | `.read backup.sql` |
 
 ```bash
 # 备份到文件
@@ -86,7 +71,9 @@ DETACH DATABASE backup;
 
 ### 创建表：`CREATE TABLE`
 
-使用列和约束创建一个新表。
+| 操作 | 语法 |
+| --- | --- |
+| 使用列和约束创建一个新表。 | `CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT);` |
 
 ```sql
 -- 基本表创建
@@ -107,24 +94,22 @@ CREATE TABLE orders (
 );
 ```
 
-<BaseQuiz id="sqlite-create-table-1" correct="A">
-  <template #question>
-    <code>INTEGER PRIMARY KEY AUTOINCREMENT</code> 在 SQLite 中做什么？
-  </template>
-  
-  <BaseQuizOption value="A" correct>创建一个自动递增的整数主键</BaseQuizOption>
-  <BaseQuizOption value="B">创建一个文本主键</BaseQuizOption>
-  <BaseQuizOption value="C">创建一个外键约束</BaseQuizOption>
-  <BaseQuizOption value="D">创建一个唯一索引</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>INTEGER PRIMARY KEY AUTOINCREMENT</code> 创建一个整数列，它为新行自动递增，并作为主键。这确保了每行都有一个唯一的标识符。
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz sqlite-create-table-1
+`INTEGER PRIMARY KEY AUTOINCREMENT` 在 SQLite 中做什么？
+
+- [x] 创建一个自动递增的整数主键
+- [ ] 创建一个文本主键
+- [ ] 创建一个外键约束
+- [ ] 创建一个唯一索引
+
+`INTEGER PRIMARY KEY AUTOINCREMENT` 创建一个整数列，它为新行自动递增，并作为主键。这确保了每行都有一个唯一的标识符。
+:::
 
 ### 数据类型：`INTEGER`, `TEXT`, `REAL`, `BLOB`
 
-SQLite 使用动态类型和存储类来实现灵活的数据存储。
+| 操作 | 语法 |
+| --- | --- |
+| SQLite 使用动态类型和存储类来实现灵活的数据存储。 | `SELECT typeof(42), typeof('text');` |
 
 ```sql
 -- 常见数据类型
@@ -140,7 +125,9 @@ CREATE TABLE products (
 
 ### 约束：`PRIMARY KEY`, `NOT NULL`, `UNIQUE`
 
-定义约束以强制执行数据完整性和表关系。
+| 操作 | 语法 |
+| --- | --- |
+| 定义约束以强制执行数据完整性和表关系。 | `CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT NOT NULL);` |
 
 ```sql
 CREATE TABLE employees (
@@ -156,7 +143,10 @@ CREATE TABLE employees (
 
 ### 插入数据：`INSERT INTO`
 
-添加单行或多行新记录到表中。
+| 操作 | 语法 |
+| --- | --- |
+| 插入单条记录 | `INSERT INTO users (name, email, age) VALUES ('John Doe', 'john@email.com', 30);` |
+| 插入所有列 | `INSERT INTO users VALUES (NULL, 'Alice Brown', 'alice@email.com', 28, datetime('now'));` |
 
 ```sql
 -- 插入单条记录
@@ -175,41 +165,29 @@ INSERT INTO users VALUES
 
 ### 更新数据：`UPDATE SET`
 
-根据条件修改现有记录。
+| 操作 | 语法 |
+| --- | --- |
+| 更新单列 | `UPDATE users SET age = 31 WHERE name = 'John Doe';` |
+| 更新多列 | `UPDATE users SET email = 'newemail@example.com', age = age + 1 WHERE id = 1;` |
+| 带子查询的更新 | `UPDATE products SET price = price * 1.1 WHERE category = 'Electronics';` |
 
-```sql
--- 更新单列
-UPDATE users SET age = 31 WHERE name = 'John Doe';
+:::quiz sqlite-update-1
+如果在 UPDATE 语句中忘记了 WHERE 子句会发生什么？
 
--- 更新多列
-UPDATE users SET
-    email = 'newemail@example.com',
-    age = age + 1
-WHERE id = 1;
+- [ ] 更新失败
+- [ ] 只有第一行被更新
+- [ ] 什么也不会发生
+- [x] 表中的所有行都被更新
 
--- 带子查询的更新
-UPDATE products SET price = price * 1.1
-WHERE category = 'Electronics';
-```
-
-<BaseQuiz id="sqlite-update-1" correct="D">
-  <template #question>
-    如果在 UPDATE 语句中忘记了 WHERE 子句会发生什么？
-  </template>
-  
-  <BaseQuizOption value="A">更新失败</BaseQuizOption>
-  <BaseQuizOption value="B">只有第一行被更新</BaseQuizOption>
-  <BaseQuizOption value="C">什么也不会发生</BaseQuizOption>
-  <BaseQuizOption value="D" correct>表中的所有行都被更新</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    如果没有 WHERE 子句，UPDATE 语句将修改表中的所有行。务必使用 WHERE 来指定要更新的行，以避免意外更改不需要的数据。
-  </BaseQuizAnswer>
-</BaseQuiz>
+如果没有 WHERE 子句，UPDATE 语句将修改表中的所有行。务必使用 WHERE 来指定要更新的行，以避免意外更改不需要的数据。
+:::
 
 ### 删除数据：`DELETE FROM`
 
-根据指定的条件从表中删除记录。
+| 操作 | 语法 |
+| --- | --- |
+| 删除所有记录（保留表结构） | `DELETE FROM users;` |
+| 带子查询的删除 | `DELETE FROM orders WHERE user_id IN (SELECT id FROM users WHERE active = 0);` |
 
 ```sql
 -- 删除特定记录
@@ -225,71 +203,51 @@ WHERE user_id IN (SELECT id FROM users WHERE active = 0);
 
 ### Upsert: `INSERT OR REPLACE`
 
-根据冲突插入新记录或更新现有记录。
+| 操作 | 语法 |
+| --- | --- |
+| 冲突时插入或替换 | `INSERT OR REPLACE INTO users (id, name, email) VALUES (1, 'Updated Name', 'updated@email.com');` |
+| 冲突时插入或忽略 | `INSERT OR IGNORE INTO users (name, email) VALUES ('Duplicate', 'existing@email.com');` |
 
-```sql
--- 冲突时插入或替换
-INSERT OR REPLACE INTO users (id, name, email)
-VALUES (1, 'Updated Name', 'updated@email.com');
+:::quiz sqlite-upsert-1
+`INSERT OR REPLACE` 和 `INSERT OR IGNORE` 有什么区别？
 
--- 冲突时插入或忽略
-INSERT OR IGNORE INTO users (name, email)
-VALUES ('Duplicate', 'existing@email.com');
-```
+- [x] REPLACE 更新现有行，IGNORE 跳过重复项
+- [ ] 没有区别
+- [ ] REPLACE 删除该行，IGNORE 更新它
+- [ ] REPLACE 用于表，IGNORE 用于视图
 
-<BaseQuiz id="sqlite-upsert-1" correct="A">
-  <template #question>
-    <code>INSERT OR REPLACE</code> 和 <code>INSERT OR IGNORE</code> 有什么区别？
-  </template>
-  
-  <BaseQuizOption value="A" correct>REPLACE 更新现有行，IGNORE 跳过重复项</BaseQuizOption>
-  <BaseQuizOption value="B">没有区别</BaseQuizOption>
-  <BaseQuizOption value="C">REPLACE 删除该行，IGNORE 更新它</BaseQuizOption>
-  <BaseQuizOption value="D">REPLACE 用于表，IGNORE 用于视图</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    如果存在冲突（例如主键重复），<code>INSERT OR REPLACE</code> 将替换现有行。如果存在冲突，<code>INSERT OR IGNORE</code> 将简单地跳过插入，保持现有行不变。
-  </BaseQuizAnswer>
-</BaseQuiz>
+如果存在冲突（例如主键重复），`INSERT OR REPLACE` 将替换现有行。如果存在冲突，`INSERT OR IGNORE` 将简单地跳过插入，保持现有行不变。
+:::
 
 ## 数据查询与选择
 
 ### 基本查询：`SELECT`
 
-使用带有各种选项的 SELECT 语句查询表中的数据。
+<!-- quick: SELECT * FROM users LIMIT 10; -->
 
-```sql
--- 选择所有列
-SELECT * FROM users;
+| 操作 | 语法 |
+| --- | --- |
+| 选择所有列 | `SELECT * FROM users;` |
+| 选择特定列 | `SELECT name, email FROM users;` |
+| 选择并使用别名 | `SELECT name AS full_name, age AS years_old FROM users;` |
+| 选择唯一值 | `SELECT DISTINCT department FROM employees;` |
 
--- 选择特定列
-SELECT name, email FROM users;
+:::quiz sqlite-select-1
+`SELECT DISTINCT` 做什么？
 
--- 选择并使用别名
-SELECT name AS full_name, age AS years_old FROM users;
+- [ ] 选择所有行
+- [x] 仅返回唯一值，去除重复项
+- [ ] 仅选择第一行
+- [ ] 对结果进行排序
 
--- 选择唯一值
-SELECT DISTINCT department FROM employees;
-```
-
-<BaseQuiz id="sqlite-select-1" correct="B">
-  <template #question>
-    <code>SELECT DISTINCT</code> 做什么？
-  </template>
-  
-  <BaseQuizOption value="A">选择所有行</BaseQuizOption>
-  <BaseQuizOption value="B" correct>仅返回唯一值，去除重复项</BaseQuizOption>
-  <BaseQuizOption value="C">仅选择第一行</BaseQuizOption>
-  <BaseQuizOption value="D">对结果进行排序</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>SELECT DISTINCT</code> 从结果集中消除重复的行，只返回唯一值。当你想查看某一列中所有唯一值时，这很有用。
-  </BaseQuizAnswer>
-</BaseQuiz>
+`SELECT DISTINCT` 从结果集中消除重复的行，只返回唯一值。当你想查看某一列中所有唯一值时，这很有用。
+:::
 
 ### 过滤：`WHERE`
 
-使用各种条件和比较运算符过滤行。
+| 操作 | 语法 |
+| --- | --- |
+| 使用各种条件和比较运算符过滤行。 | `SELECT * FROM users WHERE age >= 18;` |
 
 ```sql
 -- 简单条件
@@ -307,28 +265,22 @@ SELECT * FROM users WHERE name GLOB 'J*';
 
 ### 排序与限制：`ORDER BY` / `LIMIT`
 
-对结果进行排序并限制返回的行数，以更好地管理数据。
-
-```sql
--- 升序排序（默认）
-SELECT * FROM users ORDER BY age;
-
--- 降序排序
-SELECT * FROM users ORDER BY age DESC;
-
--- 多重排序
-SELECT * FROM users ORDER BY department, salary DESC;
-
--- 限制结果
-SELECT * FROM users LIMIT 10;
-
--- 带偏移量的限制（分页）
-SELECT * FROM users LIMIT 10 OFFSET 20;
-```
+| 操作 | 语法 |
+| --- | --- |
+| 升序排序（默认） | `SELECT * FROM users ORDER BY age;` |
+| 降序排序 | `SELECT * FROM users ORDER BY age DESC;` |
+| 多重排序 | `SELECT * FROM users ORDER BY department, salary DESC;` |
+| 限制结果 | `SELECT * FROM users LIMIT 10;` |
+| 带偏移量的限制（分页） | `SELECT * FROM users LIMIT 10 OFFSET 20;` |
 
 ### 聚合函数：`COUNT`, `SUM`, `AVG`
 
-对行组执行计算，用于统计分析。
+<!-- quick: SELECT COUNT(*) FROM users; -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 求和与平均值 | `SELECT SUM(salary), AVG(salary) FROM employees;` |
+| 最小值和最大值 | `SELECT MIN(age), MAX(age) FROM users;` |
 
 ```sql
 -- 计数记录
@@ -346,29 +298,18 @@ SELECT MIN(age), MAX(age) FROM users;
 
 ### 分组：`GROUP BY` / `HAVING`
 
-按指定标准对行进行分组，并过滤组以进行汇总报告。
-
-```sql
--- 按单列分组
-SELECT department, COUNT(*)
-FROM employees
-GROUP BY department;
-
--- 按多列分组
-SELECT department, job_title, AVG(salary)
-FROM employees
-GROUP BY department, job_title;
-
--- 使用 HAVING 过滤组
-SELECT department, AVG(salary) as avg_salary
-FROM employees
-GROUP BY department
-HAVING avg_salary > 60000;
-```
+| 操作 | 语法 |
+| --- | --- |
+| 按单列分组 | `SELECT department, COUNT(*) FROM employees GROUP BY department;` |
+| 按多列分组 | `SELECT department, job_title, AVG(salary) FROM employees GROUP BY department, job_title;` |
+| 使用 HAVING 过滤组 | `SELECT department, AVG(salary) as avg_salary FROM employees GROUP BY department HAVING avg_salary > 60000;` |
 
 ### 子查询
 
-使用嵌套查询进行复杂的数据检索和条件逻辑。
+| 操作 | 语法 |
+| --- | --- |
+| 在 WHERE 子句中使用子查询 | `SELECT name FROM users WHERE age > (SELECT AVG(age) FROM users);` |
+| EXISTS 子查询 | `SELECT * FROM users u WHERE EXISTS ( SELECT 1 FROM orders o WHERE o.user_id = u.id );` |
 
 ```sql
 -- 在 WHERE 子句中使用子查询
@@ -391,7 +332,9 @@ WHERE EXISTS (
 
 ### 连接：`INNER`, `LEFT`, `RIGHT`
 
-使用各种连接类型组合来自多个表的数据，用于关系查询。
+| 操作 | 语法 |
+| --- | --- |
+| 使用各种连接类型组合来自多个表的数据，用于关系查询。 | `SELECT u.name, o.id FROM users u JOIN orders o ON o.user_id = u.id;` |
 
 ```sql
 -- 内连接
@@ -413,44 +356,22 @@ LEFT JOIN employees e2 ON e1.manager_id = e2.id;
 
 ### 集合操作：`UNION` / `INTERSECT`
 
-使用集合操作组合多个查询的结果。
-
-```sql
--- Union（合并结果）
-SELECT name FROM customers
-UNION
-SELECT name FROM suppliers;
-
--- Intersect（共同结果）
-SELECT email FROM users
-INTERSECT
-SELECT email FROM newsletter_subscribers;
-
--- Except（差集）
-SELECT email FROM users
-EXCEPT
-SELECT email FROM unsubscribed;
-```
+| 操作 | 语法 |
+| --- | --- |
+| Union（合并结果） | `SELECT name FROM customers UNION SELECT name FROM suppliers;` |
+| Intersect（共同结果） | `SELECT email FROM users INTERSECT SELECT email FROM newsletter_subscribers;` |
+| Except（差集） | `SELECT email FROM users EXCEPT SELECT email FROM unsubscribed;` |
 
 ## 索引与性能
 
 ### 创建索引：`CREATE INDEX`
 
-在列上创建索引以加快查询速度并提高性能。
-
-```sql
--- 单列索引
-CREATE INDEX idx_user_email ON users(email);
-
--- 多列索引
-CREATE INDEX idx_order_user_date ON orders(user_id, order_date);
-
--- 唯一索引
-CREATE UNIQUE INDEX idx_product_sku ON products(sku);
-
--- 局部索引（带条件）
-CREATE INDEX idx_active_users ON users(name) WHERE active = 1;
-```
+| 操作 | 语法 |
+| --- | --- |
+| 单列索引 | `CREATE INDEX idx_user_email ON users(email);` |
+| 多列索引 | `CREATE INDEX idx_order_user_date ON orders(user_id, order_date);` |
+| 唯一索引 | `CREATE UNIQUE INDEX idx_product_sku ON products(sku);` |
+| 局部索引（带条件） | `CREATE INDEX idx_active_users ON users(name) WHERE active = 1;` |
 
 ### 查询分析：`EXPLAIN QUERY PLAN`
 
@@ -481,27 +402,22 @@ PRAGMA integrity_check;
 
 ### 性能设置：`PRAGMA`
 
-通过 pragma 语句配置 SQLite 设置，以实现最佳性能和行为。
-
-```sql
--- 设置日志模式以获得更好的性能
-PRAGMA journal_mode = WAL;
-
--- 设置同步模式
-PRAGMA synchronous = NORMAL;
-
--- 启用外键约束
-PRAGMA foreign_keys = ON;
-
--- 设置缓存大小（以页为单位）
-PRAGMA cache_size = 10000;
-```
+| 操作 | 语法 |
+| --- | --- |
+| 设置日志模式以获得更好的性能 | `PRAGMA journal_mode = WAL;` |
+| 设置同步模式 | `PRAGMA synchronous = NORMAL;` |
+| 启用外键约束 | `PRAGMA foreign_keys = ON;` |
+| 设置缓存大小（以页为单位） | `PRAGMA cache_size = 10000;` |
 
 ## 视图与触发器
 
 ### 视图：`CREATE VIEW`
 
-创建代表存储查询的虚拟表，用于可重用的数据访问。
+| 操作 | 语法 |
+| --- | --- |
+| 创建一个简单视图 | `CREATE VIEW active_users AS SELECT id, name, email FROM users WHERE active = 1;` |
+| 查询视图 | `SELECT * FROM active_users WHERE name LIKE 'J%';` |
+| 删除视图 | `DROP VIEW IF EXISTS order_summary;` |
 
 ```sql
 -- 创建一个简单视图
@@ -529,7 +445,9 @@ DROP VIEW IF EXISTS order_summary;
 
 ### 使用视图
 
-像操作常规表一样查询视图，以简化数据访问。
+| 操作 | 语法 |
+| --- | --- |
+| 像操作常规表一样查询视图，以简化数据访问。 | `CREATE VIEW names AS SELECT name FROM users;` |
 
 ```sql
 SELECT * FROM active_users;
@@ -538,7 +456,9 @@ SELECT * FROM order_summary WHERE total_spent > 1000;
 
 ### 触发器：`CREATE TRIGGER`
 
-自动执行代码以响应数据库事件。
+| 操作 | 语法 |
+| --- | --- |
+| 自动执行代码以响应数据库事件。 | `SELECT name FROM sqlite_schema WHERE type = 'trigger';` |
 
 ```sql
 -- INSERT 触发器
@@ -564,7 +484,11 @@ DROP TRIGGER IF EXISTS update_user_count;
 
 ### 日期与时间函数
 
-使用 SQLite 内置函数处理日期和时间操作。
+<!-- quick: SELECT date('now'); -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 使用 SQLite 内置函数处理日期和时间操作。 | `SELECT date('now');` |
 
 ```sql
 -- 当前日期/时间
@@ -584,7 +508,9 @@ SELECT strftime('%w', 'now'); -- 星期几
 
 ### 字符串函数
 
-使用各种字符串操作来处理文本数据。
+| 操作 | 语法 |
+| --- | --- |
+| 使用各种字符串操作来处理文本数据。 | `SELECT upper(name) FROM users;` |
 
 ```sql
 -- 字符串操作
@@ -603,7 +529,9 @@ SELECT replace(phone, '-', '') FROM users;
 
 ### 数值函数
 
-执行数学运算和计算。
+| 操作 | 语法 |
+| --- | --- |
+| 执行数学运算和计算。 | `SELECT round(3.14159, 2);` |
 
 ```sql
 -- 数学函数
@@ -619,7 +547,9 @@ GROUP BY department;
 
 ### 条件逻辑：`CASE`
 
-在 SQL 查询中实现条件逻辑。
+| 操作 | 语法 |
+| --- | --- |
+| 在 SQL 查询中实现条件逻辑。 | `SELECT coalesce(name, 'Guest') FROM users;` |
 
 ```sql
 -- 简单的 CASE 语句
@@ -641,7 +571,9 @@ WHERE CASE WHEN category = 'Electronics' THEN price < 1000
 
 ### 事务控制
 
-SQLite 事务完全符合 ACID，确保可靠的数据操作。
+| 操作 | 语法 |
+| --- | --- |
+| SQLite 事务完全符合 ACID，确保可靠的数据操作。 | `BEGIN TRANSACTION;` |
 
 ```sql
 -- 基本事务
@@ -686,7 +618,12 @@ PRAGMA busy_timeout = 5000;
 
 ### 数据库命令：`.help`
 
-访问 SQLite 命令行帮助和可用点命令的文档。
+<!-- quick: .tables -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 显示所有可用命令 | `.help` |
+| 显示当前设置 | `.show` |
 
 ```bash
 # 显示所有可用命令
@@ -700,7 +637,9 @@ PRAGMA busy_timeout = 5000;
 
 ### 导入/导出：`.import` / `.export`
 
-在 SQLite 和外部文件之间传输各种格式的数据。
+| 操作 | 语法 |
+| --- | --- |
+| 在 SQLite 和外部文件之间传输各种格式的数据。 | `.import --csv data.csv users` |
 
 ```bash
 # 导入 CSV 文件
@@ -716,7 +655,13 @@ SELECT * FROM users;
 
 ### 结构管理：`.schema` / `.tables`
 
-检查数据库结构和表定义，用于开发和调试。
+<!-- quick: .schema users -->
+
+| 操作 | 语法 |
+| --- | --- |
+| 显示所有表 | `.tables` |
+| 显示特定表的结构 | `.schema users` |
+| 显示所有结构 | `.schema` |
 
 ```bash
 # 显示所有表
@@ -733,7 +678,11 @@ PRAGMA table_info(users);
 
 ### 输出格式化：`.mode`
 
-控制查询结果在命令行界面中的显示方式。
+| 操作 | 语法 |
+| --- | --- |
+| 设置列宽 | `.width 10 15 20` |
+| 从文件读取 SQL | `.read script.sql` |
+| 切换数据库文件 | `.open another_database.db` |
 
 ```bash
 # 不同的输出模式
@@ -763,7 +712,11 @@ SELECT * FROM users;
 
 ### 数据库设置：`PRAGMA`
 
-通过 pragma 语句控制 SQLite 的行为，以实现优化和配置。
+| 操作 | 语法 |
+| --- | --- |
+| 启用外键约束 | `PRAGMA foreign_keys = ON;` |
+| 设置安全删除模式 | `PRAGMA secure_delete = ON;` |
+| 检查约束 | `PRAGMA foreign_key_check;` |
 
 ```sql
 -- 数据库信息
@@ -788,24 +741,21 @@ PRAGMA foreign_key_check;
 
 ### 安全设置
 
-配置与安全相关的数据库选项和约束。
-
-```sql
--- 启用外键约束
-PRAGMA foreign_keys = ON;
-
--- 安全删除模式
-PRAGMA secure_delete = ON;
-
--- 检查完整性
-PRAGMA integrity_check;
-```
+| 操作 | 语法 |
+| --- | --- |
+| 启用外键约束 | `PRAGMA foreign_keys = ON;` |
+| 安全删除模式 | `PRAGMA secure_delete = ON;` |
+| 检查完整性 | `PRAGMA integrity_check;` |
 
 ## 安装与设置
 
 ### 下载与安装
 
-下载 SQLite 工具并为您的操作系统设置命令行界面。
+| 操作 | 语法 |
+| --- | --- |
+| Ubuntu/Debian | `sudo apt-get install sqlite3` |
+| macOS 使用 Homebrew | `brew install sqlite` |
+| 验证安装 | `sqlite3 --version` |
 
 ```bash
 # 从 sqlite.org 下载
@@ -824,7 +774,9 @@ sqlite3 --version
 
 ### 创建您的第一个数据库
 
-创建 SQLite 数据库文件，并使用简单命令开始处理数据。
+| 操作 | 语法 |
+| --- | --- |
+| 创建 SQLite 数据库文件，并使用简单命令开始处理数据。 | `sqlite3 myapp.db` |
 
 ```bash
 # 创建新数据库
@@ -843,7 +795,9 @@ VALUES ('John Doe', 'john@example.com');
 
 ### 编程语言集成
 
-使用内置或第三方库在各种编程语言中使用 SQLite。
+| 操作 | 语法 |
+| --- | --- |
+| 使用内置或第三方库在各种编程语言中使用 SQLite。 | `sqlite3.connect("myapp.db")` |
 
 ```python
 # Python (内置 sqlite3 模块)
@@ -870,11 +824,11 @@ $stmt = $pdo->query('SELECT * FROM users');
 
 ## 相关链接
 
-- <router-link to="/database">数据库速查表</router-link>
-- <router-link to="/mysql">MySQL 速查表</router-link>
-- <router-link to="/postgresql">PostgreSQL 速查表</router-link>
-- <router-link to="/mongodb">MongoDB 速查表</router-link>
-- <router-link to="/redis">Redis 速查表</router-link>
-- <router-link to="/python">Python 速查表</router-link>
-- <router-link to="/javascript">JavaScript 速查表</router-link>
-- <router-link to="/devops">DevOps 速查表</router-link>
+- [数据库速查表](./database.md)
+- [MySQL 速查表](./mysql.md)
+- [PostgreSQL 速查表](./postgresql.md)
+- [MongoDB 速查表](./mongodb.md)
+- [Redis 速查表](./redis.md)
+- [Python 速查表](./python.md)
+- [JavaScript 速查表](./javascript.md)
+- [DevOps 速查表](./devops.md)

@@ -1,29 +1,23 @@
 ---
+reference: syntax
 title: 'Шпаргалка по HTML | LabEx'
 description: 'Изучите HTML5 с помощью этой исчерпывающей шпаргалки. Быстрый справочник по тегам HTML, семантическим элементам, формам, доступности и современным стандартам веб-разработки для фронтенд-разработчиков.'
 pdfUrl: '/cheatsheets/pdf/html-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Шпаргалка по HTML
-</base-title>
+# Шпаргалка по HTML
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ru/learn/html">Изучайте HTML с практическими лабораторными работами</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Изучите структуру веб-страниц HTML с помощью практических лабораторных работ и сценариев из реального мира. LabEx предлагает комплексные курсы по HTML, охватывающие основные элементы, семантическую разметку, формы, интеграцию мультимедиа и современные функции HTML5. Освойте эффективную структуру веб-страниц и организацию контента для современных рабочих процессов веб-разработки.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Изучайте HTML с практическими лабораторными работами](https://labex.io/ru/learn/html)
+>
+> Изучите структуру веб-страниц HTML с помощью практических лабораторных работ и сценариев из реального мира. LabEx предлагает комплексные курсы по HTML, охватывающие основные элементы, семантическую разметку, формы, интеграцию мультимедиа и современные функции HTML5. Освойте эффективную структуру веб-страниц и организацию контента для современных рабочих процессов веб-разработки.
 
 ## Структура документа HTML
 
 ### Базовый документ HTML: `<!DOCTYPE html>`
 
-Каждый документ HTML начинается с объявления типа документа и следует стандартной структуре.
+| Действие | Синтаксис |
+| --- | --- |
+| Каждый документ HTML начинается с объявления типа документа и следует стандартной структуре. | `<!doctype html>` |
 
 ```html
 <!DOCTYPE html>
@@ -39,41 +33,34 @@ pdfUrl: '/cheatsheets/pdf/html-cheatsheet.pdf'
 </html>
 ```
 
-<BaseQuiz id="html-doctype-1" correct="A">
-  <template #question>
-    What is the purpose of <code><!DOCTYPE html></code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>It declares the document type and HTML version</BaseQuizOption>
-  <BaseQuizOption value="B">It creates a new HTML element</BaseQuizOption>
-  <BaseQuizOption value="C">It links to an external stylesheet</BaseQuizOption>
-  <BaseQuizOption value="D">It sets the page title</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code><!DOCTYPE html></code> declaration tells the browser which version of HTML the document is using. For HTML5, this simple declaration is sufficient and should be the first line of every HTML document.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-doctype-1
+What is the purpose of `<!DOCTYPE html>`?
+
+- [x] It declares the document type and HTML version
+- [ ] It creates a new HTML element
+- [ ] It links to an external stylesheet
+- [ ] It sets the page title
+
+The `<!DOCTYPE html>` declaration tells the browser which version of HTML the document is using. For HTML5, this simple declaration is sufficient and should be the first line of every HTML document.
+:::
 
 ### Элементы Head: `<head>`
 
-Секция head содержит метаданные о документе.
+<!-- quick: <meta charset="utf-8"> -->
 
-```html
-<!-- Character encoding -->
-<meta charset="UTF-8" />
-<!-- Viewport for responsive design -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- Page description -->
-<meta name="description" content="Page description" />
-<!-- Link to CSS -->
-<link rel="stylesheet" href="styles.css" />
-<!-- Link to favicon -->
-<link rel="icon" href="favicon.ico" />
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Character encoding | `<meta charset="UTF-8" />` |
+| Viewport for responsive design | `<meta name="viewport" content="width=device-width, initial-scale=1.0" />` |
+| Page description | `<meta name="description" content="Page description" />` |
+| Link to CSS | `<link rel="stylesheet" href="styles.css" />` |
+| Link to favicon | `<link rel="icon" href="favicon.ico" />` |
 
 ### Комментарии HTML: `<!-- -->`
 
-Комментарии не отображаются, но помогают документировать ваш код.
+| Действие | Синтаксис |
+| --- | --- |
+| Комментарии не отображаются, но помогают документировать ваш код. | `<!-- Note -->` |
 
 ```html
 <!-- This is a comment -->
@@ -85,7 +72,9 @@ pdfUrl: '/cheatsheets/pdf/html-cheatsheet.pdf'
 
 ### Анатомия элемента HTML
 
-Элементы HTML состоят из открывающих тегов, содержимого и закрывающих тегов.
+| Действие | Синтаксис |
+| --- | --- |
+| Элементы HTML состоят из открывающих тегов, содержимого и закрывающих тегов. | `<a href="/docs">Docs</a>` |
 
 ```html
 <!-- Element with content -->
@@ -106,7 +95,9 @@ pdfUrl: '/cheatsheets/pdf/html-cheatsheet.pdf'
 
 ### Заголовки: `h1` до `h6`
 
-Определяют иерархию и важность разделов контента.
+| Действие | Синтаксис |
+| --- | --- |
+| Определяют иерархию и важность разделов контента. | `<h1>Page title</h1>` |
 
 ```html
 <h1>Main Title</h1>
@@ -117,24 +108,22 @@ pdfUrl: '/cheatsheets/pdf/html-cheatsheet.pdf'
 <h6>Smallest Heading</h6>
 ```
 
-<BaseQuiz id="html-headings-1" correct="B">
-  <template #question>
-    What is the correct heading hierarchy?
-  </template>
-  
-  <BaseQuizOption value="A">h1 should be used multiple times on a page</BaseQuizOption>
-  <BaseQuizOption value="B" correct>h1 should be used once as the main title, followed by h2, h3, etc.</BaseQuizOption>
-  <BaseQuizOption value="C">All headings have the same importance</BaseQuizOption>
-  <BaseQuizOption value="D">h6 is the most important heading</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    HTML headings should follow a logical hierarchy: use one <code>h1</code> for the main page title, then <code>h2</code> for major sections, <code>h3</code> for subsections, and so on. This helps with accessibility and SEO.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-headings-1
+What is the correct heading hierarchy?
+
+- [ ] h1 should be used multiple times on a page
+- [x] h1 should be used once as the main title, followed by h2, h3, etc.
+- [ ] All headings have the same importance
+- [ ] h6 is the most important heading
+
+HTML headings should follow a logical hierarchy: use one `h1` for the main page title, then `h2` for major sections, `h3` for subsections, and so on. This helps with accessibility and SEO.
+:::
 
 ### Абзацы: `p`
 
-Наиболее распространенный элемент для блоков текстового контента.
+| Действие | Синтаксис |
+| --- | --- |
+| Наиболее распространенный элемент для блоков текстового контента. | `<p>Text</p>` |
 
 ```html
 <p>
@@ -146,7 +135,9 @@ pdfUrl: '/cheatsheets/pdf/html-cheatsheet.pdf'
 
 ### Форматирование текста: `<strong>`, `<em>`, `<b>`, `<i>`
 
-Элементы для выделения и стилизации текста в строке.
+| Действие | Синтаксис |
+| --- | --- |
+| Элементы для выделения и стилизации текста в строке. | `<strong>Important</strong> <em>Emphasis</em>` |
 
 ```html
 <strong>Strong importance (bold)</strong>
@@ -162,7 +153,9 @@ pdfUrl: '/cheatsheets/pdf/html-cheatsheet.pdf'
 
 ### Разрывы строк и пробелы: `<br>`, `<hr>`, `<pre>`
 
-Управление потоком текста и интервалами внутри контента.
+| Действие | Синтаксис |
+| --- | --- |
+| Управление потоком текста и интервалами внутри контента. | `<pre>Line 1<br>Line 2</pre>` |
 
 ```html
 <!-- Line break -->
@@ -184,7 +177,9 @@ Line 2
 
 ### Ненумерованные списки: `<ul>`
 
-Создание списков с маркерами для не последовательных элементов.
+| Действие | Синтаксис |
+| --- | --- |
+| Создание списков с маркерами для не последовательных элементов. | `<ul><li>Item</li></ul>` |
 
 ```html
 <ul>
@@ -206,7 +201,9 @@ Line 2
 
 ### Нумерованные списки: `<ol>`
 
-Создание пронумерованных списков для последовательных элементов.
+| Действие | Синтаксис |
+| --- | --- |
+| Создание пронумерованных списков для последовательных элементов. | `<ol><li>First</li></ol>` |
 
 ```html
 <ol>
@@ -228,7 +225,9 @@ Line 2
 
 ### Списки определений: `<dl>`
 
-Создание списков терминов и их описаний.
+| Действие | Синтаксис |
+| --- | --- |
+| Создание списков терминов и их описаний. | `<dl><dt>Term</dt><dd>Definition</dd></dl>` |
 
 ```html
 <dl>
@@ -245,7 +244,11 @@ Line 2
 
 ### Ссылки и навигация: `<a>`
 
-Создание гиперссылок и навигационных структур.
+<!-- quick: <a href="/docs">Docs</a> -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Создание гиперссылок и навигационных структур. | `<a href="#intro">Introduction</a>` |
 
 ```html
 <!-- Basic link -->
@@ -261,26 +264,24 @@ Line 2
 <h2 id="section1">Section 1</h2>
 ```
 
-<BaseQuiz id="html-links-1" correct="B">
-  <template #question>
-    What does <code>target="_blank"</code> do in an anchor tag?
-  </template>
-  
-  <BaseQuizOption value="A">Opens the link in the same window</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Opens the link in a new tab or window</BaseQuizOption>
-  <BaseQuizOption value="C">Closes the current window</BaseQuizOption>
-  <BaseQuizOption value="D">Downloads the link</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>target="_blank"</code> attribute opens the linked page in a new browser tab or window, allowing users to keep the original page open.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-links-1
+What does `target="_blank"` do in an anchor tag?
+
+- [ ] Opens the link in the same window
+- [x] Opens the link in a new tab or window
+- [ ] Closes the current window
+- [ ] Downloads the link
+
+The `target="_blank"` attribute opens the linked page in a new browser tab or window, allowing users to keep the original page open.
+:::
 
 ## Формы и элементы ввода
 
 ### Базовая структура формы: `<form>`
 
-Основа для сбора пользовательского ввода.
+| Действие | Синтаксис |
+| --- | --- |
+| Основа для сбора пользовательского ввода. | `<form method="post"><button>Submit</button></form>` |
 
 ```html
 <form action="/submit" method="POST">
@@ -296,7 +297,11 @@ Line 2
 
 ### Типы ввода: `<input>`
 
-Различные типы ввода для различных потребностей сбора данных.
+<!-- quick: <input type="email" name="email"> -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Различные типы ввода для различных потребностей сбора данных. | `<input type="email" name="email">` |
 
 ```html
 <!-- Text inputs -->
@@ -316,7 +321,9 @@ Line 2
 
 ### Элементы управления формой: `<checkbox>`, `<radio>`, `<select>`, `<textarea>`
 
-Дополнительные элементы формы для взаимодействия с пользователем.
+| Действие | Синтаксис |
+| --- | --- |
+| Дополнительные элементы формы для взаимодействия с пользователем. | `<label><input type="checkbox" name="news"> News</label>` |
 
 ```html
 <!-- Checkboxes -->
@@ -344,7 +351,9 @@ Line 2
 
 ### Проверка формы: `required`, `min`, `max`, `pattern`
 
-Встроенные атрибуты проверки форм HTML.
+| Действие | Синтаксис |
+| --- | --- |
+| Встроенные атрибуты проверки форм HTML. | `<input type="number" min="1" max="10" required>` |
 
 ```html
 <input type="text" required />
@@ -354,26 +363,26 @@ Line 2
 <input type="text" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" />
 ```
 
-<BaseQuiz id="html-validation-1" correct="A">
-  <template #question>
-    What does the <code>required</code> attribute do in an HTML input?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Prevents form submission if the field is empty</BaseQuizOption>
-  <BaseQuizOption value="B">Makes the field read-only</BaseQuizOption>
-  <BaseQuizOption value="C">Hides the field</BaseQuizOption>
-  <BaseQuizOption value="D">Sets a default value</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    The <code>required</code> attribute makes an input field mandatory. If the field is empty when the form is submitted, the browser will prevent submission and show a validation message.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz html-validation-1
+What does the `required` attribute do in an HTML input?
+
+- [x] Prevents form submission if the field is empty
+- [ ] Makes the field read-only
+- [ ] Hides the field
+- [ ] Sets a default value
+
+The `required` attribute makes an input field mandatory. If the field is empty when the form is submitted, the browser will prevent submission and show a validation message.
+:::
 
 ## Мультимедиа
 
 ### Изображения: `<img>`, `<picture>`
 
-Отображение изображений с различными атрибутами и опциями.
+<!-- quick: <img src="map.png" alt="Site map"> -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Отображение изображений с различными атрибутами и опциями. | `<img src="cat.jpg" alt="A sleeping cat">` |
 
 ```html
 <!-- Basic image -->
@@ -392,7 +401,9 @@ Line 2
 
 ### Аудио: `<audio>`
 
-Встраивание аудиоконтента с элементами управления воспроизведением.
+| Действие | Синтаксис |
+| --- | --- |
+| Встраивание аудиоконтента с элементами управления воспроизведением. | `<audio src="clip.ogg" controls></audio>` |
 
 ```html
 <!-- Basic audio -->
@@ -409,7 +420,9 @@ Line 2
 
 ### Видео: `<video>`
 
-Встраивание видеоконтента с исчерпывающими опциями.
+| Действие | Синтаксис |
+| --- | --- |
+| Встраивание видеоконтента с исчерпывающими опциями. | `<video src="clip.mp4" controls></video>` |
 
 ```html
 <!-- Basic video -->
@@ -427,7 +440,9 @@ Line 2
 
 ### Встраиваемый контент: `<iframe>`
 
-Встраивание внешнего контента и приложений.
+| Действие | Синтаксис |
+| --- | --- |
+| Встраивание внешнего контента и приложений. | `<iframe src="/map" title="Map"></iframe>` |
 
 ```html
 <!-- iFrame for external content -->
@@ -446,7 +461,9 @@ Line 2
 
 ### Базовая структура таблицы: `<table>`
 
-Создание структурированных отображений данных с помощью таблиц.
+| Действие | Синтаксис |
+| --- | --- |
+| Создание структурированных отображений данных с помощью таблиц. | `<table><tr><th>Name</th><td>Sam</td></tr></table>` |
 
 ```html
 <table>
@@ -474,7 +491,9 @@ Line 2
 
 ### Расширенные функции таблицы: `rowspan`, `colspan`, `<caption>`
 
-Улучшенная функциональность таблицы с объединением и группировкой.
+| Действие | Синтаксис |
+| --- | --- |
+| Улучшенная функциональность таблицы с объединением и группировкой. | `<th colspan="2">Total</th>` |
 
 ```html
 <table>
@@ -510,7 +529,9 @@ Line 2
 
 ### Элементы структуры страницы: `<header>`, `<nav>`, `<main>`, `<footer>`
 
-Определяют основные разделы макета вашей страницы.
+| Действие | Синтаксис |
+| --- | --- |
+| Определяют основные разделы макета вашей страницы. | `<main><h1>Overview</h1></main>` |
 
 ```html
 <!-- Page header -->
@@ -544,7 +565,9 @@ Line 2
 
 ### Элементы группировки контента: `<section>`, `<article>`, `<div>`, `<figure>`
 
-Организация и группировка связанных разделов контента.
+| Действие | Синтаксис |
+| --- | --- |
+| Организация и группировка связанных разделов контента. | `<article><h2>Title</h2><p>Text</p></article>` |
 
 ```html
 <!-- Generic section -->
@@ -575,28 +598,23 @@ Line 2
 
 ### Глобальные атрибуты: `id`, `class`, `title`, `data-*`
 
-Атрибуты, которые могут использоваться на любом элементе HTML.
-
-```html
-<!-- ID for unique identification -->
-<div id="unique-element">Content</div>
-<!-- Class for styling and selection -->
-<p class="highlight important">Text</p>
-<!-- Title for tooltips -->
-<span title="This is a tooltip">Hover me</span>
-<!-- Data attributes -->
-<div data-user-id="123" data-role="admin">User</div>
-<!-- Language -->
-<p lang="es">Hola mundo</p>
-<!-- Content direction -->
-<p dir="rtl">Right to left text</p>
-<!-- Hidden elements -->
-<div hidden>This won't be displayed</div>
-```
+| Действие | Синтаксис |
+| --- | --- |
+| ID for unique identification | `<div id="unique-element">Content</div>` |
+| Class for styling and selection | `<p class="highlight important">Text</p>` |
+| Title for tooltips | `<span title="This is a tooltip">Hover me</span>` |
+| Data attributes | `<div data-user-id="123" data-role="admin">User</div>` |
+| Language | `<p lang="es">Hola mundo</p>` |
+| Content direction | `<p dir="rtl">Right to left text</p>` |
+| Hidden elements | `<div hidden>This won't be displayed</div>` |
 
 ### Атрибуты доступности: `alt`, `aria-*`, `tabindex`, `role`
 
-Атрибуты, которые улучшают доступность и пользовательский опыт.
+<!-- quick: <button aria-label="Close">×</button> -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Атрибуты, которые улучшают доступность и пользовательский опыт. | `<button aria-label="Close">×</button>` |
 
 ```html
 <!-- Alternative text for images -->
@@ -619,7 +637,9 @@ Line 2
 
 ### Новые функции ввода: `color`, `search`, `file`, `datalist`
 
-HTML5 представил новые типы ввода и атрибуты.
+| Действие | Синтаксис |
+| --- | --- |
+| HTML5 представил новые типы ввода и атрибуты. | `<input type="color" name="accent">` |
 
 ```html
 <!-- New input types -->
@@ -640,7 +660,9 @@ HTML5 представил новые типы ввода и атрибуты.
 
 ### Canvas и SVG: `<canvas>`, `<svg>`
 
-Возможности графики и рисования в HTML5.
+| Действие | Синтаксис |
+| --- | --- |
+| Возможности графики и рисования в HTML5. | `<canvas id="chart" width="300" height="150"></canvas>` |
 
 ```html
 <!-- Canvas for dynamic graphics -->
@@ -655,7 +677,11 @@ HTML5 представил новые типы ввода и атрибуты.
 
 ### Детали и резюме: `<details>`, `<summary>`
 
-Создание сворачиваемых разделов контента без JavaScript.
+<!-- quick: <details><summary>Info</summary>…</details> -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Создание сворачиваемых разделов контента без JavaScript. | `<details><summary>More</summary>Text</details>` |
 
 ```html
 <details>
@@ -676,7 +702,9 @@ HTML5 представил новые типы ввода и атрибуты.
 
 ### Элемент Диалог: `<dialog>`
 
-Нативная функциональность диалоговых окон и модальных окон.
+| Действие | Синтаксис |
+| --- | --- |
+| Нативная функциональность диалоговых окон и модальных окон. | `<dialog id="info">Details</dialog>` |
 
 ```html
 <!-- Dialog element -->
@@ -697,7 +725,9 @@ HTML5 представил новые типы ввода и атрибуты.
 
 ### Лучшие практики HTML
 
-Пишите чистый, поддерживаемый и доступный HTML.
+| Действие | Синтаксис |
+| --- | --- |
+| Пишите чистый, поддерживаемый и доступный HTML. | `<html lang="en">` |
 
 ```html
 <!-- Always declare doctype -->
@@ -720,7 +750,9 @@ HTML5 представил новые типы ввода и атрибуты.
 
 ### Проверка и отладка HTML
 
-Убедитесь, что ваш HTML является допустимым и доступным.
+| Действие | Синтаксис |
+| --- | --- |
+| Убедитесь, что ваш HTML является допустимым и доступным. | `<!doctype html>` |
 
 ```html
 <!-- Use W3C HTML Validator -->
@@ -747,7 +779,9 @@ HTML5 представил новые типы ввода и атрибуты.
 
 ### Шаблонные движки: Handlebars, Mustache
 
-Динамическая генерация HTML с помощью языков шаблонов.
+| Действие | Синтаксис |
+| --- | --- |
+| Динамическая генерация HTML с помощью языков шаблонов. | `<p>{{name}}</p>` |
 
 ```html
 <!-- Handlebars template -->
@@ -768,7 +802,9 @@ HTML5 представил новые типы ввода и атрибуты.
 
 ### Веб-компоненты: `<template>`, Пользовательские элементы
 
-Повторно используемые пользовательские элементы HTML.
+| Действие | Синтаксис |
+| --- | --- |
+| Повторно используемые пользовательские элементы HTML. | `<template id="row"><li></li></template>` |
 
 ```html
 <!-- Custom element definition -->
@@ -792,7 +828,9 @@ HTML5 представил новые типы ввода и атрибуты.
 
 ### Интеграция с фреймворками: React JSX, Vue Templates
 
-HTML внутри современных JavaScript-фреймворков.
+| Действие | Синтаксис |
+| --- | --- |
+| HTML внутри современных JavaScript-фреймворков. | `<div className="item">{name}</div>` |
 
 ```html
 <!-- React JSX -->
@@ -813,11 +851,11 @@ function Component() { return (
 
 ## Соответствующие ссылки
 
-- <router-link to="/css">Шпаргалка по CSS</router-link>
-- <router-link to="/javascript">Шпаргалка по JavaScript</router-link>
-- <router-link to="/web-development">Шпаргалка по веб-разработке</router-link>
-- <router-link to="/react">Шпаргалка по React</router-link>
-- <router-link to="/git">Шпаргалка по Git</router-link>
-- <router-link to="/linux">Шпаргалка по Linux</router-link>
-- <router-link to="/shell">Шпаргалка по Shell</router-link>
-- <router-link to="/docker">Шпаргалка по Docker</router-link>
+- [Шпаргалка по CSS](./css.md)
+- [Шпаргалка по JavaScript](./javascript.md)
+- [Шпаргалка по веб-разработке](./web-development.md)
+- [Шпаргалка по React](./react.md)
+- [Шпаргалка по Git](./git.md)
+- [Шпаргалка по Linux](./linux.md)
+- [Шпаргалка по Shell](./shell.md)
+- [Шпаргалка по Docker](./docker.md)

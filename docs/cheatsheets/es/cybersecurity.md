@@ -1,23 +1,15 @@
 ---
+reference: guide
 title: 'Hoja de Trucos de Ciberseguridad | LabEx'
 description: 'Aprenda ciberseguridad con esta hoja de trucos completa. Referencia rápida para conceptos de seguridad, detección de amenazas, evaluación de vulnerabilidades, pruebas de penetración y mejores prácticas de seguridad de la información.'
 pdfUrl: '/cheatsheets/pdf/cybersecurity-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-Hoja de Trucos de Ciberseguridad
-</base-title>
+# Hoja de Trucos de Ciberseguridad
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/es/learn/cybersecurity">Aprenda Ciberseguridad con Laboratorios Prácticos</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Aprenda ciberseguridad a través de laboratorios prácticos y escenarios del mundo real. LabEx ofrece cursos completos de ciberseguridad que cubren identificación de amenazas, evaluación de seguridad, fortalecimiento de sistemas, respuesta a incidentes y técnicas de monitoreo. Aprenda a proteger sistemas y datos de amenazas cibernéticas utilizando herramientas estándar de la industria y las mejores prácticas.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Aprenda Ciberseguridad con Laboratorios Prácticos](https://labex.io/es/learn/cybersecurity)
+>
+> Aprenda ciberseguridad a través de laboratorios prácticos y escenarios del mundo real. LabEx ofrece cursos completos de ciberseguridad que cubren identificación de amenazas, evaluación de seguridad, fortalecimiento de sistemas, respuesta a incidentes y técnicas de monitoreo. Aprenda a proteger sistemas y datos de amenazas cibernéticas utilizando herramientas estándar de la industria y las mejores prácticas.
 
 ## Fundamentos de Seguridad de Sistemas
 
@@ -53,20 +45,16 @@ chmod -R 755 directory/
 ls -la
 ```
 
-<BaseQuiz id="cybersecurity-chmod-1" correct="C">
-  <template #question>
-    ¿Qué establece <code>chmod 644 file.txt</code> para los permisos de archivo?
-  </template>
-  
-  <BaseQuizOption value="A">Lectura, escritura, ejecución para todos los usuarios</BaseQuizOption>
-  <BaseQuizOption value="B">Lectura, escritura, ejecución para el propietario; lectura para los demás</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Lectura, escritura para el propietario; lectura para el grupo y los demás</BaseQuizOption>
-  <BaseQuizOption value="D">Solo lectura para todos los usuarios</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>chmod 644</code> establece: propietario = 6 (rw-), grupo = 4 (r--), demás = 4 (r--). Este es un conjunto de permisos común para archivos que deben ser legibles por todos pero solo modificables por el propietario.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-chmod-1
+¿Qué establece `chmod 644 file.txt` para los permisos de archivo?
+
+- [ ] Lectura, escritura, ejecución para todos los usuarios
+- [ ] Lectura, escritura, ejecución para el propietario; lectura para los demás
+- [x] Lectura, escritura para el propietario; lectura para el grupo y los demás
+- [ ] Solo lectura para todos los usuarios
+
+`chmod 644` establece: propietario = 6 (rw-), grupo = 4 (r--), demás = 4 (r--). Este es un conjunto de permisos común para archivos que deben ser legibles por todos pero solo modificables por el propietario.
+:::
 
 ### Configuración de Seguridad de Red
 
@@ -82,20 +70,16 @@ netstat -tuln
 sudo ss -tuln
 ```
 
-<BaseQuiz id="cybersecurity-firewall-1" correct="B">
-  <template #question>
-    ¿Qué hace <code>sudo ufw allow 22/tcp</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Bloquea el puerto 22</BaseQuizOption>
-  <BaseQuizOption value="B" correct>Permite tráfico TCP en el puerto 22 (SSH)</BaseQuizOption>
-  <BaseQuizOption value="C">Habilita UDP en el puerto 22</BaseQuizOption>
-  <BaseQuizOption value="D">Muestra el estado del firewall</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>ufw allow 22/tcp</code> crea una regla de firewall que permite conexiones TCP entrantes en el puerto 22, que es el puerto predeterminado de SSH. Esto es esencial para el acceso remoto al servidor.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-firewall-1
+¿Qué hace `sudo ufw allow 22/tcp`?
+
+- [ ] Bloquea el puerto 22
+- [x] Permite tráfico TCP en el puerto 22 (SSH)
+- [ ] Habilita UDP en el puerto 22
+- [ ] Muestra el estado del firewall
+
+`ufw allow 22/tcp` crea una regla de firewall que permite conexiones TCP entrantes en el puerto 22, que es el puerto predeterminado de SSH. Esto es esencial para el acceso remoto al servidor.
+:::
 
 ### Actualizaciones y Parches del Sistema
 
@@ -137,20 +121,16 @@ sudo journalctl -f
 grep "Failed password" /var/log/auth.log
 ```
 
-<BaseQuiz id="cybersecurity-logs-1" correct="A">
-  <template #question>
-    ¿Qué hace <code>tail -f /var/log/auth.log</code>?
-  </template>
-  
-  <BaseQuizOption value="A" correct>Sigue el archivo de registro de autenticación en tiempo real</BaseQuizOption>
-  <BaseQuizOption value="B">Muestra solo los intentos de inicio de sesión fallidos</BaseQuizOption>
-  <BaseQuizOption value="C">Elimina entradas de registro antiguas</BaseQuizOption>
-  <BaseQuizOption value="D">Archiva el archivo de registro</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    La bandera <code>-f</code> hace que <code>tail</code> siga el archivo, mostrando nuevas entradas de registro a medida que se escriben. Esto es útil para el monitoreo en tiempo real de eventos de autenticación e incidentes de seguridad.
-  </BaseQuizAnswer>
-</BaseQuiz>
+:::quiz cybersecurity-logs-1
+¿Qué hace `tail -f /var/log/auth.log`?
+
+- [x] Sigue el archivo de registro de autenticación en tiempo real
+- [ ] Muestra solo los intentos de inicio de sesión fallidos
+- [ ] Elimina entradas de registro antiguas
+- [ ] Archiva el archivo de registro
+
+La bandera `-f` hace que `tail` siga el archivo, mostrando nuevas entradas de registro a medida que se escriben. Esto es útil para el monitoreo en tiempo real de eventos de autenticación e incidentes de seguridad.
+:::
 
 ## Seguridad de Contraseñas y Autenticación
 
@@ -807,11 +787,11 @@ Construir una cultura organizacional consciente de la seguridad.
 
 ## Enlaces Relevantes
 
-- <router-link to="/linux">Hoja de Trucos de Linux</router-link>
-- <router-link to="/shell">Hoja de Trucos de Shell</router-link>
-- <router-link to="/kali">Hoja de Trucos de Kali Linux</router-link>
-- <router-link to="/nmap">Hoja de Trucos de Nmap</router-link>
-- <router-link to="/wireshark">Hoja de Trucos de Wireshark</router-link>
-- <router-link to="/hydra">Hoja de Trucos de Hydra</router-link>
-- <router-link to="/devops">Hoja de Trucos de DevOps</router-link>
-- <router-link to="/git">Hoja de Trucos de Git</router-link>
+- [Hoja de Trucos de Linux](./linux.md)
+- [Hoja de Trucos de Shell](./shell.md)
+- [Hoja de Trucos de Kali Linux](./kali.md)
+- [Hoja de Trucos de Nmap](./nmap.md)
+- [Hoja de Trucos de Wireshark](./wireshark.md)
+- [Hoja de Trucos de Hydra](./hydra.md)
+- [Hoja de Trucos de DevOps](./devops.md)
+- [Hoja de Trucos de Git](./git.md)

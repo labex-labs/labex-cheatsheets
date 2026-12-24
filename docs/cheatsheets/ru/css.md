@@ -1,105 +1,57 @@
 ---
+reference: syntax
 title: 'Шпаргалка по CSS | LabEx'
 description: 'Изучите CSS3 с помощью этой исчерпывающей шпаргалки. Быстрый справочник по селекторам CSS, flexbox, grid, анимации, адаптивному дизайну и современным методам стилизации для веб-разработчиков.'
 pdfUrl: '/cheatsheets/pdf/css-cheatsheet.pdf'
 ---
 
-<base-title :title="frontmatter.title" :description="frontmatter.description">
-CSS Шпаргалка
-</base-title>
+# CSS Шпаргалка
 
-<base-pdf-url :url="frontmatter.pdfUrl" />
-
-<base-disclaimer>
-<base-disclaimer-title>
-<a target="_blank" href="https://labex.io/ru/learn/css">Изучайте CSS с практическими лабораториями</a>
-</base-disclaimer-title>
-<base-disclaimer-content>
-Изучайте веб-стилизацию CSS с помощью практических лабораторий и сценариев из реального мира. LabEx предлагает комплексные курсы по CSS, охватывающие основные свойства, селекторы, методы макетирования, адаптивный дизайн и современные функции. Освойте эффективную веб-стилизацию и разработку макетов для современных рабочих процессов веб-разработки.
-</base-disclaimer-content>
-</base-disclaimer>
+> [Изучайте CSS с практическими лабораториями](https://labex.io/ru/learn/css)
+>
+> Изучайте веб-стилизацию CSS с помощью практических лабораторий и сценариев из реального мира. LabEx предлагает комплексные курсы по CSS, охватывающие основные свойства, селекторы, методы макетирования, адаптивный дизайн и современные функции. Освойте эффективную веб-стилизацию и разработку макетов для современных рабочих процессов веб-разработки.
 
 ## Синтаксис CSS и Селекторы
 
 ### Базовый Синтаксис
 
-CSS состоит из селекторов и деклараций. Селектор нацелен на HTML-элементы, а декларации устанавливают значения свойств.
-
-```css
-/* Базовый синтаксис */
-selector {
-  property: value;
-  property: value;
-}
-
-/* Пример */
-p {
-  color: red;
-  font-size: 16px;
-}
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Базовый синтаксис | `selector { property: value; property: value; }` |
+| Пример | `p { color: red; font-size: 16px; }` |
 
 ### Селекторы Элементов
 
-Нацеливание на HTML-элементы по их тегу.
-
-```css
-/* Выбрать все абзацы */
-p {
-  color: blue;
-}
-
-/* Выбрать все заголовки */
-h1 {
-  font-size: 2em;
-}
-
-/* Выбрать все ссылки */
-a {
-  text-decoration: none;
-}
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Выбрать все абзацы | `p { color: blue; }` |
+| Выбрать все заголовки | `h1 { font-size: 2em; }` |
+| Выбрать все ссылки | `a { text-decoration: none; }` |
 
 ### Селекторы Классов
 
-Нацеливание на элементы с определенным атрибутом `class`.
+| Действие | Синтаксис |
+| --- | --- |
+| Выбрать элементы с class="highlight" | `.highlight { background-color: yellow; }` |
+| Выбрать абзацы с class="intro" | `p.intro { font-weight: bold; }` |
+| Множественные классы | `.large.bold { font-size: 20px; font-weight: bold; }` |
 
-```css
-/* Выбрать элементы с class="highlight" */
-.highlight {
-  background-color: yellow;
-}
+:::quiz css-class-1
+Как выбрать элемент с классом "highlight" в CSS?
 
-/* Выбрать абзацы с class="intro" */
-p.intro {
-  font-weight: bold;
-}
+- [ ] highlight { }
+- [x] .highlight { }
+- [ ] #highlight { }
+- [ ] class="highlight" { }
 
-/* Множественные классы */
-.large.bold {
-  font-size: 20px;
-  font-weight: bold;
-}
-```
-
-<BaseQuiz id="css-class-1" correct="B">
-  <template #question>
-    Как выбрать элемент с классом "highlight" в CSS?
-  </template>
-  
-  <BaseQuizOption value="A">highlight { }</BaseQuizOption>
-  <BaseQuizOption value="B" correct>.highlight { }</BaseQuizOption>
-  <BaseQuizOption value="C">#highlight { }</BaseQuizOption>
-  <BaseQuizOption value="D">class="highlight" { }</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Селекторы классов используют точку (<code>.</code>) в качестве префикса. <code>.highlight</code> выбирает все элементы с <code>class="highlight"</code>. Селекторы ID используют <code>#</code>, а селекторы элементов не используют префикс.
-  </BaseQuizAnswer>
-</BaseQuiz>
+Селекторы классов используют точку (`.`) в качестве префикса. `.highlight` выбирает все элементы с `class="highlight"`. Селекторы ID используют `#`, а селекторы элементов не используют префикс.
+:::
 
 ### Селекторы ID
 
-Нацеливание на элементы с определенным атрибутом `id`.
+| Действие | Синтаксис |
+| --- | --- |
+| Нацеливание на элементы с определенным атрибутом id. | `#header { padding: 1rem; }` |
 
 ```css
 /* Выбрать элемент с id="header" */
@@ -115,28 +67,17 @@ p.intro {
 
 ### Селекторы Атрибутов
 
-Нацеливание на элементы с определенными атрибутами с помощью селекторов атрибутов.
-
-```css
-/* Элементы с атрибутом title */
-[title] {
-  cursor: help;
-}
-
-/* Ссылки на внешние сайты */
-a[href^='http'] {
-  color: red;
-}
-
-/* Элементы ввода типа text */
-input[type='text'] {
-  border: 1px solid #ccc;
-}
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Элементы с атрибутом title | `[title] { cursor: help; }` |
+| Ссылки на внешние сайты | `a[href^='http'] { color: red; }` |
+| Элементы ввода типа text | `input[type='text'] { border: 1px solid #ccc; }` |
 
 ### Псевдоклассы
 
-Псевдоклассы применяют CSS на основе изменений состояния и взаимодействия с пользователем.
+| Действие | Синтаксис |
+| --- | --- |
+| Псевдоклассы применяют CSS на основе изменений состояния и взаимодействия с пользователем. | `a:hover { text-decoration: underline; }` |
 
 ```css
 /* Состояния ссылок */
@@ -171,136 +112,70 @@ li:nth-child(odd) {
 
 ### Содержимое: `width` / `height`
 
-Область содержимого элемента.
-
-```css
-/* Установка размеров */
-div {
-  width: 300px;
-  height: 200px;
-}
-
-/* Адаптивное изменение размера */
-.container {
-  width: 100%;
-  max-width: 1200px;
-}
-
-/* Ограничения мин/макс */
-.box {
-  min-height: 100px;
-  max-width: 500px;
-}
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Установка размеров | `div { width: 300px; height: 200px; }` |
+| Адаптивное изменение размера | `.container { width: 100%; max-width: 1200px; }` |
+| Ограничения мин/макс | `.box { min-height: 100px; max-width: 500px; }` |
 
 ### Отступ (Padding): `padding`
 
-Пространство между содержимым и границей, внутри элемента.
+<!-- quick: padding: 12px 16px; -->
 
-```css
-/* Все стороны */
-div {
-  padding: 20px;
-}
+| Действие | Синтаксис |
+| --- | --- |
+| Все стороны | `div { padding: 20px; }` |
+| Отдельные стороны | `div { padding-top: 10px; padding-right: 15px; }` |
+| Сокращенная запись: верх, право, низ, лево | `div { padding: 10px 15px 20px 5px; }` |
 
-/* Отдельные стороны */
-div {
-  padding-top: 10px;
-  padding-right: 15px;
-}
+:::quiz css-padding-1
+Что устанавливает `padding: 10px 20px`?
 
-/* Сокращенная запись: верх, право, низ, лево */
-div {
-  padding: 10px 15px 20px 5px;
-}
-```
+- [ ] 10px сверху/снизу, 20px слева/справа
+- [ ] 10px со всех сторон
+- [x] 10px сверху/снизу, 20px слева/справа
+- [ ] 10px сверху, 20px снизу
 
-<BaseQuiz id="css-padding-1" correct="C">
-  <template #question>
-    Что устанавливает <code>padding: 10px 20px</code>?
-  </template>
-  
-  <BaseQuizOption value="A">10px сверху/снизу, 20px слева/справа</BaseQuizOption>
-  <BaseQuizOption value="B">10px со всех сторон</BaseQuizOption>
-  <BaseQuizOption value="C" correct>10px сверху/снизу, 20px слева/справа</BaseQuizOption>
-  <BaseQuizOption value="D">10px сверху, 20px снизу</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Когда указаны два значения, первое применяется к верху и низу, а второе — к левой и правой сторонам. Таким образом, <code>padding: 10px 20px</code> означает 10px вертикального отступа и 20px горизонтального отступа.
-  </BaseQuizAnswer>
-</BaseQuiz>
-```
+Когда указаны два значения, первое применяется к верху и низу, а второе — к левой и правой сторонам. Таким образом, `padding: 10px 20px` означает 10px вертикального отступа и 20px горизонтального отступа.
+:::
 
 ### Граница (Border): `border`
 
-Границы обеспечивают рамку для элементов с настраиваемыми размером, стилем и цветом.
-
-```css
-/* Сокращенная запись границы */
-div {
-  border: 2px solid #333;
-}
-
-/* Отдельные свойства */
-div {
-  border-width: 1px;
-  border-style: dashed;
-  border-color: red;
-}
-
-/* Отдельные стороны */
-div {
-  border-bottom: 3px solid blue;
-}
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Сокращенная запись границы | `div { border: 2px solid #333; }` |
+| Отдельные свойства | `div { border-width: 1px; border-style: dashed; border-color: red; }` |
+| Отдельные стороны | `div { border-bottom: 3px solid blue; }` |
 
 ### Внешний отступ (Margin): `margin`
 
-Пространство вне границы, между элементами.
+<!-- quick: margin-inline: auto; -->
 
-```css
-/* Все стороны */
-div {
-  margin: 20px;
-}
+| Действие | Синтаксис |
+| --- | --- |
+| Все стороны | `div { margin: 20px; }` |
+| Центрирование по горизонтали | `div { margin: 0 auto; }` |
+| Отдельные стороны | `div { margin-top: 30px; margin-bottom: 10px; }` |
+| Отрицательные отступы | `div { margin-left: -20px; }` |
 
-/* Центрирование по горизонтали */
-div {
-  margin: 0 auto;
-}
+:::quiz css-margin-1
+Что делает `margin: 0 auto`?
 
-/* Отдельные стороны */
-div {
-  margin-top: 30px;
-  margin-bottom: 10px;
-}
+- [ ] Удаляет все отступы
+- [ ] Добавляет одинаковые отступы со всех сторон
+- [x] Центрирует блочный элемент по горизонтали
+- [ ] Центрирует блочный элемент по вертикали
 
-/* Отрицательные отступы */
-div {
-  margin-left: -20px;
-}
-```
-
-<BaseQuiz id="css-margin-1" correct="C">
-  <template #question>
-    Что делает <code>margin: 0 auto</code>?
-  </template>
-  
-  <BaseQuizOption value="A">Удаляет все отступы</BaseQuizOption>
-  <BaseQuizOption value="B">Добавляет одинаковые отступы со всех сторон</BaseQuizOption>
-  <BaseQuizOption value="C" correct>Центрирует блочный элемент по горизонтали</BaseQuizOption>
-  <BaseQuizOption value="D">Центрирует блочный элемент по вертикали</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    <code>margin: 0 auto</code> устанавливает верхний и нижний отступы равными 0, а левый/правый отступы — auto, что центрирует блочный элемент по горизонтали внутри его контейнера.
-  </BaseQuizAnswer>
-</BaseQuiz>
+`margin: 0 auto` устанавливает верхний и нижний отступы равными 0, а левый/правый отступы — auto, что центрирует блочный элемент по горизонтали внутри его контейнера.
+:::
 
 ## Текст и Типографика
 
 ### Свойства Шрифта
 
-Управление семейством шрифтов, размером, начертанием и стилем.
+| Действие | Синтаксис |
+| --- | --- |
+| Управление семейством шрифтов, размером, начертанием и стилем. | `body { font: 1rem/1.5 system-ui, sans-serif; }` |
 
 ```css
 /* Семейство шрифтов */
@@ -333,7 +208,9 @@ span {
 
 ### Выравнивание Текста
 
-Управление позиционированием и интервалами текста.
+| Действие | Синтаксис |
+| --- | --- |
+| Управление позиционированием и интервалами текста. | `p { text-align: center; }` |
 
 ```css
 /* Горизонтальное выравнивание */
@@ -360,7 +237,9 @@ p {
 
 ### Стилизация Текста
 
-Добавление декораций и преобразований к тексту.
+| Действие | Синтаксис |
+| --- | --- |
+| Добавление декораций и преобразований к тексту. | `em { text-decoration: underline; }` |
 
 ```css
 /* Декорация текста */
@@ -387,7 +266,9 @@ h1 {
 
 ### Цвета
 
-CSS предоставляет несколько различных способов указания цветов для различных потребностей стилизации.
+| Действие | Синтаксис |
+| --- | --- |
+| CSS предоставляет несколько различных способов указания цветов для различных потребностей стилизации. | `.box { color: #285c40; background: white; }` |
 
 ```css
 /* Форматы цветов */
@@ -397,22 +278,6 @@ p {
 div {
   background-color: #ff5733;
 }
-```
-
-<BaseQuiz id="css-colors-1" correct="D">
-  <template #question>
-    Какой формат цвета CSS наиболее часто используется для веб-дизайна?
-  </template>
-  
-  <BaseQuizOption value="A">Только RGB</BaseQuizOption>
-  <BaseQuizOption value="B">Только именованные цвета</BaseQuizOption>
-  <BaseQuizOption value="C">Только HSL</BaseQuizOption>
-  <BaseQuizOption value="D" correct>Шестнадцатеричные коды (#RRGGBB) очень распространены, наряду с именованными цветами и RGB</BaseQuizOption>
-  
-  <BaseQuizAnswer>
-    Шестнадцатеричные коды цветов (#RRGGBB) широко используются, поскольку они лаконичны и их легко скопировать из инструментов дизайна. Именованные цвета и RGB/rgba также распространены. Выбор зависит от конкретного случая использования и предпочтений.
-  </BaseQuizAnswer>
-</BaseQuiz>
 span {
   color: rgb(255, 87, 51);
 }
@@ -420,12 +285,12 @@ section {
   background-color: rgba(255, 87, 51, 0.8);
 }
 
-/_ Цвета HSL _/
+/* Цвета HSL */
 header {
 background-color: hsl(200, 100%, 50%);
 }
 
-/_ Переменные CSS для цветов _/
+/* Переменные CSS для цветов */
 :root {
 --primary-color: #3498db;
 }
@@ -433,13 +298,28 @@ background-color: hsl(200, 100%, 50%);
 background-color: var(--primary-color);
 }
 
-````
+```
+
+:::quiz css-colors-1
+Какой формат цвета CSS наиболее часто используется для веб-дизайна?
+
+- [ ] Только RGB
+- [ ] Только именованные цвета
+- [ ] Только HSL
+- [x] Шестнадцатеричные коды (#RRGGBB) очень распространены, наряду с именованными цветами и RGB
+
+Шестнадцатеричные коды цветов (#RRGGBB) широко используются, поскольку они лаконичны и их легко скопировать из инструментов дизайна. Именованные цвета и RGB/rgba также распространены. Выбор зависит от конкретного случая использования и предпочтений.
+:::
 
 ## Макет Flexbox
 
 ### Свойства Контейнера Flex
 
-Свойства, применяемые к родительскому контейнеру.
+<!-- quick: display: flex; gap: 1rem; -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Свойства, применяемые к родительскому контейнеру. | `.row { display: flex; justify-content: space-between; }` |
 
 ```css
 /* Включить flexbox */
@@ -468,11 +348,13 @@ background-color: var(--primary-color);
   align-items: center;
   align-items: flex-start;
 }
-````
+```
 
 ### Свойства Элементов Flex
 
-Свойства, применяемые к дочерним элементам.
+| Действие | Синтаксис |
+| --- | --- |
+| Свойства, применяемые к дочерним элементам. | `.item { flex: 1 1 auto; }` |
 
 ```css
 /* Рост/сжатие flex */
@@ -504,39 +386,20 @@ background-color: var(--primary-color);
 
 ### Контейнер Сетки
 
-Определение структуры и свойств сетки.
+<!-- quick: grid-template-columns: repeat(3, 1fr); -->
 
-```css
-/* Включить сетку */
-.grid-container {
-  display: grid;
-}
-
-/* Определить столбцы и строки */
-.grid-container {
-  grid-template-columns: 1fr 2fr 1fr;
-  grid-template-rows: 100px auto 50px;
-}
-
-/* Промежутки сетки */
-.grid-container {
-  gap: 20px;
-  column-gap: 30px;
-  row-gap: 10px;
-}
-
-/* Именованные области сетки */
-.grid-container {
-  grid-template-areas:
-    'header header header'
-    'sidebar main main'
-    'footer footer footer';
-}
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Включить сетку | `.grid-container { display: grid; }` |
+| Определить столбцы и строки | `.grid-container { grid-template-columns: 1fr 2fr 1fr; grid-template-rows: 100px auto 50px; }` |
+| Промежутки сетки | `.grid-container { gap: 20px; column-gap: 30px; row-gap: 10px; }` |
+| Именованные области сетки | `.grid-container { grid-template-areas: 'header header header' 'sidebar main main' 'footer footer footer'; }` |
 
 ### Элементы Сетки
 
-Позиционирование и изменение размера элементов сетки.
+| Действие | Синтаксис |
+| --- | --- |
+| Позиционирование и изменение размера элементов сетки. | `.item { grid-column: 1 / 3; }` |
 
 ```css
 /* Позиционирование сетки */
@@ -572,45 +435,19 @@ background-color: var(--primary-color);
 
 ### Свойство Position
 
-Управление поведением позиционирования элементов.
-
-```css
-/* Static (по умолчанию) */
-.element {
-  position: static;
-}
-
-/* Относительное позиционирование */
-.element {
-  position: relative;
-  top: 20px;
-  left: 10px;
-}
-
-/* Абсолютное позиционирование */
-.element {
-  position: absolute;
-  top: 0;
-  right: 0;
-}
-
-/* Фиксированное позиционирование */
-.navbar {
-  position: fixed;
-  top: 0;
-  width: 100%;
-}
-
-/* Липкое позиционирование */
-.sidebar {
-  position: sticky;
-  top: 20px;
-}
-```
+| Действие | Синтаксис |
+| --- | --- |
+| Static (по умолчанию) | `.element { position: static; }` |
+| Относительное позиционирование | `.element { position: relative; top: 20px; left: 10px; }` |
+| Абсолютное позиционирование | `.element { position: absolute; top: 0; right: 0; }` |
+| Фиксированное позиционирование | `.navbar { position: fixed; top: 0; width: 100%; }` |
+| Липкое позиционирование | `.sidebar { position: sticky; top: 20px; }` |
 
 ### Z-Index и Стек
 
-Управление порядком наложения элементов друг на друга с помощью `z-index` и контекста стекирования.
+| Действие | Синтаксис |
+| --- | --- |
+| Управление порядком наложения элементов друг на друга с помощью z-index и контекста стекирования. | `.overlay { position: fixed; z-index: 10; }` |
 
 ```css
 /* Порядок наложения */
@@ -645,7 +482,11 @@ background-color: var(--primary-color);
 
 ### Медиа-запросы
 
-Применение стилей на основе характеристик устройства.
+<!-- quick: @media (width < 640px) { .nav { display: none; } } -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Применение стилей на основе характеристик устройства. | `@media (max-width: 40rem) { main { padding: 1rem; } }` |
 
 ```css
 /* Подход Mobile first */
@@ -687,7 +528,10 @@ background-color: var(--primary-color);
 
 ### Адаптивные Единицы
 
-Использование относительных единиц для гибких макетов.
+| Действие | Синтаксис |
+| --- | --- |
+| Адаптивная сетка CSS | `.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }` |
+| Адаптивный Flexbox | `.flex-container { display: flex; flex-wrap: wrap; }` |
 
 ```css
 /* Единицы области просмотра (Viewport) */
@@ -731,7 +575,9 @@ h1 {
 
 ### CSS Переходы
 
-Плавные изменения между значениями свойств.
+| Действие | Синтаксис |
+| --- | --- |
+| Плавные изменения между значениями свойств. | `button { transition: color 150ms ease; }` |
 
 ```css
 /* Базовый переход */
@@ -764,7 +610,9 @@ h1 {
 
 ### CSS Анимации
 
-Создание сложных анимаций с помощью ключевых кадров.
+| Действие | Синтаксис |
+| --- | --- |
+| Создание сложных анимаций с помощью ключевых кадров. | `@keyframes fade { from { opacity: 0; } to { opacity: 1; } }` |
 
 ```css
 /* Определение ключевых кадров */
@@ -813,7 +661,13 @@ h1 {
 
 ### Переменные CSS
 
-Определение и использование пользовательских свойств для согласованной тематизации.
+<!-- quick: color: var(--ink, #222); -->
+
+| Действие | Синтаксис |
+| --- | --- |
+| Использование переменных | `.button { background-color: var(--primary-color); border-radius: var(--border-radius); }` |
+| Значения по умолчанию (Fallback) | `.text { color: var(--text-color, #333); }` |
+| Локальные переменные | `.card { --card-padding: 20px; padding: var(--card-padding); }` |
 
 ```css
 /* Определение переменных */
@@ -844,7 +698,11 @@ h1 {
 
 ### Функции CSS
 
-CSS имеет ряд встроенных функций для вычислений и динамических значений.
+| Действие | Синтаксис |
+| --- | --- |
+| Функция Calc | `.container { width: calc(100% - 40px); height: calc(100vh - 60px); }` |
+| Функции Min/Max | `.responsive { width: min(90%, 1200px); font-size: max(16px, 1.2vw); height: clamp(200px, 50vh, 400px); }` |
+| Цветовые функции | `.element { background-color: hsl(200, 50%, 50%); color: rgb(255, 87, 51); }` |
 
 ```css
 /* Функция Calc */
@@ -882,7 +740,9 @@ CSS имеет ряд встроенных функций для вычисле�
 
 ### Организация CSS
 
-Структурирование вашего CSS для удобства сопровождения.
+| Действие | Синтаксис |
+| --- | --- |
+| Структурирование вашего CSS для удобства сопровождения. | `.card__title { font-weight: 600; }` |
 
 ```css
 /* Использование осмысленных имен классов */
@@ -927,7 +787,13 @@ CSS имеет ряд встроенных функций для вычисле�
 
 ### Производительность и Оптимизация
 
-Написание эффективного CSS для лучшей производительности.
+| Действие | Синтаксис |
+| --- | --- |
+| Плохо | `.header .nav ul li a { }` |
+| Хорошо | `.nav-link { }` |
+| Плохо | `body div.container > p { }` |
+| Хорошо | `.content-text { }` |
+| Группировка префиксов вендоров | `.element { -webkit-border-radius: 5px; -moz-border-radius: 5px; border-radius: 5px; }` |
 
 ```css
 /* Избегайте глубокой вложенности */
@@ -967,7 +833,9 @@ body div.container > p {
 
 ### Инструменты Разработчика Браузера
 
-Просмотр и изменение CSS в реальном времени.
+| Действие | Синтаксис |
+| --- | --- |
+| Просмотр и изменение CSS в реальном времени. | `getComputedStyle(document.body).color` |
 
 ```css
 /* Общие шаги отладки */
@@ -980,7 +848,10 @@ body div.container > p {
 
 ### Распространенные Проблемы CSS
 
-Устранение неполадок с часто встречающимися проблемами.
+| Действие | Синтаксис |
+| --- | --- |
+| Очистка float | `.clearfix::after { content: ''; display: table; clear: both; }` |
+| Убедитесь, что элементы позиционированы для работы z-index | `.element { position: relative; z-index: 1; }` |
 
 ```css
 /* Проблемы модели блока */
@@ -1005,7 +876,9 @@ body div.container > p {
 
 ### Валидация CSS
 
-Убедитесь, что ваш CSS соответствует стандартам и лучшим практикам.
+| Действие | Синтаксис |
+| --- | --- |
+| Убедитесь, что ваш CSS соответствует стандартам и лучшим практикам. | `npx stylelint "**/*.css"` |
 
 ```css
 /* Используйте валидаторы CSS */
@@ -1031,7 +904,9 @@ body div.container > p {
 
 ### Препроцессоры CSS
 
-Расширение CSS переменными, вложенностью и функциями.
+| Действие | Синтаксис |
+| --- | --- |
+| Расширение CSS переменными, вложенностью и функциями. | `$accent: teal;` |
 
 ```scss
 /* Пример SCSS/Sass */
@@ -1063,7 +938,9 @@ $border-radius: 8px;
 
 ### CSS-in-JS и Современные Инструменты
 
-Современные подходы к стилизации в веб-приложениях.
+| Действие | Синтаксис |
+| --- | --- |
+| Современные подходы к стилизации в веб-приложениях. | `const styles = { color: 'teal' }` |
 
 ```css
 /* Плагины PostCSS */
@@ -1092,7 +969,7 @@ const Button = styled.button`
 
 ## Связанные Ссылки
 
-- <router-link to="/html">HTML Шпаргалка</router-link>
-- <router-link to="/javascript">JavaScript Шпаргалка</router-link>
-- <router-link to="/react">React Шпаргалка</router-link>
-- <router-link to="/web-development">Шпаргалка по Веб-Разработке</router-link>
+- [HTML Шпаргалка](./html.md)
+- [JavaScript Шпаргалка](./javascript.md)
+- [React Шпаргалка](./react.md)
+- [Шпаргалка по Веб-Разработке](./web-development.md)
