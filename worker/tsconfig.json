@@ -10,5 +10,6 @@
     "types": [],
     "lib": ["ESNext"]
   },
-  "include": ["*.ts", ".cloudflare/types/index.d.ts"]
+  "include": ["*.ts", ".cloudflare/types/index.d.ts"],
+  "exclude": ["wrangler.config.ts"]
 }
