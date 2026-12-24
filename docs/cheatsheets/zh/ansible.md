@@ -692,4 +692,4 @@ task_output_limit = 20
 - [DevOps 速查表](./devops.md)
 - [Docker 速查表](./docker.md)
 - [Kubernetes 速查表](./kubernetes.md)
-- [Python 速查表](./python.md)
+- [Python 速查表](https://labex.io/pythoncheatsheet/zh)

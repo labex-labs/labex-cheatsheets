@@ -649,7 +649,7 @@ git read-tree -m -u HEAD
 - [Справочник Docker](./docker.md)
 - [Справочник Kubernetes](./kubernetes.md)
 - [Справочник Ansible](./ansible.md)
-- [Справочник Python](./python.md)
+- [Справочник Python](https://labex.io/pythoncheatsheet/ru)
 - [Справочник JavaScript](./javascript.md)
 - [Шпаргалка по Markdown](./markdown.md)
 - [Шпаргалка по Claude Code](./claude-code.md)

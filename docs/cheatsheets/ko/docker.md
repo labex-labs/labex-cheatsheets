@@ -720,4 +720,4 @@ CMD ["node", "server.js"]
 - [Ansible 치트 시트](./ansible.md)
 - [Git 치트 시트](./git.md)
 - [Red Hat Enterprise Linux 치트 시트](./rhel.md)
-- [Python 치트 시트](./python.md)
+- [Python 치트 시트](https://labex.io/pythoncheatsheet/ko)

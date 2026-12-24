@@ -692,4 +692,4 @@ task_output_limit = 20
 - [Feuille de triche DevOps](./devops.md)
 - [Feuille de triche Docker](./docker.md)
 - [Feuille de triche Kubernetes](./kubernetes.md)
-- [Feuille de triche Python](./python.md)
+- [Feuille de triche Python](https://labex.io/pythoncheatsheet/fr)

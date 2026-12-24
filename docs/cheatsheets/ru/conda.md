@@ -133,6 +133,6 @@ pdfUrl: '/cheatsheets/pdf/conda-cheatsheet.pdf'
 
 [Conda справочник](https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-environments.html)
 
-- [Шпаргалка по Python](./python.md)
+- [Шпаргалка по Python](https://labex.io/pythoncheatsheet/ru)
 - [Шпаргалка по Data Science](./datascience.md)
 - [Шпаргалка по NumPy](./numpy.md)

@@ -692,4 +692,4 @@ task_output_limit = 20
 - [DevOps 치트 시트](./devops.md)
 - [Docker 치트 시트](./docker.md)
 - [Kubernetes 치트 시트](./kubernetes.md)
-- [Python 치트 시트](./python.md)
+- [Python 치트 시트](https://labex.io/pythoncheatsheet/ko)

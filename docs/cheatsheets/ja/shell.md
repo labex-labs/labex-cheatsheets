@@ -725,6 +725,6 @@ dpkg -l | grep package_name
 - [Kubernetes チートシート](./kubernetes.md)
 - [Ansible チートシート](./ansible.md)
 - [DevOps チートシート](./devops.md)
-- [Python チートシート](./python.md)
+- [Python チートシート](https://labex.io/pythoncheatsheet/ja)
 - [PowerShell コマンドチートシート](./powershell.md)
 - [jq チートシート](./jq.md)

@@ -878,7 +878,7 @@ import cross_val_score
 
 ## 相关链接
 
-- [Python 速查表](./python.md)
+- [Python 速查表](https://labex.io/pythoncheatsheet/zh)
 - [Pandas 速查表](./pandas.md)
 - [NumPy 速查表](./numpy.md)
 - [Matplotlib 速查表](./matplotlib.md)

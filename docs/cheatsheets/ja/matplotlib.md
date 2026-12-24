@@ -880,7 +880,7 @@ import matplotlib.pyplot as plt
 
 ## 関連リンク
 
-- [Python チートシート](./python.md)
+- [Python チートシート](https://labex.io/pythoncheatsheet/ja)
 - [NumPy チートシート](./numpy.md)
 - [Pandas チートシート](./pandas.md)
 - [scikit-learn チートシート](./sklearn.md)

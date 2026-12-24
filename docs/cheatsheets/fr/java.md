@@ -1040,7 +1040,7 @@ public class ResourceManagement {
 
 ## Liens Pertinents
 
-- [Python Cheat Sheet](./python.md)
+- [Python Cheat Sheet](https://labex.io/pythoncheatsheet/fr)
 - [JavaScript Cheat Sheet](./javascript.md)
 - [C++ Cheat Sheet](./cpp.md)
 - [Go Cheat Sheet](./golang.md)

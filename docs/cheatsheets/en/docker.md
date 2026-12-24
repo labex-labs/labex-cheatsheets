@@ -732,4 +732,4 @@ CMD ["node", "server.js"]
 - [Ansible Cheat Sheet](./ansible.md)
 - [Git Commands Cheat Sheet](./git.md)
 - [Red Hat Enterprise Linux Cheat Sheet](./rhel.md)
-- [Python Cheat Sheet](./python.md)
+- [Python Cheat Sheet](https://labex.io/pythoncheatsheet/)

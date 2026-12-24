@@ -3,6 +3,13 @@ export const API_PATH = `${SITE_PATH}/api`
 export const SUPPORTED_LOCALES = ['en', 'zh', 'es', 'fr', 'de', 'ja', 'ru', 'ko', 'pt'] as const
 export type Locale = typeof SUPPORTED_LOCALES[number]
 
+export const pythonPath = (lang: Locale) => '/pythoncheatsheet/' + (lang === 'en' ? '' : lang)
+
+// These paths used to be pages in this collection. The Python Worker owns their replacements.
+export const pythonRedirects = new Map(SUPPORTED_LOCALES.map(lang => [
+  SITE_PATH + (lang === 'en' ? '' : '/' + lang) + '/python', pythonPath(lang),
+]))
+
 // Accept a bare host or a URL that already includes the mount path.
 export function siteBaseUrl(host = 'labex.io'): string {
   const url = new URL(host.includes('://') ? host : `https://${host || 'labex.io'}`)

@@ -133,6 +133,6 @@ pdfUrl: '/cheatsheets/pdf/conda-cheatsheet.pdf'
 
 [Conda リファレンス](https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-environments.html)
 
-- [Python チートシート](./python.md)
+- [Python チートシート](https://labex.io/pythoncheatsheet/ja)
 - [データサイエンス チートシート](./datascience.md)
 - [NumPy チートシート](./numpy.md)

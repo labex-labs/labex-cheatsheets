@@ -754,7 +754,7 @@ def data_quality_report(df):
 
 ## Liens pertinents
 
-- [Feuille de triche Python](./python.md)
+- [Feuille de triche Python](https://labex.io/pythoncheatsheet/fr)
 - [Feuille de triche Pandas](./pandas.md)
 - [Feuille de triche NumPy](./numpy.md)
 - [Feuille de triche Matplotlib](./matplotlib.md)

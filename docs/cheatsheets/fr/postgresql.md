@@ -782,6 +782,6 @@ SELECT * FROM utilisateurs;
 - [Feuille de triche SQLite](./sqlite.md)
 - [Feuille de triche MongoDB](./mongodb.md)
 - [Feuille de triche Redis](./redis.md)
-- [Feuille de triche Python](./python.md)
+- [Feuille de triche Python](https://labex.io/pythoncheatsheet/fr)
 - [Feuille de triche JavaScript](./javascript.md)
 - [Feuille de triche DevOps](./devops.md)

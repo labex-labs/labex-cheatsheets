@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { afterEach, expect, it, vi } from 'vitest'
 import worker from './index'
+import { SUPPORTED_LOCALES } from '../shared/site'
 
 function fixture() {
   const data = new Map<string, string>()
@@ -58,4 +59,25 @@ it('uses the authenticated identity and shares progress across translations', as
   expect(await status.json()).toMatchObject({ userId: 42, completed: true })
   expect(status.headers.get('Cache-Control')).toContain('no-store')
   expect(lookup).toHaveBeenCalledTimes(1)
+})
+
+it.each(SUPPORTED_LOCALES)('permanently redirects legacy %s Python URLs in one hop', async lang => {
+  const { request, assets } = fixture()
+  const locale = lang === 'en' ? '' : lang
+  const from = (locale ? '/' + locale : '') + '/python'
+  const query = '?ref=old%20bookmark&topic=lists&topic=sets'
+  for (const suffix of ['', '/', '.html', '/index.html']) {
+    const response = await request(from + suffix + query)
+    expect(response.status).toBe(301)
+    expect(response.headers.get('Location')).toBe('https://labex.io/pythoncheatsheet/' + locale + query)
+  }
+  expect(assets).not.toHaveBeenCalled()
+})
+
+it('leaves the Python PDF and unrelated paths on the asset binding', async () => {
+  const { request, assets } = fixture()
+  for (const path of ['/pdf/python-cheatsheet.pdf', '/python-other', '/python/other', '/xx/python']) {
+    expect(await (await request(path)).text()).toBe('static page')
+  }
+  expect(assets).toHaveBeenCalledTimes(4)
 })

@@ -1040,7 +1040,7 @@ public class ResourceManagement {
 
 ## Соответствующие ссылки
 
-- [Шпаргалка по Python](./python.md)
+- [Шпаргалка по Python](https://labex.io/pythoncheatsheet/ru)
 - [Шпаргалка по JavaScript](./javascript.md)
 - [Шпаргалка по C++](./cpp.md)
 - [Шпаргалка по Go](./golang.md)

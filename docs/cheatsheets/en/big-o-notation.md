@@ -150,6 +150,6 @@ Tightest time bound if each constant-time step halves n until 1?
 
 [Big O Notation reference](https://xlinux.nist.gov/dads/HTML/bigOnotation.html)
 
-- [Python Cheat Sheet](./python.md)
+- [Python Cheat Sheet](https://labex.io/pythoncheatsheet/)
 - [Java Cheat Sheet](./java.md)
 - [Rust Cheat Sheet](./rust.md)

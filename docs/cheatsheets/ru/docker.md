@@ -733,4 +733,4 @@ CMD ["node", "server.js"]
 - [Шпаргалка по Ansible](./ansible.md)
 - [Шпаргалка по Git](./git.md)
 - [Шпаргалка по Red Hat Enterprise Linux](./rhel.md)
-- [Шпаргалка по Python](./python.md)
+- [Шпаргалка по Python](https://labex.io/pythoncheatsheet/ru)

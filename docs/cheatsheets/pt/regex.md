@@ -155,7 +155,7 @@ while (m.find()) System.out.println(m.group());
 
 [Regex referência](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Cheatsheet)
 
-- [Folha de Dicas Python](./python.md)
+- [Folha de Dicas Python](https://labex.io/pythoncheatsheet/pt)
 - [Folha de Dicas de JavaScript](./javascript.md)
 - [Folha de consulta de comandos Bash](./shell.md)
 - [Guia rápido de jq](./jq.md)

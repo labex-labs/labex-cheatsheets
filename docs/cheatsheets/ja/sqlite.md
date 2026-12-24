@@ -820,6 +820,6 @@ $stmt = $pdo->query('SELECT * FROM users');
 - [PostgreSQL チートシート](./postgresql.md)
 - [MongoDB チートシート](./mongodb.md)
 - [Redis チートシート](./redis.md)
-- [Python チートシート](./python.md)
+- [Python チートシート](https://labex.io/pythoncheatsheet/ja)
 - [JavaScript チートシート](./javascript.md)
 - [DevOps チートシート](./devops.md)

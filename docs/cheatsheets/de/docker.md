@@ -721,4 +721,4 @@ CMD ["node", "server.js"]
 - [Ansible Spickzettel](./ansible.md)
 - [Git Spickzettel](./git.md)
 - [Red Hat Enterprise Linux Spickzettel](./rhel.md)
-- [Python Spickzettel](./python.md)
+- [Python Spickzettel](https://labex.io/pythoncheatsheet/de)

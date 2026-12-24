@@ -794,7 +794,7 @@ import matplotlib.pyplot as plt
 
 ## Links Relevantes
 
-- [Folha de Dicas Python](./python.md)
+- [Folha de Dicas Python](https://labex.io/pythoncheatsheet/pt)
 - [Folha de Dicas NumPy](./numpy.md)
 - [Folha de Dicas Pandas](./pandas.md)
 - [Folha de Dicas scikit-learn](./sklearn.md)

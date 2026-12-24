@@ -1118,7 +1118,7 @@ go clean -cache
 - [DevOps Cheat Sheet](./devops.md)
 - [Docker Cheat Sheet](./docker.md)
 - [Kubernetes Cheat Sheet](./kubernetes.md)
-- [Python Cheat Sheet](./python.md)
+- [Python Cheat Sheet](https://labex.io/pythoncheatsheet/ru)
 - [JavaScript Cheat Sheet](./javascript.md)
 - [Java Cheat Sheet](./java.md)
 - [Шпаргалка по Rust](./rust.md)

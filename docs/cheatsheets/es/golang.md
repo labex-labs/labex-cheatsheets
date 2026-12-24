@@ -1118,7 +1118,7 @@ go clean -cache
 - [Hoja de Trucos de DevOps](./devops.md)
 - [Hoja de Trucos de Docker](./docker.md)
 - [Hoja de Trucos de Kubernetes](./kubernetes.md)
-- [Hoja de Trucos de Python](./python.md)
+- [Hoja de Trucos de Python](https://labex.io/pythoncheatsheet/es)
 - [Hoja de Trucos de JavaScript](./javascript.md)
 - [Hoja de Trucos de Java](./java.md)
 - [Guía rápida de Rust](./rust.md)

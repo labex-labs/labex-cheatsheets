@@ -884,7 +884,7 @@ dans la boucle CV
 
 ## Liens Pertinents
 
-- [Cheat Sheet Python](./python.md)
+- [Cheat Sheet Python](https://labex.io/pythoncheatsheet/fr)
 - [Cheat Sheet Pandas](./pandas.md)
 - [Cheat Sheet NumPy](./numpy.md)
 - [Cheat Sheet Matplotlib](./matplotlib.md)

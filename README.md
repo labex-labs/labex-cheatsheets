@@ -16,7 +16,7 @@ or command. Select the `#` beside a heading to share a link to that section.
 | --- | --- |
 | Linux & Shell | [Linux (Ubuntu)](https://labex.io/cheatsheets/linux) · [Bash](https://labex.io/cheatsheets/shell) · [PowerShell commands](https://labex.io/cheatsheets/powershell) · [jq](https://labex.io/cheatsheets/jq) · [tmux](https://labex.io/cheatsheets/tmux) · [Vim](https://labex.io/cheatsheets/vim) · [Neovim](https://labex.io/cheatsheets/neovim) · [Red Hat Enterprise Linux](https://labex.io/cheatsheets/rhel) |
 | DevOps & Git | [DevOps](https://labex.io/cheatsheets/devops) · [Git](https://labex.io/cheatsheets/git) · [Claude Code](https://labex.io/cheatsheets/claude-code) · [Docker](https://labex.io/cheatsheets/docker) · [Kubernetes](https://labex.io/cheatsheets/kubernetes) · [Ansible](https://labex.io/cheatsheets/ansible) · [Jenkins](https://labex.io/cheatsheets/jenkins) |
-| Programming | [Python](https://labex.io/cheatsheets/python) · [JavaScript](https://labex.io/cheatsheets/javascript) · [Regular expressions (Regex)](https://labex.io/cheatsheets/regex) · [Java](https://labex.io/cheatsheets/java) · [Go (Golang)](https://labex.io/cheatsheets/golang) · [C](https://labex.io/cheatsheets/c-programming) · [C++](https://labex.io/cheatsheets/cpp) · [GDB](https://labex.io/cheatsheets/gdb) · [Rust](https://labex.io/cheatsheets/rust) · [Big O Notation](https://labex.io/cheatsheets/big-o-notation) |
+| Programming | [Python](https://labex.io/pythoncheatsheet/) · [JavaScript](https://labex.io/cheatsheets/javascript) · [Regular expressions (Regex)](https://labex.io/cheatsheets/regex) · [Java](https://labex.io/cheatsheets/java) · [Go (Golang)](https://labex.io/cheatsheets/golang) · [C](https://labex.io/cheatsheets/c-programming) · [C++](https://labex.io/cheatsheets/cpp) · [GDB](https://labex.io/cheatsheets/gdb) · [Rust](https://labex.io/cheatsheets/rust) · [Big O Notation](https://labex.io/cheatsheets/big-o-notation) |
 | Databases | [SQL](https://labex.io/cheatsheets/database) · [MySQL](https://labex.io/cheatsheets/mysql) · [PostgreSQL](https://labex.io/cheatsheets/postgresql) · [SQLite](https://labex.io/cheatsheets/sqlite) · [MongoDB](https://labex.io/cheatsheets/mongodb) · [Redis](https://labex.io/cheatsheets/redis) |
 | Web Development | [Web Development](https://labex.io/cheatsheets/web-development) · [HTML](https://labex.io/cheatsheets/html) · [Markdown](https://labex.io/cheatsheets/markdown) · [CSS](https://labex.io/cheatsheets/css) · [React](https://labex.io/cheatsheets/react) |
 | Data Science | [Data Science](https://labex.io/cheatsheets/datascience) · [Conda](https://labex.io/cheatsheets/conda) · [NumPy](https://labex.io/cheatsheets/numpy) · [Pandas](https://labex.io/cheatsheets/pandas) · [Matplotlib](https://labex.io/cheatsheets/matplotlib) · [scikit-learn](https://labex.io/cheatsheets/sklearn) |
@@ -81,8 +81,10 @@ replacing files. Review page breaks and links, then include the updated
 downloads with your changes.
 
 The renderer reads headings, descriptions and fenced examples from the
-English Markdown. The Python web page links to a separate reference, so
-[its print source](scripts/pdf/python.md) lives with the renderer.
+English Markdown. The [Python reference](https://labex.io/pythoncheatsheet/) is maintained in
+[its own repository](https://github.com/labex-labs/python-cheatsheet).
+Its [nine-page PDF](public/pdf/python-cheatsheet.pdf) and
+[print source](scripts/pdf/python.md) stay in this collection.
 
 ## Configuration
 

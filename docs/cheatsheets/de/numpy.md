@@ -703,7 +703,7 @@ people['age']
 
 ## Relevante Links
 
-- [Python Spickzettel](./python.md)
+- [Python Spickzettel](https://labex.io/pythoncheatsheet/de)
 - [Pandas Spickzettel](./pandas.md)
 - [Matplotlib Spickzettel](./matplotlib.md)
 - [scikit-learn Spickzettel](./sklearn.md)

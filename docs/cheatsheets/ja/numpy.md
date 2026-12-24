@@ -709,7 +709,7 @@ people['age']
 
 ## 関連リンク
 
-- [Python チートシート](./python.md)
+- [Python チートシート](https://labex.io/pythoncheatsheet/ja)
 - [Pandas チートシート](./pandas.md)
 - [Matplotlib チートシート](./matplotlib.md)
 - [scikit-learn チートシート](./sklearn.md)

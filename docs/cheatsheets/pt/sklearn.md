@@ -884,7 +884,7 @@ feito dentro do loop CV
 
 ## Links Relevantes
 
-- [Python Cheat Sheet](./python.md)
+- [Python Cheat Sheet](https://labex.io/pythoncheatsheet/pt)
 - [Pandas Cheat Sheet](./pandas.md)
 - [NumPy Cheat Sheet](./numpy.md)
 - [Matplotlib Cheat Sheet](./matplotlib.md)

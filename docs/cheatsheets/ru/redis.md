@@ -556,6 +556,6 @@ SINTER user:123:friends user:456:friends
 - [Шпаргалка по PostgreSQL](./postgresql.md)
 - [Шпаргалка по MongoDB](./mongodb.md)
 - [Шпаргалка по SQLite](./sqlite.md)
-- [Шпаргалка по Python](./python.md)
+- [Шпаргалка по Python](https://labex.io/pythoncheatsheet/ru)
 - [Шпаргалка по JavaScript](./javascript.md)
 - [Шпаргалка по DevOps](./devops.md)

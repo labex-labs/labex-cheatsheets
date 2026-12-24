@@ -762,4 +762,4 @@ curl -H "Content-Type: application/json" \
 - [Feuille de triche Kubernetes](./kubernetes.md)
 - [Feuille de triche Ansible](./ansible.md)
 - [Feuille de triche Jenkins](./jenkins.md)
-- [Feuille de triche Python](./python.md)
+- [Feuille de triche Python](https://labex.io/pythoncheatsheet/fr)

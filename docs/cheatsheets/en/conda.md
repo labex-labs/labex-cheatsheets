@@ -133,6 +133,6 @@ Which export option omits automatically resolved dependencies?
 
 [Conda reference](https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-environments.html)
 
-- [Python Cheat Sheet](./python.md)
+- [Python Cheat Sheet](https://labex.io/pythoncheatsheet/)
 - [Data Science Cheat Sheet](./datascience.md)
 - [NumPy Cheat Sheet](./numpy.md)

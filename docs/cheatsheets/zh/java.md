@@ -1040,7 +1040,7 @@ public class ResourceManagement {
 
 ## 相关链接
 
-- [Python 速查表](./python.md)
+- [Python 速查表](https://labex.io/pythoncheatsheet/zh)
 - [JavaScript 速查表](./javascript.md)
 - [C++ 速查表](./cpp.md)
 - [Go 速查表](./golang.md)

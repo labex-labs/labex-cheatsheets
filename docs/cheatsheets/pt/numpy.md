@@ -703,7 +703,7 @@ people['age']
 
 ## Links Relevantes
 
-- [Python Cheat Sheet](./python.md)
+- [Python Cheat Sheet](https://labex.io/pythoncheatsheet/pt)
 - [Pandas Cheat Sheet](./pandas.md)
 - [Matplotlib Cheat Sheet](./matplotlib.md)
 - [scikit-learn Cheat Sheet](./sklearn.md)

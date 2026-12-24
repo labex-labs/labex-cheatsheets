@@ -1,5 +1,6 @@
 {
   "sidebar": {
+    "python": "Python Spickzettel",
     "all": "Alle Spickzettel",
     "categories": {
       "linux": "Linux und Shell",

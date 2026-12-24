@@ -757,7 +757,7 @@ def data_quality_report(df):
 
 ## Enlaces Relevantes
 
-- [Hoja de Trucos de Python](./python.md)
+- [Hoja de Trucos de Python](https://labex.io/pythoncheatsheet/es)
 - [Hoja de Trucos de Pandas](./pandas.md)
 - [Hoja de Trucos de NumPy](./numpy.md)
 - [Hoja de Trucos de Matplotlib](./matplotlib.md)

@@ -880,7 +880,7 @@ import matplotlib.pyplot as plt
 
 ## 相关链接
 
-- [Python 速查表](./python.md)
+- [Python 速查表](https://labex.io/pythoncheatsheet/zh)
 - [NumPy 速查表](./numpy.md)
 - [Pandas 速查表](./pandas.md)
 - [scikit-learn 速查表](./sklearn.md)

@@ -99,7 +99,6 @@ it.each([
   ['linux', 'uname -a'],
   ['tmux', 'Ctrl+b %'],
   ['zh/react', 'const Welcome = ({ name }) => <h1>Hello, {name}!</h1>'],
-  ['python', 'items[:2]'],
   ['vim', 'Ctrl-w h'],
   ['vim', '`a'],
   ['javascript', 'const message = `Hello, ${user.name}!`'],
@@ -123,6 +122,7 @@ it('finds topics, commands, and translated tasks without dropping punctuation', 
   const first = (input: string) => searchIndex(index, input, '/cheatsheets/zh/devops')[0]?.url
   expect(first('  Git  ')).toBe('/cheatsheets/zh/git')
   expect(first('k8s')).toBe('/cheatsheets/zh/kubernetes')
+  expect(first('Python 速查表')).toBe('/pythoncheatsheet/zh')
   expect(first('JS')).toBe('/cheatsheets/zh/javascript')
   expect(first('sql')).toBe('/cheatsheets/zh/database')
   expect(first('C++')).toBe('/cheatsheets/zh/cpp')
@@ -135,6 +135,7 @@ it('finds topics, commands, and translated tasks without dropping punctuation', 
 it('finds tmux by topic and jumps to commands written with hyphens', () => {
   const index = JSON.parse(readFileSync('dist/search/en.json', 'utf8'))
   const first = (query: string) => searchIndex(index, query, '/cheatsheets/')[0]?.url
+  expect(first('python cheat sheet')).toBe('/pythoncheatsheet/')
   expect(first('tmux cheatsheet')).toBe('/cheatsheets/tmux')
   expect(first('tmux cheat sheet')).toBe('/cheatsheets/tmux')
   expect(first('tmux split-window')).toMatch(/^\/cheatsheets\/tmux#split-/)

@@ -1040,7 +1040,7 @@ public class ResourceManagement {
 
 ## 관련 링크
 
-- [Python 치트 시트](./python.md)
+- [Python 치트 시트](https://labex.io/pythoncheatsheet/ko)
 - [JavaScript 치트 시트](./javascript.md)
 - [C++ 치트 시트](./cpp.md)
 - [Go 치트 시트](./golang.md)

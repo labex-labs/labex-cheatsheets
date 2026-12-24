@@ -747,6 +747,6 @@ SELECT * FROM users;
 - [SQLite Spickzettel](./sqlite.md)
 - [MongoDB Spickzettel](./mongodb.md)
 - [Redis Spickzettel](./redis.md)
-- [Python Spickzettel](./python.md)
+- [Python Spickzettel](https://labex.io/pythoncheatsheet/de)
 - [JavaScript Spickzettel](./javascript.md)
 - [DevOps Spickzettel](./devops.md)

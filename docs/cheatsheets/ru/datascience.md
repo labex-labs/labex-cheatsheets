@@ -757,7 +757,7 @@ def data_quality_report(df):
 
 ## Соответствующие ссылки
 
-- [Шпаргалка по Python](./python.md)
+- [Шпаргалка по Python](https://labex.io/pythoncheatsheet/ru)
 - [Шпаргалка по Pandas](./pandas.md)
 - [Шпаргалка по NumPy](./numpy.md)
 - [Шпаргалка по Matplotlib](./matplotlib.md)

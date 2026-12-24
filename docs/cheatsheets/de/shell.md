@@ -725,6 +725,6 @@ dpkg -l | grep paket_name
 - [Kubernetes Spickzettel](./kubernetes.md)
 - [Ansible Spickzettel](./ansible.md)
 - [DevOps Spickzettel](./devops.md)
-- [Python Spickzettel](./python.md)
+- [Python Spickzettel](https://labex.io/pythoncheatsheet/de)
 - [PowerShell-Befehle Spickzettel](./powershell.md)
 - [jq Spickzettel](./jq.md)

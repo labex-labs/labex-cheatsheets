@@ -757,7 +757,7 @@ def data_quality_report(df):
 
 ## Links Relevantes
 
-- [Folha de Dicas de Python](./python.md)
+- [Folha de Dicas de Python](https://labex.io/pythoncheatsheet/pt)
 - [Folha de Dicas de Pandas](./pandas.md)
 - [Folha de Dicas de NumPy](./numpy.md)
 - [Folha de Dicas de Matplotlib](./matplotlib.md)

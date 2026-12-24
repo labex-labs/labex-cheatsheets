@@ -1040,7 +1040,7 @@ public class ResourceManagement {
 
 ## Relevante Links
 
-- [Python Spickzettel](./python.md)
+- [Python Spickzettel](https://labex.io/pythoncheatsheet/de)
 - [JavaScript Spickzettel](./javascript.md)
 - [C++ Spickzettel](./cpp.md)
 - [Go Spickzettel](./golang.md)

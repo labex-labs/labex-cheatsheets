@@ -649,7 +649,7 @@ git read-tree -m -u HEAD
 - [Docker 치트 시트](./docker.md)
 - [Kubernetes 치트 시트](./kubernetes.md)
 - [Ansible 치트 시트](./ansible.md)
-- [Python 치트 시트](./python.md)
+- [Python 치트 시트](https://labex.io/pythoncheatsheet/ko)
 - [JavaScript 치트 시트](./javascript.md)
 - [Markdown 치트 시트](./markdown.md)
 - [Claude Code 치트 시트](./claude-code.md)

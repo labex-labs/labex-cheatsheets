@@ -725,6 +725,6 @@ dpkg -l | grep package_name
 - [Kubernetes 速查表](./kubernetes.md)
 - [Ansible 速查表](./ansible.md)
 - [DevOps 速查表](./devops.md)
-- [Python 速查表](./python.md)
+- [Python 速查表](https://labex.io/pythoncheatsheet/zh)
 - [PowerShell 命令速查表](./powershell.md)
 - [jq 速查表](./jq.md)

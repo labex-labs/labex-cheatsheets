@@ -1118,7 +1118,7 @@ go clean -cache
 - [DevOps Spickzettel](./devops.md)
 - [Docker Spickzettel](./docker.md)
 - [Kubernetes Spickzettel](./kubernetes.md)
-- [Python Spickzettel](./python.md)
+- [Python Spickzettel](https://labex.io/pythoncheatsheet/de)
 - [JavaScript Spickzettel](./javascript.md)
 - [Java Spickzettel](./java.md)
 - [Rust Spickzettel](./rust.md)

@@ -762,4 +762,4 @@ curl -H "Content-Type: application/json" \
 - [Шпаргалка по Kubernetes](./kubernetes.md)
 - [Шпаргалка по Ansible](./ansible.md)
 - [Шпаргалка по Jenkins](./jenkins.md)
-- [Шпаргалка по Python](./python.md)
+- [Шпаргалка по Python](https://labex.io/pythoncheatsheet/ru)

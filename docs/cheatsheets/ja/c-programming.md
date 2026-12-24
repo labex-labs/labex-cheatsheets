@@ -951,7 +951,7 @@ double calculate_area(double radius) {
 
 - [C++ チートシート](./cpp.md)
 - [Java チートシート](./java.md)
-- [Python チートシート](./python.md)
+- [Python チートシート](https://labex.io/pythoncheatsheet/ja)
 - [JavaScript チートシート](./javascript.md)
 - [Golang チートシート](./golang.md)
 - [Linux チートシート](./linux.md)

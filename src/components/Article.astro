@@ -12,12 +12,11 @@ import Home from './Home.astro'
 import Prose from './Prose.astro'
 interface Props {
   lang: Locale
-  topic: string
   label: string
   sheet?: ReturnType<typeof renderSheet>
   toc: { id: string; title: string }[]
 }
-const { lang, topic, label, sheet, toc } = Astro.props
+const { lang, label, sheet, toc } = Astro.props
 const t = translations(lang)
 const resource = sheet?.resource
 const practice = resource?.url.startsWith('https://labex.io/') && resource.url.includes('/learn/')
@@ -30,9 +29,7 @@ const practice = resource?.url.startsWith('https://labex.io/') && resource.url.i
       <span aria-current="page">{label}</span>
     </nav>
     <h1 class="display-title sheet-title">{sheet.heading}</h1>
-    <p class="description">
-      {topic === 'python' ? <Fragment set:html={sheet.description} /> : sheet.meta.description}
-    </p>
+    <p class="description">{sheet.meta.description}</p>
     <div class="article-tools">
       {sheet.meta.pdfUrl && (
         <a href={sheet.meta.pdfUrl} download target="_blank" rel="noopener noreferrer" class="pill secondary">

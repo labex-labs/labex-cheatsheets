@@ -881,7 +881,7 @@ import cross_val_score
 
 ## Relevante Links
 
-- [Python Spickzettel](./python.md)
+- [Python Spickzettel](https://labex.io/pythoncheatsheet/de)
 - [Pandas Spickzettel](./pandas.md)
 - [NumPy Spickzettel](./numpy.md)
 - [Matplotlib Spickzettel](./matplotlib.md)

@@ -1,5 +1,6 @@
 {
   "sidebar": {
+    "python": "Folha de referência Python",
     "all": "Todos os guias",
     "categories": {
       "linux": "Linux e Shell",

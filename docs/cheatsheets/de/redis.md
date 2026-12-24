@@ -556,6 +556,6 @@ SINTER user:123:friends user:456:friends
 - [PostgreSQL Spickzettel](./postgresql.md)
 - [MongoDB Spickzettel](./mongodb.md)
 - [SQLite Spickzettel](./sqlite.md)
-- [Python Spickzettel](./python.md)
+- [Python Spickzettel](https://labex.io/pythoncheatsheet/de)
 - [JavaScript Spickzettel](./javascript.md)
 - [DevOps Spickzettel](./devops.md)

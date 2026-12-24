@@ -1028,7 +1028,7 @@ double getRadius() const { return radius; }
 
 - [C 言語 チートシート](./c-programming.md)
 - [Java チートシート](./java.md)
-- [Python チートシート](./python.md)
+- [Python チートシート](https://labex.io/pythoncheatsheet/ja)
 - [JavaScript チートシート](./javascript.md)
 - [Golang チートシート](./golang.md)
 - [Linux チートシート](./linux.md)

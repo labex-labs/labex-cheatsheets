@@ -133,6 +133,6 @@ Les demandes explicites sont lues dans l’historique.
 
 [Conda référence](https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-environments.html)
 
-- [Feuille de triche Python](./python.md)
+- [Feuille de triche Python](https://labex.io/pythoncheatsheet/fr)
 - [Feuille de triche en science des données](./datascience.md)
 - [Feuille de triche NumPy](./numpy.md)

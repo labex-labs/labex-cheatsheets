@@ -762,4 +762,4 @@ curl -H "Content-Type: application/json" \
 - [Hoja de Trucos de Kubernetes](./kubernetes.md)
 - [Hoja de Trucos de Ansible](./ansible.md)
 - [Hoja de Trucos de Jenkins](./jenkins.md)
-- [Hoja de Trucos de Python](./python.md)
+- [Hoja de Trucos de Python](https://labex.io/pythoncheatsheet/es)

@@ -1040,7 +1040,7 @@ public class ResourceManagement {
 
 ## Enlaces Relevantes
 
-- [Hoja de Trucos de Python](./python.md)
+- [Hoja de Trucos de Python](https://labex.io/pythoncheatsheet/es)
 - [Hoja de Trucos de JavaScript](./javascript.md)
 - [Hoja de Trucos de C++](./cpp.md)
 - [Hoja de Trucos de Go](./golang.md)

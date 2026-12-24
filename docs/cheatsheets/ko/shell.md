@@ -725,6 +725,6 @@ dpkg -l | grep package_name
 - [Kubernetes 치트 시트](./kubernetes.md)
 - [Ansible 치트 시트](./ansible.md)
 - [DevOps 치트 시트](./devops.md)
-- [Python 치트 시트](./python.md)
+- [Python 치트 시트](https://labex.io/pythoncheatsheet/ko)
 - [PowerShell 명령어 치트 시트](./powershell.md)
 - [jq 치트 시트](./jq.md)

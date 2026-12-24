@@ -879,7 +879,7 @@ import matplotlib.pyplot as plt
 
 ## Relevante Links
 
-- [Python Spickzettel](./python.md)
+- [Python Spickzettel](https://labex.io/pythoncheatsheet/de)
 - [NumPy Spickzettel](./numpy.md)
 - [Pandas Spickzettel](./pandas.md)
 - [scikit-learn Spickzettel](./sklearn.md)

@@ -808,6 +808,6 @@ $stmt = $pdo->query('SELECT * FROM users');
 - [PostgreSQL Cheat Sheet](./postgresql.md)
 - [MongoDB Cheat Sheet](./mongodb.md)
 - [Redis Cheat Sheet](./redis.md)
-- [Python Cheat Sheet](./python.md)
+- [Python Cheat Sheet](https://labex.io/pythoncheatsheet/)
 - [JavaScript Cheat Sheet](./javascript.md)
 - [DevOps Cheat Sheet](./devops.md)

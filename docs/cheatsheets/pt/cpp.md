@@ -1029,7 +1029,7 @@ double getRadius() const { return radius; }
 
 - [Folha de Dicas de Programação C](./c-programming.md)
 - [Folha de Dicas de Java](./java.md)
-- [Folha de Dicas de Python](./python.md)
+- [Folha de Dicas de Python](https://labex.io/pythoncheatsheet/pt)
 - [Folha de Dicas de JavaScript](./javascript.md)
 - [Folha de Dicas de Golang](./golang.md)
 - [Folha de Dicas de Linux](./linux.md)

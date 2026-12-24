@@ -155,7 +155,7 @@ while (m.find()) System.out.println(m.group());
 
 [正则表达式参考资料](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Cheatsheet)
 
-- [Python 速查表](./python.md)
+- [Python 速查表](https://labex.io/pythoncheatsheet/zh)
 - [JavaScript 速查表](./javascript.md)
 - [Bash 命令速查表](./shell.md)
 - [jq 速查表](./jq.md)

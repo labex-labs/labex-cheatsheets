@@ -703,7 +703,7 @@ people['age']
 
 ## 相关链接
 
-- [Python 速查表](./python.md)
+- [Python 速查表](https://labex.io/pythoncheatsheet/zh)
 - [Pandas 速查表](./pandas.md)
 - [Matplotlib 速查表](./matplotlib.md)
 - [scikit-learn 速查表](./sklearn.md)

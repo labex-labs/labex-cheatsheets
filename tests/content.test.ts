@@ -12,11 +12,14 @@ it('serves every translated page, local reference, quiz and canonical URL', () =
     ([, url, rest]) => [url, rest.match(/<lastmod>(.*?)<\/lastmod>/)?.[1]]))
   expect(records.size).toBe(pages.length)
   expect(sitemap.match(/hreflang="x-default"/g)).toHaveLength(pages.length)
+  expect(sitemap).not.toContain('/pythoncheatsheet/')
+  expect(sitemap).not.toMatch(/\/cheatsheets\/(?:[a-z]{2}\/)?python\b/)
   const anchors = new Map<string, Set<string>>()
   const links = new Set<string>()
   const quizKeys = new Map<string, string[]>()
   for (const { lang, topic } of pages) {
     const pathname = href(lang, topic)
+    const python = '/pythoncheatsheet/' + (lang === 'en' ? '' : lang)
     const html = readFileSync(`dist/${route(lang, topic) || 'index'}.html`, 'utf8')
     const { document } = parseHTML(html)
     expect(document.documentElement.lang, pathname).toBe(lang)
@@ -32,6 +35,9 @@ it('serves every translated page, local reference, quiz and canonical URL', () =
     const sections = Array.from(document.querySelectorAll('article h2'), el => '#' + el.id)
     const linksIn = (selector: string) => Array.from(document.querySelectorAll(selector), a => a.getAttribute('href'))
     const directory = topics.map(item => href(lang, item.slug))
+    expect(directory).toContain(python)
+    expect(html.includes('pythoncheatsheet.org'), pathname).toBe(false)
+    for (const link of linksIn('a[href^="/pythoncheatsheet/"]')) expect(link, pathname).toBe(python)
     for (const nav of topic ? ['aside nav', '#menu nav'] : ['#menu nav']) {
       expect(linksIn(`${nav} details a`), pathname).toEqual(directory)
       expect(document.querySelectorAll(`${nav} details[open]`), pathname).toHaveLength(topic ? 1 : 0)
@@ -75,10 +81,13 @@ it('serves every translated page, local reference, quiz and canonical URL', () =
     for (const a of document.querySelectorAll('a[href]')) {
       const url = a.getAttribute('href')!
       if (url.startsWith('#')) links.add(pathname + url)
-      else if (url.startsWith('/')) links.add(url)
+      else if (url.startsWith('/') && url !== python) links.add(url)
     }
     if (!topic) continue
     const source = readFileSync(`docs/cheatsheets/${lang}/${topic}.md`, 'utf8')
+    if (source.includes('](https://labex.io/pythoncheatsheet/')) {
+      expect(linksIn('.prose a'), pathname).toContain(python)
+    }
     const examples = Array.from(source.matchAll(/^<!-- quick(?:\[.+?\])?: (.+) -->$/gm), m => m[1])
     expect(Array.from(document.querySelectorAll('.quick td code'), el => el.textContent), pathname).toEqual(examples)
     expect(document.querySelectorAll('.quick button[data-copy]')).toHaveLength(examples.length)
@@ -211,6 +220,12 @@ it('indexes every localized section and points each result at the rendered headi
     expect(index.map(page => page.url)).toEqual(topics.map(item => href(lang, item.slug)))
     for (const [i, page] of index.entries()) {
       const slug = topics[i].slug
+      if (slug === 'python') {
+        expect(page.url).toBe('/pythoncheatsheet/' + (lang === 'en' ? '' : lang))
+        expect(page.sections).toEqual([])
+        expect(existsSync(`dist/${route(lang, slug)}.html`)).toBe(false)
+        continue
+      }
       const html = readFileSync(`dist/${route(lang, slug)}.html`, 'utf8')
       const { document } = parseHTML(html)
       const ids = Array.from(document.querySelectorAll('.prose h2, .prose h3'), el => el.id)

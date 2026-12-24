@@ -727,6 +727,6 @@ dpkg -l | grep nombre_paquete
 - [Hoja de Trucos de Kubernetes](./kubernetes.md)
 - [Hoja de Trucos de Ansible](./ansible.md)
 - [Hoja de Trucos de DevOps](./devops.md)
-- [Hoja de Trucos de Python](./python.md)
+- [Hoja de Trucos de Python](https://labex.io/pythoncheatsheet/es)
 - [Guía rápida de comandos de PowerShell](./powershell.md)
 - [Guía rápida de jq](./jq.md)

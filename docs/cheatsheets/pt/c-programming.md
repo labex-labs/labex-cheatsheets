@@ -952,7 +952,7 @@ double calculate_area(double radius) {
 
 - [Folha de Dicas de C++](./cpp.md)
 - [Folha de Dicas de Java](./java.md)
-- [Folha de Dicas de Python](./python.md)
+- [Folha de Dicas de Python](https://labex.io/pythoncheatsheet/pt)
 - [Folha de Dicas de JavaScript](./javascript.md)
 - [Folha de Dicas de Golang](./golang.md)
 - [Folha de Dicas de Linux](./linux.md)

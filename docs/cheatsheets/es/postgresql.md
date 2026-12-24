@@ -748,6 +748,6 @@ SELECT * FROM users;
 - [Hoja de Trucos de SQLite](./sqlite.md)
 - [Hoja de Trucos de MongoDB](./mongodb.md)
 - [Hoja de Trucos de Redis](./redis.md)
-- [Hoja de Trucos de Python](./python.md)
+- [Hoja de Trucos de Python](https://labex.io/pythoncheatsheet/es)
 - [Hoja de Trucos de JavaScript](./javascript.md)
 - [Hoja de Trucos de DevOps](./devops.md)

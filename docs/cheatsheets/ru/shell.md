@@ -725,6 +725,6 @@ dpkg -l | grep package_name
 - [Шпаргалка по Kubernetes](./kubernetes.md)
 - [Шпаргалка по Ansible](./ansible.md)
 - [Шпаргалка по DevOps](./devops.md)
-- [Шпаргалка по Python](./python.md)
+- [Шпаргалка по Python](https://labex.io/pythoncheatsheet/ru)
 - [Шпаргалка по командам PowerShell](./powershell.md)
 - [Шпаргалка по jq](./jq.md)

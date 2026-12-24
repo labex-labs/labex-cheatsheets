@@ -877,7 +877,7 @@ import cross_val_score
 
 ## 관련 링크 (Relevant Links)
 
-- [Python 치트 시트](./python.md)
+- [Python 치트 시트](https://labex.io/pythoncheatsheet/ko)
 - [Pandas 치트 시트](./pandas.md)
 - [NumPy 치트 시트](./numpy.md)
 - [Matplotlib 치트 시트](./matplotlib.md)

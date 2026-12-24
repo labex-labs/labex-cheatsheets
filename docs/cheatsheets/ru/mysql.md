@@ -798,6 +798,6 @@ SHOW VARIABLES LIKE '%log%';
 - [Шпаргалка по SQLite](./sqlite.md)
 - [Шпаргалка по MongoDB](./mongodb.md)
 - [Шпаргалка по Redis](./redis.md)
-- [Шпаргалка по Python](./python.md)
+- [Шпаргалка по Python](https://labex.io/pythoncheatsheet/ru)
 - [Шпаргалка по JavaScript](./javascript.md)
 - [Шпаргалка по DevOps](./devops.md)

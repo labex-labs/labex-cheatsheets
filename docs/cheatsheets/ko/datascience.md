@@ -755,7 +755,7 @@ def data_quality_report(df):
 
 ## 관련 링크
 
-- [Python 치트 시트](./python.md)
+- [Python 치트 시트](https://labex.io/pythoncheatsheet/ko)
 - [Pandas 치트 시트](./pandas.md)
 - [NumPy 치트 시트](./numpy.md)
 - [Matplotlib 치트 시트](./matplotlib.md)

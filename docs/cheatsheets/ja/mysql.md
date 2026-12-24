@@ -797,6 +797,6 @@ SHOW VARIABLES LIKE '%log%';
 - [SQLite チートシート](./sqlite.md)
 - [MongoDB チートシート](./mongodb.md)
 - [Redis チートシート](./redis.md)
-- [Python チートシート](./python.md)
+- [Python チートシート](https://labex.io/pythoncheatsheet/ja)
 - [JavaScript チートシート](./javascript.md)
 - [DevOps チートシート](./devops.md)

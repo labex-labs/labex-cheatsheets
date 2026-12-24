@@ -229,7 +229,7 @@ def render(logo, slug, title, topics, output, practice):
         for row in page:
             starts.setdefault(row.section, number)
 
-    url = 'https://labex.io/cheatsheets/' + slug
+    url = 'https://labex.io/pythoncheatsheet/' if slug == 'python' else 'https://labex.io/cheatsheets/' + slug
     buffer = BytesIO()
     c = Canvas(buffer, pagesize=A4, pageCompression=1, invariant=1, lang='en')
     c.setTitle(title + ' | LabEx')
@@ -340,7 +340,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     sources = ROOT / 'docs/cheatsheets/en'
     documents = {}
-    for source in sorted(sources.glob('*.md')):
+    for source in [*sorted(sources.glob('*.md')), HERE / 'python.md']:
         if args.topics and source.stem not in args.topics:
             continue
         _, header, body = source.read_text(encoding='utf-8').split('---', 2)
@@ -349,8 +349,6 @@ def main():
         if not pdf:
             continue
         title = re.search(r'^# (.+)$', body, re.M)[1]
-        if source.stem == 'python':
-            body = (HERE / 'python.md').read_text(encoding='utf-8')
         resource = re.search(r'^> \[.+?\]\((https://labex\.io/[^)]+)\)$', body, re.M)
         practice = resource[1] if resource else 'https://labex.io/learn/' + source.stem
         documents[source.stem] = (title, read_topics(body, meta.get('reference')), args.output / Path(pdf).name, practice)

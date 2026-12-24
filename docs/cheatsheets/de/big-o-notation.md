@@ -150,6 +150,6 @@ Engste Schranke bei Halbierung bis 1 mit konstantem Aufwand pro Schritt?
 
 [Big O Notation Referenz](https://xlinux.nist.gov/dads/HTML/bigOnotation.html)
 
-- [Python Spickzettel](./python.md)
+- [Python Spickzettel](https://labex.io/pythoncheatsheet/de)
 - [Java Spickzettel](./java.md)
 - [Rust Spickzettel](./rust.md)

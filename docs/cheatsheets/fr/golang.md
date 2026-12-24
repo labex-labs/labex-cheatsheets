@@ -1118,7 +1118,7 @@ go clean -cache
 - [Feuille de triche DevOps](./devops.md)
 - [Feuille de triche Docker](./docker.md)
 - [Feuille de triche Kubernetes](./kubernetes.md)
-- [Feuille de triche Python](./python.md)
+- [Feuille de triche Python](https://labex.io/pythoncheatsheet/fr)
 - [Feuille de triche JavaScript](./javascript.md)
 - [Feuille de triche Java](./java.md)
 - [Aide-mémoire Rust](./rust.md)

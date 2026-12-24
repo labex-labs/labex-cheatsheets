@@ -556,6 +556,6 @@ SINTER user:123:friends user:456:friends
 - [Hoja de Trucos de PostgreSQL](./postgresql.md)
 - [Hoja de Trucos de MongoDB](./mongodb.md)
 - [Hoja de Trucos de SQLite](./sqlite.md)
-- [Hoja de Trucos de Python](./python.md)
+- [Hoja de Trucos de Python](https://labex.io/pythoncheatsheet/es)
 - [Hoja de Trucos de JavaScript](./javascript.md)
 - [Hoja de Trucos de DevOps](./devops.md)

@@ -150,6 +150,6 @@ Cuenta la pila en el espacio auxiliar. Supón comparaciones y acceso por índice
 
 [Big O Notation referencia](https://xlinux.nist.gov/dads/HTML/bigOnotation.html)
 
-- [Hoja de Trucos de Python](./python.md)
+- [Hoja de Trucos de Python](https://labex.io/pythoncheatsheet/es)
 - [Hoja de Trucos de Java](./java.md)
 - [Guía rápida de Rust](./rust.md)

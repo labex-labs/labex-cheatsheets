@@ -879,7 +879,7 @@ import matplotlib.pyplot as plt
 
 ## Relevant Links
 
-- [Python Cheat Sheet](./python.md)
+- [Python Cheat Sheet](https://labex.io/pythoncheatsheet/)
 - [NumPy Cheat Sheet](./numpy.md)
 - [Pandas Cheat Sheet](./pandas.md)
 - [scikit-learn Cheat Sheet](./sklearn.md)

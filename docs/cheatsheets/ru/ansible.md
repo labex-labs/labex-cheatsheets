@@ -692,4 +692,4 @@ task_output_limit = 20
 - [Шпаргалка по DevOps](./devops.md)
 - [Шпаргалка по Docker](./docker.md)
 - [Шпаргалка по Kubernetes](./kubernetes.md)
-- [Шпаргалка по Python](./python.md)
+- [Шпаргалка по Python](https://labex.io/pythoncheatsheet/ru)

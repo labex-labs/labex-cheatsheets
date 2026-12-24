@@ -1,5 +1,6 @@
 {
   "sidebar": {
+    "python": "Python 치트 시트",
     "all": "전체 치트 시트",
     "categories": {
       "linux": "Linux 및 셸",

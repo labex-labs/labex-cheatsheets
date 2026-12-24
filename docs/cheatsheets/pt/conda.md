@@ -133,6 +133,6 @@ Usa solicitações explícitas do histórico.
 
 [Conda referência](https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-environments.html)
 
-- [Folha de Dicas Python](./python.md)
+- [Folha de Dicas Python](https://labex.io/pythoncheatsheet/pt)
 - [Folha de Dicas de Ciência de Dados](./datascience.md)
 - [NumPy Cheat Sheet](./numpy.md)

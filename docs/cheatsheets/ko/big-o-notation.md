@@ -150,6 +150,6 @@ n개 항목을 연속 두 번 순회할 때 가장 긴밀한 상한은?
 
 [Big O Notation 참조](https://xlinux.nist.gov/dads/HTML/bigOnotation.html)
 
-- [Python 치트 시트](./python.md)
+- [Python 치트 시트](https://labex.io/pythoncheatsheet/ko)
 - [Java 치트 시트](./java.md)
 - [Rust 치트 시트](./rust.md)

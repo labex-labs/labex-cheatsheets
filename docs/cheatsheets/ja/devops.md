@@ -762,4 +762,4 @@ curl -H "Content-Type: application/json" \
 - [Kubernetes チートシート](./kubernetes.md)
 - [Ansible チートシート](./ansible.md)
 - [Jenkins チートシート](./jenkins.md)
-- [Python チートシート](./python.md)
+- [Python チートシート](https://labex.io/pythoncheatsheet/ja)

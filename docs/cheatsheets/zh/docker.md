@@ -733,4 +733,4 @@ CMD ["node", "server.js"]
 - [Ansible 速查表](./ansible.md)
 - [Git 速查表](./git.md)
 - [Red Hat Enterprise Linux 速查表](./rhel.md)
-- [Python 速查表](./python.md)
+- [Python 速查表](https://labex.io/pythoncheatsheet/zh)

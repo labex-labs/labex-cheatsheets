@@ -556,6 +556,6 @@ SINTER user:123:friends user:456:friends
 - [Folha de Dicas do PostgreSQL](./postgresql.md)
 - [Folha de Dicas do MongoDB](./mongodb.md)
 - [Folha de Dicas do SQLite](./sqlite.md)
-- [Folha de Dicas do Python](./python.md)
+- [Folha de Dicas do Python](https://labex.io/pythoncheatsheet/pt)
 - [Folha de Dicas do JavaScript](./javascript.md)
 - [Folha de Dicas de DevOps](./devops.md)

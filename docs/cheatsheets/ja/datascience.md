@@ -755,7 +755,7 @@ def data_quality_report(df):
 
 ## 関連リンク
 
-- [Python チートシート](./python.md)
+- [Python チートシート](https://labex.io/pythoncheatsheet/ja)
 - [Pandas チートシート](./pandas.md)
 - [NumPy チートシート](./numpy.md)
 - [Matplotlib チートシート](./matplotlib.md)

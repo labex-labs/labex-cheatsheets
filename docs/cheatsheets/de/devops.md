@@ -762,4 +762,4 @@ curl -H "Content-Type: application/json" \
 - [Kubernetes Spickzettel](./kubernetes.md)
 - [Ansible Spickzettel](./ansible.md)
 - [Jenkins Spickzettel](./jenkins.md)
-- [Python Spickzettel](./python.md)
+- [Python Spickzettel](https://labex.io/pythoncheatsheet/de)

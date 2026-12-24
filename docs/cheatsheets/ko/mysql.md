@@ -798,6 +798,6 @@ SHOW VARIABLES LIKE '%log%';
 - [SQLite 치트 시트](./sqlite.md)
 - [MongoDB 치트 시트](./mongodb.md)
 - [Redis 치트 시트](./redis.md)
-- [Python 치트 시트](./python.md)
+- [Python 치트 시트](https://labex.io/pythoncheatsheet/ko)
 - [JavaScript 치트 시트](./javascript.md)
 - [DevOps 치트 시트](./devops.md)

@@ -63,15 +63,15 @@
 .prose .permalink { color: var(--accent); text-decoration: none; }
 .permalink::before { content: '#'; }
 @media (hover: none) { .permalink { opacity: .65; } }
-.prose > ul:has(> li > a[href^="/cheatsheets/"]):last-child {
+.prose > ul:has(> li > a[href^="/"]):last-child {
   list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 15rem),1fr)); gap: 8px 16px;
 }
-.prose > ul:last-child > li:has(> a[href^="/cheatsheets/"]) { padding: 0; margin: 0; }
-.prose > ul:last-child > li > a[href^="/cheatsheets/"] {
+.prose > ul:last-child > li:has(> a[href^="/"]) { padding: 0; margin: 0; }
+.prose > ul:last-child > li > a[href^="/"] {
   display: block; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px;
   font-size: .93em; text-decoration: none; background: var(--surface);
 }
-.prose > ul:last-child > li > a[href^="/cheatsheets/"]:hover { border-color: var(--accent); background: var(--sage); }
+.prose > ul:last-child > li > a[href^="/"]:hover { border-color: var(--accent); background: var(--sage); }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }

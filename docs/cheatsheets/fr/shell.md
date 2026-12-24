@@ -725,6 +725,6 @@ dpkg -l | grep nom_paquet
 - [Feuille de triche Kubernetes](./kubernetes.md)
 - [Feuille de triche Ansible](./ansible.md)
 - [Feuille de triche DevOps](./devops.md)
-- [Feuille de triche Python](./python.md)
+- [Feuille de triche Python](https://labex.io/pythoncheatsheet/fr)
 - [Aide-mémoire des commandes PowerShell](./powershell.md)
 - [Aide-mémoire jq](./jq.md)

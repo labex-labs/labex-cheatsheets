@@ -556,6 +556,6 @@ SINTER user:123:friends user:456:friends
 - [PostgreSQL チートシート](./postgresql.md)
 - [MongoDB チートシート](./mongodb.md)
 - [SQLite チートシート](./sqlite.md)
-- [Python チートシート](./python.md)
+- [Python チートシート](https://labex.io/pythoncheatsheet/ja)
 - [JavaScript チートシート](./javascript.md)
 - [DevOps チートシート](./devops.md)

@@ -879,7 +879,7 @@ import matplotlib.pyplot as plt
 
 ## Liens Pertinents
 
-- [Feuille de triche Python](./python.md)
+- [Feuille de triche Python](https://labex.io/pythoncheatsheet/fr)
 - [Feuille de triche NumPy](./numpy.md)
 - [Feuille de triche Pandas](./pandas.md)
 - [Feuille de triche scikit-learn](./sklearn.md)

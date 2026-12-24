@@ -551,7 +551,7 @@ def custom_filter(df, threshold):
 
 ## Liens Pertinents
 
-- [Feuille de triche Python](./python.md)
+- [Feuille de triche Python](https://labex.io/pythoncheatsheet/fr)
 - [Feuille de triche NumPy](./numpy.md)
 - [Feuille de triche Matplotlib](./matplotlib.md)
 - [Feuille de triche scikit-learn](./sklearn.md)

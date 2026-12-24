@@ -133,6 +133,6 @@ Es gelten explizite Anforderungen aus dem Verlauf.
 
 [Conda Referenz](https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-environments.html)
 
-- [Python Spickzettel](./python.md)
+- [Python Spickzettel](https://labex.io/pythoncheatsheet/de)
 - [Data Science Spickzettel](./datascience.md)
 - [NumPy Spickzettel](./numpy.md)

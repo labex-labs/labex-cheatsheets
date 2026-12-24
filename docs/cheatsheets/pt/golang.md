@@ -1118,7 +1118,7 @@ go clean -cache
 - [Folha de Dicas DevOps](./devops.md)
 - [Folha de Dicas Docker](./docker.md)
 - [Folha de Dicas Kubernetes](./kubernetes.md)
-- [Folha de Dicas Python](./python.md)
+- [Folha de Dicas Python](https://labex.io/pythoncheatsheet/pt)
 - [Folha de Dicas JavaScript](./javascript.md)
 - [Folha de Dicas Java](./java.md)
 - [Guia rápido de Rust](./rust.md)

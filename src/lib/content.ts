@@ -30,7 +30,8 @@ md.renderer.rules.link_open = (tokens, i, options, env, renderer) => {
   const url = link.attrGet('href') ?? ''
   const local = url.match(/^\.\/([\w-]+)\.md(#[^ ]*)?$/)
   if (local) link.attrSet('href', href(env.lang, local[1]) + (local[2] ?? ''))
-  if (/^https?:\/\//.test(url)) {
+  else if (url.startsWith('https://labex.io/pythoncheatsheet/')) link.attrSet('href', url.slice('https://labex.io'.length))
+  else if (/^https?:\/\//.test(url)) {
     link.attrSet('target', '_blank')
     link.attrSet('rel', 'noopener noreferrer')
   }
@@ -106,10 +107,10 @@ export async function loadSheet(lang: Locale, topic: string, indexOnly = false) 
 
 export function renderSheet(source: string, lang: Locale, indexOnly = false) {
   const header = source.replaceAll('\r\n', '\n').match(
-    /^---\n([\s\S]*?)\n---\s+# (.+)\n\n> (.+)\n>\n> (.+)\n([\s\S]*)$/
+    /^---\n([\s\S]*?)\n---\s+# (.+)\n\n> (.+)\n>\n> .+\n([\s\S]*)$/
   )
   if (!header) throw new Error('Expected frontmatter, a title and an introductory quote')
-  const [, yaml, heading, intro, description, body] = header
+  const [, yaml, heading, intro, body] = header
   const meta: Metadata = parse(yaml)
   if (!meta.title || !meta.description) throw new Error(`Incomplete metadata for ${heading}`)
 
@@ -149,6 +150,5 @@ export function renderSheet(source: string, lang: Locale, indexOnly = false) {
   return {
     meta, heading, blocks, toc, sections, quick,
     resource: resource ? { label: resource[1], url: resource[2] } : undefined,
-    description: md.renderInline(description, { lang }),
   }
 }

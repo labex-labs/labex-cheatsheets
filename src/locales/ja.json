@@ -1,5 +1,6 @@
 {
   "sidebar": {
+    "python": "Python チートシート",
     "all": "すべてのチートシート",
     "categories": {
       "linux": "Linux とシェル",

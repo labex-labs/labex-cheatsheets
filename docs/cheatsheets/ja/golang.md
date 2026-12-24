@@ -1118,7 +1118,7 @@ go clean -cache
 - [DevOps チートシート](./devops.md)
 - [Docker チートシート](./docker.md)
 - [Kubernetes チートシート](./kubernetes.md)
-- [Python チートシート](./python.md)
+- [Python チートシート](https://labex.io/pythoncheatsheet/ja)
 - [JavaScript チートシート](./javascript.md)
 - [Java チートシート](./java.md)
 - [Rust チートシート](./rust.md)

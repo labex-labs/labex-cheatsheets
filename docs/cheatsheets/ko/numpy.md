@@ -709,7 +709,7 @@ people['age']
 
 ## 관련 링크
 
-- [Python 치트 시트](./python.md)
+- [Python 치트 시트](https://labex.io/pythoncheatsheet/ko)
 - [Pandas 치트 시트](./pandas.md)
 - [Matplotlib 치트 시트](./matplotlib.md)
 - [scikit-learn 치트 시트](./sklearn.md)

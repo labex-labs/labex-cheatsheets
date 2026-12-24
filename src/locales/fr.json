@@ -1,5 +1,6 @@
 {
   "sidebar": {
+    "python": "Aide-mémoire Python",
     "all": "Toutes les fiches",
     "categories": {
       "linux": "Linux et shell",

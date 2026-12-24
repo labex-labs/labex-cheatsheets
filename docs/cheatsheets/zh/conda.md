@@ -133,6 +133,6 @@ pdfUrl: '/cheatsheets/pdf/conda-cheatsheet.pdf'
 
 [Conda 参考资料](https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-environments.html)
 
-- [Python 速查表](./python.md)
+- [Python 速查表](https://labex.io/pythoncheatsheet/zh)
 - [数据科学速查表](./datascience.md)
 - [NumPy 速查表](./numpy.md)

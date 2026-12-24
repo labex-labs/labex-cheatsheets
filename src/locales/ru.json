@@ -1,5 +1,6 @@
 {
   "sidebar": {
+    "python": "Шпаргалка Python",
     "all": "Все шпаргалки",
     "categories": {
       "linux": "Linux и оболочка",

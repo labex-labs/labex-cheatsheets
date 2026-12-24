@@ -951,7 +951,7 @@ double calculate_area(double radius) {
 
 - [C++ Spickzettel](./cpp.md)
 - [Java Spickzettel](./java.md)
-- [Python Spickzettel](./python.md)
+- [Python Spickzettel](https://labex.io/pythoncheatsheet/de)
 - [JavaScript Spickzettel](./javascript.md)
 - [Golang Spickzettel](./golang.md)
 - [Linux Spickzettel](./linux.md)

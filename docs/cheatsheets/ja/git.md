@@ -649,7 +649,7 @@ git read-tree -m -u HEAD
 - [Docker チートシート](./docker.md)
 - [Kubernetes チートシート](./kubernetes.md)
 - [Ansible チートシート](./ansible.md)
-- [Python チートシート](./python.md)
+- [Python チートシート](https://labex.io/pythoncheatsheet/ja)
 - [JavaScript チートシート](./javascript.md)
 - [Markdown チートシート](./markdown.md)
 - [Claude Code チートシート](./claude-code.md)

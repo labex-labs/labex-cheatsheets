@@ -556,6 +556,6 @@ SINTER user:123:friends user:456:friends
 - [PostgreSQL 치트 시트](./postgresql.md)
 - [MongoDB 치트 시트](./mongodb.md)
 - [SQLite 치트 시트](./sqlite.md)
-- [Python 치트 시트](./python.md)
+- [Python 치트 시트](https://labex.io/pythoncheatsheet/ko)
 - [JavaScript 치트 시트](./javascript.md)
 - [DevOps 치트 시트](./devops.md)

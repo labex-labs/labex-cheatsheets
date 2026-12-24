@@ -649,7 +649,7 @@ git read-tree -m -u HEAD
 - [Docker 速查表](./docker.md)
 - [Kubernetes 速查表](./kubernetes.md)
 - [Ansible 速查表](./ansible.md)
-- [Python 速查表](./python.md)
+- [Python 速查表](https://labex.io/pythoncheatsheet/zh)
 - [JavaScript 速查表](./javascript.md)
 - [Markdown 速查表](./markdown.md)
 - [Claude Code 速查表](./claude-code.md)

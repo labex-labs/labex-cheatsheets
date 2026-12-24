@@ -150,6 +150,6 @@ n 要素を続けて 2 回走査するとき最も厳しい上界は？
 
 [Big O Notation リファレンス](https://xlinux.nist.gov/dads/HTML/bigOnotation.html)
 
-- [Python チートシート](./python.md)
+- [Python チートシート](https://labex.io/pythoncheatsheet/ja)
 - [Java チートシート](./java.md)
 - [Rust チートシート](./rust.md)

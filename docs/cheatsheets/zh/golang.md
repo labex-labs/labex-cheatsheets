@@ -1118,7 +1118,7 @@ go clean -cache
 - [DevOps 速查表](./devops.md)
 - [Docker 速查表](./docker.md)
 - [Kubernetes 速查表](./kubernetes.md)
-- [Python 速查表](./python.md)
+- [Python 速查表](https://labex.io/pythoncheatsheet/zh)
 - [JavaScript 速查表](./javascript.md)
 - [Java 速查表](./java.md)
 - [Rust 速查表](./rust.md)

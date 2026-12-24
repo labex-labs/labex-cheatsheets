@@ -1,5 +1,6 @@
 {
   "sidebar": {
+    "python": "Python 速查表",
     "all": "全部速查表",
     "categories": {
       "linux": "Linux 与 Shell",

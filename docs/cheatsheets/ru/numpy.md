@@ -703,7 +703,7 @@ people['age']
 
 ## Связанные ссылки
 
-- [Шпаргалка по Python](./python.md)
+- [Шпаргалка по Python](https://labex.io/pythoncheatsheet/ru)
 - [Шпаргалка по Pandas](./pandas.md)
 - [Шпаргалка по Matplotlib](./matplotlib.md)
 - [Шпаргалка по scikit-learn](./sklearn.md)

@@ -1,4 +1,4 @@
-import { API_PATH } from '../shared/site'
+import { API_PATH, pythonRedirects } from '../shared/site'
 import { currentUser } from './auth'
 import { hasCompleted, parseQuiz, quizCount, recordQuiz } from './quiz'
 
@@ -60,6 +60,8 @@ async function api(request: Request, url: URL, kv: KVNamespace) {
 export default {
   async fetch(request: Request, env: Env) {
     const url = new URL(request.url)
+    const target = pythonRedirects.get(url.pathname.replace(/(?:\.html|\/index\.html|\/)$/, ''))
+    if (target) return Response.redirect(url.origin + target + url.search, 301)
     if (url.pathname !== API_PATH && !url.pathname.startsWith(`${API_PATH}/`)) {
       return env.ASSETS.fetch(request)
     }

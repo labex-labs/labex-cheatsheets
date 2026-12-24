@@ -1040,7 +1040,7 @@ public class ResourceManagement {
 
 ## 関連リンク
 
-- [Python チートシート](./python.md)
+- [Python チートシート](https://labex.io/pythoncheatsheet/ja)
 - [JavaScript チートシート](./javascript.md)
 - [C++ チートシート](./cpp.md)
 - [Go チートシート](./golang.md)

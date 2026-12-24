@@ -732,4 +732,4 @@ CMD ["node", "server.js"]
 - [Feuille de triche Ansible](./ansible.md)
 - [Feuille de triche Git](./git.md)
 - [Feuille de triche Red Hat Enterprise Linux](./rhel.md)
-- [Feuille de triche Python](./python.md)
+- [Feuille de triche Python](https://labex.io/pythoncheatsheet/fr)

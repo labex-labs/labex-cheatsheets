@@ -150,6 +150,6 @@ for i in range(n):
 
 [Big O Notation справочник](https://xlinux.nist.gov/dads/HTML/bigOnotation.html)
 
-- [Шпаргалка по Python](./python.md)
+- [Шпаргалка по Python](https://labex.io/pythoncheatsheet/ru)
 - [Шпаргалка по Java](./java.md)
 - [Шпаргалка по Rust](./rust.md)

@@ -721,4 +721,4 @@ CMD ["node", "server.js"]
 - [Ansible チートシート](./ansible.md)
 - [Git チートシート](./git.md)
 - [Red Hat Enterprise Linux チートシート](./rhel.md)
-- [Python チートシート](./python.md)
+- [Python チートシート](https://labex.io/pythoncheatsheet/ja)

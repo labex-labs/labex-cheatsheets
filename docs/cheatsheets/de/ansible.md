@@ -692,4 +692,4 @@ task_output_limit = 20
 - [DevOps Spickzettel](./devops.md)
 - [Docker Spickzettel](./docker.md)
 - [Kubernetes Spickzettel](./kubernetes.md)
-- [Python Spickzettel](./python.md)
+- [Python Spickzettel](https://labex.io/pythoncheatsheet/de)

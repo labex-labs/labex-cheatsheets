@@ -692,4 +692,4 @@ task_output_limit = 20
 - [Hoja de Trucos de DevOps](./devops.md)
 - [Hoja de Trucos de Docker](./docker.md)
 - [Hoja de Trucos de Kubernetes](./kubernetes.md)
-- [Hoja de Trucos de Python](./python.md)
+- [Hoja de Trucos de Python](https://labex.io/pythoncheatsheet/es)

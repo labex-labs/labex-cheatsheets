@@ -692,4 +692,4 @@ task_output_limit = 20
 - [Folha de Dicas DevOps](./devops.md)
 - [Folha de Dicas Docker](./docker.md)
 - [Folha de Dicas Kubernetes](./kubernetes.md)
-- [Folha de Dicas Python](./python.md)
+- [Folha de Dicas Python](https://labex.io/pythoncheatsheet/pt)

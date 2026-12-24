@@ -31,7 +31,7 @@ const toc = sheet ? [
   <div class:list={['site-width', sheet && 'sheet-layout']}>
     {sheet && <aside class="side-panel topic-panel"><Sidebar {lang} {topic} /></aside>}
     <main id="content" tabindex="-1">
-      <Article {lang} {topic} {label} {sheet} {toc} />
+      <Article {lang} {label} {sheet} {toc} />
       {sheet && <div class="mt-8 grid grid-cols-1 gap-4 border-t border-line pt-6 sm:grid-cols-2">
         {neighbors.map((item, i) => item ?
           <a rel={i ? 'next' : 'prev'} href={href(lang, item.slug)}

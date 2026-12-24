@@ -150,6 +150,6 @@ for i in range(n):
 
 [Big O Notation 参考资料](https://xlinux.nist.gov/dads/HTML/bigOnotation.html)
 
-- [Python 速查表](./python.md)
+- [Python 速查表](https://labex.io/pythoncheatsheet/zh)
 - [Java 速查表](./java.md)
 - [Rust 速查表](./rust.md)

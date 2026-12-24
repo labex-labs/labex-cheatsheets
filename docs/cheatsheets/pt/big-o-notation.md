@@ -150,6 +150,6 @@ Limite mais justo se cada passo constante divide n por dois até 1?
 
 [Big O Notation referência](https://xlinux.nist.gov/dads/HTML/bigOnotation.html)
 
-- [Folha de Dicas Python](./python.md)
+- [Folha de Dicas Python](https://labex.io/pythoncheatsheet/pt)
 - [Java Cheat Sheet](./java.md)
 - [Guia rápido de Rust](./rust.md)

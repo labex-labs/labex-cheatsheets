@@ -1,5 +1,6 @@
 {
   "sidebar": {
+    "python": "Python Cheat Sheet",
     "all": "All cheat sheets",
     "categories": {
       "linux": "Linux & Shell",

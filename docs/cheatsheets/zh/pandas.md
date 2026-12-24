@@ -551,7 +551,7 @@ def custom_filter(df, threshold):
 
 ## 相关链接
 
-- [Python 速查表](./python.md)
+- [Python 速查表](https://labex.io/pythoncheatsheet/zh)
 - [NumPy 速查表](./numpy.md)
 - [Matplotlib 速查表](./matplotlib.md)
 - [scikit-learn 速查表](./sklearn.md)

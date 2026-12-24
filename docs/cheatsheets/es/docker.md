@@ -719,4 +719,4 @@ CMD ["node", "server.js"]
 - [Hoja de Trucos de Ansible](./ansible.md)
 - [Hoja de Trucos de Git](./git.md)
 - [Hoja de Trucos de Red Hat Enterprise Linux](./rhel.md)
-- [Hoja de Trucos de Python](./python.md)
+- [Hoja de Trucos de Python](https://labex.io/pythoncheatsheet/es)

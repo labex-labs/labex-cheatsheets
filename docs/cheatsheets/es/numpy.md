@@ -703,7 +703,7 @@ people['age']
 
 ## Enlaces Relevantes
 
-- [Hoja de Trucos de Python](./python.md)
+- [Hoja de Trucos de Python](https://labex.io/pythoncheatsheet/es)
 - [Hoja de Trucos de Pandas](./pandas.md)
 - [Hoja de Trucos de Matplotlib](./matplotlib.md)
 - [Hoja de Trucos de scikit-learn](./sklearn.md)

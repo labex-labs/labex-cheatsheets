@@ -556,6 +556,6 @@ SINTER user:123:friends user:456:friends
 - [PostgreSQL Cheat Sheet](./postgresql.md)
 - [MongoDB Cheat Sheet](./mongodb.md)
 - [SQLite Cheat Sheet](./sqlite.md)
-- [Python Cheat Sheet](./python.md)
+- [Python Cheat Sheet](https://labex.io/pythoncheatsheet/)
 - [JavaScript Cheat Sheet](./javascript.md)
 - [DevOps Cheat Sheet](./devops.md)

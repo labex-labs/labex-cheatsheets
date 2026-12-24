@@ -133,6 +133,6 @@ pdfUrl: '/cheatsheets/pdf/conda-cheatsheet.pdf'
 
 [Conda 참조](https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-environments.html)
 
-- [Python 치트 시트](./python.md)
+- [Python 치트 시트](https://labex.io/pythoncheatsheet/ko)
 - [데이터 과학 치트 시트](./datascience.md)
 - [NumPy 치트 시트](./numpy.md)

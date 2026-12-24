@@ -829,6 +829,6 @@ $stmt = $pdo->query('SELECT * FROM users');
 - [PostgreSQL 速查表](./postgresql.md)
 - [MongoDB 速查表](./mongodb.md)
 - [Redis 速查表](./redis.md)
-- [Python 速查表](./python.md)
+- [Python 速查表](https://labex.io/pythoncheatsheet/zh)
 - [JavaScript 速查表](./javascript.md)
 - [DevOps 速查表](./devops.md)

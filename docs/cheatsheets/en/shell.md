@@ -728,6 +728,6 @@ dpkg -l | grep package_name
 - [Kubernetes Commands Cheat Sheet](./kubernetes.md)
 - [Ansible Cheat Sheet](./ansible.md)
 - [DevOps Cheat Sheet](./devops.md)
-- [Python Cheat Sheet](./python.md)
+- [Python Cheat Sheet](https://labex.io/pythoncheatsheet/)
 - [PowerShell Commands Cheat Sheet](./powershell.md)
 - [jq Cheat Sheet](./jq.md)

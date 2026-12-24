@@ -1,4 +1,4 @@
-import { API_PATH, SITE_PATH } from '../shared/site.ts'
+import { API_PATH, SITE_PATH, pythonRedirects } from '../shared/site.ts'
 import { bindings, defineConfig, triggers } from 'cf/config'
 
 export default defineConfig({
@@ -9,7 +9,9 @@ export default defineConfig({
     assets: {
       basePath: SITE_PATH,
       notFoundHandling: '404-page',
-      runWorkerFirst: [API_PATH, `${API_PATH}/*`],
+      runWorkerFirst: [
+        API_PATH, `${API_PATH}/*`, ...Array.from(pythonRedirects.keys(), path => path + '*'),
+      ],
     },
     triggers: [
       triggers.fetch({ pattern: `labex.io${SITE_PATH}/*`, zone: 'labex.io' }),

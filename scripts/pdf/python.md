@@ -1,3 +1,9 @@
+---
+pdfUrl: /cheatsheets/pdf/python-cheatsheet.pdf
+---
+
+# Python Cheat Sheet
+
 ## Basics: Operators & Data Types
 
 ### Operator Precedence

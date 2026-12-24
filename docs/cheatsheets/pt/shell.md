@@ -727,6 +727,6 @@ dpkg -l | grep package_name
 - [Folha de Dicas Kubernetes](./kubernetes.md)
 - [Folha de Dicas Ansible](./ansible.md)
 - [Folha de Dicas DevOps](./devops.md)
-- [Folha de Dicas Python](./python.md)
+- [Folha de Dicas Python](https://labex.io/pythoncheatsheet/pt)
 - [Guia rápido de comandos do PowerShell](./powershell.md)
 - [Guia rápido de jq](./jq.md)

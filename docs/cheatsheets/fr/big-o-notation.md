@@ -150,6 +150,6 @@ Borne la plus précise si chaque étape constante divise n par deux jusqu’à 1
 
 [Big O Notation référence](https://xlinux.nist.gov/dads/HTML/bigOnotation.html)
 
-- [Feuille de triche Python](./python.md)
+- [Feuille de triche Python](https://labex.io/pythoncheatsheet/fr)
 - [Java Aide-mémoire](./java.md)
 - [Aide-mémoire Rust](./rust.md)
