@@ -512,6 +512,6 @@ nice -n 19 hydra -l admin -P passwoerter.txt ziel.com ssh
 - [Nmap Spickzettel](./nmap.md)
 - [Wireshark Spickzettel](./wireshark.md)
 - [CompTIA Spickzettel](./comptia.md)
-- [Linux Spickzettel](./linux.md)
+- [Linux-Befehle im Überblick](https://linux-commands.labex.io/de)
 - [Shell Spickzettel](./shell.md)
 - [DevOps Spickzettel](./devops.md)

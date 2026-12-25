@@ -793,9 +793,9 @@ CompTIA 認定資格の価値と認知度。
 
 ## 関連リンク
 
-- [Linux チートシート](./linux.md)
+- [Linux コマンドチートシート](https://linux-commands.labex.io/ja)
 - [サイバーセキュリティ チートシート](./cybersecurity.md)
-- [ネットワーク チートシート](./linux.md#ネットワーク操作)
+- [ネットワーク チートシート](https://linux-commands.labex.io/ja#network)
 - [Red Hat Enterprise Linux チートシート](./rhel.md)
 - [DevOps チートシート](./devops.md)
 - [Docker チートシート](./docker.md)

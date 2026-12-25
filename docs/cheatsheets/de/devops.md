@@ -755,7 +755,7 @@ curl -H "Content-Type: application/json" \
 
 ## Relevante Links
 
-- [Linux Spickzettel](./linux.md)
+- [Linux-Befehle im Überblick](https://linux-commands.labex.io/de)
 - [Shell Spickzettel](./shell.md)
 - [Git Spickzettel](./git.md)
 - [Docker Spickzettel](./docker.md)

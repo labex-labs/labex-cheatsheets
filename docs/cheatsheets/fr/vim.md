@@ -302,7 +302,7 @@ description: 'Ouvrez un fichier avec vim dans le terminal. Dans Vim, appuyez sur
 
 - [Bash Commands Cheat Sheet](./shell.md)
 - [Aide-mémoire tmux](./tmux.md)
-- [Ubuntu Commands Cheat Sheet](./linux.md)
+- [Aide-mémoire des commandes Ubuntu](./ubuntu.md)
 - [Git Commands Cheat Sheet](./git.md)
 - [DevOps Cheat Sheet](./devops.md)
 - [Aide-mémoire Neovim](./neovim.md)

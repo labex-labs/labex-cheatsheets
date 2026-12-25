@@ -166,7 +166,7 @@ SSH로 접속한 tmux 패널에서 빌드 중입니다. 빌드를 멈추지 않�
 
 [tmux 매뉴얼](https://man.openbsd.org/tmux.1)
 
-- [Ubuntu 명령어 치트 시트](./linux.md)
+- [Ubuntu 명령어 치트 시트](./ubuntu.md)
 - [Bash 명령어 치트 시트](./shell.md)
 - [Vim 명령어 치트 시트](./vim.md)
 - [Neovim 치트 시트](./neovim.md)

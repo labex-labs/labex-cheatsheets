@@ -687,7 +687,7 @@ task_output_limit = 20
 
 ## Liens Pertinents
 
-- [Feuille de triche Linux](./linux.md)
+- [Aide-mémoire des commandes Linux](https://linux-commands.labex.io/fr)
 - [Feuille de triche Shell](./shell.md)
 - [Feuille de triche DevOps](./devops.md)
 - [Feuille de triche Docker](./docker.md)

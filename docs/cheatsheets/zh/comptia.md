@@ -793,9 +793,9 @@ CompTIA 认证的价值和认可度。
 
 ## 相关链接
 
-- [Linux 速查表](./linux.md)
+- [Linux 命令速查表](https://linux-commands.labex.io/zh)
 - [网络安全速查表](./cybersecurity.md)
-- [网络速查表](./linux.md#网络操作)
+- [网络速查表](https://linux-commands.labex.io/zh#network)
 - [Red Hat 企业 Linux 速查表](./rhel.md)
 - [DevOps 速查表](./devops.md)
 - [Docker 速查表](./docker.md)

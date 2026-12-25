@@ -151,6 +151,6 @@ La primera aporta raíces fiables, la segunda completa la cadena.
 
 [OpenSSL referencia](https://docs.openssl.org/3.5/man1/openssl-x509/)
 
-- [Hoja de trucos de comandos Ubuntu](./linux.md)
+- [Guía rápida de comandos de Ubuntu](./ubuntu.md)
 - [Guía rápida de subnetting](./subnetting.md)
 - [Hoja de Trucos de DevOps](./devops.md)

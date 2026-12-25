@@ -718,5 +718,5 @@ Jenkins für bessere Leistung und Skalierbarkeit optimieren.
 - [Kubernetes Spickzettel](./kubernetes.md)
 - [Ansible Spickzettel](./ansible.md)
 - [Git Spickzettel](./git.md)
-- [Linux Spickzettel](./linux.md)
+- [Linux-Befehle im Überblick](https://linux-commands.labex.io/de)
 - [Shell Spickzettel](./shell.md)

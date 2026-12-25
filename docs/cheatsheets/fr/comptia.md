@@ -793,9 +793,9 @@ Valeur et reconnaissance des certifications CompTIA.
 
 ## Liens Pertinents
 
-- [Feuille de triche Linux](./linux.md)
+- [Aide-mémoire des commandes Linux](https://linux-commands.labex.io/fr)
 - [Feuille de triche Cybersécurité](./cybersecurity.md)
-- [Feuille de triche Réseau](./linux.md#operations-reseau)
+- [Feuille de triche Réseau](https://linux-commands.labex.io/fr#network)
 - [Feuille de triche Red Hat Enterprise Linux](./rhel.md)
 - [Feuille de triche DevOps](./devops.md)
 - [Feuille de triche Docker](./docker.md)

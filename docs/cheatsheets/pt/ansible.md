@@ -687,7 +687,7 @@ task_output_limit = 20
 
 ## Links Relevantes
 
-- [Folha de Dicas Linux](./linux.md)
+- [Guia rápido de comandos do Linux](https://linux-commands.labex.io/pt)
 - [Folha de Dicas Shell](./shell.md)
 - [Folha de Dicas DevOps](./devops.md)
 - [Folha de Dicas Docker](./docker.md)

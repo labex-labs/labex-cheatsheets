@@ -779,7 +779,7 @@ tmux attach -t pentest
 
 ## Relevante Links
 
-- [Linux Spickzettel](./linux.md)
+- [Linux-Befehle im Überblick](https://linux-commands.labex.io/de)
 - [Shell Spickzettel](./shell.md)
 - [Cybersecurity Spickzettel](./cybersecurity.md)
 - [Nmap Spickzettel](./nmap.md)

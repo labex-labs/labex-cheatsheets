@@ -719,7 +719,7 @@ dpkg -l | grep package_name
 
 ## Relevant Links
 
-- [Ubuntu Commands Cheat Sheet](./linux.md)
+- [Ubuntu Commands Cheat Sheet](./ubuntu.md)
 - [tmux Cheat Sheet](./tmux.md)
 - [Red Hat Enterprise Linux Cheat Sheet](./rhel.md)
 - [Vim Commands Cheat Sheet](./vim.md)

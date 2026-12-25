@@ -20,7 +20,7 @@ afterEach(() => { vi.unstubAllGlobals() })
 
 it('keeps pages on the asset binding and unknown API paths out of the HTML fallback', async () => {
   const { request, assets } = fixture()
-  expect(await (await request('/zh/linux')).text()).toBe('static page')
+  expect(await (await request('/zh/ubuntu')).text()).toBe('static page')
   const response = await request('/api/unknown')
   expect(response.status).toBe(404)
   expect(await response.json()).toEqual({ error: 'Not found' })
@@ -74,10 +74,34 @@ it.each(SUPPORTED_LOCALES)('permanently redirects legacy %s Python URLs in one h
   expect(assets).not.toHaveBeenCalled()
 })
 
-it('leaves the Python PDF and unrelated paths on the asset binding', async () => {
+it.each(SUPPORTED_LOCALES)('redirects legacy %s Linux pages directly to their command directory', async lang => {
   const { request, assets } = fixture()
-  for (const path of ['/pdf/python-cheatsheet.pdf', '/python-other', '/python/other', '/xx/python']) {
+  const locale = lang === 'en' ? '' : lang
+  const from = (locale ? '/' + locale : '') + '/linux'
+  const query = '?ref=old%20bookmark&cmd=ls&cmd=cd'
+  for (const suffix of ['', '/', '.html', '/index.html']) {
+    const response = await request(from + suffix + query)
+    expect(response.status).toBe(301)
+    expect(response.headers.get('Location')).toBe('https://linux-commands.labex.io/' + locale + query)
+  }
+  expect(assets).not.toHaveBeenCalled()
+})
+
+it('keeps existing Linux quiz counts for translated Ubuntu pages', async () => {
+  const { request, data } = fixture()
+  data.set('quiz:/linux:linux-grep-1', '17')
+  const response = await request('/api/quiz/stats?quizId=linux-grep-1&pagePath=/ja/ubuntu')
+  expect(await response.json()).toMatchObject({ pagePath: '/ubuntu', count: 17 })
+})
+
+it('leaves PDFs and unrelated paths on the asset binding', async () => {
+  const { request, assets } = fixture()
+  const paths = [
+    '/pdf/python-cheatsheet.pdf', '/python-other', '/python/other', '/xx/python',
+    '/pdf/linux-cheatsheet.pdf', '/pdf/zh/linux-cheatsheet.pdf', '/linux-other', '/linux/other', '/xx/linux',
+  ]
+  for (const path of paths) {
     expect(await (await request(path)).text()).toBe('static page')
   }
-  expect(assets).toHaveBeenCalledTimes(4)
+  expect(assets).toHaveBeenCalledTimes(paths.length)
 })

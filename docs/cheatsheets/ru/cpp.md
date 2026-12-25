@@ -1031,7 +1031,7 @@ double getRadius() const { return radius; }
 - [Шпаргалка по Python](https://labex.io/pythoncheatsheet/ru)
 - [Шпаргалка по JavaScript](./javascript.md)
 - [Шпаргалка по Golang](./golang.md)
-- [Шпаргалка по Linux](./linux.md)
+- [Шпаргалка по командам Linux](https://linux-commands.labex.io/ru)
 - [Шпаргалка по Shell](./shell.md)
 - [Шпаргалка по DevOps](./devops.md)
 - [Шпаргалка по GDB](./gdb.md)

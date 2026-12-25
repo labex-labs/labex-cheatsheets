@@ -512,6 +512,6 @@ nice -n 19 hydra -l admin -P passwords.txt target.com ssh
 - [Hoja de Trucos de Nmap](./nmap.md)
 - [Hoja de Trucos de Wireshark](./wireshark.md)
 - [Hoja de Trucos de CompTIA](./comptia.md)
-- [Hoja de Trucos de Linux](./linux.md)
+- [Guía rápida de comandos de Linux](https://linux-commands.labex.io/es)
 - [Hoja de Trucos de Shell](./shell.md)
 - [Hoja de Trucos de DevOps](./devops.md)

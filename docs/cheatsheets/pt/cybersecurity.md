@@ -785,7 +785,7 @@ Construa uma cultura organizacional consciente da segurança.
 
 ## Links Relevantes
 
-- [Folha de Dicas Linux](./linux.md)
+- [Guia rápido de comandos do Linux](https://linux-commands.labex.io/pt)
 - [Folha de Dicas Shell](./shell.md)
 - [Folha de Dicas Kali Linux](./kali.md)
 - [Folha de Dicas Nmap](./nmap.md)

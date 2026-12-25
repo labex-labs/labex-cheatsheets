@@ -717,7 +717,7 @@ dpkg -l | grep package_name
 
 ## 関連リンク
 
-- [Linux チートシート](./linux.md)
+- [Linux コマンドチートシート](https://linux-commands.labex.io/ja)
 - [tmux チートシート](./tmux.md)
 - [Red Hat Enterprise Linux チートシート](./rhel.md)
 - [Git チートシート](./git.md)

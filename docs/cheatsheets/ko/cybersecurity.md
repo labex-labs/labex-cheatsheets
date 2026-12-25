@@ -789,7 +789,7 @@ sudo apt update && sudo apt install elasticsearch
 
 ## 관련 링크
 
-- [Linux 치트 시트](./linux.md)
+- [Linux 명령어 치트 시트](https://linux-commands.labex.io/ko)
 - [Shell 치트 시트](./shell.md)
 - [Kali Linux 치트 시트](./kali.md)
 - [Nmap 치트 시트](./nmap.md)

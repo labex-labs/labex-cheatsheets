@@ -857,7 +857,7 @@ function Component() { return (
 - [Webentwicklung Spickzettel](./web-development.md)
 - [React Spickzettel](./react.md)
 - [Git Spickzettel](./git.md)
-- [Linux Spickzettel](./linux.md)
+- [Linux-Befehle im Überblick](https://linux-commands.labex.io/de)
 - [Shell Spickzettel](./shell.md)
 - [Docker Spickzettel](./docker.md)
 - [Markdown Spickzettel](./markdown.md)

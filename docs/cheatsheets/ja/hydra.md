@@ -512,6 +512,6 @@ nice -n 19 hydra -l admin -P passwords.txt target.com ssh
 - [Nmap チートシート](./nmap.md)
 - [Wireshark チートシート](./wireshark.md)
 - [CompTIA チートシート](./comptia.md)
-- [Linux チートシート](./linux.md)
+- [Linux コマンドチートシート](https://linux-commands.labex.io/ja)
 - [シェルチートシート](./shell.md)
 - [DevOps チートシート](./devops.md)

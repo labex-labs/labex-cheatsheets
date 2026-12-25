@@ -793,9 +793,9 @@ Cloud+: 30 CEU за 3 года
 
 ## Соответствующие ссылки
 
-- [Справочник по Linux](./linux.md)
+- [Шпаргалка по командам Linux](https://linux-commands.labex.io/ru)
 - [Справочник по кибербезопасности](./cybersecurity.md)
-- [Справочник по сетям](./linux.md#Сетевые-операции)
+- [Справочник по сетям](https://linux-commands.labex.io/ru#network)
 - [Справочник по Red Hat Enterprise Linux](./rhel.md)
 - [Справочник по DevOps](./devops.md)
 - [Справочник по Docker](./docker.md)

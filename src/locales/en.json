@@ -13,6 +13,8 @@
     }
   },
   "navbar": {
+    "switchSheets": "Switch cheat sheets",
+    "linux": "Linux Commands",
     "cheatsheets": "Cheat Sheets",
     "login": "Login"
   },
@@ -50,6 +52,11 @@
     "goBackHome": "Go back home"
   },
   "home": {
+    "feature": {
+      "badge": "Hands-On Learning",
+      "title": "Explore LabEx Learning Paths",
+      "details": "Linux, Python, Docker and more"
+    },
     "title": "LabEx Cheat Sheets",
     "description": "Search LabEx cheat sheets by topic or command. Copy examples for Linux, Git, Docker, SQL and more, or download a PDF for offline use.",
     "intro": "Find a command, copy an example or download a PDF for later.",

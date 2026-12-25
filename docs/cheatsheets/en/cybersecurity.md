@@ -785,7 +785,7 @@ Build a security-aware organizational culture.
 
 ## Relevant Links
 
-- [Linux Cheat Sheet](./linux.md)
+- [Linux Commands Cheat Sheet](https://linux-commands.labex.io/)
 - [Shell Cheat Sheet](./shell.md)
 - [Kali Linux Cheat Sheet](./kali.md)
 - [Nmap Cheat Sheet](./nmap.md)

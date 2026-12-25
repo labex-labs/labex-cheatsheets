@@ -96,7 +96,7 @@ it('connects the menu, theme, reader controls and copy button to a rendered arti
 
 it.each([
   ['git', 'git log --oneline | wc -l'],
-  ['linux', 'uname -a'],
+  ['ubuntu', 'uname -a'],
   ['tmux', 'Ctrl+b %'],
   ['zh/react', 'const Welcome = ({ name }) => <h1>Hello, {name}!</h1>'],
   ['vim', 'Ctrl-w h'],
@@ -218,4 +218,17 @@ it('uses the current URL when native sharing is unavailable', async () => {
   share.click()
   expect(writeText).toHaveBeenCalledWith(href)
   await vi.waitFor(() => expect(document.getElementById('feedback')!.textContent).toBe(labels.tools.link))
+})
+
+it('keeps generic Linux searches separate from Ubuntu searches', () => {
+  for (const lang of ['en', 'zh', 'ja', 'ko', 'de', 'fr', 'ru', 'es', 'pt']) {
+    const index = JSON.parse(readFileSync(`dist/search/${lang}.json`, 'utf8'))
+    const first = (q: string) => searchIndex(index, q, '/cheatsheets/')[0]?.url
+    for (const q of ['Linux', 'Linux cheat sheet', 'Linux commands cheat sheet', 'Linux command cheatsheet']) {
+      expect(first(q), lang + ' ' + q).toBe('https://linux-commands.labex.io/' + (lang === 'en' ? '' : lang))
+    }
+    const ubuntu = '/cheatsheets/' + (lang === 'en' ? '' : lang + '/') + 'ubuntu'
+    expect(first('Ubuntu')).toBe(ubuntu)
+    expect(first('Ubuntu Netplan')).toContain(ubuntu + '#')
+  }
 })

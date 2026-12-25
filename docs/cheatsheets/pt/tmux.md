@@ -166,7 +166,7 @@ Pressione `Ctrl+b` e depois `d`. Ao voltar à mesma máquina, procure a sessão 
 
 [Manual do tmux](https://man.openbsd.org/tmux.1)
 
-- [Folha de consulta de comandos Ubuntu](./linux.md)
+- [Guia rápido de comandos do Ubuntu](./ubuntu.md)
 - [Folha de consulta de comandos Bash](./shell.md)
 - [Folha de consulta de comandos Vim](./vim.md)
 - [Guia rápido de Neovim](./neovim.md)

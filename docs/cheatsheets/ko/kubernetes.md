@@ -710,7 +710,7 @@ kubectl get pods -o jsonpath='{.items[*].spec.containers[*].image}'
 ## 관련 링크 (Relevant Links)
 
 - [Docker 치트 시트](./docker.md)
-- [Linux 치트 시트](./linux.md)
+- [Linux 명령어 치트 시트](https://linux-commands.labex.io/ko)
 - [Shell 치트 시트](./shell.md)
 - [DevOps 치트 시트](./devops.md)
 - [Ansible 치트 시트](./ansible.md)

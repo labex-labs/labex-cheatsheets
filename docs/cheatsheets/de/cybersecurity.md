@@ -785,7 +785,7 @@ Aufbau einer sicherheitsbewussten Organisationskultur.
 
 ## Relevante Links
 
-- [Linux Spickzettel](./linux.md)
+- [Linux-Befehle im Überblick](https://linux-commands.labex.io/de)
 - [Shell Spickzettel](./shell.md)
 - [Kali Linux Spickzettel](./kali.md)
 - [Nmap Spickzettel](./nmap.md)

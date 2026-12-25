@@ -151,6 +151,6 @@ openssl verify -CAfile ca.pem -untrusted intermediate.pem \
 
 [OpenSSL 참조](https://docs.openssl.org/3.5/man1/openssl-x509/)
 
-- [Ubuntu 명령어 치트 시트](./linux.md)
+- [Ubuntu 명령어 치트 시트](./ubuntu.md)
 - [서브넷팅 치트 시트](./subnetting.md)
 - [DevOps 치트 시트](./devops.md)

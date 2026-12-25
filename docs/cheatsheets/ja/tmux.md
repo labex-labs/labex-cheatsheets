@@ -166,7 +166,7 @@ SSH 経由で tmux のペイン内でビルドしています。ビルドを止�
 
 [tmux マニュアル](https://man.openbsd.org/tmux.1)
 
-- [Ubuntu コマンドチートシート](./linux.md)
+- [Ubuntu コマンドチートシート](./ubuntu.md)
 - [Bash コマンドチートシート](./shell.md)
 - [Vim コマンドチートシート](./vim.md)
 - [Neovim チートシート](./neovim.md)

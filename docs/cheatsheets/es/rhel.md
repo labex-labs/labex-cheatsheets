@@ -632,7 +632,7 @@ systemctl list-timers
 
 ## Enlaces Relevantes
 
-- [Hoja de Trucos de Linux](./linux.md)
+- [Guía rápida de comandos de Linux](https://linux-commands.labex.io/es)
 - [Hoja de Trucos de Shell](./shell.md)
 - [Hoja de Trucos de Git](./git.md)
 - [Hoja de Trucos de Docker](./docker.md)

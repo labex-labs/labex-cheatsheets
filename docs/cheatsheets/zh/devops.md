@@ -755,7 +755,7 @@ curl -H "Content-Type: application/json" \
 
 ## 相关链接
 
-- [Linux 速查表](./linux.md)
+- [Linux 命令速查表](https://linux-commands.labex.io/zh)
 - [Shell 速查表](./shell.md)
 - [Git 速查表](./git.md)
 - [Docker 速查表](./docker.md)

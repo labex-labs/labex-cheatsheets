@@ -151,6 +151,6 @@ verify 用哪个参数指定受信任的 CA 证书文件？
 
 [OpenSSL 参考资料](https://docs.openssl.org/3.5/man1/openssl-x509/)
 
-- [Ubuntu 命令速查表](./linux.md)
+- [Ubuntu 命令速查表](./ubuntu.md)
 - [子网划分速查表](./subnetting.md)
 - [DevOps 速查表](./devops.md)

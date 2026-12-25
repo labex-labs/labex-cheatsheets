@@ -717,5 +717,5 @@ export CASC_JENKINS_CONFIG=/path/to/jenkins.yaml
 - [Kubernetes 速查表](./kubernetes.md)
 - [Ansible 速查表](./ansible.md)
 - [Git 速查表](./git.md)
-- [Linux 速查表](./linux.md)
+- [Linux 命令速查表](https://linux-commands.labex.io/zh)
 - [Shell 速查表](./shell.md)

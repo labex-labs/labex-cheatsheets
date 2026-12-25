@@ -755,7 +755,7 @@ curl -H "Content-Type: application/json" \
 
 ## Links Relevantes
 
-- [Folha de Dicas Linux](./linux.md)
+- [Guia rápido de comandos do Linux](https://linux-commands.labex.io/pt)
 - [Folha de Dicas Shell](./shell.md)
 - [Folha de Dicas Git](./git.md)
 - [Folha de Dicas Docker](./docker.md)

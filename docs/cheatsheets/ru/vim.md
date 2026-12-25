@@ -302,7 +302,7 @@ description: 'Откройте файл командой vim в терминал
 
 - [Bash Commands Cheat Sheet](./shell.md)
 - [Шпаргалка по tmux](./tmux.md)
-- [Ubuntu Commands Cheat Sheet](./linux.md)
+- [Шпаргалка по командам Ubuntu](./ubuntu.md)
 - [Git Commands Cheat Sheet](./git.md)
 - [DevOps Cheat Sheet](./devops.md)
 - [Шпаргалка по Neovim](./neovim.md)

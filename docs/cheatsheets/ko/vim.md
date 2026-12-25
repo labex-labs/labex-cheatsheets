@@ -302,7 +302,7 @@ description: '터미널에서 vim으로 파일을 여세요. 편집기에서 아
 
 - [Bash Commands Cheat Sheet](./shell.md)
 - [tmux 치트시트](./tmux.md)
-- [Ubuntu Commands Cheat Sheet](./linux.md)
+- [Ubuntu 명령어 치트 시트](./ubuntu.md)
 - [Git Commands Cheat Sheet](./git.md)
 - [DevOps Cheat Sheet](./devops.md)
 - [Neovim 치트 시트](./neovim.md)

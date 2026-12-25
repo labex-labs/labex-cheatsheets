@@ -166,7 +166,7 @@ Detach with `Ctrl+b` then `d`. After reconnecting to the same host, use `tmux ls
 
 [tmux manual](https://man.openbsd.org/tmux.1)
 
-- [Ubuntu Commands Cheat Sheet](./linux.md)
+- [Ubuntu Commands Cheat Sheet](./ubuntu.md)
 - [Bash Commands Cheat Sheet](./shell.md)
 - [Vim Commands Cheat Sheet](./vim.md)
 - [Neovim Cheat Sheet](./neovim.md)

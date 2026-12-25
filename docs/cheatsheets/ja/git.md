@@ -643,7 +643,7 @@ git read-tree -m -u HEAD
 
 ## 関連リンク
 
-- [Linux チートシート](./linux.md)
+- [Linux コマンドチートシート](https://linux-commands.labex.io/ja)
 - [Shell チートシート](./shell.md)
 - [DevOps チートシート](./devops.md)
 - [Docker チートシート](./docker.md)

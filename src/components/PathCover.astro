@@ -1,0 +1,33 @@
+---
+import { SITE_PATH } from '../../shared/site'
+
+const paths = ['linux', 'python', 'git', 'docker', 'aws', 'java', 'kubernetes', 'rust', 'mysql']
+---
+<div class="path-cover" aria-hidden="true">
+  {paths.map(path => (
+    <img src={`${SITE_PATH}/paths/${path}.webp`} width="128" height="128" alt="" />
+  ))}
+</div>
+
+<style>
+  .path-cover {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    gap: 2% 1%;
+    aspect-ratio: 35 / 18;
+    border-radius: 10px;
+    background: radial-gradient(circle, #41624524 1px, transparent 1.2px) center / 12px 12px, #e2eddb;
+  }
+  .path-cover img {
+    width: 17.5%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+  @media (max-width: 660px) {
+    .path-cover { gap: 0 4%; }
+    .path-cover img { width: 24%; }
+    .path-cover img:nth-child(n+6) { display: none; }
+  }
+</style>

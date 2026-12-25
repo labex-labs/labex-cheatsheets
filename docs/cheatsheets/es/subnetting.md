@@ -171,6 +171,6 @@ Seis bits dan 64 direcciones. Reserva la primera y la última.
 
 [Subnetting referencia](https://www.rfc-editor.org/rfc/rfc4632) · [RFC 3021 · IPv4 /31](https://www.rfc-editor.org/rfc/rfc3021)
 
-- [Hoja de trucos de comandos Ubuntu](./linux.md)
+- [Guía rápida de comandos de Ubuntu](./ubuntu.md)
 - [Hoja de Trucos CompTIA](./comptia.md)
 - [Guía rápida de OpenSSL](./openssl.md)

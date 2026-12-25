@@ -13,6 +13,8 @@
     }
   },
   "navbar": {
+    "switchSheets": "チートシートを切り替える",
+    "linux": "Linux コマンド",
     "cheatsheets": "チートシート",
     "login": "ログイン"
   },
@@ -50,6 +52,11 @@
     "goBackHome": "ホームに戻る"
   },
   "home": {
+    "feature": {
+      "badge": "実践で学ぶ",
+      "title": "LabEx の学習パスを探す",
+      "details": "Linux、Python、Docker など"
+    },
     "title": "LabEx チートシート",
     "description": "LabEx のチートシートをトピックやコマンドで検索。Linux、Git、Docker、SQL などの使用例をコピーしたり、PDF をダウンロードしてオフラインで参照したりできます。",
     "intro": "トピック別にコマンドやコード例を検索し、PDF をダウンロードできます。",

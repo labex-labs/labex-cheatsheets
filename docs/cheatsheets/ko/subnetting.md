@@ -171,6 +171,6 @@ pdfUrl: '/cheatsheets/pdf/subnetting-cheatsheet.pdf'
 
 [Subnetting 참조](https://www.rfc-editor.org/rfc/rfc4632) · [RFC 3021 · IPv4 /31](https://www.rfc-editor.org/rfc/rfc3021)
 
-- [Ubuntu 명령어 치트 시트](./linux.md)
+- [Ubuntu 명령어 치트 시트](./ubuntu.md)
 - [CompTIA 치트 시트](./comptia.md)
 - [OpenSSL 치트 시트](./openssl.md)

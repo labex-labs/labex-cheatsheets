@@ -687,7 +687,7 @@ task_output_limit = 20
 
 ## Relevant Links
 
-- [Linux Cheat Sheet](./linux.md)
+- [Linux Commands Cheat Sheet](https://linux-commands.labex.io/)
 - [Shell Cheat Sheet](./shell.md)
 - [DevOps Cheat Sheet](./devops.md)
 - [Docker Cheat Sheet](./docker.md)

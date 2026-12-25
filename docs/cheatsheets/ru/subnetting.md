@@ -171,6 +171,6 @@ pdfUrl: '/cheatsheets/pdf/subnetting-cheatsheet.pdf'
 
 [Subnetting справочник](https://www.rfc-editor.org/rfc/rfc4632) · [RFC 3021 · IPv4 /31](https://www.rfc-editor.org/rfc/rfc3021)
 
-- [Шпаргалка по командам Ubuntu](./linux.md)
+- [Шпаргалка по командам Ubuntu](./ubuntu.md)
 - [Справочник CompTIA](./comptia.md)
 - [Шпаргалка по OpenSSL](./openssl.md)

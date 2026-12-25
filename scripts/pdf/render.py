@@ -27,6 +27,7 @@ from reportlab.graphics.svgpath import SvgPath
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.utils import simpleSplit
+from reportlab.lib.textsplit import wordSplit
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfbase.ttfonts import TTFont
@@ -80,6 +81,7 @@ class Topic:
 def read_topics(source, reference=None):
     # Exclude the web-only quiz widgets and related links, keeping code literal.
     body = re.sub(r'^:::quiz .*?^:::[ \t]*$', '', source, flags=re.M | re.S)
+    body = re.sub(r'^<!-- anchors: .+ -->$', '', body, flags=re.M)
     tokens = MarkdownIt().enable('table').parse(body)
     topics = []
     current = None
@@ -132,18 +134,27 @@ class Row:
     section: str
     height: float
     lines: list[tuple] = field(default_factory=list)
+    url: str = ''
 
 
-def measure(topic):
-    row = Row(topic.section, 0)
+def wrap(value, face, size, width):
+    for line in simpleSplit(value, face, size, width):
+        if stringWidth(line, face, size) > width and re.search(r'[\u3000-\u9fff\uac00-\ud7af]', line):
+            yield from (part for _, part in wordSplit(line, width, face, size))
+        else:
+            yield line
+
+
+def measure(topic, sans, bold):
+    row = Row(topic.section, 0, url=topic.url)
     left_height = right_height = 0
     name, _, alias = topic.name.partition(': `')
     if topic.reference:
         alias = ''
     for text, face, size, step, color in [
-        (name.replace('`', ''), 'Bold', 10.4, 12.6, INK),
+        (name.replace('`', ''), bold, 10.4, 12.6, INK),
         (alias.replace('`', ''), 'Mono', 8.5, 10.5, GREEN),
-        (topic.description, 'Sans', 9.2, 11.8, BODY),
+        (topic.description, sans, 9.2, 11.8, BODY),
     ]:
         if not text:
             continue
@@ -151,7 +162,7 @@ def measure(topic):
             left_height += 3
         x = CODE_X if text == topic.description and not topic.examples else LEFT
         width = RIGHT - CODE_X if x == CODE_X else CODE_X - LEFT - 15
-        for line in simpleSplit(text, face, size, width):
+        for line in wrap(text, face, size, width):
             fitted = min(size, width / stringWidth(line, face, 1))
             if fitted < 7.75:
                 raise ValueError(f'Unbroken text in {topic.name}')
@@ -166,8 +177,8 @@ def measure(topic):
     for task, snippet in topic.reference:
         y = max(left_height, right_height) + 3
         left_height = right_height = y
-        for line in simpleSplit(task, 'Sans', 9.2, CODE_X - LEFT - 15):
-            row.lines.append((LEFT, left_height + 9.2, line, 'Sans', 9.2, BODY))
+        for line in wrap(task, sans, 9.2, CODE_X - LEFT - 15):
+            row.lines.append((LEFT, left_height + 9.2, line, sans, 9.2, BODY))
             left_height += 11
         for line in simpleSplit(snippet, 'Mono', CODE_SIZE, RIGHT - CODE_X):
             row.lines.append((CODE_X, right_height + 9.2, line, 'Mono', CODE_SIZE, GREEN))
@@ -225,8 +236,13 @@ def paginate(rows, first_top):
     return pages
 
 
-def render(logo, slug, title, topics, output, practice):
-    rows = [measure(t) for t in topics]
+def render(logo, slug, title, topics, output, practice, *, lang='en', url=None, labels=None):
+    action, contents, continued_label = labels or ('Practice on LabEx', 'Contents', 'continued')
+    sans, bold, serif = 'Sans', 'Bold', 'Serif'
+    if lang != 'en':
+        sans = slug + '-' + lang
+        bold = serif = sans + 'Bold'
+    rows = [measure(t, sans, bold) for t in topics]
     sections = list(dict.fromkeys(r.section for r in rows))
     half = (len(sections) + 1) // 2
     first_top = 115 + half * 14
@@ -236,10 +252,10 @@ def render(logo, slug, title, topics, output, practice):
         for row in page:
             starts.setdefault(row.section, number)
 
-    url = 'https://labex.io/cheatsheets/' + slug
+    url = url or 'https://labex.io/cheatsheets/' + slug
     buffer = BytesIO()
-    c = Canvas(buffer, pagesize=A4, pageCompression=1, invariant=1, lang='en')
-    c.setTitle(title + ' | LabEx')
+    c = Canvas(buffer, pagesize=A4, pageCompression=1, invariant=1, lang=lang)
+    c.setTitle(title if slug == 'linux' else title + ' | LabEx')
     c.setAuthor('LabEx')
     c.setSubject(url)
     c.setCreator('LabEx Cheat Sheets')
@@ -247,7 +263,7 @@ def render(logo, slug, title, topics, output, practice):
     def text(x, y, value, face, size, color, align_right=False):
         glyphs = pdfmetrics.getFont(face).face.charWidths
         if any(ord(char) not in glyphs for char in value):
-            raise ValueError(f'Unsupported character in {slug} on page {number}')
+            raise ValueError(f'Unsupported character in {value!r} ({face}) on page {number}')
         width = stringWidth(value, face, size)
         if align_right:
             x -= width
@@ -256,6 +272,13 @@ def render(logo, slug, title, topics, output, practice):
         c.setFillColor(HexColor(color))
         c.setFont(face, size)
         c.drawString(x, HEIGHT - y, value)
+
+    def arrow(x, y, size):
+        bottom = HEIGHT - y
+        right, top = x + size, bottom + size
+        c.setStrokeColor(HexColor(GREEN))
+        c.setLineWidth(.9)
+        c.lines([(x, bottom, right, top), (x + 1, top, right, top), (right, bottom + 1, right, top)])
 
     def rule(y):
         c.setStrokeColor(HexColor(LINE))
@@ -273,27 +296,25 @@ def render(logo, slug, title, topics, output, practice):
         c.restoreState()
         c.linkURL('https://labex.io/learn', link(LEFT, 19, 62, 21))
         if number == 1:
-            text(RIGHT - 13, 34, 'Practice on LabEx', 'Bold', 9.5, GREEN, True)
-            c.setStrokeColor(HexColor(GREEN))
-            c.setLineWidth(1)
-            c.lines([(RIGHT - 7, HEIGHT - 34, RIGHT, HEIGHT - 27),
-                     (RIGHT - 6, HEIGHT - 27, RIGHT, HEIGHT - 27),
-                     (RIGHT, HEIGHT - 33, RIGHT, HEIGHT - 27)])
-            c.linkURL(practice, link(RIGHT - 93, 20, 93, 20))
+            text(RIGHT - 13, 34, action, bold, 9.5, GREEN, True)
+            arrow(RIGHT - 7, 34, 7)
+            width = 16 + stringWidth(action, bold, 9.5) if labels else 93
+            c.linkURL(practice, link(RIGHT - width, 20, width, 20))
         else:
-            text(RIGHT, 34, title, 'Bold', 9, GREEN, True)
+            text(RIGHT, 34, title, bold, 9, GREEN, True)
         rule(49)
         if number == 1:
             c.bookmarkPage('index')
-            base = title.removesuffix(' Cheat Sheet')
-            size = min(32, (RIGHT - LEFT) / stringWidth(title, 'Serif', 1))
-            text(LEFT, 86, base, 'Serif', size, INK)
-            text(LEFT + stringWidth(base + ' ', 'Serif', size), 86, 'Cheat Sheet', 'Serif', size, GREEN)
+            base = title if slug == 'linux' else title.removesuffix(' Cheat Sheet')
+            size = min(32, (RIGHT - LEFT) / stringWidth(title, serif, 1))
+            text(LEFT, 86, base, serif, size, INK)
+            if base != title:
+                text(LEFT + stringWidth(base + ' ', serif, size), 86, 'Cheat Sheet', serif, size, GREEN)
             for i, section in enumerate(sections):
                 x = LEFT + (i // half) * 276
                 y = 107 + (i % half) * 14
-                font_size = min(9.3, 225 / stringWidth(section, 'Sans', 1))
-                text(x, y, section, 'Sans', font_size, BODY)
+                font_size = min(9.3, 225 / stringWidth(section, sans, 1))
+                text(x, y, section, sans, font_size, BODY)
                 text(x + 254, y, str(starts[section]), 'Mono', 8.5, GREEN, True)
                 c.linkRect('', str(i), link(x, y - 10, 255, 14), thickness=0)
         y = first_top if number == 1 else TOP
@@ -310,24 +331,30 @@ def render(logo, slug, title, topics, output, practice):
                 c.setFillColor(HexColor(TINT))
                 c.rect(LEFT, HEIGHT - y - 25, RIGHT - LEFT, 25, fill=1, stroke=0)
                 text(LEFT + 9, y + 16, f'{idx + 1:02}', 'Mono', 9, GREEN)
-                text(LEFT + 32, y + 17, row.section, 'Serif', 15, GREEN)
+                text(LEFT + 32, y + 17, row.section, serif, 15, GREEN)
                 if continued:
-                    text(RIGHT - 10, y + 16, 'continued', 'Sans', 8.5, MUTED, True)
+                    text(RIGHT - 10, y + 16, continued_label, sans, 8.5, MUTED, True)
                 y += BAND
             else:
                 rule(y)
+            if slug == 'linux' and row.url:
+                x, dy, name, face, size, _ = row.lines[0]
+                width = stringWidth(name, face, size)
+                arrow(x + width + 5, y + (6 + dy) * fill - 1, 6)
+                c.linkURL(row.url, link(x, y, width + 16, 22))
             for x, dy, value, face, size, color in row.lines:
                 text(x, y + (6 + dy) * fill, value, face, size, color)
             y += row.height * fill
 
         rule(HEIGHT - 42)
-        text(LEFT, HEIGHT - 24, url[8:], 'Sans', 9, GREEN)
+        text(LEFT, HEIGHT - 24, url[8:], sans, 9, GREEN)
         c.linkURL(url, link(LEFT, HEIGHT - 36, 220, 16), relative=0)
         if number > 1:
-            text(WIDTH / 2 - 18, HEIGHT - 24, 'Contents', 'Bold', 8.5, GREEN)
-            c.linkRect('', 'index', link(WIDTH / 2 - 23, HEIGHT - 36, 47, 16), thickness=0)
+            width = stringWidth(contents, bold, 8.5) if labels else 36
+            text((WIDTH - width) / 2, HEIGHT - 24, contents, bold, 8.5, GREEN)
+            c.linkRect('', 'index', link((WIDTH - width) / 2 - 5, HEIGHT - 36, width + 11, 16), thickness=0)
         elif slug == 'kubernetes':
-            text(WIDTH / 2 - 34, HEIGHT - 24, 'kubectl reference', 'Bold', 8.5, GREEN)
+            text(WIDTH / 2 - 34, HEIGHT - 24, 'kubectl reference', bold, 8.5, GREEN)
             c.linkURL('https://kubernetes.io/docs/reference/kubectl/', link(WIDTH / 2 - 36, HEIGHT - 36, 78, 16))
         text(RIGHT, HEIGHT - 24, f'{number} / {len(pages)}', 'Mono', 9, INK, True)
         c.showPage()
@@ -335,7 +362,7 @@ def render(logo, slug, title, topics, output, practice):
     data = buffer.getvalue()
     if not output.exists() or output.read_bytes() != data:
         output.write_bytes(data)
-    print(f'{slug}: {len(pages)} pages, {len(topics)} entries')
+    print(f'{lang}/{output.name}: {len(pages)} pages, {len(topics)} entries')
 
 
 def main():
@@ -343,7 +370,15 @@ def main():
     parser.add_argument('topics', nargs='*')
     parser.add_argument('--output', type=Path, default=PUBLIC / 'pdf')
     parser.add_argument('--one-page', type=Path, help='Also write the single-page Python reference to this PDF')
+    parser.add_argument('--linux-source', type=Path, help='Linux Commands repository for the two multilingual guides')
+    parser.add_argument('--fonts', type=Path, help='Directory with Noto Sans variable TTF files')
     args = parser.parse_args()
+    if args.linux_source or args.fonts:
+        if not (args.linux_source and args.fonts) or set(args.topics) - {'linux', 'ubuntu'} or args.one_page:
+            parser.error('Use --linux-source and --fonts together with linux, ubuntu or both')
+        from commands import render_guides
+        render_guides(args.linux_source, args.fonts, args.output, args.topics or ['linux', 'ubuntu'])
+        return
     if args.one_page and args.topics and 'python' not in args.topics:
         parser.error('--one-page requires the Python topic')
     logo = resources()
@@ -358,9 +393,12 @@ def main():
         pdf = meta.get('pdfUrl')
         if not pdf:
             continue
+        if Path(pdf).name == 'linux-cheatsheet.pdf':
+            parser.error('linux-cheatsheet.pdf is reserved for the Linux Commands site')
         title = re.search(r'^# (.+)$', body, re.M)[1]
         resource = re.search(r'^> \[.+?\]\((https://labex\.io/[^)]+)\)$', body, re.M)
-        practice = resource[1] if resource else 'https://labex.io/learn/' + source.stem
+        path = 'linux' if source.stem == 'ubuntu' else source.stem
+        practice = resource[1] if resource else 'https://labex.io/learn/' + path
         documents[source.stem] = (title, read_topics(body, meta.get('reference')), args.output / Path(pdf).name, practice)
     missing = set(args.topics) - documents.keys()
     if missing:

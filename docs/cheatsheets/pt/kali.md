@@ -779,7 +779,7 @@ tmux attach -t pentest
 
 ## Links Relevantes
 
-- [Folha de Dicas do Linux](./linux.md)
+- [Guia rápido de comandos do Linux](https://linux-commands.labex.io/pt)
 - [Folha de Dicas do Shell](./shell.md)
 - [Folha de Dicas de Cibersegurança](./cybersecurity.md)
 - [Folha de Dicas do Nmap](./nmap.md)

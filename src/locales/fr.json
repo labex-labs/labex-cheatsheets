@@ -13,6 +13,8 @@
     }
   },
   "navbar": {
+    "switchSheets": "Changer de fiche",
+    "linux": "Commandes Linux",
     "cheatsheets": "Aides-mémoire",
     "login": "Connexion"
   },
@@ -50,6 +52,11 @@
     "goBackHome": "Retour à l'accueil"
   },
   "home": {
+    "feature": {
+      "badge": "Apprendre en pratiquant",
+      "title": "Découvrir les parcours LabEx",
+      "details": "Linux, Python, Docker et plus encore"
+    },
     "title": "LabEx Aides-mémoire",
     "description": "Cherchez un sujet ou une commande dans les aide-mémoire LabEx. Copiez des exemples Linux, Git, Docker et SQL ou téléchargez un PDF à consulter hors ligne.",
     "intro": "Retrouvez les commandes, les exemples de code et les PDF à télécharger par thème.",

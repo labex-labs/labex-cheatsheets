@@ -166,7 +166,7 @@ tmux list-keys -T prefix
 
 [tmux 使用手册](https://man.openbsd.org/tmux.1)
 
-- [Ubuntu 命令速查表](./linux.md)
+- [Ubuntu 命令速查表](./ubuntu.md)
 - [Bash 命令速查表](./shell.md)
 - [Vim 命令速查表](./vim.md)
 - [Neovim 速查表](./neovim.md)

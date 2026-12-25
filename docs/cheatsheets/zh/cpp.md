@@ -1031,7 +1031,7 @@ double getRadius() const { return radius; }
 - [Python 速查表](https://labex.io/pythoncheatsheet/zh)
 - [JavaScript 速查表](./javascript.md)
 - [Golang 速查表](./golang.md)
-- [Linux 速查表](./linux.md)
+- [Linux 命令速查表](https://linux-commands.labex.io/zh)
 - [Shell 速查表](./shell.md)
 - [DevOps 速查表](./devops.md)
 - [GDB 速查表](./gdb.md)

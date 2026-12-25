@@ -793,9 +793,9 @@ Value and recognition of CompTIA certifications.
 
 ## Relevant Links
 
-- [Linux Cheat Sheet](./linux.md)
+- [Linux Commands Cheat Sheet](https://linux-commands.labex.io/)
 - [Cybersecurity Cheat Sheet](./cybersecurity.md)
-- [Network Cheat Sheet](./linux.md#network-operations)
+- [Network Cheat Sheet](https://linux-commands.labex.io/#network)
 - [Red Hat Enterprise Linux Cheat Sheet](./rhel.md)
 - [DevOps Cheat Sheet](./devops.md)
 - [Docker Cheat Sheet](./docker.md)

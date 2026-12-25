@@ -793,9 +793,9 @@ Valor y reconocimiento de las certificaciones CompTIA.
 
 ## Enlaces Relevantes
 
-- [Hoja de Trucos de Linux](./linux.md)
+- [Guía rápida de comandos de Linux](https://linux-commands.labex.io/es)
 - [Hoja de Trucos de Ciberseguridad](./cybersecurity.md)
-- [Hoja de Trucos de Redes](./linux.md#operaciones-de-red)
+- [Hoja de Trucos de Redes](https://linux-commands.labex.io/es#network)
 - [Hoja de Trucos de Red Hat Enterprise Linux](./rhel.md)
 - [Hoja de Trucos de DevOps](./devops.md)
 - [Hoja de Trucos de Docker](./docker.md)

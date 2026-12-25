@@ -718,5 +718,5 @@ Optimiser Jenkins pour de meilleures performances et évolutivité.
 - [Feuille de triche Kubernetes](./kubernetes.md)
 - [Feuille de triche Ansible](./ansible.md)
 - [Feuille de triche Git](./git.md)
-- [Feuille de triche Linux](./linux.md)
+- [Aide-mémoire des commandes Linux](https://linux-commands.labex.io/fr)
 - [Feuille de triche Shell](./shell.md)

@@ -512,6 +512,6 @@ nice -n 19 hydra -l admin -P passwords.txt target.com ssh
 - [Шпаргалка по Nmap](./nmap.md)
 - [Шпаргалка по Wireshark](./wireshark.md)
 - [Шпаргалка по CompTIA](./comptia.md)
-- [Шпаргалка по Linux](./linux.md)
+- [Шпаргалка по командам Linux](https://linux-commands.labex.io/ru)
 - [Шпаргалка по Shell](./shell.md)
 - [Шпаргалка по DevOps](./devops.md)

@@ -171,6 +171,6 @@ Smallest ordinary subnet for 25 hosts?
 
 [Subnetting reference](https://www.rfc-editor.org/rfc/rfc4632) · [RFC 3021 · IPv4 /31](https://www.rfc-editor.org/rfc/rfc3021)
 
-- [Ubuntu Commands Cheat Sheet](./linux.md)
+- [Ubuntu Commands Cheat Sheet](./ubuntu.md)
 - [CompTIA Cheat Sheet](./comptia.md)
 - [OpenSSL Cheat Sheet](./openssl.md)

@@ -851,7 +851,7 @@ function Component() { return (
 - [Web 开发速查表](./web-development.md)
 - [React 速查表](./react.md)
 - [Git 速查表](./git.md)
-- [Linux 速查表](./linux.md)
+- [Linux 命令速查表](https://linux-commands.labex.io/zh)
 - [Shell 速查表](./shell.md)
 - [Docker 速查表](./docker.md)
 - [Markdown 速查表](./markdown.md)

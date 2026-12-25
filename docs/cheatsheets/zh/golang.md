@@ -1113,7 +1113,7 @@ go clean -cache
 
 ## 相关链接
 
-- [Linux 速查表](./linux.md)
+- [Linux 命令速查表](https://linux-commands.labex.io/zh)
 - [Shell 速查表](./shell.md)
 - [DevOps 速查表](./devops.md)
 - [Docker 速查表](./docker.md)

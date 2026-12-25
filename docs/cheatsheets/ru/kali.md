@@ -779,7 +779,7 @@ tmux attach -t pentest
 
 ## Соответствующие ссылки
 
-- [Шпаргалка по Linux](./linux.md)
+- [Шпаргалка по командам Linux](https://linux-commands.labex.io/ru)
 - [Шпаргалка по Shell](./shell.md)
 - [Шпаргалка по кибербезопасности](./cybersecurity.md)
 - [Шпаргалка по Nmap](./nmap.md)

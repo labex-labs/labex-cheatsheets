@@ -718,5 +718,5 @@ export CASC_JENKINS_CONFIG=/path/to/jenkins.yaml
 - [Шпаргалка по Kubernetes](./kubernetes.md)
 - [Шпаргалка по Ansible](./ansible.md)
 - [Шпаргалка по Git](./git.md)
-- [Шпаргалка по Linux](./linux.md)
+- [Шпаргалка по командам Linux](https://linux-commands.labex.io/ru)
 - [Шпаргалка по Shell](./shell.md)

@@ -302,7 +302,7 @@ description: '在终端用 vim 打开文件。进入编辑器后，先按 Esc �
 
 - [Bash Commands Cheat Sheet](./shell.md)
 - [tmux 速查表](./tmux.md)
-- [Ubuntu Commands Cheat Sheet](./linux.md)
+- [Ubuntu 命令速查表](./ubuntu.md)
 - [Git Commands Cheat Sheet](./git.md)
 - [DevOps Cheat Sheet](./devops.md)
 - [Neovim 速查表](./neovim.md)

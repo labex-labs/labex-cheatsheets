@@ -787,7 +787,7 @@ Construir una cultura organizacional consciente de la seguridad.
 
 ## Enlaces Relevantes
 
-- [Hoja de Trucos de Linux](./linux.md)
+- [Guía rápida de comandos de Linux](https://linux-commands.labex.io/es)
 - [Hoja de Trucos de Shell](./shell.md)
 - [Hoja de Trucos de Kali Linux](./kali.md)
 - [Hoja de Trucos de Nmap](./nmap.md)

@@ -512,6 +512,6 @@ nice -n 19 hydra -l admin -P passwords.txt target.com ssh
 - [Nmap Cheat Sheet](./nmap.md)
 - [Wireshark Cheat Sheet](./wireshark.md)
 - [CompTIA Cheat Sheet](./comptia.md)
-- [Linux Cheat Sheet](./linux.md)
+- [Linux Commands Cheat Sheet](https://linux-commands.labex.io/)
 - [Shell Cheat Sheet](./shell.md)
 - [DevOps Cheat Sheet](./devops.md)

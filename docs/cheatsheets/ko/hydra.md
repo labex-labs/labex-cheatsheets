@@ -512,6 +512,6 @@ nice -n 19 hydra -l admin -P passwords.txt target.com ssh
 - [Nmap 치트 시트](./nmap.md)
 - [Wireshark 치트 시트](./wireshark.md)
 - [CompTIA 치트 시트](./comptia.md)
-- [Linux 치트 시트](./linux.md)
+- [Linux 명령어 치트 시트](https://linux-commands.labex.io/ko)
 - [Shell 치트 시트](./shell.md)
 - [DevOps 치트 시트](./devops.md)

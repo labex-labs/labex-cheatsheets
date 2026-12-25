@@ -13,6 +13,8 @@
     }
   },
   "navbar": {
+    "switchSheets": "Cambiar de guía",
+    "linux": "Comandos de Linux",
     "cheatsheets": "Hojas de Referencia",
     "login": "Iniciar sesión"
   },
@@ -50,6 +52,11 @@
     "goBackHome": "Volver al inicio"
   },
   "home": {
+    "feature": {
+      "badge": "Aprende practicando",
+      "title": "Explora las rutas de LabEx",
+      "details": "Linux, Python, Docker y más"
+    },
     "title": "LabEx Hojas de Referencia",
     "description": "Busca por tema o comando en las hojas de referencia de LabEx. Copia ejemplos de Linux, Git, Docker y SQL o descarga un PDF para consultarlo sin conexión.",
     "intro": "Consulta comandos y ejemplos de código por tema y descarga guías en PDF.",

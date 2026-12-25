@@ -302,7 +302,7 @@ description: '端末から vim でファイルを開きます。ショートカ�
 
 - [Bash Commands Cheat Sheet](./shell.md)
 - [tmux チートシート](./tmux.md)
-- [Ubuntu Commands Cheat Sheet](./linux.md)
+- [Ubuntu コマンドチートシート](./ubuntu.md)
 - [Git Commands Cheat Sheet](./git.md)
 - [DevOps Cheat Sheet](./devops.md)
 - [Neovim チートシート](./neovim.md)

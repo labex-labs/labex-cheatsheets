@@ -1,4 +1,4 @@
-import { SITE_PATH, SUPPORTED_LOCALES, pythonPath, siteBaseUrl, type Locale } from '../../shared/site'
+import { SITE_PATH, SUPPORTED_LOCALES, linuxUrl, pythonPath, siteBaseUrl, type Locale } from '../../shared/site'
 import { topics } from './topics'
 import type en from '../locales/en.json'
 
@@ -11,13 +11,21 @@ export function route(lang: Locale, topic = '') {
   return [lang === 'en' ? '' : lang, topic].filter(Boolean).join('/')
 }
 
+const linkedTopics = new Map<string, (lang: Locale) => string>([
+  ['python', pythonPath],
+  ['linux-commands', linuxUrl],
+])
+
 export const href = (lang: Locale, topic = '') =>
-  topic === 'python' ? pythonPath(lang) : `${SITE_PATH}/${route(lang, topic)}`
+  linkedTopics.get(topic)?.(lang) ?? `${SITE_PATH}/${route(lang, topic)}`
 
 const base = siteBaseUrl(import.meta.env.VITE_BASE_URL).slice(0, -SITE_PATH.length)
-export const canonical = (lang: Locale, topic = '') => base + href(lang, topic)
+export function canonical(lang: Locale, topic = '') {
+  const url = href(lang, topic)
+  return url.startsWith('/') ? base + url : url
+}
 
-const localSlugs = topics.map(item => item.slug).filter(slug => slug !== 'python')
+const localSlugs = topics.map(item => item.slug).filter(slug => !linkedTopics.has(slug))
 export const pages = SUPPORTED_LOCALES.flatMap(lang =>
   ['', ...localSlugs].map(topic => ({ lang, topic }))
 )

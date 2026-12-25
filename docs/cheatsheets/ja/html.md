@@ -856,7 +856,7 @@ function Component() { return (
 - [Web 開発チートシート](./web-development.md)
 - [React チートシート](./react.md)
 - [Git チートシート](./git.md)
-- [Linux チートシート](./linux.md)
+- [Linux コマンドチートシート](https://linux-commands.labex.io/ja)
 - [Shell チートシート](./shell.md)
 - [Docker チートシート](./docker.md)
 - [Markdown チートシート](./markdown.md)

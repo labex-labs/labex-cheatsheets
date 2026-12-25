@@ -714,7 +714,7 @@ kubectl get pods -o jsonpath='{.items[*].spec.containers[*].image}'
 ## Relevante Links
 
 - [Docker Spickzettel](./docker.md)
-- [Linux Spickzettel](./linux.md)
+- [Linux-Befehle im Überblick](https://linux-commands.labex.io/de)
 - [Shell Spickzettel](./shell.md)
 - [DevOps Spickzettel](./devops.md)
 - [Ansible Spickzettel](./ansible.md)

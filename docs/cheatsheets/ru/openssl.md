@@ -151,6 +151,6 @@ openssl verify -CAfile ca.pem -untrusted intermediate.pem \
 
 [OpenSSL справочник](https://docs.openssl.org/3.5/man1/openssl-x509/)
 
-- [Шпаргалка по командам Ubuntu](./linux.md)
+- [Шпаргалка по командам Ubuntu](./ubuntu.md)
 - [Шпаргалка по подсетям IPv4](./subnetting.md)
 - [DevOps Шпаргалка](./devops.md)

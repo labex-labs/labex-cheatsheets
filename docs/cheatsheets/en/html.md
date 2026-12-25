@@ -856,7 +856,7 @@ function Component() { return (
 - [Web Development Cheat Sheet](./web-development.md)
 - [React Cheat Sheet](./react.md)
 - [Git Cheat Sheet](./git.md)
-- [Linux Cheat Sheet](./linux.md)
+- [Linux Commands Cheat Sheet](https://linux-commands.labex.io/)
 - [Shell Cheat Sheet](./shell.md)
 - [Docker Cheat Sheet](./docker.md)
 - [Markdown Cheat Sheet](./markdown.md)

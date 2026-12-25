@@ -687,7 +687,7 @@ task_output_limit = 20
 
 ## Relevante Links
 
-- [Linux Spickzettel](./linux.md)
+- [Linux-Befehle im Überblick](https://linux-commands.labex.io/de)
 - [Shell Spickzettel](./shell.md)
 - [DevOps Spickzettel](./devops.md)
 - [Docker Spickzettel](./docker.md)

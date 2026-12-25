@@ -779,7 +779,7 @@ tmux attach -t pentest
 
 ## 관련 링크
 
-- [Linux 치트 시트](./linux.md)
+- [Linux 명령어 치트 시트](https://linux-commands.labex.io/ko)
 - [Shell 치트 시트](./shell.md)
 - [사이버 보안 치트 시트](./cybersecurity.md)
 - [Nmap 치트 시트](./nmap.md)

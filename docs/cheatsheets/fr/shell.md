@@ -717,7 +717,7 @@ dpkg -l | grep nom_paquet
 
 ## Liens Pertinents
 
-- [Feuille de triche Linux](./linux.md)
+- [Aide-mémoire des commandes Linux](https://linux-commands.labex.io/fr)
 - [Aide-mémoire tmux](./tmux.md)
 - [Feuille de triche Red Hat Enterprise Linux](./rhel.md)
 - [Feuille de triche Git](./git.md)

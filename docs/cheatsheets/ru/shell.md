@@ -717,7 +717,7 @@ dpkg -l | grep package_name
 
 ## Соответствующие Ссылки
 
-- [Шпаргалка по Linux](./linux.md)
+- [Шпаргалка по командам Linux](https://linux-commands.labex.io/ru)
 - [Шпаргалка по tmux](./tmux.md)
 - [Шпаргалка по Red Hat Enterprise Linux](./rhel.md)
 - [Шпаргалка по Git](./git.md)

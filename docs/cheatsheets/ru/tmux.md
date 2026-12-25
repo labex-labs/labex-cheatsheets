@@ -166,7 +166,7 @@ tmux list-keys -T prefix
 
 [Руководство по tmux](https://man.openbsd.org/tmux.1)
 
-- [Шпаргалка по командам Ubuntu](./linux.md)
+- [Шпаргалка по командам Ubuntu](./ubuntu.md)
 - [Шпаргалка по командам Bash](./shell.md)
 - [Шпаргалка по командам Vim](./vim.md)
 - [Шпаргалка по Neovim](./neovim.md)

@@ -789,7 +789,7 @@ sudo apt update && sudo apt install elasticsearch
 
 ## 関連リンク
 
-- [Linux チートシート](./linux.md)
+- [Linux コマンドチートシート](https://linux-commands.labex.io/ja)
 - [Shell チートシート](./shell.md)
 - [Kali Linux チートシート](./kali.md)
 - [Nmap チートシート](./nmap.md)

@@ -3,7 +3,7 @@ import { expect, it } from 'vitest'
 import { parseHTML } from 'linkedom'
 import { groups, topics } from '../src/lib/topics'
 import { pages, href, route, canonical, translations } from '../src/lib/site'
-import { SUPPORTED_LOCALES } from '../shared/site'
+import { SITE_PATH, SUPPORTED_LOCALES } from '../shared/site'
 
 it('serves every translated page, local reference, quiz and canonical URL', () => {
   const sitemap = readFileSync('dist/sitemap.xml', 'utf8')
@@ -13,6 +13,8 @@ it('serves every translated page, local reference, quiz and canonical URL', () =
   expect(records.size).toBe(pages.length)
   expect(sitemap.match(/hreflang="x-default"/g)).toHaveLength(pages.length)
   expect(sitemap).not.toContain('/pythoncheatsheet/')
+  expect(sitemap).not.toContain('linux-commands')
+  expect(sitemap).not.toMatch(/\/cheatsheets\/(?:[a-z]{2}\/)?linux\b/)
   expect(sitemap).not.toMatch(/\/cheatsheets\/(?:[a-z]{2}\/)?python\b/)
   const anchors = new Map<string, Set<string>>()
   const links = new Set<string>()
@@ -35,7 +37,12 @@ it('serves every translated page, local reference, quiz and canonical URL', () =
     const sections = Array.from(document.querySelectorAll('article h2'), el => '#' + el.id)
     const linksIn = (selector: string) => Array.from(document.querySelectorAll(selector), a => a.getAttribute('href'))
     const directory = topics.map(item => href(lang, item.slug))
+    const root = 'https://linux-commands.labex.io/' + (lang === 'en' ? '' : lang)
+    expect(directory.slice(0, 2)).toEqual([root, href(lang, 'ubuntu')])
     expect(directory).toContain(python)
+    expect(linksIn('#sites nav a')).toEqual([href(lang), root, python])
+    expect(linksIn('#sites a[aria-current="location"]')).toEqual([href(lang)])
+    expect(linksIn('#sites a[target], a[href^="https://linux-commands.labex.io/"][target]')).toEqual([])
     expect(html.includes('pythoncheatsheet.org'), pathname).toBe(false)
     for (const link of linksIn('a[href^="/pythoncheatsheet/"]')) expect(link, pathname).toBe(python)
     for (const nav of topic ? ['aside nav', '#menu nav'] : ['#menu nav']) {
@@ -62,11 +69,22 @@ it('serves every translated page, local reference, quiz and canonical URL', () =
       expect(linksIn('article > nav a')).toEqual([href(lang)])
     } else {
       expect(crumbs).toBeUndefined()
+      expect(linksIn('.opening a.feature-card')).toEqual(['https://labex.io/' + route(lang, 'learn')])
+      expect(document.querySelector('.feature-card strong')?.textContent).toBe(t.home.feature.title)
+      const icons = document.querySelectorAll('.path-cover img')
+      expect(icons.length).toBeGreaterThan(1)
+      for (const icon of icons) {
+        const src = icon.getAttribute('src')!
+        expect(src.startsWith(SITE_PATH + '/')).toBe(true)
+        expect(existsSync('dist' + src.slice(SITE_PATH.length)), src).toBe(true)
+      }
       expect(schema[0]['@type']).toBe('CollectionPage')
       expect(schema[0].mainEntity.itemListElement.map((entry: { url: string }) => entry.url))
         .toEqual(topics.map(item => canonical(lang, item.slug)))
       expect(document.querySelector('aside')).toBeNull()
       expect(linksIn('#directory ul a')).toEqual(directory)
+      expect(document.querySelector('.directory-heading span')?.textContent).toBe(String(topics.length))
+      expect(schema[0].mainEntity.itemListElement[0].url).toBe(root)
       for (const group of groups) {
         expect(document.getElementById(group.id)?.textContent?.trim()).toBe(t.sidebar.categories[group.id])
       }
@@ -85,6 +103,25 @@ it('serves every translated page, local reference, quiz and canonical URL', () =
     }
     if (!topic) continue
     const source = readFileSync(`docs/cheatsheets/${lang}/${topic}.md`, 'utf8')
+    for (const a of document.querySelectorAll('.prose a[href]')) {
+      const dest = a.getAttribute('href')!
+      if (dest.startsWith('https://linux-commands.labex.io/')) expect([root, root + '#network']).toContain(dest)
+      if (dest === href(lang, 'ubuntu')) expect(a.textContent, pathname).toContain('Ubuntu')
+    }
+    if (topic === 'ubuntu') {
+      expect(existsSync('dist/' + route(lang, 'linux.html'))).toBe(false)
+      expect(url).toBe('https://labex.io/cheatsheets/' + route(lang, 'ubuntu'))
+      expect(linksIn('a[rel=prev]')).toEqual([root])
+      const linuxPdf = readFileSync('dist/pdf/' + route(lang, 'linux-cheatsheet.pdf'), 'latin1')
+      expect(linuxPdf).toContain('/Subject (' + root + ')')
+      if (lang === 'en') expect(linuxPdf).toContain('/Title (Linux Commands Cheat Sheet)')
+      expect(linksIn('.article-tools a.practice')).toEqual([root])
+      expect(linksIn('.article-tools a[download]')).toEqual(['/cheatsheets/pdf/' + route(lang, 'ubuntu-cheatsheet.pdf')])
+      expect(document.querySelector('h1')?.textContent).toContain('Ubuntu')
+      expect(html).not.toContain('&lt;!-- anchors:')
+      for (const [, group] of source.matchAll(/^<!-- anchors: (.+) -->$/gm))
+        for (const id of group.split(' ')) expect(document.getElementById(id), pathname + '#' + id).toBeTruthy()
+    }
     if (source.includes('](https://labex.io/pythoncheatsheet/')) {
       expect(linksIn('.prose a'), pathname).toContain(python)
     }
@@ -186,7 +223,8 @@ it('shares the localized header and the four groups of LabEx links on home, arti
     for (const topic of ['', 'git', '404']) {
       const html = readFileSync(`dist/${route(lang, topic) || 'index'}.html`, 'utf8')
       const { document } = parseHTML(html)
-      expect(document.querySelector('header a')?.getAttribute('href')).toBe(href(lang))
+      expect(document.querySelector('header .brand')?.closest('a')?.getAttribute('href')).toBe('https://labex.io/learn')
+      expect(document.querySelector('header .site-name')?.getAttribute('href')).toBe(href(lang))
       expect(document.querySelectorAll('#languages a')).toHaveLength(SUPPORTED_LOCALES.length)
       const headings = document.querySelectorAll('footer nav h2')
       expect(Array.from(headings, h => h.textContent)).toEqual([
@@ -220,8 +258,9 @@ it('indexes every localized section and points each result at the rendered headi
     expect(index.map(page => page.url)).toEqual(topics.map(item => href(lang, item.slug)))
     for (const [i, page] of index.entries()) {
       const slug = topics[i].slug
-      if (slug === 'python') {
-        expect(page.url).toBe('/pythoncheatsheet/' + (lang === 'en' ? '' : lang))
+      if (slug === 'python' || slug === 'linux-commands') {
+        const base = slug === 'python' ? '/pythoncheatsheet/' : 'https://linux-commands.labex.io/'
+        expect(page.url).toBe(base + (lang === 'en' ? '' : lang))
         expect(page.sections).toEqual([])
         expect(existsSync(`dist/${route(lang, slug)}.html`)).toBe(false)
         continue

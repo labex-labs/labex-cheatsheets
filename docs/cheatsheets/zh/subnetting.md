@@ -171,6 +171,6 @@ IP 与掩码按位与得到网络地址，主机位全置 1 得到广播地址�
 
 [Subnetting 参考资料](https://www.rfc-editor.org/rfc/rfc4632) · [RFC 3021 · IPv4 /31](https://www.rfc-editor.org/rfc/rfc3021)
 
-- [Ubuntu 命令速查表](./linux.md)
+- [Ubuntu 命令速查表](./ubuntu.md)
 - [CompTIA 速查表](./comptia.md)
 - [OpenSSL 速查表](./openssl.md)

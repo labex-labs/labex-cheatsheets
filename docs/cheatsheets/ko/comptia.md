@@ -786,9 +786,9 @@ CompTIA 자격증의 가치와 인정도.
 
 ## 관련 링크
 
-- [Linux 치트 시트](./linux.md)
+- [Linux 명령어 치트 시트](https://linux-commands.labex.io/ko)
 - [사이버 보안 치트 시트](./cybersecurity.md)
-- [네트워크 치트 시트](./linux.md#네트워크-작업)
+- [네트워크 치트 시트](https://linux-commands.labex.io/ko#network)
 - [Red Hat Enterprise Linux 치트 시트](./rhel.md)
 - [DevOps 치트 시트](./devops.md)
 - [Docker 치트 시트](./docker.md)

@@ -643,7 +643,7 @@ Télécharger depuis [git-scm.com](https://git-scm.com/downloads)
 
 ## Liens Pertinents
 
-- [Trombinoscope Linux](./linux.md)
+- [Aide-mémoire des commandes Linux](https://linux-commands.labex.io/fr)
 - [Trombinoscope Shell](./shell.md)
 - [Trombinoscope DevOps](./devops.md)
 - [Trombinoscope Docker](./docker.md)

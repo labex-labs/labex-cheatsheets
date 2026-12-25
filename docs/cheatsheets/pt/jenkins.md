@@ -718,5 +718,5 @@ Otimizar o Jenkins para melhor desempenho e escalabilidade.
 - [Folha de Dicas Kubernetes](./kubernetes.md)
 - [Folha de Dicas Ansible](./ansible.md)
 - [Folha de Dicas Git](./git.md)
-- [Folha de Dicas Linux](./linux.md)
+- [Guia rápido de comandos do Linux](https://linux-commands.labex.io/pt)
 - [Folha de Dicas Shell](./shell.md)

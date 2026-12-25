@@ -1031,7 +1031,7 @@ double getRadius() const { return radius; }
 - [Python Spickzettel](https://labex.io/pythoncheatsheet/de)
 - [JavaScript Spickzettel](./javascript.md)
 - [Golang Spickzettel](./golang.md)
-- [Linux Spickzettel](./linux.md)
+- [Linux-Befehle im Überblick](https://linux-commands.labex.io/de)
 - [Shell Spickzettel](./shell.md)
 - [DevOps Spickzettel](./devops.md)
 - [GDB Spickzettel](./gdb.md)

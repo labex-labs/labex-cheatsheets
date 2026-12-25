@@ -779,7 +779,7 @@ tmux attach -t pentest
 
 ## 関連リンク
 
-- [Linux チートシート](./linux.md)
+- [Linux コマンドチートシート](https://linux-commands.labex.io/ja)
 - [Shell チートシート](./shell.md)
 - [サイバーセキュリティ チートシート](./cybersecurity.md)
 - [Nmap チートシート](./nmap.md)

@@ -643,7 +643,7 @@ Herunterladen von [git-scm.com](https://git-scm.com/downloads)
 
 ## Relevante Links
 
-- [Linux Spickzettel](./linux.md)
+- [Linux-Befehle im Überblick](https://linux-commands.labex.io/de)
 - [Shell Spickzettel](./shell.md)
 - [DevOps Spickzettel](./devops.md)
 - [Docker Spickzettel](./docker.md)

@@ -166,7 +166,7 @@ Pulsa `Ctrl+b` y luego `d`. Al volver al mismo equipo, busca la sesión con `tmu
 
 [Manual de tmux](https://man.openbsd.org/tmux.1)
 
-- [Hoja de trucos de comandos Ubuntu](./linux.md)
+- [Guía rápida de comandos de Ubuntu](./ubuntu.md)
 - [Hoja de trucos de comandos Bash](./shell.md)
 - [Hoja de trucos de comandos Vim](./vim.md)
 - [Guía rápida de Neovim](./neovim.md)

@@ -10,17 +10,18 @@ menu.addEventListener('click', event => {
   if (event.clientX > menu.getBoundingClientRect().right) menu.close()
 })
 
-const languages = document.querySelector<HTMLDetailsElement>('#languages')!
+const panels = document.querySelectorAll<HTMLDetailsElement>('#sites, #languages, #mobile-toc')
 const contents = document.querySelector<HTMLDetailsElement>('#mobile-toc')
 document.addEventListener('click', event => {
   const target = event.target as Element
-  if (contents?.open && (!contents.contains(target) || target.closest('a'))) contents.open = false
-  if (!languages.contains(target)) languages.open = false
+  for (const panel of panels) {
+    if (panel.open && (!panel.contains(target) || target.closest('a'))) panel.open = false
+  }
 })
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return
-  for (const panel of [languages, contents]) {
-    if (panel?.open) {
+  for (const panel of panels) {
+    if (panel.open) {
       event.preventDefault()
       panel.open = false
       panel.querySelector('summary')!.focus()

@@ -1113,7 +1113,7 @@ go clean -cache
 
 ## 관련 링크 (Relevant Links)
 
-- [Linux 치트 시트](./linux.md)
+- [Linux 명령어 치트 시트](https://linux-commands.labex.io/ko)
 - [Shell 치트 시트](./shell.md)
 - [DevOps 치트 시트](./devops.md)
 - [Docker 치트 시트](./docker.md)

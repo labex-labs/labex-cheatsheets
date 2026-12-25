@@ -171,6 +171,6 @@ Menor sub-rede comum para 25 hosts?
 
 [Subnetting referência](https://www.rfc-editor.org/rfc/rfc4632) · [RFC 3021 · IPv4 /31](https://www.rfc-editor.org/rfc/rfc3021)
 
-- [Folha de consulta de comandos Ubuntu](./linux.md)
+- [Guia rápido de comandos do Ubuntu](./ubuntu.md)
 - [Folha de Dicas CompTIA](./comptia.md)
 - [Guia rápido de OpenSSL](./openssl.md)

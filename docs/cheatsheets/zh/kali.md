@@ -779,7 +779,7 @@ tmux attach -t pentest
 
 ## 相关链接
 
-- [Linux 速查表](./linux.md)
+- [Linux 命令速查表](https://linux-commands.labex.io/zh)
 - [Shell 速查表](./shell.md)
 - [网络安全速查表](./cybersecurity.md)
 - [Nmap 速查表](./nmap.md)

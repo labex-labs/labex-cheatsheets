@@ -632,7 +632,7 @@ systemctl list-timers
 
 ## Соответствующие ссылки
 
-- [Шпаргалка по Linux](./linux.md)
+- [Шпаргалка по командам Linux](https://linux-commands.labex.io/ru)
 - [Шпаргалка по Shell](./shell.md)
 - [Шпаргалка по Git](./git.md)
 - [Шпаргалка по Docker](./docker.md)

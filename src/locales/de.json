@@ -13,6 +13,8 @@
     }
   },
   "navbar": {
+    "switchSheets": "Spickzettel wechseln",
+    "linux": "Linux-Befehle",
     "cheatsheets": "Spickzettel",
     "login": "Anmelden"
   },
@@ -50,6 +52,11 @@
     "goBackHome": "Zurück zur Startseite"
   },
   "home": {
+    "feature": {
+      "badge": "Praktisch lernen",
+      "title": "LabEx-Lernpfade entdecken",
+      "details": "Linux, Python, Docker und mehr"
+    },
     "title": "LabEx Spickzettel",
     "description": "Durchsuche die LabEx-Spickzettel nach Themen oder Befehlen. Kopiere Beispiele zu Linux, Git, Docker und SQL oder lade ein PDF für unterwegs herunter.",
     "intro": "Finde Befehle, Codebeispiele und PDF-Downloads nach Thema.",

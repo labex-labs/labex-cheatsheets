@@ -2,7 +2,8 @@ export const groups = [
   {
     id: 'linux',
     items: [
-      { slug: 'linux', name: 'Linux' },
+      { slug: 'linux-commands', name: 'Linux Commands' },
+      { slug: 'ubuntu', name: 'Ubuntu' },
       { slug: 'shell', name: 'Shell' },
       { slug: 'powershell', name: 'PowerShell' },
       { slug: 'jq', name: 'jq' },

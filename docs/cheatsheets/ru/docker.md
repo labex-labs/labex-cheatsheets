@@ -727,7 +727,7 @@ CMD ["node", "server.js"]
 ## Связанные ссылки
 
 - [Шпаргалка по Kubernetes](./kubernetes.md)
-- [Шпаргалка по Linux](./linux.md)
+- [Шпаргалка по командам Linux](https://linux-commands.labex.io/ru)
 - [Шпаргалка по Shell](./shell.md)
 - [Шпаргалка по DevOps](./devops.md)
 - [Шпаргалка по Ansible](./ansible.md)

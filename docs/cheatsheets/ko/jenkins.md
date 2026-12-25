@@ -717,5 +717,5 @@ Jenkins 인스턴스를 안전하게 유지하고 프로덕션 준비 상태로 
 - [Kubernetes 치트 시트](./kubernetes.md)
 - [Ansible 치트 시트](./ansible.md)
 - [Git 치트 시트](./git.md)
-- [Linux 치트 시트](./linux.md)
+- [Linux 명령어 치트 시트](https://linux-commands.labex.io/ko)
 - [Shell 치트 시트](./shell.md)

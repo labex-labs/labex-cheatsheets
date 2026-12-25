@@ -1,4 +1,4 @@
-import { API_PATH, SITE_PATH, pythonRedirects } from '../shared/site.ts'
+import { API_PATH, SITE_PATH, topicRedirects } from '../shared/site.ts'
 import { bindings, defineConfig, triggers } from 'cf/config'
 
 export default defineConfig({
@@ -10,7 +10,7 @@ export default defineConfig({
       basePath: SITE_PATH,
       notFoundHandling: '404-page',
       runWorkerFirst: [
-        API_PATH, `${API_PATH}/*`, ...Array.from(pythonRedirects.keys(), path => path + '*'),
+        API_PATH, `${API_PATH}/*`, ...Array.from(topicRedirects.keys(), path => path + '*'),
       ],
     },
     triggers: [

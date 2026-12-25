@@ -793,9 +793,9 @@ Valor e reconhecimento das certificações CompTIA.
 
 ## Links Relevantes
 
-- [Folha de Dicas Linux](./linux.md)
+- [Guia rápido de comandos do Linux](https://linux-commands.labex.io/pt)
 - [Folha de Dicas de Cibersegurança](./cybersecurity.md)
-- [Folha de Dicas de Rede](./linux.md#operacoes-de-rede)
+- [Folha de Dicas de Rede](https://linux-commands.labex.io/pt#network)
 - [Folha de Dicas Red Hat Enterprise Linux](./rhel.md)
 - [Folha de Dicas DevOps](./devops.md)
 - [Folha de Dicas Docker](./docker.md)

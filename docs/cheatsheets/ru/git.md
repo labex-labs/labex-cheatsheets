@@ -643,7 +643,7 @@ git read-tree -m -u HEAD
 
 ## Соответствующие Ссылки
 
-- [Справочник Linux](./linux.md)
+- [Шпаргалка по командам Linux](https://linux-commands.labex.io/ru)
 - [Справочник Shell](./shell.md)
 - [Справочник DevOps](./devops.md)
 - [Справочник Docker](./docker.md)

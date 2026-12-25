@@ -151,6 +151,6 @@ Die erste setzt Vertrauensanker, die zweite ergänzt die Kette.
 
 [OpenSSL Referenz](https://docs.openssl.org/3.5/man1/openssl-x509/)
 
-- [Ubuntu Befehle Spickzettel](./linux.md)
+- [Spickzettel für Ubuntu-Befehle](./ubuntu.md)
 - [Subnetting Spickzettel](./subnetting.md)
 - [DevOps Spickzettel](./devops.md)

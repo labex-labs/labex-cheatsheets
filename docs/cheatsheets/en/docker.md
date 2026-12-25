@@ -726,7 +726,7 @@ CMD ["node", "server.js"]
 ## Relevant Links
 
 - [Kubernetes Commands Cheat Sheet](./kubernetes.md)
-- [Ubuntu Commands Cheat Sheet](./linux.md)
+- [Ubuntu Commands Cheat Sheet](./ubuntu.md)
 - [Bash Commands Cheat Sheet](./shell.md)
 - [DevOps Cheat Sheet](./devops.md)
 - [Ansible Cheat Sheet](./ansible.md)

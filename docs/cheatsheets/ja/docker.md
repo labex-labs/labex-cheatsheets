@@ -715,7 +715,7 @@ CMD ["node", "server.js"]
 ## 関連リンク
 
 - [Kubernetes チートシート](./kubernetes.md)
-- [Linux チートシート](./linux.md)
+- [Linux コマンドチートシート](https://linux-commands.labex.io/ja)
 - [Shell チートシート](./shell.md)
 - [DevOps チートシート](./devops.md)
 - [Ansible チートシート](./ansible.md)

@@ -151,6 +151,6 @@ Which verify option supplies trusted CA certificates?
 
 [OpenSSL reference](https://docs.openssl.org/3.5/man1/openssl-x509/)
 
-- [Ubuntu Commands Cheat Sheet](./linux.md)
+- [Ubuntu Commands Cheat Sheet](./ubuntu.md)
 - [Subnetting Cheat Sheet](./subnetting.md)
 - [DevOps Cheat Sheet](./devops.md)

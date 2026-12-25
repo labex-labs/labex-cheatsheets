@@ -719,7 +719,7 @@ dpkg -l | grep nombre_paquete
 
 ## Enlaces Relevantes
 
-- [Hoja de Trucos de Linux](./linux.md)
+- [Guía rápida de comandos de Linux](https://linux-commands.labex.io/es)
 - [Guía rápida de tmux](./tmux.md)
 - [Hoja de Trucos de Red Hat Enterprise Linux](./rhel.md)
 - [Hoja de Trucos de Git](./git.md)

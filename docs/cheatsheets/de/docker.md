@@ -715,7 +715,7 @@ CMD ["node", "server.js"]
 ## Relevante Links
 
 - [Kubernetes Spickzettel](./kubernetes.md)
-- [Linux Spickzettel](./linux.md)
+- [Linux-Befehle im Überblick](https://linux-commands.labex.io/de)
 - [Shell Spickzettel](./shell.md)
 - [DevOps Spickzettel](./devops.md)
 - [Ansible Spickzettel](./ansible.md)

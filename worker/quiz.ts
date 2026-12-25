@@ -14,7 +14,9 @@ export function parseQuiz(input: unknown): Quiz | null {
 
 // These keys are shared with existing deployments and all translations.
 function quizKey({ pagePath, quizId }: Quiz) {
-  return `quiz:${pagePath}:${quizId}`
+  // Ubuntu inherited the original /linux quizzes, including their completion records.
+  const keyPath = pagePath === '/ubuntu' ? '/linux' : pagePath
+  return `quiz:${keyPath}:${quizId}`
 }
 
 function completionKey(quiz: Quiz, userId: number) {

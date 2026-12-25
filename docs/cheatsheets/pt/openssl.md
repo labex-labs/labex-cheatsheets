@@ -151,6 +151,6 @@ A primeira define âncoras de confiança, a segunda completa a cadeia.
 
 [OpenSSL referência](https://docs.openssl.org/3.5/man1/openssl-x509/)
 
-- [Folha de consulta de comandos Ubuntu](./linux.md)
+- [Guia rápido de comandos do Ubuntu](./ubuntu.md)
 - [Guia rápido de sub-redes](./subnetting.md)
 - [Folha de Dicas DevOps](./devops.md)

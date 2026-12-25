@@ -632,7 +632,7 @@ systemctl list-timers
 
 ## 関連リンク
 
-- [Linux チートシート](./linux.md)
+- [Linux コマンドチートシート](https://linux-commands.labex.io/ja)
 - [Shell チートシート](./shell.md)
 - [Git チートシート](./git.md)
 - [Docker チートシート](./docker.md)

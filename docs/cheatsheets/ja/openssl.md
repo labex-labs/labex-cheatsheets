@@ -151,6 +151,6 @@ openssl verify -CAfile ca.pem -untrusted intermediate.pem \
 
 [OpenSSL リファレンス](https://docs.openssl.org/3.5/man1/openssl-x509/)
 
-- [Ubuntu コマンドチートシート](./linux.md)
+- [Ubuntu コマンドチートシート](./ubuntu.md)
 - [サブネット分割チートシート](./subnetting.md)
 - [DevOps チートシート](./devops.md)

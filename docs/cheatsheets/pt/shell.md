@@ -719,7 +719,7 @@ dpkg -l | grep package_name
 
 ## Links Relevantes
 
-- [Folha de Dicas Linux](./linux.md)
+- [Guia rápido de comandos do Linux](https://linux-commands.labex.io/pt)
 - [Guia rápido do tmux](./tmux.md)
 - [Folha de Dicas Red Hat Enterprise Linux](./rhel.md)
 - [Folha de Dicas Git](./git.md)

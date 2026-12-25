@@ -171,6 +171,6 @@ Kleinstes übliches Subnetz für 25 Hosts?
 
 [Subnetting Referenz](https://www.rfc-editor.org/rfc/rfc4632) · [RFC 3021 · IPv4 /31](https://www.rfc-editor.org/rfc/rfc3021)
 
-- [Ubuntu Befehle Spickzettel](./linux.md)
+- [Spickzettel für Ubuntu-Befehle](./ubuntu.md)
 - [CompTIA Spickzettel](./comptia.md)
 - [OpenSSL Spickzettel](./openssl.md)

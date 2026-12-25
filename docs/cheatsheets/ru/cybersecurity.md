@@ -785,7 +785,7 @@ sudo apt update && sudo apt install elasticsearch
 
 ## Соответствующие ссылки
 
-- [Шпаргалка по Linux](./linux.md)
+- [Шпаргалка по командам Linux](https://linux-commands.labex.io/ru)
 - [Шпаргалка по Shell](./shell.md)
 - [Шпаргалка по Kali Linux](./kali.md)
 - [Шпаргалка по Nmap](./nmap.md)

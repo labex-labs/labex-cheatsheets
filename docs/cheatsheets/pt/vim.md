@@ -302,7 +302,7 @@ description: 'Abra um arquivo com vim no terminal. No Vim, pressione Esc para vo
 
 - [Bash Commands Cheat Sheet](./shell.md)
 - [Guia rápido do tmux](./tmux.md)
-- [Ubuntu Commands Cheat Sheet](./linux.md)
+- [Guia rápido de comandos do Ubuntu](./ubuntu.md)
 - [Git Commands Cheat Sheet](./git.md)
 - [DevOps Cheat Sheet](./devops.md)
 - [Guia rápido de Neovim](./neovim.md)

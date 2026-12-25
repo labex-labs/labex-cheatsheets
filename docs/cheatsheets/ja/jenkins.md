@@ -717,5 +717,5 @@ Jenkins インスタンスを安全に保ち、本番環境に対応させます
 - [Kubernetes チートシート](./kubernetes.md)
 - [Ansible チートシート](./ansible.md)
 - [Git チートシート](./git.md)
-- [Linux チートシート](./linux.md)
+- [Linux コマンドチートシート](https://linux-commands.labex.io/ja)
 - [Shell チートシート](./shell.md)

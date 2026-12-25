@@ -717,7 +717,7 @@ dpkg -l | grep package_name
 
 ## 相关链接
 
-- [Linux 速查表](./linux.md)
+- [Linux 命令速查表](https://linux-commands.labex.io/zh)
 - [tmux 速查表](./tmux.md)
 - [Red Hat Enterprise Linux 速查表](./rhel.md)
 - [Git 速查表](./git.md)

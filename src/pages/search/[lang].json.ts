@@ -9,10 +9,12 @@ export function getStaticPaths() {
 
 export async function GET({ params }: { params: { lang: Locale } }) {
   const { lang } = params
+  const ubuntu = await loadSheet(lang, 'ubuntu', true)
   const results = await Promise.all(topics.map(async ({ name, slug }) => {
     const url = href(lang, slug)
     if (slug === 'python') return { name, url, title: translations(lang).sidebar.python, sections: [] }
-    const sheet = await loadSheet(lang, slug, true)
+    if (slug === 'linux-commands') return { name, url, title: ubuntu.resource!.label, sections: [] }
+    const sheet = slug === 'ubuntu' ? ubuntu : await loadSheet(lang, slug, true)
     return {
       name, url, title: sheet.heading,
       sections: sheet.sections.map(({ title, label, id, example }) =>

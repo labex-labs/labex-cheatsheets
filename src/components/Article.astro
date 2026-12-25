@@ -1,13 +1,13 @@
 ---
 import type { renderSheet } from '../lib/content'
 import type { Locale } from '../../shared/site'
-import { href, translations } from '../lib/site'
+import { href, route, translations } from '../lib/site'
 import Contents from './Contents.astro'
 import Icon from './Icon.astro'
 import Quiz from './Quiz.astro'
 import QuickReference from './QuickReference.astro'
 import Reference from './Reference.astro'
-import Sheets from './icons/Sheets.astro'
+import PathCover from './PathCover.astro'
 import Home from './Home.astro'
 import Prose from './Prose.astro'
 interface Props {
@@ -37,8 +37,8 @@ const practice = resource?.url.startsWith('https://labex.io/') && resource.url.i
         </a>
       )}
       {resource && (
-        <a href={resource.url} target="_blank" rel="noopener noreferrer" class="practice">
-          {practice ? t.common.practice : resource.label}<Icon name="external" size={15}/>
+        <a href={resource.url} target={practice ? '_blank' : undefined} rel={practice ? 'noopener noreferrer' : undefined} class="practice">
+          {practice ? t.common.practice : resource.label}{practice && <Icon name="external" size={15}/>}
         </a>
       )}
       <div>
@@ -56,7 +56,14 @@ const practice = resource?.url.startsWith('https://labex.io/') && resource.url.i
           <Icon name="search" size={22}/>{t.tools.find}<kbd>/</kbd>
         </button>
       </div>
-      <div class="art"><Sheets /></div>
+      <a class="feature-card" href={'https://labex.io/' + route(lang, 'learn')} target="_blank" rel="noopener">
+        <PathCover />
+        <div>
+          <small><span>{t.home.feature.badge}</span><Icon name="external" size={15} /></small>
+          <strong>{t.home.feature.title}</strong>
+          <p>{t.home.feature.details}</p>
+        </div>
+      </a>
     </div>
   )}
   {toc.length > 1 && (

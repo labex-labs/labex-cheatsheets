@@ -856,7 +856,7 @@ function Component() { return (
 - [Шпаргалка по веб-разработке](./web-development.md)
 - [Шпаргалка по React](./react.md)
 - [Шпаргалка по Git](./git.md)
-- [Шпаргалка по Linux](./linux.md)
+- [Шпаргалка по командам Linux](https://linux-commands.labex.io/ru)
 - [Шпаргалка по Shell](./shell.md)
 - [Шпаргалка по Docker](./docker.md)
 - [Шпаргалка по Markdown](./markdown.md)

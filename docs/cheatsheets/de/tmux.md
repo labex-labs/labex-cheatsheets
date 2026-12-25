@@ -166,7 +166,7 @@ Drücke `Ctrl+b` und dann `d`. Nach der erneuten Anmeldung findest du die Sitzun
 
 [tmux-Handbuch](https://man.openbsd.org/tmux.1)
 
-- [Ubuntu Befehle Spickzettel](./linux.md)
+- [Spickzettel für Ubuntu-Befehle](./ubuntu.md)
 - [Bash Befehle Spickzettel](./shell.md)
 - [Vim Befehle Spickzettel](./vim.md)
 - [Neovim Spickzettel](./neovim.md)

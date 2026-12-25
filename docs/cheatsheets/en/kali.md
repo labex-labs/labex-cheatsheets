@@ -779,7 +779,7 @@ tmux attach -t pentest
 
 ## Relevant Links
 
-- [Ubuntu Commands Cheat Sheet](./linux.md)
+- [Ubuntu Commands Cheat Sheet](./ubuntu.md)
 - [Bash Commands Cheat Sheet](./shell.md)
 - [Cybersecurity Cheat Sheet](./cybersecurity.md)
 - [Nmap Commands Cheat Sheet](./nmap.md)

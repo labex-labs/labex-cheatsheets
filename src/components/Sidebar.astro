@@ -2,6 +2,7 @@
 import type { Locale } from '../../shared/site'
 import { href, translations } from '../lib/site'
 import { groups } from '../lib/topics'
+import Icon from './Icon.astro'
 
 interface Props { lang: Locale; topic: string }
 const { lang, topic } = Astro.props
@@ -25,9 +26,11 @@ const { sidebar } = translations(lang)
         {items.map(({ slug, name }) => (
           <li class="relative">
             <a href={href(lang, slug)} aria-current={topic === slug ? 'page' : undefined}
-              class:list={['-ml-px block border-l pl-4 transition duration-150', topic === slug
+              class:list={['-ml-px flex items-center gap-1 border-l pl-4 transition duration-150', topic === slug
                 ? 'border-current font-semibold text-accent'
-                : 'border-transparent text-muted hover:border-accent hover:text-ink']}>{name}</a>
+                : 'border-transparent text-muted hover:border-accent hover:text-ink']}>
+              {name}{slug === 'linux-commands' && <Icon name="external" size={14} />}
+            </a>
           </li>
         ))}
       </ul>

@@ -643,7 +643,7 @@ Download from [git-scm.com](https://git-scm.com/downloads)
 
 ## Relevant Links
 
-- [Ubuntu Commands Cheat Sheet](./linux.md)
+- [Ubuntu Commands Cheat Sheet](./ubuntu.md)
 - [Bash Commands Cheat Sheet](./shell.md)
 - [Vim Commands Cheat Sheet](./vim.md)
 - [DevOps Cheat Sheet](./devops.md)

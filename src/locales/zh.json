@@ -13,6 +13,8 @@
     }
   },
   "navbar": {
+    "switchSheets": "切换速查表",
+    "linux": "Linux 命令",
     "cheatsheets": "速查表",
     "login": "登录"
   },
@@ -50,6 +52,11 @@
     "goBackHome": "返回首页"
   },
   "home": {
+    "feature": {
+      "badge": "动手实践",
+      "title": "探索 LabEx 学习路径",
+      "details": "Linux、Python、Docker 等技术方向"
+    },
     "title": "LabEx 速查表",
     "description": "按主题或命令搜索 LabEx 开发者速查表。查阅 Linux、Git、Docker、SQL 等常用操作，复制代码示例，或下载 PDF 离线使用。",
     "intro": "查命令、复制示例，或下载 PDF 离线查阅。",

@@ -9,7 +9,8 @@ interface SheetIndex {
 
 const aliases = new Map([
   ['k8s', 'kubernetes'], ['js', 'javascript'], ['postgres', 'postgresql'],
-  ['go', 'golang'], ['sql', 'database'], ['bash', 'shell'], ['ubuntu', 'linux'],
+  ['go', 'golang'], ['sql', 'database'], ['bash', 'shell'],
+  ['linux', 'linux commands'], ['linux command', 'linux commands'], ['ubuntu commands', 'ubuntu'],
   ['nvim', 'neovim'], ['pwsh', 'powershell'], ['md', 'markdown'], ['gfm', 'markdown'],
   ['cidr', 'subnetting'], ['subnet', 'subnetting'], ['subnet mask', 'subnetting'],
   ['regexp', 'regex'], ['regular expression', 'regex'], ['regular expressions', 'regex'],
@@ -27,7 +28,7 @@ export function searchIndex(index: SheetIndex[], query: string, current: string)
   for (const page of index) {
     const here = page.url === current
     const name = normalize(page.name)
-    const slug = page.url.split('/').pop()
+    const slug = page.url.startsWith('/') ? page.url.split('/').pop() : name
     const matchesAlias = alias === slug
     const keywords = normalize(page.name + ' ' + page.title + ' ' + slug + (matchesAlias ? ' ' + terms[0] : ''))
     const exact = name === q || slug === q || aliases.get(q) === slug

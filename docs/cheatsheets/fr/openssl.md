@@ -151,6 +151,6 @@ La première fixe la confiance, la seconde complète la chaîne.
 
 [OpenSSL référence](https://docs.openssl.org/3.5/man1/openssl-x509/)
 
-- [Aide-mémoire des commandes Ubuntu](./linux.md)
+- [Aide-mémoire des commandes Ubuntu](./ubuntu.md)
 - [Aide-mémoire des sous-réseaux IPv4](./subnetting.md)
 - [Feuille de triche DevOps](./devops.md)

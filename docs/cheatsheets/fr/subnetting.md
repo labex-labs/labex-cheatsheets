@@ -171,6 +171,6 @@ Plus petit sous-réseau classique pour 25 hôtes ?
 
 [Subnetting référence](https://www.rfc-editor.org/rfc/rfc4632) · [RFC 3021 · IPv4 /31](https://www.rfc-editor.org/rfc/rfc3021)
 
-- [Aide-mémoire des commandes Ubuntu](./linux.md)
+- [Aide-mémoire des commandes Ubuntu](./ubuntu.md)
 - [Feuille de triche CompTIA](./comptia.md)
 - [Aide-mémoire OpenSSL](./openssl.md)

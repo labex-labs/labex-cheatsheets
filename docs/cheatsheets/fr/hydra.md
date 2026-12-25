@@ -512,6 +512,6 @@ nice -n 19 hydra -l admin -P passwords.txt target.com ssh
 - [Feuille de triche Nmap](./nmap.md)
 - [Feuille de triche Wireshark](./wireshark.md)
 - [Feuille de triche CompTIA](./comptia.md)
-- [Feuille de triche Linux](./linux.md)
+- [Aide-mémoire des commandes Linux](https://linux-commands.labex.io/fr)
 - [Feuille de triche Shell](./shell.md)
 - [Feuille de triche DevOps](./devops.md)

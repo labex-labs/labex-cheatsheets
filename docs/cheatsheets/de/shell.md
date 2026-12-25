@@ -717,7 +717,7 @@ dpkg -l | grep paket_name
 
 ## Relevante Links
 
-- [Linux Spickzettel](./linux.md)
+- [Linux-Befehle im Überblick](https://linux-commands.labex.io/de)
 - [tmux Cheat Sheet](./tmux.md)
 - [Red Hat Enterprise Linux Spickzettel](./rhel.md)
 - [Git Spickzettel](./git.md)

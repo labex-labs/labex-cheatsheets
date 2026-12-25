@@ -302,7 +302,7 @@ description: 'Run vim from your terminal to open a file. Inside Vim, press Esc b
 
 - [Bash Commands Cheat Sheet](./shell.md)
 - [tmux Cheat Sheet](./tmux.md)
-- [Ubuntu Commands Cheat Sheet](./linux.md)
+- [Ubuntu Commands Cheat Sheet](./ubuntu.md)
 - [Git Commands Cheat Sheet](./git.md)
 - [DevOps Cheat Sheet](./devops.md)
 - [Neovim Cheat Sheet](./neovim.md)

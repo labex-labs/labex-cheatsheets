@@ -717,7 +717,7 @@ dpkg -l | grep package_name
 
 ## 관련 링크
 
-- [Linux 치트 시트](./linux.md)
+- [Linux 명령어 치트 시트](https://linux-commands.labex.io/ko)
 - [tmux 치트시트](./tmux.md)
 - [Red Hat Enterprise Linux 치트 시트](./rhel.md)
 - [Git 치트 시트](./git.md)

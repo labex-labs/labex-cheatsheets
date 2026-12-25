@@ -643,7 +643,7 @@ Baixar de [git-scm.com](https://git-scm.com/downloads)
 
 ## Links Relevantes
 
-- [Cheat Sheet de Linux](./linux.md)
+- [Guia rápido de comandos do Linux](https://linux-commands.labex.io/pt)
 - [Cheat Sheet de Shell](./shell.md)
 - [Cheat Sheet de DevOps](./devops.md)
 - [Cheat Sheet de Docker](./docker.md)

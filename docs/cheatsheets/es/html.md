@@ -856,7 +856,7 @@ function Component() { return (
 - [Hoja de Trucos de Desarrollo Web](./web-development.md)
 - [Hoja de Trucos de React](./react.md)
 - [Hoja de Trucos de Git](./git.md)
-- [Hoja de Trucos de Linux](./linux.md)
+- [Guía rápida de comandos de Linux](https://linux-commands.labex.io/es)
 - [Hoja de Trucos de Shell](./shell.md)
 - [Hoja de Trucos de Docker](./docker.md)
 - [Guía rápida de Markdown](./markdown.md)

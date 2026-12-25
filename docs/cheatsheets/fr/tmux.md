@@ -166,7 +166,7 @@ Appuyez sur `Ctrl+b` puis `d`. De retour sur la même machine, retrouvez la sess
 
 [Manuel de tmux](https://man.openbsd.org/tmux.1)
 
-- [Aide-mémoire des commandes Ubuntu](./linux.md)
+- [Aide-mémoire des commandes Ubuntu](./ubuntu.md)
 - [Aide-mémoire des commandes Bash](./shell.md)
 - [Aide-mémoire des commandes Vim](./vim.md)
 - [Aide-mémoire Neovim](./neovim.md)

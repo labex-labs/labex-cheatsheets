@@ -20,9 +20,12 @@ md.renderer.rules.heading_close = (tokens, i, options, env, renderer) => {
   const close = renderer.renderToken(tokens, i, options)
   const id = tokens[i - 2]?.attrGet('id')
   if (!id || !['h2', 'h3'].includes(tokens[i].tag)) return close
+  const aliases: string[] = tokens[i].meta?.aliases ?? []
+  const targets = aliases.filter(name => name !== id).map(name =>
+    `<span class="old-anchor" aria-hidden="true" id="${md.utils.escapeHtml(name)}"></span>`).join('')
   const label = translations(env.lang).tools.copyLink
   const title = tokens[i - 1].children?.map(child => child.content).join('') ?? ''
-  return `<a class="permalink" href="#${md.utils.escapeHtml(id)}" aria-label="${md.utils.escapeHtml(label + ' · ' + title)}" title="${md.utils.escapeHtml(label)}"></a>${close}`
+  return `${targets}<a class="permalink" href="#${md.utils.escapeHtml(id)}" aria-label="${md.utils.escapeHtml(label + ' · ' + title)}" title="${md.utils.escapeHtml(label)}"></a>${close}`
 }
 
 md.renderer.rules.link_open = (tokens, i, options, env, renderer) => {
@@ -31,7 +34,7 @@ md.renderer.rules.link_open = (tokens, i, options, env, renderer) => {
   const local = url.match(/^\.\/([\w-]+)\.md(#[^ ]*)?$/)
   if (local) link.attrSet('href', href(env.lang, local[1]) + (local[2] ?? ''))
   else if (url.startsWith('https://labex.io/pythoncheatsheet/')) link.attrSet('href', url.slice('https://labex.io'.length))
-  else if (/^https?:\/\//.test(url)) {
+  else if (/^https?:\/\//.test(url) && !url.startsWith('https://linux-commands.labex.io/')) {
     link.attrSet('target', '_blank')
     link.attrSet('rel', 'noopener noreferrer')
   }
@@ -87,6 +90,16 @@ interface Metadata {
 // A block rule keeps markers inside fenced code blocks literal.
 md.block.ruler.before('paragraph', 'quick', (state, start, _end, silent) => {
   const line = state.getLines(start, start + 1, state.blkIndent, false)
+  // Keep bookmarks working when a published section is renamed or merged.
+  const anchors = line.match(/^<!-- anchors: (.+) -->$/)
+  if (anchors) {
+    if (silent) return true
+    const heading = state.tokens.at(state.tokens.at(-1)?.type === 'quick' ? -2 : -1)
+    if (heading?.type !== 'heading_close') throw new Error('Expected anchors after a heading')
+    heading.meta = { aliases: anchors[1].split(' ') }
+    state.line = start + 1
+    return true
+  }
   const match = line.match(/^<!-- quick(?:\[([^\]]+)\])?: (.+) -->$/)
   if (!match) return false
   if (!silent) {

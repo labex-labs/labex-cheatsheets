@@ -857,7 +857,7 @@ function Component() { return (
 - [Feuille de triche Développement Web](./web-development.md)
 - [Feuille de triche React](./react.md)
 - [Feuille de triche Git](./git.md)
-- [Feuille de triche Linux](./linux.md)
+- [Aide-mémoire des commandes Linux](https://linux-commands.labex.io/fr)
 - [Feuille de triche Shell](./shell.md)
 - [Feuille de triche Docker](./docker.md)
 - [Aide-mémoire Markdown](./markdown.md)

@@ -793,9 +793,9 @@ Wert und Anerkennung von CompTIA-Zertifizierungen.
 
 ## Relevante Links
 
-- [Linux Spickzettel](./linux.md)
+- [Linux-Befehle im Überblick](https://linux-commands.labex.io/de)
 - [Cybersicherheits Spickzettel](./cybersecurity.md)
-- [Netzwerk Spickzettel](./linux.md#netzwerkoperationen)
+- [Netzwerk Spickzettel](https://linux-commands.labex.io/de#network)
 - [Red Hat Enterprise Linux Spickzettel](./rhel.md)
 - [DevOps Spickzettel](./devops.md)
 - [Docker Spickzettel](./docker.md)

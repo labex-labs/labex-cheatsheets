@@ -687,7 +687,7 @@ task_output_limit = 20
 
 ## Соответствующие Ссылки
 
-- [Шпаргалка по Linux](./linux.md)
+- [Шпаргалка по командам Linux](https://linux-commands.labex.io/ru)
 - [Шпаргалка по Shell](./shell.md)
 - [Шпаргалка по DevOps](./devops.md)
 - [Шпаргалка по Docker](./docker.md)
