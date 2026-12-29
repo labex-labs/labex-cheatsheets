@@ -4,8 +4,8 @@ import prism from 'markdown-it-prism'
 import Prism from 'prismjs'
 import string from 'string'
 import { parse } from 'yaml'
-import type { Locale } from '../../shared/site'
-import { href, translations } from './site'
+import { SITE_PATH, type Locale } from '../../shared/site'
+import { href, route, translations } from './site'
 import { references, type Reference, type ReferenceKind } from './reference'
 
 Prism.languages.output = Prism.languages.plaintext
@@ -113,12 +113,22 @@ md.block.ruler.before('paragraph', 'quick', (state, start, _end, silent) => {
 md.renderer.rules.quick = () => ''
 
 const sources = import.meta.glob<string>('../../docs/cheatsheets/*/*.md', { query: '?raw', import: 'default' })
-export async function loadSheet(lang: Locale, topic: string, indexOnly = false) {
-  const source = await sources[`../../docs/cheatsheets/${lang}/${topic}.md`]()
-  return renderSheet(source, lang, indexOnly)
+function sourceFor(lang: Locale, topic: string) {
+  return sources[`../../docs/cheatsheets/${lang}/${topic}.md`]()
 }
 
-export function renderSheet(source: string, lang: Locale, indexOnly = false) {
+// The directory only needs frontmatter, not another render of every sheet.
+export async function directoryPdf(lang: Locale, topic: string) {
+  if (topic === 'linux-commands') return SITE_PATH + '/pdf/' + route(lang, 'linux-cheatsheet.pdf')
+  if (topic === 'python') return SITE_PATH + '/pdf/python-cheatsheet.pdf'
+  return readHeader(await sourceFor(lang, topic)).meta.pdfUrl
+}
+
+export async function loadSheet(lang: Locale, topic: string, indexOnly = false) {
+  return renderSheet(await sourceFor(lang, topic), lang, indexOnly)
+}
+
+function readHeader(source: string) {
   const header = source.replaceAll('\r\n', '\n').match(
     /^---\n([\s\S]*?)\n---\s+# (.+)\n\n> (.+)\n>\n> .+\n([\s\S]*)$/
   )
@@ -127,6 +137,11 @@ export function renderSheet(source: string, lang: Locale, indexOnly = false) {
   const meta: Metadata = parse(yaml)
   if (!meta.title || !meta.description) throw new Error(`Incomplete metadata for ${heading}`)
 
+  return { meta, heading, intro, body }
+}
+
+export function renderSheet(source: string, lang: Locale, indexOnly = false) {
+  const { meta, heading, intro, body } = readHeader(source)
   const sections: { id: string; title: string; level: string; example?: string; label?: string }[] = []
   const quick: { id: string; title: string; code: string }[] = []
   const used = new Set<string>()

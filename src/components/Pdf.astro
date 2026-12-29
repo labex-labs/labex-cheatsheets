@@ -1,0 +1,20 @@
+---
+import { SITE_PATH, type Locale } from '../../shared/site'
+import { translations } from '../lib/site'
+import Icon from './Icon.astro'
+
+interface Props { lang: Locale; url?: string; name: string; compact?: boolean }
+const { lang, url, name, compact } = Astro.props
+const { common } = translations(lang)
+const english = lang !== 'en' && !url?.startsWith(`${SITE_PATH}/pdf/${lang}/`)
+const hint = english ? common.englishPdfHint : common.pdfHint
+---
+{url && (
+  <a class={compact ? 'directory-pdf' : 'pill pdf-download'} href={url} download
+    hreflang={english ? 'en' : lang} title={hint}
+    aria-label={compact ? `${name} · ${hint}` : undefined}>
+    <Icon name="download" size={compact ? 15 : 18} />
+    {compact ? 'PDF' : common.downloadPdf}
+    {english && <span class="pdf-lang" lang="en">EN</span>}
+  </a>
+)}

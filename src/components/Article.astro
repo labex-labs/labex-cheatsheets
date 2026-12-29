@@ -7,6 +7,7 @@ import Icon from './Icon.astro'
 import Quiz from './Quiz.astro'
 import QuickReference from './QuickReference.astro'
 import Reference from './Reference.astro'
+import Pdf from './Pdf.astro'
 import PathCover from './PathCover.astro'
 import Home from './Home.astro'
 import Prose from './Prose.astro'
@@ -31,11 +32,7 @@ const practice = resource?.url.startsWith('https://labex.io/') && resource.url.i
     <h1 class="display-title sheet-title">{sheet.heading}</h1>
     <p class="description">{sheet.meta.description}</p>
     <div class="article-tools">
-      {sheet.meta.pdfUrl && (
-        <a href={sheet.meta.pdfUrl} download target="_blank" rel="noopener noreferrer" class="pill secondary">
-          <Icon name="download" size={16}/>{t.common.downloadPdf}
-        </a>
-      )}
+      <Pdf {lang} url={sheet.meta.pdfUrl} name={label} />
       {resource && (
         <a href={resource.url} target={practice ? '_blank' : undefined} rel={practice ? 'noopener noreferrer' : undefined} class="practice">
           {practice ? t.common.practice : resource.label}{practice && <Icon name="external" size={15}/>}

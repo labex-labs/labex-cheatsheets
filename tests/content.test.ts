@@ -16,6 +16,7 @@ it('serves every translated page, local reference, quiz and canonical URL', () =
   expect(sitemap).not.toContain('linux-commands')
   expect(sitemap).not.toMatch(/\/cheatsheets\/(?:[a-z]{2}\/)?linux\b/)
   expect(sitemap).not.toMatch(/\/cheatsheets\/(?:[a-z]{2}\/)?python\b/)
+  const downloads = new Map<string, string>()
   const anchors = new Map<string, Set<string>>()
   const links = new Set<string>()
   const quizKeys = new Map<string, string[]>()
@@ -69,6 +70,10 @@ it('serves every translated page, local reference, quiz and canonical URL', () =
       expect(linksIn('.prose .permalink')).toEqual(
         Array.from(document.querySelectorAll('.prose h2, .prose h3'), el => '#' + el.id)
       )
+      const pdf = document.querySelector('.article-tools a.pdf-download[download]')!
+      expect(pdf.textContent).toContain(t.common.downloadPdf)
+      expect(pdf.getAttribute('href'), pathname).toBe(downloads.get(pathname))
+      expect(pdf.getAttribute('title')).toBe(lang === 'en' || topic === 'ubuntu' ? t.common.pdfHint : t.common.englishPdfHint)
       const article = schema.find(item => item['@type'] === 'Article')
       expect(article.articleSection).toBeTruthy()
       expect(article.headline).toBe(document.querySelector('h1')?.textContent?.trim())
@@ -91,7 +96,20 @@ it('serves every translated page, local reference, quiz and canonical URL', () =
       expect(schema[0].mainEntity.itemListElement.map((entry: { url: string }) => entry.url))
         .toEqual(topics.map(item => canonical(lang, item.slug)))
       expect(document.querySelector('aside')).toBeNull()
-      expect(linksIn('#directory ul a')).toEqual(directory)
+      expect(linksIn('#directory ul a:not([download])')).toEqual(directory)
+      const buttons = document.querySelectorAll('#directory a[download]')
+      expect(buttons).toHaveLength(topics.length)
+      buttons.forEach((button, i) => {
+        const { name, slug } = topics[i]
+        const pdf = button.getAttribute('href')!
+        const language = ['linux-commands', 'ubuntu'].includes(slug) ? lang : 'en'
+        expect(button.getAttribute('hreflang')).toBe(language)
+        expect(button.getAttribute('aria-label')).toContain(name)
+        expect(button.getAttribute('title')).toBe(language === lang ? t.common.pdfHint : t.common.englishPdfHint)
+        if (slug === 'linux-commands') expect(pdf).toBe(SITE_PATH + '/pdf/' + route(lang, 'linux-cheatsheet.pdf'))
+        if (slug === 'python') expect(pdf).toBe(SITE_PATH + '/pdf/python-cheatsheet.pdf')
+        downloads.set(href(lang, slug), pdf)
+      })
       expect(document.querySelector('.directory-heading span')?.textContent).toBe(String(topics.length))
       expect(schema[0].mainEntity.itemListElement[0].url).toBe(root)
       for (const group of groups) {
