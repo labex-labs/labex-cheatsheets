@@ -1,6 +1,7 @@
 ---
 import { SITE_PATH, SUPPORTED_LOCALES, type Locale } from '../../shared/site'
 import { topics, groups } from '../lib/topics'
+import { locales, shareCard } from '../lib/og/share'
 import { modifiedTime as lastEdit } from '../lib/modified'
 import { canonical, translations } from '../lib/site'
 
@@ -9,22 +10,47 @@ interface Props {
   topic: string
   label: string
   heading?: string
-  meta: { title: string; description: string; publishedTime?: string }
+  meta: { title: string; description: string; publishedTime?: string; pdfUrl?: string }
 }
 const { lang, topic, label, heading, meta } = Astro.props
-const { title, description, publishedTime } = meta
+const { publishedTime } = meta
+const t = translations(lang)
+const descriptions: Record<string, string> = t.seo.descriptions
+const description = (meta.pdfUrl && descriptions[topic]) || meta.description
+
+function pageTitle() {
+  if (!topic) return t.home.metaTitle
+  if (!meta.pdfUrl) return meta.title
+  // Keep descriptive subtitles intact when the full edition label would crowd them out.
+  const name = meta.title.replace(/ \| LabEx$/, '')
+  const hasSubtitle = /[:：]| [–·] /.test(name)
+  const edition = hasSubtitle ? `${name} | ${t.seo.freePdf}` : `${name} 2027 – ${t.seo.freePdf}`
+  if (edition.length > 65) return meta.title
+  return hasSubtitle || edition.length > 57 ? edition : edition + ' | LabEx'
+}
+const title = pageTitle()
 const modifiedTime = lastEdit(lang, topic)
 const url = canonical(lang, topic)
-const image = canonical('en', 'screenshots/labex-cheatsheets.png')
+const card = shareCard(topic)
+const image = canonical('en', 'og/' + card.image + '.png?v=' + card.hash)
+const alt = card.data.kind === 'topic' ? t.seo.imageAlt.replace('{topic}', card.data.name) : t.seo.homeImageAlt
+const primaryImageOfPage = {
+  '@type': 'ImageObject', '@id': url + '#image', url: image, contentUrl: image,
+  width: 1200, height: 630, caption: alt, inLanguage: 'en',
+}
 const organization = { '@type': 'Organization', name: 'LabEx', url: 'https://labex.io' }
 const context = 'https://schema.org'
-const t = translations(lang)
 const category = groups.find(group => group.items.some(item => item.slug === topic))
 const data = [
   {
     '@context': context, '@type': topic ? 'WebPage' : 'CollectionPage', '@id': url, name: title, description, url, inLanguage: lang,
+    primaryImageOfPage, isAccessibleForFree: true,
+    breadcrumb: topic ? { '@id': url + '#breadcrumb' } : undefined,
+    encoding: meta.pdfUrl ? {
+      '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: new URL(meta.pdfUrl, url).href,
+    } : undefined,
     mainEntity: topic ? { '@id': url + '#article' } : {
-      '@type': 'ItemList',
+      '@type': 'ItemList', numberOfItems: topics.length,
       itemListElement: topics.map(({ name, slug }, i) => ({
         '@type': 'ListItem', position: i + 1, name, url: canonical(lang, slug),
       })),
@@ -35,13 +61,14 @@ const data = [
   topic && {
     '@context': context, '@type': 'Article', '@id': url + '#article',
     articleSection: category && t.sidebar.categories[category.id],
+    image, isAccessibleForFree: true,
     headline: heading, description, url, inLanguage: lang,
     author: organization, datePublished: publishedTime, dateModified: modifiedTime,
     publisher: { ...organization, logo: { '@type': 'ImageObject', url: canonical('en', 'android-chrome-192x192.png') } },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   },
   topic && {
-    '@context': context, '@type': 'BreadcrumbList',
+    '@context': context, '@type': 'BreadcrumbList', '@id': url + '#breadcrumb',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: t.home.title, item: canonical(lang) },
       { '@type': 'ListItem', position: 2, name: label, item: url },
@@ -57,24 +84,29 @@ const tag = import.meta.env.VITE_GTAG?.trim()
 {SUPPORTED_LOCALES.map(locale => <link rel="alternate" hreflang={locale} href={canonical(locale, topic)} />)}
 <link rel="alternate" hreflang="x-default" href={canonical('en', topic)} />
 <meta name="description" content={description} />
+<meta name="robots" content="max-image-preview:large" />
 <meta name="author" content="LabEx" />
+<meta property="og:locale" content={locales[lang]} />
+{SUPPORTED_LOCALES.filter(locale => locale !== lang).map(locale =>
+  <meta property="og:locale:alternate" content={locales[locale]} />)}
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={url} />
 <meta property="og:type" content={topic ? 'article' : 'website'} />
 <meta property="og:image" content={image} />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content={t.home.title} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content={String(primaryImageOfPage.width)} />
+<meta property="og:image:height" content={String(primaryImageOfPage.height)} />
+<meta property="og:image:alt" content={alt} />
 <meta property="og:site_name" content="LabEx Cheat Sheets" />
 {topic && <meta property="article:author" content="LabEx" />}
 {publishedTime && <meta property="article:published_time" content={publishedTime} />}
-{modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+{topic && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={image} />
-<meta name="twitter:image:alt" content={t.home.title} />
+<meta name="twitter:image:alt" content={alt} />
 <meta name="twitter:site" content="@labex_io" />
 <meta name="twitter:creator" content="@labex_io" />
 {data.map(item => <script type="application/ld+json" is:inline set:html={JSON.stringify(item).replaceAll('<', '\\u003c')} />)}

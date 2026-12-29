@@ -34,6 +34,15 @@ it('serves every translated page, local reference, quiz and canonical URL', () =
       script => JSON.parse(script.textContent!))
     const crumbs = schema.find(item => item['@type'] === 'BreadcrumbList')
     const t = translations(lang)
+    const description = document.querySelector('meta[name="description"]')?.getAttribute('content')
+    const title = document.querySelector('title')?.textContent
+    const summaries: Record<string, string> = t.seo.descriptions
+    expect(description, pathname).toBe(topic ? summaries[topic] : t.home.description)
+    expect(description, pathname).toContain('PDF')
+    expect(schema[0]).toMatchObject({ name: title, description })
+    expect(document.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe(title)
+    if (!topic || topic === 'git') expect(title, pathname).toMatch(/2027.*PDF/)
+    if (!topic) expect(document.querySelector('h1')?.textContent).toBe(t.home.title)
     const sections = Array.from(document.querySelectorAll('article h2'), el => '#' + el.id)
     const linksIn = (selector: string) => Array.from(document.querySelectorAll(selector), a => a.getAttribute('href'))
     const directory = topics.map(item => href(lang, item.slug))
