@@ -244,7 +244,7 @@ it('lists every IPv4 prefix with its contiguous subnet mask and total address co
   }
 })
 
-it('shares the localized header and the four groups of LabEx links on home, article and error pages', () => {
+it('shares the localized header and the LabEx directory on home, article and error pages', () => {
   for (const lang of SUPPORTED_LOCALES) {
     const { footer } = translations(lang)
     for (const topic of ['', 'git', '404']) {
@@ -253,22 +253,50 @@ it('shares the localized header and the four groups of LabEx links on home, arti
       expect(document.querySelector('header .brand')?.closest('a')?.getAttribute('href')).toBe('https://labex.io/learn')
       expect(document.querySelector('header .site-name')?.getAttribute('href')).toBe(href(lang))
       expect(document.querySelectorAll('#languages a')).toHaveLength(SUPPORTED_LOCALES.length)
-      const headings = document.querySelectorAll('footer nav h2')
-      expect(Array.from(headings, h => h.textContent)).toEqual([
-        footer.learn, footer.playgrounds, footer.paths, footer.resources,
-      ])
-      const urls = new Set<string>()
-      for (const link of document.querySelectorAll('footer nav a')) {
-        expect(link.textContent?.trim()).toBeTruthy()
-        const url = link.getAttribute('href')!
-        expect(url).toMatch(/^https:\/\/(support\.)?labex\.io\//)
-        urls.add(url)
+      const lab = (slug: string) => 'https://labex.io/' + route(lang, slug)
+      const columns = document.querySelectorAll('#footer .footer-column')
+      expect(Array.from(columns, column => column.children.length)).toEqual([1, 2, 2, 2])
+      const sections = document.querySelectorAll('#footer section')
+      const titles = [translations(lang).navbar.cheatsheets, footer.roadmaps, footer.paths, footer.courses,
+        footer.playgrounds, 'Linux Journey', footer.resourcesAndSupport]
+      expect(sections).toHaveLength(titles.length)
+      sections.forEach((section, i) => {
+        const heading = section.querySelector('h2')!
+        const button = heading.querySelector('button')!
+        expect(button.getAttribute('aria-label')).toBe(titles[i])
+        expect(button.getAttribute('aria-controls')).toBe(section.querySelector('.footer-groups')?.id)
+        expect(heading.textContent?.trim()).toBe(titles[i])
+      })
+      const links = document.querySelectorAll('#footer a')
+      const urls = new Set(Array.from(links, link => link.getAttribute('href')!))
+      expect(links).toHaveLength(201)
+      const roadmapRoot = lang === 'zh' ? 'https://labex.io/zh/roadmaps' : 'https://labex.io/roadmaps'
+      for (const url of [href(lang), roadmapRoot, lab('skilltrees'), lab('learn'), lab('linuxjourney'), lab('playgrounds')]) {
+        expect(urls.has(url), url).toBe(false)
       }
-      expect(urls.size).toBe(24)
-      const bottom = document.querySelector('footer .footline')!
-      expect(Array.from(bottom.children, el => el.getAttribute('href'))).toEqual([
-        null, 'https://github.com/labex-labs/labex-cheatsheets', '#top',
-      ])
+      expect([...urls].filter(url => url.startsWith(roadmapRoot + '/'))).toHaveLength(12)
+      expect(urls.size).toBe(links.length)
+      expect(Array.from(links).every(link => link.textContent?.trim())).toBe(true)
+      expect(document.querySelector('.footer-shortcuts')).toBeNull()
+      expect(Array.from(document.querySelectorAll('.footer-columns a'), link => link.getAttribute('href'))).toEqual(expect.arrayContaining([
+        href(lang, 'linux-commands'), 'https://labex.io' + href(lang, 'python'),
+        lab('playgrounds/linux'), lab('free-labs'),
+      ]))
+      const current = document.querySelector('#footer a[aria-current="page"]')
+      expect(current?.getAttribute('href')).toBe(topic && topic !== '404' ? href(lang, topic) : undefined)
+      for (const { slug } of topics) {
+        const url = href(lang, slug)
+        expect(urls.has(slug === 'python' ? 'https://labex.io' + url : url), slug).toBe(true)
+      }
+      for (const [prefix, count] of Object.entries({ learn: 43, courses: 24, 'linuxjourney/courses': 34, playgrounds: 18 })) {
+        expect([...urls].filter(url => url.startsWith(lab(prefix + '/')))).toHaveLength(count)
+      }
+      for (const slug of ['learn/go', 'courses/git-for-beginners', 'linuxjourney/courses/command-line',
+        'playgrounds/archlinux', 'privacy', 'terms']) {
+        expect(urls.has(lab(slug)), slug).toBe(true)
+      }
+      expect(urls.has('https://github.com/labex-labs/labex-cheatsheets')).toBe(true)
+      expect(urls.has('#top')).toBe(true)
       const slogan = document.querySelector('footer .signoff h2')!
       expect(slogan.children).toHaveLength(0)
       expect(slogan.textContent).toBe(footer.slogan)
