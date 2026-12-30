@@ -54,7 +54,6 @@ it('reveals feedback and records one authenticated submission against the shared
 
 it('connects the menu, footer, theme, reader controls and copy button to a rendered article', async () => {
   const { document } = parseHTML(readFileSync('dist/zh/git.html', 'utf8'))
-  document.querySelector('#docsearch')?.remove()
   vi.stubGlobal('document', document)
   vi.stubGlobal('location', { pathname: '/cheatsheets/zh/git' })
   vi.stubGlobal('fetch', async () => new Response(null, { status: 401 }))

@@ -5,6 +5,13 @@ import { groups, topics } from '../src/lib/topics'
 import { pages, href, route, canonical, translations } from '../src/lib/site'
 import { SITE_PATH, SUPPORTED_LOCALES } from '../shared/site'
 
+it('preserves published anchors for ligatures, accented text and non-Latin headings', () => {
+  const html = (path: string) => readFileSync('dist/' + path + '.html', 'utf8')
+  expect(html('fr/kubernetes')).toContain('id="gestion-des-noeuds-kubectl-get-nodes"')
+  expect(html('de/tmux')).toContain('id="bereiche-wechseln-vergrossern-und-schliessen"')
+  expect(html('zh/ubuntu')).toContain('id="发行版与内核"')
+})
+
 it('serves every translated page, local reference, quiz and canonical URL', () => {
   const sitemap = readFileSync('dist/sitemap.xml', 'utf8')
   expect(sitemap).not.toMatch(/<(priority|changefreq)>/)

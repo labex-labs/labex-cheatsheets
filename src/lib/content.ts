@@ -2,7 +2,6 @@ import MarkdownIt from 'markdown-it'
 import anchor from 'markdown-it-anchor'
 import prism from 'markdown-it-prism'
 import Prism from 'prismjs'
-import string from 'string'
 import { parse } from 'yaml'
 import { SITE_PATH, type Locale } from '../../shared/site'
 import { href, route, translations } from './site'
@@ -13,7 +12,12 @@ Prism.languages.notes = Prism.languages.plaintext
 Prism.languages.redis = Prism.languages.bash || Prism.languages.plaintext
 
 const md = new MarkdownIt().use(prism).use(anchor, {
-  slugify: (text: string) => string(text).slugify().toString() || text.replace(/\s+/g, '-'),
+  slugify(text: string) {
+    // Keep existing bookmarks, including French ligatures and non-Latin headings.
+    const slug = text.normalize('NFD').replace(/ß/g, 'ss').replace(/œ/gi, 'oe')
+      .replace(/[^\w\s-]/g, '').trim().toLowerCase().replace(/[-_\s]+/g, '-').replace(/^-/, '')
+    return slug || text.replace(/\s+/g, '-')
+  },
 })
 
 md.renderer.rules.heading_close = (tokens, i, options, env, renderer) => {

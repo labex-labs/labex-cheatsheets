@@ -102,8 +102,6 @@ export function initSearch(labels: Messages['tools']) {
 
   async function open() {
     if (document.querySelector('dialog[open]')) return
-    const provider = document.querySelector<HTMLButtonElement>('#docsearch button')
-    if (provider) return provider.click()
     dialog.showModal()
     input.value = ''
     input.focus()

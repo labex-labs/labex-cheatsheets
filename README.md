@@ -88,13 +88,12 @@ The [Linux Commands PDF](public/pdf/linux-cheatsheet.pdf) uses the directory’s
 
 ## Configuration
 
-Astro builds static pages, localized 404 pages, a sitemap and a search index for each language. The default search loads the current language's index on demand.
+Astro builds static pages, localized 404 pages, a sitemap and a search index for each language. Search loads the current language's local index on demand.
 
 To override the defaults, copy [.env.example](.env.example) to `.env.local`. Treat these values as public. Keep private tokens out of the site build.
 
 - `VITE_BASE_URL` sets the canonical host and defaults to `labex.io`.
 - `VITE_GTAG` enables Google Analytics when set to a measurement ID.
-- Set `VITE_DOCSEARCH_APP_ID`, `VITE_DOCSEARCH_INDEX_NAME` and `VITE_DOCSEARCH_API_KEY` together to use Algolia DocSearch. The key appears in public HTML and must be a search-only key.
 
 ## Build and preview
 
